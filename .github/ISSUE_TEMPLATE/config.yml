@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 機密情報混入・脆弱性の非公開報告（Private Vulnerability Reporting）
+    url: https://github.com/LGUG-jp/lg-security-lab/security/advisories/new
+    about: 個人情報・自治体固有情報・認証情報の混入や脆弱性は、公開Issueではなくこちらから非公開で報告してください。
