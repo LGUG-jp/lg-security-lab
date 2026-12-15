@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>令和8年度 自治体職員向け情報セキュリティ研修｜全国自治体共通版</title>
+<style>
+  :root{
+    --navy:#0a1a33; --navy2:#12305c; --blue:#1565c0; --cyan:#00b4d8;
+    --ink:#14233a; --gray:#5b6b80; --light:#f2f6fb;
+    --ng:#e5484d; --ngbg:#fff1f1; --ok:#12a150; --okbg:#ecfbf2; --gold:#ffb703;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#050d1a}
+  body{font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;color:var(--ink)}
+  svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 16:9 ステージ */
+  .stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;
+    background:#fff;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .slide{position:absolute;inset:0;display:none;padding:70px 90px 110px}
+  .slide.active{display:block;animation:fade .5s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+  /* 共通ヘッダー・フッター */
+  .topbar{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;
+    justify-content:space-between;padding:0 40px;font-size:18px;color:var(--gray);z-index:5}
+  .topbar b{color:var(--blue)}
+  .dark .topbar, .stage.darkmode .topbar{color:#9fb7d6}
+  .bottombar{position:absolute;bottom:0;left:0;right:0;height:72px;display:flex;align-items:center;
+    justify-content:space-between;padding:0 40px;z-index:5}
+  .progress{position:absolute;bottom:0;left:0;height:6px;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .4s}
+  .nav{display:flex;gap:14px;align-items:center}
+  .nav button{border:none;border-radius:30px;padding:12px 26px;font-size:20px;font-weight:bold;cursor:pointer;
+    background:var(--blue);color:#fff;font-family:inherit}
+  .nav button:disabled{opacity:.3;cursor:default}
+  .hint{font-size:16px;color:var(--gray)}
+  #counter{font-size:22px;font-weight:bold;color:var(--blue);letter-spacing:1px}
+  .stage.darkmode #counter{color:var(--cyan)}
+
+  /* 見出し */
+  .head{display:flex;align-items:flex-end;gap:26px;margin-bottom:36px}
+  .bignum{font-size:110px;font-weight:900;line-height:.85;
+    background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{display:inline-block;background:var(--navy2);color:#fff;font-size:20px;font-weight:bold;
+    padding:6px 18px;border-radius:30px;margin-bottom:10px}
+  h2{font-size:56px;font-weight:900;line-height:1.2}
+  .lead{font-size:30px;line-height:1.6;color:var(--gray);margin-bottom:30px}
+
+  /* カード */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .card{background:var(--light);border-radius:24px;padding:34px 38px;position:relative}
+  .card h3{font-size:32px;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+  .card ul{list-style:none}
+  .card li{font-size:28px;line-height:1.5;padding:8px 0 8px 40px;position:relative}
+  .card li::before{content:"";position:absolute;left:6px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--cyan)}
+  .card.ng{background:var(--ngbg);border-top:8px solid var(--ng)}
+  .card.ng h3{color:var(--ng)} .card.ng li::before{background:var(--ng)}
+  .card.ok{background:var(--okbg);border-top:8px solid var(--ok)}
+  .card.ok h3{color:var(--ok)} .card.ok li::before{background:var(--ok)}
+  .badge{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:32px;color:#fff;flex:none}
+  .badge.ng{background:var(--ng)} .badge.ok{background:var(--ok)} .badge.bl{background:var(--blue)}
+  .sub{font-size:22px;color:var(--gray);margin-top:14px}
+
+  .msg{position:absolute;left:90px;right:90px;bottom:100px;display:flex;align-items:center;gap:20px;
+    background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:22px 34px;font-size:30px;font-weight:bold}
+  .msg svg{color:var(--gold);font-size:42px;flex:none}
+
+  /* 表紙・まとめ(ダーク) */
+  .dark{background:radial-gradient(circle at 80% 30%,#1b4b8f 0%,var(--navy) 55%);color:#fff}
+  .dark::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(0,180,216,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,216,.08) 1px,transparent 1px);
+    background-size:60px 60px}
+  .cover{position:relative;display:flex;align-items:center;height:100%;gap:60px}
+  .cover .txt{flex:1.3}
+  .cover .eyebrow{font-size:26px;color:var(--cyan);font-weight:bold;letter-spacing:3px;margin-bottom:20px}
+  .cover h1{font-size:84px;line-height:1.25;font-weight:900;margin-bottom:30px}
+  .cover h1 span{color:var(--cyan)}
+  .cover p{font-size:30px;line-height:1.7;color:#cfe0f5}
+  .cover .meta{margin-top:40px;display:flex;gap:16px;flex-wrap:wrap}
+  .cover .meta span{border:2px solid rgba(255,255,255,.3);border-radius:40px;padding:10px 24px;font-size:22px}
+  .shield{flex:1;display:grid;place-items:center;position:relative}
+  .shield .ring{position:absolute;border-radius:50%;border:2px solid rgba(0,180,216,.35)}
+  .shield svg.big{width:340px;height:340px;color:var(--cyan);filter:drop-shadow(0 0 40px rgba(0,180,216,.6));stroke-width:1.2}
+  .shield .lockin{position:absolute;width:120px;height:120px;color:#fff;stroke-width:1.6}
+
+  /* 03 AI */
+  .stat{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:24px;padding:40px 34px;text-align:center}
+  .stat svg{font-size:80px;color:var(--cyan);margin-bottom:16px}
+  .stat .big{font-size:44px;font-weight:900;margin-bottom:12px}
+  .stat p{font-size:26px;line-height:1.5;color:#cfe0f5}
+
+  /* 05 3ポイント */
+  .pt{text-align:center;padding:44px 30px;border-radius:28px;background:var(--light);position:relative;overflow:hidden}
+  .pt .n{position:absolute;top:-20px;right:10px;font-size:180px;font-weight:900;color:rgba(21,101,192,.08)}
+  .pt .ic{width:130px;height:130px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;font-size:64px;box-shadow:0 12px 30px rgba(21,101,192,.35)}
+  .pt h3{font-size:34px;line-height:1.35;margin-bottom:16px}
+  .pt p{font-size:25px;line-height:1.6;color:var(--gray)}
+
+  /* 07 */
+  .quote{font-size:52px;font-weight:900;text-align:center;margin:10px 0 36px}
+  .quote span{background:linear-gradient(transparent 60%,#bde9f5 60%)}
+  .ck{display:flex;align-items:center;gap:22px;background:var(--light);border-radius:20px;padding:22px 30px;margin-bottom:18px;font-size:28px}
+  .ck svg{font-size:44px;color:var(--blue);flex:none}
+  .ck.warn{background:var(--ngbg);color:var(--ng);font-weight:bold}
+  .ck.warn svg{color:var(--ng)}
+
+  /* 09 */
+  .mfa{display:flex;align-items:center;justify-content:center;gap:24px;margin:6px 0 34px}
+  .mfa .f{background:var(--light);border-radius:20px;padding:20px 34px;display:flex;align-items:center;gap:16px;font-size:28px;font-weight:bold}
+  .mfa .f svg{font-size:48px;color:var(--blue)}
+  .mfa .plus{font-size:50px;font-weight:900;color:var(--cyan)}
+  .mfa .res{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff}
+  .mfa .res svg{color:#fff}
+
+  /* 10 PDF図解 */
+  .pdfdemo{display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:30px}
+  .doc{width:300px;background:#fff;border:3px solid #cbd6e4;border-radius:12px;padding:20px;font-size:20px;line-height:1.9;position:relative}
+  .doc .cap{position:absolute;top:-18px;left:16px;background:var(--navy2);color:#fff;font-size:16px;padding:2px 12px;border-radius:10px}
+  .bar{background:#111;color:#111;border-radius:3px}
+  .leak{background:#ffe0e0;color:var(--ng);font-weight:bold;border-radius:3px}
+  .arrow{font-size:46px;color:var(--cyan);font-weight:900}
+
+  /* 11 フロー */
+  .flow{display:flex;align-items:stretch;gap:0;margin-bottom:34px}
+  .step{flex:1;background:var(--ngbg);border-radius:20px;padding:26px;text-align:center}
+  .step svg{font-size:58px;color:var(--ng);margin-bottom:10px}
+  .step .s{font-size:20px;font-weight:bold;color:var(--ng)}
+  .step p{font-size:25px;line-height:1.45;margin-top:6px}
+  .flow .ar{display:grid;place-items:center;font-size:50px;color:var(--ng);padding:0 12px}
+  .rule{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .rule div{background:var(--okbg);border-left:8px solid var(--ok);border-radius:14px;padding:20px 24px;font-size:24px;line-height:1.5}
+  .rule b{color:var(--ok)}
+
+  /* 12 まとめ */
+  .sumgrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px 30px;margin-top:10px}
+  .si{display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+    border-radius:18px;padding:22px 26px;font-size:27px;line-height:1.4}
+  .si .cb{width:48px;height:48px;border-radius:12px;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font-size:32px;flex:none}
+  .call{position:relative;margin-top:30px;display:flex;align-items:center;gap:24px;background:var(--gold);color:var(--navy);
+    border-radius:20px;padding:24px 34px;font-size:32px;font-weight:900}
+  .call svg{font-size:52px}
+  .dark h2{color:#fff;position:relative}
+  .dark .head{position:relative}
+:root{--navy:#092844;--navy2:#103f62;--cyan:#55dfd1;--blue:#1260a3;--ng:#ae3736;--ngbg:#fff2ed;--ok:#006e63;--okbg:#e6f7f2;--light:#eef4fa}
+body{font-family:"BIZ UDPGothic","Meiryo","Noto Sans CJK JP",sans-serif}
+.stage{background:#fafcfe}.slide{padding:94px 84px 98px}.slide.active{animation-duration:.24s}
+.topbar,.bottombar{padding:0 84px}.topbar{height:65px;border-bottom:1px solid #809cb74d;font-size:20px}.bottombar{height:82px;border-top:1px solid #809cb74d}.hint{font-size:19px}.darkmode .topbar b,.darkmode .hint{color:#c4e1ef}.darkmode .topbar{color:#bdd7eb}.nav button,button{font:700 22px/1.4 inherit;font-family:inherit;font-weight:bold;font-size:22px;cursor:pointer;background:var(--blue);border:none;border-radius:10px;color:white;padding:10px 26px}
+.nav button{border-radius:10px}.nav button:not(#next){background:#e1ecf5;color:#12476a}.darkmode #next{background:var(--cyan);color:var(--navy)}button:hover:enabled{filter:brightness(1.1)}button:focus-visible{outline:5px solid orange;outline-offset:3px}
+.head{align-items:center;gap:32px;margin-bottom:42px}.bignum{font:800 104px/.98 Arial;letter-spacing:-5px;color:#12639e;background:none;border-right:2px solid #b6cfde;padding-right:30px}.tag,.dark .tag{font-size:23px;background:none;padding:0;color:#006e63;margin-bottom:9px;letter-spacing:1px}.dark .tag{color:var(--cyan);background:none!important;color:var(--cyan)!important}.dark .bignum{color:var(--cyan);border-color:#ffffff55}h2{font-size:54px;letter-spacing:-1px}.dark{background:radial-gradient(ellipse at 85% 35%,#154d70,#092844 75%)}.dark:before{opacity:.55}.cover{gap:10px}.cover .txt{flex:0 0 900px}.cover h1{font-size:80px;line-height:1.35}.cover .meta span{font-size:21px;padding:10px 19px}.shield .ring{border-color:#60dbcc60}.shield svg.big{filter:drop-shadow(0 0 30px #51ddcb44)}
+.card,.pt,.stat{border-radius:20px}.card{padding:34px 36px}.card li{font-size:30px;padding:13px 0 13px 33px}.card li:before{height:11px;width:11px;top:31px;background:#2479ad}.card h3{font-size:34px}.card h3+.sub,.source,.fine{color:#51687e}.card.ng,.card.ok{border-top-width:6px}.msg{bottom:112px;left:84px;right:84px;border-radius:14px;font-size:30px}.msg svg{color:var(--cyan)}.source{position:absolute;left:85px;bottom:219px;font-size:20px}
+#s2 .card{padding:26px 29px}#s2 h3{font-size:29px}#s2 .card:first-child{background:#f0f4f8}#s2 .card:last-child{background:var(--okbg)}#s2 li{font-size:27px;padding-block:6px}#s2 li:before{top:23px}#s2 .card:last-child li{font-size:29px;margin-block:18px}#s2 .card:last-child li:before{background:var(--ok)}.fig{font-size:25px;font-weight:bold}.compare{display:flex;align-items:center;gap:37px;text-align:center;justify-content:center;font-size:22px;margin:10px 0}.compare b{font-size:43px;line-height:1.2}.compare span{font-size:42px;color:#4d7796}.compare div:last-child b{color:var(--ng)}.fine{font-size:19px;margin-bottom:9px}
+.stat{padding:47px 15px}.stat .big{font-size:47px}.stat p{font-size:27px;color:#e2f3ff}#s3 .msg{font-size:28px}
+#s4 .card{padding:25px 32px}#s4 li{font-size:27px;padding-block:8px}#s4 li:before{top:23px}#s4 h3{font-size:31px;margin-bottom:12px}#s4 .source{bottom:99px}.definition{font-size:24px;line-height:1.55;background:#eaf1f8;border-radius:12px;margin-top:24px;padding:17px 27px}.definition b{color:#125a91}
+.pt{background:white;color:var(--ink);padding:54px 19px 44px;border-top:8px solid var(--cyan)}.pt .n{color:#cce5ec;font-size:110px;top:0;right:26px}.pt .ic{position:relative;background:#0c6671;box-shadow:none}.pt h3{line-height:1.5}.pt p{font-size:26px;color:#415b70}.pt:nth-child(2){border-color:#86bbff}.pt:nth-child(2) .ic{background:#195b9e}.pt:nth-child(3){border-color:#ffd079}.pt:nth-child(3) .ic{background:#845315}
+#s6 .card,#s8 .card{min-height:372px}.ck{padding:26px 32px;font-size:30px}.mfa{margin:65px 0 52px}.mfa .res{background:#006e63}.mfa .plus,.flow .ar{color:#2673a4}
+.pdfdemo{gap:25px;margin:48px 0 34px}.paper{flex:1;background:white;border:2px solid #c8d7e6;border-radius:16px;padding:24px 31px;font-size:34px;line-height:1.75;box-shadow:0 7px 0 #e5edf3}.paper h3{font-size:28px;color:#2d4c67;padding-bottom:13px;border-bottom:2px solid #dae3ec;margin-bottom:12px}.bar,.leak{padding:0 8px}.act{width:383px;text-align:center}.route{height:70px;position:relative;background:linear-gradient(#83aabb,#83aabb) center/100% 3px no-repeat}.route svg{background:#fafcfe;color:#136fa2;width:62px;height:62px;padding:7px}.act button{display:flex;align-items:center;justify-content:center;gap:12px;font-size:24px;width:100%;padding:16px 5px}.before{color:#526b80;font-size:30px;line-height:2}.after,.show .before{display:none}.show .after{display:block;animation:appear .85s ease}.show .route svg{animation:travel .65s ease both}.show #copy{border-color:#b9443e}.show #copy h3{color:var(--ng)}
+@keyframes travel{from{transform:translateX(-158px)}to{transform:translateX(158px)}}@keyframes appear{0%,60%{opacity:0}100%{opacity:1}}
+.rule div{padding:19px 23px;font-size:25px}.rule b{display:inline-block;margin-bottom:5px}#s10 .sub{margin-top:16px}#s10 .sub+.sub{margin-top:5px}#s10 .pdfdemo{margin:24px 0 28px}.step{padding:22px 17px}.step p{font-size:27px}.flow{margin-bottom:28px}.si{min-height:116px;font-size:27px}.call{background:#ffda85;font-size:30px}.call svg{flex:none}
+dialog{margin:auto;width:min(94vw,1040px);border:none;border-radius:16px;padding:24px;color:var(--ink)}dialog::backdrop{background:#05192acc}form{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:24px}dialog div{display:grid;grid-template-columns:1fr 1fr;gap:10px}dialog div button{text-align:left;font-size:18px;padding:14px;background:#e9f2f7;color:#123a5c}dialog div button:nth-child(-n+6){background:#123a5c;color:white}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@page{size:1600px 900px;margin:0}
+@media print{html,body,.stage{height:auto;overflow:visible;background:white;position:static;transform:none!important;box-shadow:none}.slide{display:block!important;position:relative;height:900px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.topbar,.bottombar,.progress,.before,dialog{display:none!important}.after{display:block!important}*{animation:none!important}.stage{width:1600px}.act button{color:var(--navy);background:none}#copy h3{color:var(--ng)}}
+#s2 .head{margin-bottom:28px}#s2 .card{padding:22px 27px}#s2 .card:first-child h3{font-size:28px}#s2 .card:last-child li{font-size:28px}#s2 .card:last-child li:before{top:23px}#s2 .source{bottom:215px}
+#s6 li{font-size:29px}#s3 .stat p{font-size:26px}#s3 .stat{padding-inline:8px}.dark:before{pointer-events:none}
+
+#s4 .head{margin-bottom:24px}
+#s4 .meaning{display:flex;align-items:center;background:#e6eff7;color:#122f48;padding:19px 23px;font-size:25px;gap:24px;margin-bottom:22px;border-radius:12px}
+#s4 .meaning span{max-width:27.5em}#s4 .meaning b{color:#125a91;border-right:2px solid #b4cddd;padding-right:22px;flex:none}
+#s4 .card{padding:20px 29px 18px}
+#s4 .card li{font-size:27px;line-height:1.43;padding-block:7px}
+#s4 .ask{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:22px;padding:13px;background:#092844;color:#fff;border-radius:14px;font-size:38px;font-weight:bold}
+#s4 .ask b{background:#55dfd1;color:#092844;text-align:center;border-radius:50%;width:51px;line-height:51px;font-size:34px}
+#s3 .stat{padding:32px 8px}#s3 .head{margin-bottom:30px}.aibg{font-size:27px;margin-top:23px;font-weight:700;color:#144e6a}
+#s4 .card li{font-size:26px;line-height:1.4;padding-block:6px}#s4 .card li:before{top:20px}#s4 .source{font-size:19px}
+#s6 .card,#s8 .card{padding:29px 32px}#s6 .card li,#s8 .card li{font-size:28px}
+.extra .head{margin-bottom:38px}.extra .msg{font-size:28px}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.trio>div{display:flex;flex-direction:column;padding:35px 28px 26px;background:#edf3f8;border-radius:20px;border-top:7px solid #1c6197;min-height:375px}
+.trio>div:nth-child(2){background:#eaf6f3;border-color:#007e70}.trio>div:nth-child(3){background:#fff5e4;border-color:#c88725}
+.trio .top{display:flex;align-items:center;gap:15px;font-size:33px}.trio .i,.pairs h3 svg{font-size:44px;flex:none;color:#116394}.trio>div:nth-child(2) .i,.pairs .ok h3 svg{color:#006e63}.trio>div:nth-child(3) .i{color:#976013}.trio p{font-size:28px;line-height:1.6;margin:24px 0}.trio small{margin-top:auto;border-top:2px solid #123d6224;padding-top:17px;font-weight:bold;color:#244662;font-size:23px}
+.steps6>div{display:grid;grid-template-columns:95px 332px 1fr;align-items:center;min-height:132px;border-top:2px solid #c4d5de}
+.steps6>div:last-child{border-bottom:2px solid #c4d5de}.steps6 span{font:700 38px Arial;color:#007466}.steps6 b{font-size:33px}.steps6 p{font-size:28px;line-height:1.55}
+.pairs .card{padding:26px 29px;border-top:6px solid #1260a3}.pairs .card.ok{border-color:#00786b}.pairs .card li{font-size:27px;padding-block:7px}.pairs li:before{top:22px}.pairs h3{font-size:30px}
+.audit{display:grid;grid-template-columns:1fr 1fr;gap:15px 23px}.audit .topic{padding:14px 22px;display:flex;align-items:center;gap:22px;background:#edf3f8;border-radius:14px;cursor:pointer}.audit span{font-size:24px;line-height:1.43}.audit b{display:block;font-size:27px;color:#105384}
+#list{max-height:90vh;overflow:auto}#list div button{font-size:17px;padding:10px 13px}#list form{position:sticky;top:-24px;background:white;padding:6px 0}
+
+#s4 .head{margin-bottom:18px}#s4 .meaning{padding-block:13px;margin-bottom:17px}#s4 .card{padding-block:15px}#s4 .ask{margin-top:16px;padding:10px}#s4 .source{font-size:19px}
+.audit .topic{padding:10px 21px}.audit{gap:12px 23px}.extra:has(.audit) .head{margin-bottom:25px}
+#s12 .head{margin-bottom:30px}
+#s12 .lastgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;position:relative}
+#s12 .lastgrid>div{background:#ffffff0e;border:2px solid #ffffff35;border-radius:18px;padding:22px 31px}
+#s12 .lastgrid h3{color:#72efdb;font-size:32px;border-bottom:1px solid #ffffff44;padding-bottom:14px;margin-bottom:9px}
+#s12 .lastgrid p{display:flex;align-items:center;gap:19px;font-size:28px;min-height:52px}
+#s12 .lastgrid svg{color:#a7cfeb;flex:none}
+#s12 .lastgrid div+div p{font-size:31px;font-weight:700;min-height:62px}
+#s12 .lastgrid b{display:grid;place-items:center;border-radius:50%;width:39px;height:39px;background:#72efdb;color:#092844;font:700 24px Arial}
+#s12 .lastgrid small{display:block;font-size:25px;margin-top:17px;color:#d4e9ff}
+#s12 .lastline{position:relative;text-align:center;font-size:29px;font-weight:bold;margin:28px 0}
+#s12 .call{justify-content:center;font-size:36px;margin-top:0;padding:20px}
+
+#law .head{margin-bottom:32px}#law h2{font-size:51px}
+.lawcols{display:grid;grid-template-columns:540px 78px 1fr;align-items:stretch}
+.lawcols>svg{width:56px;align-self:center;justify-self:center}
+.lawcols>div{padding:23px 32px 26px;border-top:7px solid #52718b;background:#eaf0f6;border-radius:19px}
+.lawcols>div:last-child{border-color:#00766a;background:#e4f6f0}
+.lawcols strong{color:#415e75;font-size:24px}.lawcols h3{font-size:37px;margin:4px 0 15px}
+.lawcols p{font-size:27px;line-height:1.53;margin-top:14px}
+.lawcols>div:last-child strong,.lawcols>div:last-child h3{color:#006a5f}
+.lawcols .must{font-size:27px;color:#fff;background:#00685e;padding:10px 14px;border-radius:9px;text-align:center}
+.lawcols .pub{font-size:24px}#law .source{bottom:214px}
+
+#reg .head{margin-bottom:31px}#reg h2{font-size:52px}
+.reglist{display:grid;grid-template-rows:repeat(4,87px);grid-auto-flow:column;grid-template-columns:1fr 1fr;gap:10px 22px}
+.reglist>div{display:grid;grid-template-columns:46px 257px 1fr;align-items:center;background:#eaf1f7;border-radius:12px;padding:0 13px;gap:9px}
+.reglist b{font:bold 25px/40px Arial;text-align:center;color:white;background:#165887;width:40px;border-radius:50%}
+.reglist strong{font-size:25px;color:#123858}.reglist span{font-size:23px;line-height:1.45;border-left:2px solid #bdd4df;padding-left:16px}
+.reglist>div:nth-child(4){background:#d7f5ea}.reglist>div:nth-child(4) b{background:#00665c}
+#reg p{margin-top:17px;font-size:21px;color:#344d62}#reg .source{bottom:211px}#reg .msg{font-size:27px}
+x-run{overflow-wrap:anywhere;white-space:pre-line}x-run:empty{display:inline-block;min-width:1em;min-height:1em}
+.audit .topic{cursor:default;min-height:132px}.audit i{font:700 36px Arial;color:#007466}
+#procurement .steps6 p{line-break:strict;text-wrap:pretty}
+
+.shieldmark{width:44px;height:44px;box-sizing:border-box;padding:5px;object-fit:contain;vertical-align:middle;margin-right:11px;background:white;border-radius:9px}
+.topbar>div:first-child{display:flex;align-items:center}
+.topbar>div:first-child>b{margin-right:.55em}
+.printbrand{display:none}
+@media print{
+.printbrand{display:flex;position:absolute;top:0;left:84px;height:65px;align-items:center;font-size:20px;font-weight:bold;color:var(--blue);z-index:10}
+.dark .printbrand{color:#c4e1ef}
+}
+#procurement .steps6>div{min-height:116px}
+#procurement .scope-note{margin-top:13px;font-size:26px;font-weight:700;line-height:1.4;color:#105384}
+</style>
+<style data-author="">#studio{position:fixed;top:0;left:0;right:0;z-index:52;background:#0a243b;color:white;border-bottom:1px solid #386178;font-size:15px;padding:9px 12px 7px}
+.tools,.fonts,.notice{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}.tools strong{color:#7ce9d5;margin-right:7px}.tools button{font-size:14px;line-height:1.5;background:#214661;padding:7px 11px;border-radius:6px}
+.tools button:disabled{opacity:.42;cursor:default}.fonts{gap:1px}.fonts button{border-radius:2px}.tools #overwrite14,.tools button.sel{background:#89ecd9;color:#0a3243}.tools #publish13{background:#e2f1ff;color:#143a51}.notice{font-size:13px;margin-top:7px;gap:18px;color:#cce1f2}#warn13{color:#ffd488;font-weight:bold}#dirty13{color:#83ead9}
+body.writing .slide{animation:none}body.writing x-run[contenteditable]{cursor:text;outline:1px dashed #308a98a6;outline-offset:1px;border-radius:2px}
+body.writing .dark x-run[contenteditable]{outline-color:#9aefe79c}
+body.writing x-run[contenteditable]:hover,body.writing x-run.picked[contenteditable]{outline:2px solid #e09719;background:#f1a70019}
+body.writing x-run[contenteditable]:focus{outline:3px solid #f5b237;outline-offset:1px}
+
+#instructions{width:min(92vw,720px)}#instructions p{font-size:17px;line-height:1.7;margin:12px 0}
+@media print{#studio,#instructions{display:none!important}body.writing x-run[contenteditable]{outline:none!important;background:none!important}}
+@media(max-width:1100px){.tools button{padding:6px 8px;font-size:13px}.tools{gap:5px}}
+#dest14{max-width:23vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:white}
+.tools button{padding-inline:8px}.tools{gap:5px}.notice{gap:12px}
+@media(max-width:1210px){.tools button{font-size:13px;padding:5px 6px}.tools strong{display:none}}
+</style></head>
+<body>
+
+<!-- アイコン定義 -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></symbol>
+  <symbol id="cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></symbol>
+  <symbol id="zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></symbol>
+  <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></symbol>
+<symbol id="fingerprint" viewBox="0 0 24 24">
+    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path>
+    <path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path>
+    <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path>
+    <path d="M2 12a10 10 0 0 1 18-6"></path>
+    <path d="M2 16h.01"></path>
+    <path d="M21.8 16c.2-2 .131-5.354 0-6"></path>
+    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path>
+    <path d="M8.65 22c.21-.66.45-1.32.57-2"></path>
+    <path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path>
+  </symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></symbol>
+</svg>
+
+<div class="stage darkmode" id="stage">
+
+  <div class="topbar"><div><svg class="shieldmark" viewBox="0 0 40 40" aria-hidden="true"><path fill="#156294" d="M20 1L36 7V19Q36 32 20 39Q4 32 4 19V7Z"/><path fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M12 19L18 25L28 14"/></svg><b><x-run>全国自治体共通版</x-run></b> <x-run>自治体職員向け情報セキュリティ研修</x-run></div><div id="counter">1 / 21</div></div>
+
+  <!-- 01 表紙 -->
+  <section id="s1" class="slide dark active">
+    <div class="cover">
+      <div class="txt">
+        <div class="eyebrow"><x-run>令和８年度　情報セキュリティ研修</x-run></div>
+        <h1><x-run>一人ひとりの行動で、</x-run><br><span><x-run>住民の情報</x-run></span><x-run>を守る</x-run></h1>
+        <p><x-run>普段のパソコン・システム・データ・ID の扱いを見直し、</x-run><br><x-run>「うっかり」「知らなかった」による事故を防ぎます。</x-run></p>
+        <div class="meta"><span><x-run>全職員対象（会計年度任用職員を含む）</x-run></span><span><x-run>全国自治体共通版</x-run></span></div>
+      </div>
+      <div class="shield">
+        <div class="ring" style="width:520px;height:520px"></div>
+        <div class="ring" style="width:420px;height:420px;border-style:dashed"></div>
+        <svg class="i big"><use href="#shield"></use></svg>
+        <svg class="i lockin"><use href="#lock"></use></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section id="s2" class="slide">
+    <div class="head"><div class="bignum">02</div><div><span class="tag"><x-run>イントロ　／　最近の状況</x-run></span><h2><x-run>事故は「すぐそば」で起きている</x-run></h2></div></div>
+    <div class="grid2">
+      <div class="card">
+        <h3><span class="badge ng"><svg class="i"><use href="#alert"></use></svg></span><x-run>不正アクセスによる漏えい報告が急増</x-run></h3>
+        <div class="fig"><x-run>上場企業とその子会社が公表した情報漏えい事故</x-run></div>
+        <div class="compare"><div><x-run>2026年1〜9月</x-run><br><b><x-run>月10件台</x-run></b></div><span>→</span><div><x-run>10月（速報値）</x-run><br><b><x-run>109件</x-run></b></div></div>
+        <p class="fine"><x-run>不正アクセス以外の原因も含む事故の総数</x-run></p>
+        <ul><li><x-run>大手事業者でも大規模な漏えいが相次ぐ</x-run></li><li><x-run>PHPの脆弱性への緊急対応も話題に</x-run></li></ul>
+      </div>
+      <div class="card">
+        <h3><span class="badge ok"><svg class="i"><use href="#users"></use></svg></span><x-run>私たち職員にできること</x-run></h3>
+        <ul>
+          <li><x-run>決められたシステム・サービスだけを使う</x-run></li>
+          <li><x-run>個人情報を必要以上に持たない・出さない</x-run></li>
+          <li><x-run>「おかしい」と思ったらすぐ報告</x-run></li>
+        </ul>
+      </div>
+    </div>
+    <div class="msg"><svg class="i"><use href="#shield"></use></svg><x-run>セキュリティは担当部署だけでなく、一人ひとりの行動で守るもの</x-run></div>
+  <div class="source"><x-run>出典　東京商工リサーチ「上場企業『個人情報漏えい』、過去最悪を更新」（2026年1〜10月速報値）</x-run></div></section>
+
+  <!-- 03 -->
+  <section id="s3" class="slide">
+    <div class="head"><div class="bignum">03</div><div><span class="tag"><x-run>イントロ　／　攻撃の変化</x-run></span><h2><x-run>AIはすでにサイバー攻撃に使われている</x-run></h2></div></div>
+    <div class="grid3">
+      <div class="stat"><svg class="i"><use href="#clock"></use></svg><div class="big"><x-run>24時間365日</x-run></div><p><x-run>調査や攻撃の一部を自動化し、</x-run><br><x-run>夜間も繰り返せる</x-run></p></div>
+      <div class="stat"><svg class="i"><use href="#zap"></use></svg><div class="big"><x-run>低コスト</x-run></div><p><x-run>少ない手間で大量の</x-run><br><x-run>偽メールを作れる</x-run></p></div>
+      <div class="stat"><svg class="i"><use href="#layers"></use></svg><div class="big"><x-run>組み合わせ</x-run></div><p><x-run>小さな弱点を組み合わせて</x-run><br><x-run>侵入する方法を探せる</x-run></p></div>
+    </div>
+    <div class="msg"><svg class="i"><use href="#mail"></use></svg><x-run>攻撃のコストが下がれば、これまで狙われにくかった組織も攻撃の対象になります。</x-run></div>
+  <p class="aibg"><x-run>フロンティアAIの進化で調査の自動化が進み、専門知識が少なくても攻撃を試みやすくなっています。</x-run></p><div class="source"><x-run>参考　IPA「AIセキュリティ短信」2026年12月号（5ページ）</x-run></div></section>
+
+  <!-- 04 -->
+  <section id="s4" class="slide">
+    <div class="head"><div class="bignum">04</div><div><span class="tag"><x-run>イントロ　／　脆弱性（システムの弱点）</x-run></span><h2><x-run>PHPの脆弱性は、なぜ大きな話題になったのか</x-run></h2></div></div>
+    <div class="meaning"><b><x-run>今回問題になったPHPとは</x-run></b><span><x-run>Webサーバー上で、PHPという言語で書かれたプログラムを実行するソフトウェアに脆弱性が見つかった。</x-run></span></div>
+<div class="grid2">
+      <div class="card ng">
+        <h3><span class="badge ng"><svg class="i"><use href="#cpu"></use></svg></span><x-run>2026年10月の「PHP2shell」</x-run></h3>
+        <ul>
+          <li><x-run>調査対象の約７割のサイトがPHPを使用。多くの組織で影響の確認が必要になった</x-run></li>
+          <li><x-run>特定の条件では、第三者がログインせずにサーバー上で勝手にプログラムを動かせるおそれがあった</x-run></li><li><x-run>情報の事前流出で、修正版を１日早く公開</x-run></li>
+        </ul>
+        
+      </div>
+      <div class="card ok">
+        <h3><span class="badge ok"><svg class="i"><use href="#refresh"></use></svg></span><x-run>職員として気をつけること</x-run></h3>
+        <ul>
+          <li><x-run>アップデートを後回しにしない</x-run></li>
+          <li><x-run>動作がおかしいと感じたら報告</x-run></li>
+          <li><x-run>委託事業者の連絡先を確認しておく</x-run></li>
+        </ul>
+      </div>
+    </div>
+  <div class="ask"><b>？</b><x-run>実際に攻撃はあったのか？</x-run></div>
+<div class="source"><x-run>※ サーバー側の言語が判明したサイトの67.3％（W3Techs、2026年12月）　出典　The PHP Foundation（10月21日）、IPA「PHP2shell」、JPCERT-AT-2026-0033</x-run></div></section>
+
+  <!-- 05 -->
+  <section class="slide" id="law">
+<div class="head"><div class="bignum">05</div><div><span class="tag"><x-run>イントロ　／　地方自治法の改正　　令和８年４月１日施行</x-run></span><h2><x-run>自治体のサイバーセキュリティ対策、何が変わった？</x-run></h2></div></div>
+<div class="lawcols">
+<div><strong><x-run>改正前</x-run></strong><h3><x-run>各自治体が判断</x-run></h3>
+<p><x-run>総務省が、技術的助言としてガイドラインを示していました。</x-run></p>
+<p><x-run>各自治体はこれを参考に、自らの判断で情報セキュリティポリシーを定めていました。</x-run></p></div>
+<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M2 24H33V10L56 30L33 50V36H2Z" fill="#1260a3"></path></svg>
+<div><strong><x-run>改正後</x-run></strong><h3><x-run>地方自治法に義務を明記</x-run></h3>
+<p><x-run>自治体の議会、長、教育委員会などは、それぞれが管理する情報システムについて、サイバーセキュリティを確保するための方針を定めます。</x-run></p>
+<p class="must"><x-run>方針に基づき、</x-run><b><x-run>必要な措置を講じなければならない。</x-run></b></p>
+<p class="pub"><x-run>方針を定めたときや変更したときは、遅滞なく公表します。</x-run></p></div></div>
+<div class="source"><x-run>出典　地方自治法第244条の5第2項・第244条の6　／　総務省「地方自治法改正の概要（サイバーセキュリティ関係）」</x-run></div>
+<div class="msg"><svg class="i"><use href="#shield"></use></svg><x-run>所属する自治体の方針を日々の業務で実践するのは、私たち一人ひとりです。</x-run></div>
+</section>
+<section class="slide" id="reg">
+<div class="head"><div class="bignum">06</div><div><span class="tag"><x-run>イントロ　／　地方自治法施行規則の改正　　令和９年７月１日施行</x-run></span><h2><x-run>法律が求める「必要な措置」を８項目に具体化</x-run></h2></div></div>
+<div class="reglist"><div><b>1</b><strong><x-run>組織体制の整備</x-run></strong><span><x-run>担当者や報告先を決める</x-run></span></div><div><b>2</b><strong><x-run>情報資産の分類・管理</x-run></strong><span><x-run>重要度に応じて情報を扱う</x-run></span></div><div><b>3</b><strong><x-run>物理的な対策</x-run></strong><span><x-run>端末や書類の盗難を防ぐ</x-run></span></div><div><b>4</b><strong><x-run>人的な対策</x-run></strong><span><x-run>研修でルールや報告手順を学ぶ</x-run></span></div><div><b>5</b><strong><x-run>技術的な対策</x-run></strong><span><x-run>必要なアクセス権だけを付与</x-run></span></div><div><b>6</b><strong><x-run>対策の運用</x-run></strong><span><x-run>異常を把握し、事故に対応する</x-run></span></div><div><b>7</b><strong><x-run>委託・クラウド利用</x-run></strong><span><x-run>委託先が扱う情報を確認する</x-run></span></div><div><b>8</b><strong><x-run>評価・見直し</x-run></strong><span><x-run>対策の効果を点検し、改善する</x-run></span></div></div>
+<p><x-run>※ 各項目の右側は取組例です。施行時に既にある情報システム等や実施中の業務委託には、⑤・⑦について経過措置があります。</x-run></p>
+<div class="source"><x-run>出典　地方自治法第244条の5第2項、地方自治法施行規則第16条の3第1項、令和8年総務省令第80号附則</x-run></div>
+<div class="msg"><svg class="i"><use href="#users"></use></svg><x-run>今日の研修も「人的な対策」の一つです。ここから、日々の業務での行動を見ていきます。</x-run></div>
+</section>
+<section id="s5" class="slide dark">
+    <div class="head"><div class="bignum">07</div><div><span class="tag"><x-run>研修本編　／　本日のポイント</x-run></span><h2><x-run>職員が守る３つのこと</x-run></h2></div></div>
+    <div class="grid3">
+      <div class="pt"><div class="n">1</div><div class="ic"><svg class="i"><use href="#db"></use></svg></div>
+        <h3><x-run>決められたツールを使い</x-run><br><x-run>情報を持ちすぎない</x-run></h3><p><x-run>使っているサービスと</x-run><br><x-run>保存している情報を確認する</x-run></p></div>
+      <div class="pt"><div class="n">2</div><div class="ic"><svg class="i"><use href="#key"></use></svg></div>
+        <h3><x-run>ID・パスワードを</x-run><br><x-run>正しく管理する</x-run></h3><p><x-run>IDを貸さず、権限を見直す</x-run><br><x-run>多要素認証を使う</x-run></p></div>
+      <div class="pt"><div class="n">3</div><div class="ic"><svg class="i"><use href="#file"></use></svg></div>
+        <h3><x-run>身近な事故を</x-run><br><x-run>防ぐ</x-run></h3><p><x-run>PDFの黒塗り漏れ</x-run><br><x-run>古いURLの放置に注意</x-run></p></div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section id="s6" class="slide">
+    <div class="head"><div class="bignum">08</div><div><span class="tag"><x-run>ポイント 1</x-run></span><h2><x-run>決められたツールだけを使う</x-run></h2></div></div>
+    <div class="grid2">
+      <div class="card ng">
+        <h3><span class="badge ng"><svg class="i"><use href="#x"></use></svg></span><x-run>やってはいけない</x-run></h3>
+        <ul>
+          <li><x-run>無断で無料クラウドやAIツールを業務利用する(シャドーIT)</x-run></li>
+          <li><x-run>私物のPC・スマホ・USBで業務データを扱う</x-run></li>
+        </ul>
+      </div>
+      <div class="card ok">
+        <h3><span class="badge ok"><svg class="i"><use href="#check"></use></svg></span><x-run>やること</x-run></h3>
+        <ul>
+          <li><x-run>所属する自治体が認めたツールを使う</x-run></li>
+          <li><x-run>新しいツールは、まず上司に相談する</x-run></li><li><x-run>システムの導入を検討する段階で、情報システム担当に相談する</x-run></li>
+        </ul>
+      </div>
+    </div>
+    <div class="msg"><svg class="i"><use href="#alert"></use></svg><x-run>便利そうでも、勝手に使わない</x-run></div>
+  </section><section class="slide extra" id="procurement">
+<div class="head"><div class="bignum">09</div><div><span class="tag"><x-run>ポイント 1　／　システムの調達</x-run></span><h2><x-run>新規システムの導入、いつ相談しますか？</x-run></h2></div></div>
+<div class="steps6">
+<div><span>01</span><b><x-run>AI脆弱性診断の対象</x-run></b><p><x-run>インターネットに公開され、個人情報を処理するウェブシステム等が対象です。委託先が提供するものも含みます。</x-run></p></div>
+<div><span>02</span><b><x-run>求められる診断</x-run></b><p><x-run>AIを活用したソースコード診断とフロンティアAIテスト</x-run><br><x-run>（高性能AIを活用したペネトレーションテスト）を行います。</x-run></p></div>
+<div><span>03</span><b><x-run>調達前の確認</x-run></b><p><x-run>上記の診断を受け、見つかった問題を修正したもの、または</x-run><br><x-run>開発段階でAIによる診断・修正を行ったものかを確認します。</x-run></p></div>
+</div>
+<div class="scope-note"><x-run>※ 対象や調達条件は、最新の通知と所属する自治体の調達手順で確認してください。</x-run></div>
+<div class="source"><x-run>出典　総務省通知（令和8年11月6日付け総行サ第94号）1（3）・（5）、注2　</x-run><a href="https://www.mhlw.go.jp/content/001767068.pdf#page=3" target="_blank" rel="noopener noreferrer" style="color:inherit"><x-run>関連資料　サイバーセキュリティ緊急対策パッケージ</x-run></a></div>
+<div class="msg"><svg class="i" aria-hidden="true"><use href="#users"></use></svg><x-run>予算要求・仕様書作成の前に、情報システム担当に相談してください。</x-run></div></section><section class="slide extra"><div class="head"><div class="bignum">10</div><div><span class="tag"><x-run>ポイント 1　／　システムの棚卸し　　例：住民向け講座の申込み</x-run></span><h2><x-run style="font-size: 51px;">自分の部署で使っているシステムを把握していますか？</x-run></h2></div></div><div class="trio"><div><div class="top"><svg class="i" aria-hidden="true"><use href="#globe"></use></svg><b><x-run>何を使う？</x-run></b></div><p><x-run>日々の業務で使うシステムやクラウドサービスをシステム管理台帳と照合します。</x-run></p><small><x-run>住民が申込みに使う電子申請サービスは、システム管理台帳に載っていますか？</x-run></small></div><div><div class="top"><svg class="i" aria-hidden="true"><use href="#db"></use></svg><b><x-run>何がどこにある？</x-run></b></div><p><x-run>入力した個人情報と、そのデータを取り出して保存した場所を確認します。</x-run></p><small><x-run>申込者の氏名や電話番号は、クラウド上とダウンロードしたExcelの両方に残っていませんか？</x-run></small></div><div><div class="top"><svg class="i" aria-hidden="true"><use href="#users"></use></svg><b><x-run>誰が使える？</x-run></b></div><p><x-run>委託先も含め、誰が閲覧・変更できるかを確認します。</x-run></p><small><x-run>委託先が変わった後も、以前の委託事業者が参加者名簿を閲覧できる状態になっていませんか？</x-run></small></div></div><div class="msg"><svg class="i" aria-hidden="true"><use href="#file"></use></svg><x-run>台帳にないサービスや変更点を見つけたら、部署内で共有し、台帳の管理担当者に伝えます。</x-run></div></section><section class="slide extra"><div class="head"><div class="bignum">11</div><div><span class="tag"><x-run>ポイント 1　／　脆弱性への対応</x-run></span><h2><x-run>「影響を調べてください」と連絡が来たら</x-run></h2></div></div><div class="steps6"><div><span>01</span><b><x-run>使っている人</x-run></b><p><x-run>自分が使っているサービスを部署内で共有します。台帳に載っていないものや、判断に迷うものも伝えます。</x-run></p></div><div><span>02</span><b><x-run>システム担当者</x-run></b><p><x-run>台帳で対象と連絡先を確認し、委託先に影響の有無と対応予定を問い合わせます。回答待ちのものも記録します。</x-run></p></div><div><span>03</span><b><x-run>上司と担当者</x-run></b><p><x-run>誰が、いつまでに対応するかを決めます。作業後は完了を確認し、照会元に結果を伝えます。</x-run></p></div></div><div class="msg"><svg class="i" aria-hidden="true"><use href="#cpu"></use></svg><x-run>PHPの実行環境のように、普段は名前を意識しないソフトウェアが使われていることもあります。</x-run></div></section>
+
+  <!-- 07 -->
+  <section id="s7" class="slide">
+    <div class="head"><div class="bignum">12</div><div><span class="tag"><x-run>ポイント 1</x-run></span><h2><x-run>個人情報を持ちすぎない</x-run></h2></div></div>
+    <div class="quote"><span><x-run>持っていないデータは、漏れない。</x-run></span></div>
+    <div class="ck"><svg class="i"><use href="#db"></use></svg><x-run>「昔からそうだから」と不要な情報を集めて保存していないか</x-run></div>
+    <div class="ck"><svg class="i"><use href="#trash"></use></svg><x-run>使い終わったファイルや紙は、保存期間を確認し、廃棄の手順を守っているか</x-run></div>
+    <div class="ck warn"><svg class="i"><use href="#x"></use></svg><x-run>住民情報の入力が認められていない翻訳サービスや生成AIには入力しない</x-run></div>
+  </section>
+
+  <!-- 08 -->
+  <section id="s8" class="slide">
+    <div class="head"><div class="bignum">13</div><div><span class="tag"><x-run>ポイント 2</x-run></span><h2><x-run>アカウント(ID)の正しい使い方</x-run></h2></div></div>
+    <div class="grid2">
+      <div class="card ng">
+        <h3><span class="badge ng"><svg class="i"><use href="#x"></use></svg></span><x-run>やってはいけない</x-run></h3>
+        <ul>
+          <li><x-run>ID・パスワードを貸す、共有する</x-run></li>
+          <li><x-run>他の人のIDでログインする</x-run></li>
+        </ul>
+      </div>
+      <div class="card ok">
+        <h3><span class="badge ok"><svg class="i"><use href="#check"></use></svg></span><x-run>やること</x-run></h3>
+        <ul>
+          <li><x-run>異動・退職・委託終了時は、不要になるIDや権限を管理担当者に伝える</x-run></li>
+          <li><x-run>使われていないID・テスト用IDに気づいたら上司やIDの管理担当者へ報告</x-run></li>
+        </ul>
+      </div>
+    </div>
+    <div class="msg"><svg class="i"><use href="#user"></use></svg><x-run>放置されたIDは、侵入の「入口」になりやすい</x-run></div>
+  </section><section class="slide extra"><div class="head"><div class="bignum">14</div><div><span class="tag"><x-run>ポイント 2　／　異動・退職・委託終了</x-run></span><h2><x-run>担当が変わったら、アクセス権も見直す</x-run></h2></div></div><div class="steps6"><div><span>01</span><b><x-run>事前に洗い出す</x-run></b><p><x-run>本人と上司で、利用中のシステムや共有フォルダを確認します。委託先のIDも、契約の終了日とあわせて確認します。</x-run></p></div><div><span>02</span><b><x-run>当日に変更する</x-run></b><p><x-run>管理担当者は、異動日に以前の担当業務の権限を外します。退職・委託終了日には、不要になるIDを停止・削除します。</x-run></p></div><div><span>03</span><b><x-run>変更を確認する</x-run></b><p><x-run>権限の一覧と現在の担当者を照合します。前任者の権限や、構築時に作ったテスト用IDも見落とさないようにします。</x-run></p></div></div><div class="msg"><svg class="i" aria-hidden="true"><use href="#user"></use></svg><x-run>異動後も前の部署の共有フォルダが見えたら、それ以上開かず、上司と管理担当者に報告します。</x-run></div></section>
+
+  <!-- 09 -->
+  <section id="s9" class="slide">
+    <div class="head"><div class="bignum">15</div><div><span class="tag"><x-run>ポイント 2</x-run></span><h2><x-run>多要素認証とパスワード管理</x-run></h2></div></div>
+    <div class="mfa">
+      <div class="f"><svg class="i"><use href="#key"></use></svg><x-run>パスワード</x-run></div>
+      <div class="plus">+</div>
+      <div class="f"><svg class="i"><use href="#fingerprint"></use></svg><x-run>指紋認証</x-run></div>
+      <div class="plus">=</div>
+      <div class="f res"><svg class="i"><use href="#shield"></use></svg><x-run>多要素認証</x-run></div>
+    </div>
+    <div class="grid2">
+      <div class="card ok"><h3><x-run>実践すること</x-run></h3><ul>
+        <li><x-run>組織の手順に従い、多要素認証を使う</x-run></li>
+        <li><x-run>長く、推測されにくいパスワードにする
+</x-run></li>
+      </ul></div>
+      <div class="card ng"><h3><x-run>やってはいけないこと</x-run></h3><ul>
+        <li><x-run>パスワードの使い回し</x-run></li>
+        <li><x-run>付箋に書いて貼る・人に見える場所に置く</x-run></li>
+      </ul></div>
+    </div>
+  </section><section class="slide extra"><div class="head"><div class="bignum">16</div><div><span class="tag"><x-run>ポイント 2　／　管理者IDの保護</x-run></span><h2><x-run>管理者IDでは、何ができるのか？</x-run></h2></div></div><div class="grid2 pairs"><div class="card "><h3><svg class="i" aria-hidden="true"><use href="#users"></use></svg><x-run>一般の利用者が気をつけること</x-run></h3><ul><li><x-run>利用者の追加や権限の変更ができるIDもあります。日常業務では自分の業務用IDを使います。</x-run></li><li><x-run>必要のない管理機能が見えたら、操作せず、管理担当者に伝えます。</x-run></li></ul></div><div class="card ok"><h3><svg class="i" aria-hidden="true"><use href="#lock"></use></svg><x-run>管理担当者が確認すること</x-run></h3><ul><li><x-run>管理者IDは特に優先して多要素認証を有効にする。</x-run></li><li><x-run>管理画面に接続できる端末や場所を制限する。</x-run></li><li><x-run>ログインに連続して失敗したときの試行回数を制限する。</x-run></li></ul></div></div><div class="msg"><svg class="i" aria-hidden="true"><use href="#shield"></use></svg><x-run>委託しているシステムでも、管理者IDの保護について委託先に確認しましょう。</x-run></div><div class="source"><x-run>参考　IPA「中小企業の情報セキュリティ対策ガイドライン 第4.0版」</x-run></div></section>
+
+  <!-- 10 -->
+  <section id="s10" class="slide">
+    <div class="head"><div class="bignum">17</div><div><span class="tag"><x-run>ポイント 3</x-run></span><h2><x-run>PDFの黒塗り漏れ</x-run></h2></div></div>
+    <div class="pdfdemo">
+<div class="paper"><h3><x-run>① 図形で黒塗りしたPDF</x-run></h3><x-run>氏名</x-run><span class="bar"><x-run>見本　太郎</x-run></span><br><x-run>住所</x-run><span class="bar"><x-run>○○町1-2-3</x-run></span></div>
+<div class="act"><div class="route"><svg class="i" aria-hidden="true"><use href="#file"></use></svg></div><button id="demo" aria-controls="copy" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#copy"></use></svg><span>② コピーして貼り付ける</span></button></div>
+<div class="paper" id="copy" aria-live="polite"><h3><x-run>③ 貼り付けた結果</x-run></h3><div class="before"><x-run>黒塗りした部分は</x-run><br><x-run>どうなるでしょうか？</x-run></div><div class="after"><x-run>氏名</x-run><span class="leak"><x-run>見本　太郎</x-run></span><br><x-run>住所</x-run><span class="leak"><x-run>○○町1-2-3</x-run></span></div></div></div>
+<div class="rule">
+<div><b><x-run>印刷してスキャンする場合</x-run></b><br><x-run>黒塗りした箇所が読めないことを紙で確認し、スキャンしたPDFも点検する</x-run></div>
+<div><b><x-run>コピーして確認</x-run></b><br><x-run>公開用PDFを開き直し、全選択して貼り付け、隠した文字が残っていないか確認する</x-run></div>
+<div><b><x-run>墨消し機能を使う場合</x-run></b><br><x-run>対象を指定し、墨消しを適用してデータごと削除する。非表示の情報も確認する</x-run></div></div>
+<p class="sub"><x-run>※ 画像内の個人情報はコピーで確認できないため、目視での確認も必要です。</x-run></p>
+<p class="sub"><x-run>※ 公開前に、PDF内の検索結果や文書のプロパティに個人情報が残っていないか確認してください。</x-run></p></section>
+
+  <!-- 11 -->
+  <section id="s11" class="slide">
+    <div class="head"><div class="bignum">18</div><div><span class="tag"><x-run>ポイント 3</x-run></span><h2><x-run>古いWebサイトのURLを放置すると？</x-run></h2></div></div>
+    <div class="flow">
+      <div class="step"><svg class="i"><use href="#globe"></use></svg><div class="s"><x-run>STEP 1</x-run></div><p><x-run>イベント・特設サイトのドメインを放置</x-run></p></div>
+      <div class="ar">▶</div>
+      <div class="step"><svg class="i"><use href="#user"></use></svg><div class="s"><x-run>STEP 2</x-run></div><p><x-run>契約終了後、第三者が取得</x-run></p></div>
+      <div class="ar">▶</div>
+      <div class="step"><svg class="i"><use href="#alert"></use></svg><div class="s"><x-run>STEP 3</x-run></div><p><x-run>同じURLから不適切なサイトへ誘導</x-run></p></div>
+    </div>
+    <div class="rule">
+      <div><b><x-run>公式サイトを使う</x-run></b><br><x-run>まずは自治体の公式サイト内での掲載を検討し、別のドメインが必要な場合は事前に相談する。</x-run></div>
+      <div><b><x-run>見つけたら報告</x-run></b><br><x-run>管理者が分からない過去の特設サイトを見つけたら、上司に報告する。</x-run></div>
+      <div><b><x-run>委託先と確認する</x-run></b><br><x-run>委託前に、ドメインの登録名義、更新担当者、契約終了後の扱いを決めておく。</x-run></div>
+    </div>
+    <p class="sub"><x-run>※ ドメインの取得や更新は、所属する自治体のルールに従ってください。</x-run></p>
+  </section><section class="slide extra"><div class="head"><div class="bignum">19</div><div><span class="tag"><x-run>ポイント 3　／　取得済みの独自ドメイン</x-run></span><h2><x-run>サイトを閉鎖した後も、ドメインの管理を忘れずに</x-run></h2></div></div><div class="trio"><div><div class="top"><svg class="i" aria-hidden="true"><use href="#globe"></use></svg><b><x-run>過去の案内を探す</x-run></b></div><p><x-run>配布済みのチラシや広報紙、他のサイトにあるリンクから、今もアクセスする人がいます。</x-run></p><small><x-run>確認するもの　URL・QRコード</x-run></small></div><div><div class="top"><svg class="i" aria-hidden="true"><use href="#file"></use></svg><b><x-run>契約を確認する</x-run></b></div><p><x-run>取得済みのドメインを誰が管理し、いつ更新するのかを確認します。委託先が取得したものも含みます。</x-run></p><small><x-run>確認するもの　契約者・更新期限</x-run></small></div><div><div class="top"><svg class="i" aria-hidden="true"><use href="#users"></use></svg><b><x-run>引き継ぐ</x-run></b></div><p><x-run>イベントの終了や担当者の異動に合わせて、更新手続きと連絡先を後任に引き継ぎます。</x-run></p><small><x-run>確認するもの　次の更新担当者</x-run></small></div></div><div class="msg"><svg class="i" aria-hidden="true"><use href="#clock"></use></svg><x-run>契約を自己判断で終了せず、更新期限が来る前に上司とドメイン管理担当者へ相談します。</x-run></div><div class="source"><x-run>参考　JPRS「ドメイン名の廃止に関する注意」　https://jprs.jp/registration/suspended/</x-run></div></section><section class="slide extra"><div class="head"><div class="bignum">20</div><div><span class="tag"><x-run>自己点検　／　自分の担当業務を振り返る</x-run></span><h2><x-run>自分の部署で、確認できていることは？</x-run></h2></div></div><div class="audit"><div class="topic"><i>01</i><span><b><x-run>システム台帳</x-run></b><x-run>無料サービスや委託業務のシステムも含め、台帳と実際の利用状況が一致している。</x-run></span></div><div class="topic"><i>02</i><span><b><x-run>個人情報</x-run></b><x-run>必要な情報だけを集め、作業用のコピーを放置していない。</x-run></span></div><div class="topic"><i>03</i><span><b><x-run>生成AI・翻訳</x-run></b><x-run>生成AIや翻訳サービスで、入力してよい情報の範囲を守っている。</x-run></span></div><div class="topic"><i>04</i><span><b><x-run>IDと権限</x-run></b><x-run>異動・退職・委託終了後に、不要な権限が残っていない。</x-run></span></div><div class="topic"><i>05</i><span><b><x-run>公開用PDF</x-run></b><x-run>公開するファイルを開き直し、目視とコピーで確認している。</x-run></span></div><div class="topic"><i>06</i><span><b><x-run>独自ドメイン</x-run></b><x-run>過去の特設サイトの管理者とドメインの更新期限を把握している。</x-run></span></div></div><div class="msg"><svg class="i" aria-hidden="true"><use href="#users"></use></svg><x-run>分からない項目があれば、部署内で確認してください。</x-run></div></section>
+
+  <!-- 12 -->
+  <section id="s12" class="slide dark">
+<div class="head"><div class="bignum">21</div><div><span class="tag"><x-run>まとめ　／　事故に気づいたときの初動</x-run></span><h2><x-run>「おかしい」と思ったら、すぐに報告</x-run></h2></div></div>
+<div class="lastgrid">
+<div><h3><x-run>こんなときは迷わず報告</x-run></h3><p><svg class="i" aria-hidden="true"><use href="#mail"></use></svg><x-run>不審なメールのリンクを開いてしまった</x-run></p><p><svg class="i" aria-hidden="true"><use href="#users"></use></svg><x-run>個人情報を含むメールを誤送信した</x-run></p><p><svg class="i" aria-hidden="true"><use href="#key"></use></svg><x-run>身に覚えのないログイン通知が届いた</x-run></p><p><svg class="i" aria-hidden="true"><use href="#cpu"></use></svg><x-run>パソコンやシステムの動きが普段と違う</x-run></p><p><svg class="i" aria-hidden="true"><use href="#file"></use></svg><x-run>公開した資料に個人情報が含まれていた</x-run></p></div>
+<div><h3><x-run>報告するときに伝えること</x-run></h3>
+<p><b>1</b><x-run>いつ</x-run></p><p><b>2</b><x-run>何が起きたか</x-run></p><p><b>3</b><x-run>どのような操作をしたか</x-run></p>
+<small><x-run>分かっている範囲で、まず一報を。</x-run></small></div></div>
+<p class="lastline"><x-run>事故を防ぐことと同じくらい、早く報告して被害を小さく抑えることも大切です。</x-run></p>
+<div class="call"><svg class="i" aria-hidden="true"><use href="#bell"></use></svg><x-run>迷ったら、すぐに上司と組織の情報セキュリティ窓口へ報告してください。</x-run></div>
+</section>
+
+  <div class="bottombar">
+    <span class="hint">← →　ページ移動　　 Home　表紙　　 End　まとめ　　 F　全画面</span>
+    <div class="nav"><button id="toc">目次</button><button id="prev" disabled="">← 前へ</button><button id="next">次へ →</button></div>
+  </div>
+  <div class="progress" id="progress" style="width: 5%;"></div>
+</div>
+
+<dialog id="list"><form method="dialog"><h3>研修の目次</h3><button>閉じる ×</button></form><div></div></dialog><div id="studio" data-author="" hidden="">
+<div class="tools">
+<strong>編集</strong><button id="undo13" title="Ctrl + Z">元に戻す</button><button id="redo13" title="Ctrl + Y">やり直す</button>
+<div class="fonts"><button id="less13" aria-label="文字を小さく">−</button><button id="size13" title="標準サイズに戻す">文字</button><button id="more13" aria-label="文字を大きく">＋</button></div>
+<button id="compare13">変更前</button><button id="preview13">プレビュー</button>
+<button id="overwrite14" title="Ctrl＋S　初回は保存先を選択">上書き保存</button><button id="save13" title="Ctrl＋Shift＋S">名前を付けて保存</button><button id="backup14" title="再編集できるHTMLをダウンロード">コピーを取得</button><button id="publish13">配布用を出力</button><button id="help13">使い方</button><button id="leave13">終了</button>
+</div>
+<div class="notice"><span id="dest14">初回は上書き先を選択</span><span id="mode13"></span><span id="warn13" role="status"></span><span id="dirty13"></span></div></div>
+<dialog id="instructions" data-author=""><form method="dialog"><h3>編集の使い方</h3><button>閉じる ×</button></form>
+<p>文章をクリックして入力します。Enterで改行、Escで文章の編集を終えます。文字入力中は E や矢印キーもそのまま使えます。</p>
+<p>「−」「＋」で選んだ文章の文字サイズを変更します。中央の数値で元の大きさに戻せます。サイズはスライド上の値です。</p>
+<p>「変更前」はファイルを開いたときの内容、「プレビュー」は変更後の見た目です。元に戻す・やり直す操作はページをまたいで使えます。</p>
+<p>「上書き保存」（Ctrl＋S）は初回に保存先を選びます。元のファイルを更新するには、同じフォルダーの同じファイルを選択してください。次からは表示中の上書き先に保存します。再読み込みや開き直し後は再度選択が必要です。</p>
+<p>「名前を付けて保存」（Ctrl＋Shift＋S）は毎回保存先を選び、保存が成功するとそのファイルが次回の上書き先になります。</p>
+<p>「コピーを取得」は再編集用、「配布用を出力」は編集機能を外したHTMLのダウンロードです。どちらも上書き先を切り替えません。保存先に反映していない変更がある間は未保存と表示します。</p>
+<p>編集画面を閉じても変更は残りますが、再読み込みすると失われます。警告は表示崩れの目安です。印刷時もプレビューで確認してください。</p></dialog>
+<script>
+  const stage = document.getElementById("stage");
+  const slides = document.querySelectorAll(".slide");
+  const counter = document.getElementById("counter");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const progress = document.getElementById("progress");
+  let current = 0;
+
+  const dialog=document.querySelector('#list'), demo=document.querySelector('#demo'),pdf=document.querySelector('.pdfdemo');
+  function reveal(on){
+    pdf.classList.toggle('show',on);
+    demo.setAttribute('aria-expanded', String(on));
+    demo.querySelector('span').textContent=on?'元に戻す':'② コピーして貼り付ける';
+  }
+  demo.onclick=()=>reveal(!pdf.classList.contains('show'));
+  document.querySelector('#toc').onclick=()=>dialog.showModal();
+  function buildList(){dialog.querySelector('div').replaceChildren();slides.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.textContent=String(i+1).padStart(2,'0')+'　'+(i?s.querySelector('h2').textContent:'表紙');
+    b.onclick=()=>{dialog.close();show(i)};
+    dialog.querySelector('div').append(b)
+  });
+  }
+  buildList();
+  function fit() {
+    const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    stage.style.transform = "translate(-50%,-50%) scale(" + s + ")";
+  }
+
+  function show(index) {
+    if(slides[index]!==demo.closest("section")) reveal(false);
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((s, i) => s.classList.toggle("active", i === current));
+    counter.textContent = (current + 1) + " / " + slides.length;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    progress.style.width = ((current + 1) / slides.length * 100) + "%";
+    stage.classList.toggle("darkmode", slides[current].classList.contains("dark"));
+  }
+
+  prevBtn.addEventListener("click", () => show(current - 1));
+  nextBtn.addEventListener("click", () => show(current + 1));
+  document.addEventListener("keydown", (e) => {
+    if(document.querySelector("dialog[open]")||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key===" " && ["BUTTON","INPUT"].includes(e.target.tagName))return;
+    switch (e.key) {
+      case "ArrowRight": case "PageDown": case " ": show(current + 1); e.preventDefault(); break;
+      case "ArrowLeft": case "PageUp": show(current - 1); e.preventDefault(); break;
+      case "Home": show(0); e.preventDefault(); break;
+      case "End": show(slides.length - 1); e.preventDefault(); break;
+      case "f": case "F":
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+        break;
+    }
+  });
+  window.addEventListener("resize", fit);
+  fit();
+  show(0);
+</script>
+<script>
+window.addEventListener('beforeprint',()=>{
+ const mark=document.querySelector('.topbar .shieldmark');
+ const name=document.querySelector('.topbar b').textContent;
+ document.querySelectorAll('section.slide').forEach(slide=>{
+ if(slide.querySelector('.printbrand'))return;
+ const brand=document.createElement('div');
+ brand.className='printbrand';
+ brand.append(mark.cloneNode(true),name);
+ slide.append(brand);
+ });
+});
+window.addEventListener('afterprint',()=>document.querySelectorAll('.printbrand').forEach(el=>el.remove()));
+</script><script data-author="">(()=>{
+const get=id=>document.getElementById(id),bar=get('studio'),all=[...stage.querySelectorAll('x-run')];
+const clean=document.documentElement.cloneNode(true);
+clean.querySelector('#list div').replaceChildren();
+clean.querySelector('#stage').removeAttribute('style');
+const slots=Array.from(clean.querySelectorAll('x-run'));
+const originals=all.map(el=>[el.textContent,el.style.fontSize]);
+const read=el=>[el.textContent,el.style.fontSize];
+function write(el,pair){
+ el.textContent=pair[0];el.style.fontSize=pair[1];if(!pair[1])el.removeAttribute('style')
+}
+const past=[],future=[];
+let mode='off',pick=null,after=null,latest=JSON.stringify(originals),timer,flash='';
+const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+const stored=originals.map(a=>a.slice());
+const active=()=>mode==='edit';
+const changed=()=>JSON.stringify(mode==='before'?after:all.map(read))!==latest;
+function report(t){flash=t;clearTimeout(timer);timer=setTimeout(()=>{flash='';status()},3800);status()}
+function remember(el){
+ const i=all.indexOf(el); if(i<0)return;
+ const was=stored[i],now=read(el);
+ if(same(was,now))return;
+ past.push({i,was,now});if(past.length>250)past.shift();
+ stored[i]=now;future.length=0;flash='';
+}
+function finish(){
+ const el=document.activeElement;
+ if(el?.matches('x-run'))el.blur();
+ if(pick)remember(pick);
+}
+function bad(s){
+ const lim=s.getBoundingClientRect(),factor=lim.width/1600;
+ if(!factor)return false;
+ const blocks=Array.from(s.children).map(el=>el.getBoundingClientRect()).filter(r=>r.height>0).sort((a,b)=>a.top-b.top);
+ if(blocks.some((r,i)=>r.bottom>lim.top+814*factor||(i&&r.top<blocks[i-1].bottom-1))||s.scrollWidth>1601)return true;
+ for(const x of s.querySelectorAll('x-run')){
+  const r=x.getBoundingClientRect();if(!r.width)continue;
+  if(r.right>lim.right-8*factor||r.left<lim.left||r.bottom>lim.top+815*factor)return true;
+  const box=x.closest('.card,.pt,.stat,.paper,.trio>div,.rule>div,.step,.lawcols>div,.reglist>div,.audit .topic,.lastgrid>div,.msg,.call,.definition,.meaning,.txt');
+  if(box){const b=box.getBoundingClientRect();if(r.right>b.right+2||r.bottom>b.bottom+3)return true}
+ }
+ return false;
+}
+function status(){
+ if(mode==='off')return;
+ const editing=active(),visible=pick&&(slides[current].contains(pick)||pick.closest('.topbar'));
+ get('mode13').textContent=mode==='before'?'変更前 ｜ 開いた時点の内容':mode==='preview'?'変更後 ｜ 表示を確認中':visible?'文字入力後は Esc で確定　／　数値を押すと標準サイズ':'点線の文章をクリックして編集　／　E で終了';
+ get('warn13').textContent=bad(slides[current])?'⚠ 本文の重なり・はみ出しを確認してください':flash;
+ get('dirty13').textContent=changed()?'未保存の変更あり':'';
+ for(const id of ['less13','size13','more13'])get(id).disabled=!editing||!visible;
+ get('size13').textContent=editing&&visible?Math.round(parseFloat(getComputedStyle(pick).fontSize))+' px':'文字';
+ get('undo13').disabled=!editing||(!past.length&&!(pick&&!same(stored[all.indexOf(pick)],read(pick))));
+ get('redo13').disabled=!editing||!future.length;
+ for(const id of ['overwrite14','save13','backup14','publish13'])get(id).disabled=busy||mode==='before';
+ get('compare13').classList.toggle('sel',mode==='before');
+ get('preview13').classList.toggle('sel',mode==='preview');
+ get('compare13').textContent=mode==='before'?'編集に戻る':'変更前';
+ get('preview13').textContent=mode==='preview'?'編集に戻る':'プレビュー';
+}
+function layout(){
+ if(mode==='off'){stage.style.top='';fit();return}
+ const h=bar.offsetHeight;
+ stage.style.top=(innerHeight+h)/2+'px';
+ stage.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1600,Math.max(1,innerHeight-h)/900)+')'
+}
+function titles(){
+ dialog.querySelectorAll('div button').forEach((b,i)=>b.textContent=String(i+1).padStart(2,'0')+'　'+(i?slides[i].querySelector('h2').textContent:'表紙'));
+}
+function choose(el){
+ if(pick)pick.classList.remove('picked');
+ pick=el;if(pick)pick.classList.add('picked')
+}
+function setMode(next){
+ finish();choose(null);flash='';
+ if(mode==='before'){all.forEach((el,i)=>write(el,after[i]));after=null}
+ if(next==='before'){after=all.map(read);all.forEach((el,i)=>write(el,originals[i]))}
+ mode=next;bar.hidden=next==='off'; document.body.classList.toggle('writing',active());
+ all.forEach(el=>{
+  if(active()&&!el.closest('.pdfdemo')){el.setAttribute('contenteditable','plaintext-only');el.spellcheck=false}
+  else el.removeAttribute('contenteditable')
+ });
+ titles();layout();status()
+}
+function historyStep(back){
+ finish();
+ const from=back?past:future,to=back?future:past,item=from.pop();
+ if(!item)return;
+ const el=all[item.i],v=back?item.was:item.now;
+ const i=Array.from(slides).indexOf(el.closest('section'));
+ if(i!==-1&&i!==current)show(i);
+ write(el,v);stored[item.i]=v;to.push(item);choose(el);titles();status()
+}
+function size(delta){
+ finish();if(!pick)return;
+ const px=parseFloat(getComputedStyle(pick).fontSize);
+ pick.style.fontSize=delta?Math.max(12,Math.min(110,Math.round(px)+delta))+'px':'';
+ remember(pick);status()
+}
+let destination=null,lastData=null,busy=false;
+async function download(publicCopy,action='overwrite'){
+ if(busy||mode==='before')return;
+ finish();
+ const badPages=[];
+ for(const [i,s] of slides.entries()){
+  s.style.cssText='display:block;animation:none;visibility:hidden';
+  if(bad(s))badPages.push(i+1);
+  s.removeAttribute('style')
+ }
+ if(badPages.length&&!confirm('表示が重なる可能性があります（'+badPages.join('、')+'ページ）。このまま保存しますか？'))return;
+ const empty=all.some(el=>!el.textContent.trim());
+ if(empty&&!confirm('空白の文章があります。このまま保存しますか？'))return;
+ all.forEach((el,i)=>write(slots[i],read(el)));
+ const out=clean.cloneNode(true);
+ if(publicCopy)out.querySelectorAll('[data-author]').forEach(n=>n.remove());
+ const data='<!DOCTYPE html>\n'+out.outerHTML;
+ const snapshot=JSON.stringify(all.map(read));
+ const blob=new Blob([data],{type:'text/html;charset=utf-8'});
+ if(publicCopy||action==='download'){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=publicCopy?'R8_security_common_v1_view.html':'R8_security_common_v1_edit.html';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  report(publicCopy?'配布用のダウンロードを開始しました':'編集用のコピーをダウンロードしました。上書き先は変わりません');
+  return
+ }
+ if(typeof window.showSaveFilePicker!=='function'){
+  alert('この環境では直接保存が使えません。「コピーを取得」で再編集可能なHTMLをダウンロードできます。');return
+ }
+ busy=true;status();
+ let stream=null;
+ try{
+  const existing=action==='overwrite'&&destination;
+  let h=existing;
+  if(!h){
+   let suggestedName='R8_security_common_v1_edit.html';
+   if(action==='overwrite'&&location.protocol==='file:'){
+    try{suggestedName=decodeURIComponent(location.pathname.split('/').pop())||suggestedName}catch{}
+   }
+   h=await window.showSaveFilePicker({suggestedName,types:[{description:'編集用HTML',accept:{'text/html':['.html','.htm']}}],excludeAcceptAllOption:true});
+  }
+  if(!/\.html?$/i.test(h.name)){alert('保存名の末尾を .html にしてください。');return}
+  const currentFile=await h.getFile();
+  if(existing&&await currentFile.text()!==lastData){
+   alert('保存先の内容が前回の保存後に変わったため、上書きを中止しました。「名前を付けて保存」で別のファイルに保存してください。');return
+  }
+  if(!existing&&currentFile.size&&!confirm('「'+h.name+'」を編集用HTMLで上書きします。保存先のフォルダーとファイル名は正しいですか？'))return;
+  stream=await h.createWritable();
+  await stream.write(blob);
+  await stream.close();stream=null;
+  destination=h;lastData=data;latest=snapshot;
+  get('dest14').textContent='上書き先　'+h.name;
+  report('保存しました');
+ }catch(err){
+  if(stream)try{await stream.abort()}catch{}
+  if(err.name==='AbortError'&&!stream)report('保存をキャンセルしました');
+  else alert('保存を完了できませんでした。書き込み権限やファイルの使用状況を確認し、別名で保存するか「コピーを取得」を使ってください。');
+ }finally{busy=false;status()}
+}
+stage.addEventListener('focusin',e=>{
+ if(!active()||!e.target.matches('x-run'))return;
+ choose(e.target);status()
+});
+stage.addEventListener('focusout',e=>{
+ if(!active()||!e.target.matches('x-run'))return;
+ const el=e.target;
+ if(el.childElementCount)el.textContent=el.innerText.replace(/\n$/,'');
+ remember(el);titles();status()
+});
+stage.addEventListener('input',e=>{
+ if(!active()||!e.target.matches('x-run'))return;
+ flash='';if(!e.isComposing)status()
+});
+stage.addEventListener('click',e=>{
+ 
+},true);
+stage.addEventListener('drop',e=>{if(active())e.preventDefault()});
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||e.keyCode===229||document.querySelector('dialog[open]'))return;
+ const key=e.key.toLowerCase(),field=e.target.closest('x-run[contenteditable]'),ctrl=e.ctrlKey||e.metaKey;
+ if(active()&&ctrl&&['z','y'].includes(key)){
+  e.stopImmediatePropagation();e.preventDefault();if(!e.repeat)historyStep(key==='z'&&!e.shiftKey);return
+ }
+ if(field){
+  e.stopImmediatePropagation();
+  if(key==='escape'){e.preventDefault();finish();choose(null);status()}
+  if(ctrl&&key==='s'){e.preventDefault();download(false,e.shiftKey?'as':'overwrite')}
+  return
+ }
+ if(mode!=='off'&&ctrl&&key==='s'){e.preventDefault();if(mode!=='before')download(false,e.shiftKey?'as':'overwrite');return}
+ if(e.shiftKey&&(e.ctrlKey||e.metaKey)&&key==='s'&&mode!=='off'){e.preventDefault();download(false,'as');return}
+ if(ctrl||e.altKey)return;
+ if(key==='e'||(mode!=='off'&&key==='escape')){
+  e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)setMode(mode==='off'?'edit':mode==='edit'?'off':'edit')
+ }
+},true);
+get('undo13').onclick=()=>historyStep(true);get('redo13').onclick=()=>historyStep(false);
+get('less13').onclick=()=>size(-1);get('more13').onclick=()=>size(1);get('size13').onclick=()=>size(0);
+get('preview13').onclick=()=>setMode(mode==='preview'?'edit':'preview');
+get('compare13').onclick=()=>setMode(mode==='before'?'edit':'before');
+get('leave13').onclick=()=>setMode('off');
+get('overwrite14').onclick=()=>download(false);get('save13').onclick=()=>download(false,'as');get('backup14').onclick=()=>download(false,'download');get('publish13').onclick=()=>download(true);
+get('help13').onclick=()=>get('instructions').showModal();
+new MutationObserver(()=>{choose(null);requestAnimationFrame(status)}).observe(counter,{childList:true});
+new ResizeObserver(layout).observe(bar);
+window.addEventListener('resize',layout);
+window.addEventListener('beforeunload',e=>{if(busy||changed()){e.preventDefault();e.returnValue=''}});
+})();
+</script></body></html>
