@@ -1,0 +1,30 @@
+# 文書・研修資料・様式ライセンス（CC BY 4.0）
+
+本リポジトリのうち、LGUG-jp および各寄稿者がライセンスを付与する権利を有するオリジナル部分には、対象に応じて以下のライセンスを適用します。
+
+- **プログラム・ソフトウェア**（HTML の構造・スタイル・JavaScript・スクリプト・ツール等の実装部分）：[MIT License](LICENSE)
+- **研修資料・文書・様式**（スライドの本文・解説、チェックリスト、実施要領、各種通知文・報告書・様式、オリジナル図解等）：Creative Commons Attribution 4.0 International（CC BY 4.0）
+
+HTML ファイルなどコードと文書コンテンツが混在するファイルでは、プログラム・実装部分に MIT License、研修資料・文書コンテンツ部分に CC BY 4.0 をそれぞれ適用します。
+
+## 第三者の著作物・引用資料について
+
+第三者の著作物、法令・ガイドライン等の引用部分、外部ライブラリ、ロゴ、商標、スクリーンショット等には、別途明示された条件がある場合を除き、本ライセンスによる権利の付与は行いません。各権利者の利用条件に従ってください。
+
+## Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+The documentation, training materials, checklists, and templates identified above are licensed under the Creative Commons Attribution 4.0 International license:
+
+- Summary (Human-readable): https://creativecommons.org/licenses/by/4.0/
+- Legal Code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## クレジット表示例
+
+再利用時には、CC BY 4.0 に従い、著作者・出典・ライセンスへのリンク・変更の有無を表示してください。
+
+```text
+LGUG-jp「LG-Security-Lab」（https://github.com/LGUG-jp/lg-security-lab）
+CC BY 4.0（改変あり／なし）
+```
