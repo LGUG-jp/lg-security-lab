@@ -35,3 +35,13 @@ R8_security_common_v1_view.html を Edge または Chrome で開きます（ポ�
 印刷時は「背景のグラフィック」を有効にし、「ヘッダーとフッター」をオフにして全21ページを確認してください。
 
 研修の表示にインターネット接続は不要です。外部資料の閲覧には接続が必要です。
+
+■ 配布元・ライセンス
+配布元：LGUG-jp / LG-Security-Lab（Local Government Security Lab）
+https://github.com/LGUG-jp/lg-security-lab
+資料の版：全国自治体共通版 v1.0
+本リポジトリのライセンス方針：権利を有するオリジナル部分のうち、コード・実装はMIT License、研修資料・文書はCC BY 4.0。第三者の著作物や引用資料は除きます。
+ライセンスとクレジット表示の詳細：https://github.com/LGUG-jp/lg-security-lab/blob/main/LICENSE-DOCS
+出典・確認状況：SOURCES.md（リポジトリ内）
+変更履歴：CHANGELOG.md（リポジトリ内）
+出典・権利関係・単体配布時の表示は公開品質レビューで確認を進めています（Issue #2）。

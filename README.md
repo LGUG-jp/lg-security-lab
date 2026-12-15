@@ -4,7 +4,7 @@
 
 研修・自己点検・内部監査・実務支援を通じて、全国の地方公共団体の情報セキュリティ水準の向上を目指します。
 
-> 本プロジェクトは、LGUG（Local Government Users Group）の有志による自主的なプロジェクトです。特定の自治体や行政機関による公式事業ではありません。
+> 本プロジェクトは、LGUG（Local Government Underground）の有志による自主的なプロジェクトです。特定の自治体や行政機関による公式事業ではありません。
 
 ## ポータルサイト（GitHub Pages）
 
@@ -22,6 +22,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common_v1_view.html)（研修投影・閲覧用）
   - [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common_v1.html)（`E` キーで簡易エディターを起動し、自団体向けにカスタマイズ可能）
   - [利用手順（README_JA.txt）](docs/training/general/2026/README_JA.txt)
+  - [出典・確認状況](docs/training/general/2026/SOURCES.md) ／ [変更履歴](docs/training/general/2026/CHANGELOG.md)
 
 ### 今後の対象範囲（準備中）
 
