@@ -25,6 +25,11 @@ The documentation, training materials, checklists, and templates identified abov
 再利用時には、CC BY 4.0 に従い、著作者・出典・ライセンスへのリンク・変更の有無を表示してください。
 
 ```text
-LGUG-jp「LG-Security-Lab」（https://github.com/LGUG-jp/lg-security-lab）
-CC BY 4.0（改変あり／なし）
+LGUG-jp「LG-Security-Lab」 https://github.com/LGUG-jp/lg-security-lab
+原資料　令和8年度 自治体職員向け情報セキュリティ研修 全国自治体共通版 v1.0
+Copyright (c) 2026 LGUG-jp and contributors
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+変更の有無　改変あり（例　報告先を所属団体向けに変更）
 ```
+
+対象資料と変更の有無は実際の利用に合わせ、すでに示されている変更履歴や権利表示を維持してください。上の例は教材本文用です。HTML の実装やアイコンを含む場合は、それぞれの著作権表示・許諾文も保持してください。

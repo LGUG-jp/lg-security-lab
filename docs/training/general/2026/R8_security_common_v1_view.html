@@ -160,6 +160,26 @@ body{font-family:"BIZ UDPGothic","Meiryo","Noto Sans CJK JP",sans-serif}
 .rule div{padding:19px 23px;font-size:25px}.rule b{display:inline-block;margin-bottom:5px}#s10 .sub{margin-top:16px}#s10 .sub+.sub{margin-top:5px}#s10 .pdfdemo{margin:24px 0 28px}.step{padding:22px 17px}.step p{font-size:27px}.flow{margin-bottom:28px}.si{min-height:116px;font-size:27px}.call{background:#ffda85;font-size:30px}.call svg{flex:none}
 dialog{margin:auto;width:min(94vw,1040px);border:none;border-radius:16px;padding:24px;color:var(--ink)}dialog::backdrop{background:#05192acc}form{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:24px}dialog div{display:grid;grid-template-columns:1fr 1fr;gap:10px}dialog div button{text-align:left;font-size:18px;padding:14px;background:#e9f2f7;color:#123a5c}dialog div button:nth-child(-n+6){background:#123a5c;color:white}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#rights{display:none}
+#rightsModal{max-height:88vh;overflow:auto;padding:0}
+#rightsModal form{position:sticky;top:0;background:white;border-bottom:1px solid #cedbe5;padding:16px 24px;margin:0}
+#rightsModal article{padding:20px 24px}
+.credits{line-height:1.55;color:#14344f;overflow-wrap:anywhere}
+.credits h2{font-size:23px;color:#12476a;margin:0 0 8px}
+.credits p{margin:4px 0}
+.credits strong{color:#09655e}
+.credits h3{border-top:3px solid #157872;color:#104465;font-size:18px;margin:16px 0 4px;padding-top:8px}
+.credits pre{font:15px/1.42 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.credits small{display:block;font:14px/1.45 Arial,sans-serif;margin-bottom:8px}
+@media print{
+  #rights{display:block;width:1600px;padding:32px 48px;break-before:page;font-size:19px}
+  #rights h2{font-size:29px}
+  #rights .licenses{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  #rights pre{font:16px/1.21 Arial,sans-serif}
+  #rights h3{font-size:21px}
+  #rightsModal::backdrop{display:none}
+}
 @page{size:1600px 900px;margin:0}
 @media print{html,body,.stage{height:auto;overflow:visible;background:white;position:static;transform:none!important;box-shadow:none}.slide{display:block!important;position:relative;height:900px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.topbar,.bottombar,.progress,.before,dialog{display:none!important}.after{display:block!important}*{animation:none!important}.stage{width:1600px}.act button{color:var(--navy);background:none}#copy h3{color:var(--ng)}}
 #s2 .head{margin-bottom:28px}#s2 .card{padding:22px 27px}#s2 .card:first-child h3{font-size:28px}#s2 .card:last-child li{font-size:28px}#s2 .card:last-child li:before{top:23px}#s2 .source{bottom:215px}
@@ -201,7 +221,7 @@ dialog{margin:auto;width:min(94vw,1040px);border:none;border-radius:16px;padding
 
 #law .head{margin-bottom:32px}#law h2{font-size:51px}
 .lawcols{display:grid;grid-template-columns:540px 78px 1fr;align-items:stretch}
-.lawcols>svg{width:56px;align-self:center;justify-self:center}
+.law-arrow{font:700 54px/1 sans-serif;color:#1260a3;place-self:center}
 .lawcols>div{padding:23px 32px 26px;border-top:7px solid #52718b;background:#eaf0f6;border-radius:19px}
 .lawcols>div:last-child{border-color:#00766a;background:#e4f6f0}
 .lawcols strong{color:#415e75;font-size:24px}.lawcols h3{font-size:37px;margin:4px 0 15px}
@@ -235,12 +255,12 @@ x-run{overflow-wrap:anywhere;white-space:pre-line}x-run:empty{display:inline-blo
 </head>
 <body>
 
-<!-- アイコン定義 -->
+<!-- Feather v4.29.2 / Lucide 0.468.0. See #rights for sources and notices. -->
 <svg width="0" height="0" style="position:absolute">
   <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></symbol>
-  <symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol>
   <symbol id="alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></symbol>
-  <symbol id="cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></symbol>
+  <symbol id="cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></symbol>
   <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></symbol>
   <symbol id="zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></symbol>
   <symbol id="layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></symbol>
@@ -248,32 +268,21 @@ x-run{overflow-wrap:anywhere;white-space:pre-line}x-run:empty{display:inline-blo
   <symbol id="user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></symbol>
   <symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
   <symbol id="key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></symbol>
-  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></symbol>
   <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></symbol>
   <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></symbol>
   <symbol id="x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></symbol>
   <symbol id="check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></symbol>
   <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></symbol>
-  <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></symbol>
-<symbol id="fingerprint" viewBox="0 0 24 24">
-    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path>
-    <path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path>
-    <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path>
-    <path d="M2 12a10 10 0 0 1 18-6"></path>
-    <path d="M2 16h.01"></path>
-    <path d="M21.8 16c.2-2 .131-5.354 0-6"></path>
-    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path>
-    <path d="M8.65 22c.21-.66.45-1.32.57-2"></path>
-    <path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path>
-  </symbol>
+  <symbol id="fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path> <path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path> <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path> <path d="M2 12a10 10 0 0 1 18-6"></path> <path d="M2 16h.01"></path> <path d="M21.8 16c.2-2 .131-5.354 0-6"></path> <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path> <path d="M8.65 22c.21-.66.45-1.32.57-2"></path> <path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></symbol>
   <symbol id="trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></symbol>
-  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></symbol>
 </svg>
 
 <div class="stage darkmode" id="stage">
 
-  <div class="topbar"><div><svg class="shieldmark" viewBox="0 0 40 40" aria-hidden="true"><path fill="#156294" d="M20 1L36 7V19Q36 32 20 39Q4 32 4 19V7Z"></path><path fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M12 19L18 25L28 14"></path></svg><b><x-run>全国自治体共通版</x-run></b> <x-run>自治体職員向け情報セキュリティ研修</x-run></div><div id="counter">1 / 21</div></div>
+  <div class="topbar"><div><svg class="shieldmark" viewBox="0 0 24 24" aria-hidden="true"><use href="#shield" fill="#156294"></use><use href="#check" transform="translate(5 4) scale(.58)" fill="none" stroke="white" stroke-width="3"></use></svg><b><x-run>全国自治体共通版</x-run></b> <x-run>自治体職員向け情報セキュリティ研修</x-run></div><div id="counter">1 / 21</div></div>
 
   <!-- 01 表紙 -->
   <section id="s1" class="slide dark active">
@@ -359,7 +368,7 @@ x-run{overflow-wrap:anywhere;white-space:pre-line}x-run:empty{display:inline-blo
 <div><strong><x-run>改正前</x-run></strong><h3><x-run>各自治体が判断</x-run></h3>
 <p><x-run>総務省が、技術的助言としてガイドラインを示していました。</x-run></p>
 <p><x-run>各自治体はこれを参考に、自らの判断で情報セキュリティポリシーを定めていました。</x-run></p></div>
-<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M2 24H33V10L56 30L33 50V36H2Z" fill="#1260a3"></path></svg>
+<span class="law-arrow" aria-hidden="true">→</span>
 <div><strong><x-run>改正後</x-run></strong><h3><x-run>地方自治法に義務を明記</x-run></h3>
 <p><x-run>自治体の議会、長、教育委員会などは、それぞれが管理する情報システムについて、サイバーセキュリティを確保するための方針を定めます。</x-run></p>
 <p class="must"><x-run>方針に基づき、</x-run><b><x-run>必要な措置を講じなければならない。</x-run></b></p>
@@ -517,11 +526,46 @@ x-run{overflow-wrap:anywhere;white-space:pre-line}x-run:empty{display:inline-blo
 
   <div class="bottombar">
     <span class="hint">← →　ページ移動　　 Home　表紙　　 End　まとめ　　 F　全画面</span>
-    <div class="nav"><button id="toc">目次</button><button id="prev" disabled="">← 前へ</button><button id="next">次へ →</button></div>
+    <div class="nav"><button id="showRights" aria-haspopup="dialog">出典・ライセンス</button><button id="toc">目次</button><button id="prev" disabled="">← 前へ</button><button id="next">次へ →</button></div>
   </div>
   <div class="progress" id="progress" style="width: 4.7619%;"></div>
 </div>
 
+<article class="credits" id="rights">
+<h2>令和8年度 自治体職員向け情報セキュリティ研修 ｜ 全国自治体共通版 v1.0</h2>
+<p><strong>原版の配布元</strong>　LGUG-jp / LG-Security-Lab　https://github.com/LGUG-jp/lg-security-lab　｜　初版企画・制作　@yu-k5</p>
+<p><strong>配布物</strong>　権利表示追補版（通知追加・アイコン更新）　｜　<span data-change="">教材本文・書式の変更なし</span></p>
+<p>© 2026 LGUG-jp and contributors　教材のオリジナル部分は CC BY 4.0　https://creativecommons.org/licenses/by/4.0/</p>
+<p>転載・改変して共有する際は出典・ライセンス・変更の有無と既存の変更表示を残してください。引用・第三者素材には各権利者の条件が適用されます。</p>
+<div class="licenses">
+<aside><h3>HTML・CSS・JavaScript</h3><small>LGUG-jp / LG-Security-Lab</small><pre lang="en">MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></aside>
+<aside><h3>Feather v4.29.2（指紋以外のアイコン）</h3><small>https://github.com/feathericons/feather/tree/v4.29.2</small><pre lang="en">The MIT License (MIT)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></aside>
+<aside><h3>Lucide 0.468.0（指紋）</h3><small>https://github.com/lucide-icons/lucide/tree/0.468.0</small><pre lang="en">ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</pre></aside>
+</div>
+</article>
+<dialog id="rightsModal" aria-labelledby="rightsHeading"><form method="dialog"><h3 id="rightsHeading">出典・ライセンス</h3><button>閉じる ×</button></form></dialog>
 <dialog id="list"><form method="dialog"><h3>研修の目次</h3><button>閉じる ×</button></form><div></div></dialog>
 
 <script>
@@ -541,6 +585,16 @@ x-run{overflow-wrap:anywhere;white-space:pre-line}x-run:empty{display:inline-blo
   }
   demo.onclick=()=>reveal(!pdf.classList.contains('show'));
   document.querySelector('#toc').onclick=()=>dialog.showModal();
+  const rights = document.getElementById('rights');
+  const rightsModal = document.getElementById('rightsModal');
+  document.getElementById('showRights').onclick = () => {
+    const copy = rights.cloneNode(true);
+    copy.removeAttribute('id');
+    rightsModal.append(copy);
+    rightsModal.showModal();
+    rightsModal.scrollTop = 0;
+  };
+  rightsModal.onclose = () => rightsModal.querySelector('article')?.remove();
   function buildList(){dialog.querySelector('div').replaceChildren();slides.forEach((s,i)=>{
     const b=document.createElement('button');
     b.textContent=String(i+1).padStart(2,'0')+'　'+(i?s.querySelector('h2').textContent:'表紙');
