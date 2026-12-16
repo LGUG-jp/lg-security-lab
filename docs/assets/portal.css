@@ -597,3 +597,124 @@ section:last-child {
     transition: none;
   }
 }
+
+/* Catalog and theme navigation */
+.subsection-title {
+  margin: 26px 0 14px;
+  color: var(--navy-900);
+  font-size: 1.15rem;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card, .step-card, .featured-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.card-top {
+  flex-wrap: wrap;
+}
+
+.resource-card h3 {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.resource-card .resource-meta {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+.resource-actions {
+  margin-bottom: 0;
+  padding-top: 16px;
+  gap: 8px;
+}
+
+.resource-actions .btn {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+.section-note, .breadcrumb {
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  margin: 14px 0 0;
+}
+
+.breadcrumb {
+  margin: 0 0 20px;
+  overflow-wrap: anywhere;
+}
+
+.topic-hero {
+  padding: 32px 0 38px;
+}
+
+.topic-hero .hero-lead {
+  max-width: 52rem;
+}
+
+.update-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.update-list li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px 18px;
+  overflow-wrap: anywhere;
+}
+
+.update-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.update-list time, .update-list span {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.update-list a {
+  font-weight: 700;
+}
+
+/* Preserve readable columns at narrow viewport widths. */
+.category-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+
+.steps-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.two-col {
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+
+.feature-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+}
+
+@media (max-width: 720px) {
+  .catalog-grid { grid-template-columns: minmax(0, 1fr); }
+  .update-list li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .topic-hero { padding: 28px 0 32px; }
+  .nav-links { gap: 8px 14px; }
+  .hero-actions .btn { max-width: 100%; text-align: center; }
+  .card .links-row { padding-left: 0; }
+}

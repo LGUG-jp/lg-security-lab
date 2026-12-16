@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="自治体職員による、自治体職員のための情報セキュリティ対策支援プロジェクト（LG-Security-Lab）。研修資料・自己点検・内部監査・実務支援ツールを共同で整備・公開しています。">
+  <meta name="description" content="自治体職員による、自治体職員のための情報セキュリティ対策支援プロジェクト（LG-Security-Lab）。研修資料・自己点検・内部監査・実務支援ツール・実務ガイドを共同で整備・公開しています。">
   <title>LG-Security-Lab｜自治体職員のための情報セキュリティ対策支援</title>
   <link rel="stylesheet" href="assets/portal.css">
 </head>
@@ -20,9 +20,11 @@
         <span>LG-Security-Lab</span>
       </a>
       <ul class="nav-links">
-        <li><a href="#training">セキュリティ研修</a></li>
+        <li><a href="#categories">コンテンツ</a></li>
+        <li><a href="#training">研修</a></li>
+        <li><a href="#guides">実務ガイド</a></li>
+        <li><a href="#topics">テーマ</a></li>
         <li><a href="#howto">利用方法</a></li>
-        <li><a href="#categories">対象分野</a></li>
         <li><a href="#contribute">改善に参加する</a></li>
         <li><a href="https://github.com/LGUG-jp/lg-security-lab">GitHub</a></li>
       </ul>
@@ -39,7 +41,8 @@
           研修・自己点検・内部監査・実務支援を通じて、全国の地方公共団体の情報セキュリティ水準の向上を目指します。
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="training/general/2026/R8_security_common_v1_1_view.html">令和8年度 研修スライドを見る</a>
+          <a class="btn btn-primary" href="#categories">コンテンツを探す</a>
+          <a class="btn btn-secondary-hero" href="training/general/2026/R8_security_common_v1_1_view.html">令和8年度 研修スライドを見る</a>
           <a class="btn btn-secondary-hero" href="#howto">カスタマイズ・配布方法を見る</a>
         </div>
       </div>
@@ -53,90 +56,24 @@
     </div>
   </header>
 
-  <main class="wrap" id="main">
+  <main class="wrap" id="main" tabindex="-1">
     <div class="notice-bar" role="note">
       <strong>ご利用にあたって：</strong>
       本プロジェクトは LGUG の有志による自主的な取組であり、特定の自治体や行政機関による公式事業ではありません。
       庁内で利用する際は、所属自治体の情報セキュリティポリシー・規程・最新の公式情報を確認し、連絡先やルールを自団体向けに調整してください。
     </div>
 
-    <section id="training" aria-labelledby="training-heading">
-      <div class="section-head">
-        <h2 id="training-heading">公開中の主要コンテンツ：セキュリティ研修</h2>
-        <p>ブラウザでそのまま投影でき、閉域環境やオフライン端末でも動作する HTML 形式の研修資料です。</p>
-      </div>
-
-      <article class="featured-card">
-        <div class="meta-row">
-          <span class="badge badge-live">公開中</span>
-          <span class="badge badge-info">一般職員向け</span>
-          <span class="badge badge-info">全国自治体共通版 v1.1・全21枚（表紙＋本文01〜20）</span>
-          <span class="badge badge-info">オフライン対応</span>
-        </div>
-        <h3>令和8年度 自治体職員向け情報セキュリティ研修</h3>
-        <p class="featured-desc">
-          全職員（会計年度任用職員を含む）を対象に、地方自治法・施行規則改正の要点、システム管理・個人情報保護・ID 管理・PDF 黒塗り漏れ実演・独自ドメイン管理・事故時の初動報告までをまとめた研修スライドです。
-        </p>
-
-        <ul class="feature-list">
-          <li>外部通信なしで動作（閉域環境対応）</li>
-          <li>簡易エディターで自団体向けに文言を編集可能</li>
-          <li>編集機能を除いた配布・閲覧用 HTML を出力可能</li>
-          <li>PDF 黒塗り漏れの実演機能・全画面表示・印刷（PDF 出力）対応</li>
-        </ul>
-
-        <div class="action-group">
-          <a class="btn btn-blue" href="training/general/2026/R8_security_common_v1_1_view.html">閲覧用スライドを開く</a>
-          <a class="btn btn-teal" href="training/general/2026/R8_security_common_v1_1.html">編集可能版を開く</a>
-          <a class="btn btn-outline" href="training/general/2026/R8_security_common_v1_1.html" download="R8_security_common_v1_1.html">編集可能版をダウンロード</a>
-          <a class="btn btn-outline" href="training/general/2026/R8_security_common_v1_1_view.html" download="R8_security_common_v1_1_view.html">閲覧用をダウンロード</a>
-        </div>
-
-        <div class="sub-actions">
-          <a href="training/general/2026/README_JA_v1_1.txt">利用手順・カスタマイズ箇所一覧（README_JA_v1_1.txt）</a>
-          <span>操作：<code>←</code> <code>→</code> 移動 ／ <code>Home</code> 表紙 ／ <code>End</code> まとめ ／ <code>F</code> 全画面 ／ <code>E</code> 編集（編集可能版）</span>
-        </div>
-      </article>
-    </section>
-
-    <section id="howto" aria-labelledby="howto-heading">
-      <div class="section-head">
-        <h2 id="howto-heading">研修資料の使い方</h2>
-        <p>GitHub の操作は不要です。必要なファイルをブラウザで開くか、端末に保存してご利用いただけます。</p>
-      </div>
-
-      <div class="steps-grid">
-        <article class="step-card">
-          <span class="step-num">STEP 1</span>
-          <h3>閲覧用で内容を確認する</h3>
-          <p>「閲覧用スライドを開く」から全21枚を確認できます。Edge または Chrome での表示に対応しており、03ページの回答表示と16ページの黒塗り漏れ実演も試せます。</p>
-        </article>
-
-        <article class="step-card">
-          <span class="step-num">STEP 2</span>
-          <h3>自団体向けにカスタマイズする</h3>
-          <p>「編集可能版をダウンロード」した HTML をブラウザで開き、<code>E</code> キーで簡易エディターを起動します。団体名や 20 ページの通報窓口などを書き換えてください。</p>
-        </article>
-
-        <article class="step-card">
-          <span class="step-num">STEP 3</span>
-          <h3>配布用 HTML・PDF を作成する</h3>
-          <p>編集画面の「配布用を出力」で閲覧用 HTML を保存できます。PDF が必要な場合は、閲覧用 HTML から <code>Ctrl + P</code>（背景のグラフィックを有効、ヘッダーとフッターをオフ）で保存してください。HTML の「出典・ライセンス」と、PDF 末尾の権利表示（表紙を含む研修21ページ＋付録1ページ）を残して配布してください。表示がない場合は最新版を取得してください。</p>
-        </article>
-      </div>
-    </section>
-
     <section id="categories" aria-labelledby="categories-heading">
       <div class="section-head">
-        <h2 id="categories-heading">プロジェクトの対象分野</h2>
-        <p>4 つの柱を中心に、実務で活用できる資料・ツールを段階的に整備していきます。未公開の項目はロードマップで管理しています。</p>
+        <h2 id="categories-heading">利用目的から探す</h2>
+        <p>研修・自己点検・内部監査・実務支援の4つの柱を中心に、必要な資料・ツールを探せます。未公開の分野はロードマップで管理しています。</p>
       </div>
 
       <div class="category-grid">
         <article class="card">
           <div class="card-top">
             <h3>セキュリティ研修</h3>
-            <span class="badge badge-live">一部公開中</span>
+            <span class="badge badge-live">公開中</span>
           </div>
           <p>対象別・テーマ別の研修スライドや利用ガイドを整備します。</p>
           <ul>
@@ -186,6 +123,191 @@
             <li>インシデント対応支援</li>
             <li>各種通知文・報告書・様式・参考情報</li>
           </ul>
+        </article>
+      </div>
+      <h3 class="subsection-title">ガイド・資料・研究</h3>
+      <div class="category-grid">
+        <article class="card">
+          <div class="card-top"><h3>実務ガイド・解説</h3><span class="badge badge-live">公開中</span></div>
+          <p>法制度、技術、調達・運用を理解し、具体的な対応を判断するための実務資料です。</p>
+          <div class="card-footer"><a href="#guides">実務ガイド一覧を見る</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>様式・参考資料</h3><span class="badge badge-pending">準備中</span></div>
+          <p>通知文、報告書、各種様式、一次情報の参照資料を整備していきます。</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>研究・技術検証</h3><span class="badge badge-pending">整備中</span></div>
+          <p>国際動向や自治体の技術環境、独立した技術検証を研究し、実務資料へ還元します。法制度研究の成果は実務ガイドとして公開しています。</p>
+          <div class="card-footer"><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/roadmap.md">研究・整備計画を見る（GitHub）</a></div>
+        </article>
+      </div>
+      <p class="section-note">準備中の分野の具体的な整備計画は <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/roadmap.md">ロードマップ（GitHub）</a> をご覧ください。</p>
+    </section>
+
+    <section id="training" aria-labelledby="training-heading">
+      <div class="section-head">
+        <h2 id="training-heading">公開中の主要コンテンツ：セキュリティ研修</h2>
+        <p>ブラウザでそのまま投影でき、閉域環境やオフライン端末でも動作する HTML 形式の研修資料です。</p>
+      </div>
+
+      <article class="featured-card">
+        <div class="meta-row">
+          <span class="badge badge-live">公開中</span>
+          <span class="badge badge-info">一般職員向け</span>
+          <span class="badge badge-info">全国自治体共通版 v1.1・全21枚（表紙＋本文01〜20）</span>
+          <span class="badge badge-info">オフライン対応</span>
+        </div>
+        <h3>令和8年度 自治体職員向け情報セキュリティ研修</h3>
+        <p class="featured-desc">
+          全職員（会計年度任用職員を含む）を対象に、地方自治法・施行規則改正の要点、システム管理・個人情報保護・ID 管理・PDF 黒塗り漏れ実演・独自ドメイン管理・事故時の初動報告までをまとめた研修スライドです。
+        </p>
+
+        <ul class="feature-list">
+          <li>外部通信なしで動作（閉域環境対応）</li>
+          <li>簡易エディターで自団体向けに文言を編集可能</li>
+          <li>編集機能を除いた配布・閲覧用 HTML を出力可能</li>
+          <li>PDF 黒塗り漏れの実演機能・全画面表示・印刷（PDF 出力）対応</li>
+        </ul>
+
+        <div class="action-group">
+          <a class="btn btn-blue" href="training/general/2026/R8_security_common_v1_1_view.html">閲覧用スライドを開く</a>
+          <a class="btn btn-teal" href="training/general/2026/R8_security_common_v1_1.html">編集可能版を開く</a>
+          <a class="btn btn-outline" href="training/general/2026/R8_security_common_v1_1.html" download="R8_security_common_v1_1.html">編集可能版をダウンロード</a>
+          <a class="btn btn-outline" href="training/general/2026/R8_security_common_v1_1_view.html" download="R8_security_common_v1_1_view.html">閲覧用をダウンロード</a>
+        </div>
+
+        <div class="sub-actions">
+          <a href="training/general/2026/README_JA_v1_1.txt">利用手順・カスタマイズ箇所一覧（README_JA_v1_1.txt）</a>
+          <span>操作：<code>←</code> <code>→</code> 移動 ／ <code>Home</code> 表紙 ／ <code>End</code> まとめ ／ <code>F</code> 全画面 ／ <code>E</code> 編集（編集可能版）</span>
+        </div>
+      </article>
+    </section>
+
+    <section id="guides" aria-labelledby="guides-heading">
+      <div class="section-head">
+        <h2 id="guides-heading">実務ガイド・解説</h2>
+        <p>公開済みのガイドを利用目的に応じて選べます。現在はMarkdown形式です。GitHub上で閲覧するか、原本を保存してください。HTML閲覧・印刷対応は別途整備します。</p>
+      </div>
+      <div class="catalog-grid">
+        <article class="card resource-card" id="guide-08">
+          <div class="meta-row"><span class="badge badge-info">Markdown</span><span class="badge badge-info">第1.1版</span></div>
+          <h3>地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド</h3>
+          <p>法令・指針・技術的助言の違い、8項目の対策、適用関係、庁内体制、施行に向けた準備と証跡を整理。</p>
+          <p class="resource-meta">対象：全庁の管理職・情報システム・契約・監査・各所管課<br>情報基準日：<time datetime="2026-12-17">2026-12-17</time><br>テーマ：<a href="topics/governance/index.html">法制度</a></p>
+          <div class="card-footer action-group resource-actions">
+            <a class="btn btn-outline" href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/guides/governance/08_local-government-cybersecurity-governance-guide.md" aria-label="地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイドをGitHubで読む">GitHubで読む</a>
+            <a class="btn btn-outline" href="guides/governance/08_local-government-cybersecurity-governance-guide.md" download="08_local-government-cybersecurity-governance-guide.md" aria-label="地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイドのMarkdownをダウンロード">Markdownを保存</a>
+          </div>
+        </article>
+        <article class="card resource-card" id="guide-01">
+          <div class="meta-row"><span class="badge badge-info">Markdown</span><span class="badge badge-info">第3版</span></div>
+          <h3>初回ヒアリング＆AI脆弱性診断 導入・判断ステップガイド</h3>
+          <p>相談から対象の選定、診断要否、責任分界、是正・再診断までの判断を支援。</p>
+          <p class="resource-meta">対象：自治体支援アドバイザー・情報システム担当<br>情報基準日：<time datetime="2026-12-16">2026-12-16</time><br>テーマ：<a href="topics/ai-vulnerability/index.html">AI脆弱性診断</a></p>
+          <div class="card-footer action-group resource-actions">
+            <a class="btn btn-outline" href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.md" aria-label="初回ヒアリング＆AI脆弱性診断 導入・判断ステップガイドをGitHubで読む">GitHubで読む</a>
+            <a class="btn btn-outline" href="guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.md" download="01_initial-hearing-and-adoption-guide.md" aria-label="初回ヒアリング＆AI脆弱性診断 導入・判断ステップガイドのMarkdownをダウンロード">Markdownを保存</a>
+          </div>
+        </article>
+        <article class="card resource-card" id="guide-02">
+          <div class="meta-row"><span class="badge badge-info">Markdown</span><span class="badge badge-info">第2版</span></div>
+          <h3>AI脆弱性診断の基本的な仕組みと進め方</h3>
+          <p>診断手法の分類、技術原理、適用条件、限界、結果の評価と実施手順を解説。</p>
+          <p class="resource-meta">対象：情報システム・セキュリティ担当、支援アドバイザー<br>情報基準日：<time datetime="2026-12-16">2026-12-16</time><br>テーマ：<a href="topics/ai-vulnerability/index.html">AI脆弱性診断</a></p>
+          <div class="card-footer action-group resource-actions">
+            <a class="btn btn-outline" href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/guides/ai-vulnerability/02_ai-vulnerability-assessment-practical-guide.md" aria-label="AI脆弱性診断の基本的な仕組みと進め方をGitHubで読む">GitHubで読む</a>
+            <a class="btn btn-outline" href="guides/ai-vulnerability/02_ai-vulnerability-assessment-practical-guide.md" download="02_ai-vulnerability-assessment-practical-guide.md" aria-label="AI脆弱性診断の基本的な仕組みと進め方のMarkdownをダウンロード">Markdownを保存</a>
+          </div>
+        </article>
+        <article class="card resource-card" id="guide-03">
+          <div class="meta-row"><span class="badge badge-info">Markdown</span><span class="badge badge-info">第2版</span></div>
+          <h3>コストを抑えたAI脆弱性診断の実現と内製・汎用AI活用ガイド</h3>
+          <p>内製・外部委託・併用の適用条件、総コスト、安全管理、品質評価を整理。</p>
+          <p class="resource-meta">対象：情報システム・セキュリティ担当、開発・保守担当<br>情報基準日：<time datetime="2026-12-16">2026-12-16</time><br>テーマ：<a href="topics/ai-vulnerability/index.html">AI脆弱性診断</a></p>
+          <div class="card-footer action-group resource-actions">
+            <a class="btn btn-outline" href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/guides/ai-vulnerability/03_low-cost-and-inhouse-ai-guide.md" aria-label="コストを抑えたAI脆弱性診断の実現と内製・汎用AI活用ガイドをGitHubで読む">GitHubで読む</a>
+            <a class="btn btn-outline" href="guides/ai-vulnerability/03_low-cost-and-inhouse-ai-guide.md" download="03_low-cost-and-inhouse-ai-guide.md" aria-label="コストを抑えたAI脆弱性診断の実現と内製・汎用AI活用ガイドのMarkdownをダウンロード">Markdownを保存</a>
+          </div>
+        </article>
+        <article class="card resource-card" id="guide-04">
+          <div class="meta-row"><span class="badge badge-info">Markdown</span><span class="badge badge-info">第2版</span></div>
+          <h3>総務省サービスリスト掲載13サービスの比較・選定ガイド</h3>
+          <p>掲載サービスを共通の比較軸で整理し、見積り・契約前に確認する事項を示す。総務省リストは令和8年12月1日時点。</p>
+          <p class="resource-meta">対象：情報システム・調達担当、支援アドバイザー<br>情報基準日：<time datetime="2026-12-16">2026-12-16</time><br>テーマ：<a href="topics/ai-vulnerability/index.html">AI脆弱性診断</a></p>
+          <div class="card-footer action-group resource-actions">
+            <a class="btn btn-outline" href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/guides/ai-vulnerability/04_mic-13-services-comparison-guide.md" aria-label="総務省サービスリスト掲載13サービスの比較・選定ガイドをGitHubで読む">GitHubで読む</a>
+            <a class="btn btn-outline" href="guides/ai-vulnerability/04_mic-13-services-comparison-guide.md" download="04_mic-13-services-comparison-guide.md" aria-label="総務省サービスリスト掲載13サービスの比較・選定ガイドのMarkdownをダウンロード">Markdownを保存</a>
+          </div>
+        </article>
+        <article class="card resource-card" id="guide-05">
+          <div class="meta-row"><span class="badge badge-info">Markdown</span><span class="badge badge-info">第2版</span></div>
+          <h3>管理職・CISO向け AI脆弱性診断 概要資料</h3>
+          <p>対策方針、優先順位、予算、残存リスク、庁内への指示を整理する意思決定資料。</p>
+          <p class="resource-meta">対象：首長・CISO・管理職<br>情報基準日：<time datetime="2026-12-16">2026-12-16</time><br>テーマ：<a href="topics/ai-vulnerability/index.html">AI脆弱性診断</a></p>
+          <div class="card-footer action-group resource-actions">
+            <a class="btn btn-outline" href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/guides/ai-vulnerability/05_ciso-executive-overview.md" aria-label="管理職・CISO向け AI脆弱性診断 概要資料をGitHubで読む">GitHubで読む</a>
+            <a class="btn btn-outline" href="guides/ai-vulnerability/05_ciso-executive-overview.md" download="05_ciso-executive-overview.md" aria-label="管理職・CISO向け AI脆弱性診断 概要資料のMarkdownをダウンロード">Markdownを保存</a>
+          </div>
+        </article>
+      </div>
+      <p class="section-note">各資料に出典、版、基準日、利用条件を記載しています。実際の対応では最新の公式情報と所属自治体の規程を確認してください。</p>
+    </section>
+
+    <section id="topics" aria-labelledby="topics-heading">
+      <div class="section-head">
+        <h2 id="topics-heading">テーマから探す</h2>
+        <p>研修・ガイド・実務資料をテーマで横断して探せます。同じ資料を種類別一覧からも利用できます。</p>
+      </div>
+      <div class="two-col">
+        <article class="card">
+          <div class="card-top"><h3>法制度・ガバナンス</h3><span class="badge badge-live">公開中</span></div>
+          <p>地方自治法・施行規則、方針策定、組織体制、施行に向けた準備。実務ガイドと関連研修をまとめています。</p>
+          <div class="card-footer"><a class="btn btn-outline" href="topics/governance/index.html">法制度・ガバナンスの資料を見る</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>AI脆弱性診断</h3><span class="badge badge-live">公開中</span></div>
+          <p>初回相談、診断の仕組み、内製・低コスト、サービス比較、管理職の意思決定に関する実務ガイドをまとめています。</p>
+          <div class="card-footer"><a class="btn btn-outline" href="topics/ai-vulnerability/index.html">AI脆弱性診断の資料を見る</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="updates" aria-labelledby="updates-heading">
+      <div class="section-head">
+        <h2 id="updates-heading">更新情報</h2>
+        <p>公開資料の追加・改訂をお知らせします。</p>
+      </div>
+      <ul class="update-list">
+        <li><time datetime="2026-12-17">2026-12-17</time><a href="#guide-08">法制度実務ガイド 第1.1版</a><span>適用関係、財政措置、準備工程を補足</span></li>
+        <li><time datetime="2026-12-16">2026-12-16</time><a href="#training">一般職員向け研修 v1.1</a><span>配布版を更新、表紙と本文の採番を整理</span></li>
+        <li><time datetime="2026-12-16">2026-12-16</time><a href="topics/ai-vulnerability/index.html">AI脆弱性診断の実務ガイド5点</a><span>Markdown版を初期収録</span></li>
+      </ul>
+    </section>
+
+    <section id="howto" aria-labelledby="howto-heading">
+      <div class="section-head">
+        <h2 id="howto-heading">研修資料の使い方</h2>
+        <p>GitHub の操作は不要です。必要なファイルをブラウザで開くか、端末に保存してご利用いただけます。</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">STEP 1</span>
+          <h3>閲覧用で内容を確認する</h3>
+          <p>「閲覧用スライドを開く」から全21枚を確認できます。Edge または Chrome での表示に対応しており、03ページの回答表示と16ページの黒塗り漏れ実演も試せます。</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">STEP 2</span>
+          <h3>自団体向けにカスタマイズする</h3>
+          <p>「編集可能版をダウンロード」した HTML をブラウザで開き、<code>E</code> キーで簡易エディターを起動します。団体名や 20 ページの通報窓口などを書き換えてください。</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num">STEP 3</span>
+          <h3>配布用 HTML・PDF を作成する</h3>
+          <p>編集画面の「配布用を出力」で閲覧用 HTML を保存できます。PDF が必要な場合は、閲覧用 HTML から <code>Ctrl + P</code>（背景のグラフィックを有効、ヘッダーとフッターをオフ）で保存してください。HTML の「出典・ライセンス」と、PDF 末尾の権利表示（表紙を含む研修21ページ＋付録1ページ）を残して配布してください。表示がない場合は最新版を取得してください。</p>
         </article>
       </div>
     </section>
