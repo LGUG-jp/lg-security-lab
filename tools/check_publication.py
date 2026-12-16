@@ -22,24 +22,41 @@ def commit(ref):
     return git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
 
 
-def scan(label, records):
-    # 元のファイル名・除外設定に依存せず、機密値をログに流さない。
+def scan(label, records, *, named=False):
+    # 検査対象に含まれる設定や除外ファイルを読み込まない。
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
         target = root / "input"
         target.mkdir()
         count = size = 0
-        for count, data in enumerate(records, 1):
+        for count, record in enumerate(records, 1):
+            if named:
+                name, data = record
+                parts = name.split("/")
+                require(all(part not in ("", ".", "..") and "\\" not in part
+                            and ":" not in part for part in parts))
+                dest = target.joinpath(*parts)
+                require(dest.resolve().is_relative_to(target.resolve()))
+                dest.parent.mkdir(parents=True, exist_ok=True)
+            else:
+                data = record
+                dest = target / f"{count}.txt"
             require(b"\0" not in data and not data.startswith(b"version https://git-lfs.github.com/spec/"))
             data.decode("utf-8")
             size += len(data)
-            (target / f"{count}.txt").write_bytes(data)
+            with dest.open("xb") as out:
+                out.write(data)
         require(size > 0)
         env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GITLEAKS_")}
+        config = root / "defaults.toml"
+        config.write_text("[extend]\nuseDefault = true\n", encoding="utf-8")
+        ignore = root / ".gitleaksignore"
+        ignore.touch()
         result = subprocess.run(
-            ["gitleaks", "dir", "input", "--redact=100", "--no-banner", "--no-color",
+            ["gitleaks", "dir", ".", "--config", str(config),
+             "--gitleaks-ignore-path", str(ignore), "--redact=100", "--no-banner", "--no-color",
              "--ignore-gitleaks-allow", "--exit-code=42"],
-            cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            cwd=target, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         print(f"{label} records={count} bytes={size} exit={result.returncode}")
         if result.returncode == 42:
             raise SystemExit(42)
@@ -63,23 +80,30 @@ def objects(revisions):
             yield git("cat-file", "-p", key)
 
 
-def docs(head):
-    paths = git("ls-tree", "-rz", head, "--", "docs/").split(b"\0")
+def snapshot(head, *prefix):
+    paths = git("ls-tree", "-rz", "--full-tree", head, "--", *prefix).split(b"\0")
     for row in filter(None, paths):
         info, name = row.split(b"\t", 1)
         mode, kind, oid = info.split()
         require(mode in (b"100644", b"100755") and kind == b"blob")
-        yield git("cat-file", "blob", oid.decode())
+        yield name.decode("utf-8"), git("cat-file", "blob", oid.decode())
 
 
-def files(path):
+def scan_distribution(label, records):
+    # 同じ内容を、元のパスとファイル名による除外を受けにくい連番の両方で検査。
+    items = list(records)
+    scan(label, (data for _, data in items))
+    scan(label + "-paths", items, named=True)
+
+
+def files(path, base):
     require(not path.is_symlink())
     if path.is_dir():
         for item in path.iterdir():
-            yield from files(item)
+            yield from files(item, base)
     else:
         require(path.is_file() and path.suffix.lower() not in (".pdf", ".zip", ".gz", ".7z"))
-        yield path.read_bytes()
+        yield path.relative_to(base).as_posix(), path.read_bytes()
 
 
 def main():
@@ -93,8 +117,10 @@ def main():
     require(version == b"8.30.1")
     print("Gitleaks 8.30.1")
     if args.artifacts is not None:
-        scan("artifacts", files(args.artifacts))
+        path = args.artifacts
+        scan_distribution("artifacts", files(path, path if path.is_dir() else path.parent))
     else:
+        require(not git("rev-parse", "--show-prefix").strip())
         require(git("rev-parse", "--is-shallow-repository").strip() == b"false")
         head = commit("HEAD")
         if args.all:
@@ -107,7 +133,12 @@ def main():
         require(total > 0)
         print("range", *revisions, "commits", total)
         scan("history", objects(revisions))
-        scan("docs", docs(head))
+        scan_distribution("docs", snapshot(head, "docs/"))
+        # 同一内容でも改名で適用ルールが変わる。各コミットを独立したルートで検査する。
+        commits = git("rev-list", *revisions).decode().splitlines()
+        require(len(commits) == total)
+        for key in commits:
+            scan("snapshot-" + key[:12], snapshot(key), named=True)
         require(commit("HEAD") == head)
     print("PASS")
 

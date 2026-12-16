@@ -18,6 +18,8 @@ class PublicationTest(unittest.TestCase):
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         self.env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
         self.fake = 'api_key = "' + secrets.token_hex(24) + '"'
+        self.marker = "FixtureOnly-4826"
+        self.sample = f'<add key="Password" value="{self.marker}" />'
         self.git("init", "-q")
         (self.root / "docs").mkdir()
         self.page = self.root / "docs" / "index.html"
@@ -37,6 +39,7 @@ class PublicationTest(unittest.TestCase):
                                 env=self.env, capture_output=True)
         output = result.stdout + result.stderr
         self.assertNotIn(self.fake.split('"')[1].encode(), output)
+        self.assertNotIn(self.marker.encode(), output)
         self.assertEqual(result.returncode, code)
         self.assertEqual(b"PASS" in output, code == 0)
 
@@ -56,6 +59,34 @@ class PublicationTest(unittest.TestCase):
 
     def test_unchanged_docs(self):
         self.save(self.fake)
+        self.git("commit", "--allow-empty", "-qm", "later")
+        self.check(42, "--base", "HEAD~1")
+
+    def test_artifact_names(self):
+        folder = self.root / "dist" / "nested"
+        folder.mkdir(parents=True)
+        plain = folder / "ordinary.txt"
+        plain.write_text(self.sample, encoding="utf-8")
+        self.check(0, "--artifacts", "dist")
+        plain.rename(folder / "NuGet.Config")
+        self.check(42, "--artifacts", "dist")
+        self.check(42, "--artifacts", "dist/nested/NuGet.Config")
+
+    def test_history_rename_then_delete(self):
+        plain = self.root / "ordinary.txt"
+        plain.write_text(self.sample, encoding="utf-8")
+        self.git("add", "ordinary.txt")
+        self.save("baseline")
+        self.git("mv", "ordinary.txt", "NuGet.Config")
+        self.save("renamed")
+        self.git("rm", "NuGet.Config")
+        self.save("removed")
+        self.check(42, "--base", "HEAD~2")
+        self.check(42, "--all")
+
+    def test_docs_names(self):
+        (self.root / "docs" / "NuGet.Config").write_text(self.sample, encoding="utf-8")
+        self.save("existing")
         self.git("commit", "--allow-empty", "-qm", "later")
         self.check(42, "--base", "HEAD~1")
 
