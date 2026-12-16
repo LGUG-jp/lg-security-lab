@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>$title | LG-Security-Lab</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f8fc; color: #122436; font: 1rem/1.85 "BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif; overflow-wrap: anywhere }
+a { color: #135d9e; text-underline-offset: .2em }
+a:hover { color: #0b6e66 }
+:focus-visible { outline: 3px solid #e68a00; outline-offset: 2px }
+.skip { position: absolute; left: 1em; top: -8em; background: white; padding: .6em }
+.skip:focus { top: 1em }
+header { background: #0a2845; color: white; border-bottom: 4px solid #0f8a80 }
+.bar, .layout { max-width: 82rem; margin: auto; padding: 1rem 3vw }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem }
+.bar b { margin-right: auto; letter-spacing: .04em }
+.bar a { color: white }
+button { background: #e5f5f3; color: #0a2845; border: none; border-radius: .4em; padding: .5em 1em; cursor: pointer; font: inherit; font-weight: bold }
+.bar span { font-size: .9rem }
+.layout { display: grid; grid-template-columns: 17rem minmax(0,1fr); gap: 2rem; padding-block: 2rem }
+nav { align-self: start; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding: .5rem }
+summary { cursor: pointer; font-weight: bold; color: #0b6e66 }
+ul, ol { padding-left: 1.5em }
+nav ul { list-style: none; padding: 0; font-size: .9rem; line-height: 1.55 }
+nav a { display: block; padding: .45em .25em; text-decoration: none }
+nav a:hover { text-decoration: underline }
+.level-2 { font-weight: bold; border-top: 1px solid #d5e1ec; margin-top: .5em }
+.level-3 { padding-left: 1em }
+.level-4 { padding-left: 2em }
+main { min-width: 0; background: white; padding: clamp(1rem,3vw,3rem); border: 1px solid #d5e1ec; border-radius: .75rem }
+h1,h2,h3,h4 { line-height: 1.5; color: #0a2845; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.4rem,2.4vw,2rem); margin-top: 0 }
+h2 { font-size: 1.4rem; border-left: .3rem solid #0b6e66; padding-left: .65em; margin-top: 2em }
+h3 { color: #0b6e66; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #ebf3fa; padding: .2em 1em; font-size: .92em }
+hr { border: 0; border-top: 1px solid #d5e1ec; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #113b63; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+footer { margin-top: 3em; color: #4a6075 }
+@media screen and (max-width: 58rem) {
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  header,nav,.skip,footer a { display: none }
+  .layout, main, .scroll { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote { break-inside: avoid }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド $number</b>
+<a href="$source" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+<span>Ctrl + P（Mac は ⌘ + P）</span>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+$toc
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+$body</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>$license</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>
