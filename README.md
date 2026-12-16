@@ -10,7 +10,7 @@
 
 **[LG-Security-Lab ポータルサイト](https://lgug-jp.github.io/lg-security-lab/)**
 
-GitHub の操作に慣れていない職員でも、ブラウザから研修資料の閲覧・編集可能版の取得、実務ガイドの分類別・テーマ別の一覧や原本の保存ができます。実務ガイドは現時点ではMarkdown形式で、GitHub上での閲覧と原本保存に対応しています。
+GitHub の操作に慣れていない職員でも、ブラウザから研修資料の閲覧・編集可能版の取得、実務ガイドの分類別・テーマ別の一覧や原本の保存ができます。AI脆弱性診断のガイド5点はブラウザで閲覧・印刷・PDF保存ができます。法制度のガイドはGitHubで閲覧できます。
 
 ## 提供するコンテンツ
 
@@ -24,7 +24,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
   - [利用手順（README_JA_v1_1.txt）](docs/training/general/2026/README_JA_v1_1.txt)
   - [出典・確認状況](docs/training/general/2026/SOURCES.md) ／ [変更履歴](docs/training/general/2026/CHANGELOG.md)
 
-#### 実務ガイド・解説（Markdown）
+#### 実務ガイド・解説（Markdown原本）
 
 - [地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.1版）](docs/guides/governance/08_local-government-cybersecurity-governance-guide.md)
 - [初回ヒアリング＆AI脆弱性診断 導入・判断ステップガイド（第3版）](docs/guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.md)
@@ -33,7 +33,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 - [総務省サービスリスト掲載13サービスの比較・選定ガイド（第2版）](docs/guides/ai-vulnerability/04_mic-13-services-comparison-guide.md)
 - [管理職・CISO向け AI脆弱性診断 概要資料（第2版）](docs/guides/ai-vulnerability/05_ciso-executive-overview.md)
 
-テーマ別一覧：[法制度・ガバナンス](https://lgug-jp.github.io/lg-security-lab/topics/governance/index.html) ／ [AI脆弱性診断](https://lgug-jp.github.io/lg-security-lab/topics/ai-vulnerability/index.html)。HTML閲覧・印刷対応は #11 で整備します。
+テーマ別一覧：[法制度・ガバナンス](https://lgug-jp.github.io/lg-security-lab/topics/governance/index.html) ／ [AI脆弱性診断](https://lgug-jp.github.io/lg-security-lab/topics/ai-vulnerability/index.html)。AI脆弱性診断のHTML版はテーマ別一覧の「HTMLで読む」から開けます。更新時は[再生成手順](tools/guides/README.md)に従ってください。
 
 ### 今後の対象範囲（準備中）
 
@@ -91,7 +91,7 @@ lg-security-lab/
 │   ├── training/
 │   │   └── general/
 │   │       └── 2026/               # 令和8年度 一般職員向け研修（全国自治体共通版 v1.1）
-│   ├── guides/                     # 公開済み実務ガイド（Markdown）
+│   ├── guides/                     # 公開済み実務ガイド（Markdown原本・HTML閲覧版）
 │   │   ├── ai-vulnerability/
 │   │   └── governance/
 │   └── topics/                     # テーマ別の横断リンク集
