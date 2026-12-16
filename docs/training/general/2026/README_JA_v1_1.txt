@@ -57,4 +57,4 @@ https://github.com/LGUG-jp/lg-security-lab
 ライセンスとクレジット表示の詳細：https://github.com/LGUG-jp/lg-security-lab/blob/main/LICENSE-DOCS
 出典・確認状況：SOURCES.md（リポジトリ内）
 変更履歴：CHANGELOG.md（リポジトリ内）
-出典・権利関係・単体配布時の表示は公開品質レビューで確認を進めています（Issue #2）。
+v1.1 の公開品質レビューと配布切替は完了しました（Issue #2）。確認範囲と未確認事項は SOURCES.md と CHANGELOG.md を参照してください。
