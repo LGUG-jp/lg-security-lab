@@ -43,7 +43,12 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 - [総務省サービスリスト掲載13サービスの比較・選定ガイド（第2.1版）](docs/guides/ai-vulnerability/04_mic-13-services-comparison-guide.md)
 - [管理職・CISO向け AI脆弱性診断 概要資料（第2.1版）](docs/guides/ai-vulnerability/05_ciso-executive-overview.md)
 
-テーマ別一覧：[法制度・ガバナンス](https://lgug-jp.github.io/lg-security-lab/topics/governance/index.html) ／ [AI脆弱性診断](https://lgug-jp.github.io/lg-security-lab/topics/ai-vulnerability/index.html)。AI脆弱性診断のHTML版はテーマ別一覧の「HTMLで読む」から開けます。更新時は[再生成手順](tools/guides/README.md)に従ってください。
+テーマ別一覧：[法制度・ガバナンス](https://lgug-jp.github.io/lg-security-lab/topics/governance/index.html) ／ [自治体ネットワーク](https://lgug-jp.github.io/lg-security-lab/topics/architecture/index.html) ／ [国際脅威・AIセキュリティ動向](https://lgug-jp.github.io/lg-security-lab/topics/global-threats/index.html) ／ [AI脆弱性診断](https://lgug-jp.github.io/lg-security-lab/topics/ai-vulnerability/index.html)。AI脆弱性診断のHTML版はテーマ別一覧の「HTMLで読む」から開けます。更新時は[再生成手順](tools/guides/README.md)に従ってください。
+
+#### 研究・独立技術検証
+
+- [独立技術検証の進め方（lab/methodology/README.md）](lab/methodology/README.md)
+  架空・合成データと隔離環境で安全に技術検証を行うための計画・安全確認・評価・報告・公開基準の共通手順です。
 
 ### 今後の対象範囲（準備中）
 
@@ -109,6 +114,9 @@ lg-security-lab/
 │   ├── research/                   # 公開済み研究・動向レポート
 │   │   └── global-threats/2026/
 │   └── topics/                     # テーマ別の横断リンク集
+├── lab/
+│   └── methodology/
+│       └── README.md               # 独立技術検証の共通手順・公開基準
 └── planning/
     └── roadmap.md                  # 全体ロードマップ・今後の構想
 ```
