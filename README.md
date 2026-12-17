@@ -19,6 +19,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 #### セキュリティ研修（一般職員向け）
 
 - **令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）｜表紙＋本文01〜20**
+  所要時間の目安は個人受講で25〜35分、実演・自己点検込みで約45分です。
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common_v1_1_view.html)（研修投影・閲覧用）
   - [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common_v1_1.html)（`E` キーで簡易エディターを起動し、自団体向けにカスタマイズ可能）
   - [利用手順（README_JA_v1_1.txt）](docs/training/general/2026/README_JA_v1_1.txt)
