@@ -10,7 +10,7 @@
 
 **[LG-Security-Lab ポータルサイト](https://lgug-jp.github.io/lg-security-lab/)**
 
-GitHub の操作に慣れていない職員でも、ブラウザから研修資料の閲覧・編集可能版の取得、実務ガイドの分類別・テーマ別の一覧や原本の保存ができます。AI脆弱性診断のガイド5点はブラウザで閲覧・印刷・PDF保存ができます。法制度のガイドはGitHubで閲覧できます。
+GitHub の操作に慣れていない職員でも、ブラウザから研修資料の閲覧・編集可能版の取得、実務ガイドの分類別・テーマ別の一覧や原本の保存ができます。AI脆弱性診断のガイド5点はブラウザで閲覧・印刷・PDF保存ができます。法制度・自治体ネットワーク・国際脅威動向のガイド3点はGitHubで閲覧できます。
 
 ## 提供するコンテンツ
 
@@ -35,13 +35,20 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 #### 実務ガイド・解説（Markdown原本）
 
 - [地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.1版）](docs/guides/governance/08_local-government-cybersecurity-governance-guide.md)
+- [自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1版）](docs/guides/architecture/07_local-government-security-architecture-guide.md)
+- [国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1版）](docs/research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.md)
 - [初回ヒアリング＆AI脆弱性診断 導入・判断ステップガイド（第3.1版）](docs/guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.md)
 - [AI脆弱性診断の基本的な仕組みと進め方（第2.1版）](docs/guides/ai-vulnerability/02_ai-vulnerability-assessment-practical-guide.md)
 - [コストを抑えたAI脆弱性診断の実現と内製・汎用AI活用ガイド（第2.1版）](docs/guides/ai-vulnerability/03_low-cost-and-inhouse-ai-guide.md)
 - [総務省サービスリスト掲載13サービスの比較・選定ガイド（第2.1版）](docs/guides/ai-vulnerability/04_mic-13-services-comparison-guide.md)
 - [管理職・CISO向け AI脆弱性診断 概要資料（第2.1版）](docs/guides/ai-vulnerability/05_ciso-executive-overview.md)
 
-テーマ別一覧：[法制度・ガバナンス](https://lgug-jp.github.io/lg-security-lab/topics/governance/index.html) ／ [AI脆弱性診断](https://lgug-jp.github.io/lg-security-lab/topics/ai-vulnerability/index.html)。AI脆弱性診断のHTML版はテーマ別一覧の「HTMLで読む」から開けます。更新時は[再生成手順](tools/guides/README.md)に従ってください。
+テーマ別一覧：[法制度・ガバナンス](https://lgug-jp.github.io/lg-security-lab/topics/governance/index.html) ／ [自治体ネットワーク](https://lgug-jp.github.io/lg-security-lab/topics/architecture/index.html) ／ [国際脅威・AIセキュリティ動向](https://lgug-jp.github.io/lg-security-lab/topics/global-threats/index.html) ／ [AI脆弱性診断](https://lgug-jp.github.io/lg-security-lab/topics/ai-vulnerability/index.html)。AI脆弱性診断のHTML版はテーマ別一覧の「HTMLで読む」から開けます。更新時は[再生成手順](tools/guides/README.md)に従ってください。
+
+#### 研究・独立技術検証
+
+- [独立技術検証の進め方（lab/methodology/README.md）](lab/methodology/README.md)
+  架空・合成データと隔離環境で安全に技術検証を行うための計画・安全確認・評価・報告・公開基準の共通手順です。
 
 ### 今後の対象範囲（準備中）
 
@@ -51,7 +58,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 - **自己点検**：情報セキュリティ自己点検シート、職員・所属・システム管理者向けの点検資料
 - **内部監査**：内部監査実施要領、監査チェックリスト、監査報告書、改善状況のフォローアップ資料
 - **実務支援ツール**：システム管理台帳、インシデント対応支援、その他の情報セキュリティ関連実務支援ツール
-- **実務ガイド・解説**：公開済みガイドのHTML化、自治体ネットワーク等の追加解説
+- **実務ガイド・解説**：公開済みガイドのHTML化、追加分野の解説・継続改訂
 - **様式・参考資料**：各種通知文・報告書・様式、法令・ガイドライン等の参考情報
 - **研究・技術検証**：国内法制度、自治体ネットワーク、国際脅威動向、再現可能な独立検証
 
@@ -102,13 +109,19 @@ lg-security-lab/
 │   │       └── 2026/               # 令和8年度 一般職員向け研修（全国自治体共通版 v1.1）
 │   ├── guides/                     # 公開済み実務ガイド（Markdown原本・HTML閲覧版）
 │   │   ├── ai-vulnerability/
+│   │   ├── architecture/
 │   │   └── governance/
+│   ├── research/                   # 公開済み研究・動向レポート
+│   │   └── global-threats/2026/
 │   └── topics/                     # テーマ別の横断リンク集
+├── lab/
+│   └── methodology/
+│       └── README.md               # 独立技術検証の共通手順・公開基準
 └── planning/
     └── roadmap.md                  # 全体ロードマップ・今後の構想
 ```
 
-未着手のカテゴリ（`training/technical/`、`training/topics/`、`self-assessment/`、`audit/`、`tools/`、`templates/`、`references/`、`research/` 等）は、実際のコンテンツを作成する段階で構成を追加します。将来の配置・正本・テーマ別導線は [コンテンツ設計](planning/content-architecture.md)、研究の進め方は [研究方針](planning/research-policy.md) を参照してください。
+未着手のカテゴリ（`training/technical/`、`training/topics/`、`self-assessment/`、`audit/`、`tools/`、`templates/`、`references/` 等）は、実際のコンテンツを作成する段階で構成を追加します。将来の配置・正本・テーマ別導線は [コンテンツ設計](planning/content-architecture.md)、研究の進め方は [研究方針](planning/research-policy.md) を参照してください。
 
 ## 今後の開発・コンテンツ追加方針
 
