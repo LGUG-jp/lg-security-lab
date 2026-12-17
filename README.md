@@ -24,11 +24,11 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
   - [利用手順（README_JA_v1_1.txt）](docs/training/general/2026/README_JA_v1_1.txt)
   - [出典・確認状況](docs/training/general/2026/SOURCES.md) ／ [変更履歴](docs/training/general/2026/CHANGELOG.md)
 
-#### セキュリティ研修　管理職向け・標準版 v0.1（レビュー用）
+#### セキュリティ研修　管理職向け・標準版 v0.2（レビュー用）
 
 - **令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版・全21枚）**
   部長級・課長級等が単独で受講できます（20〜30分）。正式公開前のレビュー用です。
-  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v0_1_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v0_1.html)
+  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v0_2_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v0_2.html)
   - [利用手順](docs/training/management/2026/README_JA.txt) ／ [出典・確認状況](docs/training/management/2026/SOURCES.md) ／ [変更履歴](docs/training/management/2026/CHANGELOG.md)
 
 #### 実務ガイド・解説（Markdown原本）
@@ -96,7 +96,7 @@ lg-security-lab/
 │   ├── index.html                  # ポータルサイト
 │   ├── assets/                     # ポータル用スタイル・スクリプト
 │   ├── training/
-│   │   ├── management/2026/        # 令和8年度 管理職向け研修（標準版 v0.1・レビュー用）
+│   │   ├── management/2026/        # 令和8年度 管理職向け研修（標準版 v0.2・レビュー用）
 │   │   └── general/
 │   │       └── 2026/               # 令和8年度 一般職員向け研修（全国自治体共通版 v1.1）
 │   ├── guides/                     # 公開済み実務ガイド（Markdown原本・HTML閲覧版）
@@ -107,7 +107,7 @@ lg-security-lab/
     └── roadmap.md                  # 全体ロードマップ・今後の構想
 ```
 
-未着手のカテゴリ（`training/management/`、`training/technical/`、`training/topics/`、`self-assessment/`、`audit/`、`tools/`、`templates/`、`references/`、`research/` 等）は、実際のコンテンツを作成する段階で構成を追加します。将来の配置・正本・テーマ別導線は [コンテンツ設計](planning/content-architecture.md)、研究の進め方は [研究方針](planning/research-policy.md) を参照してください。
+未着手のカテゴリ（`training/technical/`、`training/topics/`、`self-assessment/`、`audit/`、`tools/`、`templates/`、`references/`、`research/` 等）は、実際のコンテンツを作成する段階で構成を追加します。将来の配置・正本・テーマ別導線は [コンテンツ設計](planning/content-architecture.md)、研究の進め方は [研究方針](planning/research-policy.md) を参照してください。
 
 ## 今後の開発・コンテンツ追加方針
 
