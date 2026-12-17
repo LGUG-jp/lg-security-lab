@@ -32,6 +32,13 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v1_0_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v1_0.html)
   - [利用手順](docs/training/management/2026/README_JA.txt) ／ [出典・確認状況](docs/training/management/2026/SOURCES.md) ／ [変更履歴](docs/training/management/2026/CHANGELOG.md)
 
+#### セキュリティ研修　テーマ別（AI脆弱性診断・公開版 v1.0）
+
+- **自治体のためのAI脆弱性診断 実践研修スライド（公開版 v1.0・全25枚：本編23枚＋用語解説付録2枚）**
+  自治体支援アドバイザー・情報システム担当・管理職向けに、AI脆弱性診断の仕組み、優先順位付け、契約・TCO、A市ケーススタディ演習、専門用語解説までをまとめた標準教材です（完全オフライン動作・編集機能なし）。
+  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_0_view.html)
+  - [利用手順](docs/training/topics/ai-vulnerability/2026/README_JA.txt) ／ [出典・確認状況](docs/training/topics/ai-vulnerability/2026/SOURCES.md) ／ [変更履歴](docs/training/topics/ai-vulnerability/2026/CHANGELOG.md)
+
 #### 実務ガイド・解説（Markdown原本）
 
 - [地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.1版）](docs/guides/governance/08_local-government-cybersecurity-governance-guide.md)
@@ -105,6 +112,7 @@ lg-security-lab/
 │   ├── assets/                     # ポータル用スタイル・スクリプト
 │   ├── training/
 │   │   ├── management/2026/        # 令和8年度 管理職向け研修（標準版 v1.0）
+│   │   ├── topics/ai-vulnerability/2026/ # AI脆弱性診断 実践研修（公開版 v1.0）
 │   │   └── general/
 │   │       └── 2026/               # 令和8年度 一般職員向け研修（全国自治体共通版 v1.1）
 │   ├── guides/                     # 公開済み実務ガイド（Markdown原本・HTML閲覧版）
@@ -121,7 +129,7 @@ lg-security-lab/
     └── roadmap.md                  # 全体ロードマップ・今後の構想
 ```
 
-未着手のカテゴリ（`training/technical/`、`training/topics/`、`self-assessment/`、`audit/`、`tools/`、`templates/`、`references/` 等）は、実際のコンテンツを作成する段階で構成を追加します。将来の配置・正本・テーマ別導線は [コンテンツ設計](planning/content-architecture.md)、研究の進め方は [研究方針](planning/research-policy.md) を参照してください。
+未着手のカテゴリ（`training/technical/`、`self-assessment/`、`audit/`、`tools/`、`templates/`、`references/` 等）は、実際のコンテンツを作成する段階で構成を追加します。将来の配置・正本・テーマ別導線は [コンテンツ設計](planning/content-architecture.md)、研究の進め方は [研究方針](planning/research-policy.md) を参照してください。
 
 ## 今後の開発・コンテンツ追加方針
 
