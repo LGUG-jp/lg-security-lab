@@ -14,7 +14,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 ## 提供するコンテンツ
 
-### 公開中
+### 公開中・レビュー用
 
 #### セキュリティ研修（一般職員向け）
 
@@ -23,6 +23,13 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
   - [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common_v1_1.html)（`E` キーで簡易エディターを起動し、自団体向けにカスタマイズ可能）
   - [利用手順（README_JA_v1_1.txt）](docs/training/general/2026/README_JA_v1_1.txt)
   - [出典・確認状況](docs/training/general/2026/SOURCES.md) ／ [変更履歴](docs/training/general/2026/CHANGELOG.md)
+
+#### セキュリティ研修　管理職向け・標準版 v0.1（レビュー用）
+
+- **令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版・全21枚）**
+  部長級・課長級等が単独で受講できます（20〜30分）。正式公開前のレビュー用です。
+  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v0_1_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v0_1.html)
+  - [利用手順](docs/training/management/2026/README_JA.txt) ／ [出典・確認状況](docs/training/management/2026/SOURCES.md) ／ [変更履歴](docs/training/management/2026/CHANGELOG.md)
 
 #### 実務ガイド・解説（Markdown原本）
 
@@ -39,7 +46,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 以下の領域を段階的に整備する計画です。未着手のコンテンツは [ロードマップ](planning/roadmap.md) で管理しています。
 
-- **セキュリティ研修**：年度別の一般職員向け研修の継続更新、管理職向け研修、情報システム担当者向け研修、テーマ別研修（内部不正対策、ランサムウェア対策等）
+- **セキュリティ研修**：年度別の一般職員向け研修の継続更新、管理職向け研修の正式公開、情報システム担当者向け研修、テーマ別研修（内部不正対策、ランサムウェア対策等）
 - **自己点検**：情報セキュリティ自己点検シート、職員・所属・システム管理者向けの点検資料
 - **内部監査**：内部監査実施要領、監査チェックリスト、監査報告書、改善状況のフォローアップ資料
 - **実務支援ツール**：システム管理台帳、インシデント対応支援、その他の情報セキュリティ関連実務支援ツール
@@ -89,6 +96,7 @@ lg-security-lab/
 │   ├── index.html                  # ポータルサイト
 │   ├── assets/                     # ポータル用スタイル・スクリプト
 │   ├── training/
+│   │   ├── management/2026/        # 令和8年度 管理職向け研修（標準版 v0.1・レビュー用）
 │   │   └── general/
 │   │       └── 2026/               # 令和8年度 一般職員向け研修（全国自治体共通版 v1.1）
 │   ├── guides/                     # 公開済み実務ガイド（Markdown原本・HTML閲覧版）
