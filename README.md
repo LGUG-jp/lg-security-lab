@@ -27,7 +27,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 #### セキュリティ研修　管理職向け・標準版 v1.0
 
 - **令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版・全21枚）**
-  部長級・課長級等が単独で受講できます（目安20〜30分）。編集可能版では、事故時の報告先や役割分担を自団体の手順に合わせて変更できます。
+  部長級・課長級等が単独で受講できます。所要時間の目安は個人受講で20〜30分、事例検討などの演習込みで約45分です。編集可能版では、事故時の報告先や役割分担を自団体の手順に合わせて変更できます。
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v1_0_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v1_0.html)
   - [利用手順](docs/training/management/2026/README_JA.txt) ／ [出典・確認状況](docs/training/management/2026/SOURCES.md) ／ [変更履歴](docs/training/management/2026/CHANGELOG.md)
 
