@@ -297,14 +297,19 @@
       const style = ALLOWED_COVER_STYLES.has(cov.style) ? cov.style : "general";
       const role = escapeHtml(cov.role || item.typeLabel || "");
       const caption = escapeHtml(cov.caption || "SECURITY");
-      return `
-      <article class="featured-row">
-        <div class="course-cover ${style}" aria-hidden="true">
+      const coverHtml = cov.image
+        ? `<div class="course-cover has-thumb" aria-hidden="true">
+          <img class="course-cover-img" src="${escapeHtml(cov.image)}" alt="" width="640" height="360" loading="lazy" decoding="async">
+        </div>`
+        : `<div class="course-cover ${style}" aria-hidden="true">
           <span class="cover-decoration"></span>
           <span class="cover-role">${role}</span>
           <strong>${caption}</strong>
           <span class="cover-caption">LG-Security-Lab</span>
-        </div>
+        </div>`;
+      return `
+      <article class="featured-row">
+        ${coverHtml}
         <div class="featured-info">
           <div class="featured-kicker">${role} <span>・ ${escapeHtml(item.version)}</span></div>
           <h3><a href="${escapeHtml(item.primaryAction.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h3>

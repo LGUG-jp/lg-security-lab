@@ -203,5 +203,18 @@ class PortalBuildTest(unittest.TestCase):
         ids = re.findall(r'\bid="([^"]+)"', stripped)
         self.assertEqual(len(ids), len(set(ids)), f"Duplicate IDs found: {[x for x in ids if ids.count(x) > 1]}")
 
+    def test_rejects_invalid_cover_image(self) -> None:
+        for bad_img in (
+            "assets/thumbnails/missing.svg",
+            "https://example.com/thumb.png",
+            "../README.md",
+            "index.html",
+            "guides/governance/08_local-government-cybersecurity-governance-guide.md",
+        ):
+            broken = copy.deepcopy(self.catalog)
+            broken["items"][0]["cover"]["image"] = bad_img
+            with self.assertRaises(build.ValidationError):
+                build.validate_catalog(broken, build.DEFAULT_DOCS)
+
 if __name__ == "__main__":
     unittest.main()
