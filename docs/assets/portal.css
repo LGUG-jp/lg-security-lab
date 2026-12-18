@@ -1,18 +1,18 @@
 :root {
-  --navy-950: #071d33;
-  --navy-900: #0a2845;
-  --navy-800: #113b63;
-  --blue-700: #135d9e;
-  --blue-600: #1b73bf;
-  --teal-700: #0b6e66;
-  --teal-600: #0f8a80;
-  --teal-100: #e5f5f3;
-  --sky-100: #ebf3fa;
+  --navy-950: #071426;
+  --navy-900: #0b1f3a;
+  --navy-800: #153a59;
+  --blue-700: #0369a1;
+  --blue-600: #075985;
+  --teal-700: #0369a1;
+  --teal-600: #075985;
+  --teal-100: #e0f2fe;
+  --sky-100: #eef4fa;
   --bg: #f5f8fc;
   --surface: #ffffff;
-  --border: #d5e1ec;
-  --ink: #122436;
-  --ink-muted: #4a6075;
+  --border: #dbe4ee;
+  --ink: #15253b;
+  --ink-muted: #435773;
   --amber-bg: #fff8e6;
   --amber-border: #e0a82e;
   --amber-ink: #5c3d00;
@@ -53,7 +53,7 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid #e68a00;
+  outline: 3px solid #0e7490;
   outline-offset: 2px;
 }
 

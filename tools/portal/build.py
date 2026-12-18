@@ -181,6 +181,13 @@ def validate_catalog(catalog: dict[str, Any], docs_dir: Path) -> dict[str, int]:
                 raise ValidationError(f"{ctx}.cover はオブジェクトである必要があります")
             if cover.get("style") not in ALLOWED_COVER_STYLES:
                 raise ValidationError(f"{ctx}.cover.style が未許可です: {cover.get('style')!r}")
+            cover_image = cover.get("image")
+            if cover_image is not None:
+                if not isinstance(cover_image, str) or cover_image.startswith("https://"):
+                    raise ValidationError(
+                        f"{ctx}.cover.image は docs/ 配下のローカル相対パスで指定してください: {cover_image!r}"
+                    )
+                _validate_href(cover_image, docs_dir, f"{ctx}.cover.image")
 
         primary = item.get("primary_action")
         if not isinstance(primary, dict):

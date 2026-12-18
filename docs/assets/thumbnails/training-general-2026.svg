@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="令和8年度 情報セキュリティ研修 表紙">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071426"/>
+      <stop offset="55%" stop-color="#0b2847"/>
+      <stop offset="100%" stop-color="#0e3c62"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#72def3" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+  <circle cx="566" cy="212" r="102" fill="none" stroke="#38d9f5" stroke-opacity="0.28" stroke-width="1.5"/>
+  <circle cx="554" cy="204" r="88" fill="none" stroke="#38d9f5" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <g font-family="BIZ UDPGothic, Noto Sans CJK JP, Yu Gothic UI, Meiryo, sans-serif">
+    <text x="36" y="78" fill="#5ce1e6" font-size="14" font-weight="700" letter-spacing="1.2">令和8年度　情報セキュリティ研修</text>
+    <text x="36" y="128" fill="#ffffff" font-size="34" font-weight="800">一人ひとりの行動で、</text>
+    <text x="36" y="172" fill="#5ce1e6" font-size="34" font-weight="800">住民の情報<tspan fill="#ffffff">を守る</tspan></text>
+    <text x="36" y="210" fill="#cbd8e6" font-size="14">普段のパソコン・システム・データ・ID の扱いを見直し、</text>
+    <text x="36" y="232" fill="#cbd8e6" font-size="14">「うっかり」「知らなかった」による事故を防ぎます。</text>
+    <g font-size="11.5" fill="#d8e6f3">
+      <rect x="36" y="256" width="204" height="24" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#72def3" stroke-opacity="0.35"/>
+      <text x="138" y="272" text-anchor="middle">全職員対象（会計年度任用職員含む）</text>
+      <rect x="248" y="256" width="108" height="24" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#72def3" stroke-opacity="0.35"/>
+      <text x="302" y="272" text-anchor="middle">全国自治体共通版</text>
+      <rect x="364" y="256" width="46" height="24" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#72def3" stroke-opacity="0.35"/>
+      <text x="387" y="272" text-anchor="middle">v1.1</text>
+      <rect x="36" y="288" width="218" height="24" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#72def3" stroke-opacity="0.35"/>
+      <text x="145" y="304" text-anchor="middle">個人受講 25〜35分／実演込み 約45分</text>
+    </g>
+  </g>
+</svg>

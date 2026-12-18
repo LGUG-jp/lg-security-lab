@@ -30,29 +30,86 @@
       }
     ],
     "management_categories": [
-      { "id": "training", "label": "セキュリティ研修" },
-      { "id": "self-check", "label": "自己点検" },
-      { "id": "internal-audit", "label": "内部監査" },
-      { "id": "tools", "label": "実務支援ツール" },
-      { "id": "guides", "label": "実務ガイド・解説" },
-      { "id": "templates", "label": "様式・参考資料" },
-      { "id": "research", "label": "研究・技術検証" }
+      {
+        "id": "training",
+        "label": "セキュリティ研修"
+      },
+      {
+        "id": "self-check",
+        "label": "自己点検"
+      },
+      {
+        "id": "internal-audit",
+        "label": "内部監査"
+      },
+      {
+        "id": "tools",
+        "label": "実務支援ツール"
+      },
+      {
+        "id": "guides",
+        "label": "実務ガイド・解説"
+      },
+      {
+        "id": "templates",
+        "label": "様式・参考資料"
+      },
+      {
+        "id": "research",
+        "label": "研究・技術検証"
+      }
     ],
     "types": [
-      { "id": "training", "label": "研修" },
-      { "id": "guide", "label": "ガイド" },
-      { "id": "research", "label": "研究" },
-      { "id": "tool", "label": "Webツール" },
-      { "id": "quiz", "label": "理解度テスト" },
-      { "id": "checklist", "label": "点検・監査様式" }
+      {
+        "id": "training",
+        "label": "研修"
+      },
+      {
+        "id": "guide",
+        "label": "ガイド"
+      },
+      {
+        "id": "research",
+        "label": "研究"
+      },
+      {
+        "id": "tool",
+        "label": "Webツール"
+      },
+      {
+        "id": "quiz",
+        "label": "理解度テスト"
+      },
+      {
+        "id": "checklist",
+        "label": "点検・監査様式"
+      }
     ],
     "audiences": [
-      { "id": "general", "label": "一般職員" },
-      { "id": "newcomer", "label": "新人職員" },
-      { "id": "manager", "label": "管理職・CISO" },
-      { "id": "it_staff", "label": "情報システム担当" },
-      { "id": "procurement", "label": "調達・監査担当" },
-      { "id": "advisor", "label": "支援アドバイザー" }
+      {
+        "id": "general",
+        "label": "一般職員"
+      },
+      {
+        "id": "newcomer",
+        "label": "新人職員"
+      },
+      {
+        "id": "manager",
+        "label": "管理職・CISO"
+      },
+      {
+        "id": "it_staff",
+        "label": "情報システム担当"
+      },
+      {
+        "id": "procurement",
+        "label": "調達・監査担当"
+      },
+      {
+        "id": "advisor",
+        "label": "支援アドバイザー"
+      }
     ],
     "themes": [
       {
@@ -81,9 +138,18 @@
       }
     ],
     "formats": [
-      { "id": "html-view", "label": "HTML閲覧版" },
-      { "id": "html-edit", "label": "HTML編集版" },
-      { "id": "markdown", "label": "Markdown" }
+      {
+        "id": "html-view",
+        "label": "HTML閲覧版"
+      },
+      {
+        "id": "html-edit",
+        "label": "HTML編集版"
+      },
+      {
+        "id": "markdown",
+        "label": "Markdown"
+      }
     ]
   },
   "items": [
@@ -95,7 +161,10 @@
       "purpose": "learn",
       "management_category": "training",
       "type": "training",
-      "audiences": ["general", "newcomer"],
+      "audiences": [
+        "general",
+        "newcomer"
+      ],
       "theme": "governance",
       "version": "v1.1",
       "fiscal_year": "R8",
@@ -104,7 +173,12 @@
       "reference_date": "2026-12-16",
       "published": true,
       "featured": true,
-      "cover": { "style": "general", "role": "全職員向け", "caption": "SECURITY" },
+      "cover": {
+        "style": "general",
+        "role": "全職員向け",
+        "caption": "SECURITY",
+        "image": "assets/thumbnails/training-general-2026.svg"
+      },
       "format_label": "HTMLスライド（閲覧版・編集可能版）",
       "shortcuts": "← → 移動 ／ Home 表紙 ／ End まとめ ／ F 全画面 ／ E 編集（編集可能版）",
       "meta": {
@@ -112,7 +186,10 @@
         "duration": "個人受講25〜35分（実演込み約45分）",
         "offline": true
       },
-      "formats": ["html-view", "html-edit"],
+      "formats": [
+        "html-view",
+        "html-edit"
+      ],
       "primary_action": {
         "label": "スライドを開く",
         "href": "training/general/2026/R8_security_common_v1_1_view.html"
@@ -151,7 +228,10 @@
         "初動報告",
         "地方自治法"
       ],
-      "related_issues": [2, 26]
+      "related_issues": [
+        2,
+        26
+      ]
     },
     {
       "id": "training-management-2026",
@@ -161,7 +241,9 @@
       "purpose": "learn",
       "management_category": "training",
       "type": "training",
-      "audiences": ["manager"],
+      "audiences": [
+        "manager"
+      ],
       "theme": "governance",
       "version": "v1.0",
       "fiscal_year": "R8",
@@ -170,7 +252,12 @@
       "reference_date": "2026-12-16",
       "published": true,
       "featured": true,
-      "cover": { "style": "management", "role": "管理職向け", "caption": "GOVERNANCE" },
+      "cover": {
+        "style": "management",
+        "role": "管理職向け",
+        "caption": "GOVERNANCE",
+        "image": "assets/thumbnails/training-management-2026.svg"
+      },
       "format_label": "HTMLスライド（閲覧版・編集可能版）",
       "shortcuts": "← → 移動 ／ Home 表紙 ／ End まとめ ／ F 全画面 ／ E 編集（編集可能版）",
       "meta": {
@@ -178,7 +265,10 @@
         "duration": "個人受講20〜30分（演習込み約45分）",
         "offline": true
       },
-      "formats": ["html-view", "html-edit"],
+      "formats": [
+        "html-view",
+        "html-edit"
+      ],
       "primary_action": {
         "label": "スライドを開く",
         "href": "training/management/2026/R8_management_v1_0_view.html"
@@ -216,7 +306,9 @@
         "完了確認",
         "ケーススタディ"
       ],
-      "related_issues": [36]
+      "related_issues": [
+        36
+      ]
     },
     {
       "id": "training-ai-vuln-2026",
@@ -226,7 +318,11 @@
       "purpose": "learn",
       "management_category": "training",
       "type": "training",
-      "audiences": ["it_staff", "manager", "advisor"],
+      "audiences": [
+        "it_staff",
+        "manager",
+        "advisor"
+      ],
       "theme": "ai-vulnerability",
       "version": "v1.0",
       "fiscal_year": "R8",
@@ -235,7 +331,12 @@
       "reference_date": "2026-12-17",
       "published": true,
       "featured": true,
-      "cover": { "style": "ai", "role": "実践研修", "caption": "AI SECURITY" },
+      "cover": {
+        "style": "ai",
+        "role": "実践研修",
+        "caption": "AI SECURITY",
+        "image": "assets/thumbnails/training-ai-vuln-2026.svg"
+      },
       "format_label": "HTMLスライド（オフライン対応）",
       "shortcuts": "← → 移動 ／ N ノート ／ G 用語解説 ／ T 目次 ／ F 全画面",
       "meta": {
@@ -243,7 +344,9 @@
         "duration": "本編23枚＋用語解説2枚",
         "offline": true
       },
-      "formats": ["html-view"],
+      "formats": [
+        "html-view"
+      ],
       "primary_action": {
         "label": "スライドを開く",
         "href": "training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_0_view.html"
@@ -274,7 +377,9 @@
         "スピーカーノート",
         "用語解説"
       ],
-      "related_issues": [16]
+      "related_issues": [
+        16
+      ]
     },
     {
       "id": "guide-08-governance",
@@ -284,7 +389,12 @@
       "purpose": "research",
       "management_category": "guides",
       "type": "guide",
-      "audiences": ["general", "manager", "it_staff", "procurement"],
+      "audiences": [
+        "general",
+        "manager",
+        "it_staff",
+        "procurement"
+      ],
       "theme": "governance",
       "version": "第1.1版",
       "fiscal_year": "R8",
@@ -298,7 +408,9 @@
         "guide_number": "08",
         "offline": true
       },
-      "formats": ["markdown"],
+      "formats": [
+        "markdown"
+      ],
       "primary_action": {
         "label": "GitHubで読む",
         "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/guides/governance/08_local-government-cybersecurity-governance-guide.md"
@@ -325,7 +437,9 @@
         "庁内体制",
         "財政措置"
       ],
-      "related_issues": [12]
+      "related_issues": [
+        12
+      ]
     },
     {
       "id": "guide-07-architecture",
@@ -335,7 +449,11 @@
       "purpose": "research",
       "management_category": "guides",
       "type": "guide",
-      "audiences": ["it_staff", "manager", "procurement"],
+      "audiences": [
+        "it_staff",
+        "manager",
+        "procurement"
+      ],
       "theme": "architecture",
       "version": "第1版",
       "fiscal_year": "R8",
@@ -349,7 +467,9 @@
         "guide_number": "07",
         "offline": true
       },
-      "formats": ["markdown"],
+      "formats": [
+        "markdown"
+      ],
       "primary_action": {
         "label": "GitHubで読む",
         "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/guides/architecture/07_local-government-security-architecture-guide.md"
@@ -376,7 +496,9 @@
         "ゼロトラスト",
         "セキュリティクラウド"
       ],
-      "related_issues": [13]
+      "related_issues": [
+        13
+      ]
     },
     {
       "id": "research-06-global-threats",
@@ -386,7 +508,11 @@
       "purpose": "trends",
       "management_category": "research",
       "type": "research",
-      "audiences": ["it_staff", "manager", "procurement"],
+      "audiences": [
+        "it_staff",
+        "manager",
+        "procurement"
+      ],
       "theme": "global-threats",
       "version": "第1版",
       "fiscal_year": "R8",
@@ -400,7 +526,9 @@
         "guide_number": "06",
         "offline": true
       },
-      "formats": ["markdown"],
+      "formats": [
+        "markdown"
+      ],
       "primary_action": {
         "label": "GitHubで読む",
         "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.md"
@@ -433,7 +561,10 @@
         "国際動向",
         "CSIRT"
       ],
-      "related_issues": [14, 20]
+      "related_issues": [
+        14,
+        20
+      ]
     },
     {
       "id": "guide-01-ai-vuln-hearing",
@@ -443,7 +574,10 @@
       "purpose": "research",
       "management_category": "guides",
       "type": "guide",
-      "audiences": ["it_staff", "advisor"],
+      "audiences": [
+        "it_staff",
+        "advisor"
+      ],
       "theme": "ai-vulnerability",
       "version": "第3.2版",
       "fiscal_year": "R8",
@@ -457,7 +591,10 @@
         "guide_number": "01",
         "offline": true
       },
-      "formats": ["html-view", "markdown"],
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
       "primary_action": {
         "label": "HTMLで読む",
         "href": "guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.html"
@@ -482,7 +619,10 @@
         "導入判断",
         "DS-930"
       ],
-      "related_issues": [15, 38]
+      "related_issues": [
+        15,
+        38
+      ]
     },
     {
       "id": "guide-02-ai-vuln-practical",
@@ -492,7 +632,10 @@
       "purpose": "research",
       "management_category": "guides",
       "type": "guide",
-      "audiences": ["it_staff", "advisor"],
+      "audiences": [
+        "it_staff",
+        "advisor"
+      ],
       "theme": "ai-vulnerability",
       "version": "第2.2版",
       "fiscal_year": "R8",
@@ -506,7 +649,10 @@
         "guide_number": "02",
         "offline": true
       },
-      "formats": ["html-view", "markdown"],
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
       "primary_action": {
         "label": "HTMLで読む",
         "href": "guides/ai-vulnerability/02_ai-vulnerability-assessment-practical-guide.html"
@@ -531,7 +677,10 @@
         "診断手法",
         "実施手順"
       ],
-      "related_issues": [15, 38]
+      "related_issues": [
+        15,
+        38
+      ]
     },
     {
       "id": "guide-03-ai-vuln-low-cost",
@@ -541,7 +690,9 @@
       "purpose": "research",
       "management_category": "guides",
       "type": "guide",
-      "audiences": ["it_staff"],
+      "audiences": [
+        "it_staff"
+      ],
       "theme": "ai-vulnerability",
       "version": "第2.2版",
       "fiscal_year": "R8",
@@ -555,7 +706,10 @@
         "guide_number": "03",
         "offline": true
       },
-      "formats": ["html-view", "markdown"],
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
       "primary_action": {
         "label": "HTMLで読む",
         "href": "guides/ai-vulnerability/03_low-cost-and-inhouse-ai-guide.html"
@@ -580,7 +734,10 @@
         "汎用AI",
         "外部委託"
       ],
-      "related_issues": [15, 38]
+      "related_issues": [
+        15,
+        38
+      ]
     },
     {
       "id": "guide-04-ai-vuln-mic-13",
@@ -590,7 +747,11 @@
       "purpose": "research",
       "management_category": "guides",
       "type": "guide",
-      "audiences": ["it_staff", "procurement", "advisor"],
+      "audiences": [
+        "it_staff",
+        "procurement",
+        "advisor"
+      ],
       "theme": "ai-vulnerability",
       "version": "第2.2版",
       "fiscal_year": "R8",
@@ -605,7 +766,10 @@
         "offline": true,
         "notes": "13サービス比較確認日：2026-12-16"
       },
-      "formats": ["html-view", "markdown"],
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
       "primary_action": {
         "label": "HTMLで読む",
         "href": "guides/ai-vulnerability/04_mic-13-services-comparison-guide.html"
@@ -631,7 +795,10 @@
         "見積り",
         "調達"
       ],
-      "related_issues": [15, 38]
+      "related_issues": [
+        15,
+        38
+      ]
     },
     {
       "id": "guide-05-ai-vuln-ciso",
@@ -641,7 +808,9 @@
       "purpose": "research",
       "management_category": "guides",
       "type": "guide",
-      "audiences": ["manager"],
+      "audiences": [
+        "manager"
+      ],
       "theme": "ai-vulnerability",
       "version": "第2.2版",
       "fiscal_year": "R8",
@@ -655,7 +824,10 @@
         "guide_number": "05",
         "offline": true
       },
-      "formats": ["html-view", "markdown"],
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
       "primary_action": {
         "label": "HTMLで読む",
         "href": "guides/ai-vulnerability/05_ciso-executive-overview.html"
@@ -681,7 +853,10 @@
         "残存リスク",
         "意思決定"
       ],
-      "related_issues": [15, 38]
+      "related_issues": [
+        15,
+        38
+      ]
     }
   ],
   "collections": [
@@ -697,7 +872,10 @@
         "guide-04-ai-vuln-mic-13",
         "training-ai-vuln-2026"
       ],
-      "related_issues": [15, 16]
+      "related_issues": [
+        15,
+        16
+      ]
     },
     {
       "id": "course-newcomer-it",
@@ -705,7 +883,9 @@
       "description": "配属直後の情報システム担当者向けに体系的な学習コースを整備予定。",
       "status": "planned",
       "item_ids": [],
-      "related_issues": [40]
+      "related_issues": [
+        40
+      ]
     }
   ],
   "roadmap": [

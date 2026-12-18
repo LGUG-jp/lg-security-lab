@@ -176,7 +176,8 @@
       "cover": {
         "style": "general",
         "role": "全職員向け",
-        "caption": "SECURITY"
+        "caption": "SECURITY",
+        "image": "assets/thumbnails/training-general-2026.svg"
       },
       "format_label": "HTMLスライド（閲覧版・編集可能版）",
       "shortcuts": "← → 移動 ／ Home 表紙 ／ End まとめ ／ F 全画面 ／ E 編集（編集可能版）",
@@ -254,7 +255,8 @@
       "cover": {
         "style": "management",
         "role": "管理職向け",
-        "caption": "GOVERNANCE"
+        "caption": "GOVERNANCE",
+        "image": "assets/thumbnails/training-management-2026.svg"
       },
       "format_label": "HTMLスライド（閲覧版・編集可能版）",
       "shortcuts": "← → 移動 ／ Home 表紙 ／ End まとめ ／ F 全画面 ／ E 編集（編集可能版）",
@@ -332,7 +334,8 @@
       "cover": {
         "style": "ai",
         "role": "実践研修",
-        "caption": "AI SECURITY"
+        "caption": "AI SECURITY",
+        "image": "assets/thumbnails/training-ai-vuln-2026.svg"
       },
       "format_label": "HTMLスライド（オフライン対応）",
       "shortcuts": "← → 移動 ／ N ノート ／ G 用語解説 ／ T 目次 ／ F 全画面",
