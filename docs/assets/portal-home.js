@@ -316,7 +316,7 @@
           <p>${escapeHtml(item.shortNote)}</p>
         </div>
         <div class="featured-actions">
-          <a class="btn btn-primary" href="${escapeHtml(item.primaryAction.url)}" target="_blank" rel="noopener">スライドを開く <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" href="${escapeHtml(item.primaryAction.url)}" target="_blank" rel="noopener">${escapeHtml(item.primaryAction.label || "開く")} <span aria-hidden="true">↗</span></a>
           <button type="button" class="btn btn-ghost btn-sm" data-open-detail="${escapeHtml(item.id)}">詳細・配布物</button>
         </div>
       </article>`;
@@ -341,7 +341,7 @@
     const chips = [];
     if (state.query.trim()) chips.push({ key: "query", label: `キーワード: ${state.query.trim()}` });
     if (state.type !== "all") {
-      const map = { training: "研修", guide: "ガイド", research: "研究" };
+      const map = { training: "研修", guide: "ガイド", research: "研究", tool: "Webツール" };
       chips.push({ key: "type", label: `種別: ${map[state.type]}` });
     }
     if (state.audience !== "all") chips.push({ key: "audience", label: `対象者: ${state.audience}` });

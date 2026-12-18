@@ -857,6 +857,66 @@
         15,
         38
       ]
+    },
+    {
+      "id": "tool-ai-vuln-hearing",
+      "title": "自治体向けAI脆弱性診断 初回ヒアリングWebツール",
+      "short_note": "オフライン完結・JSON保存/復元・A4印刷対応",
+      "summary": "初回相談の事前整理から詳細ヒアリング24項目、対象システム整理・優先順位付け（5+1軸）、診断方式の選定までをブラウザ内で完結できる実務支援Webツール。外部送信や自動保存は行わず、JSONによる保存・復元とA4印刷（PDF保存）に対応します。",
+      "purpose": "practice",
+      "management_category": "tools",
+      "type": "tool",
+      "audiences": [
+        "advisor",
+        "it_staff",
+        "manager",
+        "procurement"
+      ],
+      "theme": "ai-vulnerability",
+      "version": "v2.1準拠",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-18",
+      "reference_date": "2026-12-18",
+      "published": true,
+      "featured": true,
+      "format_label": "オフラインWebツール（JSON保存・A4印刷対応）",
+      "meta": {
+        "offline": true,
+        "notes": "自治体向けAI脆弱性診断 初回ヒアリングシート v2.1準拠・外部送信なし"
+      },
+      "formats": [
+        "html-view"
+      ],
+      "primary_action": {
+        "label": "Webツールを開く",
+        "href": "tools/ai-vulnerability/hearing/index.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "導入・判断ステップガイドを読む",
+          "sub": "01_initial-hearing-and-adoption-guide.html",
+          "href": "guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.html"
+        },
+        {
+          "label": "テーマページを見る",
+          "sub": "AI脆弱性診断の関連資料",
+          "href": "topics/ai-vulnerability/index.html"
+        }
+      ],
+      "keywords": [
+        "初回ヒアリング",
+        "Webツール",
+        "オフライン",
+        "LGWAN",
+        "優先順位付け",
+        "JSON保存",
+        "A4印刷",
+        "AI脆弱性診断"
+      ],
+      "related_issues": [
+        17
+      ]
     }
   ],
   "collections": [
@@ -868,13 +928,15 @@
       "item_ids": [
         "guide-05-ai-vuln-ciso",
         "guide-01-ai-vuln-hearing",
+        "tool-ai-vuln-hearing",
         "guide-02-ai-vuln-practical",
         "guide-04-ai-vuln-mic-13",
         "training-ai-vuln-2026"
       ],
       "related_issues": [
         15,
-        16
+        16,
+        17
       ]
     },
     {
@@ -912,10 +974,10 @@
     },
     {
       "id": "rm-web-tools",
-      "title": "初回ヒアリング・責任分界・低コスト診断TCO試算Webツール",
+      "title": "責任分界・契約確認／低コスト診断TCO試算Webツール",
       "purpose": "practice",
       "status": "planned",
-      "issue": 17
+      "issue": 18
     },
     {
       "id": "rm-self-check-audit",
@@ -933,6 +995,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-18",
+      "label": "Webツール",
+      "title": "自治体向けAI脆弱性診断 初回ヒアリングWebツール（v2.1準拠）",
+      "summary": "初回相談〜詳細24項目〜優先順位付け5+1軸〜診断方式選定をオフライン完結で支援。JSON保存/復元・A4印刷対応（#17）",
+      "item_id": "tool-ai-vuln-hearing"
+    },
     {
       "date": "2026-12-17",
       "label": "研修",
