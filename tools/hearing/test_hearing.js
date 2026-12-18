@@ -153,6 +153,7 @@ test('異常系JSON（不正構文・別ツール・未定義選択肢・XSS文�
 
   const malformed = JSON.stringify({
     tool: 'lg-security-lab-initial-hearing',
+    schemaVersion: '1.0',
     data: {
       meta: {
         consultationDate: '2026/12/18',
@@ -177,10 +178,13 @@ test('異常系JSON（不正構文・別ツール・未定義選択肢・XSS文�
 test('境界値・セキュリティ異常系JSON（無関係JSON・data欠損・非実在日・非boolean・BiDi制御文字・Prototype Pollution）を安全に処理する', () => {
   assert.strictEqual(L.validateAndNormalizeImport('{}').ok, false);
   assert.strictEqual(L.validateAndNormalizeImport(JSON.stringify({ foo: 'bar' })).ok, false);
-  assert.strictEqual(L.validateAndNormalizeImport(JSON.stringify({ tool: 'other-tool' })).ok, false);
+  assert.strictEqual(L.validateAndNormalizeImport(JSON.stringify({ meta: {} })).ok, false);
+  assert.strictEqual(L.validateAndNormalizeImport(JSON.stringify({ tool: 'other-tool', schemaVersion: '1.0', data: { meta: {} } })).ok, false);
   assert.strictEqual(L.validateAndNormalizeImport(JSON.stringify({ tool: 'lg-security-lab-initial-hearing' })).ok, false);
+  assert.strictEqual(L.validateAndNormalizeImport(JSON.stringify({ tool: 'lg-security-lab-initial-hearing', data: { meta: {} } })).ok, false);
+  assert.strictEqual(L.validateAndNormalizeImport(JSON.stringify({ tool: 'lg-security-lab-initial-hearing', schemaVersion: '2.0', data: { meta: {} } })).ok, false);
 
-  const edgeJson = '{"tool":"lg-security-lab-initial-hearing","data":{"__proto__":{"polluted":true},"constructor":{"prototype":{"polluted2":true}},"meta":{"consultationDate":"2026-02-31","caseTitle":"A\\u0000B\\u202EC\\nD"},"purposes":{"HRG-P01":{"selected":"false","memo":"m"}},"evidence":{"PRI-E01":{"answer":"不正値"}},"systems":[null,{"name":"Sys1","exposure":"高","feasibility":"低"}]}}';
+  const edgeJson = '{"tool":"lg-security-lab-initial-hearing","schemaVersion":"1.0","data":{"__proto__":{"polluted":true},"constructor":{"prototype":{"polluted2":true}},"meta":{"consultationDate":"2026-02-31","caseTitle":"A\\u0000B\\u202EC\\nD"},"purposes":{"HRG-P01":{"selected":"false","memo":"m"}},"evidence":{"PRI-E01":{"answer":"不正値"}},"systems":[null,{"name":"Sys1","exposure":"高","feasibility":"低"}]}}';
   const res = L.validateAndNormalizeImport(edgeJson);
   assert.strictEqual(res.ok, true);
   assert.strictEqual(({}).polluted, undefined);
@@ -246,6 +250,32 @@ test('静的安全性検査：外部送信・無断永続化・危険DOM/eval AP
   assert.strictEqual(htmlSrc.includes("img-src 'self';"), true, 'CSPのimg-srcが最小化されていること');
   assert.strictEqual(/<script[^>]+src=["']https?:/i.test(htmlSrc), false, '外部スクリプトなし');
   assert.strictEqual(/<link[^>]+href=["']https?:/i.test(htmlSrc), false, '外部スタイルなし');
+});
+
+
+test('読込失敗・未保存判定（スナップショット比較）で直前の入力状態が保持される', () => {
+  const current = L.createEmptyState();
+  const initialSnap = L.getStateSnapshot(current);
+  current.meta.caseTitle = '架空B市 入力中データ';
+  current.quick['HRG-M01'].answer = '該当あり（一覧把握済）';
+  const dirtySnap = L.getStateSnapshot(current);
+  assert.notStrictEqual(dirtySnap, initialSnap);
+
+  // 失敗読込（形式不正・未対応版）で呼び出し元状態が変わらない
+  const bad1 = L.validateAndNormalizeImport(JSON.stringify({ meta: { caseTitle: '上書き試行' } }));
+  const bad2 = L.validateAndNormalizeImport(JSON.stringify({ tool: 'lg-security-lab-initial-hearing', schemaVersion: '9.9', data: { meta: { caseTitle: '上書き試行' } } }));
+  assert.strictEqual(bad1.ok, false);
+  assert.strictEqual(bad2.ok, false);
+  assert.strictEqual(L.getStateSnapshot(current), dirtySnap);
+
+  // 正常JSONでも呼び出し側がキャンセル（不適用）すれば直前入力が残る
+  const incoming = L.createEmptyState();
+  incoming.meta.caseTitle = '別案件データ';
+  const validRes = L.validateAndNormalizeImport(L.serializeState(incoming));
+  assert.strictEqual(validRes.ok, true);
+  // キャンセル想定（current を差し替えない）
+  assert.strictEqual(current.meta.caseTitle, '架空B市 入力中データ');
+  assert.strictEqual(L.getStateSnapshot(current), dirtySnap);
 });
 
 console.log(`ALL ${passed} TESTS PASSED`);
