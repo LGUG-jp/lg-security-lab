@@ -148,6 +148,26 @@
     }
   }
 
+  const LEGACY_HOME_ANCHORS = {
+    "#categories": "purpose-heading",
+    "#topics": "theme-heading",
+    "#updates": "updates-section",
+    "#howto": "new-heading",
+    "#contribute": "contribute"
+  };
+
+  const LEGACY_ITEM_ANCHORS = {
+    "#training-ai-vuln": { type: "training", itemId: "training-ai-vuln-2026" },
+    "#guide-01": { type: "guide", itemId: "guide-01-ai-vuln-hearing" },
+    "#guide-02": { type: "guide", itemId: "guide-02-ai-vuln-practical" },
+    "#guide-03": { type: "guide", itemId: "guide-03-ai-vuln-low-cost" },
+    "#guide-04": { type: "guide", itemId: "guide-04-ai-vuln-mic-13" },
+    "#guide-05": { type: "guide", itemId: "guide-05-ai-vuln-ciso" },
+    "#guide-06": { type: "research", itemId: "research-06-global-threats" },
+    "#guide-07": { type: "guide", itemId: "guide-07-architecture" },
+    "#guide-08": { type: "guide", itemId: "guide-08-governance" }
+  };
+
   function readUrlHash() {
     const hash = window.location.hash || "";
     Object.assign(state, {
@@ -161,10 +181,31 @@
       sort: "newest",
       layout: "list"
     });
-    if (!hash.startsWith("#catalog")) return;
+    if (hash === "#training") {
+      state.page = "catalog";
+      state.type = "training";
+      return { scrollToId: null, openItemId: null };
+    }
+    if (hash === "#guides") {
+      state.page = "catalog";
+      state.type = "guide";
+      return { scrollToId: null, openItemId: null };
+    }
+    if (LEGACY_ITEM_ANCHORS[hash]) {
+      const target = LEGACY_ITEM_ANCHORS[hash];
+      state.page = "catalog";
+      state.type = target.type;
+      return { scrollToId: null, openItemId: target.itemId };
+    }
+    if (LEGACY_HOME_ANCHORS[hash]) {
+      return { scrollToId: LEGACY_HOME_ANCHORS[hash], openItemId: null };
+    }
+    if (!hash.startsWith("#catalog")) {
+      return { scrollToId: null, openItemId: null };
+    }
     state.page = "catalog";
     const idx = hash.indexOf("?");
-    if (idx === -1) return;
+    if (idx === -1) return { scrollToId: null, openItemId: null };
     const params = new URLSearchParams(hash.slice(idx + 1));
     state.query = params.get("q") || "";
     state.type = params.get("type") || "all";
@@ -174,6 +215,18 @@
     state.year = params.get("year") || "all";
     state.sort = params.get("sort") || "newest";
     state.layout = params.get("view") === "card" ? "card" : "list";
+    return { scrollToId: null, openItemId: null };
+  }
+
+  function applyHashSideEffects(route) {
+    if (!route) return;
+    if (route.scrollToId) {
+      const target = document.getElementById(route.scrollToId);
+      if (target) target.scrollIntoView({ behavior: "auto" });
+    }
+    if (route.openItemId) {
+      openDetailModal(route.openItemId);
+    }
   }
 
   function normalizeSearch(value) {
@@ -235,11 +288,15 @@
     });
   }
 
+  const ALLOWED_COVER_STYLES = new Set(["general", "management", "ai"]);
+
   function renderHomeFeatured() {
     const items = CATALOG.filter((c) => c.featured);
     el.homeFeaturedGrid.innerHTML = items.map((item) => {
       const cov = item.cover || { style: "general", role: item.typeLabel, caption: "SECURITY" };
-      const [style, role, caption] = [cov.style, cov.role, cov.caption];
+      const style = ALLOWED_COVER_STYLES.has(cov.style) ? cov.style : "general";
+      const role = escapeHtml(cov.role || item.typeLabel || "");
+      const caption = escapeHtml(cov.caption || "SECURITY");
       return `
       <article class="featured-row">
         <div class="course-cover ${style}" aria-hidden="true">
@@ -422,12 +479,18 @@
           <span>${escapeHtml(item.primaryAction.label)}</span>
           <span class="dialog-link-sub">公開ページを開く ↗</span>
         </a>
-        ${item.secondaryActions.map((act) => `
-          <a class="dialog-link-row" href="${escapeHtml(act.url)}" target="_blank" rel="noopener">
+        ${item.secondaryActions.map((act) => {
+          const isDownload = Boolean(act.download);
+          const linkAttrs = isDownload
+            ? `download="${escapeHtml(act.download)}"`
+            : 'target="_blank" rel="noopener"';
+          const indicator = isDownload ? " ↓" : " ↗";
+          return `
+          <a class="dialog-link-row" href="${escapeHtml(act.url)}" ${linkAttrs}>
             <span>${escapeHtml(act.label)}</span>
-            <span class="dialog-link-sub">${escapeHtml(act.sub)} ↗</span>
-          </a>
-        `).join("")}
+            <span class="dialog-link-sub">${escapeHtml(act.sub)}${indicator}</span>
+          </a>`;
+        }).join("")}
       </div>
     `;
 
@@ -804,9 +867,14 @@
   });
 
   window.addEventListener("popstate", () => {
-    readUrlHash();
+    const route = readUrlHash();
     render(false, true);
-    window.scrollTo({ top: 0, behavior: "auto" });
+    if (route && route.scrollToId) {
+      applyHashSideEffects(route);
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      applyHashSideEffects(route);
+    }
   });
 
   // Init dynamic counts
@@ -826,6 +894,7 @@
 
   renderHomeFeatured();
   renderUpdates();
-  readUrlHash();
-  render();
+  const initialRoute = readUrlHash();
+  render(false, Boolean(initialRoute && (initialRoute.scrollToId || initialRoute.openItemId)));
+  applyHashSideEffects(initialRoute);
 })();

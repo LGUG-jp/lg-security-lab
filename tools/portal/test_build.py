@@ -164,5 +164,16 @@ class PortalBuildTest(unittest.TestCase):
             self.assertEqual(rc_after, 0)
 
 
+    def test_rejects_invalid_cover_style(self) -> None:
+        broken = copy.deepcopy(self.catalog)
+        broken["items"][0]["cover"] = {"style": 'evil"><script>', "role": "x", "caption": "y"}
+        with self.assertRaises(build.ValidationError):
+            build.validate_catalog(broken, build.DEFAULT_DOCS)
+
+    def test_generated_index_has_single_head_close(self) -> None:
+        index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(index_html.count("<head>"), 1)
+        self.assertEqual(index_html.count("</head>"), 1)
+
 if __name__ == "__main__":
     unittest.main()

@@ -20,6 +20,7 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 HTTPS_RE = re.compile(r"^https://[A-Za-z0-9.-]+(?:/[^\s\\]*)?$")
 SUPPORTED_SCHEMA_VERSION = "1.0"
+ALLOWED_COVER_STYLES = {"general", "management", "ai"}
 
 
 class ValidationError(ValueError):
@@ -173,6 +174,13 @@ def validate_catalog(catalog: dict[str, Any], docs_dir: Path) -> dict[str, int]:
             raise ValidationError(f"{ctx}.published は真偽値である必要があります")
         if published:
             published_count += 1
+
+        cover = item.get("cover")
+        if cover is not None:
+            if not isinstance(cover, dict):
+                raise ValidationError(f"{ctx}.cover はオブジェクトである必要があります")
+            if cover.get("style") not in ALLOWED_COVER_STYLES:
+                raise ValidationError(f"{ctx}.cover.style が未許可です: {cover.get('style')!r}")
 
         primary = item.get("primary_action")
         if not isinstance(primary, dict):
