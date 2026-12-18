@@ -208,6 +208,8 @@ class PortalBuildTest(unittest.TestCase):
             "assets/thumbnails/missing.svg",
             "https://example.com/thumb.png",
             "../README.md",
+            "index.html",
+            "guides/governance/08_local-government-cybersecurity-governance-guide.md",
         ):
             broken = copy.deepcopy(self.catalog)
             broken["items"][0]["cover"]["image"] = bad_img

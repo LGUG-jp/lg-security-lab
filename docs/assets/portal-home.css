@@ -2040,3 +2040,9 @@ dialog.detail-dialog::backdrop {
   object-fit: cover;
   display: block;
 }
+
+@media (max-width: 760px) {
+  .course-cover.has-thumb {
+    aspect-ratio: 16 / 9;
+  }
+}

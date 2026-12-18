@@ -21,6 +21,7 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 HTTPS_RE = re.compile(r"^https://[A-Za-z0-9.-]+(?:/[^\s\\]*)?$")
 SUPPORTED_SCHEMA_VERSION = "1.0"
 ALLOWED_COVER_STYLES = {"general", "management", "ai"}
+ALLOWED_IMAGE_EXTENSIONS = {".svg", ".png", ".jpg", ".jpeg", ".webp"}
 
 
 class ValidationError(ValueError):
@@ -186,6 +187,10 @@ def validate_catalog(catalog: dict[str, Any], docs_dir: Path) -> dict[str, int]:
                 if not isinstance(cover_image, str) or cover_image.startswith("https://"):
                     raise ValidationError(
                         f"{ctx}.cover.image は docs/ 配下のローカル相対パスで指定してください: {cover_image!r}"
+                    )
+                if Path(cover_image).suffix.lower() not in ALLOWED_IMAGE_EXTENSIONS:
+                    raise ValidationError(
+                        f"{ctx}.cover.image の拡張子が未許可です: {cover_image!r}"
                     )
                 _validate_href(cover_image, docs_dir, f"{ctx}.cover.image")
 
