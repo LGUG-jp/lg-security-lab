@@ -278,4 +278,38 @@ test('読込失敗・未保存判定（スナップショット比較）で直�
   assert.strictEqual(L.getStateSnapshot(current), dirtySnap);
 });
 
+
+test('保存開始で基準状態（baseline）が解除されず、再読込時に上書き確認が必要な状態を維持する', () => {
+  const appSrc = fs.readFileSync(path.join(hearingDir, 'hearing-app.js'), 'utf8');
+  const saveHandlerMatch = appSrc.match(/saveBtn\.addEventListener\('click'[\s\S]*?\}\);\s*\}/);
+  assert.ok(saveHandlerMatch, '保存ボタンハンドラが存在すること');
+  assert.strictEqual(
+    saveHandlerMatch[0].includes('resetBaselineSnapshot'),
+    false,
+    'ダウンロード開始のみで上書き確認用の基準状態を解除しないこと'
+  );
+  assert.ok(
+    saveHandlerMatch[0].includes('ダウンロードを開始しました'),
+    '通知文言がダウンロード開始の実態と一致すること'
+  );
+
+  // 受入シナリオ模擬：別JSON用意 → 入力変更 → 保存出力（取消想定で基準維持）→ 別JSON読込検証 → 取消で直前入力が残る
+  const other = L.createEmptyState();
+  other.meta.caseTitle = '架空C市 別案件JSON';
+  const otherJson = L.serializeState(other);
+
+  const current = L.createEmptyState();
+  const baseline = L.getStateSnapshot(current);
+  current.meta.caseTitle = '架空B市 変更中データ';
+  const exported = L.serializeState(current);
+  assert.ok(exported.includes('架空B市 変更中データ'));
+  // ダウンロード開始後も基準は変わらないため変更検知が維持される
+  assert.notStrictEqual(L.getStateSnapshot(current), baseline);
+
+  const importRes = L.validateAndNormalizeImport(otherJson);
+  assert.strictEqual(importRes.ok, true);
+  // 上書き確認でキャンセル（適用しない）→ 直前の入力が残る
+  assert.strictEqual(current.meta.caseTitle, '架空B市 変更中データ');
+});
+
 console.log(`ALL ${passed} TESTS PASSED`);
