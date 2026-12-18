@@ -1,0 +1,207 @@
+"""tools/portal/build.py の自己テスト。"""
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import build  # noqa: E402
+
+
+class PortalBuildTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.catalog = build.load_catalog(build.DEFAULT_CATALOG)
+
+    def test_production_catalog_is_valid(self) -> None:
+        counts = build.validate_catalog(self.catalog, build.DEFAULT_DOCS)
+        self.assertEqual(counts["items"], 11)
+        self.assertEqual(counts["published_items"], 11)
+        self.assertGreaterEqual(counts["roadmap"], 1)
+        self.assertGreaterEqual(counts["changelog"], 1)
+
+    def test_rejects_duplicate_item_id(self) -> None:
+        broken = copy.deepcopy(self.catalog)
+        broken["items"].append(copy.deepcopy(broken["items"][0]))
+        with self.assertRaises(build.ValidationError):
+            build.validate_catalog(broken, build.DEFAULT_DOCS)
+
+    def test_rejects_unknown_audience(self) -> None:
+        broken = copy.deepcopy(self.catalog)
+        broken["items"][0]["audiences"] = ["nonexistent"]
+        with self.assertRaises(build.ValidationError):
+            build.validate_catalog(broken, build.DEFAULT_DOCS)
+
+    def test_rejects_missing_local_file(self) -> None:
+        broken = copy.deepcopy(self.catalog)
+        broken["items"][0]["primary_action"]["href"] = "training/not-found.html"
+        with self.assertRaises(build.ValidationError):
+            build.validate_catalog(broken, build.DEFAULT_DOCS)
+
+    def test_rejects_path_traversal_and_unsafe_urls(self) -> None:
+        for bad_href in (
+            "../README.md",
+            "http://example.com/insecure",
+            "javascript:alert(1)",
+            "/etc/passwd",
+        ):
+            broken = copy.deepcopy(self.catalog)
+            broken["items"][0]["primary_action"]["href"] = bad_href
+            with self.assertRaises(build.ValidationError):
+                build.validate_catalog(broken, build.DEFAULT_DOCS)
+
+    def test_rejects_invalid_date_format(self) -> None:
+        broken = copy.deepcopy(self.catalog)
+        broken["items"][0]["updated_at"] = "2026/12/17"
+        with self.assertRaises(build.ValidationError):
+            build.validate_catalog(broken, build.DEFAULT_DOCS)
+
+    def test_rejects_dangling_changelog_reference(self) -> None:
+        broken = copy.deepcopy(self.catalog)
+        broken["changelog"][0]["item_id"] = "missing-item-id"
+        with self.assertRaises(build.ValidationError):
+            build.validate_catalog(broken, build.DEFAULT_DOCS)
+
+    def test_inline_json_escapes_script_close(self) -> None:
+        payload = {"text": "</script><!-- --> & \u2028\u2029"}
+        encoded = build.render_inline_json(payload)
+        self.assertNotIn("</script>", encoded)
+        self.assertNotIn("<!--", encoded)
+        self.assertNotIn("-->", encoded)
+        # RFC 8259 有効JSONとして前処理なしでそのまま読み込めること
+        self.assertEqual(json.loads(encoded), payload)
+
+    def test_noscript_catalog_escapes_html(self) -> None:
+        sample = copy.deepcopy(self.catalog)
+        sample["items"][0]["title"] = "<script>alert(1)</script>"
+        html_out = build.render_noscript_catalog(sample)
+        self.assertNotIn("<script>alert(1)</script>", html_out)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html_out)
+
+    def test_template_build_and_check_mode(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            docs_dir = tmp_root / "docs"
+            tmpl_dir = tmp_root / "templates"
+            (docs_dir / "topics" / "governance").mkdir(parents=True)
+            (docs_dir / "topics" / "governance" / "index.html").write_text("ok", encoding="utf-8")
+            (docs_dir / "guide.html").write_text("ok", encoding="utf-8")
+            tmpl_dir.mkdir()
+            (tmpl_dir / "index.html.tmpl").write_text(
+                "<!doctype html><title>${site_title}</title>"
+                "<p>${published_count}</p>"
+                '<script type="application/json">${inline_catalog_json}</script>'
+                "<noscript>${noscript_catalog_html}</noscript>\n",
+                encoding="utf-8",
+            )
+            (tmpl_dir / "portal-home.css").write_text(":root{--accent:#0369a1;}\n", encoding="utf-8")
+            (tmpl_dir / "portal-home.js").write_text("'use strict';\n", encoding="utf-8")
+
+            mini_catalog = {
+                "schema_version": "1.0",
+                "site": {"title": "LG-Security-Lab", "updated_at": "2026-12-18"},
+                "taxonomies": {
+                    "purposes": [{"id": "learn", "label": "学ぶ"}],
+                    "management_categories": [{"id": "training", "label": "研修"}],
+                    "types": [{"id": "training", "label": "研修"}],
+                    "audiences": [{"id": "general", "label": "一般職員"}],
+                    "themes": [
+                        {
+                            "id": "governance",
+                            "label": "法制度",
+                            "topic_href": "topics/governance/index.html",
+                        }
+                    ],
+                    "formats": [{"id": "html-view", "label": "HTML閲覧版"}],
+                },
+                "items": [
+                    {
+                        "id": "sample-1",
+                        "title": "サンプル研修",
+                        "summary": "概要テキスト",
+                        "purpose": "learn",
+                        "management_category": "training",
+                        "type": "training",
+                        "audiences": ["general"],
+                        "theme": "governance",
+                        "version": "v1.0",
+                        "fiscal_year": "R8",
+                        "updated_at": "2026-12-18",
+                        "published": True,
+                        "formats": ["html-view"],
+                        "primary_action": {"label": "開く", "href": "guide.html"},
+                        "secondary_actions": [],
+                    }
+                ],
+                "collections": [],
+                "roadmap": [],
+                "changelog": [],
+            }
+            cat_path = tmp_root / "catalog.json"
+            cat_path.write_text(json.dumps(mini_catalog, ensure_ascii=False), encoding="utf-8")
+
+            rc_before = build.main(
+                ["--catalog", str(cat_path), "--templates", str(tmpl_dir), "--docs", str(docs_dir), "--check", "--sync-data"]
+            )
+            self.assertEqual(rc_before, 1)
+
+            rc_build = build.main(
+                ["--catalog", str(cat_path), "--templates", str(tmpl_dir), "--docs", str(docs_dir), "--sync-data"]
+            )
+            self.assertEqual(rc_build, 0)
+            self.assertTrue((docs_dir / "index.html").is_file())
+            self.assertTrue((docs_dir / "assets" / "portal-home.css").is_file())
+            self.assertTrue((docs_dir / "assets" / "portal-home.js").is_file())
+            self.assertTrue((docs_dir / "data" / "catalog.json").is_file())
+
+            rc_after = build.main(
+                ["--catalog", str(cat_path), "--templates", str(tmpl_dir), "--docs", str(docs_dir), "--check", "--sync-data"]
+            )
+            self.assertEqual(rc_after, 0)
+
+
+    def test_rejects_invalid_cover_style(self) -> None:
+        broken = copy.deepcopy(self.catalog)
+        broken["items"][0]["cover"] = {"style": 'evil"><script>', "role": "x", "caption": "y"}
+        with self.assertRaises(build.ValidationError):
+            build.validate_catalog(broken, build.DEFAULT_DOCS)
+
+    def test_generated_index_has_single_head_close(self) -> None:
+        index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(index_html.count("<head>"), 1)
+        self.assertEqual(index_html.count("</head>"), 1)
+
+    def test_noscript_includes_secondary_downloads_and_legacy_anchors(self) -> None:
+        html_out = build.render_noscript_catalog(self.catalog)
+        for expected in (
+            'id="categories"',
+            'id="training"',
+            'id="training-ai-vuln"',
+            'id="guides"',
+            'id="guide-08"',
+            'id="topics"',
+            'id="updates"',
+            'id="howto"',
+            'id="contribute"',
+            'download="08_local-government-cybersecurity-governance-guide.md"',
+            'download="R8_security_common_v1_1.html"',
+            'href="training/general/2026/README_JA_v1_1.txt"',
+        ):
+            self.assertIn(expected, html_out)
+
+    def test_generated_index_has_no_duplicate_ids(self) -> None:
+        import re
+        index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
+        # Exclude inline JSON script block
+        stripped = re.sub(r'<script id="portal-catalog-data".*?</script>', "", index_html, flags=re.DOTALL)
+        ids = re.findall(r'\bid="([^"]+)"', stripped)
+        self.assertEqual(len(ids), len(set(ids)), f"Duplicate IDs found: {[x for x in ids if ids.count(x) > 1]}")
+
+if __name__ == "__main__":
+    unittest.main()
