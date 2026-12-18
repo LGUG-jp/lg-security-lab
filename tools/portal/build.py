@@ -265,38 +265,147 @@ def validate_catalog(catalog: dict[str, Any], docs_dir: Path) -> dict[str, int]:
 
 
 def render_inline_json(catalog: dict[str, Any]) -> str:
-    """<script type="application/json"> に安全に埋め込めるJSON文字列を返す。"""
+    """<script type="application/json"> に安全に埋め込める有効なRFC 8259 JSON文字列を返す。"""
     raw = json.dumps(catalog, ensure_ascii=False, separators=(",", ":"))
     return (
-        raw.replace("</", "<\\/")
-        .replace("<!--", "<\\!--")
+        raw.replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
         .replace("\u2028", "\\u2028")
         .replace("\u2029", "\\u2029")
     )
 
 
-def render_noscript_catalog(catalog: dict[str, Any]) -> str:
-    """JavaScript無効環境向けの静的HTMLカタログ一覧を生成する。"""
-    type_labels = {t["id"]: t["label"] for t in catalog["taxonomies"]["types"]}
-    theme_labels = {t["id"]: t["label"] for t in catalog["taxonomies"]["themes"]}
+LEGACY_ITEM_ANCHORS = {
+    "training-ai-vuln-2026": "training-ai-vuln",
+    "guide-01-ai-vuln-hearing": "guide-01",
+    "guide-02-ai-vuln-practical": "guide-02",
+    "guide-03-ai-vuln-low-cost": "guide-03",
+    "guide-04-ai-vuln-mic-13": "guide-04",
+    "guide-05-ai-vuln-ciso": "guide-05",
+    "research-06-global-threats": "guide-06",
+    "guide-07-architecture": "guide-07",
+    "guide-08-governance": "guide-08",
+}
+
+
+def _render_noscript_action(action: dict[str, Any]) -> str:
+    href = escape(action["href"], quote=True)
+    label = escape(action["label"])
+    dl = action.get("download")
+    if dl:
+        return f'<a href="{href}" download="{escape(dl, quote=True)}">{label}</a>'
+    return f'<a href="{href}">{label}</a>'
+
+
+def _render_noscript_items(
+    items: list[dict[str, Any]],
+    type_labels: dict[str, str],
+    theme_labels: dict[str, str],
+) -> str:
     rows: list[str] = []
-    for item in catalog["items"]:
-        if not item.get("published"):
-            continue
+    for item in items:
+        anchor = LEGACY_ITEM_ANCHORS.get(item["id"])
+        id_attr = f' id="{escape(anchor, quote=True)}"' if anchor else ""
         type_label = escape(type_labels[item["type"]])
         theme_label = escape(theme_labels[item["theme"]])
         version = escape(item["version"])
         title = escape(item["title"])
         summary = escape(item["summary"])
-        primary = item["primary_action"]
-        href = escape(primary["href"], quote=True)
-        action_label = escape(primary["label"])
+        links = [_render_noscript_action(item["primary_action"])]
+        for sec in item.get("secondary_actions", []):
+            links.append(_render_noscript_action(sec))
+        links_html = " · ".join(links)
         rows.append(
-            f'<li><strong><a href="{href}">{title}</a></strong> '
-            f"({type_label} / {version} / {theme_label}) — {summary} "
-            f'[<a href="{href}">{action_label}</a>]</li>'
+            f"<li{id_attr}><strong>{title}</strong> "
+            f"({type_label} / {version} / {theme_label}) — {summary}<br>"
+            f"配布・閲覧：{links_html}</li>"
         )
     return '<ul class="noscript-catalog">\n  ' + "\n  ".join(rows) + "\n</ul>"
+
+
+def render_noscript_catalog(catalog: dict[str, Any]) -> str:
+    """JavaScript無効・閉域環境向けの静的HTMLカタログと旧アンカー互換セクションを生成する。"""
+    type_labels = {t["id"]: t["label"] for t in catalog["taxonomies"]["types"]}
+    theme_labels = {t["id"]: t["label"] for t in catalog["taxonomies"]["themes"]}
+    published = [item for item in catalog["items"] if item.get("published")]
+    trainings = [i for i in published if i["type"] == "training"]
+    guides_and_research = [i for i in published if i["type"] != "training"]
+
+    parts: list[str] = []
+    parts.append(
+        '<nav id="categories" aria-label="ページ内目次">'
+        '<a href="#training">セキュリティ研修</a> · '
+        '<a href="#guides">実務ガイド・研究</a> · '
+        '<a href="#topics">テーマ</a> · '
+        '<a href="#updates">更新情報</a> · '
+        '<a href="#howto">研修資料の使い方</a> · '
+        '<a href="#contribute">改善への参加・ライセンス</a>'
+        "</nav>"
+    )
+
+    if trainings:
+        parts.append(
+            '<section id="training"><h2>セキュリティ研修</h2>'
+            + _render_noscript_items(trainings, type_labels, theme_labels)
+            + "</section>"
+        )
+
+    if guides_and_research:
+        parts.append(
+            '<section id="guides"><h2>実務ガイド・研究</h2>'
+            + _render_noscript_items(guides_and_research, type_labels, theme_labels)
+            + "</section>"
+        )
+
+    themes = catalog["taxonomies"].get("themes", [])
+    if themes:
+        theme_rows = [
+            f'<li><a href="{escape(t["topic_href"], quote=True)}">{escape(t["label"])}</a></li>'
+            for t in themes
+        ]
+        parts.append(
+            '<section id="topics"><h2>テーマから探す</h2><ul>'
+            + "".join(theme_rows)
+            + "</ul></section>"
+        )
+
+    changelog = catalog.get("changelog", [])
+    if changelog:
+        log_rows = [
+            f'<li><time datetime="{escape(c["date"])}">{escape(c["date"])}</time> '
+            f'{escape(c.get("title") or c["summary"])} — {escape(c["summary"])}</li>'
+            for c in changelog
+        ]
+        parts.append(
+            '<section id="updates"><h2>更新情報</h2><ul>'
+            + "".join(log_rows)
+            + "</ul></section>"
+        )
+
+    parts.append(
+        '<section id="howto"><h2>研修資料の使い方</h2>'
+        "<ol>"
+        "<li><strong>閲覧用で確認する：</strong>閲覧用スライドHTMLをブラウザで開いて内容を確認します（オフライン対応）。</li>"
+        "<li><strong>自団体向けにカスタマイズする：</strong>編集可能版HTMLをダウンロードしてブラウザで開き、Eキーで簡易エディターを起動して団体名や通報窓口を調整します。</li>"
+        "<li><strong>配布用HTML・PDFを作成する：</strong>編集画面から配布用HTMLを出力するか、閲覧用HTMLから印刷（PDF保存）で配布資料を作成します。</li>"
+        "</ol></section>"
+    )
+
+    repo_url = escape(
+        catalog["site"].get("repository_url", "https://github.com/LGUG-jp/lg-security-lab"),
+        quote=True,
+    )
+    parts.append(
+        '<section id="contribute"><h2>改善への参加・ライセンス</h2>'
+        f'<p>Issue・PR での改善提案を歓迎します（<a href="{repo_url}/issues">Issue</a> / '
+        f'<a href="{repo_url}/blob/main/CONTRIBUTING.md">参加ガイド</a> / '
+        f'<a href="{repo_url}/blob/main/LICENSE">MIT License</a> / '
+        f'<a href="{repo_url}/blob/main/LICENSE-DOCS">CC BY 4.0</a> / '
+        f'<a href="{repo_url}/blob/main/.github/SECURITY.md">SECURITY.md</a>）。</p>'
+        "</section>"
+    )
+    return "\n".join(parts)
 
 
 def _sync_file(target: Path, content: bytes, check: bool) -> bool:

@@ -152,8 +152,8 @@
     "#categories": "purpose-heading",
     "#topics": "theme-heading",
     "#updates": "updates-section",
-    "#howto": "new-heading",
-    "#contribute": "contribute"
+    "#howto": "howto-section",
+    "#contribute": "contribute-section"
   };
 
   const LEGACY_ITEM_ANCHORS = {

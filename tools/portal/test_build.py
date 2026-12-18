@@ -69,11 +69,13 @@ class PortalBuildTest(unittest.TestCase):
             build.validate_catalog(broken, build.DEFAULT_DOCS)
 
     def test_inline_json_escapes_script_close(self) -> None:
-        payload = {"text": "</script><!-- \u2028\u2029"}
+        payload = {"text": "</script><!-- --> & \u2028\u2029"}
         encoded = build.render_inline_json(payload)
         self.assertNotIn("</script>", encoded)
         self.assertNotIn("<!--", encoded)
-        self.assertEqual(json.loads(encoded.replace("<\\!", "<!")), payload)
+        self.assertNotIn("-->", encoded)
+        # RFC 8259 有効JSONとして前処理なしでそのまま読み込めること
+        self.assertEqual(json.loads(encoded), payload)
 
     def test_noscript_catalog_escapes_html(self) -> None:
         sample = copy.deepcopy(self.catalog)
@@ -174,6 +176,32 @@ class PortalBuildTest(unittest.TestCase):
         index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
         self.assertEqual(index_html.count("<head>"), 1)
         self.assertEqual(index_html.count("</head>"), 1)
+
+    def test_noscript_includes_secondary_downloads_and_legacy_anchors(self) -> None:
+        html_out = build.render_noscript_catalog(self.catalog)
+        for expected in (
+            'id="categories"',
+            'id="training"',
+            'id="training-ai-vuln"',
+            'id="guides"',
+            'id="guide-08"',
+            'id="topics"',
+            'id="updates"',
+            'id="howto"',
+            'id="contribute"',
+            'download="08_local-government-cybersecurity-governance-guide.md"',
+            'download="R8_security_common_v1_1.html"',
+            'href="training/general/2026/README_JA_v1_1.txt"',
+        ):
+            self.assertIn(expected, html_out)
+
+    def test_generated_index_has_no_duplicate_ids(self) -> None:
+        import re
+        index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
+        # Exclude inline JSON script block
+        stripped = re.sub(r'<script id="portal-catalog-data".*?</script>', "", index_html, flags=re.DOTALL)
+        ids = re.findall(r'\bid="([^"]+)"', stripped)
+        self.assertEqual(len(ids), len(set(ids)), f"Duplicate IDs found: {[x for x in ids if ids.count(x) > 1]}")
 
 if __name__ == "__main__":
     unittest.main()
