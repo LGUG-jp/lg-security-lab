@@ -173,8 +173,8 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn('data-show-layout-labels="false"', built)
         for label in ("Comparison型", "Split型", "Process型", "Statement型", "Scenario型", "Explanation型", "Reference型"):
             self.assertNotIn(label, built)
-        self.assertIn('id="s6" data-density="spacious"', built)
-        self.assertIn('id="s18" data-density="compact"', built)
+        self.assertIn("@layer deck {", built)
+        self.assertIn('id="s23" data-compose="fill"', built)
 
     def test_published_ai_vuln_v1_1_deterministic_and_preserves_v1_0(self) -> None:
         self.assertTrue(PUB_V10_OUT.exists(), "Published v1.0 HTML must remain preserved for URL compatibility")
