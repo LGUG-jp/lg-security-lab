@@ -166,8 +166,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 14px;
-    padding: 10px 18px;
+    gap: 8px 12px;
+    padding: 8px 14px;
     background: var(--theme-dark);
     color: var(--ink-on-dark);
     border-block-end: 2px solid var(--theme-accent);
@@ -175,13 +175,35 @@
     position: sticky;
     top: 0;
     z-index: 40;
+    flex: 0 0 auto;
+  }
+  .toolbar-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
   }
   .toolbar-group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+    min-inline-size: 0;
   }
+  .tb-menu-toggle {
+    display: none;
+  }
+  .tb-select {
+    max-inline-size: 100%;
+  }
+
   .toolbar-brand {
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -237,6 +259,57 @@
     font-variant-numeric: tabular-nums;
   }
   .no-js .js-only { display: none !important; }
+  @media screen and (max-width: 768px) {
+    .toolbar {
+      padding: 8px 10px;
+      gap: 8px;
+    }
+    .toolbar-primary {
+      inline-size: 100%;
+      justify-content: space-between;
+    }
+    .toolbar-pill {
+      display: none;
+    }
+    .toolbar-brand {
+      font-size: 12.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .toolbar-primary .toolbar-group {
+      flex-wrap: nowrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .toolbar-primary .tb-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .tb-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .toolbar-controls {
+      display: none;
+      inline-size: 100%;
+      padding-block-start: 8px;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.16);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .toolbar.is-menu-open .toolbar-controls {
+      display: flex;
+    }
+    .toolbar-controls .toolbar-group {
+      inline-size: 100%;
+    }
+    .toolbar-controls .tb-select {
+      inline-size: 100%;
+    }
+  }
 
   .progress-track {
     block-size: 4px;
@@ -900,124 +973,172 @@
 }
 
 @layer modes {
-  .js-ready[data-view="present"] [data-step] {
-    opacity: 0.14;
-    transform: translateY(6px);
-    transition: opacity var(--t-fast), transform var(--t-fast);
-  }
-  .js-ready[data-view="present"] [data-step].is-visible {
-    opacity: 1;
-    transform: none;
-  }
-  .js-ready[data-view="present"][data-reveal-all="true"] [data-step] {
-    opacity: 1;
-    transform: none;
-  }
+  @media screen {
+    .js-ready[data-view="present"] [data-step] {
+      opacity: 0.14;
+      transform: translateY(6px);
+      transition: opacity var(--t-fast), transform var(--t-fast);
+    }
+    .js-ready[data-view="present"] [data-step].is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    .js-ready[data-view="present"][data-reveal-all="true"] [data-step] {
+      opacity: 1;
+      transform: none;
+    }
 
-  .js-ready[data-view="present"] body {
-    overflow: hidden;
-    background: #1a2433;
-  }
-  .js-ready[data-view="present"] .deck-viewport {
-    position: fixed;
-    inset-block-start: 56px;
-    inset-block-end: 4px;
-    inset-inline: 0;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-  }
-  .js-ready[data-view="present"] .stage {
-    inline-size: var(--stage-w);
-    block-size: var(--stage-h);
-    transform: scale(var(--stage-scale));
-    transform-origin: center center;
-    position: relative;
-    box-shadow: var(--shadow-stage);
-    border-radius: 6px;
-    overflow: clip;
-  }
-  .js-ready[data-view="present"] .slide {
-    position: absolute;
-    inset: 0;
-    display: none;
-  }
-  .js-ready[data-view="present"] .slide.is-active {
-    display: grid;
-  }
+    .js-ready[data-view="present"] body {
+      display: flex;
+      flex-direction: column;
+      block-size: 100dvh;
+      overflow: hidden;
+      background: #1a2433;
+    }
+    .js-ready[data-view="present"] .toolbar {
+      position: relative;
+      flex: 0 0 auto;
+    }
+    .js-ready[data-view="present"] .deck-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-block-size: 0;
+      inline-size: 100%;
+      overflow: hidden;
+      padding-block-end: 4px;
+    }
+    .js-ready[data-view="present"] .stage {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      inline-size: var(--stage-w);
+      block-size: var(--stage-h);
+      transform: translate(-50%, -50%) scale(var(--stage-scale));
+      transform-origin: center center;
+      box-shadow: var(--shadow-stage);
+      border-radius: 6px;
+      overflow: clip;
+    }
+    .js-ready[data-view="present"] .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+    .js-ready[data-view="present"] .slide.is-active {
+      display: grid;
+    }
 
-  /* STUDY MODE */
-  [data-view="study"] .progress-track { display: none; }
-  [data-view="study"] .deck-viewport {
-    padding: 20px 16px 56px;
-  }
-  [data-view="study"] .stage {
-    max-inline-size: 980px;
-    margin-inline: auto;
-    display: grid;
-    gap: 24px;
-  }
-  [data-view="study"] .slide {
-    border-radius: 16px;
-    border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-card);
-    padding: clamp(20px, 3vw, 38px);
-    gap: 18px;
-    min-block-size: auto;
-    overflow: visible;
-  }
-  [data-view="study"] .slide.layout-hero {
-    padding: clamp(26px, 4vw, 48px);
-  }
-  [data-view="study"] .slide-title { font-size: clamp(1.3rem, 1.05rem + 1.2vw, 1.85rem); }
-  [data-view="study"] .slide-lead { font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.125rem); }
-  [data-view="study"] .hero-title { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); }
-  [data-view="study"] .hero-sub { font-size: clamp(1rem, 0.92rem + 0.4vw, 1.2rem); }
-  [data-view="study"] .hero-meta,
-  [data-view="study"] .slide-foot,
-  [data-view="study"] .callout,
-  [data-view="study"] .strip-item p,
-  [data-view="study"] .layer-item p,
-  [data-view="study"] .axis-body,
-  [data-view="study"] .proc-node p,
-  [data-view="study"] .q-item p,
-  [data-view="study"] .tco-list li,
-  [data-view="study"] .side-brief p { font-size: 0.98rem; }
-  [data-view="study"] .strip-item h3,
-  [data-view="study"] .layer-item h3,
-  [data-view="study"] .axis-head h3,
-  [data-view="study"] .proc-node h3,
-  [data-view="study"] .q-item h3,
-  [data-view="study"] .side-brief h3 { font-size: 1.15rem; }
-  [data-view="study"] .statement-banner .big-claim { font-size: clamp(1.2rem, 1rem + 0.8vw, 1.55rem); }
-  [data-view="study"] .statement-banner p { font-size: 1rem; }
-  [data-view="study"] .kpi-figure .big { font-size: clamp(2.1rem, 1.6rem + 2vw, 3rem); }
-  [data-view="study"] .kpi-figure .unit { font-size: 1.1rem; }
-  [data-view="study"] .side-brief .brief-kpi { font-size: 2.2rem; }
-  [data-view="study"] .chip,
-  [data-view="study"] .badge { font-size: 0.86rem; }
-  [data-view="study"] .data-table { font-size: 0.92rem; }
-  [data-view="study"] .data-table th { font-size: 0.9rem; }
-  [data-view="study"] .gloss-row dt { font-size: 0.98rem; }
-  [data-view="study"] .gloss-row dd { font-size: 0.9rem; }
-  [data-view="study"] .hero-grid,
-  [data-view="study"] .split-grid,
-  [data-view="study"] .split-grid.is-42-58,
-  [data-view="study"] .split-grid.is-48-52,
-  [data-view="study"] .glossary-cats {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  [data-view="study"] .strip-list { grid-template-columns: 1fr; }
-  [data-view="study"] .axis-row { grid-template-columns: 1fr; gap: 10px; padding: 16px 18px; }
-  [data-view="study"] .process-rail { grid-template-columns: 1fr; }
-  [data-view="study"] .phase-bar { grid-template-columns: 1fr; }
-  [data-view="study"] .callout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
-  [data-view="study"] .svg-layer.is-dim { opacity: 1; }
+    /* STUDY MODE (screen only — never leaks into @media print) */
+    [data-view="study"] body {
+      overflow-x: clip;
+    }
+    [data-view="study"] .progress-track { display: none; }
+    [data-view="study"] .deck-viewport {
+      padding: clamp(12px, 3vw, 20px) clamp(10px, 3vw, 16px) 56px;
+      max-inline-size: 100%;
+    }
+    [data-view="study"] .stage {
+      max-inline-size: 980px;
+      inline-size: 100%;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      min-inline-size: 0;
+    }
+    [data-view="study"] .slide {
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      padding: clamp(16px, 3.5vw, 38px);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      min-block-size: auto;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      overflow: visible;
+    }
+    [data-view="study"] .slide > *,
+    [data-view="study"] .hero-grid > *,
+    [data-view="study"] .split-grid > *,
+    [data-view="study"] .strip-item,
+    [data-view="study"] .layer-item,
+    [data-view="study"] .axis-row,
+    [data-view="study"] .axis-row > *,
+    [data-view="study"] .proc-node,
+    [data-view="study"] .q-item,
+    [data-view="study"] .diagram-panel,
+    [data-view="study"] .tco-box,
+    [data-view="study"] .table-wrap,
+    [data-view="study"] .gloss-group {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    [data-view="study"] .slide.layout-hero {
+      padding: clamp(20px, 4vw, 48px);
+    }
+    [data-view="study"] .slide-kicker {
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    [data-view="study"] .slide-title { font-size: clamp(1.25rem, 1.05rem + 1.2vw, 1.85rem); overflow-wrap: anywhere; }
+    [data-view="study"] .slide-lead { font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.125rem); }
+    [data-view="study"] .hero-eyebrow { display: inline-block; font-size: 0.76rem; line-height: 1.35; padding: 5px 12px; max-inline-size: 100%; white-space: normal; border-radius: 12px; }
+    [data-view="study"] .hero-title { font-size: clamp(1.6rem, 1.15rem + 2.2vw, 2.75rem); overflow-wrap: anywhere; }
+    [data-view="study"] .hero-sub { font-size: clamp(0.96rem, 0.9rem + 0.4vw, 1.2rem); }
+    [data-view="study"] .hero-meta,
+    [data-view="study"] .slide-foot,
+    [data-view="study"] .callout,
+    [data-view="study"] .strip-item p,
+    [data-view="study"] .layer-item p,
+    [data-view="study"] .axis-body,
+    [data-view="study"] .proc-node p,
+    [data-view="study"] .q-item p,
+    [data-view="study"] .tco-list li,
+    [data-view="study"] .side-brief p { font-size: 0.95rem; overflow-wrap: anywhere; }
+    [data-view="study"] .slide-foot { flex-wrap: wrap; gap: 8px; }
+    [data-view="study"] .callout-label { white-space: normal; }
+    [data-view="study"] .strip-item h3,
+    [data-view="study"] .layer-item h3,
+    [data-view="study"] .axis-head h3,
+    [data-view="study"] .proc-node h3,
+    [data-view="study"] .q-item h3,
+    [data-view="study"] .side-brief h3 { font-size: 1.1rem; }
+    [data-view="study"] .statement-banner { padding: 18px; }
+    [data-view="study"] .statement-banner .big-claim { font-size: clamp(1.15rem, 1rem + 0.8vw, 1.55rem); }
+    [data-view="study"] .statement-banner p { font-size: 0.96rem; }
+    [data-view="study"] .kpi-figure .big { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+    [data-view="study"] .kpi-figure .unit { font-size: 1.05rem; }
+    [data-view="study"] .side-brief { padding: 20px; }
+    [data-view="study"] .side-brief .brief-kpi { font-size: 2rem; }
+    [data-view="study"] .chip,
+    [data-view="study"] .badge { font-size: 0.84rem; max-inline-size: 100%; white-space: normal; }
+    [data-view="study"] .data-table { font-size: 0.88rem; }
+    [data-view="study"] .data-table th { font-size: 0.86rem; padding: 10px 12px; }
+    [data-view="study"] .data-table td { padding: 10px 12px; }
+    [data-view="study"] .gloss-row dt { font-size: 0.95rem; }
+    [data-view="study"] .gloss-row dd { font-size: 0.88rem; }
+    [data-view="study"] .tco-box { padding: 18px; }
+    [data-view="study"] .diagram-panel { padding: 12px; }
+    [data-view="study"] .hero-grid,
+    [data-view="study"] .split-grid,
+    [data-view="study"] .split-grid.is-42-58,
+    [data-view="study"] .split-grid.is-48-52,
+    [data-view="study"] .glossary-cats {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    [data-view="study"] .strip-list { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .axis-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px; }
+    [data-view="study"] .process-rail { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .phase-bar { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .callout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
+    [data-view="study"] .svg-layer.is-dim { opacity: 1; }
 
-  @media (min-width: 720px) {
-    [data-view="study"] .strip-list { grid-template-columns: repeat(3, 1fr); }
-    [data-view="study"] .glossary-cats { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 720px) {
+      [data-view="study"] .strip-list { grid-template-columns: repeat(3, 1fr); }
+      [data-view="study"] .glossary-cats { grid-template-columns: repeat(2, 1fr); }
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1098,33 +1219,41 @@
 </style>
 </head>
 <body>
-  <header class="toolbar" role="banner">
-    <div class="toolbar-group">
+  <header class="toolbar" id="toolbar" role="banner">
+    <div class="toolbar-primary">
       <span class="toolbar-brand">
         LG-Security-Lab
         <span class="toolbar-pill">Phase 1-A ショーケース（10枚）</span>
       </span>
-      <label class="sr-only" for="theme-select">テーマ切替</label>
-      <select id="theme-select" class="tb-select js-only" aria-label="テーマ切替">
-        <option value="ai-vuln" selected>テーマ：AI診断（ネイビー×ティール）</option>
-        <option value="general">テーマ：一般職員（ネイビー×ブルー）</option>
-        <option value="management">テーマ：管理職（バーガンディ）</option>
-        <option value="onboarding">テーマ：新人職員（試作：スレート×グリーン）</option>
-      </select>
-      <button type="button" id="btn-mode" class="tb-btn js-only" aria-pressed="false">自己学習モードへ</button>
+      <div class="toolbar-group js-only">
+        <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false">自己学習モードへ</button>
+        <button type="button" id="btn-menu-toggle" class="tb-btn tb-menu-toggle" aria-expanded="false" aria-controls="toolbar-controls">メニュー ▾</button>
+      </div>
     </div>
 
-    <div class="toolbar-group js-only" role="navigation" aria-label="スライド操作">
-      <button type="button" id="btn-prev" class="tb-btn" aria-label="前へ">← 前へ</button>
-      <span id="counter" class="tb-counter" aria-live="polite">1 / 10</span>
-      <button type="button" id="btn-next" class="tb-btn" aria-label="次へ">次へ →</button>
-      <span id="step-badge" class="tb-step-badge" hidden>Step 0/0</span>
-      <button type="button" id="btn-reveal" class="tb-btn" aria-pressed="false">全展開</button>
-      <button type="button" id="btn-toc" class="tb-btn">目次</button>
-      <button type="button" id="btn-notes" class="tb-btn" aria-pressed="false">ノート</button>
-      <button type="button" id="btn-fs" class="tb-btn">全画面</button>
-      <button type="button" id="btn-print" class="tb-btn">印刷</button>
-      <button type="button" id="btn-sources" class="tb-btn">出典・権利</button>
+    <div class="toolbar-controls js-only" id="toolbar-controls">
+      <div class="toolbar-group">
+        <label class="sr-only" for="theme-select">テーマ切替</label>
+        <select id="theme-select" class="tb-select" aria-label="テーマ切替">
+          <option value="ai-vuln" selected>テーマ：AI診断（ネイビー×ティール）</option>
+          <option value="general">テーマ：一般職員（ネイビー×ブルー）</option>
+          <option value="management">テーマ：管理職（バーガンディ）</option>
+          <option value="onboarding">テーマ：新人職員（試作：スレート×グリーン）</option>
+        </select>
+      </div>
+
+      <div class="toolbar-group" role="navigation" aria-label="スライド操作">
+        <button type="button" id="btn-prev" class="tb-btn" aria-label="前へ">← 前へ</button>
+        <span id="counter" class="tb-counter" aria-live="polite">1 / 10</span>
+        <button type="button" id="btn-next" class="tb-btn" aria-label="次へ">次へ →</button>
+        <span id="step-badge" class="tb-step-badge" hidden>Step 0/0</span>
+        <button type="button" id="btn-reveal" class="tb-btn" aria-pressed="false">全展開</button>
+        <button type="button" id="btn-toc" class="tb-btn">目次</button>
+        <button type="button" id="btn-notes" class="tb-btn" aria-pressed="false">ノート</button>
+        <button type="button" id="btn-fs" class="tb-btn">全画面</button>
+        <button type="button" id="btn-print" class="tb-btn">印刷</button>
+        <button type="button" id="btn-sources" class="tb-btn">出典・権利</button>
+      </div>
     </div>
   </header>
 
@@ -1780,6 +1909,9 @@
   root.classList.add("js-ready");
 
   const slides = Array.from(document.querySelectorAll(".slide"));
+  const toolbar = document.getElementById("toolbar");
+  const viewport = document.getElementById("main-content");
+  const btnMenuToggle = document.getElementById("btn-menu-toggle");
   const counter = document.getElementById("counter");
   const stepBadge = document.getElementById("step-badge");
   const progressFill = document.getElementById("progress-fill");
@@ -1823,9 +1955,10 @@
       root.style.setProperty("--stage-scale", "1");
       return;
     }
-    const vw = window.innerWidth - 32;
-    const vh = window.innerHeight - 76;
-    const s = Math.max(0.25, Math.min(vw / 1600, vh / 900, 1.35));
+    const rect = viewport.getBoundingClientRect();
+    const availW = Math.max(160, rect.width - 24);
+    const availH = Math.max(90, rect.height - 24);
+    const s = Math.max(0.1, Math.min(availW / 1600, availH / 900, 1.35));
     root.style.setProperty("--stage-scale", s.toFixed(4));
   }
 
@@ -1889,6 +2022,7 @@
     btnReveal.hidden = isStudy;
     btnFs.hidden = isStudy;
     applyScale();
+    requestAnimationFrame(applyScale);
     renderSlide();
     if (isStudy && slides[current]) {
       slides[current].scrollIntoView({ block: "start" });
@@ -1990,11 +2124,32 @@
     });
   });
 
+  if (btnMenuToggle) {
+    btnMenuToggle.addEventListener("click", () => {
+      const open = toolbar.classList.toggle("is-menu-open");
+      btnMenuToggle.setAttribute("aria-expanded", String(open));
+      btnMenuToggle.textContent = open ? "メニュー ▴" : "メニュー ▾";
+      requestAnimationFrame(applyScale);
+    });
+  }
+
+  if ("ResizeObserver" in window && viewport) {
+    new ResizeObserver(() => applyScale()).observe(viewport);
+  }
+
   document.addEventListener("keydown", (e) => {
     if (tocDialog.open || sourcesDialog.open) return;
-    const tag = e.target?.tagName;
-    if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
-    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const target = e.target instanceof Element ? e.target : null;
+    if (target?.closest("select, input, textarea, [contenteditable='true']")) return;
+    const isInteractive = Boolean(target?.closest("button, a, summary, [role='button']"));
+    if (e.key === " ") {
+      if (isInteractive) return;
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        nextAction();
+      }
+    } else if (e.key === "ArrowRight" || e.key === "PageDown") {
       if (root.dataset.view === "present") {
         e.preventDefault();
         nextAction();
