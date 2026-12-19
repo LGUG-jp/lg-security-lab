@@ -1490,9 +1490,16 @@
       page-break-after: auto;
     }
 
-    [data-step], .svg-layer.is-dim {
+    [data-step], .svg-layer.is-dim, .svg-layer.is-lit {
       opacity: 1 !important;
       transform: none !important;
+      filter: none !important;
+    }
+
+    .layer-item.is-focus {
+      background: var(--surface-subtle) !important;
+      border-color: var(--border-subtle) !important;
+      border-inline-start-color: var(--theme-primary) !important;
     }
   }
 }
@@ -1951,9 +1958,12 @@
     if (progressFill) progressFill.style.inlineSize = `${((current + 1) / slides.length) * 100}%`;
 
     const maxStep = getMaxStep(slide);
-    if (btnPrev) btnPrev.disabled = current === 0 && currentStep === 0;
-    const atEnd = current === slides.length - 1 && (revealAll || prefersReduced() || currentStep >= maxStep);
-    if (btnNext) btnNext.disabled = root.dataset.view === "present" && atEnd;
+    const isStudy = root.dataset.view === "study";
+    if (btnPrev) btnPrev.disabled = isStudy ? current === 0 : (current === 0 && currentStep === 0);
+    const atEnd = isStudy
+      ? current === slides.length - 1
+      : (current === slides.length - 1 && (revealAll || prefersReduced() || currentStep >= maxStep));
+    if (btnNext) btnNext.disabled = atEnd;
 
     if (notesTitle) {
       const layoutLabel = slide.dataset.layout ? `：${slide.dataset.layout}` : "";
@@ -2217,6 +2227,8 @@
       currentStep,
       revealAll,
       notesHidden: notesDrawer ? notesDrawer.hidden : true,
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
     };
   });
 
@@ -2231,11 +2243,13 @@
     root.dataset.revealAll = String(revealAll);
     if (notesDrawer) notesDrawer.hidden = snap.notesHidden;
     applyScale();
-    requestAnimationFrame(applyScale);
     renderSlide();
-    if (snap.view === "study" && slides[current]) {
-      slides[current].scrollIntoView({ block: "start" });
-    }
+    requestAnimationFrame(() => {
+      applyScale();
+      if (snap.view === "study") {
+        window.scrollTo({ left: snap.scrollX, top: snap.scrollY, behavior: "instant" });
+      }
+    });
   });
 
   /* Track current slide while scrolling in Study mode */
@@ -2252,7 +2266,7 @@
         const idx = slides.indexOf(best.target);
         if (idx >= 0 && idx !== current) {
           current = idx;
-          if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+          renderSlide();
         }
       }
     }, { threshold: [0.35, 0.6] });

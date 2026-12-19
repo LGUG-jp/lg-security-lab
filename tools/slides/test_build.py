@@ -132,5 +132,11 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertEqual(res.returncode, 0, msg=res.stderr)
 
 
+    def test_print_and_study_sync_guards(self) -> None:
+        built = slide_build.build_deck(STARTER_SRC)
+        self.assertIn(".layer-item.is-focus", built)
+        self.assertIn(".svg-layer.is-lit", built)
+        self.assertIn("scrollY: window.scrollY", built)
+
 if __name__ == "__main__":
     unittest.main()

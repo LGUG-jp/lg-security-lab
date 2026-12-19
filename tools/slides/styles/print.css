@@ -58,9 +58,16 @@
       page-break-after: auto;
     }
 
-    [data-step], .svg-layer.is-dim {
+    [data-step], .svg-layer.is-dim, .svg-layer.is-lit {
       opacity: 1 !important;
       transform: none !important;
+      filter: none !important;
+    }
+
+    .layer-item.is-focus {
+      background: var(--surface-subtle) !important;
+      border-color: var(--border-subtle) !important;
+      border-inline-start-color: var(--theme-primary) !important;
     }
   }
 }
