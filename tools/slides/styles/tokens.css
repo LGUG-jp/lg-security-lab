@@ -1,0 +1,65 @@
+/* LG-Security-Lab Common Slide Foundation — Design Tokens */
+@layer tokens {
+  :root {
+    /* Neutral Surfaces & Ink */
+    --surface-page: #f4f6f9;
+    --surface-slide: #ffffff;
+    --surface-subtle: #f8fafc;
+    --surface-muted: #eef2f7;
+    --ink-primary: #102033;
+    --ink-secondary: #3b4e63;
+    --ink-muted: #5a6d82;
+    --ink-on-dark: #ffffff;
+    --ink-on-dark-muted: rgba(255, 255, 255, 0.84);
+    --border-subtle: #d6e0ea;
+    --border-strong: #9fb2c7;
+
+    /* Semantic Status Colors (color + label/icon required) */
+    --sem-danger: #b91c1c;
+    --sem-danger-bg: #fdecec;
+    --sem-danger-bd: #f5c2c2;
+    --sem-warn: #b45309;
+    --sem-warn-bg: #fef4e6;
+    --sem-warn-bd: #f5d3a3;
+    --sem-ok: #157347;
+    --sem-ok-bg: #eaf7ef;
+    --sem-ok-bd: #b7e3c8;
+    --sem-info: #1d4ed8;
+    --sem-info-bg: #ecf3ff;
+    --sem-info-bd: #bfd5ff;
+
+    /* Theme Defaults (overridden by themes.css) */
+    --theme-dark: #13263e;
+    --theme-primary: #1d4673;
+    --theme-accent: #0f766e;
+    --theme-accent-bright: #7ee2d8;
+    --theme-soft: #e6f5f3;
+
+    /* Stage & Scale */
+    --stage-w: 1600px;
+    --stage-h: 900px;
+    --stage-scale: 1;
+    --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Type Scale (Presentation 1600x900 base) */
+    --fs-hero: 64px;
+    --fs-title: 40px;
+    --fs-lead: 23px;
+    --fs-body: 26px;
+    --fs-compact: 21px;
+    --fs-caption: 18px;
+    --fs-kpi: 62px;
+
+    /* Radius & Shadows */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --shadow-card: 0 2px 10px rgba(16, 32, 51, 0.06);
+    --shadow-stage: 0 24px 64px rgba(10, 22, 38, 0.28);
+
+    /* Motion */
+    --t-fast: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    --t-med: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}

@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<!--
+  GENERATED FILE — DO NOT EDIT DIRECTLY.
+  Source: tools/slides/starter/deck.src.html
+  Material Version: v0.1
+  Slide Foundation Version: 0.2.0
+  Build: python3 tools/slides/build.py tools/slides/starter/deck.src.html -o <output.html>
+-->
+<html lang="ja" class="no-js" data-theme="onboarding" data-view="study">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="lgsl-material-version" content="v0.1">
+<meta name="lgsl-foundation-version" content="0.2.0">
+<title>スターター研修スライド｜LG-Security-Lab 共通スライド基盤</title>
+<style>
+@layer tokens, base, layouts, components, modes, print;
+
+/* LG-Security-Lab Common Slide Foundation — Design Tokens */
+@layer tokens {
+  :root {
+    /* Neutral Surfaces & Ink */
+    --surface-page: #f4f6f9;
+    --surface-slide: #ffffff;
+    --surface-subtle: #f8fafc;
+    --surface-muted: #eef2f7;
+    --ink-primary: #102033;
+    --ink-secondary: #3b4e63;
+    --ink-muted: #5a6d82;
+    --ink-on-dark: #ffffff;
+    --ink-on-dark-muted: rgba(255, 255, 255, 0.84);
+    --border-subtle: #d6e0ea;
+    --border-strong: #9fb2c7;
+
+    /* Semantic Status Colors (color + label/icon required) */
+    --sem-danger: #b91c1c;
+    --sem-danger-bg: #fdecec;
+    --sem-danger-bd: #f5c2c2;
+    --sem-warn: #b45309;
+    --sem-warn-bg: #fef4e6;
+    --sem-warn-bd: #f5d3a3;
+    --sem-ok: #157347;
+    --sem-ok-bg: #eaf7ef;
+    --sem-ok-bd: #b7e3c8;
+    --sem-info: #1d4ed8;
+    --sem-info-bg: #ecf3ff;
+    --sem-info-bd: #bfd5ff;
+
+    /* Theme Defaults (overridden by themes.css) */
+    --theme-dark: #13263e;
+    --theme-primary: #1d4673;
+    --theme-accent: #0f766e;
+    --theme-accent-bright: #7ee2d8;
+    --theme-soft: #e6f5f3;
+
+    /* Stage & Scale */
+    --stage-w: 1600px;
+    --stage-h: 900px;
+    --stage-scale: 1;
+    --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Type Scale (Presentation 1600x900 base) */
+    --fs-hero: 64px;
+    --fs-title: 40px;
+    --fs-lead: 23px;
+    --fs-body: 26px;
+    --fs-compact: 21px;
+    --fs-caption: 18px;
+    --fs-kpi: 62px;
+
+    /* Radius & Shadows */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --shadow-card: 0 2px 10px rgba(16, 32, 51, 0.06);
+    --shadow-stage: 0 24px 64px rgba(10, 22, 38, 0.28);
+
+    /* Motion */
+    --t-fast: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    --t-med: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — Theme Presets */
+@layer tokens {
+  [data-theme="ai-vuln"] {
+    --theme-dark: #13263e;
+    --theme-primary: #1d4673;
+    --theme-accent: #0f766e;
+    --theme-accent-bright: #7ee2d8;
+    --theme-soft: #e6f5f3;
+  }
+
+  [data-theme="general"] {
+    --theme-dark: #0b1e3a;
+    --theme-primary: #1557a0;
+    --theme-accent: #0369a1;
+    --theme-accent-bright: #7dd3fc;
+    --theme-soft: #ebf5ff;
+  }
+
+  [data-theme="management"] {
+    --theme-dark: #361425;
+    --theme-primary: #7a2044;
+    --theme-accent: #9f2854;
+    --theme-accent-bright: #f9a8d4;
+    --theme-soft: #fdf2f6;
+  }
+
+  [data-theme="onboarding"] {
+    --theme-dark: #1b3040;
+    --theme-primary: #156e55;
+    --theme-accent: #b45309;
+    --theme-accent-bright: #fcd34d;
+    --theme-soft: #eaf7f2;
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — Base & Accessibility */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, p, ul, ol, dl, figure {
+    margin: 0;
+  }
+
+  ul, ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  svg {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  button, select {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  a {
+    color: var(--theme-primary);
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--theme-accent);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — 9 Slide Layouts */
+@layer layouts {
+  .slide {
+    background: var(--surface-slide);
+    color: var(--ink-primary);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 46px 64px 34px;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide-body {
+    display: grid;
+    align-content: center;
+    gap: 22px;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  /* 1. HERO (Cover / Chapter Divider) */
+  .slide.layout-hero {
+    background: linear-gradient(135deg, var(--theme-dark) 0%, var(--theme-primary) 58%, var(--theme-accent) 135%);
+    color: var(--ink-on-dark);
+    grid-template-rows: 1fr auto;
+    padding: 68px 80px 44px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-block-end: 24px;
+  }
+
+  .hero-title {
+    font-size: var(--fs-hero);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-block-end: 20px;
+  }
+
+  .hero-title .accent-line {
+    color: var(--theme-accent-bright);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 25px;
+    color: var(--ink-on-dark-muted);
+    line-height: 1.55;
+    max-inline-size: 32em;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    padding-block-start: 22px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 16px;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .hero-meta strong {
+    color: #ffffff;
+    font-weight: 700;
+    margin-inline-end: 6px;
+  }
+
+  /* 2. STATEMENT (Core Message + 3-Point Strip) */
+  .statement-banner {
+    padding: 28px 34px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(90deg, var(--theme-soft) 0%, #ffffff 100%);
+    border: 2px solid var(--theme-primary);
+    display: grid;
+    gap: 10px;
+  }
+
+  .statement-banner .big-claim {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--theme-dark);
+    line-height: 1.32;
+  }
+
+  .statement-banner p {
+    font-size: 21px;
+    color: var(--ink-secondary);
+  }
+
+  .strip-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .strip-item {
+    padding: 20px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 4px solid var(--theme-accent);
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .strip-item .eyebrow {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--theme-accent);
+  }
+
+  .strip-item h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .strip-item p {
+    font-size: 18px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+
+  /* 3. SPLIT (2-Column Text + Diagram/KPI) */
+  .split-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .split-grid.is-42-58 { grid-template-columns: 0.84fr 1.16fr; }
+  .split-grid.is-48-52 { grid-template-columns: 0.96fr 1.04fr; }
+
+  .layer-stack {
+    display: grid;
+    gap: 14px;
+  }
+
+  .layer-item {
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-primary);
+    transition: opacity var(--t-fast), transform var(--t-fast), border-color var(--t-fast), background var(--t-fast);
+  }
+
+  .layer-item.is-focus {
+    background: var(--theme-soft);
+    border-color: var(--theme-accent);
+    border-inline-start-color: var(--theme-accent);
+  }
+
+  .layer-item .tag {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--theme-accent);
+    margin-block-end: 4px;
+    display: block;
+  }
+
+  .layer-item h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-block-end: 6px;
+  }
+
+  .layer-item p {
+    font-size: 18px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  .diagram-panel {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    display: grid;
+    place-items: center;
+  }
+
+  .svg-layer {
+    transition: opacity var(--t-med), filter var(--t-med);
+  }
+
+  .svg-layer.is-dim {
+    opacity: 0.22;
+  }
+
+  .svg-layer.is-lit {
+    opacity: 1;
+    filter: drop-shadow(0 4px 10px rgba(15, 118, 110, 0.25));
+  }
+
+  /* 4. COMPARISON (Multi-Axis Rows) */
+  .axis-matrix {
+    display: grid;
+    gap: 16px;
+  }
+
+  .axis-row {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 26px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-primary);
+    box-shadow: var(--shadow-card);
+  }
+
+  .axis-head .num {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--theme-accent);
+    letter-spacing: 0.08em;
+  }
+
+  .axis-head h3 {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .axis-head p {
+    font-size: 16px;
+    color: var(--ink-muted);
+    margin-block-start: 2px;
+  }
+
+  .axis-body {
+    display: grid;
+    gap: 10px;
+    font-size: 19px;
+    color: var(--ink-secondary);
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* 5. PROCESS (Phase Bar + Step Rail) */
+  .process-rail {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .process-rail.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .process-rail.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .phase-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr;
+    gap: 14px;
+    margin-block-end: 6px;
+  }
+
+  .phase-pill {
+    text-align: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .proc-node {
+    padding: 18px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 8px;
+    position: relative;
+  }
+
+  .proc-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .proc-num {
+    inline-size: 34px;
+    block-size: 34px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .proc-node h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.3;
+  }
+
+  .proc-node p {
+    font-size: 16.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  /* 6. SCENARIO (Case / Workshop Setup — Exercise separate from Answer) */
+  .scenario-card {
+    padding: 22px 26px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-primary);
+    display: grid;
+    gap: 10px;
+  }
+
+  .scenario-card h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .scenario-card p,
+  .scenario-card li {
+    font-size: 19px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .prompt-list {
+    display: grid;
+    gap: 8px;
+    font-size: 19px;
+    color: var(--ink-primary);
+  }
+
+  /* 7. EXPLANATION (Answer / Breakdown / Structured Table) */
+  .explain-grid {
+    display: grid;
+    gap: 18px;
+  }
+
+  /* 8. REFERENCE (Glossary / Resource Directory) */
+  .glossary-cats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 24px;
+  }
+
+  .gloss-group {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .gloss-cat-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--theme-primary);
+    padding-block-end: 4px;
+    border-block-end: 2px solid var(--theme-accent);
+  }
+
+  .gloss-dl { display: grid; gap: 8px; }
+
+  .gloss-row {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .gloss-row dt {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    margin-block-end: 2px;
+  }
+
+  .gloss-row dd {
+    margin: 0;
+    font-size: 16.5px;
+    color: var(--ink-secondary);
+    line-height: 1.38;
+  }
+
+  /* 9. FREE (Custom Canvas with Standard Header/Footer Chrome) */
+  .free-canvas {
+    display: grid;
+    gap: 18px;
+    align-content: center;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — UI & Content Components */
+@layer components {
+  /* Top Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 8px 14px;
+    background: var(--theme-dark);
+    color: var(--ink-on-dark);
+    border-block-end: 2px solid var(--theme-accent);
+    font-size: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    flex: 0 0 auto;
+  }
+
+  .toolbar-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  .tb-menu-toggle {
+    display: none;
+  }
+
+  .toolbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toolbar-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tb-btn, .tb-select {
+    min-block-size: 34px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background var(--t-fast), border-color var(--t-fast);
+  }
+
+  .tb-select {
+    max-inline-size: 100%;
+  }
+
+  .tb-select option {
+    color: #102033;
+    background: #ffffff;
+  }
+
+  .tb-btn:hover, .tb-select:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .tb-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .tb-btn[aria-pressed="true"] {
+    background: var(--theme-accent);
+    border-color: #ffffff;
+  }
+
+  .tb-counter {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    padding-inline: 6px;
+    min-inline-size: 56px;
+    text-align: center;
+  }
+
+  .tb-step-badge {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--ink-on-dark-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-js .js-only { display: none !important; }
+
+  @media screen and (max-width: 768px) {
+    .toolbar {
+      padding: 8px 10px;
+      gap: 8px;
+    }
+    .toolbar-primary {
+      inline-size: 100%;
+      justify-content: space-between;
+    }
+    .toolbar-pill {
+      display: none;
+    }
+    .toolbar-brand {
+      font-size: 12.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .toolbar-primary .toolbar-group {
+      flex-wrap: nowrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .toolbar-primary .tb-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .tb-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .toolbar-controls {
+      display: none;
+      inline-size: 100%;
+      padding-block-start: 8px;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.16);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .toolbar.is-menu-open .toolbar-controls {
+      display: flex;
+    }
+    .toolbar-controls .toolbar-group {
+      inline-size: 100%;
+    }
+    .toolbar-controls .tb-select {
+      inline-size: 100%;
+    }
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    block-size: 4px;
+    background: rgba(16, 32, 51, 0.14);
+    inline-size: 100%;
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 35;
+  }
+
+  .progress-fill {
+    block-size: 100%;
+    inline-size: 10%;
+    background: var(--theme-accent);
+    transition: inline-size var(--t-fast);
+  }
+
+  /* Slide Header & Footer */
+  .slide-head {
+    display: grid;
+    gap: 10px;
+  }
+
+  .slide-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--theme-accent);
+  }
+
+  .slide-kicker .layout-tag {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .slide-title {
+    font-size: var(--fs-title);
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.25;
+  }
+
+  .slide-lead {
+    font-size: var(--fs-lead);
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+
+  .slide-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block-start: 14px;
+    border-block-start: 1px solid var(--border-subtle);
+    font-size: var(--fs-caption);
+    color: var(--ink-muted);
+  }
+
+  .slide-num {
+    font-weight: 800;
+    color: var(--theme-primary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Callout */
+  .callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-accent);
+    background: var(--theme-soft);
+    font-size: var(--fs-compact);
+    color: var(--ink-primary);
+  }
+
+  .callout.is-danger {
+    background: var(--sem-danger-bg);
+    border-color: var(--sem-danger-bd);
+    border-inline-start-color: var(--sem-danger);
+  }
+
+  .callout.is-warn {
+    background: var(--sem-warn-bg);
+    border-color: var(--sem-warn-bd);
+    border-inline-start-color: var(--sem-warn);
+  }
+
+  .callout.is-ok {
+    background: var(--sem-ok-bg);
+    border-color: var(--sem-ok-bd);
+    border-inline-start-color: var(--sem-ok);
+  }
+
+  .callout-label {
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .callout.is-danger .callout-label { color: var(--sem-danger); }
+  .callout.is-warn .callout-label { color: var(--sem-warn); }
+  .callout.is-ok .callout-label { color: var(--sem-ok); }
+
+  /* Badges & Chips */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .badge-danger { background: var(--sem-danger-bg); color: var(--sem-danger); border-color: var(--sem-danger-bd); }
+  .badge-warn { background: var(--sem-warn-bg); color: var(--sem-warn); border-color: var(--sem-warn-bd); }
+  .badge-ok { background: var(--sem-ok-bg); color: var(--sem-ok); border-color: var(--sem-ok-bd); }
+  .badge-info { background: var(--sem-info-bg); color: var(--sem-info); border-color: var(--sem-info-bd); }
+  .badge-theme { background: var(--theme-soft); color: var(--theme-primary); border-color: var(--border-subtle); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-subtle);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  /* Side Brief, Numbered Checklist & KPI Box */
+  .side-brief {
+    padding: 28px 30px;
+    border-radius: var(--radius-lg);
+    background: var(--theme-dark);
+    color: var(--ink-on-dark);
+    display: grid;
+    gap: 16px;
+  }
+
+  .side-brief .brief-kpi {
+    font-size: 54px;
+    font-weight: 900;
+    color: var(--theme-accent-bright);
+    line-height: 1.05;
+  }
+
+  .side-brief h3 {
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .side-brief p {
+    font-size: 18px;
+    color: var(--ink-on-dark-muted);
+    line-height: 1.5;
+  }
+
+  .q-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .q-item {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .q-num {
+    inline-size: 40px;
+    block-size: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  .q-item h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-block-end: 2px;
+  }
+
+  .q-item p {
+    font-size: 17.5px;
+    color: var(--ink-secondary);
+    line-height: 1.42;
+  }
+
+  .tco-box {
+    padding: 26px 28px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 18px;
+  }
+
+  .kpi-figure {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .kpi-figure .big {
+    font-size: var(--fs-kpi);
+    font-weight: 900;
+    color: var(--theme-dark);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .kpi-figure .unit {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--theme-primary);
+  }
+
+  .tco-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .tco-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: 20px;
+  }
+
+  .tco-list li.is-extra {
+    background: var(--sem-warn-bg);
+    border-color: var(--sem-warn-bd);
+  }
+
+  /* Data Table */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .data-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 19px;
+    background: #ffffff;
+  }
+
+  .data-table th {
+    background: var(--theme-dark);
+    color: #ffffff;
+    text-align: start;
+    padding: 12px 16px;
+    font-weight: 800;
+    font-size: 18px;
+  }
+
+  .data-table td {
+    padding: 12px 16px;
+    border-block-start: 1px solid var(--border-subtle);
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+
+  .data-table tbody tr.row-urgent {
+    background: var(--sem-danger-bg);
+  }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed;
+    inset-block-end: 16px;
+    inset-inline-end: 16px;
+    inline-size: min(460px, calc(100vw - 32px));
+    max-block-size: 42vh;
+    overflow: auto;
+    background: #102033;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    z-index: 45;
+  }
+
+  .notes-drawer[hidden] { display: none; }
+
+  .notes-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: 10px;
+    padding-block-end: 8px;
+    border-block-end: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .notes-body {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Native Dialog Modals */
+  dialog.deck-dialog {
+    inline-size: min(720px, calc(100vw - 32px));
+    max-block-size: 84vh;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 0;
+    background: #ffffff;
+    color: var(--ink-primary);
+    box-shadow: 0 24px 60px rgba(10, 22, 38, 0.34);
+  }
+
+  dialog.deck-dialog::backdrop {
+    background: rgba(10, 22, 38, 0.56);
+    backdrop-filter: blur(2px);
+  }
+
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px;
+    background: var(--theme-dark);
+    color: #ffffff;
+  }
+
+  .dialog-head h2 {
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .dialog-body {
+    padding: 18px 22px 22px;
+    overflow: auto;
+    max-block-size: calc(84vh - 64px);
+    display: grid;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .toc-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .toc-btn {
+    inline-size: 100%;
+    text-align: start;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-subtle);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .toc-btn:hover {
+    background: var(--theme-soft);
+    border-color: var(--theme-accent);
+  }
+
+  .toc-btn[aria-current="true"] {
+    background: var(--theme-primary);
+    border-color: var(--theme-primary);
+    color: #ffffff;
+  }
+
+  .toc-btn[aria-current="true"] .badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — Presentation & Self-Study Modes */
+@layer modes {
+  @media screen {
+    /* Step Reveal in Presentation Mode */
+    .js-ready[data-view="present"] [data-step] {
+      opacity: 0.14;
+      transform: translateY(6px);
+      transition: opacity var(--t-fast), transform var(--t-fast);
+    }
+
+    .js-ready[data-view="present"] [data-step].is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .js-ready[data-view="present"][data-reveal-all="true"] [data-step] {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* PRESENTATION MODE (Fixed 16:9 Stage, Centered & Scaled to Actual Viewport) */
+    .js-ready[data-view="present"] body {
+      display: flex;
+      flex-direction: column;
+      block-size: 100dvh;
+      overflow: hidden;
+      background: #1a2433;
+    }
+
+    .js-ready[data-view="present"] .toolbar {
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .js-ready[data-view="present"] .deck-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-block-size: 0;
+      inline-size: 100%;
+      overflow: hidden;
+      padding-block-end: 4px;
+    }
+
+    .js-ready[data-view="present"] .stage {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      inline-size: var(--stage-w);
+      block-size: var(--stage-h);
+      transform: translate(-50%, -50%) scale(var(--stage-scale));
+      transform-origin: center center;
+      box-shadow: var(--shadow-stage);
+      border-radius: 6px;
+      overflow: clip;
+    }
+
+    .js-ready[data-view="present"] .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+
+    .js-ready[data-view="present"] .slide.is-active {
+      display: grid;
+    }
+
+    /* SELF-STUDY MODE (Variable-Width Vertical Scroll, All Steps Revealed, Screen-Only) */
+    [data-view="study"] body {
+      overflow-x: clip;
+    }
+
+    [data-view="study"] .progress-track {
+      display: none;
+    }
+
+    [data-view="study"] .deck-viewport {
+      padding: clamp(12px, 3vw, 20px) clamp(10px, 3vw, 16px) 56px;
+      max-inline-size: 100%;
+    }
+
+    [data-view="study"] .stage {
+      max-inline-size: 980px;
+      inline-size: 100%;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      min-inline-size: 0;
+    }
+
+    [data-view="study"] .slide {
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      padding: clamp(16px, 3.5vw, 38px);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      min-block-size: auto;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      overflow: visible;
+    }
+
+    [data-view="study"] .slide > *,
+    [data-view="study"] .hero-grid > *,
+    [data-view="study"] .split-grid > *,
+    [data-view="study"] .strip-item,
+    [data-view="study"] .layer-item,
+    [data-view="study"] .axis-row,
+    [data-view="study"] .axis-row > *,
+    [data-view="study"] .proc-node,
+    [data-view="study"] .q-item,
+    [data-view="study"] .scenario-card,
+    [data-view="study"] .diagram-panel,
+    [data-view="study"] .tco-box,
+    [data-view="study"] .table-wrap,
+    [data-view="study"] .gloss-group {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+
+    [data-view="study"] .slide.layout-hero {
+      padding: clamp(20px, 4vw, 48px);
+    }
+
+    [data-view="study"] .slide-kicker {
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    [data-view="study"] .slide-title { font-size: clamp(1.25rem, 1.05rem + 1.2vw, 1.85rem); overflow-wrap: anywhere; }
+    [data-view="study"] .slide-lead { font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.125rem); }
+    [data-view="study"] .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      line-height: 1.35;
+      padding: 5px 12px;
+      max-inline-size: 100%;
+      white-space: normal;
+      border-radius: 12px;
+    }
+    [data-view="study"] .hero-title { font-size: clamp(1.6rem, 1.15rem + 2.2vw, 2.75rem); overflow-wrap: anywhere; }
+    [data-view="study"] .hero-sub { font-size: clamp(0.96rem, 0.9rem + 0.4vw, 1.2rem); }
+
+    [data-view="study"] .hero-meta,
+    [data-view="study"] .slide-foot,
+    [data-view="study"] .callout,
+    [data-view="study"] .strip-item p,
+    [data-view="study"] .layer-item p,
+    [data-view="study"] .axis-body,
+    [data-view="study"] .proc-node p,
+    [data-view="study"] .q-item p,
+    [data-view="study"] .scenario-card p,
+    [data-view="study"] .scenario-card li,
+    [data-view="study"] .prompt-list,
+    [data-view="study"] .tco-list li,
+    [data-view="study"] .side-brief p { font-size: 0.95rem; overflow-wrap: anywhere; }
+
+    [data-view="study"] .slide-foot { flex-wrap: wrap; gap: 8px; }
+    [data-view="study"] .callout-label { white-space: normal; }
+
+    [data-view="study"] .strip-item h3,
+    [data-view="study"] .layer-item h3,
+    [data-view="study"] .axis-head h3,
+    [data-view="study"] .proc-node h3,
+    [data-view="study"] .q-item h3,
+    [data-view="study"] .scenario-card h3,
+    [data-view="study"] .side-brief h3 { font-size: 1.1rem; }
+
+    [data-view="study"] .statement-banner { padding: 18px; }
+    [data-view="study"] .statement-banner .big-claim { font-size: clamp(1.15rem, 1rem + 0.8vw, 1.55rem); }
+    [data-view="study"] .statement-banner p { font-size: 0.96rem; }
+    [data-view="study"] .kpi-figure .big { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+    [data-view="study"] .kpi-figure .unit { font-size: 1.05rem; }
+    [data-view="study"] .side-brief { padding: 20px; }
+    [data-view="study"] .side-brief .brief-kpi { font-size: 2rem; }
+    [data-view="study"] .chip,
+    [data-view="study"] .badge { font-size: 0.84rem; max-inline-size: 100%; white-space: normal; }
+    [data-view="study"] .data-table { font-size: 0.88rem; }
+    [data-view="study"] .data-table th { font-size: 0.86rem; padding: 10px 12px; }
+    [data-view="study"] .data-table td { padding: 10px 12px; }
+    [data-view="study"] .gloss-row dt { font-size: 0.95rem; }
+    [data-view="study"] .gloss-row dd { font-size: 0.88rem; }
+    [data-view="study"] .tco-box { padding: 18px; }
+    [data-view="study"] .diagram-panel { padding: 12px; }
+
+    [data-view="study"] .hero-grid,
+    [data-view="study"] .split-grid,
+    [data-view="study"] .split-grid.is-42-58,
+    [data-view="study"] .split-grid.is-48-52,
+    [data-view="study"] .glossary-cats {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    [data-view="study"] .strip-list { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .axis-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px; }
+    [data-view="study"] .process-rail,
+    [data-view="study"] .process-rail.cols-3,
+    [data-view="study"] .process-rail.cols-4 { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .phase-bar { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .callout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
+    [data-view="study"] .svg-layer.is-dim { opacity: 1; }
+
+    @media (min-width: 720px) {
+      [data-view="study"] .strip-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      [data-view="study"] .glossary-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  }
+
+  /* Reduced Motion & High Contrast */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .js-ready[data-view="present"] [data-step] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .slide, .strip-item, .layer-item, .axis-row, .proc-node, .q-item, .scenario-card, .callout, .badge, .chip {
+      border: 1px solid CanvasText !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — A4 Landscape Print (Mode-Independent) */
+@layer print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  @media print {
+    html, body {
+      background: #ffffff !important;
+      overflow: visible !important;
+      block-size: auto !important;
+      display: block !important;
+    }
+
+    .toolbar, .progress-track, .notes-drawer, dialog {
+      display: none !important;
+    }
+
+    .deck-viewport {
+      position: static !important;
+      padding: 0 !important;
+      display: block !important;
+      overflow: visible !important;
+    }
+
+    .stage {
+      position: static !important;
+      transform: none !important;
+      inline-size: auto !important;
+      max-inline-size: none !important;
+      block-size: auto !important;
+      box-shadow: none !important;
+      display: block !important;
+    }
+
+    .slide {
+      display: grid !important;
+      position: relative !important;
+      inline-size: 1600px !important;
+      block-size: 900px !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: hidden !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: page;
+      page-break-after: always;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+      zoom: 0.701;
+    }
+
+    .slide:last-of-type {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    [data-step], .svg-layer.is-dim, .svg-layer.is-lit {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+
+    .layer-item.is-focus {
+      background: var(--surface-subtle) !important;
+      border-color: var(--border-subtle) !important;
+      border-inline-start-color: var(--theme-primary) !important;
+    }
+  }
+}
+</style>
+</head>
+<body>
+  <header class="toolbar" id="toolbar" role="banner">
+    <div class="toolbar-primary">
+      <span class="toolbar-brand">
+        LG-Security-Lab
+        <span class="toolbar-pill">Starter v0.1</span>
+      </span>
+      <div class="toolbar-group js-only">
+        <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false">自己学習モードへ</button>
+        <button type="button" id="btn-menu-toggle" class="tb-btn tb-menu-toggle" aria-expanded="false" aria-controls="toolbar-controls">メニュー ▾</button>
+      </div>
+    </div>
+
+    <div class="toolbar-controls js-only" id="toolbar-controls">
+      <div class="toolbar-group">
+        <label class="sr-only" for="theme-select">テーマ切替</label>
+        <select id="theme-select" class="tb-select" aria-label="テーマ切替">
+          <option value="ai-vuln">テーマ：AI診断（ネイビー×ティール）</option>
+          <option value="general">テーマ：一般職員（ネイビー×ブルー）</option>
+          <option value="management">テーマ：管理職（バーガンディ）</option>
+          <option value="onboarding" selected>テーマ：新人職員（試作：スレート×グリーン）</option>
+        </select>
+      </div>
+
+      <div class="toolbar-group" role="navigation" aria-label="スライド操作">
+        <button type="button" id="btn-prev" class="tb-btn" aria-label="前へ">← 前へ</button>
+        <span id="counter" class="tb-counter" aria-live="polite">1 / 6</span>
+        <button type="button" id="btn-next" class="tb-btn" aria-label="次へ">次へ →</button>
+        <span id="step-badge" class="tb-step-badge" hidden>Step 0/0</span>
+        <button type="button" id="btn-reveal" class="tb-btn" aria-pressed="false">全展開</button>
+        <button type="button" id="btn-toc" class="tb-btn">目次</button>
+        <button type="button" id="btn-notes" class="tb-btn" aria-pressed="false">ノート</button>
+        <button type="button" id="btn-fs" class="tb-btn">全画面</button>
+        <button type="button" id="btn-print" class="tb-btn">印刷</button>
+        <button type="button" id="btn-sources" class="tb-btn">出典・権利</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="deck-viewport" id="main-content">
+    <div class="stage" id="stage">
+<!-- SLIDE 01: HERO -->
+<section class="slide layout-hero is-active" id="s1" data-title="表紙：スターター研修スライド" data-layout="Hero"
+  data-note="表紙（Hero型）の見本です。テーマ切替（onboarding / ai-vuln / general / management）やプレゼン16:9⇔自己学習モード切替をそのまま試せます。">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-eyebrow">LG-SECURITY-LAB 共通スライド基盤 スターター</span>
+      <h1 class="hero-title">
+        新規研修スライド
+        <span class="accent-line">スターターテンプレート</span>
+      </h1>
+      <p class="hero-sub">通常のHTML原稿（*.src.html）を正本とし、オフライン単体HTMLを再現可能に生成する標準構成です。</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="starter-hero-svg-title">
+        <title id="starter-hero-svg-title">プレゼン16:9・自己学習・A4印刷の3モードを単一原稿から生成する概念図</title>
+        <rect x="16" y="16" width="448" height="328" rx="20" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
+        <rect x="120" y="54" width="240" height="58" rx="12" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>
+        <text x="240" y="90" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">単一のHTML原稿（正本）</text>
+        <line x1="240" y1="112" x2="240" y2="150" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <line x1="94" y1="150" x2="386" y2="150" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <line x1="94" y1="150" x2="94" y2="180" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <line x1="240" y1="150" x2="240" y2="180" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <line x1="386" y1="150" x2="386" y2="180" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <rect x="38" y="182" width="112" height="106" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+        <text x="94" y="226" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">プレゼン</text>
+        <text x="94" y="252" text-anchor="middle" fill="#e2eef9" font-size="14">16:9 投影</text>
+        <rect x="184" y="182" width="112" height="106" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+        <text x="240" y="226" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">自己学習</text>
+        <text x="240" y="252" text-anchor="middle" fill="#e2eef9" font-size="14">縦スクロール</text>
+        <rect x="330" y="182" width="112" height="106" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+        <text x="386" y="226" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">A4横印刷</text>
+        <text x="386" y="252" text-anchor="middle" fill="#e2eef9" font-size="14">全展開出力</text>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <span><strong>教材版</strong>v0.1</span>
+    <span><strong>基準日</strong>2026年12月19日</span>
+    <span><strong>ライセンス</strong>本文 CC BY 4.0 ／ コード MIT</span>
+  </div>
+</section>
+
+<!-- SLIDE 02: STATEMENT -->
+<section class="slide" id="s2" data-title="基本方針：単一原稿から3モードを出力" data-layout="Statement"
+  data-note="Statement型の見本です。1枚の主張をバナーで示し、3点の要点ストリップとコールアウトで補完します。">
+  <header class="slide-head">
+    <div class="slide-kicker">01｜基本方針 <span class="layout-tag">Statement型</span></div>
+    <h2 class="slide-title">本文を二重管理せず、投影・学習・印刷を一貫させる</h2>
+    <p class="slide-lead">通常のHTML原稿に共通CSS・JSを埋め込み、オフライン環境（file://）でも安全に閲覧できる</p>
+  </header>
+
+  <div class="slide-body">
+    <div class="statement-banner">
+      <div class="big-claim">「原稿HTMLが正本・生成物は直接編集しない」運用を徹底する</div>
+      <p>ビルドは Python 標準ライブラリのみで決定的に実行でき、対象指定の <code>--check</code> で差分漏れを防ぎます。</p>
+    </div>
+
+    <div class="strip-list">
+      <article class="strip-item" data-step="1">
+        <span class="eyebrow">MODE 01｜投影</span>
+        <h3>プレゼン 16:9</h3>
+        <p>1280×720〜1920×1080 まで欠落なく中央縮小表示し、段階表示で話を進められる。</p>
+      </article>
+      <article class="strip-item" data-step="2">
+        <span class="eyebrow">MODE 02｜個人閲覧</span>
+        <h3>自己学習（縦スクロール）</h3>
+        <p>スマホ・狭幅画面でも横はみ出しなく全展開で読め、PCでも手動切替できる。</p>
+      </article>
+      <article class="strip-item" data-step="3">
+        <span class="eyebrow">MODE 03｜配布</span>
+        <h3>A4横 印刷・PDF化</h3>
+        <p>どのモードから印刷しても同一の16:9・全展開ページが出力され、印刷後も閲覧位置を維持する。</p>
+      </article>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">[i] 運用ルール</span>
+      <span>原稿（<code>*.src.html</code>）と生成物（<code>*_view.html</code>）は同一PRで更新し、公開済み教材の一括再生成は行いません。</span>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>出典：LG-Security-Lab 共通スライド基盤（DESIGN.md / README.md）</span>
+    <span class="slide-num">02 / 06</span>
+  </footer>
+</section>
+
+<!-- SLIDE 03: SPLIT + STEP-SYNCED SVG -->
+<section class="slide" id="s3" data-title="段階表示と図解連動のサンプル" data-layout="Split" data-svg-sync="layers"
+  data-note="Split型＋SVGレイヤー連動の見本です。プレゼンモードで「次へ」を押すと左のカードと右のSVGが1層ずつ強調されます。">
+  <header class="slide-head">
+    <div class="slide-kicker">02｜段階表示と図解 <span class="layout-tag">Split型＋SVG連動</span></div>
+    <h2 class="slide-title">ステップ送りとSVG図解を連動させ、視線を誘導する</h2>
+    <p class="slide-lead"><code>data-step</code> と <code>data-svg-layer</code> を揃えるだけで、色だけに頼らない強調表示が動作する</p>
+  </header>
+
+  <div class="slide-body">
+    <div class="split-grid">
+      <div class="layer-stack">
+        <article class="layer-item" data-step="1">
+          <span class="tag">STEP 1｜土台</span>
+          <h3>共通トークンとベースCSS</h3>
+          <p>色・文字サイズ・余白・フォーカス表示を統一し、教材ごとのブレを防ぐ。</p>
+        </article>
+        <article class="layer-item" data-step="2">
+          <span class="tag">STEP 2｜構造</span>
+          <h3>9種のレイアウトとコンポーネント</h3>
+          <p>カードの過剰利用を避け、主張・比較・手順・演習・用語表を構造で表現する。</p>
+        </article>
+        <article class="layer-item" data-step="3">
+          <span class="tag">STEP 3｜配信</span>
+          <h3>オフライン単体HTML出力</h3>
+          <p>外部通信ゼロ・CSP設定・権利表示付きで、自治体ネットワークでもそのまま開ける。</p>
+        </article>
+      </div>
+      <div class="diagram-panel">
+        <svg viewBox="0 0 600 400" width="600" height="400" role="img" aria-labelledby="starter-layers-svg-title">
+          <title id="starter-layers-svg-title">共通トークン、9種レイアウト、オフライン単体HTMLの3層構造図</title>
+          <g class="svg-layer" data-svg-layer="3">
+            <rect x="70" y="34" width="460" height="92" rx="14" fill="#eaf7f2" stroke="#156e55" stroke-width="2.5"/>
+            <text x="300" y="72" text-anchor="middle" fill="#1b3040" font-size="20" font-weight="800">STEP 3｜オフライン単体HTML出力</text>
+            <text x="300" y="102" text-anchor="middle" fill="#3b4e63" font-size="15">外部通信なし・CSP準拠・file:// 動作</text>
+          </g>
+          <g class="svg-layer" data-svg-layer="2">
+            <rect x="46" y="152" width="508" height="96" rx="14" fill="#eef2f7" stroke="#1b3040" stroke-width="2.5"/>
+            <text x="300" y="192" text-anchor="middle" fill="#1b3040" font-size="20" font-weight="800">STEP 2｜9種レイアウト・コンポーネント</text>
+            <text x="300" y="222" text-anchor="middle" fill="#3b4e63" font-size="15">Hero / Statement / Split / Comparison / Process ほか</text>
+          </g>
+          <g class="svg-layer" data-svg-layer="1">
+            <rect x="22" y="274" width="556" height="96" rx="14" fill="#1b3040" stroke="#1b3040" stroke-width="2.5"/>
+            <text x="300" y="314" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800">STEP 1｜共通トークン・テーマ・ベースCSS</text>
+            <text x="300" y="344" text-anchor="middle" fill="#e2eef9" font-size="15">4テーマ切替・高コントラスト・reduced-motion 対応</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>※自己学習モード・印刷・reduced-motion時は自動的に全展開されます。</span>
+    <span class="slide-num">03 / 06</span>
+  </footer>
+</section>
+
+<!-- SLIDE 04: PROCESS -->
+<section class="slide" id="s4" data-title="制作・公開フロー（4ステップ）" data-layout="Process"
+  data-note="Process型の見本です。原稿作成からビルド・検査・PR提出までの標準フローを示しています。">
+  <header class="slide-head">
+    <div class="slide-kicker">03｜制作フロー <span class="layout-tag">Process型</span></div>
+    <h2 class="slide-title">原稿作成から公開前検査までを4段階で進める</h2>
+    <p class="slide-lead">Python標準ライブラリのみで再現可能なビルドと対象指定チェックを行う</p>
+  </header>
+
+  <div class="slide-body">
+    <div class="process-rail cols-4">
+      <article class="proc-node">
+        <div class="proc-step"><span class="proc-num">1</span><span class="badge badge-theme">STEP 1</span></div>
+        <h3>原稿HTMLを編集</h3>
+        <p><code>deck.src.html</code> を複製し、メタ情報・スライド・出典を通常のHTMLで記述する。</p>
+      </article>
+      <article class="proc-node">
+        <div class="proc-step"><span class="proc-num">2</span><span class="badge badge-theme">STEP 2</span></div>
+        <h3>単体HTMLを生成</h3>
+        <p><code>build.py</code> で対象ファイルをビルドし、PC・スマホ・印刷の表示を目視確認する。</p>
+      </article>
+      <article class="proc-node">
+        <div class="proc-step"><span class="proc-num">3</span><span class="badge badge-theme">STEP 3</span></div>
+        <h3>再現性・秘密検査</h3>
+        <p><code>build.py --check</code> と <code>tools/check_publication.py</code> で整合性と安全性を検証する。</p>
+      </article>
+      <article class="proc-node">
+        <div class="proc-step"><span class="proc-num">4</span><span class="badge badge-theme">STEP 4</span></div>
+        <h3>同一PRで提出</h3>
+        <p>原稿と生成物を同一PRに含め、レビュー承認後に公開へ反映する。</p>
+      </article>
+    </div>
+
+    <div class="callout is-warn">
+      <span class="callout-label">[!] 注意</span>
+      <span>生成済みHTML（<code>*_view.html</code>）は直接編集せず、必ず原稿HTMLを修正してから再ビルドしてください。</span>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>参照：tools/slides/README.md・tools/README.md（公開前秘密情報検査）</span>
+    <span class="slide-num">04 / 06</span>
+  </footer>
+</section>
+
+<!-- SLIDE 05: SCENARIO (Exercise separate from Answer) -->
+<section class="slide" id="s5" data-title="演習例：シナリオ提示（解答は次スライド）" data-layout="Scenario"
+  data-note="Scenario型の見本です。演習条件と設問だけを提示し、解答・解説は必ず次のスライドに分離します。">
+  <header class="slide-head">
+    <div class="slide-kicker">04｜演習サンプル <span class="layout-tag">Scenario型</span></div>
+    <h2 class="slide-title">演習スライドでは条件と問いのみを提示する</h2>
+    <p class="slide-lead">受講者が考える時間を確保するため、解答・解説は別スライドに分離する</p>
+  </header>
+
+  <div class="slide-body">
+    <div class="scenario-card">
+      <h3>想定シナリオ（架空事例）</h3>
+      <p>新規採用職員向け研修の資料を庁内ネットワーク（インターネット非接続の業務端末）で配布・投影することになった。</p>
+      <p>受講者は自席PCで投影を見ながら受講し、研修後はスマートフォンやA4配布資料で復習する予定である。</p>
+    </div>
+
+    <div class="scenario-card">
+      <h3>考えてみよう（チェックポイント）</h3>
+      <ul class="prompt-list">
+        <li>・外部CDNのフォントや画像リンクを含めると、庁内端末で何が起きるか？</li>
+        <li>・スマホ閲覧とA4横印刷の両立で、どのような確認が必要か？</li>
+        <li>・出典やライセンス表記はどこに明記すべきか？</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>※解答・整理例は次のスライド（06 / 06）に記載しています。</span>
+    <span class="slide-num">05 / 06</span>
+  </footer>
+</section>
+
+<!-- SLIDE 06: EXPLANATION (Answer) -->
+<section class="slide" id="s6" data-title="解答・解説：チェックポイントの整理" data-layout="Explanation"
+  data-note="Explanation型の見本です。演習の整理例を表形式で簡潔に提示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">05｜解答・解説 <span class="layout-tag">Explanation型</span></div>
+    <h2 class="slide-title">オフライン完結・3モード検証・権利明記が必須要件</h2>
+    <p class="slide-lead">共通スライド基盤のビルダー検証と目視確認を組み合わせることで品質を担保する</p>
+  </header>
+
+  <div class="slide-body">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>確認観点</th>
+            <th>起こりうる問題</th>
+            <th>共通スライド基盤での対策</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>オフライン動作</strong></td>
+            <td>外部CDN・画像が読み込めず表示崩れ</td>
+            <td><span class="badge badge-ok">自動検証</span> <code>build.py</code> で外部参照を拒否し、CSPで遮断</td>
+          </tr>
+          <tr>
+            <td><strong>スマホ・印刷両立</strong></td>
+            <td>16:9縮小のまま極小表示／印刷欠落</td>
+            <td><span class="badge badge-info">3モード分離</span> 画面幅・高さ判定＋印刷は常に16:9全展開</td>
+          </tr>
+          <tr>
+            <td><strong>出典・権利表記</strong></td>
+            <td>再利用条件や基準日が不明になる</td>
+            <td><span class="badge badge-theme">必須メタ</span> <code>#deck-meta</code> と出典モーダルに版・権利を記録</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>本文・オリジナル図解：CC BY 4.0（LG-Security-Lab）／ 実装コード：MIT License</span>
+    <span class="slide-num">06 / 06</span>
+  </footer>
+</section>
+    </div>
+  </main>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <aside class="notes-drawer" id="notes-drawer" hidden aria-label="発表者ノート">
+    <div class="notes-head">
+      <span id="notes-title">発表者ノート</span>
+      <button type="button" class="tb-btn" id="btn-notes-close" style="min-block-size:28px; padding:2px 10px;">閉じる</button>
+    </div>
+    <p class="notes-body" id="notes-body"></p>
+  </aside>
+
+  <dialog class="deck-dialog" id="toc-dialog" aria-labelledby="toc-heading">
+    <div class="dialog-head">
+      <h2 id="toc-heading">スライド目次（全6枚）</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <ul class="toc-list" id="toc-list"></ul>
+    </div>
+  </dialog>
+
+  <dialog class="deck-dialog" id="sources-dialog" aria-labelledby="sources-heading">
+    <div class="dialog-head">
+      <h2 id="sources-heading">出典・ライセンス・版情報</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <p><strong>教材版:</strong> v0.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v0.2.0</p>
+      <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
+<p>このファイルは <code>tools/slides/starter/deck.src.html</code> を正本として <code>tools/slides/build.py</code> で生成したスターター見本です。</p>
+  <p>詳細なデザイン原則・レイアウト分類・色設計は <code>tools/slides/DESIGN.md</code>、ビルド手順は <code>tools/slides/README.md</code> を参照してください。</p>
+    </div>
+  </dialog>
+
+<script>
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  root.classList.remove("no-js");
+  root.classList.add("js-ready");
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  if (slides.length === 0) return;
+
+  const toolbar = document.getElementById("toolbar");
+  const viewport = document.getElementById("main-content");
+  const counter = document.getElementById("counter");
+  const stepBadge = document.getElementById("step-badge");
+  const progressFill = document.getElementById("progress-fill");
+  const themeSelect = document.getElementById("theme-select");
+  const btnMode = document.getElementById("btn-mode");
+  const btnMenuToggle = document.getElementById("btn-menu-toggle");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnReveal = document.getElementById("btn-reveal");
+  const btnToc = document.getElementById("btn-toc");
+  const btnNotes = document.getElementById("btn-notes");
+  const btnNotesClose = document.getElementById("btn-notes-close");
+  const btnFs = document.getElementById("btn-fs");
+  const btnPrint = document.getElementById("btn-print");
+  const btnSources = document.getElementById("btn-sources");
+  const tocDialog = document.getElementById("toc-dialog");
+  const tocList = document.getElementById("toc-list");
+  const sourcesDialog = document.getElementById("sources-dialog");
+  const notesDrawer = document.getElementById("notes-drawer");
+  const notesTitle = document.getElementById("notes-title");
+  const notesBody = document.getElementById("notes-body");
+
+  const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefersReduced = () => reducedMotionMq.matches;
+  const shouldAutoStudy = () => window.innerWidth <= 768 || window.innerHeight < 520;
+
+  let current = 0;
+  let currentStep = 0;
+  let manualMode = null;
+  let revealAll = false;
+  let printSnapshot = null;
+
+  function getMaxStep(slide) {
+    let max = 0;
+    slide.querySelectorAll("[data-step]").forEach((el) => {
+      const n = Number(el.dataset.step) || 0;
+      if (n > max) max = n;
+    });
+    return max;
+  }
+
+  function applyScale() {
+    if (root.dataset.view !== "present" || !viewport) {
+      root.style.setProperty("--stage-scale", "1");
+      return;
+    }
+    const rect = viewport.getBoundingClientRect();
+    const availW = Math.max(160, rect.width - 24);
+    const availH = Math.max(90, rect.height - 24);
+    const s = Math.max(0.1, Math.min(availW / 1600, availH / 900, 1.35));
+    root.style.setProperty("--stage-scale", s.toFixed(4));
+  }
+
+  function syncSteps(slide) {
+    const maxStep = getMaxStep(slide);
+    const full = revealAll || prefersReduced() || root.dataset.view === "study";
+    const effStep = full ? maxStep : currentStep;
+
+    slide.querySelectorAll("[data-step]").forEach((el) => {
+      const n = Number(el.dataset.step) || 0;
+      el.classList.toggle("is-visible", n <= effStep);
+      el.classList.toggle("is-focus", !full && maxStep > 0 && n === effStep);
+    });
+
+    if (slide.dataset.svgSync === "layers") {
+      slide.querySelectorAll("[data-svg-layer]").forEach((g) => {
+        const lid = Number(g.dataset.svgLayer) || 0;
+        const dim = !full && effStep > 0 && lid !== effStep;
+        const lit = !full && effStep > 0 && lid === effStep;
+        g.classList.toggle("is-dim", dim);
+        g.classList.toggle("is-lit", lit);
+      });
+    }
+
+    if (stepBadge) {
+      if (root.dataset.view === "present" && maxStep > 0 && !full) {
+        stepBadge.hidden = false;
+        stepBadge.textContent = `Step ${effStep}/${maxStep}`;
+      } else {
+        stepBadge.hidden = true;
+      }
+    }
+  }
+
+  function renderSlide() {
+    slides.forEach((s, idx) => {
+      s.classList.toggle("is-active", idx === current);
+    });
+    const slide = slides[current];
+    syncSteps(slide);
+
+    if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+    if (progressFill) progressFill.style.inlineSize = `${((current + 1) / slides.length) * 100}%`;
+
+    const maxStep = getMaxStep(slide);
+    const isStudy = root.dataset.view === "study";
+    if (btnPrev) btnPrev.disabled = isStudy ? current === 0 : (current === 0 && currentStep === 0);
+    const atEnd = isStudy
+      ? current === slides.length - 1
+      : (current === slides.length - 1 && (revealAll || prefersReduced() || currentStep >= maxStep));
+    if (btnNext) btnNext.disabled = atEnd;
+
+    if (notesTitle) {
+      const layoutLabel = slide.dataset.layout ? `：${slide.dataset.layout}` : "";
+      notesTitle.textContent = `発表者ノート（${current + 1} / ${slides.length}${layoutLabel}）`;
+    }
+    if (notesBody) {
+      notesBody.textContent = slide.dataset.note || "（このスライドの発表者ノートはありません）";
+    }
+
+    if (tocList) {
+      tocList.querySelectorAll(".toc-btn").forEach((b, idx) => {
+        b.setAttribute("aria-current", idx === current ? "true" : "false");
+      });
+    }
+  }
+
+  function closeMobileMenu() {
+    if (!toolbar || !btnMenuToggle) return;
+    toolbar.classList.remove("is-menu-open");
+    btnMenuToggle.setAttribute("aria-expanded", "false");
+    btnMenuToggle.textContent = "メニュー ▾";
+  }
+
+  function setMode(mode, isManual = false) {
+    if (isManual) manualMode = mode;
+    root.dataset.view = mode;
+    const isStudy = mode === "study";
+    if (btnMode) {
+      btnMode.setAttribute("aria-pressed", String(isStudy));
+      btnMode.textContent = isStudy ? "プレゼン16:9へ" : "自己学習モードへ";
+    }
+    if (btnReveal) btnReveal.hidden = isStudy;
+    if (btnFs) btnFs.hidden = isStudy;
+    closeMobileMenu();
+    applyScale();
+    requestAnimationFrame(applyScale);
+    renderSlide();
+    if (isStudy && slides[current]) {
+      slides[current].scrollIntoView({ block: "start" });
+    }
+  }
+
+  function goToSlide(index, stepMode = "initial") {
+    const nextIdx = Math.max(0, Math.min(slides.length - 1, index));
+    current = nextIdx;
+    const maxStep = getMaxStep(slides[current]);
+    currentStep = stepMode === "full" ? maxStep : 0;
+    renderSlide();
+    if (root.dataset.view === "study") {
+      slides[current].scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function nextAction() {
+    if (root.dataset.view === "study") {
+      goToSlide(current + 1, "initial");
+      return;
+    }
+    const maxStep = getMaxStep(slides[current]);
+    if (!revealAll && !prefersReduced() && currentStep < maxStep) {
+      currentStep += 1;
+      renderSlide();
+    } else if (current < slides.length - 1) {
+      goToSlide(current + 1, "initial");
+    }
+  }
+
+  function prevAction() {
+    if (root.dataset.view === "study") {
+      goToSlide(current - 1, "initial");
+      return;
+    }
+    if (!revealAll && !prefersReduced() && currentStep > 0) {
+      currentStep -= 1;
+      renderSlide();
+    } else if (current > 0) {
+      goToSlide(current - 1, "full");
+    }
+  }
+
+  /* Populate TOC */
+  if (tocList) {
+    slides.forEach((s, idx) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toc-btn";
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "num";
+      numSpan.style.minInlineSize = "28px";
+      numSpan.style.fontWeight = "800";
+      numSpan.textContent = String(idx + 1).padStart(2, "0");
+
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = s.dataset.title || `スライド ${idx + 1}`;
+
+      btn.appendChild(numSpan);
+      btn.appendChild(titleSpan);
+
+      if (s.dataset.layout) {
+        const badgeSpan = document.createElement("span");
+        badgeSpan.className = "badge badge-theme";
+        badgeSpan.style.marginInlineStart = "auto";
+        badgeSpan.style.fontSize = "12px";
+        badgeSpan.textContent = s.dataset.layout;
+        btn.appendChild(badgeSpan);
+      }
+
+      btn.addEventListener("click", () => {
+        tocDialog?.close();
+        goToSlide(idx, "initial");
+      });
+      li.appendChild(btn);
+      tocList.appendChild(li);
+    });
+  }
+
+  /* Controls */
+  themeSelect?.addEventListener("change", (e) => {
+    root.dataset.theme = e.target.value;
+  });
+
+  btnMode?.addEventListener("click", () => {
+    setMode(root.dataset.view === "present" ? "study" : "present", true);
+  });
+
+  btnMenuToggle?.addEventListener("click", () => {
+    const open = toolbar.classList.toggle("is-menu-open");
+    btnMenuToggle.setAttribute("aria-expanded", String(open));
+    btnMenuToggle.textContent = open ? "メニュー ▴" : "メニュー ▾";
+    requestAnimationFrame(applyScale);
+  });
+
+  btnNext?.addEventListener("click", nextAction);
+  btnPrev?.addEventListener("click", prevAction);
+
+  btnReveal?.addEventListener("click", () => {
+    revealAll = !revealAll;
+    root.dataset.revealAll = String(revealAll);
+    btnReveal.setAttribute("aria-pressed", String(revealAll));
+    renderSlide();
+  });
+
+  btnToc?.addEventListener("click", () => {
+    closeMobileMenu();
+    tocDialog?.showModal();
+  });
+
+  btnSources?.addEventListener("click", () => {
+    closeMobileMenu();
+    sourcesDialog?.showModal();
+  });
+
+  btnNotes?.addEventListener("click", () => {
+    if (!notesDrawer) return;
+    const open = notesDrawer.hidden;
+    notesDrawer.hidden = !open;
+    btnNotes.setAttribute("aria-pressed", String(open));
+  });
+
+  btnNotesClose?.addEventListener("click", () => {
+    if (!notesDrawer || !btnNotes) return;
+    notesDrawer.hidden = true;
+    btnNotes.setAttribute("aria-pressed", "false");
+    btnNotes.focus();
+  });
+
+  btnFs?.addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  btnPrint?.addEventListener("click", () => {
+    closeMobileMenu();
+    window.print();
+  });
+
+  document.querySelectorAll("[data-close-dialog]").forEach((b) => {
+    b.addEventListener("click", () => b.closest("dialog")?.close());
+  });
+
+  [tocDialog, sourcesDialog].filter(Boolean).forEach((d) => {
+    d.addEventListener("click", (e) => {
+      if (e.target === d) d.close();
+    });
+  });
+
+  /* Keyboard navigation (respecting focused interactive controls & modifiers) */
+  document.addEventListener("keydown", (e) => {
+    if (tocDialog?.open || sourcesDialog?.open) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const target = e.target instanceof Element ? e.target : null;
+    if (target?.closest("select, input, textarea, [contenteditable='true']")) return;
+    const isInteractive = Boolean(target?.closest("button, a, summary, [role='button']"));
+
+    if (e.key === " ") {
+      if (isInteractive) return;
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        nextAction();
+      }
+    } else if (e.key === "ArrowRight" || e.key === "PageDown") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        nextAction();
+      }
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        prevAction();
+      }
+    } else if (e.key === "Home") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        goToSlide(0, "initial");
+      }
+    } else if (e.key === "End") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        goToSlide(slides.length - 1, "initial");
+      }
+    } else if (e.key === "n" || e.key === "N") {
+      btnNotes?.click();
+    } else if (e.key === "m" || e.key === "M") {
+      btnMode?.click();
+    }
+  });
+
+  /* Touch swipe navigation in Presentation mode */
+  let touchStartX = null;
+  let touchStartY = null;
+  viewport?.addEventListener("touchstart", (e) => {
+    if (root.dataset.view !== "present" || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+  }, { passive: true });
+
+  viewport?.addEventListener("touchend", (e) => {
+    if (root.dataset.view !== "present" || touchStartX === null || e.changedTouches.length !== 1) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (dx < 0) nextAction();
+      else prevAction();
+    }
+  }, { passive: true });
+
+  /* Print state preservation */
+  window.addEventListener("beforeprint", () => {
+    printSnapshot = {
+      view: root.dataset.view,
+      current,
+      currentStep,
+      revealAll,
+      notesHidden: notesDrawer ? notesDrawer.hidden : true,
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    };
+  });
+
+  window.addEventListener("afterprint", () => {
+    if (!printSnapshot) return;
+    const snap = printSnapshot;
+    printSnapshot = null;
+    root.dataset.view = snap.view;
+    current = snap.current;
+    currentStep = snap.currentStep;
+    revealAll = snap.revealAll;
+    root.dataset.revealAll = String(revealAll);
+    if (notesDrawer) notesDrawer.hidden = snap.notesHidden;
+    applyScale();
+    renderSlide();
+    requestAnimationFrame(() => {
+      applyScale();
+      if (snap.view === "study") {
+        window.scrollTo({ left: snap.scrollX, top: snap.scrollY, behavior: "instant" });
+      }
+    });
+  });
+
+  /* Track current slide while scrolling in Study mode */
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (root.dataset.view !== "study") return;
+      let best = null;
+      for (const ent of entries) {
+        if (ent.isIntersecting && (!best || ent.intersectionRatio > best.intersectionRatio)) {
+          best = ent;
+        }
+      }
+      if (best) {
+        const idx = slides.indexOf(best.target);
+        if (idx >= 0 && idx !== current) {
+          current = idx;
+          renderSlide();
+        }
+      }
+    }, { threshold: [0.35, 0.6] });
+    slides.forEach((s) => io.observe(s));
+  }
+
+  /* Observe viewport resize & reduced-motion preference changes */
+  if ("ResizeObserver" in window && viewport) {
+    new ResizeObserver(() => applyScale()).observe(viewport);
+  }
+
+  reducedMotionMq.addEventListener?.("change", () => renderSlide());
+
+  window.addEventListener("resize", () => {
+    if (!manualMode) {
+      const target = shouldAutoStudy() ? "study" : "present";
+      if (root.dataset.view !== target) setMode(target, false);
+    }
+    applyScale();
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    requestAnimationFrame(applyScale);
+  });
+
+  setMode(shouldAutoStudy() ? "study" : "present", false);
+})();
+</script>
+</body>
+</html>

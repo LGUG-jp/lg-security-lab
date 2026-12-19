@@ -1,0 +1,34 @@
+/* LG-Security-Lab Common Slide Foundation — Theme Presets */
+@layer tokens {
+  [data-theme="ai-vuln"] {
+    --theme-dark: #13263e;
+    --theme-primary: #1d4673;
+    --theme-accent: #0f766e;
+    --theme-accent-bright: #7ee2d8;
+    --theme-soft: #e6f5f3;
+  }
+
+  [data-theme="general"] {
+    --theme-dark: #0b1e3a;
+    --theme-primary: #1557a0;
+    --theme-accent: #0369a1;
+    --theme-accent-bright: #7dd3fc;
+    --theme-soft: #ebf5ff;
+  }
+
+  [data-theme="management"] {
+    --theme-dark: #361425;
+    --theme-primary: #7a2044;
+    --theme-accent: #9f2854;
+    --theme-accent-bright: #f9a8d4;
+    --theme-soft: #fdf2f6;
+  }
+
+  [data-theme="onboarding"] {
+    --theme-dark: #1b3040;
+    --theme-primary: #156e55;
+    --theme-accent: #b45309;
+    --theme-accent-bright: #fcd34d;
+    --theme-soft: #eaf7f2;
+  }
+}

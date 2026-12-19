@@ -1,0 +1,443 @@
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  root.classList.remove("no-js");
+  root.classList.add("js-ready");
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  if (slides.length === 0) return;
+
+  const toolbar = document.getElementById("toolbar");
+  const viewport = document.getElementById("main-content");
+  const counter = document.getElementById("counter");
+  const stepBadge = document.getElementById("step-badge");
+  const progressFill = document.getElementById("progress-fill");
+  const themeSelect = document.getElementById("theme-select");
+  const btnMode = document.getElementById("btn-mode");
+  const btnMenuToggle = document.getElementById("btn-menu-toggle");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnReveal = document.getElementById("btn-reveal");
+  const btnToc = document.getElementById("btn-toc");
+  const btnNotes = document.getElementById("btn-notes");
+  const btnNotesClose = document.getElementById("btn-notes-close");
+  const btnFs = document.getElementById("btn-fs");
+  const btnPrint = document.getElementById("btn-print");
+  const btnSources = document.getElementById("btn-sources");
+  const tocDialog = document.getElementById("toc-dialog");
+  const tocList = document.getElementById("toc-list");
+  const sourcesDialog = document.getElementById("sources-dialog");
+  const notesDrawer = document.getElementById("notes-drawer");
+  const notesTitle = document.getElementById("notes-title");
+  const notesBody = document.getElementById("notes-body");
+
+  const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefersReduced = () => reducedMotionMq.matches;
+  const shouldAutoStudy = () => window.innerWidth <= 768 || window.innerHeight < 520;
+
+  let current = 0;
+  let currentStep = 0;
+  let manualMode = null;
+  let revealAll = false;
+  let printSnapshot = null;
+
+  function getMaxStep(slide) {
+    let max = 0;
+    slide.querySelectorAll("[data-step]").forEach((el) => {
+      const n = Number(el.dataset.step) || 0;
+      if (n > max) max = n;
+    });
+    return max;
+  }
+
+  function applyScale() {
+    if (root.dataset.view !== "present" || !viewport) {
+      root.style.setProperty("--stage-scale", "1");
+      return;
+    }
+    const rect = viewport.getBoundingClientRect();
+    const availW = Math.max(160, rect.width - 24);
+    const availH = Math.max(90, rect.height - 24);
+    const s = Math.max(0.1, Math.min(availW / 1600, availH / 900, 1.35));
+    root.style.setProperty("--stage-scale", s.toFixed(4));
+  }
+
+  function syncSteps(slide) {
+    const maxStep = getMaxStep(slide);
+    const full = revealAll || prefersReduced() || root.dataset.view === "study";
+    const effStep = full ? maxStep : currentStep;
+
+    slide.querySelectorAll("[data-step]").forEach((el) => {
+      const n = Number(el.dataset.step) || 0;
+      el.classList.toggle("is-visible", n <= effStep);
+      el.classList.toggle("is-focus", !full && maxStep > 0 && n === effStep);
+    });
+
+    if (slide.dataset.svgSync === "layers") {
+      slide.querySelectorAll("[data-svg-layer]").forEach((g) => {
+        const lid = Number(g.dataset.svgLayer) || 0;
+        const dim = !full && effStep > 0 && lid !== effStep;
+        const lit = !full && effStep > 0 && lid === effStep;
+        g.classList.toggle("is-dim", dim);
+        g.classList.toggle("is-lit", lit);
+      });
+    }
+
+    if (stepBadge) {
+      if (root.dataset.view === "present" && maxStep > 0 && !full) {
+        stepBadge.hidden = false;
+        stepBadge.textContent = `Step ${effStep}/${maxStep}`;
+      } else {
+        stepBadge.hidden = true;
+      }
+    }
+  }
+
+  function renderSlide() {
+    slides.forEach((s, idx) => {
+      s.classList.toggle("is-active", idx === current);
+    });
+    const slide = slides[current];
+    syncSteps(slide);
+
+    if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+    if (progressFill) progressFill.style.inlineSize = `${((current + 1) / slides.length) * 100}%`;
+
+    const maxStep = getMaxStep(slide);
+    const isStudy = root.dataset.view === "study";
+    if (btnPrev) btnPrev.disabled = isStudy ? current === 0 : (current === 0 && currentStep === 0);
+    const atEnd = isStudy
+      ? current === slides.length - 1
+      : (current === slides.length - 1 && (revealAll || prefersReduced() || currentStep >= maxStep));
+    if (btnNext) btnNext.disabled = atEnd;
+
+    if (notesTitle) {
+      const layoutLabel = slide.dataset.layout ? `：${slide.dataset.layout}` : "";
+      notesTitle.textContent = `発表者ノート（${current + 1} / ${slides.length}${layoutLabel}）`;
+    }
+    if (notesBody) {
+      notesBody.textContent = slide.dataset.note || "（このスライドの発表者ノートはありません）";
+    }
+
+    if (tocList) {
+      tocList.querySelectorAll(".toc-btn").forEach((b, idx) => {
+        b.setAttribute("aria-current", idx === current ? "true" : "false");
+      });
+    }
+  }
+
+  function closeMobileMenu() {
+    if (!toolbar || !btnMenuToggle) return;
+    toolbar.classList.remove("is-menu-open");
+    btnMenuToggle.setAttribute("aria-expanded", "false");
+    btnMenuToggle.textContent = "メニュー ▾";
+  }
+
+  function setMode(mode, isManual = false) {
+    if (isManual) manualMode = mode;
+    root.dataset.view = mode;
+    const isStudy = mode === "study";
+    if (btnMode) {
+      btnMode.setAttribute("aria-pressed", String(isStudy));
+      btnMode.textContent = isStudy ? "プレゼン16:9へ" : "自己学習モードへ";
+    }
+    if (btnReveal) btnReveal.hidden = isStudy;
+    if (btnFs) btnFs.hidden = isStudy;
+    closeMobileMenu();
+    applyScale();
+    requestAnimationFrame(applyScale);
+    renderSlide();
+    if (isStudy && slides[current]) {
+      slides[current].scrollIntoView({ block: "start" });
+    }
+  }
+
+  function goToSlide(index, stepMode = "initial") {
+    const nextIdx = Math.max(0, Math.min(slides.length - 1, index));
+    current = nextIdx;
+    const maxStep = getMaxStep(slides[current]);
+    currentStep = stepMode === "full" ? maxStep : 0;
+    renderSlide();
+    if (root.dataset.view === "study") {
+      slides[current].scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function nextAction() {
+    if (root.dataset.view === "study") {
+      goToSlide(current + 1, "initial");
+      return;
+    }
+    const maxStep = getMaxStep(slides[current]);
+    if (!revealAll && !prefersReduced() && currentStep < maxStep) {
+      currentStep += 1;
+      renderSlide();
+    } else if (current < slides.length - 1) {
+      goToSlide(current + 1, "initial");
+    }
+  }
+
+  function prevAction() {
+    if (root.dataset.view === "study") {
+      goToSlide(current - 1, "initial");
+      return;
+    }
+    if (!revealAll && !prefersReduced() && currentStep > 0) {
+      currentStep -= 1;
+      renderSlide();
+    } else if (current > 0) {
+      goToSlide(current - 1, "full");
+    }
+  }
+
+  /* Populate TOC */
+  if (tocList) {
+    slides.forEach((s, idx) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toc-btn";
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "num";
+      numSpan.style.minInlineSize = "28px";
+      numSpan.style.fontWeight = "800";
+      numSpan.textContent = String(idx + 1).padStart(2, "0");
+
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = s.dataset.title || `スライド ${idx + 1}`;
+
+      btn.appendChild(numSpan);
+      btn.appendChild(titleSpan);
+
+      if (s.dataset.layout) {
+        const badgeSpan = document.createElement("span");
+        badgeSpan.className = "badge badge-theme";
+        badgeSpan.style.marginInlineStart = "auto";
+        badgeSpan.style.fontSize = "12px";
+        badgeSpan.textContent = s.dataset.layout;
+        btn.appendChild(badgeSpan);
+      }
+
+      btn.addEventListener("click", () => {
+        tocDialog?.close();
+        goToSlide(idx, "initial");
+      });
+      li.appendChild(btn);
+      tocList.appendChild(li);
+    });
+  }
+
+  /* Controls */
+  themeSelect?.addEventListener("change", (e) => {
+    root.dataset.theme = e.target.value;
+  });
+
+  btnMode?.addEventListener("click", () => {
+    setMode(root.dataset.view === "present" ? "study" : "present", true);
+  });
+
+  btnMenuToggle?.addEventListener("click", () => {
+    const open = toolbar.classList.toggle("is-menu-open");
+    btnMenuToggle.setAttribute("aria-expanded", String(open));
+    btnMenuToggle.textContent = open ? "メニュー ▴" : "メニュー ▾";
+    requestAnimationFrame(applyScale);
+  });
+
+  btnNext?.addEventListener("click", nextAction);
+  btnPrev?.addEventListener("click", prevAction);
+
+  btnReveal?.addEventListener("click", () => {
+    revealAll = !revealAll;
+    root.dataset.revealAll = String(revealAll);
+    btnReveal.setAttribute("aria-pressed", String(revealAll));
+    renderSlide();
+  });
+
+  btnToc?.addEventListener("click", () => {
+    closeMobileMenu();
+    tocDialog?.showModal();
+  });
+
+  btnSources?.addEventListener("click", () => {
+    closeMobileMenu();
+    sourcesDialog?.showModal();
+  });
+
+  btnNotes?.addEventListener("click", () => {
+    if (!notesDrawer) return;
+    const open = notesDrawer.hidden;
+    notesDrawer.hidden = !open;
+    btnNotes.setAttribute("aria-pressed", String(open));
+  });
+
+  btnNotesClose?.addEventListener("click", () => {
+    if (!notesDrawer || !btnNotes) return;
+    notesDrawer.hidden = true;
+    btnNotes.setAttribute("aria-pressed", "false");
+    btnNotes.focus();
+  });
+
+  btnFs?.addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  btnPrint?.addEventListener("click", () => {
+    closeMobileMenu();
+    window.print();
+  });
+
+  document.querySelectorAll("[data-close-dialog]").forEach((b) => {
+    b.addEventListener("click", () => b.closest("dialog")?.close());
+  });
+
+  [tocDialog, sourcesDialog].filter(Boolean).forEach((d) => {
+    d.addEventListener("click", (e) => {
+      if (e.target === d) d.close();
+    });
+  });
+
+  /* Keyboard navigation (respecting focused interactive controls & modifiers) */
+  document.addEventListener("keydown", (e) => {
+    if (tocDialog?.open || sourcesDialog?.open) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const target = e.target instanceof Element ? e.target : null;
+    if (target?.closest("select, input, textarea, [contenteditable='true']")) return;
+    const isInteractive = Boolean(target?.closest("button, a, summary, [role='button']"));
+
+    if (e.key === " ") {
+      if (isInteractive) return;
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        nextAction();
+      }
+    } else if (e.key === "ArrowRight" || e.key === "PageDown") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        nextAction();
+      }
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        prevAction();
+      }
+    } else if (e.key === "Home") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        goToSlide(0, "initial");
+      }
+    } else if (e.key === "End") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        goToSlide(slides.length - 1, "initial");
+      }
+    } else if (e.key === "n" || e.key === "N") {
+      btnNotes?.click();
+    } else if (e.key === "m" || e.key === "M") {
+      btnMode?.click();
+    }
+  });
+
+  /* Touch swipe navigation in Presentation mode */
+  let touchStartX = null;
+  let touchStartY = null;
+  viewport?.addEventListener("touchstart", (e) => {
+    if (root.dataset.view !== "present" || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+  }, { passive: true });
+
+  viewport?.addEventListener("touchend", (e) => {
+    if (root.dataset.view !== "present" || touchStartX === null || e.changedTouches.length !== 1) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (dx < 0) nextAction();
+      else prevAction();
+    }
+  }, { passive: true });
+
+  /* Print state preservation */
+  window.addEventListener("beforeprint", () => {
+    printSnapshot = {
+      view: root.dataset.view,
+      current,
+      currentStep,
+      revealAll,
+      notesHidden: notesDrawer ? notesDrawer.hidden : true,
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    };
+  });
+
+  window.addEventListener("afterprint", () => {
+    if (!printSnapshot) return;
+    const snap = printSnapshot;
+    printSnapshot = null;
+    root.dataset.view = snap.view;
+    current = snap.current;
+    currentStep = snap.currentStep;
+    revealAll = snap.revealAll;
+    root.dataset.revealAll = String(revealAll);
+    if (notesDrawer) notesDrawer.hidden = snap.notesHidden;
+    applyScale();
+    renderSlide();
+    requestAnimationFrame(() => {
+      applyScale();
+      if (snap.view === "study") {
+        window.scrollTo({ left: snap.scrollX, top: snap.scrollY, behavior: "instant" });
+      }
+    });
+  });
+
+  /* Track current slide while scrolling in Study mode */
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (root.dataset.view !== "study") return;
+      let best = null;
+      for (const ent of entries) {
+        if (ent.isIntersecting && (!best || ent.intersectionRatio > best.intersectionRatio)) {
+          best = ent;
+        }
+      }
+      if (best) {
+        const idx = slides.indexOf(best.target);
+        if (idx >= 0 && idx !== current) {
+          current = idx;
+          renderSlide();
+        }
+      }
+    }, { threshold: [0.35, 0.6] });
+    slides.forEach((s) => io.observe(s));
+  }
+
+  /* Observe viewport resize & reduced-motion preference changes */
+  if ("ResizeObserver" in window && viewport) {
+    new ResizeObserver(() => applyScale()).observe(viewport);
+  }
+
+  reducedMotionMq.addEventListener?.("change", () => renderSlide());
+
+  window.addEventListener("resize", () => {
+    if (!manualMode) {
+      const target = shouldAutoStudy() ? "study" : "present";
+      if (root.dataset.view !== target) setMode(target, false);
+    }
+    applyScale();
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    requestAnimationFrame(applyScale);
+  });
+
+  setMode(shouldAutoStudy() ? "study" : "present", false);
+})();

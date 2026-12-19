@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""tools/slides/build.py と共通スライド基盤の自動テスト。"""
+
+from __future__ import annotations
+
+import hashlib
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.slides import build as slide_build
+
+ROOT = Path(__file__).resolve().parents[2]
+STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
+STARTER_OUT = ROOT / "tools/slides/starter/starter_view.html"
+VIEWER_JS = ROOT / "tools/slides/scripts/viewer.js"
+
+
+def make_min_manuscript(body: str, meta_extra: str = "") -> str:
+    return (
+        '<script type="application/json" id="deck-meta">\n'
+        "{\n"
+        '  "title": "テスト教材",\n'
+        '  "theme": "general",\n'
+        '  "material_version": "v1.2",\n'
+        '  "reference_date": "2026年12月19日",\n'
+        '  "license_content": "CC BY 4.0",\n'
+        '  "license_code": "MIT License"'
+        f"{meta_extra}\n"
+        "}\n"
+        "</script>\n"
+        f"{body}\n"
+    )
+
+
+class SlideBuilderTests(unittest.TestCase):
+    def test_starter_deterministic_and_check(self) -> None:
+        first = slide_build.build_deck(STARTER_SRC)
+        second = slide_build.build_deck(STARTER_SRC)
+        self.assertEqual(
+            hashlib.sha256(first.encode("utf-8")).hexdigest(),
+            hashlib.sha256(second.encode("utf-8")).hexdigest(),
+        )
+        # Generated starter_view.html must match --check
+        rc = slide_build.main(["--check", str(STARTER_SRC), "-o", str(STARTER_OUT)])
+        self.assertEqual(rc, 0)
+
+    def test_check_fails_when_output_tampered(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "out.html"
+            rc = slide_build.main([str(STARTER_SRC), "-o", str(out)])
+            self.assertEqual(rc, 0)
+            self.assertEqual(slide_build.main(["--check", str(STARTER_SRC), "-o", str(out)]), 0)
+            out.write_text(out.read_text(encoding="utf-8") + "\n<!-- edited -->\n", encoding="utf-8")
+            self.assertEqual(slide_build.main(["--check", str(STARTER_SRC), "-o", str(out)]), 1)
+
+    def test_versions_and_csp_embedded_separately(self) -> None:
+        built = slide_build.build_deck(STARTER_SRC)
+        self.assertIn('<meta name="lgsl-material-version" content="v0.1">', built)
+        self.assertIn(
+            f'<meta name="lgsl-foundation-version" content="{slide_build.FOUNDATION_VERSION}">',
+            built,
+        )
+        self.assertIn('http-equiv="Content-Security-Policy"', built)
+        self.assertIn("default-src 'none'", built)
+        self.assertIn("GENERATED FILE — DO NOT EDIT DIRECTLY.", built)
+
+    def test_rejects_inline_event_handler(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "bad.src.html"
+            src.write_text(
+                make_min_manuscript('<section class="slide"><button onclick="alert(1)">x</button></section>'),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                slide_build.build_deck(src)
+
+    def test_rejects_external_assets_and_script(self) -> None:
+        bad_bodies = [
+            '<section class="slide"><img src="https://example.com/a.png" alt="x"></section>',
+            '<section class="slide"><script>alert(1)</script></section>',
+            '<section class="slide"><a href="javascript:alert(1)">x</a></section>',
+            '<section class="slide"><div style="background:url(https://example.com/bg.png)">x</div></section>',
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            for idx, body in enumerate(bad_bodies):
+                src = Path(td) / f"bad_{idx}.src.html"
+                src.write_text(make_min_manuscript(body), encoding="utf-8")
+                with self.assertRaises(ValueError, msg=f"Should reject: {body}"):
+                    slide_build.build_deck(src)
+
+    def test_rejects_inaccessible_svg_and_allows_accessible_or_decorative(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            bad = Path(td) / "bad_svg.src.html"
+            bad.write_text(
+                make_min_manuscript('<section class="slide"><svg viewBox="0 0 10 10"><rect width="10" height="10"/></svg></section>'),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                slide_build.build_deck(bad)
+
+            good = Path(td) / "good_svg.src.html"
+            good.write_text(
+                make_min_manuscript(
+                    '<section class="slide">'
+                    '<svg viewBox="0 0 10 10" role="img" aria-labelledby="t1"><title id="t1">図</title><rect width="10" height="10"/></svg>'
+                    '<svg viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10"/></svg>'
+                    "</section>"
+                ),
+                encoding="utf-8",
+            )
+            built = slide_build.build_deck(good)
+            self.assertIn("<title id=\"t1\">図</title>", built)
+
+    def test_rejects_invalid_theme(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "bad_theme.src.html"
+            src.write_text(
+                make_min_manuscript('<section class="slide"><p>ok</p></section>').replace('"general"', '"unknown"'),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                slide_build.build_deck(src)
+
+    def test_viewer_js_syntax(self) -> None:
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not available")
+        res = subprocess.run([node, "--check", str(VIEWER_JS)], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+
+
+    def test_print_and_study_sync_guards(self) -> None:
+        built = slide_build.build_deck(STARTER_SRC)
+        self.assertIn(".layer-item.is-focus", built)
+        self.assertIn(".svg-layer.is-lit", built)
+        self.assertIn("scrollY: window.scrollY", built)
+
+if __name__ == "__main__":
+    unittest.main()
