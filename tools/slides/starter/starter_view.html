@@ -318,7 +318,7 @@
   }
 
   .strip-item p {
-    font-size: 18px;
+    font-size: 20px;
     color: var(--ink-secondary);
     line-height: 1.48;
   }
@@ -369,7 +369,7 @@
   }
 
   .layer-item p {
-    font-size: 18px;
+    font-size: 20px;
     color: var(--ink-secondary);
     line-height: 1.45;
   }
@@ -437,7 +437,7 @@
   .axis-body {
     display: grid;
     gap: 10px;
-    font-size: 19px;
+    font-size: 21px;
     color: var(--ink-secondary);
   }
 
@@ -660,8 +660,8 @@
 
   .bullet-list {
     display: grid;
-    gap: 10px;
-    font-size: 19px;
+    gap: 11px;
+    font-size: 20.5px;
     color: var(--ink-secondary);
     line-height: 1.48;
   }
@@ -791,11 +791,44 @@
     pointer-events: none;
   }
 
+  /* Spatial Composition System (center / fill / focus / top)
+     Separates spatial allocation from content density (data-density) */
+  .slide[data-compose="center"] .slide-body {
+    align-content: center;
+  }
+
+  .slide[data-compose="focus"] .slide-body {
+    align-content: center;
+    justify-items: stretch;
+  }
+
+  .slide[data-compose="top"] .slide-body {
+    align-content: start;
+  }
+
+  .slide[data-compose="fill"] .slide-body {
+    display: grid;
+    align-content: center;
+    gap: 24px;
+  }
+
+  .slide[data-compose="fill"] .compare-cols,
+  .slide[data-compose="fill"] .grid-2x2,
+  .slide[data-compose="fill"] .grid-3x2,
+  .slide[data-compose="fill"] .process-rail {
+    align-items: stretch;
+  }
+
+  .slide[data-compose="fill"] .compare-panel,
+  .slide[data-compose="fill"] .cell-card {
+    align-content: start;
+  }
+
   /* 3-Tier Content Density System (spacious / standard / compact)
-     Targets ~65-85% vertical fill of .slide-body on 1600x900 stage without filler text */
+     Upgrades projection typography (1600x900) without adding filler text */
   .slide[data-density="spacious"] {
-    padding: 48px 68px 36px;
-    gap: 28px;
+    padding: 46px 68px 34px;
+    gap: 24px;
   }
 
   .slide[data-density="spacious"] .slide-title {
@@ -807,7 +840,7 @@
   }
 
   .slide[data-density="spacious"] .slide-body {
-    gap: 28px;
+    gap: 24px;
   }
 
   .slide[data-density="spacious"] .compare-cols {
@@ -815,19 +848,18 @@
   }
 
   .slide[data-density="spacious"] .compare-panel {
-    padding: 36px 38px;
+    padding: 32px 38px;
     gap: 20px;
-    min-block-size: 360px;
   }
 
   .slide[data-density="spacious"] .compare-panel h3 {
-    font-size: 28px;
+    font-size: 30px;
   }
 
   .slide[data-density="spacious"] .bullet-list {
-    gap: 16px;
-    font-size: 22.5px;
-    line-height: 1.58;
+    gap: 18px;
+    font-size: 25px;
+    line-height: 1.54;
   }
 
   .slide[data-density="spacious"] .grid-2x2 {
@@ -835,18 +867,17 @@
   }
 
   .slide[data-density="spacious"] .grid-2x2 .cell-card {
-    padding: 34px 34px;
-    gap: 16px;
-    min-block-size: 215px;
+    padding: 28px 34px;
+    gap: 14px;
   }
 
   .slide[data-density="spacious"] .grid-2x2 .cell-card h3 {
-    font-size: 26px;
+    font-size: 28px;
   }
 
   .slide[data-density="spacious"] .grid-2x2 .cell-card p {
-    font-size: 21.5px;
-    line-height: 1.56;
+    font-size: 24px;
+    line-height: 1.52;
   }
 
   .slide[data-density="spacious"] .grid-3x2 {
@@ -854,54 +885,52 @@
   }
 
   .slide[data-density="spacious"] .grid-3x2 .cell-card {
-    padding: 28px 28px;
-    gap: 14px;
-    min-block-size: 205px;
+    padding: 24px 26px;
+    gap: 12px;
   }
 
   .slide[data-density="spacious"] .grid-3x2 .cell-card h3 {
-    font-size: 24px;
+    font-size: 25px;
   }
 
   .slide[data-density="spacious"] .grid-3x2 .cell-card p {
-    font-size: 20px;
-    line-height: 1.54;
+    font-size: 22px;
+    line-height: 1.48;
   }
 
   .slide[data-density="spacious"] .phase-bar {
     gap: 24px;
-    margin-block-end: 10px;
+    margin-block-end: 0;
   }
 
   .slide[data-density="spacious"] .phase-pill {
     padding: 10px 14px;
-    font-size: 16px;
+    font-size: 16.5px;
   }
 
   .slide[data-density="spacious"] .proc-node {
-    padding: 28px 20px;
+    padding: 26px 20px;
     gap: 14px;
-    min-block-size: 290px;
   }
 
   .slide[data-density="spacious"] .proc-num {
-    inline-size: 42px;
-    block-size: 42px;
-    font-size: 19px;
+    inline-size: 44px;
+    block-size: 44px;
+    font-size: 20px;
   }
 
   .slide[data-density="spacious"] .proc-node h3 {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .slide[data-density="spacious"] .proc-node p {
-    font-size: 19px;
-    line-height: 1.54;
+    font-size: 20.5px;
+    line-height: 1.52;
   }
 
   .slide[data-density="spacious"] .callout {
-    padding: 20px 26px;
-    font-size: 20px;
+    padding: 18px 26px;
+    font-size: 22px;
   }
 
   .slide[data-density="compact"] {
@@ -1755,11 +1784,13 @@
     [data-view="study"] .callout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
     [data-view="study"] .svg-layer.is-dim { opacity: 1; }
     [data-view="study"] .process-rail .proc-node::after { display: none; }
+    [data-view="study"] .slide[data-compose="fill"] .slide-body {
+      align-content: start;
+    }
     [data-view="study"] .slide[data-density="spacious"] .compare-panel,
     [data-view="study"] .slide[data-density="spacious"] .grid-2x2 .cell-card,
     [data-view="study"] .slide[data-density="spacious"] .grid-3x2 .cell-card,
     [data-view="study"] .slide[data-density="spacious"] .proc-node {
-      min-block-size: auto;
       padding: 16px;
     }
 
@@ -2297,8 +2328,10 @@
 
     slide.querySelectorAll("[data-step]").forEach((el) => {
       const n = Number(el.dataset.step) || 0;
-      el.classList.toggle("is-visible", n <= effStep);
+      const visible = n <= effStep;
+      el.classList.toggle("is-visible", visible);
       el.classList.toggle("is-focus", !full && maxStep > 0 && n === effStep);
+      el.inert = !visible;
     });
 
     if (slide.dataset.svgSync === "layers") {

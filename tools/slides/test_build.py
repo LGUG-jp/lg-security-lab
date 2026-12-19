@@ -161,6 +161,8 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn('data-density="spacious"', built)
         self.assertIn('data-density="compact"', built)
         self.assertIn('data-show-layout-labels="true"', built)
+        self.assertIn('el.inert = !visible', built)
+        self.assertIn('data-compose="fill"', built)
 
     def test_pilot_hides_layout_labels_and_uses_density(self) -> None:
         built = slide_build.build_deck(PILOT_SRC)

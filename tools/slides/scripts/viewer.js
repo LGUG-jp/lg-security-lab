@@ -81,8 +81,10 @@
 
     slide.querySelectorAll("[data-step]").forEach((el) => {
       const n = Number(el.dataset.step) || 0;
-      el.classList.toggle("is-visible", n <= effStep);
+      const visible = n <= effStep;
+      el.classList.toggle("is-visible", visible);
       el.classList.toggle("is-focus", !full && maxStep > 0 && n === effStep);
+      el.inert = !visible;
     });
 
     if (slide.dataset.svgSync === "layers") {

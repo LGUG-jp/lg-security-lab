@@ -218,11 +218,13 @@
     [data-view="study"] .callout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
     [data-view="study"] .svg-layer.is-dim { opacity: 1; }
     [data-view="study"] .process-rail .proc-node::after { display: none; }
+    [data-view="study"] .slide[data-compose="fill"] .slide-body {
+      align-content: start;
+    }
     [data-view="study"] .slide[data-density="spacious"] .compare-panel,
     [data-view="study"] .slide[data-density="spacious"] .grid-2x2 .cell-card,
     [data-view="study"] .slide[data-density="spacious"] .grid-3x2 .cell-card,
     [data-view="study"] .slide[data-density="spacious"] .proc-node {
-      min-block-size: auto;
       padding: 16px;
     }
 
