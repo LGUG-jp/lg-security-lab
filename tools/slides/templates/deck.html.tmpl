@@ -18,7 +18,7 @@
 @layer tokens, base, layouts, components, deck, modes, print;
 
 ${inline_css}${deck_css_block}
-</style>
+</style>${editor_css_block}
 </head>
 <body>
   <header class="toolbar" id="toolbar" role="banner">
@@ -45,7 +45,7 @@ ${theme_selector_html}
         <button type="button" id="btn-notes" class="tb-btn" aria-pressed="false">ノート</button>
         <button type="button" id="btn-fs" class="tb-btn">全画面</button>
         <button type="button" id="btn-print" class="tb-btn">印刷</button>
-        <button type="button" id="btn-sources" class="tb-btn">出典・権利</button>
+        <button type="button" id="btn-sources" class="tb-btn">出典・権利</button>${editor_btn_html}
       </div>
     </div>
   </header>
@@ -86,12 +86,12 @@ ${slides_html}
     <div class="dialog-body">
       <p><strong>教材版:</strong> ${material_version} / <strong>基準日:</strong> ${reference_date} / <strong>スライド基盤版:</strong> v${foundation_version}</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 ${license_content} ／ HTML・CSS・JS 実装 ${license_code}</p>
-${sources_html}
+${sources_html}${editor_credit_html}
     </div>
   </dialog>
 
-<script>
+${editor_ui_html}<script>
 ${inline_js}
-</script>
+</script>${editor_js_block}
 </body>
 </html>

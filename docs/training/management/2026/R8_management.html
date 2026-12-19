@@ -1,0 +1,5439 @@
+<!DOCTYPE html>
+<!--
+  GENERATED FILE — DO NOT EDIT DIRECTLY.
+  Source: docs/training/management/2026/R8_management.src.html
+  Material Version: v1.1
+  Slide Foundation Version: 1.0.0
+  Build: python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o <output.html>
+-->
+<html lang="ja" class="no-js" data-theme="management" data-view="study" data-show-layout-labels="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="lgsl-material-version" content="v1.1">
+<meta name="lgsl-foundation-version" content="1.0.0">
+<title>令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）</title>
+<style>
+@layer tokens, base, layouts, components, deck, modes, print;
+
+/* LG-Security-Lab Common Slide Foundation — Design Tokens */
+@layer tokens {
+  :root {
+    /* Neutral Surfaces & Ink */
+    --surface-page: #f4f6f9;
+    --surface-slide: #ffffff;
+    --surface-subtle: #f8fafc;
+    --surface-muted: #eef2f7;
+    --ink-primary: #102033;
+    --ink-secondary: #3b4e63;
+    --ink-muted: #5a6d82;
+    --ink-on-dark: #ffffff;
+    --ink-on-dark-muted: rgba(255, 255, 255, 0.84);
+    --border-subtle: #d6e0ea;
+    --border-strong: #9fb2c7;
+
+    /* Semantic Status Colors (color + label/icon required) */
+    --sem-danger: #b91c1c;
+    --sem-danger-bg: #fdecec;
+    --sem-danger-bd: #f5c2c2;
+    --sem-warn: #b45309;
+    --sem-warn-bg: #fef4e6;
+    --sem-warn-bd: #f5d3a3;
+    --sem-ok: #157347;
+    --sem-ok-bg: #eaf7ef;
+    --sem-ok-bd: #b7e3c8;
+    --sem-info: #1d4ed8;
+    --sem-info-bg: #ecf3ff;
+    --sem-info-bd: #bfd5ff;
+
+    /* Theme Defaults (overridden by themes.css) */
+    --theme-dark: #13263e;
+    --theme-primary: #1d4673;
+    --theme-accent: #0f766e;
+    --theme-accent-bright: #7ee2d8;
+    --theme-soft: #e6f5f3;
+
+    /* Stage & Scale */
+    --stage-w: 1600px;
+    --stage-h: 900px;
+    --stage-scale: 1;
+    --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Type Scale (Presentation 1600x900 base) */
+    --fs-hero: 64px;
+    --fs-title: 40px;
+    --fs-lead: 23px;
+    --fs-body: 26px;
+    --fs-compact: 21px;
+    --fs-caption: 18px;
+    --fs-kpi: 62px;
+
+    /* Radius & Shadows */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --shadow-card: 0 2px 10px rgba(16, 32, 51, 0.06);
+    --shadow-stage: 0 24px 64px rgba(10, 22, 38, 0.28);
+
+    /* Motion */
+    --t-fast: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    --t-med: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — Theme Presets */
+@layer tokens {
+  [data-theme="ai-vuln"] {
+    --theme-dark: #13263e;
+    --theme-primary: #1d4673;
+    --theme-accent: #0f766e;
+    --theme-accent-bright: #7ee2d8;
+    --theme-soft: #e6f5f3;
+  }
+
+  [data-theme="general"] {
+    --theme-dark: #0b1e3a;
+    --theme-primary: #1557a0;
+    --theme-accent: #0369a1;
+    --theme-accent-bright: #7dd3fc;
+    --theme-soft: #ebf5ff;
+  }
+
+  [data-theme="management"] {
+    --theme-dark: #361425;
+    --theme-primary: #7a2044;
+    --theme-accent: #9f2854;
+    --theme-accent-bright: #f9a8d4;
+    --theme-soft: #fdf2f6;
+  }
+
+  [data-theme="onboarding"] {
+    --theme-dark: #1b3040;
+    --theme-primary: #156e55;
+    --theme-accent: #b45309;
+    --theme-accent-bright: #fcd34d;
+    --theme-soft: #eaf7f2;
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — Base & Accessibility */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, p, ul, ol, dl, figure {
+    margin: 0;
+  }
+
+  ul, ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  svg {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  button, select {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  a {
+    color: var(--theme-primary);
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--theme-accent);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — 9 Slide Layouts */
+@layer layouts {
+  .slide {
+    background: var(--surface-slide);
+    color: var(--ink-primary);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 46px 64px 34px;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide-body {
+    display: grid;
+    align-content: center;
+    gap: 22px;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  /* 1. HERO (Cover / Chapter Divider) */
+  .slide.layout-hero {
+    background: linear-gradient(135deg, var(--theme-dark) 0%, var(--theme-primary) 58%, var(--theme-accent) 135%);
+    color: var(--ink-on-dark);
+    grid-template-rows: 1fr auto;
+    padding: 68px 80px 44px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-block-end: 24px;
+  }
+
+  .hero-title {
+    font-size: var(--fs-hero);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-block-end: 20px;
+  }
+
+  .hero-title .accent-line {
+    color: var(--theme-accent-bright);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 25px;
+    color: var(--ink-on-dark-muted);
+    line-height: 1.55;
+    max-inline-size: 32em;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    padding-block-start: 22px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 16px;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .hero-meta strong {
+    color: #ffffff;
+    font-weight: 700;
+    margin-inline-end: 6px;
+  }
+
+  /* 2. STATEMENT (Core Message + 3-Point Strip) */
+  .statement-banner {
+    padding: 28px 34px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(90deg, var(--theme-soft) 0%, #ffffff 100%);
+    border: 2px solid var(--theme-primary);
+    display: grid;
+    gap: 10px;
+  }
+
+  .statement-banner .big-claim {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--theme-dark);
+    line-height: 1.32;
+  }
+
+  .statement-banner p {
+    font-size: 21px;
+    color: var(--ink-secondary);
+  }
+
+  .strip-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .strip-item {
+    padding: 20px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 4px solid var(--theme-accent);
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .strip-item .eyebrow {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--theme-accent);
+  }
+
+  .strip-item h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .strip-item p {
+    font-size: 20px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+
+  /* 3. SPLIT (2-Column Text + Diagram/KPI) */
+  .split-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 36px;
+    align-items: stretch;
+  }
+
+  .split-grid > .layer-stack,
+  .split-grid > .q-list {
+    display: grid;
+    align-content: stretch;
+  }
+
+  .split-grid > .pane-stack {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 14px;
+    align-content: stretch;
+  }
+
+  .split-grid > .pane-stack.is-tco {
+    grid-template-rows: auto 1fr;
+  }
+
+  .split-grid > .pane-stack > .tco-list {
+    display: grid;
+    align-content: stretch;
+  }
+
+  .split-grid > .side-brief,
+  .split-grid > .tco-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .split-grid.is-42-58 { grid-template-columns: 0.84fr 1.16fr; }
+  .split-grid.is-48-52 { grid-template-columns: 0.96fr 1.04fr; }
+
+  .layer-stack {
+    display: grid;
+    gap: 14px;
+  }
+
+  .layer-item {
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-primary);
+    transition: opacity var(--t-fast), transform var(--t-fast), border-color var(--t-fast), background var(--t-fast);
+  }
+
+  .layer-item.is-focus {
+    background: var(--theme-soft);
+    border-color: var(--theme-accent);
+    border-inline-start-color: var(--theme-accent);
+  }
+
+  .layer-item .tag {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--theme-accent);
+    margin-block-end: 4px;
+    display: block;
+  }
+
+  .layer-item h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-block-end: 6px;
+  }
+
+  .layer-item p {
+    font-size: 20px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  .diagram-panel {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    display: grid;
+    place-items: center;
+  }
+
+  .svg-layer {
+    transition: opacity var(--t-med), filter var(--t-med);
+  }
+
+  .svg-layer.is-dim {
+    opacity: 0.22;
+  }
+
+  .svg-layer.is-lit {
+    opacity: 1;
+    filter: drop-shadow(0 4px 10px rgba(15, 118, 110, 0.25));
+  }
+
+  /* 4. COMPARISON (Multi-Axis Rows) */
+  .axis-matrix {
+    display: grid;
+    gap: 16px;
+  }
+
+  .axis-row {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 26px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-primary);
+    box-shadow: var(--shadow-card);
+  }
+
+  .axis-head .num {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--theme-accent);
+    letter-spacing: 0.08em;
+  }
+
+  .axis-head h3 {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .axis-head p {
+    font-size: 16px;
+    color: var(--ink-muted);
+    margin-block-start: 2px;
+  }
+
+  .axis-body {
+    display: grid;
+    gap: 10px;
+    font-size: 21px;
+    color: var(--ink-secondary);
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* 5. PROCESS (Phase Bar + Step Rail) */
+  .process-rail {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .process-rail.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .process-rail.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .phase-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr;
+    gap: 14px;
+    margin-block-end: 6px;
+  }
+
+  .phase-pill {
+    text-align: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .proc-node {
+    padding: 18px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 8px;
+    position: relative;
+  }
+
+  .proc-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .proc-num {
+    inline-size: 34px;
+    block-size: 34px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .proc-node h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.3;
+  }
+
+  .proc-node p {
+    font-size: 16.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  /* 6. SCENARIO (Case / Workshop Setup — Exercise separate from Answer) */
+  .scenario-card {
+    padding: 22px 26px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-primary);
+    display: grid;
+    gap: 10px;
+  }
+
+  .scenario-card h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .scenario-card p,
+  .scenario-card li {
+    font-size: 19px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .prompt-list {
+    display: grid;
+    gap: 8px;
+    font-size: 19px;
+    color: var(--ink-primary);
+  }
+
+  /* 7. EXPLANATION (Answer / Breakdown / Structured Table) */
+  .explain-grid {
+    display: grid;
+    gap: 18px;
+  }
+
+  /* 8. REFERENCE (Glossary / Resource Directory) */
+  .glossary-cats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 24px;
+  }
+
+  .gloss-group {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .gloss-cat-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--theme-primary);
+    padding-block-end: 4px;
+    border-block-end: 2px solid var(--theme-accent);
+  }
+
+  .gloss-dl { display: grid; gap: 8px; }
+
+  .gloss-row {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .gloss-row dt {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    margin-block-end: 2px;
+  }
+
+  .gloss-row dd {
+    margin: 0;
+    font-size: 16.5px;
+    color: var(--ink-secondary);
+    line-height: 1.38;
+  }
+
+  /* 9. FREE (Custom Canvas with Standard Header/Footer Chrome) */
+  .free-canvas {
+    display: grid;
+    gap: 18px;
+    align-content: center;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  /* Chapter Divider & Closing Dark Slide (Hero variant) */
+  .slide.layout-divider {
+    background: linear-gradient(135deg, var(--theme-dark) 0%, var(--theme-primary) 72%, var(--theme-accent) 145%);
+    color: var(--ink-on-dark);
+    grid-template-rows: 1fr auto;
+    padding: 64px 80px 44px;
+  }
+
+  .divider-center {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 20px;
+    max-inline-size: 1120px;
+  }
+
+  .divider-center .hero-title {
+    font-size: 52px;
+    margin-block-end: 6px;
+  }
+
+  /* 2-Column Semantic Comparison (Strengths vs Limits / Risk vs Action) */
+  .compare-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .compare-panel {
+    padding: 24px 26px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 5px solid var(--theme-primary);
+    display: grid;
+    align-content: start;
+    gap: 14px;
+  }
+
+  .compare-panel.is-accent { border-block-start-color: var(--theme-accent); }
+  .compare-panel.is-warn { border-block-start-color: var(--sem-warn); background: var(--sem-warn-bg); border-color: var(--sem-warn-bd); }
+  .compare-panel.is-danger { border-block-start-color: var(--sem-danger); background: var(--sem-danger-bg); border-color: var(--sem-danger-bd); }
+
+  .compare-panel h3 {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .bullet-list {
+    display: grid;
+    gap: 11px;
+    font-size: 20.5px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+
+  .bullet-list li {
+    padding-inline-start: 18px;
+    position: relative;
+  }
+
+  .bullet-list li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.62em;
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 999px;
+    background: var(--theme-accent);
+  }
+
+  .compare-panel.is-warn .bullet-list li::before { background: var(--sem-warn); }
+  .compare-panel.is-danger .bullet-list li::before { background: var(--sem-danger); }
+
+  /* 2x2 Matrix & 3x2 Structured Grid */
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .grid-3x2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .cell-card {
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 5px solid var(--theme-primary);
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+
+  .cell-card.is-dark {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.24);
+    border-inline-start-color: var(--theme-accent-bright);
+    color: var(--ink-on-dark);
+  }
+
+  .cell-card.is-dark h3 { color: #ffffff; }
+  .cell-card.is-dark p { color: var(--ink-on-dark-muted); }
+
+  .cell-card .cell-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cell-card h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.3;
+  }
+
+  .cell-card p {
+    font-size: 17.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  /* Structured Reference List (Slide 23) */
+  .ref-list {
+    display: grid;
+    gap: 8px;
+    font-size: 16.5px;
+    line-height: 1.45;
+  }
+
+  .ref-list li {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-secondary);
+  }
+
+  .ref-list li strong {
+    color: var(--ink-primary);
+    margin-inline-end: 8px;
+  }
+
+  .ref-list .ref-url {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--theme-primary);
+    word-break: break-all;
+  }
+
+  /* Layout Label Visibility (hidden by default for published/pilot decks) */
+  html:not([data-show-layout-labels="true"]) .layout-tag {
+    display: none;
+  }
+
+  /* Process Rail Directional Connectors (16:9 Presentation & Print) */
+  .process-rail {
+    gap: 24px;
+  }
+
+  .process-rail .proc-node:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    inset-inline-end: -21px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--theme-accent);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* Spatial Composition System (center / fill / focus / top)
+     Separates spatial allocation from content density (data-density) */
+  .slide[data-compose="center"] .slide-body {
+    align-content: center;
+  }
+
+  .slide[data-compose="focus"] .slide-body {
+    align-content: center;
+    justify-items: stretch;
+  }
+
+  .slide[data-compose="top"] .slide-body {
+    align-content: start;
+  }
+
+  .slide[data-compose="fill"] .slide-body {
+    display: grid;
+    align-content: center;
+    gap: 24px;
+  }
+
+  .slide[data-compose="fill"] .compare-cols,
+  .slide[data-compose="fill"] .grid-2x2,
+  .slide[data-compose="fill"] .grid-3x2,
+  .slide[data-compose="fill"] .process-rail {
+    align-items: stretch;
+  }
+
+  .slide[data-compose="fill"] .compare-panel,
+  .slide[data-compose="fill"] .cell-card {
+    align-content: start;
+  }
+
+  /* 3-Tier Content Density System (spacious / standard / compact)
+     Upgrades projection typography (1600x900) without adding filler text */
+  .slide[data-density="spacious"] {
+    padding: 46px 68px 34px;
+    gap: 24px;
+  }
+
+  .slide[data-density="spacious"] .slide-title {
+    font-size: 44px;
+  }
+
+  .slide[data-density="spacious"] .slide-lead {
+    font-size: 25px;
+  }
+
+  .slide[data-density="spacious"] .slide-body {
+    gap: 24px;
+  }
+
+  .slide[data-density="spacious"] .compare-cols {
+    gap: 28px;
+  }
+
+  .slide[data-density="spacious"] .compare-panel {
+    padding: 32px 38px;
+    gap: 20px;
+  }
+
+  .slide[data-density="spacious"] .compare-panel h3 {
+    font-size: 30px;
+  }
+
+  .slide[data-density="spacious"] .bullet-list {
+    gap: 18px;
+    font-size: 25px;
+    line-height: 1.54;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 {
+    gap: 24px;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 .cell-card {
+    padding: 28px 34px;
+    gap: 14px;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 .cell-card h3 {
+    font-size: 28px;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 .cell-card p {
+    font-size: 24px;
+    line-height: 1.52;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 {
+    gap: 22px;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 .cell-card {
+    padding: 24px 26px;
+    gap: 12px;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 .cell-card h3 {
+    font-size: 25px;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 .cell-card p {
+    font-size: 22px;
+    line-height: 1.48;
+  }
+
+  .slide[data-density="spacious"] .phase-bar {
+    gap: 24px;
+    margin-block-end: 0;
+  }
+
+  .slide[data-density="spacious"] .phase-pill {
+    padding: 10px 14px;
+    font-size: 16.5px;
+  }
+
+  .slide[data-density="spacious"] .proc-node {
+    padding: 26px 20px;
+    gap: 14px;
+  }
+
+  .slide[data-density="spacious"] .proc-num {
+    inline-size: 44px;
+    block-size: 44px;
+    font-size: 20px;
+  }
+
+  .slide[data-density="spacious"] .proc-node h3 {
+    font-size: 24px;
+  }
+
+  .slide[data-density="spacious"] .proc-node p {
+    font-size: 20.5px;
+    line-height: 1.52;
+  }
+
+  .slide[data-density="spacious"] .callout {
+    padding: 18px 26px;
+    font-size: 22px;
+  }
+
+  .slide[data-density="compact"] {
+    padding: 36px 58px 28px;
+    gap: 16px;
+  }
+
+  .slide[data-density="compact"] .slide-title {
+    font-size: 36px;
+  }
+
+  .slide[data-density="compact"] .slide-lead {
+    font-size: 20px;
+  }
+
+  .slide[data-density="compact"] .slide-body {
+    gap: 14px;
+  }
+
+  .slide[data-density="compact"] .q-list {
+    gap: 10px;
+  }
+
+  .slide[data-density="compact"] .q-item {
+    padding: 11px 16px;
+  }
+
+  .slide[data-density="compact"] .q-item h3 {
+    font-size: 19px;
+  }
+
+  .slide[data-density="compact"] .q-item p {
+    font-size: 16.5px;
+    line-height: 1.4;
+  }
+
+  .slide[data-density="compact"] .callout {
+    padding: 11px 16px;
+    font-size: 17px;
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — UI & Content Components */
+@layer components {
+  /* Top Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 8px 14px;
+    background: var(--theme-dark);
+    color: var(--ink-on-dark);
+    border-block-end: 2px solid var(--theme-accent);
+    font-size: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    flex: 0 0 auto;
+  }
+
+  .toolbar-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  .tb-menu-toggle {
+    display: none;
+  }
+
+  .toolbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toolbar-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tb-btn, .tb-select {
+    min-block-size: 34px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background var(--t-fast), border-color var(--t-fast);
+  }
+
+  .tb-select {
+    max-inline-size: 100%;
+  }
+
+  .tb-select option {
+    color: #102033;
+    background: #ffffff;
+  }
+
+  .tb-btn:hover, .tb-select:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .tb-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .tb-btn[aria-pressed="true"] {
+    background: var(--theme-accent);
+    border-color: #ffffff;
+  }
+
+  .tb-counter {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    padding-inline: 6px;
+    min-inline-size: 56px;
+    text-align: center;
+  }
+
+  .tb-step-badge {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--ink-on-dark-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-js .js-only { display: none !important; }
+
+  @media screen and (max-width: 768px) {
+    .toolbar {
+      padding: 8px 10px;
+      gap: 8px;
+    }
+    .toolbar-primary {
+      inline-size: 100%;
+      justify-content: space-between;
+    }
+    .toolbar-pill {
+      display: none;
+    }
+    .toolbar-brand {
+      font-size: 12.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .toolbar-primary .toolbar-group {
+      flex-wrap: nowrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .toolbar-primary .tb-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .tb-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .toolbar-controls {
+      display: none;
+      inline-size: 100%;
+      padding-block-start: 8px;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.16);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .toolbar.is-menu-open .toolbar-controls {
+      display: flex;
+    }
+    .toolbar-controls .toolbar-group {
+      inline-size: 100%;
+    }
+    .toolbar-controls .tb-select {
+      inline-size: 100%;
+    }
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    block-size: 4px;
+    background: rgba(16, 32, 51, 0.14);
+    inline-size: 100%;
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 35;
+  }
+
+  .progress-fill {
+    block-size: 100%;
+    inline-size: 10%;
+    background: var(--theme-accent);
+    transition: inline-size var(--t-fast);
+  }
+
+  /* Slide Header & Footer */
+  .slide-head {
+    display: grid;
+    gap: 10px;
+  }
+
+  .slide-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--theme-accent);
+  }
+
+  .slide-kicker .layout-tag {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .slide-title {
+    font-size: var(--fs-title);
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.25;
+  }
+
+  .slide-lead {
+    font-size: var(--fs-lead);
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+
+  .slide-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block-start: 14px;
+    border-block-start: 1px solid var(--border-subtle);
+    font-size: var(--fs-caption);
+    color: var(--ink-muted);
+  }
+
+  .slide-num {
+    font-weight: 800;
+    color: var(--theme-primary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Callout */
+  .callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-accent);
+    background: var(--theme-soft);
+    font-size: var(--fs-compact);
+    color: var(--ink-primary);
+  }
+
+  .callout.is-danger {
+    background: var(--sem-danger-bg);
+    border-color: var(--sem-danger-bd);
+    border-inline-start-color: var(--sem-danger);
+  }
+
+  .callout.is-warn {
+    background: var(--sem-warn-bg);
+    border-color: var(--sem-warn-bd);
+    border-inline-start-color: var(--sem-warn);
+  }
+
+  .callout.is-ok {
+    background: var(--sem-ok-bg);
+    border-color: var(--sem-ok-bd);
+    border-inline-start-color: var(--sem-ok);
+  }
+
+  .callout-label {
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .callout.is-danger .callout-label { color: var(--sem-danger); }
+  .callout.is-warn .callout-label { color: var(--sem-warn); }
+  .callout.is-ok .callout-label { color: var(--sem-ok); }
+
+  /* Badges & Chips */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .badge-danger { background: var(--sem-danger-bg); color: var(--sem-danger); border-color: var(--sem-danger-bd); }
+  .badge-warn { background: var(--sem-warn-bg); color: var(--sem-warn); border-color: var(--sem-warn-bd); }
+  .badge-ok { background: var(--sem-ok-bg); color: var(--sem-ok); border-color: var(--sem-ok-bd); }
+  .badge-info { background: var(--sem-info-bg); color: var(--sem-info); border-color: var(--sem-info-bd); }
+  .badge-theme { background: var(--theme-soft); color: var(--theme-primary); border-color: var(--border-subtle); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-subtle);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  /* Side Brief, Numbered Checklist & KPI Box */
+  .side-brief {
+    padding: 28px 30px;
+    border-radius: var(--radius-lg);
+    background: var(--theme-dark);
+    color: var(--ink-on-dark);
+    display: grid;
+    gap: 16px;
+  }
+
+  .side-brief .brief-kpi {
+    font-size: 54px;
+    font-weight: 900;
+    color: var(--theme-accent-bright);
+    line-height: 1.05;
+  }
+
+  .side-brief h3 {
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .side-brief p {
+    font-size: 18px;
+    color: var(--ink-on-dark-muted);
+    line-height: 1.5;
+  }
+
+  .q-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .q-item {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .q-num {
+    inline-size: 40px;
+    block-size: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  .q-item h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-block-end: 2px;
+  }
+
+  .q-item p {
+    font-size: 17.5px;
+    color: var(--ink-secondary);
+    line-height: 1.42;
+  }
+
+  .tco-box {
+    padding: 26px 28px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 18px;
+  }
+
+  .kpi-figure {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .kpi-figure .big {
+    font-size: var(--fs-kpi);
+    font-weight: 900;
+    color: var(--theme-dark);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .kpi-figure .unit {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--theme-primary);
+  }
+
+  .tco-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .tco-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: 20px;
+  }
+
+  .tco-list li.is-extra {
+    background: var(--sem-warn-bg);
+    border-color: var(--sem-warn-bd);
+  }
+
+  /* Data Table */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .data-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 20px;
+    background: #ffffff;
+  }
+
+  .data-table th {
+    background: var(--theme-dark);
+    color: #ffffff;
+    text-align: start;
+    padding: 16px 18px;
+    font-weight: 800;
+    font-size: 18.5px;
+  }
+
+  .data-table td {
+    padding: 18px 18px;
+    border-block-start: 1px solid var(--border-subtle);
+    vertical-align: middle;
+    line-height: 1.5;
+  }
+
+  .data-table tbody tr.row-urgent {
+    background: var(--sem-danger-bg);
+  }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed;
+    inset-block-end: 16px;
+    inset-inline-end: 16px;
+    inline-size: min(460px, calc(100vw - 32px));
+    max-block-size: 42vh;
+    overflow: auto;
+    background: #102033;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    z-index: 45;
+  }
+
+  .notes-drawer[hidden] { display: none; }
+
+  .notes-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: 10px;
+    padding-block-end: 8px;
+    border-block-end: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .notes-body {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Native Dialog Modals */
+  dialog.deck-dialog {
+    inline-size: min(720px, calc(100vw - 32px));
+    max-block-size: 84vh;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 0;
+    background: #ffffff;
+    color: var(--ink-primary);
+    box-shadow: 0 24px 60px rgba(10, 22, 38, 0.34);
+  }
+
+  dialog.deck-dialog::backdrop {
+    background: rgba(10, 22, 38, 0.56);
+    backdrop-filter: blur(2px);
+  }
+
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px;
+    background: var(--theme-dark);
+    color: #ffffff;
+  }
+
+  .dialog-head h2 {
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .dialog-body {
+    padding: 18px 22px 22px;
+    overflow: auto;
+    max-block-size: calc(84vh - 64px);
+    display: grid;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .toc-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .toc-btn {
+    inline-size: 100%;
+    text-align: start;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-subtle);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .toc-btn:hover {
+    background: var(--theme-soft);
+    border-color: var(--theme-accent);
+  }
+
+  .toc-btn[aria-current="true"] {
+    background: var(--theme-primary);
+    border-color: var(--theme-primary);
+    color: #ffffff;
+  }
+
+  .toc-btn[aria-current="true"] .badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — Presentation & Self-Study Modes */
+@layer modes {
+  @media screen {
+    /* Step Reveal in Presentation Mode */
+    .js-ready[data-view="present"] [data-step] {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity var(--t-fast), transform var(--t-fast);
+    }
+
+    .js-ready[data-view="present"] [data-step].is-visible {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .js-ready[data-view="present"][data-reveal-all="true"] [data-step] {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    /* PRESENTATION MODE (Fixed 16:9 Stage, Centered & Scaled to Actual Viewport) */
+    .js-ready[data-view="present"] body {
+      display: flex;
+      flex-direction: column;
+      block-size: 100dvh;
+      overflow: hidden;
+      background: #1a2433;
+    }
+
+    .js-ready[data-view="present"] .toolbar {
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .js-ready[data-view="present"] .deck-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-block-size: 0;
+      inline-size: 100%;
+      overflow: hidden;
+      padding-block-end: 4px;
+    }
+
+    .js-ready[data-view="present"] .stage {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      inline-size: var(--stage-w);
+      block-size: var(--stage-h);
+      transform: translate(-50%, -50%) scale(var(--stage-scale));
+      transform-origin: center center;
+      box-shadow: var(--shadow-stage);
+      border-radius: 6px;
+      overflow: clip;
+    }
+
+    .js-ready[data-view="present"] .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+
+    .js-ready[data-view="present"] .slide.is-active {
+      display: grid;
+    }
+
+    /* SELF-STUDY MODE (Variable-Width Vertical Scroll, All Steps Revealed, Screen-Only) */
+    [data-view="study"] body {
+      overflow-x: clip;
+    }
+
+    [data-view="study"] .progress-track {
+      display: none;
+    }
+
+    [data-view="study"] .deck-viewport {
+      padding: clamp(12px, 3vw, 20px) clamp(10px, 3vw, 16px) 56px;
+      max-inline-size: 100%;
+    }
+
+    [data-view="study"] .stage {
+      max-inline-size: 980px;
+      inline-size: 100%;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      min-inline-size: 0;
+    }
+
+    [data-view="study"] .slide {
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      padding: clamp(16px, 3.5vw, 38px);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      min-block-size: auto;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      overflow: visible;
+    }
+
+    [data-view="study"] .slide > *,
+    [data-view="study"] .hero-grid > *,
+    [data-view="study"] .split-grid > *,
+    [data-view="study"] .strip-item,
+    [data-view="study"] .layer-item,
+    [data-view="study"] .axis-row,
+    [data-view="study"] .axis-row > *,
+    [data-view="study"] .proc-node,
+    [data-view="study"] .q-item,
+    [data-view="study"] .scenario-card,
+    [data-view="study"] .diagram-panel,
+    [data-view="study"] .tco-box,
+    [data-view="study"] .table-wrap,
+    [data-view="study"] .gloss-group {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+
+    [data-view="study"] .slide.layout-hero {
+      padding: clamp(20px, 4vw, 48px);
+    }
+
+    [data-view="study"] .slide-kicker {
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    [data-view="study"] .slide-title { font-size: clamp(1.25rem, 1.05rem + 1.2vw, 1.85rem); overflow-wrap: anywhere; }
+    [data-view="study"] .slide-lead { font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.125rem); }
+    [data-view="study"] .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      line-height: 1.35;
+      padding: 5px 12px;
+      max-inline-size: 100%;
+      white-space: normal;
+      border-radius: 12px;
+    }
+    [data-view="study"] .hero-title { font-size: clamp(1.6rem, 1.15rem + 2.2vw, 2.75rem); overflow-wrap: anywhere; }
+    [data-view="study"] .hero-sub { font-size: clamp(0.96rem, 0.9rem + 0.4vw, 1.2rem); }
+
+    [data-view="study"] .hero-meta,
+    [data-view="study"] .slide-foot,
+    [data-view="study"] .callout,
+    [data-view="study"] .strip-item p,
+    [data-view="study"] .layer-item p,
+    [data-view="study"] .axis-body,
+    [data-view="study"] .proc-node p,
+    [data-view="study"] .q-item p,
+    [data-view="study"] .scenario-card p,
+    [data-view="study"] .scenario-card li,
+    [data-view="study"] .prompt-list,
+    [data-view="study"] .tco-list li,
+    [data-view="study"] .side-brief p { font-size: 0.95rem; overflow-wrap: anywhere; }
+
+    [data-view="study"] .slide-foot { flex-wrap: wrap; gap: 8px; }
+    [data-view="study"] .callout-label { white-space: normal; }
+
+    [data-view="study"] .strip-item h3,
+    [data-view="study"] .layer-item h3,
+    [data-view="study"] .axis-head h3,
+    [data-view="study"] .proc-node h3,
+    [data-view="study"] .q-item h3,
+    [data-view="study"] .scenario-card h3,
+    [data-view="study"] .side-brief h3 { font-size: 1.1rem; }
+
+    [data-view="study"] .statement-banner { padding: 18px; }
+    [data-view="study"] .statement-banner .big-claim { font-size: clamp(1.15rem, 1rem + 0.8vw, 1.55rem); }
+    [data-view="study"] .statement-banner p { font-size: 0.96rem; }
+    [data-view="study"] .kpi-figure .big { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+    [data-view="study"] .kpi-figure .unit { font-size: 1.05rem; }
+    [data-view="study"] .side-brief { padding: 20px; }
+    [data-view="study"] .side-brief .brief-kpi { font-size: 2rem; }
+    [data-view="study"] .chip,
+    [data-view="study"] .badge { font-size: 0.84rem; max-inline-size: 100%; white-space: normal; }
+    [data-view="study"] .data-table { font-size: 0.88rem; }
+    [data-view="study"] .data-table th { font-size: 0.86rem; padding: 10px 12px; }
+    [data-view="study"] .data-table td { padding: 10px 12px; }
+    [data-view="study"] .gloss-row dt { font-size: 0.95rem; }
+    [data-view="study"] .gloss-row dd { font-size: 0.88rem; }
+    [data-view="study"] .tco-box { padding: 18px; }
+    [data-view="study"] .diagram-panel { padding: 12px; }
+
+    [data-view="study"] .hero-grid,
+    [data-view="study"] .split-grid,
+    [data-view="study"] .split-grid.is-42-58,
+    [data-view="study"] .split-grid.is-48-52,
+    [data-view="study"] .glossary-cats {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    [data-view="study"] .slide.layout-divider { padding: clamp(24px, 4vw, 48px); }
+    [data-view="study"] .divider-center .hero-title { font-size: clamp(1.5rem, 1.1rem + 2vw, 2.4rem); }
+    [data-view="study"] .compare-cols,
+    [data-view="study"] .grid-2x2,
+    [data-view="study"] .grid-3x2 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    [data-view="study"] .compare-panel,
+    [data-view="study"] .cell-card,
+    [data-view="study"] .ref-list li { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+    [data-view="study"] .compare-panel h3,
+    [data-view="study"] .cell-card h3 { font-size: 1.08rem; }
+    [data-view="study"] .bullet-list,
+    [data-view="study"] .cell-card p,
+    [data-view="study"] .ref-list { font-size: 0.94rem; }
+    [data-view="study"] .strip-list { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .axis-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px; }
+    [data-view="study"] .process-rail,
+    [data-view="study"] .process-rail.cols-3,
+    [data-view="study"] .process-rail.cols-4 { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .phase-bar { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .callout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
+    [data-view="study"] .svg-layer.is-dim { opacity: 1; }
+    [data-view="study"] .process-rail .proc-node::after { display: none; }
+    [data-view="study"] .slide[data-compose="fill"] .slide-body {
+      align-content: start;
+    }
+    [data-view="study"] .slide[data-density="spacious"] .compare-panel,
+    [data-view="study"] .slide[data-density="spacious"] .grid-2x2 .cell-card,
+    [data-view="study"] .slide[data-density="spacious"] .grid-3x2 .cell-card,
+    [data-view="study"] .slide[data-density="spacious"] .proc-node {
+      padding: 16px;
+    }
+
+    @media (min-width: 720px) {
+      [data-view="study"] .strip-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      [data-view="study"] .glossary-cats,
+      [data-view="study"] .compare-cols,
+      [data-view="study"] .grid-2x2,
+      [data-view="study"] .grid-3x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  }
+
+  /* Reduced Motion & High Contrast */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .js-ready[data-view="present"] [data-step] {
+      opacity: 1 !important;
+      transform: none !important;
+      pointer-events: auto !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .slide, .strip-item, .layer-item, .axis-row, .proc-node, .q-item, .scenario-card, .callout, .badge, .chip {
+      border: 1px solid CanvasText !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — A4 Landscape Print (Mode-Independent) */
+@layer print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  @media print {
+    html, body {
+      background: #ffffff !important;
+      overflow: visible !important;
+      block-size: auto !important;
+      display: block !important;
+    }
+
+    .toolbar, .progress-track, .notes-drawer, dialog {
+      display: none !important;
+    }
+
+    .deck-viewport {
+      position: static !important;
+      padding: 0 !important;
+      display: block !important;
+      overflow: visible !important;
+    }
+
+    .stage {
+      position: static !important;
+      transform: none !important;
+      inline-size: auto !important;
+      max-inline-size: none !important;
+      block-size: auto !important;
+      box-shadow: none !important;
+      display: block !important;
+    }
+
+    .slide {
+      display: grid !important;
+      position: relative !important;
+      inline-size: 1600px !important;
+      block-size: 900px !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: hidden !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: page;
+      page-break-after: always;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+      zoom: 0.701;
+    }
+
+    .slide:last-of-type {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    [data-step], .svg-layer.is-dim, .svg-layer.is-lit {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+
+    .layer-item.is-focus {
+      background: var(--surface-subtle) !important;
+      border-color: var(--border-subtle) !important;
+      border-inline-start-color: var(--theme-primary) !important;
+    }
+  }
+}
+
+/* ===== deck-style ===== */
+@layer deck {
+/* ===== 令和8年度 管理職向け情報セキュリティ研修 固有デザイン（図解・強弱・モーション強化版） ===== */
+
+  #m01 .hero-sub {
+    max-inline-size: none;
+    font-size: 24px;
+  }
+
+  .m-body {
+    display: grid;
+    gap: 20px;
+    align-content: center;
+  }
+
+  /* 図解SVGの共通ボックス */
+  .m-svg-box {
+    width: 100%;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    padding: 14px 18px;
+    display: grid;
+    place-items: center;
+  }
+  .m-svg-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* シナリオ・指示バナー */
+  .m-scenario {
+    padding: 16px 24px;
+    border-radius: var(--radius-md);
+    background: var(--theme-soft);
+    border-inline-start: 6px solid var(--theme-primary);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .m-scenario-tag {
+    flex: none;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+  }
+  .m-scenario p {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.4;
+  }
+
+  /* 2ペイン図解レイアウト（左：図解SVG / 右：構造リスト） */
+  .m-visual-split {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .m-visual-split.is-wide-left {
+    grid-template-columns: 1.12fr 0.88fr;
+  }
+  .m-visual-split.is-narrow-left {
+    grid-template-columns: 0.86fr 1.14fr;
+  }
+
+  /* 右側リスト（枠なし・強弱つき） */
+  .m-stack-list {
+    display: grid;
+    gap: 0;
+  }
+  .m-stack-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 14px;
+    padding: 15px 0;
+    border-block-end: 1px solid var(--border-subtle);
+    align-items: start;
+  }
+  .m-stack-item:first-child { padding-block-start: 0; }
+  .m-stack-item:last-child { border-block-end: none; padding-block-end: 0; }
+  .m-stack-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    font-size: 17px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    margin-block-start: 2px;
+  }
+  .m-stack-item h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    margin-block-end: 4px;
+  }
+  .m-stack-item p {
+    font-size: 18px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+
+  /* 濃色ハブパネル（P06） */
+  .m-dark-hub {
+    padding: 20px 22px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(155deg, var(--theme-dark), var(--theme-primary));
+    color: #ffffff;
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    box-shadow: var(--shadow-card);
+  }
+  .m-dark-hub .hub-kicker {
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: var(--theme-accent-bright);
+  }
+  .m-dark-hub svg {
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    display: block;
+  }
+
+  /* P03: スピード対比バー + 管理職の備え帯 */
+  .m-speed-card {
+    padding: 20px 24px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1.5px solid var(--border-subtle);
+    display: grid;
+    gap: 16px;
+  }
+  .m-speed-row {
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+  }
+  .m-speed-label {
+    display: grid;
+    gap: 2px;
+  }
+  .m-speed-label .tag {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+  .m-speed-label strong {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+  .m-speed-row.is-attack .tag { color: var(--sem-danger); }
+  .m-speed-row.is-defend .tag { color: var(--theme-primary); }
+  .m-speed-track {
+    display: grid;
+    gap: 6px;
+  }
+  .m-bar-wrap {
+    height: 36px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .m-bar-fill {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-inline: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    transform-origin: left center;
+  }
+  .m-bar-fill.is-attack {
+    width: 30%;
+    background: linear-gradient(90deg, #be123c, #e11d48);
+  }
+  .m-bar-fill.is-defend {
+    width: 92%;
+    background: linear-gradient(90deg, #334155, #475569);
+    justify-content: space-between;
+  }
+  .m-bar-note {
+    font-size: 17px;
+    color: var(--ink-secondary);
+    line-height: 1.44;
+  }
+  .m-action-band {
+    padding: 18px 24px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--theme-dark), var(--theme-primary));
+    color: #ffffff;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+  }
+  .m-action-band .num {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--theme-accent-bright);
+    white-space: nowrap;
+  }
+  .m-action-band p {
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.45;
+  }
+
+  /* P04・P11・P14・P16: 上部図解SVG＋下部3ステップコンパクト帯 */
+  .m-tri-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .m-strip-card {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-block-start: 4px solid var(--theme-primary);
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  .m-strip-card.is-accent {
+    background: var(--theme-soft);
+    border-block-start-color: var(--sem-danger);
+  }
+  .m-strip-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .m-strip-badge {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .m-strip-card.is-accent .m-strip-badge {
+    background: var(--sem-danger);
+  }
+  .m-strip-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+  .m-strip-card p {
+    font-size: 16.5px;
+    color: var(--ink-secondary);
+    line-height: 1.46;
+  }
+
+  /* P05: 地方自治法改正タイムライン（濃淡の強弱コントラスト） */
+  .m-law-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .m-law-card {
+    padding: 20px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1.5px solid var(--border-subtle);
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .m-law-card.is-mid {
+    background: #ffffff;
+    border-color: var(--theme-primary);
+    border-block-start: 5px solid var(--theme-primary);
+  }
+  .m-law-card.is-hero {
+    background: linear-gradient(155deg, var(--theme-dark), var(--theme-primary));
+    border-color: var(--theme-dark);
+    color: #ffffff;
+    box-shadow: var(--shadow-card);
+  }
+  .m-law-date {
+    display: inline-block;
+    justify-self: start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 900;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .m-law-card.is-mid .m-law-date {
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+  }
+  .m-law-card.is-hero .m-law-date {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--theme-accent-bright);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .m-law-card h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+  .m-law-card p {
+    font-size: 17.5px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+  .m-law-card.is-hero h3 { color: #ffffff; }
+  .m-law-card.is-hero p { color: var(--ink-on-dark-muted); }
+
+  /* P08: 吹き出し＋シェブロン型ステップ帯（シャドーIT） */
+  .m-bubble-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    padding: 16px 22px;
+    border-radius: var(--radius-md);
+    background: #fff5f7;
+    border: 1.5px solid #f4c2cf;
+  }
+  .m-shadow-pill {
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--theme-dark);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .m-bubble-bar p {
+    font-size: 18.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.44;
+  }
+  .m-chevron-row {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr 24px 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .m-chevron-step {
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1.5px solid var(--border-subtle);
+    border-block-start: 5px solid var(--theme-primary);
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .m-chevron-step .step-k {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--theme-accent);
+  }
+  .m-chevron-step h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+  .m-chevron-step p {
+    font-size: 17px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+  .m-chevron-arrow {
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--theme-accent);
+  }
+
+  /* P09: 影響調査カンバン・トリアージボード */
+  .m-triage-chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .m-triage-chip {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .m-triage-chip .dot {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .m-triage-chip.is-hit { background: var(--sem-danger-bg); border: 1px solid var(--sem-danger-bd); color: #9f1239; }
+  .m-triage-chip.is-hit .dot { background: var(--sem-danger); }
+  .m-triage-chip.is-safe { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; }
+  .m-triage-chip.is-safe .dot { background: #475569; }
+  .m-triage-chip.is-wait { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .m-triage-chip.is-wait .dot { background: #d97706; }
+
+  /* P15: PDF黒塗りコピー実演（インタラクティブ） */
+  .m-pdf-stage {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .m-paper {
+    padding: 20px 24px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 2px solid var(--border-strong);
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .m-paper h3 {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--theme-primary);
+    padding-block-end: 8px;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+  .m-paper-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+  .m-bar-black {
+    display: inline-block;
+    padding: 2px 14px;
+    border-radius: 4px;
+    background: #102033;
+    color: #102033;
+    user-select: text;
+  }
+  .m-bar-leak {
+    display: inline-block;
+    padding: 2px 14px;
+    border-radius: 4px;
+    background: var(--sem-danger-bg);
+    border: 1.5px solid var(--sem-danger);
+    color: var(--sem-danger);
+    font-weight: 900;
+  }
+  .m-pdf-act {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .m-demo-btn {
+    padding: 14px 20px;
+    border-radius: 999px;
+    border: 2px solid var(--theme-primary);
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: background var(--t-fast), transform var(--t-fast);
+  }
+  .m-demo-btn:hover {
+    background: var(--theme-dark);
+    transform: translateY(-1px);
+  }
+  .m-pdf-result .m-after { display: none; }
+  .m-pdf-result .m-before {
+    font-size: 19px;
+    color: var(--ink-muted);
+    font-weight: 700;
+    line-height: 1.6;
+    padding-block: 8px;
+  }
+  .m-pdf-stage.is-leaked .m-pdf-result {
+    border-color: var(--sem-danger);
+    background: #fffafa;
+  }
+  .m-pdf-stage.is-leaked .m-pdf-result .m-before { display: none; }
+  .m-pdf-stage.is-leaked .m-pdf-result .m-after {
+    display: grid;
+    gap: 10px;
+  }
+  .m-pdf-rules {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .m-pdf-rule {
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 4px solid var(--theme-accent);
+  }
+  .m-pdf-rule strong {
+    display: block;
+    font-size: 17.5px;
+    color: var(--ink-primary);
+    margin-block-end: 4px;
+  }
+  .m-pdf-rule p {
+    font-size: 16px;
+    color: var(--ink-secondary);
+    line-height: 1.44;
+  }
+  .m-pdf-notes {
+    display: grid;
+    gap: 4px;
+    font-size: 15.5px;
+    color: var(--ink-secondary);
+  }
+  .m-pdf-notes strong {
+    font-size: 18px;
+    color: var(--theme-primary);
+  }
+
+  /* P17: 金曜17:15 緊急ケーススタディ（場面転換の強いコントラスト） */
+  .m-case-stage {
+    padding: 24px 28px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(150deg, #2b1020, #5b1833);
+    color: #ffffff;
+    display: grid;
+    gap: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .m-case-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    justify-self: start;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--theme-accent-bright);
+  }
+  .m-speech {
+    padding: 22px 28px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border-inline-start: 6px solid #e11d48;
+    font-size: 23.5px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.48;
+  }
+  .m-case-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+    border-radius: var(--radius-md);
+    background: var(--theme-soft);
+    border: 1px solid var(--border-subtle);
+  }
+  .m-case-ask {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--theme-dark);
+  }
+  .m-case-answer {
+    padding: 20px 26px;
+    border-radius: var(--radius-md);
+    background: var(--sem-ok-bg);
+    border: 1.5px solid var(--sem-ok-bd);
+    border-inline-start: 6px solid var(--sem-ok);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.5;
+  }
+  .m-case-answer .ans-tag {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--sem-ok);
+    margin-inline-end: 10px;
+  }
+
+  /* P19: NG → OK 対話比較 */
+  .m-ngok-list {
+    display: grid;
+    gap: 16px;
+  }
+  .m-ngok-row {
+    display: grid;
+    grid-template-columns: 0.78fr auto 1.22fr;
+    gap: 18px;
+    align-items: center;
+  }
+  .m-ng-box {
+    padding: 17px 22px;
+    border-radius: var(--radius-md);
+    background: var(--sem-danger-bg);
+    border: 1px solid var(--sem-danger-bd);
+    border-inline-start: 5px solid var(--sem-danger);
+    display: grid;
+    gap: 4px;
+  }
+  .m-ng-box span { font-size: 13.5px; font-weight: 900; color: var(--sem-danger); }
+  .m-ng-box p { font-size: 20px; font-weight: 800; color: var(--ink-primary); }
+  .m-ngok-arrow { font-size: 24px; font-weight: 900; color: var(--theme-accent); }
+  .m-ok-box {
+    padding: 17px 24px;
+    border-radius: var(--radius-md);
+    background: var(--sem-ok-bg);
+    border: 1px solid var(--sem-ok-bd);
+    border-inline-start: 5px solid var(--sem-ok);
+    display: grid;
+    gap: 4px;
+  }
+  .m-ok-box span { font-size: 13.5px; font-weight: 900; color: var(--sem-ok); }
+  .m-ok-box p { font-size: 19.5px; font-weight: 800; color: var(--ink-primary); line-height: 1.45; }
+
+  /* P20: 6項目セルフチェック（ワークシート風） */
+  .m-check-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .m-check-col {
+    padding: 20px 20px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 5px solid var(--theme-primary);
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .m-check-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .m-check-head .num { font-size: 15px; font-weight: 900; color: var(--theme-accent); }
+  .m-check-head h3 { font-size: 20.5px; font-weight: 800; color: var(--ink-primary); }
+  .m-check-item {
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    font-size: 17.2px;
+    color: var(--ink-secondary);
+    line-height: 1.46;
+  }
+  .m-chk-box {
+    width: 19px;
+    height: 19px;
+    margin-block-start: 3px;
+    border-radius: 4px;
+    border: 2px solid var(--theme-primary);
+    background: #ffffff;
+    display: inline-block;
+  }
+  .m-check-item strong { color: var(--theme-primary); margin-inline-end: 4px; }
+  .m-check-legend {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .m-pill-ok {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--sem-ok-bg);
+    border: 1px solid var(--sem-ok-bd);
+    color: var(--sem-ok);
+  }
+  .m-pill-warn {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #b45309;
+  }
+
+  /* P21: クロージング3ステップ */
+  .m-close-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .m-close-card {
+    padding: 20px 21px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-block-start: 4px solid var(--theme-accent-bright);
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .m-close-card .num { font-size: 14px; font-weight: 900; letter-spacing: 0.08em; color: var(--theme-accent-bright); }
+  .m-close-card h3 { font-size: 21px; font-weight: 800; color: #ffffff; }
+  .m-close-card p { font-size: 17.8px; color: var(--ink-on-dark-muted); line-height: 1.5; }
+
+
+  /* P08: 対話吹き出し（相談 → 返し方） */
+  .m-dialog-pair {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .m-dialog-card {
+    padding: 15px 20px;
+    border-radius: var(--radius-md);
+    display: grid;
+    gap: 6px;
+  }
+  .m-dialog-card.is-ask {
+    background: #fff5f7;
+    border: 1.5px solid #f4c2cf;
+    border-inline-start: 6px solid var(--theme-primary);
+  }
+  .m-dialog-card.is-reply {
+    background: var(--sem-ok-bg);
+    border: 1.5px solid var(--sem-ok-bd);
+    border-inline-start: 6px solid var(--sem-ok);
+  }
+  .m-dialog-card .who {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .m-dialog-card.is-ask .who { color: var(--theme-primary); }
+  .m-dialog-card.is-reply .who { color: var(--sem-ok); }
+  .m-dialog-card p {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.42;
+  }
+  .m-dialog-arrow {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--theme-accent);
+  }
+
+  /* P20: 6項目スコアカード（ワークシート強化版） */
+  .m-score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+  }
+  .m-score-row {
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1.5px solid var(--border-subtle);
+    border-inline-start: 5px solid var(--theme-primary);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .m-score-row.cat-2 { border-inline-start-color: #9f2854; }
+  .m-score-row.cat-3 { border-inline-start-color: #0f766e; }
+  .m-score-text {
+    display: grid;
+    gap: 3px;
+  }
+  .m-score-cat {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--theme-primary);
+    letter-spacing: 0.04em;
+  }
+  .m-score-row.cat-2 .m-score-cat { color: #9f2854; }
+  .m-score-row.cat-3 .m-score-cat { color: #0f766e; }
+  .m-score-q {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.4;
+  }
+  .m-score-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: none;
+  }
+  .m-opt-pill {
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .m-opt-pill.is-ok {
+    background: var(--sem-ok-bg);
+    border: 1px solid var(--sem-ok-bd);
+    color: var(--sem-ok);
+  }
+  .m-opt-pill.is-warn {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #b45309;
+  }
+  .m-plan-strip {
+    padding: 13px 20px;
+    border-radius: var(--radius-md);
+    background: var(--theme-soft);
+    border: 1.5px dashed var(--theme-primary);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--theme-dark);
+  }
+  .m-plan-fields {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 14.5px;
+    color: var(--ink-secondary);
+  }
+  .m-plan-box {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .m-print-arrow { display: none; }
+
+  /* ===== モーション（画面表示かつ prefers-reduced-motion: no-preference のみ有効） ===== */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes m-pulse-soft {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.04); }
+    }
+    @keyframes m-bar-grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes m-fade-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes m-dash-move {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes m-pop-alert {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m-pulse-soft 2.6s ease-in-out infinite;
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-bar {
+      animation: m-bar-grow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-bar.delay-1 {
+      animation-delay: 0.22s;
+    }
+    .js-ready[data-view="present"] .slide.is-active .m-svg-box,
+    .js-ready[data-view="present"] .slide.is-active .m-dark-hub,
+    .js-ready[data-view="present"] .slide.is-active .m-case-stage {
+      animation: m-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-flow {
+      stroke-dasharray: 6 6;
+      animation: m-dash-move 1.2s linear infinite;
+    }
+    .m-pdf-stage.is-leaked .m-pdf-result .m-after,
+    .m-case-answer:not([hidden]) {
+      animation: m-pop-alert 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  /* 印刷時：実演・回答を必ず展開して配布資料として完結させる */
+  @media print {
+    .m-demo-btn { display: none !important; }
+    .m-print-arrow {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--theme-soft);
+      border: 1.5px solid var(--theme-primary);
+      color: var(--theme-dark);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .m-pdf-stage .m-pdf-result .m-before { display: none !important; }
+    .m-pdf-stage .m-pdf-result .m-after { display: grid !important; gap: 10px; }
+    .m-pdf-stage .m-pdf-result {
+      border-color: var(--sem-danger) !important;
+      background: #fffafa !important;
+    }
+    .m-case-answer[hidden] {
+      display: block !important;
+    }
+  }
+
+  /* 縦スクロール表示（スマホ・復習向け）の安全な折り返し */
+  @media screen and (max-width: 960px) {
+    [data-view="study"] .m-visual-split,
+    [data-view="study"] .m-visual-split.is-wide-left,
+    [data-view="study"] .m-visual-split.is-narrow-left,
+    [data-view="study"] .m-speed-row,
+    [data-view="study"] .m-tri-strip,
+    [data-view="study"] .m-law-timeline,
+    [data-view="study"] .m-chevron-row,
+    [data-view="study"] .m-triage-chips,
+    [data-view="study"] .m-pdf-stage,
+    [data-view="study"] .m-pdf-rules,
+    [data-view="study"] .m-ngok-row,
+    [data-view="study"] .m-check-grid,
+    [data-view="study"] .m-close-steps,
+    [data-view="study"] .m-action-band,
+    [data-view="study"] .m-bubble-bar,
+    [data-view="study"] .m-dialog-pair,
+    [data-view="study"] .m-score-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    [data-view="study"] .m-chevron-arrow,
+    [data-view="study"] .m-ngok-arrow,
+    [data-view="study"] .m-dialog-arrow {
+      display: none;
+    }
+  }
+}
+</style>
+<style data-editor-only>
+@layer modes {
+  .ed-bar {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 60;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 8px 16px;
+    background: #102033;
+    color: #f8fafc;
+    border-block-start: 2px solid var(--theme-accent);
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.25);
+    font-size: 13px;
+  }
+  .ed-bar[hidden] {
+    display: none;
+  }
+  .ed-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .ed-btn {
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .ed-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .ed-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  .ed-btn.is-primary {
+    background: var(--theme-primary);
+    border-color: var(--theme-accent-bright);
+  }
+  .ed-btn.is-active {
+    background: var(--theme-accent);
+    border-color: #ffffff;
+  }
+  .ed-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .ed-dirty {
+    color: #fde047;
+    font-weight: 800;
+  }
+  .ed-flash {
+    color: #86efac;
+    font-weight: 700;
+  }
+  body.ed-writing [data-ed-slot] {
+    outline: 1.5px dashed rgba(159, 40, 84, 0.45);
+    outline-offset: 2px;
+    border-radius: 4px;
+    cursor: text;
+  }
+  body.ed-writing [data-ed-slot]:hover {
+    outline-color: var(--theme-primary);
+    background: rgba(159, 40, 84, 0.05);
+  }
+  body.ed-writing [data-ed-slot].ed-picked,
+  body.ed-writing [data-ed-slot]:focus {
+    outline: 2.5px solid var(--theme-primary);
+    outline-offset: 2px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #102033;
+  }
+  body.ed-writing .layout-hero [data-ed-slot].ed-picked,
+  body.ed-writing .layout-hero [data-ed-slot]:focus,
+  body.ed-writing .layout-divider [data-ed-slot].ed-picked,
+  body.ed-writing .layout-divider [data-ed-slot]:focus {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+}
+
+@layer print {
+  @media print {
+    [data-editor-only] {
+      display: none !important;
+    }
+  }
+}
+</style>
+</head>
+<body>
+  <header class="toolbar" id="toolbar" role="banner">
+    <div class="toolbar-primary">
+      <span class="toolbar-brand">
+        LG-Security-Lab
+        <span class="toolbar-pill">管理職向け研修（全国自治体共通版 v1.1）</span>
+      </span>
+      <div class="toolbar-group js-only">
+        <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false" title="全スライドを縦に並べて閲覧（スマホ・復習向け）">縦スクロール表示へ</button>
+        <button type="button" id="btn-menu-toggle" class="tb-btn tb-menu-toggle" aria-expanded="false" aria-controls="toolbar-controls">メニュー ▾</button>
+      </div>
+    </div>
+
+    <div class="toolbar-controls js-only" id="toolbar-controls">
+
+      <div class="toolbar-group" role="navigation" aria-label="スライド操作">
+        <button type="button" id="btn-prev" class="tb-btn" aria-label="前へ">← 前へ</button>
+        <span id="counter" class="tb-counter" aria-live="polite">1 / 21</span>
+        <button type="button" id="btn-next" class="tb-btn" aria-label="次へ">次へ →</button>
+        <span id="step-badge" class="tb-step-badge" hidden>Step 0/0</span>
+        <button type="button" id="btn-reveal" class="tb-btn" aria-pressed="false">全展開</button>
+        <button type="button" id="btn-toc" class="tb-btn">目次</button>
+        <button type="button" id="btn-notes" class="tb-btn" aria-pressed="false">ノート</button>
+        <button type="button" id="btn-fs" class="tb-btn">全画面</button>
+        <button type="button" id="btn-print" class="tb-btn">印刷</button>
+        <button type="button" id="btn-sources" class="tb-btn">出典・権利</button>
+        <button type="button" id="btn-edit" class="tb-btn" aria-pressed="false" data-editor-only>編集</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="deck-viewport" id="main-content">
+    <div class="stage" id="stage">
+<!--
+  LG-Security-Lab 共通スライド基盤 v1.0.0 正本原稿
+  教材: 令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）
+  生成: python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management_view.html
+-->
+
+
+
+
+
+
+<!-- SLIDE 01: HERO COVER -->
+<section class="slide layout-hero is-active" id="m01" data-title="表紙：管理職の判断で、住民の情報を守る" data-layout="Hero" data-note="令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1）です。日頃の点検から事故の第一報を受けたときの指示まで、部長級・課長級等が実務で判断すべき要点を20〜30分（演習込み約45分）で整理します。">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-eyebrow">令和8年度 管理職向け情報セキュリティ研修｜標準版</span>
+      <h1 class="hero-title">
+        管理職の判断で、
+        <span class="accent-line">住民の情報を守る</span>
+      </h1>
+      <p class="hero-sub">自部署で、誰がどんな情報を扱っていますか？<br>日頃の点検から、事故の第一報を受けたときの指示まで。</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 520 480" width="520" height="480" role="img" aria-labelledby="mgmt-hero-svg-title">
+        <title id="mgmt-hero-svg-title">管理職の3つの役割（把握・指示確認・報告環境）で住民の情報を守るシールド図</title>
+        <defs>
+          <radialGradient id="mgmt-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.28"/>
+            <stop offset="65%" stop-color="#9f2854" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#361425" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="260" cy="240" r="224" fill="url(#mgmt-glow)"/>
+        <g transform="translate(260,240)" fill="none" stroke="#f9a8d4">
+          <circle class="anim-pulse" r="206" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="8 8"/>
+          <circle r="154" stroke-opacity="0.3" stroke-width="2"/>
+          <circle r="106" stroke-opacity="0.44" stroke-width="2"/>
+          <circle cx="0" cy="-206" r="6" fill="#f9a8d4" stroke="none"/>
+          <circle cx="178" cy="103" r="6" fill="#f9a8d4" stroke="none"/>
+          <circle cx="-178" cy="103" r="6" fill="#f9a8d4" stroke="none"/>
+          <path d="M0 -92 L78 -58 V12 C78 66 44 106 0 124 C-44 106 -78 66 -78 12 V-58 Z"
+                fill="rgba(159,40,84,0.38)" stroke="#f9a8d4" stroke-opacity="0.92" stroke-width="4"/>
+          <path d="M-28 8 L-6 30 L34 -18" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <span><strong>対象</strong>管理職向け（部長級・課長級等）</span>
+    <span><strong>版数</strong>全国自治体共通版 v1.1（共通基盤 v1.0.0）</span>
+    <span><strong>所要時間</strong>個人受講 20〜30分／演習込み 約45分</span>
+    <span><strong>ライセンス</strong>本文 CC BY 4.0 ／ コード MIT</span>
+  </div>
+</section>
+
+<!-- SLIDE 02: 01 導入（ブラウザ漏えいモック図解 × 3つの問い） -->
+<section class="slide" id="m02" data-title="01 明日、自部署で情報漏えいが起きたら？" data-layout="Statement" data-note="導入として、自部署の身近な業務（市民講座の申込サイト）を例に、管理職に求められる説明責任の3つの問いを投げかけます。">
+  <header class="slide-head">
+    <div class="slide-kicker">01｜導入・管理職の説明責任</div>
+    <h2 class="slide-title">明日、自部署で情報漏えいが起きたら？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-visual-split is-wide-left">
+      <div class="m-svg-box" style="background:#fff5f7; border-color:#f4c2cf; padding:16px;">
+        <svg viewBox="0 0 580 340" width="580" height="340" role="img">
+          <title>架空事例：市民講座の申込サイトで受講者名簿が誰でも閲覧可能な状態を示す画面イメージ</title>
+          <rect x="10" y="10" width="560" height="320" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+          <rect x="10" y="10" width="560" height="44" rx="14" fill="#1e293b"/>
+          <rect x="10" y="40" width="560" height="14" fill="#1e293b"/>
+          <circle cx="34" cy="32" r="6" fill="#fb7185"/>
+          <circle cx="54" cy="32" r="6" fill="#fbbf24"/>
+          <circle cx="74" cy="32" r="6" fill="#34d399"/>
+          <rect x="100" y="20" width="320" height="24" rx="6" fill="#334155"/>
+          <text x="114" y="36" fill="#e2e8f0" font-size="13" font-family="sans-serif">https://civic-course.example.jp/roster</text>
+          <rect class="anim-pulse" x="434" y="18" width="124" height="28" rx="14" fill="#e11d48"/>
+          <text x="496" y="37" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">公開状態：危険</text>
+          <text x="32" y="88" fill="#6b1d35" font-size="18" font-weight="bold" font-family="sans-serif">架空事例：市民講座 申込サイト（受講者名簿）</text>
+          <text x="32" y="112" fill="#475569" font-size="14" font-family="sans-serif">認証なしで誰でも閲覧・ダウンロードできる状態が発生</text>
+          <rect x="30" y="130" width="520" height="34" rx="6" fill="#f8f1f3"/>
+          <text x="46" y="152" fill="#6b1d35" font-size="14" font-weight="bold" font-family="sans-serif">氏名</text>
+          <text x="170" y="152" fill="#6b1d35" font-size="14" font-weight="bold" font-family="sans-serif">メールアドレス</text>
+          <text x="370" y="152" fill="#6b1d35" font-size="14" font-weight="bold" font-family="sans-serif">電話番号・住所</text>
+          <line x1="30" y1="202" x2="550" y2="202" stroke="#f1f5f9" stroke-width="1.5"/>
+          <text x="46" y="190" fill="#334155" font-size="14" font-family="sans-serif">見本 太郎</text>
+          <text x="170" y="190" fill="#334155" font-size="14" font-family="sans-serif">taro@example.jp</text>
+          <text x="370" y="190" fill="#be123c" font-size="14" font-weight="bold" font-family="sans-serif">090-XXXX-XXXX / ○○町…</text>
+          <line x1="30" y1="240" x2="550" y2="240" stroke="#f1f5f9" stroke-width="1.5"/>
+          <text x="46" y="228" fill="#334155" font-size="14" font-family="sans-serif">見本 花子</text>
+          <text x="170" y="228" fill="#334155" font-size="14" font-family="sans-serif">hanako@example.jp</text>
+          <text x="370" y="228" fill="#be123c" font-size="14" font-weight="bold" font-family="sans-serif">080-XXXX-XXXX / △△町…</text>
+          <rect x="30" y="258" width="520" height="52" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+          <text x="50" y="280" fill="#be123c" font-size="14.5" font-weight="bold" font-family="sans-serif">⚠ 開設した当時の担当者はすでに異動済み</text>
+          <text x="50" y="300" fill="#881337" font-size="13.5" font-family="sans-serif">管理職として、いま即座に説明できますか？</text>
+        </svg>
+      </div>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>何が起きた？</h3>
+            <p>公開されていた項目と人数を、誰に聞けば確認できますか。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>誰が管理している？</h3>
+            <p>開設した職員はすでに異動。今の担当者と委託先は分かりますか。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>何を根拠に説明する？</h3>
+            <p>公開範囲を最後に確認した日と、その記録はどこにありますか。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="callout-label">今日の視点</span>
+      <span>自部署のサイトやシステムを一つ思い浮かべ、答えられない問いを覚えておいてください。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">02 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 03: 02 AIの進化と対応時間（時間軸ギャップSVG図解） -->
+<section class="slide" id="m03" data-title="02 AIの進化で、対応の時間はどう変わる？" data-layout="Comparison" data-note="IPA『AIセキュリティ短信』2026年11月号 p.7・12月号 p.5 に基づき、脆弱性発見の迅速化と平時の連絡体制準備の重要性を伝えます。自動化の程度には不確実性があり、すべての攻撃が自動化されたとは言えません。">
+  <header class="slide-head">
+    <div class="slide-kicker">02｜導入・管理職の説明責任</div>
+    <h2 class="slide-title">AIの進化で、対応の時間はどう変わる？</h2>
+    <p class="slide-lead">高性能なAI（フロンティアAI）を使い、ソフトウェアの弱点を短期間で見つけた事例があります。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box" style="background:#ffffff; padding:14px 18px;">
+      <svg viewBox="0 0 1060 252" width="1060" height="252" role="img">
+        <title>攻撃側がAIで短期間に狙うスピードと、守る側が連絡先探索で遅れやすい時間ギャップを比較する図</title>
+        <!-- 時間軸ヘッダー -->
+        <line x1="176" y1="28" x2="1032" y2="28" stroke="#94a3b8" stroke-width="2"/>
+        <polygon points="1028,22 1042,28 1028,34" fill="#94a3b8"/>
+        <circle cx="176" cy="28" r="6" fill="#6b1d35"/>
+        <text x="176" y="15" fill="#6b1d35" font-size="13" font-weight="bold" font-family="sans-serif">弱点が判明（0h）</text>
+        <text x="955" y="15" fill="#64748b" font-size="13" font-weight="bold" font-family="sans-serif">経過時間 ▶</text>
+
+        <!-- 行1：攻撃する側 -->
+        <rect x="10" y="48" width="152" height="74" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+        <text x="24" y="72" fill="#be123c" font-size="12.5" font-weight="bold" font-family="sans-serif">01｜攻撃する側</text>
+        <text x="24" y="96" fill="#881337" font-size="16" font-weight="bold" font-family="sans-serif">AIで短期間探索</text>
+
+        <rect x="176" y="54" width="858" height="40" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+        <rect class="anim-bar" x="176" y="54" width="276" height="40" rx="8" fill="#e11d48" style="transform-origin:176px 74px;"/>
+        <text x="314" y="79" fill="#ffffff" font-size="14.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">短期間に多くの組織を狙うリスク</text>
+        <text x="468" y="79" fill="#be123c" font-size="14" font-weight="bold" font-family="sans-serif">← 調査の一部にAIが使われると猶予が縮まる</text>
+        <line x1="452" y1="94" x2="452" y2="196" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 5"/>
+
+        <!-- 行2：守る側 -->
+        <rect x="10" y="138" width="152" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="24" y="164" fill="#6b1d35" font-size="12.5" font-weight="bold" font-family="sans-serif">02｜守る側</text>
+        <text x="24" y="188" fill="#1e293b" font-size="16" font-weight="bold" font-family="sans-serif">段階的な対応</text>
+        <text x="24" y="212" fill="#475569" font-size="12.5" font-family="sans-serif">調査・優先・更新確認</text>
+
+        <rect class="anim-bar" x="176" y="146" width="214" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4" style="transform-origin:176px 168px;"/>
+        <text x="283" y="166" fill="#b45309" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">連絡先・担当を探すロス</text>
+        <text x="283" y="183" fill="#92400e" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">▼ 平時の準備で短縮可能！</text>
+
+        <rect class="anim-bar delay-1" x="398" y="146" width="194" height="44" rx="8" fill="#475569" style="transform-origin:398px 168px;"/>
+        <text x="495" y="173" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">① 影響を調査</text>
+
+        <rect class="anim-bar delay-1" x="600" y="146" width="204" height="44" rx="8" fill="#334155" style="transform-origin:600px 168px;"/>
+        <text x="702" y="173" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">② 優先順位を決定</text>
+
+        <rect class="anim-bar delay-1" x="812" y="146" width="222" height="44" rx="8" fill="#1e293b" style="transform-origin:812px 168px;"/>
+        <text x="923" y="173" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">③ 修正・更新後の確認</text>
+
+        <text x="176" y="218" fill="#475569" font-size="13.5" font-family="sans-serif">弱点が見つかったら、担当者が影響を調べ、修正の優先順位を決めます。更新後の確認も必要です。</text>
+      </svg>
+    </div>
+    <div class="m-action-band" data-step="3">
+      <span class="num">03｜管理職の備え</span>
+      <p>緊急連絡を受ける人と代理の人を決め、二人とも保守窓口の連絡先をすぐに開けるか確認します。</p>
+    </div>
+    <div class="callout">
+      <span class="callout-label">ポイント</span>
+      <span>連絡先を探す時間は、平時の準備で短くできます。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：IPA「AIセキュリティ短信」2026年11月号 p.7 ／ 同年12月号 p.5</span>
+    <span class="slide-num">03 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 04: 03 PHPの脆弱性（対象システム図解＋3ステップ帯） -->
+<section class="slide" id="m04" data-title="03 PHPの脆弱性、自部署のシステムは大丈夫？" data-layout="Process" data-note="IPAの注意喚起（CVE-2024-4577、2024年7月公開）を例に、照会を受けてから対象洗い出し・根拠記録までの確認手順を共有します。対象はPHP全般ではなく特定条件（Windows上のApache＋PHP-CGI等）のため、保守事業者と正確に確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">03｜導入・管理職の説明責任</div>
+    <h2 class="slide-title">PHPの脆弱性、自部署のシステムは大丈夫？</h2>
+    <p class="slide-lead">2024年、IPAは一部の環境でPHPの脆弱性を悪用した攻撃による被害を確認しました。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box">
+      <svg viewBox="0 0 1060 156" width="1060" height="156" role="img">
+          <title>公式サイトだけでなく市民講座申込や相談予約、保育所申請も台帳で確認し保守事業者へ照会して記録する流れ</title>
+        <rect x="8" y="18" width="210" height="120" rx="12" fill="#ffffff" stroke="#6b1d35" stroke-width="2"/>
+        <text x="113" y="48" fill="#6b1d35" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">STEP 01 照会を受信</text>
+        <text x="113" y="76" fill="#1e293b" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">バージョン・動作環境</text>
+        <text x="113" y="100" fill="#475569" font-size="13.5" text-anchor="middle" font-family="sans-serif">PHP有無だけでは</text>
+        <text x="113" y="118" fill="#475569" font-size="13.5" text-anchor="middle" font-family="sans-serif">判断できない</text>
+
+        <path class="anim-flow" d="M226 78 L278 78" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="274,71 288,78 274,85" fill="#9f2854"/>
+
+        <rect x="294" y="10" width="446" height="136" rx="12" fill="#f8f1f3" stroke="#9f2854" stroke-width="2"/>
+        <text x="517" y="36" fill="#6b1d35" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">STEP 02 台帳で対象を洗い出し → 保守事業者へ照会</text>
+        <rect x="314" y="48" width="94" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="361" y="75" fill="#334155" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">公式サイト</text>
+        <rect x="418" y="48" width="98" height="44" rx="8" fill="#ffffff" stroke="#9f2854" stroke-width="1.5"/>
+        <text x="467" y="75" fill="#6b1d35" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">市民講座申込</text>
+        <rect x="526" y="48" width="98" height="44" rx="8" fill="#ffffff" stroke="#9f2854" stroke-width="1.5"/>
+        <text x="575" y="75" fill="#6b1d35" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">市民相談予約</text>
+        <rect x="634" y="48" width="94" height="44" rx="8" fill="#ffffff" stroke="#9f2854" stroke-width="1.5"/>
+        <text x="681" y="75" fill="#6b1d35" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">保育所申請</text>
+        <text x="517" y="122" fill="#881337" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">※ 公式サイト以外の業務システムも見落とさない</text>
+
+        <path class="anim-flow" d="M748 78 L800 78" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="796,71 810,78 796,85" fill="#9f2854"/>
+
+        <rect x="816" y="18" width="236" height="120" rx="12" fill="#6b1d35"/>
+        <text x="934" y="48" fill="#fbcfe8" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">STEP 03 根拠を記録</text>
+        <rect x="832" y="62" width="62" height="28" rx="6" fill="#e11d48"/>
+        <text x="863" y="81" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">対象</text>
+        <rect x="903" y="62" width="62" height="28" rx="6" fill="#475569"/>
+        <text x="934" y="81" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">対象外</text>
+        <rect x="974" y="62" width="62" height="28" rx="6" fill="#d97706"/>
+        <text x="1005" y="81" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">確認中</text>
+        <text x="934" y="118" fill="#ffffff" font-size="13" text-anchor="middle" font-family="sans-serif">不明を「該当なし」にしない</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>照会を受ける</h3></div>
+        <p>PHPの使用有無だけでは判断できません。バージョンや動作環境が影響を受ける条件に当てはまるか確認します。</p>
+      </article>
+      <article class="m-strip-card" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>対象を洗い出す</h3></div>
+        <p>公式サイトのほか、市民講座の申込み、市民相談の予約、保育所の入所申請に使うシステムも台帳で確認し、保守事業者に照会します。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>根拠を残す</h3></div>
+        <p>対象なら対策と完了予定日を、対象外なら理由を記録します。判断できない場合は「該当なし」とせず「確認中」とします。</p>
+      </article>
+    </div>
+    <div class="callout">
+      <span class="callout-label">継続確認</span>
+      <span>脆弱性はPHP以外でも見つかります。新たな情報が出るたびに、自部署への影響を確認しましょう。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：IPA PHPの脆弱性（CVE-2024-4577）を狙う攻撃について</span>
+    <span class="slide-num">04 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 05: 04 地方自治法改正タイムライン（年表SVG＋濃淡3段階） -->
+<section class="slide" id="m05" data-title="04 地方自治法の改正で、何が求められる？" data-layout="Process" data-note="地方自治法第244条の5第2項（令和6年9月26日施行）、第244条の6（令和8年4月1日施行）、地方自治法施行規則第16条の3（令和9年7月1日施行予定・令和8年総務省令第80号）の施行時期を分けて整理します。既存システム・委託の第5号/第7号経過措置は他の6項目まで免除するものではありません。">
+  <header class="slide-head">
+    <div class="slide-kicker">04｜導入・管理職の説明責任</div>
+    <h2 class="slide-title">地方自治法の改正で、何が求められる？</h2>
+    <p class="slide-lead">すでに施行された法律上の義務と、令和9年7月1日に施行予定の規則改正を分けて確認します。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box" style="padding:10px 18px; background:#ffffff;">
+      <svg viewBox="0 0 1060 66" width="1060" height="66" aria-hidden="true">
+        <line x1="177" y1="33" x2="883" y2="33" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+        <line class="anim-bar" x1="177" y1="33" x2="883" y2="33" stroke="#9f2854" stroke-width="5" stroke-linecap="round" style="transform-origin:177px 33px;"/>
+        <circle cx="177" cy="33" r="14" fill="#475569"/>
+        <text x="177" y="38" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">1</text>
+        <text x="177" y="61" fill="#475569" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">施行済（2024.9）</text>
+
+        <circle cx="530" cy="33" r="14" fill="#9f2854"/>
+        <text x="530" y="38" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">2</text>
+        <text x="530" y="61" fill="#9f2854" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">施行済（2026.4）</text>
+
+        <circle class="anim-pulse" cx="883" cy="33" r="20" fill="#f4c2cf"/>
+        <circle cx="883" cy="33" r="14" fill="#6b1d35"/>
+        <text x="883" y="38" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">3</text>
+        <text x="883" y="61" fill="#6b1d35" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">次の節目（2027.7予定）</text>
+      </svg>
+    </div>
+    <div class="m-law-timeline">
+      <article class="m-law-card" data-step="1">
+        <span class="m-law-date">令和6年9月施行</span>
+        <h3>情報システムの適正利用</h3>
+        <p>普通地方公共団体は、情報システムの適正な利用のため、サイバーセキュリティの確保や個人情報保護に必要な措置を講じます。</p>
+      </article>
+      <article class="m-law-card is-mid" data-step="2">
+        <span class="m-law-date">令和8年4月施行</span>
+        <h3>方針の策定・公表</h3>
+        <p>議会、長その他の執行機関はそれぞれ方針を定め、必要な措置を講じます。方針の策定・変更後は遅滞なく公表します。</p>
+      </article>
+      <article class="m-law-card is-hero" data-step="3">
+        <span class="m-law-date">令和9年7月施行予定</span>
+        <h3>改正規則の8項目と経過措置</h3>
+        <p>改正規則は対策を8項目に具体化します。既存のシステム等や実施中の委託には、技術的対策と委託等の一部に経過措置があります。</p>
+      </article>
+    </div>
+    <div class="callout">
+      <span class="callout-label">確認アクション</span>
+      <span>自部署の台帳を開き、どのシステムや委託に経過措置が適用されるか、情報システム担当と確認します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：地方自治法 第244条の5第2項・第244条の6 ／ 地方自治法施行規則 第16条の3（令和8年総務省令第80号による改正）</span>
+    <span class="slide-num">05 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 06: 05 本日のポイント（3役割トライアングル循環図SVG） -->
+<section class="slide" id="m06" data-title="05 管理職が担う3つの役割" data-layout="Split" data-note="本研修の全体像となる管理職の3つの役割（把握する／指示し、確認する／報告しやすくする）を提示します。以降のスライドはこの3章立てで進みます。">
+  <header class="slide-head">
+    <div class="slide-kicker">05｜本日のポイント</div>
+    <h2 class="slide-title">管理職が担う3つの役割</h2>
+    <p class="slide-lead">市民講座の申込サイトを例に、日頃の管理と事故発生時の対応を考えます。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-visual-split is-narrow-left">
+      <aside class="m-dark-hub">
+        <span class="hub-kicker">MANAGEMENT CYCLE</span>
+        <svg viewBox="0 0 380 310" width="380" height="310" role="img">
+          <title>把握する・指示し確認する・報告しやすくするの3役割が住民の情報を守る循環図</title>
+          <circle cx="190" cy="168" r="102" fill="none" stroke="#f9a8d4" stroke-opacity="0.35" stroke-width="3" class="anim-flow"/>
+          <circle cx="190" cy="168" r="48" fill="rgba(255,255,255,0.14)" stroke="#f9a8d4" stroke-width="2"/>
+          <text x="190" y="164" fill="#ffffff" font-size="15" font-weight="bold" text-anchor="middle" font-family="sans-serif">住民の</text>
+          <text x="190" y="185" fill="#fbcfe8" font-size="15" font-weight="bold" text-anchor="middle" font-family="sans-serif">情報を守る</text>
+
+          <rect x="115" y="18" width="150" height="52" rx="26" fill="#ffffff"/>
+          <text x="190" y="42" fill="#9f2854" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 01</text>
+          <text x="190" y="60" fill="#4a1226" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">把握する</text>
+
+          <rect x="218" y="230" width="150" height="52" rx="26" fill="#ffffff"/>
+          <text x="293" y="254" fill="#9f2854" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 02</text>
+          <text x="293" y="272" fill="#4a1226" font-size="15.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">指示し、確認する</text>
+
+          <rect x="12" y="230" width="156" height="52" rx="26" fill="#ffffff"/>
+          <text x="90" y="254" fill="#9f2854" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 03</text>
+          <text x="90" y="272" fill="#4a1226" font-size="15.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">報告しやすくする</text>
+        </svg>
+      </aside>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>把握する</h3>
+            <p>どのサービスで、誰の情報を、何のために扱っているのかを説明できるようにします。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>指示し、確認する</h3>
+            <p>誰がいつまでに作業するかを決め、完了を何で確認するかまで伝えます。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>報告しやすくする</h3>
+            <p>疑いの段階で相談できる窓口を共有し、報告を受けたら一緒に初動に当たります。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">06 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 07: 06 台帳と棚卸し（氷山・死角SVG × 3ステップ） -->
+<section class="slide" id="m07" data-title="06 台帳を開けば、使っているものが分かりますか？" data-layout="Split" data-note="契約書ベースでは無料サービスやフォームが見落とされがちです。業務起点で洗い出し、台帳と照合して更新を続ける流れを確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">06｜日常の管理・自部署の状況を把握する</div>
+    <h2 class="slide-title">台帳を開けば、使っているものが分かりますか？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-scenario">
+      <span class="m-scenario-tag">声かけ例</span>
+      <p>「今年度、住民からの申請や予約を何で受け付けましたか」と担当者に聞いてみます。</p>
+    </div>
+    <div class="m-visual-split is-narrow-left">
+      <div class="m-svg-box" style="padding:12px; background:#ffffff;">
+        <svg viewBox="0 0 440 276" width="440" height="276" role="img">
+          <title>契約書で見えるシステムは一部であり、無料フォームや一時利用は水面下の死角になりやすいことを示す氷山図</title>
+          <rect x="0" y="0" width="440" height="112" rx="10" fill="#f8fafc"/>
+          <rect x="0" y="112" width="440" height="164" rx="10" fill="#fdf2f5"/>
+          <line x1="0" y1="112" x2="440" y2="112" stroke="#9f2854" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <polygon points="220,26 308,112 132,112" fill="#334155"/>
+          <polygon points="132,112 308,112 362,256 78,256" fill="#9f2854" fill-opacity="0.18" stroke="#9f2854" stroke-width="2"/>
+          <text x="16" y="26" fill="#334155" font-size="13.5" font-weight="bold" font-family="sans-serif">見える範囲（契約書あり）</text>
+          <text x="220" y="94" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">基幹・有料システム</text>
+          <text x="16" y="138" fill="#be123c" font-size="13.5" font-weight="bold" font-family="sans-serif">見落としやすい死角</text>
+          <rect x="136" y="152" width="168" height="34" rx="6" fill="#ffffff" stroke="#be123c" stroke-width="1.5"/>
+          <text x="220" y="174" fill="#881337" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">無料アンケート・フォーム</text>
+          <rect x="120" y="198" width="200" height="34" rx="6" fill="#ffffff" stroke="#be123c" stroke-width="1.5"/>
+          <text x="220" y="220" fill="#881337" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">市民相談予約・一時保育受付</text>
+        </svg>
+      </div>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>業務から探す</h3>
+            <p>市民相談の予約や一時保育の利用申込みなど、業務ごとに受付用のフォームや管理システムを挙げます。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>台帳と照らす</h3>
+            <p>担当者と一緒に、サービス名、保有情報、管理者、保守窓口を確認。記載漏れを補います。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>更新を続ける</h3>
+            <p>変更時は部署内で共有して台帳を更新し、自団体の手順に沿って情報システム担当に連絡します。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">見落とし注意</span>
+      <span>契約書だけを見ていると、無料のサービスを見落とすことがあります。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">07 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 08: 07 シャドーIT（対話吹き出し＋3関門ゲート図SVG） -->
+<section class="slide" id="m08" data-title="07 「無料フォームを使っていいですか？」（シャドーIT）" data-layout="Process" data-note="無料フォームや生成AIなどのシャドーITは、頭ごなしに禁止するより『相談してくれてありがとう』と受け止め、庁内の承認済み手段や利用条件を一緒に確認することが重要です。">
+  <header class="slide-head">
+    <div class="slide-kicker">07｜日常の管理・自部署の状況を把握する</div>
+    <h2 class="slide-title">「市民講座の申し込みの受付に無料フォームを使っていいですか？」</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-dialog-pair">
+      <div class="m-dialog-card is-ask">
+        <span class="who">SHADOW IT（組織が把握していないサービスの業務利用）</span>
+        <p>無料サービスや生成AIも、住民情報を扱う前に必ず確認が必要です。</p>
+      </div>
+      <div class="m-dialog-arrow" aria-hidden="true">→</div>
+      <div class="m-dialog-card is-reply">
+        <span class="who">管理職の返し方（まず受け止める）</span>
+        <p>「相談してくれてありがとう。使える方法を一緒に確認しよう」</p>
+      </div>
+    </div>
+    <div class="m-svg-box" style="background:#ffffff; padding:12px 16px;">
+      <svg viewBox="0 0 1060 220" width="1060" height="220" role="img">
+        <title>無料フォームや生成AIの相談を受けたら、目的確認・導入前相談・利用条件確認の3関門を通して判断する流れ</title>
+        <!-- GATE 1 -->
+        <rect x="12" y="14" width="314" height="192" rx="14" fill="#f8fafc" stroke="#6b1d35" stroke-width="2"/>
+        <rect x="12" y="14" width="314" height="44" rx="14" fill="#6b1d35"/>
+        <rect x="12" y="44" width="314" height="14" fill="#6b1d35"/>
+        <text x="169" y="42" fill="#ffffff" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">GATE 01｜まず目的を聞く</text>
+        <text x="32" y="88" fill="#1e293b" font-size="15.5" font-weight="bold" font-family="sans-serif">・何を集めますか？</text>
+        <text x="32" y="118" fill="#1e293b" font-size="15.5" font-weight="bold" font-family="sans-serif">・氏名や連絡先は必要ですか？</text>
+        <rect x="28" y="138" width="282" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="169" y="160" fill="#6b1d35" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">すでに利用できる庁内の仕組みは</text>
+        <text x="169" y="179" fill="#6b1d35" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">ありませんか？</text>
+
+        <path class="anim-flow" d="M332 110 L364 110" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="360,103 374,110 360,117" fill="#9f2854"/>
+
+        <!-- GATE 2 -->
+        <rect x="374" y="14" width="312" height="192" rx="14" fill="#fff5f7" stroke="#9f2854" stroke-width="2"/>
+        <rect x="374" y="14" width="312" height="44" rx="14" fill="#9f2854"/>
+        <rect x="374" y="44" width="312" height="14" fill="#9f2854"/>
+        <text x="530" y="42" fill="#ffffff" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">GATE 02｜導入前に相談する</text>
+        <rect x="392" y="74" width="276" height="54" rx="8" fill="#ffffff" stroke="#f4c2cf" stroke-width="1.5"/>
+        <text x="408" y="97" fill="#be123c" font-size="13.5" font-weight="bold" font-family="sans-serif">無料サービスの場合</text>
+        <text x="408" y="118" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">登録・試用の前に情シスへ相談</text>
+        <rect x="392" y="138" width="276" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="408" y="161" fill="#475569" font-size="13.5" font-weight="bold" font-family="sans-serif">有料サービスの場合</text>
+        <text x="408" y="182" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">予算要求や仕様書作成の前に相談</text>
+
+        <path class="anim-flow" d="M692 110 L724 110" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="720,103 734,110 720,117" fill="#9f2854"/>
+
+        <!-- GATE 3 -->
+        <rect x="734" y="14" width="314" height="192" rx="14" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+        <rect x="734" y="14" width="314" height="44" rx="14" fill="#1e293b"/>
+        <rect x="734" y="44" width="314" height="14" fill="#1e293b"/>
+        <text x="891" y="42" fill="#ffffff" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">GATE 03｜利用条件を確かめる</text>
+        <text x="754" y="88" fill="#1e293b" font-size="15.5" font-weight="bold" font-family="sans-serif">・データの保存先</text>
+        <text x="754" y="116" fill="#1e293b" font-size="15.5" font-weight="bold" font-family="sans-serif">・閲覧できる人／削除方法</text>
+        <rect x="750" y="136" width="282" height="54" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+        <text x="891" y="159" fill="#be123c" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">⚠ 生成AIにも、許可のない</text>
+        <text x="891" y="179" fill="#be123c" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">住民情報を入力させない</text>
+      </svg>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">08 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 09: 08 影響調査の連絡が来たら（進行管理ダッシュボードSVG × 3管理ポイント） -->
+<section class="slide" id="m09" data-title="08 「影響を調査してください」と連絡が来たら" data-layout="Split" data-note="全庁から脆弱性影響調査の依頼が来たときの、具体的な時刻指定・中間確認・完了確認の進め方を示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">08｜日常の管理・自部署の状況を把握する</div>
+    <h2 class="slide-title">「影響を調査してください」と連絡が来たら</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-scenario">
+      <span class="m-scenario-tag">指示の例</span>
+      <p>「今日の15時に、未回答のものも含めて状況を教えてください」</p>
+    </div>
+    <div class="m-visual-split is-wide-left">
+      <div class="m-svg-box" style="background:#ffffff; padding:12px;">
+        <svg viewBox="0 0 580 286" width="580" height="286" role="img">
+          <title>15時時点の進行管理表イメージ：対象・対象外・確認中・完了済に仕分け、未回答は理由と次の報告時刻を共有する</title>
+          <rect x="8" y="8" width="564" height="270" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="8" y="8" width="564" height="44" rx="12" fill="#6b1d35"/>
+          <rect x="8" y="38" width="564" height="14" fill="#6b1d35"/>
+          <text x="26" y="36" fill="#ffffff" font-size="15.5" font-weight="bold" font-family="sans-serif">進行管理ボード例（15:00 中間確認）</text>
+          <rect x="442" y="17" width="114" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+          <text x="499" y="35" fill="#fbcfe8" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">未回答も含め一覧化</text>
+
+          <!-- 行1 -->
+          <rect x="24" y="66" width="532" height="44" rx="8" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
+          <text x="40" y="93" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">公式サイト</text>
+          <rect x="176" y="75" width="76" height="26" rx="13" fill="#e11d48"/>
+          <text x="214" y="93" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">対象</text>
+          <text x="270" y="93" fill="#881337" font-size="13.5" font-weight="bold" font-family="sans-serif">修正依頼済／完了予定日を管理</text>
+
+          <!-- 行2 -->
+          <rect x="24" y="118" width="532" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="40" y="145" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">市民講座申込</text>
+          <rect x="176" y="127" width="76" height="26" rx="13" fill="#475569"/>
+          <text x="214" y="145" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">対象外</text>
+          <text x="270" y="145" fill="#475569" font-size="13.5" font-family="sans-serif">保守回答あり／対象外理由を記録</text>
+
+          <!-- 行3 -->
+          <rect x="24" y="170" width="532" height="44" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+          <text x="40" y="197" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">市民相談予約</text>
+          <rect class="anim-pulse" x="176" y="179" width="76" height="26" rx="13" fill="#d97706"/>
+          <text x="214" y="197" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">確認中</text>
+          <text x="270" y="197" fill="#92400e" font-size="13.5" font-weight="bold" font-family="sans-serif">遅れる理由＋次の報告時刻 17:00</text>
+
+          <!-- 行4 -->
+          <rect x="24" y="222" width="532" height="44" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="40" y="249" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">保育所入所申請</text>
+          <rect x="176" y="231" width="76" height="26" rx="13" fill="#15803d"/>
+          <text x="214" y="249" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">完了済</text>
+          <text x="270" y="249" fill="#15803d" font-size="13.5" font-weight="bold" font-family="sans-serif">依頼日とは別に作業報告を確認済</text>
+        </svg>
+      </div>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>担当を決める</h3>
+            <p>台帳にある各サービスについて、委託先への照会担当と取りまとめ担当を決めます。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>途中で確認する</h3>
+            <p>対象、対象外、確認中に分けます。回答が遅れるときは理由と次の報告時刻を共有します。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>完了を確認する</h3>
+            <p>更新を依頼した日と完了日は別です。作業報告を確認し、未対応分は次の確認日を決めます。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="callout is-danger">
+      <span class="callout-label">緊急時の優先</span>
+      <span>緊急時は指定された期限・連絡手順を優先し、危険が判明したらすぐに共有します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">09 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 10: 09 個人情報の最小化（申込書モックSVG × 3段階ライフサイクル） -->
+<section class="slide" id="m10" data-title="09 その個人情報、何に使いますか？" data-layout="Split" data-note="個人情報保護法第61条（保有の制限）および安全管理措置（個人情報保護委員会事務対応ガイド 4-1・4-8-5）に基づき、収集前・利用中・終了後の3段階で管理を確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">09｜日常の管理・自部署の状況を把握する</div>
+    <h2 class="slide-title">その個人情報、何に使いますか？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-visual-split is-narrow-left">
+      <div class="m-svg-box" style="background:#ffffff; padding:14px;">
+        <svg viewBox="0 0 430 336" width="430" height="336" role="img">
+          <title>市民講座申込書でメール案内に不要な住所と生年月日欄を削る見直しイメージ</title>
+          <rect x="14" y="10" width="402" height="316" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="14" y="10" width="402" height="52" rx="12" fill="#6b1d35"/>
+          <rect x="14" y="48" width="402" height="14" fill="#6b1d35"/>
+          <text x="34" y="43" fill="#ffffff" font-size="16" font-weight="bold" font-family="sans-serif">架空事例：市民講座 申込書（メール案内）</text>
+
+          <rect x="34" y="82" width="362" height="46" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+          <text x="52" y="110" fill="#1e293b" font-size="16" font-weight="bold" font-family="sans-serif">氏名</text>
+          <rect x="304" y="92" width="76" height="26" rx="13" fill="#dcfce7"/>
+          <text x="342" y="110" fill="#15803d" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">✓ 必要</text>
+
+          <rect x="34" y="140" width="362" height="46" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+          <text x="52" y="168" fill="#1e293b" font-size="16" font-weight="bold" font-family="sans-serif">メールアドレス</text>
+          <rect x="304" y="150" width="76" height="26" rx="13" fill="#dcfce7"/>
+          <text x="342" y="168" fill="#15803d" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">✓ 必要</text>
+
+          <rect x="34" y="198" width="362" height="46" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+          <text x="52" y="226" fill="#94a3b8" font-size="16" font-weight="bold" font-family="sans-serif">住所</text>
+          <line class="anim-bar" x1="46" y1="221" x2="120" y2="221" stroke="#e11d48" stroke-width="3" style="transform-origin:46px 221px;"/>
+          <rect x="260" y="208" width="120" height="26" rx="13" fill="#e11d48"/>
+          <text x="320" y="226" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">× 郵送なし不要</text>
+
+          <rect x="34" y="256" width="362" height="46" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+          <text x="52" y="284" fill="#94a3b8" font-size="16" font-weight="bold" font-family="sans-serif">生年月日</text>
+          <line class="anim-bar delay-1" x1="46" y1="279" x2="145" y2="279" stroke="#e11d48" stroke-width="3" style="transform-origin:46px 279px;"/>
+          <rect x="260" y="266" width="120" height="26" rx="13" fill="#e11d48"/>
+          <text x="320" y="284" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">× 年代で代替</text>
+        </svg>
+      </div>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>集める前</h3>
+            <p>「どの事務に、何のために使いますか」と聞きます。年代で足りるなら、生年月日まで集める必要はありません。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>使っている間</h3>
+            <p>名簿を見る必要がある人を決めます。共有先やダウンロードした作業用ファイルも確認します。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>事業の終了後</h3>
+            <p>文書管理規程で保存義務や移管の要否を確認します。不要になった作業用の写しも、所定の手順で復元できないように消去します。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="callout-label">確認習慣</span>
+      <span>前年の様式をコピーする前に、一つずつ収集の理由を確認します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：個人情報保護委員会 個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）</span>
+    <span class="slide-num">10 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 11: 10 委託先の管理（自治体⇄委託先⇄再委託先の関係図SVG） -->
+<section class="slide" id="m11" data-title="10 委託先の作業を、どう確かめますか？" data-layout="Process" data-note="委託先管理は契約前・契約期間中・切替終了時の3フェーズで押さえます。再委託先を含む点検結果の照合と、終了時の権限解除・データ消去確認がポイントです。">
+  <header class="slide-head">
+    <div class="slide-kicker">10｜日常の管理・自部署の状況を把握する</div>
+    <h2 class="slide-title">委託先の作業を、どう確かめますか？</h2>
+    <p class="slide-lead">運用を委託した市民相談の予約システムで事故が発生。担当課は、事業者の誰に何を依頼できるでしょうか。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box">
+      <svg viewBox="0 0 1060 144" width="1060" height="144" role="img">
+          <title>自治体・委託先・再委託先の3者間で仕様書条件・点検結果・夜間緊急連絡・終了時消去を管理する構造図</title>
+        <rect x="20" y="22" width="230" height="100" rx="12" fill="#6b1d35"/>
+        <text x="135" y="62" fill="#fbcfe8" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">発注者（管理責任）</text>
+        <text x="135" y="90" fill="#ffffff" font-size="20" font-weight="bold" text-anchor="middle" font-family="sans-serif">自治体（担当課）</text>
+
+        <path class="anim-flow" d="M258 54 L402 54" stroke="#6b1d35" stroke-width="3" fill="none"/>
+        <polygon points="398,47 412,54 398,61" fill="#6b1d35"/>
+        <text x="335" y="42" fill="#6b1d35" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">仕様書・点検照合</text>
+
+        <path d="M412 94 L268 94" stroke="#0f766e" stroke-width="3" fill="none"/>
+        <polygon points="272,87 258,94 272,101" fill="#0f766e"/>
+        <text x="335" y="116" fill="#0f766e" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">点検報告・事故連絡</text>
+
+        <rect x="418" y="22" width="224" height="100" rx="12" fill="#ffffff" stroke="#6b1d35" stroke-width="2.5"/>
+        <text x="530" y="62" fill="#9f2854" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">直接契約</text>
+        <text x="530" y="90" fill="#1e293b" font-size="20" font-weight="bold" text-anchor="middle" font-family="sans-serif">委託先事業者</text>
+
+        <path class="anim-flow" d="M650 54 L794 54" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="790,47 804,54 790,61" fill="#9f2854"/>
+        <text x="727" y="42" fill="#9f2854" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">再委託条件・監督</text>
+
+        <path d="M804 94 L660 94" stroke="#d97706" stroke-width="3" fill="none"/>
+        <polygon points="664,87 650,94 664,101" fill="#d97706"/>
+        <text x="727" y="116" fill="#b45309" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">再委託先の点検結果</text>
+
+        <rect x="810" y="22" width="230" height="100" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="925" y="62" fill="#b45309" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">見落とし注意</text>
+        <text x="925" y="90" fill="#1e293b" font-size="20" font-weight="bold" text-anchor="middle" font-family="sans-serif">再委託先</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>契約する前</h3></div>
+        <p>扱う情報、再委託の条件、事故時の連絡先と報告期限、点検方法を仕様書や契約書で確認します。</p>
+      </article>
+      <article class="m-strip-card" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>契約期間中</h3></div>
+        <p>委託先から再委託先を含む点検結果を受け取り、契約と照合します。不備があれば期限を決め、改善結果を確認します。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>切替・終了時</h3></div>
+        <p>旧事業者の権限を解除し、利用者一覧で確認します。データの返却・消去は契約に沿って報告を受け、記録を残します。</p>
+      </article>
+    </div>
+    <div class="callout">
+      <span class="callout-label">次の定例会で</span>
+      <span>「夜間に事故が判明したら、誰から誰へ連絡しますか」と尋ねてみましょう。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：個人情報保護委員会 個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）</span>
+    <span class="slide-num">11 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 12: 11 異動・退職時の権限解除（アカウント引継ぎビフォーアフター図SVG） -->
+<section class="slide" id="m12" data-title="11 異動した職員が今も受講者名簿を開けませんか？" data-layout="Process" data-note="人事異動時に後任への権限付与だけで終わり、前任者の権限が残り続けるケースが多く見られます。特に人事システム非連動の外部サービスを忘れずに点検します。">
+  <header class="slide-head">
+    <div class="slide-kicker">11｜事故を防ぐ・指示と確認</div>
+    <h2 class="slide-title">異動した職員が今も受講者名簿を開けませんか？</h2>
+    <p class="slide-lead">異動者の後任に権限を付けたところで、引継ぎを終えていませんか。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box">
+      <svg viewBox="0 0 1060 154" width="1060" height="154" role="img">
+          <title>異動前は一覧洗い出し、異動時は旧担当の権限解除と後任への最小付与、変更後は別人が名簿照合する流れ</title>
+        <rect x="14" y="16" width="300" height="122" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="34" y="44" fill="#6b1d35" font-size="14" font-weight="bold" font-family="sans-serif">01 異動前：洗い出し</text>
+        <rect x="34" y="58" width="260" height="30" rx="6" fill="#f1f5f9"/>
+        <text x="48" y="78" fill="#334155" font-size="13.5" font-weight="bold" font-family="sans-serif">職員・委託先の利用者一覧</text>
+        <rect x="34" y="96" width="260" height="30" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+        <text x="48" y="116" fill="#92400e" font-size="13.5" font-weight="bold" font-family="sans-serif">+ 外部サービス・共有フォルダ</text>
+
+        <path class="anim-flow" d="M322 77 L366 77" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="362,70 376,77 362,84" fill="#9f2854"/>
+
+        <rect x="382" y="16" width="316" height="122" rx="12" fill="#fff5f7" stroke="#9f2854" stroke-width="2"/>
+        <text x="402" y="44" fill="#6b1d35" font-size="14" font-weight="bold" font-family="sans-serif">02 異動・退職時：入替</text>
+        <rect x="402" y="58" width="276" height="30" rx="6" fill="#ffe4e6"/>
+        <text x="416" y="78" fill="#be123c" font-size="13.5" font-weight="bold" font-family="sans-serif">前任者：不要な権限を解除 ✕</text>
+        <rect x="402" y="96" width="276" height="30" rx="6" fill="#dcfce7"/>
+        <text x="416" y="116" fill="#15803d" font-size="13.5" font-weight="bold" font-family="sans-serif">後任者：必要範囲だけ付与 ✓</text>
+
+        <path class="anim-flow" d="M706 77 L750 77" stroke="#0f766e" stroke-width="3" fill="none"/>
+        <polygon points="746,70 760,77 746,84" fill="#0f766e"/>
+
+        <rect x="766" y="16" width="280" height="122" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="786" y="44" fill="#15803d" font-size="14" font-weight="bold" font-family="sans-serif">03 変更後：ダブルチェック</text>
+        <text x="786" y="78" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">管理画面一覧 ＝ 新担当者名簿</text>
+        <text x="786" y="106" fill="#15803d" font-size="13.5" font-weight="bold" font-family="sans-serif">✓ 依頼者と別の人が結果を確認</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>異動前</h3></div>
+        <p>職員と委託先の利用者一覧を出し、外部サービスや共有フォルダの権限も洗い出します。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>異動・退職時</h3></div>
+        <p>業務を離れる時点に合わせて、不要な権限を解除します。後任には業務に必要な範囲だけ付与します。</p>
+      </article>
+      <article class="m-strip-card" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>変更後</h3></div>
+        <p>管理画面の一覧と新しい担当者名簿を照合します。作業を依頼した人とは別の人が結果を確認します。</p>
+      </article>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">点検ポイント</span>
+      <span>人事システムと連動していないサービスを、点検の対象に含めましょう。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">12 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 13: 12 管理者ID（権限境界シールドSVG × 3点検軸） -->
+<section class="slide" id="m13" data-title="12 管理者IDを使えるのは誰ですか？" data-layout="Split" data-note="管理者IDは影響範囲が極めて大きいため、人数と目的の精査・多要素認証（MFA）・操作ログの確認と日常用IDとの使い分けを徹底します。">
+  <header class="slide-head">
+    <div class="slide-kicker">12｜事故を防ぐ・指示と確認</div>
+    <h2 class="slide-title">管理者IDを使えるのは誰ですか？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-visual-split is-narrow-left">
+      <div class="m-svg-box" style="background:#ffffff; padding:14px;">
+        <svg viewBox="0 0 430 336" width="430" height="336" role="img">
+          <title>管理者IDは日常業務IDと分離し、多要素認証と操作ログで厳格に保護する概念図</title>
+          <rect x="16" y="14" width="398" height="170" rx="14" fill="#6b1d35"/>
+          <text x="38" y="44" fill="#fbcfe8" font-size="13" font-weight="bold" font-family="sans-serif">ADMIN PRIVILEGE（特権領域）</text>
+          <text x="38" y="76" fill="#ffffff" font-size="22" font-weight="bold" font-family="sans-serif">管理者ID</text>
+          <text x="38" y="102" fill="#f8d7e3" font-size="14" font-family="sans-serif">利用者の追加・公開範囲の変更など</text>
+          <text x="38" y="122" fill="#f8d7e3" font-size="14" font-family="sans-serif">影響の大きい操作が可能</text>
+          <rect x="38" y="138" width="166" height="30" rx="6" fill="rgba(255,255,255,0.16)" stroke="#f9a8d4" stroke-width="1"/>
+          <text x="121" y="158" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">✓ 多要素認証（MFA）</text>
+          <rect x="218" y="138" width="174" height="30" rx="6" fill="rgba(255,255,255,0.16)" stroke="#f9a8d4" stroke-width="1"/>
+          <text x="305" y="158" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">✓ 操作ログの記録</text>
+
+          <line x1="24" y1="206" x2="406" y2="206" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <rect x="135" y="193" width="160" height="26" rx="13" fill="#ffe4e6"/>
+          <text x="215" y="211" fill="#be123c" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">日常用IDと使い分け</text>
+
+          <rect x="16" y="228" width="398" height="94" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="38" y="258" fill="#475569" font-size="13" font-weight="bold" font-family="sans-serif">STANDARD USER</text>
+          <text x="38" y="286" fill="#1e293b" font-size="19" font-weight="bold" font-family="sans-serif">日常業務用のID</text>
+          <text x="38" y="308" fill="#475569" font-size="14" font-family="sans-serif">通常の閲覧・入力作業（最小権限）</text>
+        </svg>
+      </div>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>人数と目的</h3>
+            <p>管理者の一覧を見て、なぜその権限が必要かを一人ずつ確認。構築時のテスト用IDも点検します。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>本人確認</h3>
+            <p>管理者IDには多要素認証を優先します。使えない場合は代替策を情報システム担当と相談します。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>操作の記録</h3>
+            <p>いつ誰が設定を変更したか、どこで確認できるかを聞きます。日常業務用のIDとは使い分けます。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="callout-label">確認のコツ</span>
+      <span>「設定済み」と言われたら、対象の管理者全員に適用されているか確認します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">13 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 14: 13 属人化・不在時対応（フェイルオーバー図SVG＋3ステップ） -->
+<section class="slide" id="m14" data-title="13 明日、担当者が不在でも動けますか？" data-layout="Process" data-note="属人化は事故時や締切日の停止対応を止める最大要因です。副担当者の設定と、手順を『実際に開いて試す』訓練の重要性を伝えます。">
+  <header class="slide-head">
+    <div class="slide-kicker">13｜事故を防ぐ・指示と確認</div>
+    <h2 class="slide-title">明日、担当者が不在でも動けますか？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-scenario">
+      <span class="m-scenario-tag">架空事例</span>
+      <p>保育所の入所申請の締切日に電子申請システムが停止。保守窓口を知る担当者は休暇中です。</p>
+    </div>
+    <div class="m-svg-box">
+      <svg viewBox="0 0 1060 142" width="1060" height="142" role="img">
+          <title>主担当が不在でも副担当が自分のIDで共有手順書を開き保守窓口・代替受付へ接続できる体制図</title>
+        <rect x="20" y="14" width="236" height="50" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="138" y="45" fill="#64748b" font-size="15" font-weight="bold" text-anchor="middle" font-family="sans-serif">主担当（休暇・不在 ✕）</text>
+
+        <rect x="20" y="76" width="236" height="54" rx="10" fill="#6b1d35"/>
+        <text x="138" y="100" fill="#fbcfe8" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">IDを借りずに自分のIDで対応</text>
+        <text x="138" y="121" fill="#ffffff" font-size="16.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">副担当者が即座に代行 ✓</text>
+
+        <path class="anim-flow" d="M266 103 L370 72" stroke="#0f766e" stroke-width="3" fill="none"/>
+        <polygon points="365,65 380,69 369,79" fill="#0f766e"/>
+
+        <rect x="386" y="18" width="300" height="108" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="536" y="46" fill="#15803d" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">共有フォルダ・引継手順書</text>
+        <text x="536" y="74" fill="#1e293b" font-size="14.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">契約番号・保守窓口・受付時間</text>
+        <text x="536" y="100" fill="#15803d" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">停止時の代替受付手段</text>
+
+        <path class="anim-flow" d="M696 72 L780 72" stroke="#0f766e" stroke-width="3" fill="none"/>
+        <polygon points="776,65 790,72 776,79" fill="#0f766e"/>
+
+        <rect x="796" y="24" width="244" height="96" rx="12" fill="#ffffff" stroke="#6b1d35" stroke-width="2"/>
+        <text x="918" y="60" fill="#6b1d35" font-size="15.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">保守窓口へ連絡</text>
+        <text x="918" y="88" fill="#334155" font-size="14.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">＋ 住民への代替受付開始</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>代わりの人を決める</h3></div>
+        <p>副担当者を決め、本人のIDを借りずに、必要な手続や連絡ができるようにしておきます。</p>
+      </article>
+      <article class="m-strip-card" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>手順を共有する</h3></div>
+        <p>契約番号、連絡先、受付時間、停止時の代替手段を、関係者が参照できる場所にまとめます。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>実際に試す</h3></div>
+        <p>副担当者に、保守窓口と代替受付の手順をその場で探してもらいます。迷った箇所を直します。</p>
+      </article>
+    </div>
+    <div class="callout">
+      <span class="callout-label">管理職のひと言</span>
+      <span>「引継書はありますか」に加えて、「今ここで開けますか」と聞いてみましょう。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">14 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 15: 14 PDF黒塗り実演（インタラクティブ） -->
+<section class="slide" id="m15" data-title="14 黒塗りしたPDF、誰が公開前に確認しますか？" data-layout="Explanation" data-note="図形で黒塗りしただけのPDFは裏に文字データが残り、コピー＆ペーストで個人情報が漏えいします。画面の「② コピーして貼り付ける」ボタンで実演しながら、公開前の二重確認ルールを共有してください。">
+  <header class="slide-head">
+    <div class="slide-kicker">14｜事故を防ぐ・公開前の点検</div>
+    <h2 class="slide-title">黒塗りしたPDF、誰が公開前に確認しますか？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-pdf-stage" id="pdf-demo">
+      <div class="m-paper">
+        <h3>① 図形で黒塗りしたPDF</h3>
+        <div class="m-paper-row"><span>氏名</span><span class="m-bar-black">見本　太郎</span></div>
+        <div class="m-paper-row"><span>住所</span><span class="m-bar-black">○○町1-2-3</span></div>
+      </div>
+      <div class="m-pdf-act">
+        <button type="button" class="m-demo-btn" id="btn-pdf-demo" aria-controls="pdf-demo" aria-expanded="false" data-toggle-target="pdf-demo" data-toggle-class="is-leaked" data-label-open="② コピーして貼り付ける" data-label-close="元に戻す">
+          <span data-toggle-label>② コピーして貼り付ける</span>
+        </button>
+        <span class="m-print-arrow" aria-hidden="true">② コピーして貼り付け →</span>
+      </div>
+      <div class="m-paper m-pdf-result" aria-live="polite">
+        <h3>③ 貼り付けた結果</h3>
+        <div class="m-before">黒塗りした部分は<br>どうなるでしょうか？</div>
+        <div class="m-after">
+          <div class="m-paper-row"><span>氏名</span><span class="m-bar-leak">見本　太郎</span></div>
+          <div class="m-paper-row"><span>住所</span><span class="m-bar-leak">○○町1-2-3</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="m-pdf-rules">
+      <div class="m-pdf-rule">
+        <strong>印刷してスキャンする場合</strong>
+        <p>黒塗りした箇所が読めないことを紙で確認し、スキャンしたPDFも点検する</p>
+      </div>
+      <div class="m-pdf-rule">
+        <strong>コピーして確認</strong>
+        <p>公開用PDFを開き直し、全選択して貼り付け、隠した文字が残っていないか確認する</p>
+      </div>
+      <div class="m-pdf-rule">
+        <strong>墨消し機能を使う場合</strong>
+        <p>墨消しを適用して対象のデータを削除し、非表示の情報も確認・削除する。保存後に開き直して確認する。</p>
+      </div>
+    </div>
+    <div class="m-pdf-notes">
+      <strong>作成者とは別の人が、実際に公開するファイルを開いて確認しましょう。</strong>
+      <span>※ 画像内の個人情報はコピーで確認できないため、目視での確認も必要です。</span>
+      <span>※ 公開前に、PDF内の検索結果や文書のプロパティに個人情報が残っていないか確認してください。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">15 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 16: 15 独自ドメインの廃止・維持（ドメイン乗っ取りフロー図SVG） -->
+<section class="slide" id="m16" data-title="15 サイトを閉じた後、古いURLはどうなる？" data-layout="Process" data-note="イベントや特設サイトの終了後に独自ドメインを安易に手放すと、第三者に再取得され、広報紙やチラシのQRコードから悪意あるサイトへ誘導されるおそれがあります。">
+  <header class="slide-head">
+    <div class="slide-kicker">15｜事故を防ぐ・指示と確認</div>
+    <h2 class="slide-title">サイトを閉じた後、古いURLはどうなる？</h2>
+    <p class="slide-lead">失効した独自ドメインを第三者が取得すると、以前のURLが別のサイトにつながるおそれがあります。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box" style="background:#fff5f7; border-color:#f4c2cf;">
+      <svg viewBox="0 0 1060 138" width="1060" height="138" role="img">
+          <title>広報紙や二次元コードに残った古いURLが失効ドメイン経由で第三者の別サイトへ誘導されるリスク図</title>
+        <rect x="18" y="18" width="278" height="102" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="157" y="48" fill="#475569" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">住民がアクセスする入口</text>
+        <text x="157" y="76" fill="#1e293b" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">公式サイト・広報紙</text>
+        <text x="157" y="100" fill="#1e293b" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">チラシの二次元コード</text>
+
+        <path class="anim-flow" d="M304 69 L374 69" stroke="#be123c" stroke-width="3" fill="none"/>
+        <polygon points="370,62 384,69 370,76" fill="#be123c"/>
+
+        <rect x="390" y="18" width="278" height="102" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="529" y="50" fill="#b45309" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">事業終了で契約解除</text>
+        <text x="529" y="80" fill="#1e293b" font-size="17" font-weight="bold" text-anchor="middle" font-family="sans-serif">失効した独自ドメイン</text>
+        <text x="529" y="104" fill="#92400e" font-size="13.5" text-anchor="middle" font-family="sans-serif">誰でも再取得できる状態</text>
+
+        <path class="anim-flow" d="M676 69 L746 69" stroke="#e11d48" stroke-width="3" fill="none"/>
+        <polygon points="742,62 756,69 742,76" fill="#e11d48"/>
+
+        <rect x="762" y="18" width="280" height="102" rx="12" fill="#be123c"/>
+        <text x="902" y="50" fill="#fecdd3" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">⚠ 第三者が取得</text>
+        <text x="902" y="80" fill="#ffffff" font-size="17.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">無関係・悪質な別サイト</text>
+        <text x="902" y="104" fill="#ffe4e6" font-size="13.5" text-anchor="middle" font-family="sans-serif">自治体の公式案内から誘導される</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>残る入口を調べる</h3></div>
+        <p>自治体の公式サイト、広報紙、配布済みのチラシや二次元コードに、古いURLが残っていないか調べます。</p>
+      </article>
+      <article class="m-strip-card" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>移行を計画する</h3></div>
+        <p>新しい案内先を用意し、修正できるリンクを更新。メールや外部サービスでの利用も確認します。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>管理を引き継ぐ</h3></div>
+        <p>ドメインの維持や廃止を情報システム担当と検討し、判断の理由、更新期限と担当部署を記録します。</p>
+      </article>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">判断の原則</span>
+      <span>事業の終了日と、ドメインを手放してよい時期は別に判断します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">16 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 17: 16 事故の初動ケーススタディ（濃色ステージ＋インタラクティブ回答） -->
+<section class="slide" id="m17" data-title="16 「誤送信したかもしれません」と言われたら" data-layout="Scenario" data-note="金曜17時15分の架空事例です。受講者に少し考えてもらった後、「クリックして回答を表示」ボタンで対応例を開きます。責めずに感謝し、緊急窓口への第一報と証拠保全を即座に指示するのがポイントです。">
+  <header class="slide-head">
+    <div class="slide-kicker">16｜事故の初動・報告しやすい職場</div>
+    <h2 class="slide-title">「誤送信したかもしれません」と言われたら</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-case-stage">
+      <span class="m-case-time">架空事例｜金曜日の17時15分 — 部下があなたの席に駆け寄ってきました</span>
+      <blockquote class="m-speech">
+        「外部に送ったメールに、市民講座の受講者500人分の名簿を添付したかもしれません。まだ確認が取れていないのですが……」
+      </blockquote>
+    </div>
+    <div class="m-case-bar">
+      <span class="m-case-ask">最初にどう声をかけ、何を指示しますか？</span>
+      <button type="button" class="m-demo-btn" id="btn-case-toggle" aria-controls="case-answer" aria-expanded="false" data-toggle-target="case-answer" data-label-open="クリックして回答を表示" data-label-close="クリックして回答を閉じる">
+        <span data-toggle-label>クリックして回答を表示</span>
+      </button>
+    </div>
+    <div class="m-case-answer" id="case-answer" hidden>
+      <span class="ans-tag">対応例</span>
+      「知らせてくれてありがとう。私からすぐに緊急窓口へ第一報を入れます。送信記録を消さずに、宛先と添付内容を一緒に確認しましょう」
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">17 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 18: 17 第一報の後の役割分担（司令塔ハブ図SVG＋3ロール） -->
+<section class="slide" id="m18" data-title="17 第一報の後、誰に何を任せますか？" data-layout="Comparison" data-note="個人情報保護委員会『事務対応ガイド（行政機関等向け）』4-4・4-8-11（報告・本人通知・公表等）に基づき、第一報後の役割分担と法定手続の確認を整理します。">
+  <header class="slide-head">
+    <div class="slide-kicker">17｜事故の初動・報告しやすい職場</div>
+    <h2 class="slide-title">第一報の後、誰に何を任せますか？</h2>
+    <p class="slide-lead">500人分の名簿の誤送信が疑われる場面です。自団体の緊急連絡手順に沿って、例えば次のように分担します。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box" style="padding:12px 18px;">
+      <svg viewBox="0 0 1060 134" width="1060" height="134" role="img">
+          <title>管理職を司令塔として、連絡役（庁内）と確認・記録役が同時並行で初動に当たる体制図</title>
+        <rect x="20" y="20" width="290" height="94" rx="12" fill="#ffffff" stroke="#9f2854" stroke-width="2"/>
+        <text x="165" y="52" fill="#9f2854" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 01｜庁内連絡</text>
+        <text x="165" y="80" fill="#1e293b" font-size="18" font-weight="bold" text-anchor="middle" font-family="sans-serif">連絡役（庁内窓口へ）</text>
+        <text x="165" y="102" fill="#475569" font-size="13" text-anchor="middle" font-family="sans-serif">未確認を区別し続報</text>
+
+        <path class="anim-flow" d="M368 67 L320 67" stroke="#6b1d35" stroke-width="3" fill="none"/>
+        <polygon points="324,60 310,67 324,74" fill="#6b1d35"/>
+
+        <rect x="374" y="12" width="312" height="110" rx="14" fill="#6b1d35"/>
+        <text x="530" y="44" fill="#fbcfe8" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 03｜司令塔・判断</text>
+        <text x="530" y="74" fill="#ffffff" font-size="20" font-weight="bold" text-anchor="middle" font-family="sans-serif">管理職</text>
+        <text x="530" y="102" fill="#f8d7e3" font-size="13.5" text-anchor="middle" font-family="sans-serif">専門部署調整・次報告時刻・法定手続</text>
+
+        <path class="anim-flow" d="M692 67 L740 67" stroke="#6b1d35" stroke-width="3" fill="none"/>
+        <polygon points="736,60 750,67 736,74" fill="#6b1d35"/>
+
+        <rect x="750" y="20" width="290" height="94" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+        <text x="895" y="52" fill="#0f766e" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 02｜保全・時系列</text>
+        <text x="895" y="80" fill="#1e293b" font-size="18" font-weight="bold" text-anchor="middle" font-family="sans-serif">確認・記録役</text>
+        <text x="895" y="102" fill="#475569" font-size="13" text-anchor="middle" font-family="sans-serif">証拠保全・時刻順ログ</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>連絡役（庁内）</h3></div>
+        <p>所定の窓口に送信時刻、宛先、情報の種類、対象人数を伝えます。未確認の点を区別し、判明したら続報を入れます。</p>
+      </article>
+      <article class="m-strip-card" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>確認・記録役</h3></div>
+        <p>送信記録やファイルを消さずに保全します。確認した事実、指示、対応の時刻を順に記録します。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>管理職</h3></div>
+        <p>被害拡大を防ぐ措置を専門部署と調整し、次の報告時刻を決めます。所管部署と法定手続を確認し、公表の要否は別に検討します。</p>
+      </article>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">法定手続の確認</span>
+      <span>庁内の第一報と並行して、個人情報保護委員会への報告と本人への通知が必要かを確認します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：個人情報保護委員会『個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）』4-4・4-8-11</span>
+    <span class="slide-num">18 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 19: 18 部下が次も相談できる第一声（NG→OK対比） -->
+<section class="slide" id="m19" data-title="18 部下が次も相談できる第一声ですか？" data-layout="Comparison" data-note="初動での管理職の第一声は、報告の速さと正確さを大きく左右します。NG表現と言い換え例を並べて確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">18｜事故の初動・報告しやすい職場</div>
+    <h2 class="slide-title">部下が次も相談できる第一声ですか？</h2>
+    <p class="slide-lead">あなたが報告する側なら、どちらの言葉を聞いた後に、次の事実を話しやすいでしょうか。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-ngok-list">
+      <div class="m-ngok-row" data-step="1">
+        <div class="m-ng-box"><span>01｜避けたい第一声</span><p>「どうして間違えたの？」</p></div>
+        <div class="m-ngok-arrow" aria-hidden="true">→</div>
+        <div class="m-ok-box"><span>報告を促す第一声</span><p>「すぐ知らせてくれてありがとう。まず何が起きたか、一緒に確認しよう」</p></div>
+      </div>
+      <div class="m-ngok-row" data-step="2">
+        <div class="m-ng-box"><span>02｜避けたい第一声</span><p>「本当に漏れたの？」</p></div>
+        <div class="m-ngok-arrow" aria-hidden="true">→</div>
+        <div class="m-ok-box"><span>報告を促す第一声</span><p>「今分かっていることと、まだ分からないことを分けて教えてください」</p></div>
+      </div>
+      <div class="m-ngok-row" data-step="3">
+        <div class="m-ng-box"><span>03｜避けたい第一声</span><p>「自分で解決して」</p></div>
+        <div class="m-ngok-arrow" aria-hidden="true">→</div>
+        <div class="m-ok-box"><span>報告を促す第一声</span><p>「私が緊急窓口に連絡します。あなたは送信記録を残して、経緯を確認してください」</p></div>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="callout-label">再発防止</span>
+      <span>初動が落ち着いたら、手順や体制のどこを変えれば再発を防げるか、チームで振り返ります。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">19 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 20: 19 まとめ 6項目セルフチェック（自己診断スコアカード） -->
+<section class="slide" id="m20" data-title="19 自部署の状況を、記録を見て答えられますか？" data-layout="Explanation" data-note="研修のまとめとして、自部署の現状を6項目で棚卸しし、「確認できる」「要確認」に分けて最初の一歩を決めます。">
+  <header class="slide-head">
+    <div class="slide-kicker">19｜まとめ・自部署での実践</div>
+    <h2 class="slide-title">自部署の状況を、記録を見て答えられますか？</h2>
+    <p class="slide-lead">6項目を「確認できる」「要確認」に分け、最初に取り組む一つを選んでください。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-score-grid">
+      <article class="m-score-row" data-step="1">
+        <div class="m-score-text">
+          <span class="m-score-cat">01 台帳・保有情報</span>
+          <div class="m-score-q">① 利用中のサービスと担当者を一覧で示せますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+      <article class="m-score-row" data-step="1">
+        <div class="m-score-text">
+          <span class="m-score-cat">01 台帳・保有情報</span>
+          <div class="m-score-q">② 収集する個人情報の目的と保存期間を説明できますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+      <article class="m-score-row cat-2" data-step="2">
+        <div class="m-score-text">
+          <span class="m-score-cat">02 権限・委託先</span>
+          <div class="m-score-q">③ 旧担当者の権限を外した記録がありますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+      <article class="m-score-row cat-2" data-step="2">
+        <div class="m-score-text">
+          <span class="m-score-cat">02 権限・委託先</span>
+          <div class="m-score-q">④ 委託先の直近の点検結果を確認できますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+      <article class="m-score-row cat-3" data-step="3">
+        <div class="m-score-text">
+          <span class="m-score-cat">03 初動・引継ぎ</span>
+          <div class="m-score-q">⑤ 夜間や休日の連絡先が分かりますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+      <article class="m-score-row cat-3" data-step="3">
+        <div class="m-score-text">
+          <span class="m-score-cat">03 初動・引継ぎ</span>
+          <div class="m-score-q">⑥ 担当者が不在でも、副担当者が手順を開けますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+    </div>
+    <div class="m-plan-strip">
+      <span>次のアクション：「要確認」の項目に書き添える3点セット</span>
+      <div class="m-plan-fields">
+        <span class="m-plan-box">誰が：［　　　］</span>
+        <span class="m-plan-box">いつまでに：［　　　］</span>
+        <span class="m-plan-box">何を確認するか：［　　　　］</span>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">20 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 21: 20 まとめ クロージング -->
+<section class="slide layout-divider" id="m21" data-title="20 明日、最初に何を指示しますか？" data-layout="Hero" data-note="冒頭の市民講座の事例に戻り、明日の打合せからすぐ実践できる具体的な指示フレーズ3ステップで締めくくります。">
+  <div style="display:grid; gap:26px; align-content:center;">
+    <div>
+      <span class="hero-eyebrow">20｜まとめ・自部署での実践</span>
+      <h2 class="hero-title" style="font-size:48px;">明日、最初に何を指示しますか？</h2>
+      <p class="hero-sub" style="font-size:21px; max-inline-size:none;">冒頭の市民講座の事例です。受講者名簿を誰が閲覧できるか、何を見れば説明できますか。</p>
+    </div>
+    <div class="m-close-steps">
+      <article class="m-close-card" data-step="1">
+        <span class="num">STEP 01</span>
+        <h3>明日の打合せで</h3>
+        <p>「住民の情報を扱うサービスを一つ選び、台帳と現在の公開設定を見せてください」</p>
+      </article>
+      <article class="m-close-card" data-step="2">
+        <span class="num">STEP 02</span>
+        <h3>担当と期限を決める</h3>
+        <p>「主担当と副担当で、閲覧できる人を金曜日までに確認してください。異常があればすぐに連絡を」</p>
+      </article>
+      <article class="m-close-card" data-step="3">
+        <span class="num">STEP 03</span>
+        <h3>結果を確かめる</h3>
+        <p>「次の打合せで点検記録を一緒に見ます。未対応の項目は、次に確認する日を決めましょう」</p>
+      </article>
+    </div>
+  </div>
+  <footer class="slide-foot" style="color:var(--ink-on-dark-muted); border-color:rgba(255,255,255,0.2);">
+    <span>実践の一歩：最後に、自部署で確認することを一つ、担当者と期限を添えて決めてください。</span>
+    <span class="slide-num">21 / 21</span>
+  </footer>
+</section>
+    </div>
+  </main>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <aside class="notes-drawer" id="notes-drawer" hidden aria-label="発表者ノート">
+    <div class="notes-head">
+      <span id="notes-title">発表者ノート</span>
+      <button type="button" class="tb-btn" id="btn-notes-close" style="min-block-size:28px; padding:2px 10px;">閉じる</button>
+    </div>
+    <p class="notes-body" id="notes-body"></p>
+  </aside>
+
+  <dialog class="deck-dialog" id="toc-dialog" aria-labelledby="toc-heading">
+    <div class="dialog-head">
+      <h2 id="toc-heading">スライド目次（全21枚）</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <ul class="toc-list" id="toc-list"></ul>
+    </div>
+  </dialog>
+
+  <dialog class="deck-dialog" id="sources-dialog" aria-labelledby="sources-heading">
+    <div class="dialog-head">
+      <h2 id="sources-heading">出典・ライセンス・版情報</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <p><strong>教材版:</strong> v1.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v1.0.0</p>
+      <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
+<p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.0.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
+  <p>主な公開出典：地方自治法 第244条の5第2項・第244条の6、地方自治法施行規則 第16条の3（令和8年総務省令第80号）、IPA『AIセキュリティ短信』2026年11月号・12月号、IPA PHPの脆弱性（CVE-2024-4577）注意喚起、個人情報保護委員会『個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）』令和8年12月一部改正版（詳細は同ディレクトリの SOURCES.md 参照）。</p>
+      <p data-change></p>
+    </div>
+  </dialog>
+
+  <aside class="ed-bar" id="editor-bar" hidden aria-label="スライド編集ツールバー" data-editor-only>
+    <div class="ed-group">
+      <button type="button" class="ed-btn" id="ed-undo" disabled>元に戻す</button>
+      <button type="button" class="ed-btn" id="ed-redo" disabled>やり直す</button>
+      <button type="button" class="ed-btn" id="ed-less" disabled>文字−</button>
+      <button type="button" class="ed-btn" id="ed-size" disabled title="クリックで標準サイズに戻す">文字</button>
+      <button type="button" class="ed-btn" id="ed-more" disabled>文字＋</button>
+      <button type="button" class="ed-btn" id="ed-compare">変更前</button>
+      <button type="button" class="ed-btn" id="ed-preview">プレビュー</button>
+    </div>
+    <div class="ed-status">
+      <span id="ed-mode"></span>
+      <span id="ed-dirty" class="ed-dirty"></span>
+      <span id="ed-flash" class="ed-flash" aria-live="polite"></span>
+      <span id="ed-dest"></span>
+    </div>
+    <div class="ed-group">
+      <button type="button" class="ed-btn" id="ed-overwrite">上書き保存</button>
+      <button type="button" class="ed-btn" id="ed-save-as">別名で保存</button>
+      <button type="button" class="ed-btn" id="ed-backup">コピーを取得</button>
+      <button type="button" class="ed-btn is-primary" id="ed-publish">配布用を出力</button>
+      <button type="button" class="ed-btn" id="ed-help">使い方</button>
+      <button type="button" class="ed-btn" id="ed-leave">終了</button>
+    </div>
+  </aside>
+
+  <dialog class="deck-dialog" id="ed-help-dialog" aria-labelledby="ed-help-heading" data-editor-only>
+    <div class="dialog-head">
+      <h2 id="ed-help-heading">編集モードの使い方</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <p><strong>1. 文字の編集:</strong> ツールバーの「編集」を押すと、点線枠の文章をクリックして自自治体向けに書き換えられます（Esc で確定、Ctrl+Z / Ctrl+Y でやり直し）。</p>
+      <p><strong>2. 保存（再編集用）:</strong> 「上書き保存」「別名で保存」（対応ブラウザ）または「コピーを取得」で、次回も編集できるHTMLを保存します。</p>
+      <p><strong>3. 配布用を出力:</strong> 受講者へ配布する閲覧専用HTML（編集バーなし・実演や段階表示を初期状態へリセット済み）を書き出します。</p>
+      <p><strong>4. 出典・ライセンス:</strong> 本文を改変して保存・出力すると、「出典・権利」に改変の旨が自動記録されます。</p>
+    </div>
+  </dialog>
+
+<script>
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  root.classList.remove("no-js");
+  root.classList.add("js-ready");
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  if (slides.length === 0) return;
+
+  const toolbar = document.getElementById("toolbar");
+  const viewport = document.getElementById("main-content");
+  const counter = document.getElementById("counter");
+  const stepBadge = document.getElementById("step-badge");
+  const progressFill = document.getElementById("progress-fill");
+  const themeSelect = document.getElementById("theme-select");
+  const btnMode = document.getElementById("btn-mode");
+  const btnMenuToggle = document.getElementById("btn-menu-toggle");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnReveal = document.getElementById("btn-reveal");
+  const btnToc = document.getElementById("btn-toc");
+  const btnNotes = document.getElementById("btn-notes");
+  const btnNotesClose = document.getElementById("btn-notes-close");
+  const btnFs = document.getElementById("btn-fs");
+  const btnPrint = document.getElementById("btn-print");
+  const btnSources = document.getElementById("btn-sources");
+  const tocDialog = document.getElementById("toc-dialog");
+  const tocList = document.getElementById("toc-list");
+  const sourcesDialog = document.getElementById("sources-dialog");
+  const notesDrawer = document.getElementById("notes-drawer");
+  const notesTitle = document.getElementById("notes-title");
+  const notesBody = document.getElementById("notes-body");
+
+  const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefersReduced = () => reducedMotionMq.matches;
+  const shouldAutoStudy = () => window.innerWidth <= 768 || window.innerHeight < 520;
+  const showLayoutLabels = root.dataset.showLayoutLabels === "true";
+
+  let current = 0;
+  let currentStep = 0;
+  let manualMode = null;
+  let revealAll = false;
+  let printSnapshot = null;
+
+  function getMaxStep(slide) {
+    let max = 0;
+    slide.querySelectorAll("[data-step]").forEach((el) => {
+      const n = Number(el.dataset.step) || 0;
+      if (n > max) max = n;
+    });
+    return max;
+  }
+
+  function getInitialStep(slide) {
+    const maxStep = getMaxStep(slide);
+    if (maxStep === 0) return 0;
+    if (slide.dataset.stepStart !== undefined) {
+      const parsed = Number(slide.dataset.stepStart);
+      if (!Number.isNaN(parsed)) return Math.max(0, Math.min(maxStep, parsed));
+    }
+    return 1;
+  }
+
+  function applyScale() {
+    if (root.dataset.view !== "present" || !viewport) {
+      root.style.setProperty("--stage-scale", "1");
+      return;
+    }
+    const rect = viewport.getBoundingClientRect();
+    const availW = Math.max(160, rect.width - 24);
+    const availH = Math.max(90, rect.height - 24);
+    const s = Math.max(0.1, Math.min(availW / 1600, availH / 900, 1.35));
+    root.style.setProperty("--stage-scale", s.toFixed(4));
+  }
+
+  function syncSteps(slide) {
+    const maxStep = getMaxStep(slide);
+    const full = revealAll || prefersReduced() || root.dataset.view === "study";
+    const effStep = full ? maxStep : currentStep;
+
+    slide.querySelectorAll("[data-step]").forEach((el) => {
+      const n = Number(el.dataset.step) || 0;
+      const visible = n <= effStep;
+      el.classList.toggle("is-visible", visible);
+      el.classList.toggle("is-focus", !full && maxStep > 0 && n === effStep);
+      el.inert = !visible;
+    });
+
+    if (slide.dataset.svgSync === "layers") {
+      slide.querySelectorAll("[data-svg-layer]").forEach((g) => {
+        const lid = Number(g.dataset.svgLayer) || 0;
+        const dim = !full && effStep > 0 && lid !== effStep;
+        const lit = !full && effStep > 0 && lid === effStep;
+        g.classList.toggle("is-dim", dim);
+        g.classList.toggle("is-lit", lit);
+      });
+    }
+
+    if (stepBadge) {
+      if (root.dataset.view === "present" && maxStep > 0 && !full) {
+        stepBadge.hidden = false;
+        stepBadge.textContent = `Step ${effStep}/${maxStep}`;
+      } else {
+        stepBadge.hidden = true;
+      }
+    }
+  }
+
+  function renderSlide() {
+    slides.forEach((s, idx) => {
+      s.classList.toggle("is-active", idx === current);
+    });
+    const slide = slides[current];
+    syncSteps(slide);
+
+    if (root.dataset.view === "present") {
+      document.querySelectorAll("button[data-toggle-target]").forEach((btn) => {
+        if (!slide.contains(btn)) setToggleState(btn, false);
+      });
+    }
+
+    if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+    if (progressFill) progressFill.style.inlineSize = `${((current + 1) / slides.length) * 100}%`;
+
+    const maxStep = getMaxStep(slide);
+    const initialStep = getInitialStep(slide);
+    const isStudy = root.dataset.view === "study";
+    if (btnPrev) btnPrev.disabled = isStudy ? current === 0 : (current === 0 && currentStep <= initialStep);
+    const atEnd = isStudy
+      ? current === slides.length - 1
+      : (current === slides.length - 1 && (revealAll || prefersReduced() || currentStep >= maxStep));
+    if (btnNext) btnNext.disabled = atEnd;
+
+    if (notesTitle) {
+      const layoutLabel = (showLayoutLabels && slide.dataset.layout) ? `：${slide.dataset.layout}` : "";
+      notesTitle.textContent = `発表者ノート（${current + 1} / ${slides.length}${layoutLabel}）`;
+    }
+    if (notesBody) {
+      notesBody.textContent = slide.dataset.note || "（このスライドの発表者ノートはありません）";
+    }
+
+    if (tocList) {
+      tocList.querySelectorAll(".toc-btn").forEach((b, idx) => {
+        b.setAttribute("aria-current", idx === current ? "true" : "false");
+      });
+    }
+  }
+
+  function closeMobileMenu() {
+    if (!toolbar || !btnMenuToggle) return;
+    toolbar.classList.remove("is-menu-open");
+    btnMenuToggle.setAttribute("aria-expanded", "false");
+    btnMenuToggle.textContent = "メニュー ▾";
+  }
+
+  function setMode(mode, isManual = false) {
+    if (isManual) manualMode = mode;
+    root.dataset.view = mode;
+    const isStudy = mode === "study";
+    if (btnMode) {
+      btnMode.setAttribute("aria-pressed", String(isStudy));
+      btnMode.textContent = isStudy ? "スライド表示へ" : "縦スクロール表示へ";
+      btnMode.title = isStudy ? "1枚ずつ切り替えるプレゼン表示へ戻る" : "全スライドを縦に並べて閲覧（スマホ・復習向け）";
+    }
+    if (btnReveal) btnReveal.hidden = isStudy;
+    if (btnFs) btnFs.hidden = isStudy;
+    closeMobileMenu();
+    applyScale();
+    requestAnimationFrame(applyScale);
+    renderSlide();
+    if (isStudy && slides[current]) {
+      slides[current].scrollIntoView({ block: "start" });
+    }
+  }
+
+  function goToSlide(index, stepMode = "initial") {
+    const nextIdx = Math.max(0, Math.min(slides.length - 1, index));
+    current = nextIdx;
+    const maxStep = getMaxStep(slides[current]);
+    currentStep = stepMode === "full" ? maxStep : getInitialStep(slides[current]);
+    renderSlide();
+    if (root.dataset.view === "study") {
+      slides[current].scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function nextAction() {
+    if (root.dataset.view === "study") {
+      goToSlide(current + 1, "initial");
+      return;
+    }
+    const maxStep = getMaxStep(slides[current]);
+    if (!revealAll && !prefersReduced() && currentStep < maxStep) {
+      currentStep += 1;
+      renderSlide();
+    } else if (current < slides.length - 1) {
+      goToSlide(current + 1, "initial");
+    }
+  }
+
+  function prevAction() {
+    if (root.dataset.view === "study") {
+      goToSlide(current - 1, "initial");
+      return;
+    }
+    const initialStep = getInitialStep(slides[current]);
+    if (!revealAll && !prefersReduced() && currentStep > initialStep) {
+      currentStep -= 1;
+      renderSlide();
+    } else if (current > 0) {
+      goToSlide(current - 1, "full");
+    }
+  }
+
+  /* Generic accessible reveal/demo toggles (data-toggle-target / data-toggle-class) */
+  function setToggleState(btn, open) {
+    const targetId = btn.dataset.toggleTarget;
+    const target = targetId ? document.getElementById(targetId) : null;
+    if (!target) return;
+    btn.setAttribute("aria-expanded", String(open));
+    const cls = btn.dataset.toggleClass;
+    if (cls) {
+      target.classList.toggle(cls, open);
+    } else {
+      target.hidden = !open;
+    }
+    const labelEl = btn.querySelector("[data-toggle-label]") || btn;
+    const openLabel = btn.dataset.labelOpen;
+    const closeLabel = btn.dataset.labelClose;
+    if (openLabel && closeLabel) {
+      labelEl.textContent = open ? closeLabel : openLabel;
+    }
+  }
+
+  document.querySelectorAll("button[data-toggle-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      setToggleState(btn, open);
+    });
+  });
+
+  /* Populate TOC */
+  if (tocList) {
+    slides.forEach((s, idx) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toc-btn";
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "num";
+      numSpan.style.minInlineSize = "28px";
+      numSpan.style.fontWeight = "800";
+      numSpan.textContent = String(idx + 1).padStart(2, "0");
+
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = s.dataset.title || `スライド ${idx + 1}`;
+
+      btn.appendChild(numSpan);
+      btn.appendChild(titleSpan);
+
+      if (showLayoutLabels && s.dataset.layout) {
+        const badgeSpan = document.createElement("span");
+        badgeSpan.className = "badge badge-theme";
+        badgeSpan.style.marginInlineStart = "auto";
+        badgeSpan.style.fontSize = "12px";
+        badgeSpan.textContent = s.dataset.layout;
+        btn.appendChild(badgeSpan);
+      }
+
+      btn.addEventListener("click", () => {
+        tocDialog?.close();
+        goToSlide(idx, "initial");
+      });
+      li.appendChild(btn);
+      tocList.appendChild(li);
+    });
+  }
+
+  /* Controls */
+  themeSelect?.addEventListener("change", (e) => {
+    root.dataset.theme = e.target.value;
+  });
+
+  btnMode?.addEventListener("click", () => {
+    setMode(root.dataset.view === "present" ? "study" : "present", true);
+  });
+
+  btnMenuToggle?.addEventListener("click", () => {
+    const open = toolbar.classList.toggle("is-menu-open");
+    btnMenuToggle.setAttribute("aria-expanded", String(open));
+    btnMenuToggle.textContent = open ? "メニュー ▴" : "メニュー ▾";
+    requestAnimationFrame(applyScale);
+  });
+
+  btnNext?.addEventListener("click", nextAction);
+  btnPrev?.addEventListener("click", prevAction);
+
+  btnReveal?.addEventListener("click", () => {
+    revealAll = !revealAll;
+    root.dataset.revealAll = String(revealAll);
+    btnReveal.setAttribute("aria-pressed", String(revealAll));
+    renderSlide();
+  });
+
+  btnToc?.addEventListener("click", () => {
+    closeMobileMenu();
+    tocDialog?.showModal();
+  });
+
+  btnSources?.addEventListener("click", () => {
+    closeMobileMenu();
+    sourcesDialog?.showModal();
+  });
+
+  btnNotes?.addEventListener("click", () => {
+    if (!notesDrawer) return;
+    const open = notesDrawer.hidden;
+    notesDrawer.hidden = !open;
+    btnNotes.setAttribute("aria-pressed", String(open));
+  });
+
+  btnNotesClose?.addEventListener("click", () => {
+    if (!notesDrawer || !btnNotes) return;
+    notesDrawer.hidden = true;
+    btnNotes.setAttribute("aria-pressed", "false");
+    btnNotes.focus();
+  });
+
+  btnFs?.addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  btnPrint?.addEventListener("click", () => {
+    closeMobileMenu();
+    window.print();
+  });
+
+  document.querySelectorAll("[data-close-dialog]").forEach((b) => {
+    b.addEventListener("click", () => b.closest("dialog")?.close());
+  });
+
+  [tocDialog, sourcesDialog].filter(Boolean).forEach((d) => {
+    d.addEventListener("click", (e) => {
+      if (e.target === d) d.close();
+    });
+  });
+
+  /* Keyboard navigation (respecting focused interactive controls & modifiers) */
+  document.addEventListener("keydown", (e) => {
+    if (tocDialog?.open || sourcesDialog?.open) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const target = e.target instanceof Element ? e.target : null;
+    if (target?.closest("select, input, textarea, [contenteditable='true']")) return;
+    const isInteractive = Boolean(target?.closest("button, a, summary, [role='button']"));
+
+    if (e.key === " ") {
+      if (isInteractive) return;
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        nextAction();
+      }
+    } else if (e.key === "ArrowRight" || e.key === "PageDown") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        nextAction();
+      }
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        prevAction();
+      }
+    } else if (e.key === "Home") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        goToSlide(0, "initial");
+      }
+    } else if (e.key === "End") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        goToSlide(slides.length - 1, "initial");
+      }
+    }
+  });
+
+  /* Touch swipe navigation in Presentation mode */
+  let touchStartX = null;
+  let touchStartY = null;
+  viewport?.addEventListener("touchstart", (e) => {
+    if (root.dataset.view !== "present" || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+  }, { passive: true });
+
+  viewport?.addEventListener("touchend", (e) => {
+    if (root.dataset.view !== "present" || touchStartX === null || e.changedTouches.length !== 1) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (dx < 0) nextAction();
+      else prevAction();
+    }
+  }, { passive: true });
+
+  /* Print state preservation */
+  window.addEventListener("beforeprint", () => {
+    printSnapshot = {
+      view: root.dataset.view,
+      current,
+      currentStep,
+      revealAll,
+      notesHidden: notesDrawer ? notesDrawer.hidden : true,
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    };
+  });
+
+  window.addEventListener("afterprint", () => {
+    if (!printSnapshot) return;
+    const snap = printSnapshot;
+    printSnapshot = null;
+    root.dataset.view = snap.view;
+    current = snap.current;
+    currentStep = snap.currentStep;
+    revealAll = snap.revealAll;
+    root.dataset.revealAll = String(revealAll);
+    if (notesDrawer) notesDrawer.hidden = snap.notesHidden;
+    applyScale();
+    renderSlide();
+    requestAnimationFrame(() => {
+      applyScale();
+      if (snap.view === "study") {
+        window.scrollTo({ left: snap.scrollX, top: snap.scrollY, behavior: "instant" });
+      }
+    });
+  });
+
+  /* Track current slide while scrolling in Study mode */
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (root.dataset.view !== "study") return;
+      let best = null;
+      for (const ent of entries) {
+        if (ent.isIntersecting && (!best || ent.intersectionRatio > best.intersectionRatio)) {
+          best = ent;
+        }
+      }
+      if (best) {
+        const idx = slides.indexOf(best.target);
+        if (idx >= 0 && idx !== current) {
+          current = idx;
+          renderSlide();
+        }
+      }
+    }, { threshold: [0.35, 0.6] });
+    slides.forEach((s) => io.observe(s));
+  }
+
+  /* Observe viewport resize & reduced-motion preference changes */
+  if ("ResizeObserver" in window && viewport) {
+    new ResizeObserver(() => applyScale()).observe(viewport);
+  }
+
+  reducedMotionMq.addEventListener?.("change", () => renderSlide());
+
+  window.addEventListener("resize", () => {
+    if (!manualMode) {
+      const target = shouldAutoStudy() ? "study" : "present";
+      if (root.dataset.view !== target) setMode(target, false);
+    }
+    applyScale();
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    requestAnimationFrame(applyScale);
+  });
+
+  currentStep = getInitialStep(slides[0]);
+  setMode(shouldAutoStudy() ? "study" : "present", false);
+})();
+</script>
+<script data-editor-only>
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  const stage = document.getElementById("stage");
+  const bar = document.getElementById("editor-bar");
+  const editBtn = document.getElementById("btn-edit");
+  if (!stage || !bar || !editBtn) return;
+
+  const get = (id) => document.getElementById(id);
+  const slides = Array.from(stage.querySelectorAll("section.slide"));
+  const counter = get("counter");
+  const helpDialog = get("ed-help-dialog");
+
+  const EDIT_SELECTOR = [
+    "h1", "h2", "h3", "p", "li",
+    ".slide-kicker", ".hero-eyebrow", ".callout > span:last-child",
+    ".m-case-ask", ".m-score-q", ".m-score-cat",
+    ".slide-foot > span:first-child"
+  ].join(", ");
+
+  const all = Array.from(stage.querySelectorAll(EDIT_SELECTOR)).filter((el) => {
+    if (el.closest("svg, .m-pdf-stage, [aria-hidden='true'], button")) return false;
+    if (el.querySelector("h1, h2, h3, p, li")) return false;
+    return el.textContent.trim().length > 0;
+  });
+
+  all.forEach((el, idx) => {
+    el.dataset.edSlot = String(idx);
+  });
+
+  const read = (el) => [el.textContent, el.style.fontSize || ""];
+  const write = (el, pair) => {
+    el.textContent = pair[0];
+    if (pair[1]) {
+      el.style.fontSize = pair[1];
+    } else {
+      el.style.removeProperty("font-size");
+      if (!el.getAttribute("style")) el.removeAttribute("style");
+    }
+  };
+
+  const originals = all.map(read);
+  const stored = originals.map((a) => a.slice());
+  const originalTitle = document.title;
+  const changeEl = document.querySelector("#sources-dialog [data-change]");
+  const previousChange = changeEl ? changeEl.textContent : "";
+
+  const past = [];
+  const future = [];
+  let mode = "off"; // "off" | "edit" | "preview" | "before"
+  let pick = null;
+  let after = null;
+  let latest = JSON.stringify(originals);
+  let flash = "";
+  let timer = null;
+  let destination = null;
+  let lastData = null;
+  let busy = false;
+
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+  const active = () => mode === "edit";
+  const isModified = () => all.some((el, i) => !same(read(el), originals[i]));
+  const changed = () => JSON.stringify(mode === "before" && after ? after : all.map(read)) !== latest;
+
+  function updateCredit(doc) {
+    const mod = isModified();
+    const targetChange = doc.querySelector("#sources-dialog [data-change]");
+    if (targetChange) {
+      targetChange.textContent = mod ? "利用者による改変あり（元の出典・権利表記は保持）" : previousChange;
+    }
+    const titleEl = doc.querySelector("title");
+    if (titleEl) {
+      titleEl.textContent = mod
+        ? (originalTitle.startsWith("改変版｜") ? originalTitle : `改変版｜${originalTitle}`)
+        : originalTitle;
+    }
+  }
+
+  function report(msg) {
+    flash = msg;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      flash = "";
+      status();
+    }, 3800);
+    status();
+  }
+
+  function remember(el) {
+    const i = all.indexOf(el);
+    if (i < 0) return;
+    const was = stored[i];
+    const now = read(el);
+    if (same(was, now)) return;
+    past.push({ i, was, now });
+    if (past.length > 250) past.shift();
+    stored[i] = now;
+    future.length = 0;
+    flash = "";
+  }
+
+  function finish() {
+    const el = document.activeElement;
+    if (el && el.hasAttribute && el.hasAttribute("data-ed-slot")) el.blur();
+    if (pick) remember(pick);
+  }
+
+  function choose(el) {
+    if (pick) pick.classList.remove("ed-picked");
+    pick = el;
+    if (pick) pick.classList.add("ed-picked");
+  }
+
+  function activeSlide() {
+    return stage.querySelector("section.slide.is-active") || slides[0];
+  }
+
+  function status() {
+    updateCredit(document);
+    editBtn.setAttribute("aria-pressed", String(mode !== "off"));
+    editBtn.textContent = mode === "off" ? "編集" : "編集終了";
+    if (mode === "off") return;
+
+    const editing = active();
+    const curSlide = activeSlide();
+    const visible = Boolean(pick && curSlide && curSlide.contains(pick));
+
+    get("ed-mode").textContent =
+      mode === "before"
+        ? "変更前（開いた時点）を表示中"
+        : mode === "preview"
+          ? "プレビュー表示中"
+          : visible
+            ? "Esc で確定 ／ 数値ボタンで標準サイズに戻す"
+            : "点線の文章をクリックして編集できます";
+    get("ed-dirty").textContent = changed() ? "未保存の変更あり" : "";
+    get("ed-flash").textContent = flash;
+
+    ["ed-less", "ed-size", "ed-more"].forEach((id) => {
+      get(id).disabled = !editing || !visible;
+    });
+    get("ed-size").textContent =
+      editing && visible ? `${Math.round(parseFloat(getComputedStyle(pick).fontSize))} px` : "文字";
+
+    const hasPendingPick = Boolean(pick && !same(stored[all.indexOf(pick)], read(pick)));
+    get("ed-undo").disabled = !editing || (!past.length && !hasPendingPick);
+    get("ed-redo").disabled = !editing || !future.length;
+
+    ["ed-overwrite", "ed-save-as", "ed-backup", "ed-publish"].forEach((id) => {
+      get(id).disabled = busy || mode === "before";
+    });
+
+    get("ed-compare").classList.toggle("is-active", mode === "before");
+    get("ed-compare").textContent = mode === "before" ? "編集に戻る" : "変更前";
+    get("ed-preview").classList.toggle("is-active", mode === "preview");
+    get("ed-preview").textContent = mode === "preview" ? "編集に戻る" : "プレビュー";
+  }
+
+  function setMode(next) {
+    finish();
+    choose(null);
+    flash = "";
+
+    if (mode === "before" && after) {
+      all.forEach((el, i) => write(el, after[i]));
+      after = null;
+    }
+    if (next === "before") {
+      after = all.map(read);
+      all.forEach((el, i) => write(el, originals[i]));
+    }
+
+    mode = next;
+    bar.hidden = next === "off";
+    document.body.classList.toggle("ed-writing", active());
+
+    stage.querySelectorAll("button[data-toggle-target]").forEach((btn) => {
+      btn.disabled = active();
+    });
+
+    all.forEach((el) => {
+      if (active()) {
+        el.setAttribute("contenteditable", "plaintext-only");
+        el.spellcheck = false;
+      } else {
+        el.removeAttribute("contenteditable");
+      }
+    });
+    status();
+  }
+
+  function historyStep(back) {
+    finish();
+    const from = back ? past : future;
+    const to = back ? future : past;
+    const item = from.pop();
+    if (!item) return;
+    const el = all[item.i];
+    const val = back ? item.was : item.now;
+    write(el, val);
+    stored[item.i] = val;
+    to.push(item);
+    choose(el);
+    status();
+  }
+
+  function adjustSize(delta) {
+    finish();
+    if (!pick) return;
+    if (delta === 0) {
+      pick.style.removeProperty("font-size");
+      if (!pick.getAttribute("style")) pick.removeAttribute("style");
+    } else {
+      const px = parseFloat(getComputedStyle(pick).fontSize);
+      const next = Math.max(12, Math.min(110, Math.round(px) + delta));
+      pick.style.fontSize = `${next}px`;
+    }
+    remember(pick);
+    status();
+  }
+
+  /**
+   * 現在のドキュメントから実行時の一時DOM状態を完全にリセットしたHTML文字列を生成する。
+   * publicCopy === true の場合は編集用UI・スタイル・スクリプトをすべて除去して配布用HTMLにする。
+   */
+  function serializeDocument(publicCopy) {
+    const out = root.cloneNode(true);
+
+    // 1. <html> / <body> の実行時状態を初期値へ戻す
+    out.className = "no-js";
+    out.setAttribute("data-view", "study");
+    out.removeAttribute("data-reveal-all");
+    out.removeAttribute("style");
+    const outBody = out.querySelector("body");
+    if (outBody) outBody.classList.remove("ed-writing");
+
+    // 2. ステージのズーム・配置スタイルを除去
+    const outStage = out.querySelector("#stage");
+    if (outStage) outStage.removeAttribute("style");
+
+    // 3. スライドのアクティブ状態を先頭スライド（0番目）にリセット
+    const outSlides = Array.from(out.querySelectorAll("section.slide"));
+    outSlides.forEach((s, idx) => {
+      s.classList.toggle("is-active", idx === 0);
+      s.removeAttribute("style");
+    });
+
+    // 4. 段階表示（data-step）を初期未展開へリセット
+    out.querySelectorAll("[data-step]").forEach((el) => {
+      el.classList.remove("is-visible");
+    });
+
+    // 5. インタラクティブ実演・回答トグルを初期閉状態へリセット
+    out.querySelectorAll("button[data-toggle-target]").forEach((btn) => {
+      btn.disabled = false;
+      btn.setAttribute("aria-expanded", "false");
+      const labelEl = btn.querySelector("[data-toggle-label]") || btn;
+      if (btn.dataset.labelOpen) labelEl.textContent = btn.dataset.labelOpen;
+      const targetId = btn.dataset.toggleTarget;
+      const target = targetId ? out.querySelector(`#${CSS.escape(targetId)}`) : null;
+      if (target) {
+        if (btn.dataset.toggleClass) {
+          target.classList.remove(btn.dataset.toggleClass);
+        } else {
+          target.setAttribute("hidden", "");
+        }
+      }
+    });
+
+    // 6. 動的生成された目次・ノート・ダイアログ・ツールバー状態を初期化
+    const outToc = out.querySelector("#toc-list");
+    if (outToc) outToc.replaceChildren();
+    const outNotes = out.querySelector("#notes-drawer");
+    if (outNotes) outNotes.setAttribute("hidden", "");
+    const outNotesBody = out.querySelector("#notes-body");
+    if (outNotesBody) outNotesBody.textContent = "";
+    out.querySelectorAll("dialog[open]").forEach((d) => d.removeAttribute("open"));
+    const outCounter = out.querySelector("#counter");
+    if (outCounter) outCounter.textContent = `1 / ${outSlides.length}`;
+    const outProgress = out.querySelector("#progress-fill");
+    if (outProgress) outProgress.removeAttribute("style");
+    const outStepBadge = out.querySelector("#step-badge");
+    if (outStepBadge) outStepBadge.setAttribute("hidden", "");
+    const outModeBtn = out.querySelector("#btn-mode");
+    if (outModeBtn) {
+      outModeBtn.setAttribute("aria-pressed", "false");
+      outModeBtn.textContent = "縦スクロール表示へ";
+    }
+    const outRevealBtn = out.querySelector("#btn-reveal");
+    if (outRevealBtn) {
+      outRevealBtn.setAttribute("aria-pressed", "false");
+      outRevealBtn.textContent = "全展開";
+    }
+    const outNotesBtn = out.querySelector("#btn-notes");
+    if (outNotesBtn) outNotesBtn.setAttribute("aria-pressed", "false");
+
+    // 7. 編集属性・選択ハイライトを除去
+    out.querySelectorAll("[data-ed-slot]").forEach((el) => {
+      el.removeAttribute("contenteditable");
+      el.removeAttribute("spellcheck");
+      el.removeAttribute("data-ed-slot");
+      el.classList.remove("ed-picked");
+    });
+
+    // 8. 改変クレジット更新
+    updateCredit(out);
+
+    // 9. 配布用出力時は編集プラグイン一式を除去、編集用保存時はバーを閉じた状態に初期化
+    if (publicCopy) {
+      out.querySelectorAll("[data-editor-only]").forEach((n) => n.remove());
+    } else {
+      const outBar = out.querySelector("#editor-bar");
+      if (outBar) outBar.setAttribute("hidden", "");
+      const outEditBtn = out.querySelector("#btn-edit");
+      if (outEditBtn) {
+        outEditBtn.setAttribute("aria-pressed", "false");
+        outEditBtn.textContent = "編集";
+      }
+      ["ed-dirty", "ed-flash", "ed-dest"].forEach((id) => {
+        const el = out.querySelector(`#${id}`);
+        if (el) el.textContent = "";
+      });
+    }
+
+    return `<!DOCTYPE html>\n${out.outerHTML}`;
+  }
+
+  function suggestFilename(publicCopy) {
+    let base = "slides";
+    try {
+      const rawName = decodeURIComponent(location.pathname.split("/").pop() || "");
+      if (rawName) {
+        base = rawName.replace(/\.html?$/i, "").replace(/_(?:view|edit)$/i, "");
+      }
+    } catch {
+      /* ignore */
+    }
+    return publicCopy ? `${base}_view.html` : `${base}.html`;
+  }
+
+  async function saveFile(publicCopy, action = "overwrite") {
+    if (busy || mode === "before") return;
+    finish();
+
+    const empty = all.some((el) => !el.textContent.trim());
+    if (empty && !confirm("空白になった文章があります。このまま保存しますか？")) return;
+
+    const data = serializeDocument(publicCopy);
+    const snapshot = JSON.stringify(all.map(read));
+    const blob = new Blob([data], { type: "text/html;charset=utf-8" });
+
+    if (publicCopy || action === "download") {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = suggestFilename(publicCopy);
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      report(
+        publicCopy
+          ? "配布用HTML（閲覧専用）のダウンロードを開始しました"
+          : "編集用コピーのダウンロードを開始しました"
+      );
+      return;
+    }
+
+    if (typeof window.showSaveFilePicker !== "function") {
+      alert("このブラウザでは直接上書き保存が使えません。「コピーを取得」から編集用HTMLをダウンロードしてください。");
+      return;
+    }
+
+    busy = true;
+    status();
+    let stream = null;
+    try {
+      const existing = action === "overwrite" && destination;
+      let handle = existing;
+      if (!handle) {
+        handle = await window.showSaveFilePicker({
+          suggestedName: suggestFilename(false),
+          types: [{ description: "編集用HTML", accept: { "text/html": [".html", ".htm"] } }],
+          excludeAcceptAllOption: true,
+        });
+      }
+      if (!/\.html?$/i.test(handle.name)) {
+        alert("保存ファイル名の末尾は .html にしてください。");
+        return;
+      }
+      const currentFile = await handle.getFile();
+      if (existing && (await currentFile.text()) !== lastData) {
+        alert("保存先ファイルが外部で変更されたため上書きを中止しました。「別名で保存」を使ってください。");
+        return;
+      }
+      if (!existing && currentFile.size && !confirm(`「${handle.name}」を上書き保存しますか？`)) {
+        return;
+      }
+      stream = await handle.createWritable();
+      await stream.write(blob);
+      await stream.close();
+      stream = null;
+      destination = handle;
+      lastData = data;
+      latest = snapshot;
+      get("ed-dest").textContent = `保存先: ${handle.name}`;
+      report("保存しました");
+    } catch (err) {
+      if (stream) {
+        try { await stream.abort(); } catch { /* ignore */ }
+      }
+      if (err && err.name === "AbortError" && !stream) {
+        report("保存をキャンセルしました");
+      } else {
+        alert("保存を完了できませんでした。「別名で保存」または「コピーを取得」をお試しください。");
+      }
+    } finally {
+      busy = false;
+      status();
+    }
+  }
+
+  /* Events */
+  editBtn.addEventListener("click", () => {
+    setMode(mode === "off" ? "edit" : "off");
+  });
+
+  stage.addEventListener("focusin", (e) => {
+    if (!active() || !e.target.hasAttribute("data-ed-slot")) return;
+    choose(e.target);
+    status();
+  });
+
+  stage.addEventListener("focusout", (e) => {
+    if (!active() || !e.target.hasAttribute("data-ed-slot")) return;
+    const el = e.target;
+    if (el.childElementCount) el.textContent = el.innerText.replace(/\n$/, "");
+    remember(el);
+    status();
+  });
+
+  stage.addEventListener("input", (e) => {
+    if (!active() || !e.target.hasAttribute("data-ed-slot")) return;
+    updateCredit(document);
+    flash = "";
+    if (!e.isComposing) status();
+  });
+
+  stage.addEventListener("drop", (e) => {
+    if (active()) e.preventDefault();
+  });
+
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.isComposing || e.keyCode === 229 || document.querySelector("dialog[open]")) return;
+      const key = e.key.toLowerCase();
+      const ctrl = e.ctrlKey || e.metaKey;
+      const field = e.target && e.target.closest ? e.target.closest("[data-ed-slot][contenteditable]") : null;
+
+      if (active() && ctrl && (key === "z" || key === "y")) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        if (!e.repeat) historyStep(key === "z" && !e.shiftKey);
+        return;
+      }
+      if (field) {
+        e.stopImmediatePropagation();
+        if (key === "escape") {
+          e.preventDefault();
+          finish();
+          choose(null);
+          status();
+        } else if (ctrl && key === "s") {
+          e.preventDefault();
+          saveFile(false, e.shiftKey ? "as" : "overwrite");
+        }
+        return;
+      }
+      if (mode !== "off" && ctrl && key === "s") {
+        e.preventDefault();
+        if (mode !== "before") saveFile(false, e.shiftKey ? "as" : "overwrite");
+        return;
+      }
+      if (mode !== "off" && key === "escape" && !ctrl && !e.altKey) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        setMode(mode === "edit" ? "off" : "edit");
+      }
+    },
+    true
+  );
+
+  get("ed-undo").addEventListener("click", () => historyStep(true));
+  get("ed-redo").addEventListener("click", () => historyStep(false));
+  get("ed-less").addEventListener("click", () => adjustSize(-1));
+  get("ed-more").addEventListener("click", () => adjustSize(1));
+  get("ed-size").addEventListener("click", () => adjustSize(0));
+  get("ed-compare").addEventListener("click", () => setMode(mode === "before" ? "edit" : "before"));
+  get("ed-preview").addEventListener("click", () => setMode(mode === "preview" ? "edit" : "preview"));
+  get("ed-overwrite").addEventListener("click", () => saveFile(false, "overwrite"));
+  get("ed-save-as").addEventListener("click", () => saveFile(false, "as"));
+  get("ed-backup").addEventListener("click", () => saveFile(false, "download"));
+  get("ed-publish").addEventListener("click", () => saveFile(true));
+  get("ed-leave").addEventListener("click", () => setMode("off"));
+  get("ed-help").addEventListener("click", () => {
+    if (helpDialog && typeof helpDialog.showModal === "function") helpDialog.showModal();
+  });
+
+  window.addEventListener("beforeprint", () => updateCredit(document));
+  const sourcesBtn = get("btn-sources");
+  if (sourcesBtn) sourcesBtn.addEventListener("click", () => updateCredit(document), true);
+
+  if (counter) {
+    new MutationObserver(() => {
+      choose(null);
+      requestAnimationFrame(status);
+    }).observe(counter, { childList: true });
+  }
+
+  window.addEventListener("beforeunload", (e) => {
+    if (busy || changed()) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+})();
+</script>
+</body>
+</html>

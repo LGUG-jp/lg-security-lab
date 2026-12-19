@@ -245,11 +245,11 @@
         "manager"
       ],
       "theme": "governance",
-      "version": "v1.0",
+      "version": "v1.1",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-16",
-      "reference_date": "2026-12-16",
+      "updated_at": "2026-12-20",
+      "reference_date": "2026-12-19",
       "published": true,
       "featured": true,
       "cover": {
@@ -259,7 +259,7 @@
         "image": "assets/thumbnails/training-management-2026.svg"
       },
       "format_label": "HTMLスライド（閲覧版・編集可能版）",
-      "shortcuts": "← → 移動 ／ Home 表紙 ／ End まとめ ／ F 全画面 ／ E 編集（編集可能版）",
+      "shortcuts": "← → 移動 ／ Home 表紙 ／ End まとめ ／ ツールバー「全画面」「編集」（編集可能版）",
       "meta": {
         "slides": 21,
         "duration": "個人受講20〜30分（演習込み約45分）",
@@ -271,25 +271,25 @@
       ],
       "primary_action": {
         "label": "スライドを開く",
-        "href": "training/management/2026/R8_management_v1_0_view.html"
+        "href": "training/management/2026/R8_management_view.html"
       },
       "secondary_actions": [
         {
           "label": "閲覧用HTMLをダウンロード",
           "sub": "オフライン投影・配布用",
-          "href": "training/management/2026/R8_management_v1_0_view.html",
-          "download": "R8_management_v1_0_view.html"
+          "href": "training/management/2026/R8_management_view.html",
+          "download": "R8_management_view.html"
         },
         {
           "label": "編集可能版を開く",
           "sub": "自団体の報告先・役割分担に合わせて編集",
-          "href": "training/management/2026/R8_management_v1_0.html"
+          "href": "training/management/2026/R8_management.html"
         },
         {
           "label": "編集可能版をダウンロード",
-          "sub": "R8_management_v1_0.html",
-          "href": "training/management/2026/R8_management_v1_0.html",
-          "download": "R8_management_v1_0.html"
+          "sub": "R8_management.html",
+          "href": "training/management/2026/R8_management.html",
+          "download": "R8_management.html"
         },
         {
           "label": "利用手順（README_JA.txt）",
@@ -307,7 +307,8 @@
         "ケーススタディ"
       ],
       "related_issues": [
-        36
+        36,
+        67
       ]
     },
     {

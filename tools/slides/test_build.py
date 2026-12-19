@@ -18,6 +18,10 @@ STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
 STARTER_OUT = ROOT / "tools/slides/starter/starter_view.html"
 PUB_V11_SRC = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html"
 PUB_V11_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html"
+EDITOR_JS = slide_build.SCRIPTS_DIR / "editor.js"
+MGMT_SRC = slide_build.ROOT / "docs/training/management/2026/R8_management.src.html"
+MGMT_VIEW_OUT = slide_build.ROOT / "docs/training/management/2026/R8_management_view.html"
+MGMT_EDIT_OUT = slide_build.ROOT / "docs/training/management/2026/R8_management.html"
 VIEWER_JS = ROOT / "tools/slides/scripts/viewer.js"
 
 
@@ -234,6 +238,45 @@ class SlideBuilderTests(unittest.TestCase):
         rc = slide_build.main(["--check", "--watch", str(STARTER_SRC), "-o", str(STARTER_OUT)])
         self.assertEqual(rc, 2)
 
+
+    def test_editor_js_syntax(self) -> None:
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not available")
+        res = subprocess.run([node, "--check", str(EDITOR_JS)], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+
+    def test_management_view_and_editable_deterministic(self) -> None:
+        view_first = slide_build.build_deck(MGMT_SRC)
+        view_second = slide_build.build_deck(MGMT_SRC)
+        self.assertEqual(
+            hashlib.sha256(view_first.encode("utf-8")).hexdigest(),
+            hashlib.sha256(view_second.encode("utf-8")).hexdigest(),
+        )
+        self.assertEqual(slide_build.main(["--check", str(MGMT_SRC), "-o", str(MGMT_VIEW_OUT)]), 0)
+        self.assertEqual(len(re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', view_first)), 21)
+        self.assertEqual(len(re.findall(r'\bdata-note="[^"]+"', view_first)), 21)
+        self.assertGreaterEqual(len(re.findall(r'<svg\b[^>]*\brole="img"', view_first)), 12)
+        self.assertIn("data-toggle-target", view_first)
+        self.assertIn("@yu-k5", view_first)
+        self.assertNotIn("data-editor-only", view_first)
+
+        edit_first = slide_build.build_deck(MGMT_SRC, editable=True)
+        edit_second = slide_build.build_deck(MGMT_SRC, editable=True)
+        self.assertEqual(
+            hashlib.sha256(edit_first.encode("utf-8")).hexdigest(),
+            hashlib.sha256(edit_second.encode("utf-8")).hexdigest(),
+        )
+        self.assertEqual(
+            slide_build.main(["--check", "--editable", str(MGMT_SRC), "-o", str(MGMT_EDIT_OUT)]),
+            0,
+        )
+        self.assertIn('id="btn-edit"', edit_first)
+        self.assertIn('id="editor-bar"', edit_first)
+        self.assertIn("serializeDocument", edit_first)
+        self.assertIn("data-editor-only", edit_first)
+        self.assertNotIn('key === "e"', edit_first)
+        self.assertIn(EDITOR_JS, slide_build.watch_targets(MGMT_SRC, editable=True))
 
 if __name__ == "__main__":
     unittest.main()

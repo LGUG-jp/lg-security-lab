@@ -1,0 +1,102 @@
+@layer modes {
+  .ed-bar {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 60;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 8px 16px;
+    background: #102033;
+    color: #f8fafc;
+    border-block-start: 2px solid var(--theme-accent);
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.25);
+    font-size: 13px;
+  }
+  .ed-bar[hidden] {
+    display: none;
+  }
+  .ed-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .ed-btn {
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .ed-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .ed-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  .ed-btn.is-primary {
+    background: var(--theme-primary);
+    border-color: var(--theme-accent-bright);
+  }
+  .ed-btn.is-active {
+    background: var(--theme-accent);
+    border-color: #ffffff;
+  }
+  .ed-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .ed-dirty {
+    color: #fde047;
+    font-weight: 800;
+  }
+  .ed-flash {
+    color: #86efac;
+    font-weight: 700;
+  }
+  body.ed-writing [data-ed-slot] {
+    outline: 1.5px dashed rgba(159, 40, 84, 0.45);
+    outline-offset: 2px;
+    border-radius: 4px;
+    cursor: text;
+  }
+  body.ed-writing [data-ed-slot]:hover {
+    outline-color: var(--theme-primary);
+    background: rgba(159, 40, 84, 0.05);
+  }
+  body.ed-writing [data-ed-slot].ed-picked,
+  body.ed-writing [data-ed-slot]:focus {
+    outline: 2.5px solid var(--theme-primary);
+    outline-offset: 2px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #102033;
+  }
+  body.ed-writing .layout-hero [data-ed-slot].ed-picked,
+  body.ed-writing .layout-hero [data-ed-slot]:focus,
+  body.ed-writing .layout-divider [data-ed-slot].ed-picked,
+  body.ed-writing .layout-divider [data-ed-slot]:focus {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+}
+
+@layer print {
+  @media print {
+    [data-editor-only] {
+      display: none !important;
+    }
+  }
+}

@@ -1,0 +1,2283 @@
+<!--
+  LG-Security-Lab 共通スライド基盤 v1.0.0 正本原稿
+  教材: 令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）
+  生成: python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management_view.html
+-->
+<script id="deck-meta" type="application/json">
+{
+  "title": "令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）",
+  "brand": "LG-Security-Lab",
+  "pill": "管理職向け研修（全国自治体共通版 v1.1）",
+  "theme": "management",
+  "allow_theme_switch": false,
+  "material_version": "v1.1",
+  "reference_date": "2026年12月19日",
+  "license_content": "CC BY 4.0（LG-Security-Lab）",
+  "license_code": "MIT License"
+}
+</script>
+
+<template id="deck-sources">
+  <p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.0.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
+  <p>主な公開出典：地方自治法 第244条の5第2項・第244条の6、地方自治法施行規則 第16条の3（令和8年総務省令第80号）、IPA『AIセキュリティ短信』2026年11月号・12月号、IPA PHPの脆弱性（CVE-2024-4577）注意喚起、個人情報保護委員会『個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）』令和8年12月一部改正版（詳細は同ディレクトリの SOURCES.md 参照）。</p>
+</template>
+
+<style id="deck-style">
+  /* ===== 令和8年度 管理職向け情報セキュリティ研修 固有デザイン（図解・強弱・モーション強化版） ===== */
+
+  #m01 .hero-sub {
+    max-inline-size: none;
+    font-size: 24px;
+  }
+
+  .m-body {
+    display: grid;
+    gap: 20px;
+    align-content: center;
+  }
+
+  /* 図解SVGの共通ボックス */
+  .m-svg-box {
+    width: 100%;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    padding: 14px 18px;
+    display: grid;
+    place-items: center;
+  }
+  .m-svg-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* シナリオ・指示バナー */
+  .m-scenario {
+    padding: 16px 24px;
+    border-radius: var(--radius-md);
+    background: var(--theme-soft);
+    border-inline-start: 6px solid var(--theme-primary);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .m-scenario-tag {
+    flex: none;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+  }
+  .m-scenario p {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.4;
+  }
+
+  /* 2ペイン図解レイアウト（左：図解SVG / 右：構造リスト） */
+  .m-visual-split {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .m-visual-split.is-wide-left {
+    grid-template-columns: 1.12fr 0.88fr;
+  }
+  .m-visual-split.is-narrow-left {
+    grid-template-columns: 0.86fr 1.14fr;
+  }
+
+  /* 右側リスト（枠なし・強弱つき） */
+  .m-stack-list {
+    display: grid;
+    gap: 0;
+  }
+  .m-stack-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 14px;
+    padding: 15px 0;
+    border-block-end: 1px solid var(--border-subtle);
+    align-items: start;
+  }
+  .m-stack-item:first-child { padding-block-start: 0; }
+  .m-stack-item:last-child { border-block-end: none; padding-block-end: 0; }
+  .m-stack-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    font-size: 17px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    margin-block-start: 2px;
+  }
+  .m-stack-item h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    margin-block-end: 4px;
+  }
+  .m-stack-item p {
+    font-size: 18px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+
+  /* 濃色ハブパネル（P06） */
+  .m-dark-hub {
+    padding: 20px 22px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(155deg, var(--theme-dark), var(--theme-primary));
+    color: #ffffff;
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    box-shadow: var(--shadow-card);
+  }
+  .m-dark-hub .hub-kicker {
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: var(--theme-accent-bright);
+  }
+  .m-dark-hub svg {
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    display: block;
+  }
+
+  /* P03: スピード対比バー + 管理職の備え帯 */
+  .m-speed-card {
+    padding: 20px 24px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1.5px solid var(--border-subtle);
+    display: grid;
+    gap: 16px;
+  }
+  .m-speed-row {
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+  }
+  .m-speed-label {
+    display: grid;
+    gap: 2px;
+  }
+  .m-speed-label .tag {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+  .m-speed-label strong {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+  .m-speed-row.is-attack .tag { color: var(--sem-danger); }
+  .m-speed-row.is-defend .tag { color: var(--theme-primary); }
+  .m-speed-track {
+    display: grid;
+    gap: 6px;
+  }
+  .m-bar-wrap {
+    height: 36px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .m-bar-fill {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-inline: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    transform-origin: left center;
+  }
+  .m-bar-fill.is-attack {
+    width: 30%;
+    background: linear-gradient(90deg, #be123c, #e11d48);
+  }
+  .m-bar-fill.is-defend {
+    width: 92%;
+    background: linear-gradient(90deg, #334155, #475569);
+    justify-content: space-between;
+  }
+  .m-bar-note {
+    font-size: 17px;
+    color: var(--ink-secondary);
+    line-height: 1.44;
+  }
+  .m-action-band {
+    padding: 18px 24px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--theme-dark), var(--theme-primary));
+    color: #ffffff;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+  }
+  .m-action-band .num {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--theme-accent-bright);
+    white-space: nowrap;
+  }
+  .m-action-band p {
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.45;
+  }
+
+  /* P04・P11・P14・P16: 上部図解SVG＋下部3ステップコンパクト帯 */
+  .m-tri-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .m-strip-card {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-block-start: 4px solid var(--theme-primary);
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  .m-strip-card.is-accent {
+    background: var(--theme-soft);
+    border-block-start-color: var(--sem-danger);
+  }
+  .m-strip-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .m-strip-badge {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .m-strip-card.is-accent .m-strip-badge {
+    background: var(--sem-danger);
+  }
+  .m-strip-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+  .m-strip-card p {
+    font-size: 16.5px;
+    color: var(--ink-secondary);
+    line-height: 1.46;
+  }
+
+  /* P05: 地方自治法改正タイムライン（濃淡の強弱コントラスト） */
+  .m-law-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .m-law-card {
+    padding: 20px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1.5px solid var(--border-subtle);
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .m-law-card.is-mid {
+    background: #ffffff;
+    border-color: var(--theme-primary);
+    border-block-start: 5px solid var(--theme-primary);
+  }
+  .m-law-card.is-hero {
+    background: linear-gradient(155deg, var(--theme-dark), var(--theme-primary));
+    border-color: var(--theme-dark);
+    color: #ffffff;
+    box-shadow: var(--shadow-card);
+  }
+  .m-law-date {
+    display: inline-block;
+    justify-self: start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 900;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .m-law-card.is-mid .m-law-date {
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+  }
+  .m-law-card.is-hero .m-law-date {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--theme-accent-bright);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .m-law-card h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+  .m-law-card p {
+    font-size: 17.5px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+  .m-law-card.is-hero h3 { color: #ffffff; }
+  .m-law-card.is-hero p { color: var(--ink-on-dark-muted); }
+
+  /* P08: 吹き出し＋シェブロン型ステップ帯（シャドーIT） */
+  .m-bubble-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    padding: 16px 22px;
+    border-radius: var(--radius-md);
+    background: #fff5f7;
+    border: 1.5px solid #f4c2cf;
+  }
+  .m-shadow-pill {
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--theme-dark);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .m-bubble-bar p {
+    font-size: 18.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.44;
+  }
+  .m-chevron-row {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr 24px 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .m-chevron-step {
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1.5px solid var(--border-subtle);
+    border-block-start: 5px solid var(--theme-primary);
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .m-chevron-step .step-k {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--theme-accent);
+  }
+  .m-chevron-step h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+  .m-chevron-step p {
+    font-size: 17px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+  .m-chevron-arrow {
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--theme-accent);
+  }
+
+  /* P09: 影響調査カンバン・トリアージボード */
+  .m-triage-chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .m-triage-chip {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .m-triage-chip .dot {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .m-triage-chip.is-hit { background: var(--sem-danger-bg); border: 1px solid var(--sem-danger-bd); color: #9f1239; }
+  .m-triage-chip.is-hit .dot { background: var(--sem-danger); }
+  .m-triage-chip.is-safe { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; }
+  .m-triage-chip.is-safe .dot { background: #475569; }
+  .m-triage-chip.is-wait { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .m-triage-chip.is-wait .dot { background: #d97706; }
+
+  /* P15: PDF黒塗りコピー実演（インタラクティブ） */
+  .m-pdf-stage {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .m-paper {
+    padding: 20px 24px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 2px solid var(--border-strong);
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .m-paper h3 {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--theme-primary);
+    padding-block-end: 8px;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+  .m-paper-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+  .m-bar-black {
+    display: inline-block;
+    padding: 2px 14px;
+    border-radius: 4px;
+    background: #102033;
+    color: #102033;
+    user-select: text;
+  }
+  .m-bar-leak {
+    display: inline-block;
+    padding: 2px 14px;
+    border-radius: 4px;
+    background: var(--sem-danger-bg);
+    border: 1.5px solid var(--sem-danger);
+    color: var(--sem-danger);
+    font-weight: 900;
+  }
+  .m-pdf-act {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .m-demo-btn {
+    padding: 14px 20px;
+    border-radius: 999px;
+    border: 2px solid var(--theme-primary);
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: background var(--t-fast), transform var(--t-fast);
+  }
+  .m-demo-btn:hover {
+    background: var(--theme-dark);
+    transform: translateY(-1px);
+  }
+  .m-pdf-result .m-after { display: none; }
+  .m-pdf-result .m-before {
+    font-size: 19px;
+    color: var(--ink-muted);
+    font-weight: 700;
+    line-height: 1.6;
+    padding-block: 8px;
+  }
+  .m-pdf-stage.is-leaked .m-pdf-result {
+    border-color: var(--sem-danger);
+    background: #fffafa;
+  }
+  .m-pdf-stage.is-leaked .m-pdf-result .m-before { display: none; }
+  .m-pdf-stage.is-leaked .m-pdf-result .m-after {
+    display: grid;
+    gap: 10px;
+  }
+  .m-pdf-rules {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .m-pdf-rule {
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 4px solid var(--theme-accent);
+  }
+  .m-pdf-rule strong {
+    display: block;
+    font-size: 17.5px;
+    color: var(--ink-primary);
+    margin-block-end: 4px;
+  }
+  .m-pdf-rule p {
+    font-size: 16px;
+    color: var(--ink-secondary);
+    line-height: 1.44;
+  }
+  .m-pdf-notes {
+    display: grid;
+    gap: 4px;
+    font-size: 15.5px;
+    color: var(--ink-secondary);
+  }
+  .m-pdf-notes strong {
+    font-size: 18px;
+    color: var(--theme-primary);
+  }
+
+  /* P17: 金曜17:15 緊急ケーススタディ（場面転換の強いコントラスト） */
+  .m-case-stage {
+    padding: 24px 28px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(150deg, #2b1020, #5b1833);
+    color: #ffffff;
+    display: grid;
+    gap: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .m-case-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    justify-self: start;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--theme-accent-bright);
+  }
+  .m-speech {
+    padding: 22px 28px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border-inline-start: 6px solid #e11d48;
+    font-size: 23.5px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.48;
+  }
+  .m-case-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+    border-radius: var(--radius-md);
+    background: var(--theme-soft);
+    border: 1px solid var(--border-subtle);
+  }
+  .m-case-ask {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--theme-dark);
+  }
+  .m-case-answer {
+    padding: 20px 26px;
+    border-radius: var(--radius-md);
+    background: var(--sem-ok-bg);
+    border: 1.5px solid var(--sem-ok-bd);
+    border-inline-start: 6px solid var(--sem-ok);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.5;
+  }
+  .m-case-answer .ans-tag {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--sem-ok);
+    margin-inline-end: 10px;
+  }
+
+  /* P19: NG → OK 対話比較 */
+  .m-ngok-list {
+    display: grid;
+    gap: 16px;
+  }
+  .m-ngok-row {
+    display: grid;
+    grid-template-columns: 0.78fr auto 1.22fr;
+    gap: 18px;
+    align-items: center;
+  }
+  .m-ng-box {
+    padding: 17px 22px;
+    border-radius: var(--radius-md);
+    background: var(--sem-danger-bg);
+    border: 1px solid var(--sem-danger-bd);
+    border-inline-start: 5px solid var(--sem-danger);
+    display: grid;
+    gap: 4px;
+  }
+  .m-ng-box span { font-size: 13.5px; font-weight: 900; color: var(--sem-danger); }
+  .m-ng-box p { font-size: 20px; font-weight: 800; color: var(--ink-primary); }
+  .m-ngok-arrow { font-size: 24px; font-weight: 900; color: var(--theme-accent); }
+  .m-ok-box {
+    padding: 17px 24px;
+    border-radius: var(--radius-md);
+    background: var(--sem-ok-bg);
+    border: 1px solid var(--sem-ok-bd);
+    border-inline-start: 5px solid var(--sem-ok);
+    display: grid;
+    gap: 4px;
+  }
+  .m-ok-box span { font-size: 13.5px; font-weight: 900; color: var(--sem-ok); }
+  .m-ok-box p { font-size: 19.5px; font-weight: 800; color: var(--ink-primary); line-height: 1.45; }
+
+  /* P20: 6項目セルフチェック（ワークシート風） */
+  .m-check-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .m-check-col {
+    padding: 20px 20px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 5px solid var(--theme-primary);
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .m-check-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .m-check-head .num { font-size: 15px; font-weight: 900; color: var(--theme-accent); }
+  .m-check-head h3 { font-size: 20.5px; font-weight: 800; color: var(--ink-primary); }
+  .m-check-item {
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    font-size: 17.2px;
+    color: var(--ink-secondary);
+    line-height: 1.46;
+  }
+  .m-chk-box {
+    width: 19px;
+    height: 19px;
+    margin-block-start: 3px;
+    border-radius: 4px;
+    border: 2px solid var(--theme-primary);
+    background: #ffffff;
+    display: inline-block;
+  }
+  .m-check-item strong { color: var(--theme-primary); margin-inline-end: 4px; }
+  .m-check-legend {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .m-pill-ok {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--sem-ok-bg);
+    border: 1px solid var(--sem-ok-bd);
+    color: var(--sem-ok);
+  }
+  .m-pill-warn {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #b45309;
+  }
+
+  /* P21: クロージング3ステップ */
+  .m-close-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .m-close-card {
+    padding: 20px 21px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-block-start: 4px solid var(--theme-accent-bright);
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .m-close-card .num { font-size: 14px; font-weight: 900; letter-spacing: 0.08em; color: var(--theme-accent-bright); }
+  .m-close-card h3 { font-size: 21px; font-weight: 800; color: #ffffff; }
+  .m-close-card p { font-size: 17.8px; color: var(--ink-on-dark-muted); line-height: 1.5; }
+
+
+  /* P08: 対話吹き出し（相談 → 返し方） */
+  .m-dialog-pair {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .m-dialog-card {
+    padding: 15px 20px;
+    border-radius: var(--radius-md);
+    display: grid;
+    gap: 6px;
+  }
+  .m-dialog-card.is-ask {
+    background: #fff5f7;
+    border: 1.5px solid #f4c2cf;
+    border-inline-start: 6px solid var(--theme-primary);
+  }
+  .m-dialog-card.is-reply {
+    background: var(--sem-ok-bg);
+    border: 1.5px solid var(--sem-ok-bd);
+    border-inline-start: 6px solid var(--sem-ok);
+  }
+  .m-dialog-card .who {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .m-dialog-card.is-ask .who { color: var(--theme-primary); }
+  .m-dialog-card.is-reply .who { color: var(--sem-ok); }
+  .m-dialog-card p {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.42;
+  }
+  .m-dialog-arrow {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--theme-accent);
+  }
+
+  /* P20: 6項目スコアカード（ワークシート強化版） */
+  .m-score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+  }
+  .m-score-row {
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1.5px solid var(--border-subtle);
+    border-inline-start: 5px solid var(--theme-primary);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .m-score-row.cat-2 { border-inline-start-color: #9f2854; }
+  .m-score-row.cat-3 { border-inline-start-color: #0f766e; }
+  .m-score-text {
+    display: grid;
+    gap: 3px;
+  }
+  .m-score-cat {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--theme-primary);
+    letter-spacing: 0.04em;
+  }
+  .m-score-row.cat-2 .m-score-cat { color: #9f2854; }
+  .m-score-row.cat-3 .m-score-cat { color: #0f766e; }
+  .m-score-q {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.4;
+  }
+  .m-score-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: none;
+  }
+  .m-opt-pill {
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .m-opt-pill.is-ok {
+    background: var(--sem-ok-bg);
+    border: 1px solid var(--sem-ok-bd);
+    color: var(--sem-ok);
+  }
+  .m-opt-pill.is-warn {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #b45309;
+  }
+  .m-plan-strip {
+    padding: 13px 20px;
+    border-radius: var(--radius-md);
+    background: var(--theme-soft);
+    border: 1.5px dashed var(--theme-primary);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--theme-dark);
+  }
+  .m-plan-fields {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 14.5px;
+    color: var(--ink-secondary);
+  }
+  .m-plan-box {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .m-print-arrow { display: none; }
+
+  /* ===== モーション（画面表示かつ prefers-reduced-motion: no-preference のみ有効） ===== */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes m-pulse-soft {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.04); }
+    }
+    @keyframes m-bar-grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes m-fade-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes m-dash-move {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes m-pop-alert {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: m-pulse-soft 2.6s ease-in-out infinite;
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-bar {
+      animation: m-bar-grow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-bar.delay-1 {
+      animation-delay: 0.22s;
+    }
+    .js-ready[data-view="present"] .slide.is-active .m-svg-box,
+    .js-ready[data-view="present"] .slide.is-active .m-dark-hub,
+    .js-ready[data-view="present"] .slide.is-active .m-case-stage {
+      animation: m-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-flow {
+      stroke-dasharray: 6 6;
+      animation: m-dash-move 1.2s linear infinite;
+    }
+    .m-pdf-stage.is-leaked .m-pdf-result .m-after,
+    .m-case-answer:not([hidden]) {
+      animation: m-pop-alert 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  /* 印刷時：実演・回答を必ず展開して配布資料として完結させる */
+  @media print {
+    .m-demo-btn { display: none !important; }
+    .m-print-arrow {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--theme-soft);
+      border: 1.5px solid var(--theme-primary);
+      color: var(--theme-dark);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .m-pdf-stage .m-pdf-result .m-before { display: none !important; }
+    .m-pdf-stage .m-pdf-result .m-after { display: grid !important; gap: 10px; }
+    .m-pdf-stage .m-pdf-result {
+      border-color: var(--sem-danger) !important;
+      background: #fffafa !important;
+    }
+    .m-case-answer[hidden] {
+      display: block !important;
+    }
+  }
+
+  /* 縦スクロール表示（スマホ・復習向け）の安全な折り返し */
+  @media screen and (max-width: 960px) {
+    [data-view="study"] .m-visual-split,
+    [data-view="study"] .m-visual-split.is-wide-left,
+    [data-view="study"] .m-visual-split.is-narrow-left,
+    [data-view="study"] .m-speed-row,
+    [data-view="study"] .m-tri-strip,
+    [data-view="study"] .m-law-timeline,
+    [data-view="study"] .m-chevron-row,
+    [data-view="study"] .m-triage-chips,
+    [data-view="study"] .m-pdf-stage,
+    [data-view="study"] .m-pdf-rules,
+    [data-view="study"] .m-ngok-row,
+    [data-view="study"] .m-check-grid,
+    [data-view="study"] .m-close-steps,
+    [data-view="study"] .m-action-band,
+    [data-view="study"] .m-bubble-bar,
+    [data-view="study"] .m-dialog-pair,
+    [data-view="study"] .m-score-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    [data-view="study"] .m-chevron-arrow,
+    [data-view="study"] .m-ngok-arrow,
+    [data-view="study"] .m-dialog-arrow {
+      display: none;
+    }
+  }
+</style>
+
+<!-- SLIDE 01: HERO COVER -->
+<section class="slide layout-hero is-active" id="m01" data-title="表紙：管理職の判断で、住民の情報を守る" data-layout="Hero" data-note="令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1）です。日頃の点検から事故の第一報を受けたときの指示まで、部長級・課長級等が実務で判断すべき要点を20〜30分（演習込み約45分）で整理します。">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-eyebrow">令和8年度 管理職向け情報セキュリティ研修｜標準版</span>
+      <h1 class="hero-title">
+        管理職の判断で、
+        <span class="accent-line">住民の情報を守る</span>
+      </h1>
+      <p class="hero-sub">自部署で、誰がどんな情報を扱っていますか？<br>日頃の点検から、事故の第一報を受けたときの指示まで。</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 520 480" width="520" height="480" role="img" aria-labelledby="mgmt-hero-svg-title">
+        <title id="mgmt-hero-svg-title">管理職の3つの役割（把握・指示確認・報告環境）で住民の情報を守るシールド図</title>
+        <defs>
+          <radialGradient id="mgmt-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.28"/>
+            <stop offset="65%" stop-color="#9f2854" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#361425" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="260" cy="240" r="224" fill="url(#mgmt-glow)"/>
+        <g transform="translate(260,240)" fill="none" stroke="#f9a8d4">
+          <circle class="anim-pulse" r="206" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="8 8"/>
+          <circle r="154" stroke-opacity="0.3" stroke-width="2"/>
+          <circle r="106" stroke-opacity="0.44" stroke-width="2"/>
+          <circle cx="0" cy="-206" r="6" fill="#f9a8d4" stroke="none"/>
+          <circle cx="178" cy="103" r="6" fill="#f9a8d4" stroke="none"/>
+          <circle cx="-178" cy="103" r="6" fill="#f9a8d4" stroke="none"/>
+          <path d="M0 -92 L78 -58 V12 C78 66 44 106 0 124 C-44 106 -78 66 -78 12 V-58 Z"
+                fill="rgba(159,40,84,0.38)" stroke="#f9a8d4" stroke-opacity="0.92" stroke-width="4"/>
+          <path d="M-28 8 L-6 30 L34 -18" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <span><strong>対象</strong>管理職向け（部長級・課長級等）</span>
+    <span><strong>版数</strong>全国自治体共通版 v1.1（共通基盤 v1.0.0）</span>
+    <span><strong>所要時間</strong>個人受講 20〜30分／演習込み 約45分</span>
+    <span><strong>ライセンス</strong>本文 CC BY 4.0 ／ コード MIT</span>
+  </div>
+</section>
+
+<!-- SLIDE 02: 01 導入（ブラウザ漏えいモック図解 × 3つの問い） -->
+<section class="slide" id="m02" data-title="01 明日、自部署で情報漏えいが起きたら？" data-layout="Statement" data-note="導入として、自部署の身近な業務（市民講座の申込サイト）を例に、管理職に求められる説明責任の3つの問いを投げかけます。">
+  <header class="slide-head">
+    <div class="slide-kicker">01｜導入・管理職の説明責任</div>
+    <h2 class="slide-title">明日、自部署で情報漏えいが起きたら？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-visual-split is-wide-left">
+      <div class="m-svg-box" style="background:#fff5f7; border-color:#f4c2cf; padding:16px;">
+        <svg viewBox="0 0 580 340" width="580" height="340" role="img">
+          <title>架空事例：市民講座の申込サイトで受講者名簿が誰でも閲覧可能な状態を示す画面イメージ</title>
+          <rect x="10" y="10" width="560" height="320" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+          <rect x="10" y="10" width="560" height="44" rx="14" fill="#1e293b"/>
+          <rect x="10" y="40" width="560" height="14" fill="#1e293b"/>
+          <circle cx="34" cy="32" r="6" fill="#fb7185"/>
+          <circle cx="54" cy="32" r="6" fill="#fbbf24"/>
+          <circle cx="74" cy="32" r="6" fill="#34d399"/>
+          <rect x="100" y="20" width="320" height="24" rx="6" fill="#334155"/>
+          <text x="114" y="36" fill="#e2e8f0" font-size="13" font-family="sans-serif">https://civic-course.example.jp/roster</text>
+          <rect class="anim-pulse" x="434" y="18" width="124" height="28" rx="14" fill="#e11d48"/>
+          <text x="496" y="37" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">公開状態：危険</text>
+          <text x="32" y="88" fill="#6b1d35" font-size="18" font-weight="bold" font-family="sans-serif">架空事例：市民講座 申込サイト（受講者名簿）</text>
+          <text x="32" y="112" fill="#475569" font-size="14" font-family="sans-serif">認証なしで誰でも閲覧・ダウンロードできる状態が発生</text>
+          <rect x="30" y="130" width="520" height="34" rx="6" fill="#f8f1f3"/>
+          <text x="46" y="152" fill="#6b1d35" font-size="14" font-weight="bold" font-family="sans-serif">氏名</text>
+          <text x="170" y="152" fill="#6b1d35" font-size="14" font-weight="bold" font-family="sans-serif">メールアドレス</text>
+          <text x="370" y="152" fill="#6b1d35" font-size="14" font-weight="bold" font-family="sans-serif">電話番号・住所</text>
+          <line x1="30" y1="202" x2="550" y2="202" stroke="#f1f5f9" stroke-width="1.5"/>
+          <text x="46" y="190" fill="#334155" font-size="14" font-family="sans-serif">見本 太郎</text>
+          <text x="170" y="190" fill="#334155" font-size="14" font-family="sans-serif">taro@example.jp</text>
+          <text x="370" y="190" fill="#be123c" font-size="14" font-weight="bold" font-family="sans-serif">090-XXXX-XXXX / ○○町…</text>
+          <line x1="30" y1="240" x2="550" y2="240" stroke="#f1f5f9" stroke-width="1.5"/>
+          <text x="46" y="228" fill="#334155" font-size="14" font-family="sans-serif">見本 花子</text>
+          <text x="170" y="228" fill="#334155" font-size="14" font-family="sans-serif">hanako@example.jp</text>
+          <text x="370" y="228" fill="#be123c" font-size="14" font-weight="bold" font-family="sans-serif">080-XXXX-XXXX / △△町…</text>
+          <rect x="30" y="258" width="520" height="52" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+          <text x="50" y="280" fill="#be123c" font-size="14.5" font-weight="bold" font-family="sans-serif">⚠ 開設した当時の担当者はすでに異動済み</text>
+          <text x="50" y="300" fill="#881337" font-size="13.5" font-family="sans-serif">管理職として、いま即座に説明できますか？</text>
+        </svg>
+      </div>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>何が起きた？</h3>
+            <p>公開されていた項目と人数を、誰に聞けば確認できますか。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>誰が管理している？</h3>
+            <p>開設した職員はすでに異動。今の担当者と委託先は分かりますか。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>何を根拠に説明する？</h3>
+            <p>公開範囲を最後に確認した日と、その記録はどこにありますか。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="callout-label">今日の視点</span>
+      <span>自部署のサイトやシステムを一つ思い浮かべ、答えられない問いを覚えておいてください。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">02 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 03: 02 AIの進化と対応時間（時間軸ギャップSVG図解） -->
+<section class="slide" id="m03" data-title="02 AIの進化で、対応の時間はどう変わる？" data-layout="Comparison" data-note="IPA『AIセキュリティ短信』2026年11月号 p.7・12月号 p.5 に基づき、脆弱性発見の迅速化と平時の連絡体制準備の重要性を伝えます。自動化の程度には不確実性があり、すべての攻撃が自動化されたとは言えません。">
+  <header class="slide-head">
+    <div class="slide-kicker">02｜導入・管理職の説明責任</div>
+    <h2 class="slide-title">AIの進化で、対応の時間はどう変わる？</h2>
+    <p class="slide-lead">高性能なAI（フロンティアAI）を使い、ソフトウェアの弱点を短期間で見つけた事例があります。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box" style="background:#ffffff; padding:14px 18px;">
+      <svg viewBox="0 0 1060 252" width="1060" height="252" role="img">
+        <title>攻撃側がAIで短期間に狙うスピードと、守る側が連絡先探索で遅れやすい時間ギャップを比較する図</title>
+        <!-- 時間軸ヘッダー -->
+        <line x1="176" y1="28" x2="1032" y2="28" stroke="#94a3b8" stroke-width="2"/>
+        <polygon points="1028,22 1042,28 1028,34" fill="#94a3b8"/>
+        <circle cx="176" cy="28" r="6" fill="#6b1d35"/>
+        <text x="176" y="15" fill="#6b1d35" font-size="13" font-weight="bold" font-family="sans-serif">弱点が判明（0h）</text>
+        <text x="955" y="15" fill="#64748b" font-size="13" font-weight="bold" font-family="sans-serif">経過時間 ▶</text>
+
+        <!-- 行1：攻撃する側 -->
+        <rect x="10" y="48" width="152" height="74" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+        <text x="24" y="72" fill="#be123c" font-size="12.5" font-weight="bold" font-family="sans-serif">01｜攻撃する側</text>
+        <text x="24" y="96" fill="#881337" font-size="16" font-weight="bold" font-family="sans-serif">AIで短期間探索</text>
+
+        <rect x="176" y="54" width="858" height="40" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+        <rect class="anim-bar" x="176" y="54" width="276" height="40" rx="8" fill="#e11d48" style="transform-origin:176px 74px;"/>
+        <text x="314" y="79" fill="#ffffff" font-size="14.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">短期間に多くの組織を狙うリスク</text>
+        <text x="468" y="79" fill="#be123c" font-size="14" font-weight="bold" font-family="sans-serif">← 調査の一部にAIが使われると猶予が縮まる</text>
+        <line x1="452" y1="94" x2="452" y2="196" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 5"/>
+
+        <!-- 行2：守る側 -->
+        <rect x="10" y="138" width="152" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="24" y="164" fill="#6b1d35" font-size="12.5" font-weight="bold" font-family="sans-serif">02｜守る側</text>
+        <text x="24" y="188" fill="#1e293b" font-size="16" font-weight="bold" font-family="sans-serif">段階的な対応</text>
+        <text x="24" y="212" fill="#475569" font-size="12.5" font-family="sans-serif">調査・優先・更新確認</text>
+
+        <rect class="anim-bar" x="176" y="146" width="214" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4" style="transform-origin:176px 168px;"/>
+        <text x="283" y="166" fill="#b45309" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">連絡先・担当を探すロス</text>
+        <text x="283" y="183" fill="#92400e" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">▼ 平時の準備で短縮可能！</text>
+
+        <rect class="anim-bar delay-1" x="398" y="146" width="194" height="44" rx="8" fill="#475569" style="transform-origin:398px 168px;"/>
+        <text x="495" y="173" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">① 影響を調査</text>
+
+        <rect class="anim-bar delay-1" x="600" y="146" width="204" height="44" rx="8" fill="#334155" style="transform-origin:600px 168px;"/>
+        <text x="702" y="173" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">② 優先順位を決定</text>
+
+        <rect class="anim-bar delay-1" x="812" y="146" width="222" height="44" rx="8" fill="#1e293b" style="transform-origin:812px 168px;"/>
+        <text x="923" y="173" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">③ 修正・更新後の確認</text>
+
+        <text x="176" y="218" fill="#475569" font-size="13.5" font-family="sans-serif">弱点が見つかったら、担当者が影響を調べ、修正の優先順位を決めます。更新後の確認も必要です。</text>
+      </svg>
+    </div>
+    <div class="m-action-band" data-step="3">
+      <span class="num">03｜管理職の備え</span>
+      <p>緊急連絡を受ける人と代理の人を決め、二人とも保守窓口の連絡先をすぐに開けるか確認します。</p>
+    </div>
+    <div class="callout">
+      <span class="callout-label">ポイント</span>
+      <span>連絡先を探す時間は、平時の準備で短くできます。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：IPA「AIセキュリティ短信」2026年11月号 p.7 ／ 同年12月号 p.5</span>
+    <span class="slide-num">03 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 04: 03 PHPの脆弱性（対象システム図解＋3ステップ帯） -->
+<section class="slide" id="m04" data-title="03 PHPの脆弱性、自部署のシステムは大丈夫？" data-layout="Process" data-note="IPAの注意喚起（CVE-2024-4577、2024年7月公開）を例に、照会を受けてから対象洗い出し・根拠記録までの確認手順を共有します。対象はPHP全般ではなく特定条件（Windows上のApache＋PHP-CGI等）のため、保守事業者と正確に確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">03｜導入・管理職の説明責任</div>
+    <h2 class="slide-title">PHPの脆弱性、自部署のシステムは大丈夫？</h2>
+    <p class="slide-lead">2024年、IPAは一部の環境でPHPの脆弱性を悪用した攻撃による被害を確認しました。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box">
+      <svg viewBox="0 0 1060 156" width="1060" height="156" role="img">
+          <title>公式サイトだけでなく市民講座申込や相談予約、保育所申請も台帳で確認し保守事業者へ照会して記録する流れ</title>
+        <rect x="8" y="18" width="210" height="120" rx="12" fill="#ffffff" stroke="#6b1d35" stroke-width="2"/>
+        <text x="113" y="48" fill="#6b1d35" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">STEP 01 照会を受信</text>
+        <text x="113" y="76" fill="#1e293b" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">バージョン・動作環境</text>
+        <text x="113" y="100" fill="#475569" font-size="13.5" text-anchor="middle" font-family="sans-serif">PHP有無だけでは</text>
+        <text x="113" y="118" fill="#475569" font-size="13.5" text-anchor="middle" font-family="sans-serif">判断できない</text>
+
+        <path class="anim-flow" d="M226 78 L278 78" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="274,71 288,78 274,85" fill="#9f2854"/>
+
+        <rect x="294" y="10" width="446" height="136" rx="12" fill="#f8f1f3" stroke="#9f2854" stroke-width="2"/>
+        <text x="517" y="36" fill="#6b1d35" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">STEP 02 台帳で対象を洗い出し → 保守事業者へ照会</text>
+        <rect x="314" y="48" width="94" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="361" y="75" fill="#334155" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">公式サイト</text>
+        <rect x="418" y="48" width="98" height="44" rx="8" fill="#ffffff" stroke="#9f2854" stroke-width="1.5"/>
+        <text x="467" y="75" fill="#6b1d35" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">市民講座申込</text>
+        <rect x="526" y="48" width="98" height="44" rx="8" fill="#ffffff" stroke="#9f2854" stroke-width="1.5"/>
+        <text x="575" y="75" fill="#6b1d35" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">市民相談予約</text>
+        <rect x="634" y="48" width="94" height="44" rx="8" fill="#ffffff" stroke="#9f2854" stroke-width="1.5"/>
+        <text x="681" y="75" fill="#6b1d35" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">保育所申請</text>
+        <text x="517" y="122" fill="#881337" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">※ 公式サイト以外の業務システムも見落とさない</text>
+
+        <path class="anim-flow" d="M748 78 L800 78" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="796,71 810,78 796,85" fill="#9f2854"/>
+
+        <rect x="816" y="18" width="236" height="120" rx="12" fill="#6b1d35"/>
+        <text x="934" y="48" fill="#fbcfe8" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">STEP 03 根拠を記録</text>
+        <rect x="832" y="62" width="62" height="28" rx="6" fill="#e11d48"/>
+        <text x="863" y="81" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">対象</text>
+        <rect x="903" y="62" width="62" height="28" rx="6" fill="#475569"/>
+        <text x="934" y="81" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">対象外</text>
+        <rect x="974" y="62" width="62" height="28" rx="6" fill="#d97706"/>
+        <text x="1005" y="81" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">確認中</text>
+        <text x="934" y="118" fill="#ffffff" font-size="13" text-anchor="middle" font-family="sans-serif">不明を「該当なし」にしない</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>照会を受ける</h3></div>
+        <p>PHPの使用有無だけでは判断できません。バージョンや動作環境が影響を受ける条件に当てはまるか確認します。</p>
+      </article>
+      <article class="m-strip-card" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>対象を洗い出す</h3></div>
+        <p>公式サイトのほか、市民講座の申込み、市民相談の予約、保育所の入所申請に使うシステムも台帳で確認し、保守事業者に照会します。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>根拠を残す</h3></div>
+        <p>対象なら対策と完了予定日を、対象外なら理由を記録します。判断できない場合は「該当なし」とせず「確認中」とします。</p>
+      </article>
+    </div>
+    <div class="callout">
+      <span class="callout-label">継続確認</span>
+      <span>脆弱性はPHP以外でも見つかります。新たな情報が出るたびに、自部署への影響を確認しましょう。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：IPA PHPの脆弱性（CVE-2024-4577）を狙う攻撃について</span>
+    <span class="slide-num">04 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 05: 04 地方自治法改正タイムライン（年表SVG＋濃淡3段階） -->
+<section class="slide" id="m05" data-title="04 地方自治法の改正で、何が求められる？" data-layout="Process" data-note="地方自治法第244条の5第2項（令和6年9月26日施行）、第244条の6（令和8年4月1日施行）、地方自治法施行規則第16条の3（令和9年7月1日施行予定・令和8年総務省令第80号）の施行時期を分けて整理します。既存システム・委託の第5号/第7号経過措置は他の6項目まで免除するものではありません。">
+  <header class="slide-head">
+    <div class="slide-kicker">04｜導入・管理職の説明責任</div>
+    <h2 class="slide-title">地方自治法の改正で、何が求められる？</h2>
+    <p class="slide-lead">すでに施行された法律上の義務と、令和9年7月1日に施行予定の規則改正を分けて確認します。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box" style="padding:10px 18px; background:#ffffff;">
+      <svg viewBox="0 0 1060 66" width="1060" height="66" aria-hidden="true">
+        <line x1="177" y1="33" x2="883" y2="33" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+        <line class="anim-bar" x1="177" y1="33" x2="883" y2="33" stroke="#9f2854" stroke-width="5" stroke-linecap="round" style="transform-origin:177px 33px;"/>
+        <circle cx="177" cy="33" r="14" fill="#475569"/>
+        <text x="177" y="38" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">1</text>
+        <text x="177" y="61" fill="#475569" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">施行済（2024.9）</text>
+
+        <circle cx="530" cy="33" r="14" fill="#9f2854"/>
+        <text x="530" y="38" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">2</text>
+        <text x="530" y="61" fill="#9f2854" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">施行済（2026.4）</text>
+
+        <circle class="anim-pulse" cx="883" cy="33" r="20" fill="#f4c2cf"/>
+        <circle cx="883" cy="33" r="14" fill="#6b1d35"/>
+        <text x="883" y="38" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">3</text>
+        <text x="883" y="61" fill="#6b1d35" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">次の節目（2027.7予定）</text>
+      </svg>
+    </div>
+    <div class="m-law-timeline">
+      <article class="m-law-card" data-step="1">
+        <span class="m-law-date">令和6年9月施行</span>
+        <h3>情報システムの適正利用</h3>
+        <p>普通地方公共団体は、情報システムの適正な利用のため、サイバーセキュリティの確保や個人情報保護に必要な措置を講じます。</p>
+      </article>
+      <article class="m-law-card is-mid" data-step="2">
+        <span class="m-law-date">令和8年4月施行</span>
+        <h3>方針の策定・公表</h3>
+        <p>議会、長その他の執行機関はそれぞれ方針を定め、必要な措置を講じます。方針の策定・変更後は遅滞なく公表します。</p>
+      </article>
+      <article class="m-law-card is-hero" data-step="3">
+        <span class="m-law-date">令和9年7月施行予定</span>
+        <h3>改正規則の8項目と経過措置</h3>
+        <p>改正規則は対策を8項目に具体化します。既存のシステム等や実施中の委託には、技術的対策と委託等の一部に経過措置があります。</p>
+      </article>
+    </div>
+    <div class="callout">
+      <span class="callout-label">確認アクション</span>
+      <span>自部署の台帳を開き、どのシステムや委託に経過措置が適用されるか、情報システム担当と確認します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：地方自治法 第244条の5第2項・第244条の6 ／ 地方自治法施行規則 第16条の3（令和8年総務省令第80号による改正）</span>
+    <span class="slide-num">05 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 06: 05 本日のポイント（3役割トライアングル循環図SVG） -->
+<section class="slide" id="m06" data-title="05 管理職が担う3つの役割" data-layout="Split" data-note="本研修の全体像となる管理職の3つの役割（把握する／指示し、確認する／報告しやすくする）を提示します。以降のスライドはこの3章立てで進みます。">
+  <header class="slide-head">
+    <div class="slide-kicker">05｜本日のポイント</div>
+    <h2 class="slide-title">管理職が担う3つの役割</h2>
+    <p class="slide-lead">市民講座の申込サイトを例に、日頃の管理と事故発生時の対応を考えます。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-visual-split is-narrow-left">
+      <aside class="m-dark-hub">
+        <span class="hub-kicker">MANAGEMENT CYCLE</span>
+        <svg viewBox="0 0 380 310" width="380" height="310" role="img">
+          <title>把握する・指示し確認する・報告しやすくするの3役割が住民の情報を守る循環図</title>
+          <circle cx="190" cy="168" r="102" fill="none" stroke="#f9a8d4" stroke-opacity="0.35" stroke-width="3" class="anim-flow"/>
+          <circle cx="190" cy="168" r="48" fill="rgba(255,255,255,0.14)" stroke="#f9a8d4" stroke-width="2"/>
+          <text x="190" y="164" fill="#ffffff" font-size="15" font-weight="bold" text-anchor="middle" font-family="sans-serif">住民の</text>
+          <text x="190" y="185" fill="#fbcfe8" font-size="15" font-weight="bold" text-anchor="middle" font-family="sans-serif">情報を守る</text>
+
+          <rect x="115" y="18" width="150" height="52" rx="26" fill="#ffffff"/>
+          <text x="190" y="42" fill="#9f2854" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 01</text>
+          <text x="190" y="60" fill="#4a1226" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">把握する</text>
+
+          <rect x="218" y="230" width="150" height="52" rx="26" fill="#ffffff"/>
+          <text x="293" y="254" fill="#9f2854" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 02</text>
+          <text x="293" y="272" fill="#4a1226" font-size="15.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">指示し、確認する</text>
+
+          <rect x="12" y="230" width="156" height="52" rx="26" fill="#ffffff"/>
+          <text x="90" y="254" fill="#9f2854" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 03</text>
+          <text x="90" y="272" fill="#4a1226" font-size="15.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">報告しやすくする</text>
+        </svg>
+      </aside>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>把握する</h3>
+            <p>どのサービスで、誰の情報を、何のために扱っているのかを説明できるようにします。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>指示し、確認する</h3>
+            <p>誰がいつまでに作業するかを決め、完了を何で確認するかまで伝えます。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>報告しやすくする</h3>
+            <p>疑いの段階で相談できる窓口を共有し、報告を受けたら一緒に初動に当たります。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">06 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 07: 06 台帳と棚卸し（氷山・死角SVG × 3ステップ） -->
+<section class="slide" id="m07" data-title="06 台帳を開けば、使っているものが分かりますか？" data-layout="Split" data-note="契約書ベースでは無料サービスやフォームが見落とされがちです。業務起点で洗い出し、台帳と照合して更新を続ける流れを確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">06｜日常の管理・自部署の状況を把握する</div>
+    <h2 class="slide-title">台帳を開けば、使っているものが分かりますか？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-scenario">
+      <span class="m-scenario-tag">声かけ例</span>
+      <p>「今年度、住民からの申請や予約を何で受け付けましたか」と担当者に聞いてみます。</p>
+    </div>
+    <div class="m-visual-split is-narrow-left">
+      <div class="m-svg-box" style="padding:12px; background:#ffffff;">
+        <svg viewBox="0 0 440 276" width="440" height="276" role="img">
+          <title>契約書で見えるシステムは一部であり、無料フォームや一時利用は水面下の死角になりやすいことを示す氷山図</title>
+          <rect x="0" y="0" width="440" height="112" rx="10" fill="#f8fafc"/>
+          <rect x="0" y="112" width="440" height="164" rx="10" fill="#fdf2f5"/>
+          <line x1="0" y1="112" x2="440" y2="112" stroke="#9f2854" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <polygon points="220,26 308,112 132,112" fill="#334155"/>
+          <polygon points="132,112 308,112 362,256 78,256" fill="#9f2854" fill-opacity="0.18" stroke="#9f2854" stroke-width="2"/>
+          <text x="16" y="26" fill="#334155" font-size="13.5" font-weight="bold" font-family="sans-serif">見える範囲（契約書あり）</text>
+          <text x="220" y="94" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">基幹・有料システム</text>
+          <text x="16" y="138" fill="#be123c" font-size="13.5" font-weight="bold" font-family="sans-serif">見落としやすい死角</text>
+          <rect x="136" y="152" width="168" height="34" rx="6" fill="#ffffff" stroke="#be123c" stroke-width="1.5"/>
+          <text x="220" y="174" fill="#881337" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">無料アンケート・フォーム</text>
+          <rect x="120" y="198" width="200" height="34" rx="6" fill="#ffffff" stroke="#be123c" stroke-width="1.5"/>
+          <text x="220" y="220" fill="#881337" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">市民相談予約・一時保育受付</text>
+        </svg>
+      </div>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>業務から探す</h3>
+            <p>市民相談の予約や一時保育の利用申込みなど、業務ごとに受付用のフォームや管理システムを挙げます。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>台帳と照らす</h3>
+            <p>担当者と一緒に、サービス名、保有情報、管理者、保守窓口を確認。記載漏れを補います。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>更新を続ける</h3>
+            <p>変更時は部署内で共有して台帳を更新し、自団体の手順に沿って情報システム担当に連絡します。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">見落とし注意</span>
+      <span>契約書だけを見ていると、無料のサービスを見落とすことがあります。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">07 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 08: 07 シャドーIT（対話吹き出し＋3関門ゲート図SVG） -->
+<section class="slide" id="m08" data-title="07 「無料フォームを使っていいですか？」（シャドーIT）" data-layout="Process" data-note="無料フォームや生成AIなどのシャドーITは、頭ごなしに禁止するより『相談してくれてありがとう』と受け止め、庁内の承認済み手段や利用条件を一緒に確認することが重要です。">
+  <header class="slide-head">
+    <div class="slide-kicker">07｜日常の管理・自部署の状況を把握する</div>
+    <h2 class="slide-title">「市民講座の申し込みの受付に無料フォームを使っていいですか？」</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-dialog-pair">
+      <div class="m-dialog-card is-ask">
+        <span class="who">SHADOW IT（組織が把握していないサービスの業務利用）</span>
+        <p>無料サービスや生成AIも、住民情報を扱う前に必ず確認が必要です。</p>
+      </div>
+      <div class="m-dialog-arrow" aria-hidden="true">→</div>
+      <div class="m-dialog-card is-reply">
+        <span class="who">管理職の返し方（まず受け止める）</span>
+        <p>「相談してくれてありがとう。使える方法を一緒に確認しよう」</p>
+      </div>
+    </div>
+    <div class="m-svg-box" style="background:#ffffff; padding:12px 16px;">
+      <svg viewBox="0 0 1060 220" width="1060" height="220" role="img">
+        <title>無料フォームや生成AIの相談を受けたら、目的確認・導入前相談・利用条件確認の3関門を通して判断する流れ</title>
+        <!-- GATE 1 -->
+        <rect x="12" y="14" width="314" height="192" rx="14" fill="#f8fafc" stroke="#6b1d35" stroke-width="2"/>
+        <rect x="12" y="14" width="314" height="44" rx="14" fill="#6b1d35"/>
+        <rect x="12" y="44" width="314" height="14" fill="#6b1d35"/>
+        <text x="169" y="42" fill="#ffffff" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">GATE 01｜まず目的を聞く</text>
+        <text x="32" y="88" fill="#1e293b" font-size="15.5" font-weight="bold" font-family="sans-serif">・何を集めますか？</text>
+        <text x="32" y="118" fill="#1e293b" font-size="15.5" font-weight="bold" font-family="sans-serif">・氏名や連絡先は必要ですか？</text>
+        <rect x="28" y="138" width="282" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="169" y="160" fill="#6b1d35" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">すでに利用できる庁内の仕組みは</text>
+        <text x="169" y="179" fill="#6b1d35" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">ありませんか？</text>
+
+        <path class="anim-flow" d="M332 110 L364 110" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="360,103 374,110 360,117" fill="#9f2854"/>
+
+        <!-- GATE 2 -->
+        <rect x="374" y="14" width="312" height="192" rx="14" fill="#fff5f7" stroke="#9f2854" stroke-width="2"/>
+        <rect x="374" y="14" width="312" height="44" rx="14" fill="#9f2854"/>
+        <rect x="374" y="44" width="312" height="14" fill="#9f2854"/>
+        <text x="530" y="42" fill="#ffffff" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">GATE 02｜導入前に相談する</text>
+        <rect x="392" y="74" width="276" height="54" rx="8" fill="#ffffff" stroke="#f4c2cf" stroke-width="1.5"/>
+        <text x="408" y="97" fill="#be123c" font-size="13.5" font-weight="bold" font-family="sans-serif">無料サービスの場合</text>
+        <text x="408" y="118" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">登録・試用の前に情シスへ相談</text>
+        <rect x="392" y="138" width="276" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="408" y="161" fill="#475569" font-size="13.5" font-weight="bold" font-family="sans-serif">有料サービスの場合</text>
+        <text x="408" y="182" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">予算要求や仕様書作成の前に相談</text>
+
+        <path class="anim-flow" d="M692 110 L724 110" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="720,103 734,110 720,117" fill="#9f2854"/>
+
+        <!-- GATE 3 -->
+        <rect x="734" y="14" width="314" height="192" rx="14" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+        <rect x="734" y="14" width="314" height="44" rx="14" fill="#1e293b"/>
+        <rect x="734" y="44" width="314" height="14" fill="#1e293b"/>
+        <text x="891" y="42" fill="#ffffff" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">GATE 03｜利用条件を確かめる</text>
+        <text x="754" y="88" fill="#1e293b" font-size="15.5" font-weight="bold" font-family="sans-serif">・データの保存先</text>
+        <text x="754" y="116" fill="#1e293b" font-size="15.5" font-weight="bold" font-family="sans-serif">・閲覧できる人／削除方法</text>
+        <rect x="750" y="136" width="282" height="54" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+        <text x="891" y="159" fill="#be123c" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">⚠ 生成AIにも、許可のない</text>
+        <text x="891" y="179" fill="#be123c" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">住民情報を入力させない</text>
+      </svg>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">08 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 09: 08 影響調査の連絡が来たら（進行管理ダッシュボードSVG × 3管理ポイント） -->
+<section class="slide" id="m09" data-title="08 「影響を調査してください」と連絡が来たら" data-layout="Split" data-note="全庁から脆弱性影響調査の依頼が来たときの、具体的な時刻指定・中間確認・完了確認の進め方を示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">08｜日常の管理・自部署の状況を把握する</div>
+    <h2 class="slide-title">「影響を調査してください」と連絡が来たら</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-scenario">
+      <span class="m-scenario-tag">指示の例</span>
+      <p>「今日の15時に、未回答のものも含めて状況を教えてください」</p>
+    </div>
+    <div class="m-visual-split is-wide-left">
+      <div class="m-svg-box" style="background:#ffffff; padding:12px;">
+        <svg viewBox="0 0 580 286" width="580" height="286" role="img">
+          <title>15時時点の進行管理表イメージ：対象・対象外・確認中・完了済に仕分け、未回答は理由と次の報告時刻を共有する</title>
+          <rect x="8" y="8" width="564" height="270" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="8" y="8" width="564" height="44" rx="12" fill="#6b1d35"/>
+          <rect x="8" y="38" width="564" height="14" fill="#6b1d35"/>
+          <text x="26" y="36" fill="#ffffff" font-size="15.5" font-weight="bold" font-family="sans-serif">進行管理ボード例（15:00 中間確認）</text>
+          <rect x="442" y="17" width="114" height="26" rx="13" fill="rgba(255,255,255,0.2)"/>
+          <text x="499" y="35" fill="#fbcfe8" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">未回答も含め一覧化</text>
+
+          <!-- 行1 -->
+          <rect x="24" y="66" width="532" height="44" rx="8" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
+          <text x="40" y="93" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">公式サイト</text>
+          <rect x="176" y="75" width="76" height="26" rx="13" fill="#e11d48"/>
+          <text x="214" y="93" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">対象</text>
+          <text x="270" y="93" fill="#881337" font-size="13.5" font-weight="bold" font-family="sans-serif">修正依頼済／完了予定日を管理</text>
+
+          <!-- 行2 -->
+          <rect x="24" y="118" width="532" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="40" y="145" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">市民講座申込</text>
+          <rect x="176" y="127" width="76" height="26" rx="13" fill="#475569"/>
+          <text x="214" y="145" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">対象外</text>
+          <text x="270" y="145" fill="#475569" font-size="13.5" font-family="sans-serif">保守回答あり／対象外理由を記録</text>
+
+          <!-- 行3 -->
+          <rect x="24" y="170" width="532" height="44" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+          <text x="40" y="197" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">市民相談予約</text>
+          <rect class="anim-pulse" x="176" y="179" width="76" height="26" rx="13" fill="#d97706"/>
+          <text x="214" y="197" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">確認中</text>
+          <text x="270" y="197" fill="#92400e" font-size="13.5" font-weight="bold" font-family="sans-serif">遅れる理由＋次の報告時刻 17:00</text>
+
+          <!-- 行4 -->
+          <rect x="24" y="222" width="532" height="44" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="40" y="249" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">保育所入所申請</text>
+          <rect x="176" y="231" width="76" height="26" rx="13" fill="#15803d"/>
+          <text x="214" y="249" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">完了済</text>
+          <text x="270" y="249" fill="#15803d" font-size="13.5" font-weight="bold" font-family="sans-serif">依頼日とは別に作業報告を確認済</text>
+        </svg>
+      </div>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>担当を決める</h3>
+            <p>台帳にある各サービスについて、委託先への照会担当と取りまとめ担当を決めます。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>途中で確認する</h3>
+            <p>対象、対象外、確認中に分けます。回答が遅れるときは理由と次の報告時刻を共有します。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>完了を確認する</h3>
+            <p>更新を依頼した日と完了日は別です。作業報告を確認し、未対応分は次の確認日を決めます。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="callout is-danger">
+      <span class="callout-label">緊急時の優先</span>
+      <span>緊急時は指定された期限・連絡手順を優先し、危険が判明したらすぐに共有します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">09 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 10: 09 個人情報の最小化（申込書モックSVG × 3段階ライフサイクル） -->
+<section class="slide" id="m10" data-title="09 その個人情報、何に使いますか？" data-layout="Split" data-note="個人情報保護法第61条（保有の制限）および安全管理措置（個人情報保護委員会事務対応ガイド 4-1・4-8-5）に基づき、収集前・利用中・終了後の3段階で管理を確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">09｜日常の管理・自部署の状況を把握する</div>
+    <h2 class="slide-title">その個人情報、何に使いますか？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-visual-split is-narrow-left">
+      <div class="m-svg-box" style="background:#ffffff; padding:14px;">
+        <svg viewBox="0 0 430 336" width="430" height="336" role="img">
+          <title>市民講座申込書でメール案内に不要な住所と生年月日欄を削る見直しイメージ</title>
+          <rect x="14" y="10" width="402" height="316" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="14" y="10" width="402" height="52" rx="12" fill="#6b1d35"/>
+          <rect x="14" y="48" width="402" height="14" fill="#6b1d35"/>
+          <text x="34" y="43" fill="#ffffff" font-size="16" font-weight="bold" font-family="sans-serif">架空事例：市民講座 申込書（メール案内）</text>
+
+          <rect x="34" y="82" width="362" height="46" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+          <text x="52" y="110" fill="#1e293b" font-size="16" font-weight="bold" font-family="sans-serif">氏名</text>
+          <rect x="304" y="92" width="76" height="26" rx="13" fill="#dcfce7"/>
+          <text x="342" y="110" fill="#15803d" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">✓ 必要</text>
+
+          <rect x="34" y="140" width="362" height="46" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+          <text x="52" y="168" fill="#1e293b" font-size="16" font-weight="bold" font-family="sans-serif">メールアドレス</text>
+          <rect x="304" y="150" width="76" height="26" rx="13" fill="#dcfce7"/>
+          <text x="342" y="168" fill="#15803d" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">✓ 必要</text>
+
+          <rect x="34" y="198" width="362" height="46" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+          <text x="52" y="226" fill="#94a3b8" font-size="16" font-weight="bold" font-family="sans-serif">住所</text>
+          <line class="anim-bar" x1="46" y1="221" x2="120" y2="221" stroke="#e11d48" stroke-width="3" style="transform-origin:46px 221px;"/>
+          <rect x="260" y="208" width="120" height="26" rx="13" fill="#e11d48"/>
+          <text x="320" y="226" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">× 郵送なし不要</text>
+
+          <rect x="34" y="256" width="362" height="46" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+          <text x="52" y="284" fill="#94a3b8" font-size="16" font-weight="bold" font-family="sans-serif">生年月日</text>
+          <line class="anim-bar delay-1" x1="46" y1="279" x2="145" y2="279" stroke="#e11d48" stroke-width="3" style="transform-origin:46px 279px;"/>
+          <rect x="260" y="266" width="120" height="26" rx="13" fill="#e11d48"/>
+          <text x="320" y="284" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">× 年代で代替</text>
+        </svg>
+      </div>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>集める前</h3>
+            <p>「どの事務に、何のために使いますか」と聞きます。年代で足りるなら、生年月日まで集める必要はありません。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>使っている間</h3>
+            <p>名簿を見る必要がある人を決めます。共有先やダウンロードした作業用ファイルも確認します。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>事業の終了後</h3>
+            <p>文書管理規程で保存義務や移管の要否を確認します。不要になった作業用の写しも、所定の手順で復元できないように消去します。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="callout-label">確認習慣</span>
+      <span>前年の様式をコピーする前に、一つずつ収集の理由を確認します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：個人情報保護委員会 個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）</span>
+    <span class="slide-num">10 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 11: 10 委託先の管理（自治体⇄委託先⇄再委託先の関係図SVG） -->
+<section class="slide" id="m11" data-title="10 委託先の作業を、どう確かめますか？" data-layout="Process" data-note="委託先管理は契約前・契約期間中・切替終了時の3フェーズで押さえます。再委託先を含む点検結果の照合と、終了時の権限解除・データ消去確認がポイントです。">
+  <header class="slide-head">
+    <div class="slide-kicker">10｜日常の管理・自部署の状況を把握する</div>
+    <h2 class="slide-title">委託先の作業を、どう確かめますか？</h2>
+    <p class="slide-lead">運用を委託した市民相談の予約システムで事故が発生。担当課は、事業者の誰に何を依頼できるでしょうか。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box">
+      <svg viewBox="0 0 1060 144" width="1060" height="144" role="img">
+          <title>自治体・委託先・再委託先の3者間で仕様書条件・点検結果・夜間緊急連絡・終了時消去を管理する構造図</title>
+        <rect x="20" y="22" width="230" height="100" rx="12" fill="#6b1d35"/>
+        <text x="135" y="62" fill="#fbcfe8" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">発注者（管理責任）</text>
+        <text x="135" y="90" fill="#ffffff" font-size="20" font-weight="bold" text-anchor="middle" font-family="sans-serif">自治体（担当課）</text>
+
+        <path class="anim-flow" d="M258 54 L402 54" stroke="#6b1d35" stroke-width="3" fill="none"/>
+        <polygon points="398,47 412,54 398,61" fill="#6b1d35"/>
+        <text x="335" y="42" fill="#6b1d35" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">仕様書・点検照合</text>
+
+        <path d="M412 94 L268 94" stroke="#0f766e" stroke-width="3" fill="none"/>
+        <polygon points="272,87 258,94 272,101" fill="#0f766e"/>
+        <text x="335" y="116" fill="#0f766e" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">点検報告・事故連絡</text>
+
+        <rect x="418" y="22" width="224" height="100" rx="12" fill="#ffffff" stroke="#6b1d35" stroke-width="2.5"/>
+        <text x="530" y="62" fill="#9f2854" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">直接契約</text>
+        <text x="530" y="90" fill="#1e293b" font-size="20" font-weight="bold" text-anchor="middle" font-family="sans-serif">委託先事業者</text>
+
+        <path class="anim-flow" d="M650 54 L794 54" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="790,47 804,54 790,61" fill="#9f2854"/>
+        <text x="727" y="42" fill="#9f2854" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">再委託条件・監督</text>
+
+        <path d="M804 94 L660 94" stroke="#d97706" stroke-width="3" fill="none"/>
+        <polygon points="664,87 650,94 664,101" fill="#d97706"/>
+        <text x="727" y="116" fill="#b45309" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">再委託先の点検結果</text>
+
+        <rect x="810" y="22" width="230" height="100" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="925" y="62" fill="#b45309" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">見落とし注意</text>
+        <text x="925" y="90" fill="#1e293b" font-size="20" font-weight="bold" text-anchor="middle" font-family="sans-serif">再委託先</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>契約する前</h3></div>
+        <p>扱う情報、再委託の条件、事故時の連絡先と報告期限、点検方法を仕様書や契約書で確認します。</p>
+      </article>
+      <article class="m-strip-card" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>契約期間中</h3></div>
+        <p>委託先から再委託先を含む点検結果を受け取り、契約と照合します。不備があれば期限を決め、改善結果を確認します。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>切替・終了時</h3></div>
+        <p>旧事業者の権限を解除し、利用者一覧で確認します。データの返却・消去は契約に沿って報告を受け、記録を残します。</p>
+      </article>
+    </div>
+    <div class="callout">
+      <span class="callout-label">次の定例会で</span>
+      <span>「夜間に事故が判明したら、誰から誰へ連絡しますか」と尋ねてみましょう。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：個人情報保護委員会 個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）</span>
+    <span class="slide-num">11 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 12: 11 異動・退職時の権限解除（アカウント引継ぎビフォーアフター図SVG） -->
+<section class="slide" id="m12" data-title="11 異動した職員が今も受講者名簿を開けませんか？" data-layout="Process" data-note="人事異動時に後任への権限付与だけで終わり、前任者の権限が残り続けるケースが多く見られます。特に人事システム非連動の外部サービスを忘れずに点検します。">
+  <header class="slide-head">
+    <div class="slide-kicker">11｜事故を防ぐ・指示と確認</div>
+    <h2 class="slide-title">異動した職員が今も受講者名簿を開けませんか？</h2>
+    <p class="slide-lead">異動者の後任に権限を付けたところで、引継ぎを終えていませんか。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box">
+      <svg viewBox="0 0 1060 154" width="1060" height="154" role="img">
+          <title>異動前は一覧洗い出し、異動時は旧担当の権限解除と後任への最小付与、変更後は別人が名簿照合する流れ</title>
+        <rect x="14" y="16" width="300" height="122" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="34" y="44" fill="#6b1d35" font-size="14" font-weight="bold" font-family="sans-serif">01 異動前：洗い出し</text>
+        <rect x="34" y="58" width="260" height="30" rx="6" fill="#f1f5f9"/>
+        <text x="48" y="78" fill="#334155" font-size="13.5" font-weight="bold" font-family="sans-serif">職員・委託先の利用者一覧</text>
+        <rect x="34" y="96" width="260" height="30" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+        <text x="48" y="116" fill="#92400e" font-size="13.5" font-weight="bold" font-family="sans-serif">+ 外部サービス・共有フォルダ</text>
+
+        <path class="anim-flow" d="M322 77 L366 77" stroke="#9f2854" stroke-width="3" fill="none"/>
+        <polygon points="362,70 376,77 362,84" fill="#9f2854"/>
+
+        <rect x="382" y="16" width="316" height="122" rx="12" fill="#fff5f7" stroke="#9f2854" stroke-width="2"/>
+        <text x="402" y="44" fill="#6b1d35" font-size="14" font-weight="bold" font-family="sans-serif">02 異動・退職時：入替</text>
+        <rect x="402" y="58" width="276" height="30" rx="6" fill="#ffe4e6"/>
+        <text x="416" y="78" fill="#be123c" font-size="13.5" font-weight="bold" font-family="sans-serif">前任者：不要な権限を解除 ✕</text>
+        <rect x="402" y="96" width="276" height="30" rx="6" fill="#dcfce7"/>
+        <text x="416" y="116" fill="#15803d" font-size="13.5" font-weight="bold" font-family="sans-serif">後任者：必要範囲だけ付与 ✓</text>
+
+        <path class="anim-flow" d="M706 77 L750 77" stroke="#0f766e" stroke-width="3" fill="none"/>
+        <polygon points="746,70 760,77 746,84" fill="#0f766e"/>
+
+        <rect x="766" y="16" width="280" height="122" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="786" y="44" fill="#15803d" font-size="14" font-weight="bold" font-family="sans-serif">03 変更後：ダブルチェック</text>
+        <text x="786" y="78" fill="#1e293b" font-size="14.5" font-weight="bold" font-family="sans-serif">管理画面一覧 ＝ 新担当者名簿</text>
+        <text x="786" y="106" fill="#15803d" font-size="13.5" font-weight="bold" font-family="sans-serif">✓ 依頼者と別の人が結果を確認</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>異動前</h3></div>
+        <p>職員と委託先の利用者一覧を出し、外部サービスや共有フォルダの権限も洗い出します。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>異動・退職時</h3></div>
+        <p>業務を離れる時点に合わせて、不要な権限を解除します。後任には業務に必要な範囲だけ付与します。</p>
+      </article>
+      <article class="m-strip-card" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>変更後</h3></div>
+        <p>管理画面の一覧と新しい担当者名簿を照合します。作業を依頼した人とは別の人が結果を確認します。</p>
+      </article>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">点検ポイント</span>
+      <span>人事システムと連動していないサービスを、点検の対象に含めましょう。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">12 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 13: 12 管理者ID（権限境界シールドSVG × 3点検軸） -->
+<section class="slide" id="m13" data-title="12 管理者IDを使えるのは誰ですか？" data-layout="Split" data-note="管理者IDは影響範囲が極めて大きいため、人数と目的の精査・多要素認証（MFA）・操作ログの確認と日常用IDとの使い分けを徹底します。">
+  <header class="slide-head">
+    <div class="slide-kicker">12｜事故を防ぐ・指示と確認</div>
+    <h2 class="slide-title">管理者IDを使えるのは誰ですか？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-visual-split is-narrow-left">
+      <div class="m-svg-box" style="background:#ffffff; padding:14px;">
+        <svg viewBox="0 0 430 336" width="430" height="336" role="img">
+          <title>管理者IDは日常業務IDと分離し、多要素認証と操作ログで厳格に保護する概念図</title>
+          <rect x="16" y="14" width="398" height="170" rx="14" fill="#6b1d35"/>
+          <text x="38" y="44" fill="#fbcfe8" font-size="13" font-weight="bold" font-family="sans-serif">ADMIN PRIVILEGE（特権領域）</text>
+          <text x="38" y="76" fill="#ffffff" font-size="22" font-weight="bold" font-family="sans-serif">管理者ID</text>
+          <text x="38" y="102" fill="#f8d7e3" font-size="14" font-family="sans-serif">利用者の追加・公開範囲の変更など</text>
+          <text x="38" y="122" fill="#f8d7e3" font-size="14" font-family="sans-serif">影響の大きい操作が可能</text>
+          <rect x="38" y="138" width="166" height="30" rx="6" fill="rgba(255,255,255,0.16)" stroke="#f9a8d4" stroke-width="1"/>
+          <text x="121" y="158" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">✓ 多要素認証（MFA）</text>
+          <rect x="218" y="138" width="174" height="30" rx="6" fill="rgba(255,255,255,0.16)" stroke="#f9a8d4" stroke-width="1"/>
+          <text x="305" y="158" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">✓ 操作ログの記録</text>
+
+          <line x1="24" y1="206" x2="406" y2="206" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <rect x="135" y="193" width="160" height="26" rx="13" fill="#ffe4e6"/>
+          <text x="215" y="211" fill="#be123c" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">日常用IDと使い分け</text>
+
+          <rect x="16" y="228" width="398" height="94" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="38" y="258" fill="#475569" font-size="13" font-weight="bold" font-family="sans-serif">STANDARD USER</text>
+          <text x="38" y="286" fill="#1e293b" font-size="19" font-weight="bold" font-family="sans-serif">日常業務用のID</text>
+          <text x="38" y="308" fill="#475569" font-size="14" font-family="sans-serif">通常の閲覧・入力作業（最小権限）</text>
+        </svg>
+      </div>
+      <div class="m-stack-list">
+        <article class="m-stack-item" data-step="1">
+          <span class="m-stack-num">01</span>
+          <div>
+            <h3>人数と目的</h3>
+            <p>管理者の一覧を見て、なぜその権限が必要かを一人ずつ確認。構築時のテスト用IDも点検します。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="2">
+          <span class="m-stack-num">02</span>
+          <div>
+            <h3>本人確認</h3>
+            <p>管理者IDには多要素認証を優先します。使えない場合は代替策を情報システム担当と相談します。</p>
+          </div>
+        </article>
+        <article class="m-stack-item" data-step="3">
+          <span class="m-stack-num">03</span>
+          <div>
+            <h3>操作の記録</h3>
+            <p>いつ誰が設定を変更したか、どこで確認できるかを聞きます。日常業務用のIDとは使い分けます。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="callout-label">確認のコツ</span>
+      <span>「設定済み」と言われたら、対象の管理者全員に適用されているか確認します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">13 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 14: 13 属人化・不在時対応（フェイルオーバー図SVG＋3ステップ） -->
+<section class="slide" id="m14" data-title="13 明日、担当者が不在でも動けますか？" data-layout="Process" data-note="属人化は事故時や締切日の停止対応を止める最大要因です。副担当者の設定と、手順を『実際に開いて試す』訓練の重要性を伝えます。">
+  <header class="slide-head">
+    <div class="slide-kicker">13｜事故を防ぐ・指示と確認</div>
+    <h2 class="slide-title">明日、担当者が不在でも動けますか？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-scenario">
+      <span class="m-scenario-tag">架空事例</span>
+      <p>保育所の入所申請の締切日に電子申請システムが停止。保守窓口を知る担当者は休暇中です。</p>
+    </div>
+    <div class="m-svg-box">
+      <svg viewBox="0 0 1060 142" width="1060" height="142" role="img">
+          <title>主担当が不在でも副担当が自分のIDで共有手順書を開き保守窓口・代替受付へ接続できる体制図</title>
+        <rect x="20" y="14" width="236" height="50" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="138" y="45" fill="#64748b" font-size="15" font-weight="bold" text-anchor="middle" font-family="sans-serif">主担当（休暇・不在 ✕）</text>
+
+        <rect x="20" y="76" width="236" height="54" rx="10" fill="#6b1d35"/>
+        <text x="138" y="100" fill="#fbcfe8" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">IDを借りずに自分のIDで対応</text>
+        <text x="138" y="121" fill="#ffffff" font-size="16.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">副担当者が即座に代行 ✓</text>
+
+        <path class="anim-flow" d="M266 103 L370 72" stroke="#0f766e" stroke-width="3" fill="none"/>
+        <polygon points="365,65 380,69 369,79" fill="#0f766e"/>
+
+        <rect x="386" y="18" width="300" height="108" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="536" y="46" fill="#15803d" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">共有フォルダ・引継手順書</text>
+        <text x="536" y="74" fill="#1e293b" font-size="14.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">契約番号・保守窓口・受付時間</text>
+        <text x="536" y="100" fill="#15803d" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">停止時の代替受付手段</text>
+
+        <path class="anim-flow" d="M696 72 L780 72" stroke="#0f766e" stroke-width="3" fill="none"/>
+        <polygon points="776,65 790,72 776,79" fill="#0f766e"/>
+
+        <rect x="796" y="24" width="244" height="96" rx="12" fill="#ffffff" stroke="#6b1d35" stroke-width="2"/>
+        <text x="918" y="60" fill="#6b1d35" font-size="15.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">保守窓口へ連絡</text>
+        <text x="918" y="88" fill="#334155" font-size="14.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">＋ 住民への代替受付開始</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>代わりの人を決める</h3></div>
+        <p>副担当者を決め、本人のIDを借りずに、必要な手続や連絡ができるようにしておきます。</p>
+      </article>
+      <article class="m-strip-card" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>手順を共有する</h3></div>
+        <p>契約番号、連絡先、受付時間、停止時の代替手段を、関係者が参照できる場所にまとめます。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>実際に試す</h3></div>
+        <p>副担当者に、保守窓口と代替受付の手順をその場で探してもらいます。迷った箇所を直します。</p>
+      </article>
+    </div>
+    <div class="callout">
+      <span class="callout-label">管理職のひと言</span>
+      <span>「引継書はありますか」に加えて、「今ここで開けますか」と聞いてみましょう。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">14 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 15: 14 PDF黒塗り実演（インタラクティブ） -->
+<section class="slide" id="m15" data-title="14 黒塗りしたPDF、誰が公開前に確認しますか？" data-layout="Explanation" data-note="図形で黒塗りしただけのPDFは裏に文字データが残り、コピー＆ペーストで個人情報が漏えいします。画面の「② コピーして貼り付ける」ボタンで実演しながら、公開前の二重確認ルールを共有してください。">
+  <header class="slide-head">
+    <div class="slide-kicker">14｜事故を防ぐ・公開前の点検</div>
+    <h2 class="slide-title">黒塗りしたPDF、誰が公開前に確認しますか？</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-pdf-stage" id="pdf-demo">
+      <div class="m-paper">
+        <h3>① 図形で黒塗りしたPDF</h3>
+        <div class="m-paper-row"><span>氏名</span><span class="m-bar-black">見本　太郎</span></div>
+        <div class="m-paper-row"><span>住所</span><span class="m-bar-black">○○町1-2-3</span></div>
+      </div>
+      <div class="m-pdf-act">
+        <button type="button" class="m-demo-btn" id="btn-pdf-demo" aria-controls="pdf-demo" aria-expanded="false" data-toggle-target="pdf-demo" data-toggle-class="is-leaked" data-label-open="② コピーして貼り付ける" data-label-close="元に戻す">
+          <span data-toggle-label>② コピーして貼り付ける</span>
+        </button>
+        <span class="m-print-arrow" aria-hidden="true">② コピーして貼り付け →</span>
+      </div>
+      <div class="m-paper m-pdf-result" aria-live="polite">
+        <h3>③ 貼り付けた結果</h3>
+        <div class="m-before">黒塗りした部分は<br>どうなるでしょうか？</div>
+        <div class="m-after">
+          <div class="m-paper-row"><span>氏名</span><span class="m-bar-leak">見本　太郎</span></div>
+          <div class="m-paper-row"><span>住所</span><span class="m-bar-leak">○○町1-2-3</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="m-pdf-rules">
+      <div class="m-pdf-rule">
+        <strong>印刷してスキャンする場合</strong>
+        <p>黒塗りした箇所が読めないことを紙で確認し、スキャンしたPDFも点検する</p>
+      </div>
+      <div class="m-pdf-rule">
+        <strong>コピーして確認</strong>
+        <p>公開用PDFを開き直し、全選択して貼り付け、隠した文字が残っていないか確認する</p>
+      </div>
+      <div class="m-pdf-rule">
+        <strong>墨消し機能を使う場合</strong>
+        <p>墨消しを適用して対象のデータを削除し、非表示の情報も確認・削除する。保存後に開き直して確認する。</p>
+      </div>
+    </div>
+    <div class="m-pdf-notes">
+      <strong>作成者とは別の人が、実際に公開するファイルを開いて確認しましょう。</strong>
+      <span>※ 画像内の個人情報はコピーで確認できないため、目視での確認も必要です。</span>
+      <span>※ 公開前に、PDF内の検索結果や文書のプロパティに個人情報が残っていないか確認してください。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">15 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 16: 15 独自ドメインの廃止・維持（ドメイン乗っ取りフロー図SVG） -->
+<section class="slide" id="m16" data-title="15 サイトを閉じた後、古いURLはどうなる？" data-layout="Process" data-note="イベントや特設サイトの終了後に独自ドメインを安易に手放すと、第三者に再取得され、広報紙やチラシのQRコードから悪意あるサイトへ誘導されるおそれがあります。">
+  <header class="slide-head">
+    <div class="slide-kicker">15｜事故を防ぐ・指示と確認</div>
+    <h2 class="slide-title">サイトを閉じた後、古いURLはどうなる？</h2>
+    <p class="slide-lead">失効した独自ドメインを第三者が取得すると、以前のURLが別のサイトにつながるおそれがあります。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box" style="background:#fff5f7; border-color:#f4c2cf;">
+      <svg viewBox="0 0 1060 138" width="1060" height="138" role="img">
+          <title>広報紙や二次元コードに残った古いURLが失効ドメイン経由で第三者の別サイトへ誘導されるリスク図</title>
+        <rect x="18" y="18" width="278" height="102" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="157" y="48" fill="#475569" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">住民がアクセスする入口</text>
+        <text x="157" y="76" fill="#1e293b" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">公式サイト・広報紙</text>
+        <text x="157" y="100" fill="#1e293b" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">チラシの二次元コード</text>
+
+        <path class="anim-flow" d="M304 69 L374 69" stroke="#be123c" stroke-width="3" fill="none"/>
+        <polygon points="370,62 384,69 370,76" fill="#be123c"/>
+
+        <rect x="390" y="18" width="278" height="102" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="529" y="50" fill="#b45309" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">事業終了で契約解除</text>
+        <text x="529" y="80" fill="#1e293b" font-size="17" font-weight="bold" text-anchor="middle" font-family="sans-serif">失効した独自ドメイン</text>
+        <text x="529" y="104" fill="#92400e" font-size="13.5" text-anchor="middle" font-family="sans-serif">誰でも再取得できる状態</text>
+
+        <path class="anim-flow" d="M676 69 L746 69" stroke="#e11d48" stroke-width="3" fill="none"/>
+        <polygon points="742,62 756,69 742,76" fill="#e11d48"/>
+
+        <rect x="762" y="18" width="280" height="102" rx="12" fill="#be123c"/>
+        <text x="902" y="50" fill="#fecdd3" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">⚠ 第三者が取得</text>
+        <text x="902" y="80" fill="#ffffff" font-size="17.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">無関係・悪質な別サイト</text>
+        <text x="902" y="104" fill="#ffe4e6" font-size="13.5" text-anchor="middle" font-family="sans-serif">自治体の公式案内から誘導される</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>残る入口を調べる</h3></div>
+        <p>自治体の公式サイト、広報紙、配布済みのチラシや二次元コードに、古いURLが残っていないか調べます。</p>
+      </article>
+      <article class="m-strip-card" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>移行を計画する</h3></div>
+        <p>新しい案内先を用意し、修正できるリンクを更新。メールや外部サービスでの利用も確認します。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>管理を引き継ぐ</h3></div>
+        <p>ドメインの維持や廃止を情報システム担当と検討し、判断の理由、更新期限と担当部署を記録します。</p>
+      </article>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">判断の原則</span>
+      <span>事業の終了日と、ドメインを手放してよい時期は別に判断します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">16 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 17: 16 事故の初動ケーススタディ（濃色ステージ＋インタラクティブ回答） -->
+<section class="slide" id="m17" data-title="16 「誤送信したかもしれません」と言われたら" data-layout="Scenario" data-note="金曜17時15分の架空事例です。受講者に少し考えてもらった後、「クリックして回答を表示」ボタンで対応例を開きます。責めずに感謝し、緊急窓口への第一報と証拠保全を即座に指示するのがポイントです。">
+  <header class="slide-head">
+    <div class="slide-kicker">16｜事故の初動・報告しやすい職場</div>
+    <h2 class="slide-title">「誤送信したかもしれません」と言われたら</h2>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-case-stage">
+      <span class="m-case-time">架空事例｜金曜日の17時15分 — 部下があなたの席に駆け寄ってきました</span>
+      <blockquote class="m-speech">
+        「外部に送ったメールに、市民講座の受講者500人分の名簿を添付したかもしれません。まだ確認が取れていないのですが……」
+      </blockquote>
+    </div>
+    <div class="m-case-bar">
+      <span class="m-case-ask">最初にどう声をかけ、何を指示しますか？</span>
+      <button type="button" class="m-demo-btn" id="btn-case-toggle" aria-controls="case-answer" aria-expanded="false" data-toggle-target="case-answer" data-label-open="クリックして回答を表示" data-label-close="クリックして回答を閉じる">
+        <span data-toggle-label>クリックして回答を表示</span>
+      </button>
+    </div>
+    <div class="m-case-answer" id="case-answer" hidden>
+      <span class="ans-tag">対応例</span>
+      「知らせてくれてありがとう。私からすぐに緊急窓口へ第一報を入れます。送信記録を消さずに、宛先と添付内容を一緒に確認しましょう」
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">17 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 18: 17 第一報の後の役割分担（司令塔ハブ図SVG＋3ロール） -->
+<section class="slide" id="m18" data-title="17 第一報の後、誰に何を任せますか？" data-layout="Comparison" data-note="個人情報保護委員会『事務対応ガイド（行政機関等向け）』4-4・4-8-11（報告・本人通知・公表等）に基づき、第一報後の役割分担と法定手続の確認を整理します。">
+  <header class="slide-head">
+    <div class="slide-kicker">17｜事故の初動・報告しやすい職場</div>
+    <h2 class="slide-title">第一報の後、誰に何を任せますか？</h2>
+    <p class="slide-lead">500人分の名簿の誤送信が疑われる場面です。自団体の緊急連絡手順に沿って、例えば次のように分担します。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-svg-box" style="padding:12px 18px;">
+      <svg viewBox="0 0 1060 134" width="1060" height="134" role="img">
+          <title>管理職を司令塔として、連絡役（庁内）と確認・記録役が同時並行で初動に当たる体制図</title>
+        <rect x="20" y="20" width="290" height="94" rx="12" fill="#ffffff" stroke="#9f2854" stroke-width="2"/>
+        <text x="165" y="52" fill="#9f2854" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 01｜庁内連絡</text>
+        <text x="165" y="80" fill="#1e293b" font-size="18" font-weight="bold" text-anchor="middle" font-family="sans-serif">連絡役（庁内窓口へ）</text>
+        <text x="165" y="102" fill="#475569" font-size="13" text-anchor="middle" font-family="sans-serif">未確認を区別し続報</text>
+
+        <path class="anim-flow" d="M368 67 L320 67" stroke="#6b1d35" stroke-width="3" fill="none"/>
+        <polygon points="324,60 310,67 324,74" fill="#6b1d35"/>
+
+        <rect x="374" y="12" width="312" height="110" rx="14" fill="#6b1d35"/>
+        <text x="530" y="44" fill="#fbcfe8" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 03｜司令塔・判断</text>
+        <text x="530" y="74" fill="#ffffff" font-size="20" font-weight="bold" text-anchor="middle" font-family="sans-serif">管理職</text>
+        <text x="530" y="102" fill="#f8d7e3" font-size="13.5" text-anchor="middle" font-family="sans-serif">専門部署調整・次報告時刻・法定手続</text>
+
+        <path class="anim-flow" d="M692 67 L740 67" stroke="#6b1d35" stroke-width="3" fill="none"/>
+        <polygon points="736,60 750,67 736,74" fill="#6b1d35"/>
+
+        <rect x="750" y="20" width="290" height="94" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+        <text x="895" y="52" fill="#0f766e" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">ROLE 02｜保全・時系列</text>
+        <text x="895" y="80" fill="#1e293b" font-size="18" font-weight="bold" text-anchor="middle" font-family="sans-serif">確認・記録役</text>
+        <text x="895" y="102" fill="#475569" font-size="13" text-anchor="middle" font-family="sans-serif">証拠保全・時刻順ログ</text>
+      </svg>
+    </div>
+    <div class="m-tri-strip">
+      <article class="m-strip-card" data-step="1">
+        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>連絡役（庁内）</h3></div>
+        <p>所定の窓口に送信時刻、宛先、情報の種類、対象人数を伝えます。未確認の点を区別し、判明したら続報を入れます。</p>
+      </article>
+      <article class="m-strip-card" data-step="2">
+        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>確認・記録役</h3></div>
+        <p>送信記録やファイルを消さずに保全します。確認した事実、指示、対応の時刻を順に記録します。</p>
+      </article>
+      <article class="m-strip-card is-accent" data-step="3">
+        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>管理職</h3></div>
+        <p>被害拡大を防ぐ措置を専門部署と調整し、次の報告時刻を決めます。所管部署と法定手続を確認し、公表の要否は別に検討します。</p>
+      </article>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">法定手続の確認</span>
+      <span>庁内の第一報と並行して、個人情報保護委員会への報告と本人への通知が必要かを確認します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：個人情報保護委員会『個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）』4-4・4-8-11</span>
+    <span class="slide-num">18 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 19: 18 部下が次も相談できる第一声（NG→OK対比） -->
+<section class="slide" id="m19" data-title="18 部下が次も相談できる第一声ですか？" data-layout="Comparison" data-note="初動での管理職の第一声は、報告の速さと正確さを大きく左右します。NG表現と言い換え例を並べて確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">18｜事故の初動・報告しやすい職場</div>
+    <h2 class="slide-title">部下が次も相談できる第一声ですか？</h2>
+    <p class="slide-lead">あなたが報告する側なら、どちらの言葉を聞いた後に、次の事実を話しやすいでしょうか。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-ngok-list">
+      <div class="m-ngok-row" data-step="1">
+        <div class="m-ng-box"><span>01｜避けたい第一声</span><p>「どうして間違えたの？」</p></div>
+        <div class="m-ngok-arrow" aria-hidden="true">→</div>
+        <div class="m-ok-box"><span>報告を促す第一声</span><p>「すぐ知らせてくれてありがとう。まず何が起きたか、一緒に確認しよう」</p></div>
+      </div>
+      <div class="m-ngok-row" data-step="2">
+        <div class="m-ng-box"><span>02｜避けたい第一声</span><p>「本当に漏れたの？」</p></div>
+        <div class="m-ngok-arrow" aria-hidden="true">→</div>
+        <div class="m-ok-box"><span>報告を促す第一声</span><p>「今分かっていることと、まだ分からないことを分けて教えてください」</p></div>
+      </div>
+      <div class="m-ngok-row" data-step="3">
+        <div class="m-ng-box"><span>03｜避けたい第一声</span><p>「自分で解決して」</p></div>
+        <div class="m-ngok-arrow" aria-hidden="true">→</div>
+        <div class="m-ok-box"><span>報告を促す第一声</span><p>「私が緊急窓口に連絡します。あなたは送信記録を残して、経緯を確認してください」</p></div>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="callout-label">再発防止</span>
+      <span>初動が落ち着いたら、手順や体制のどこを変えれば再発を防げるか、チームで振り返ります。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">19 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 20: 19 まとめ 6項目セルフチェック（自己診断スコアカード） -->
+<section class="slide" id="m20" data-title="19 自部署の状況を、記録を見て答えられますか？" data-layout="Explanation" data-note="研修のまとめとして、自部署の現状を6項目で棚卸しし、「確認できる」「要確認」に分けて最初の一歩を決めます。">
+  <header class="slide-head">
+    <div class="slide-kicker">19｜まとめ・自部署での実践</div>
+    <h2 class="slide-title">自部署の状況を、記録を見て答えられますか？</h2>
+    <p class="slide-lead">6項目を「確認できる」「要確認」に分け、最初に取り組む一つを選んでください。</p>
+  </header>
+  <div class="slide-body m-body">
+    <div class="m-score-grid">
+      <article class="m-score-row" data-step="1">
+        <div class="m-score-text">
+          <span class="m-score-cat">01 台帳・保有情報</span>
+          <div class="m-score-q">① 利用中のサービスと担当者を一覧で示せますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+      <article class="m-score-row" data-step="1">
+        <div class="m-score-text">
+          <span class="m-score-cat">01 台帳・保有情報</span>
+          <div class="m-score-q">② 収集する個人情報の目的と保存期間を説明できますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+      <article class="m-score-row cat-2" data-step="2">
+        <div class="m-score-text">
+          <span class="m-score-cat">02 権限・委託先</span>
+          <div class="m-score-q">③ 旧担当者の権限を外した記録がありますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+      <article class="m-score-row cat-2" data-step="2">
+        <div class="m-score-text">
+          <span class="m-score-cat">02 権限・委託先</span>
+          <div class="m-score-q">④ 委託先の直近の点検結果を確認できますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+      <article class="m-score-row cat-3" data-step="3">
+        <div class="m-score-text">
+          <span class="m-score-cat">03 初動・引継ぎ</span>
+          <div class="m-score-q">⑤ 夜間や休日の連絡先が分かりますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+      <article class="m-score-row cat-3" data-step="3">
+        <div class="m-score-text">
+          <span class="m-score-cat">03 初動・引継ぎ</span>
+          <div class="m-score-q">⑥ 担当者が不在でも、副担当者が手順を開けますか。</div>
+        </div>
+        <div class="m-score-opts" aria-hidden="true">
+          <span class="m-opt-pill is-ok">○ 確認できる</span>
+          <span class="m-opt-pill is-warn">△ 要確認</span>
+        </div>
+      </article>
+    </div>
+    <div class="m-plan-strip">
+      <span>次のアクション：「要確認」の項目に書き添える3点セット</span>
+      <div class="m-plan-fields">
+        <span class="m-plan-box">誰が：［　　　］</span>
+        <span class="m-plan-box">いつまでに：［　　　］</span>
+        <span class="m-plan-box">何を確認するか：［　　　　］</span>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>管理職向け情報セキュリティ研修（全国自治体共通版）</span>
+    <span class="slide-num">20 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 21: 20 まとめ クロージング -->
+<section class="slide layout-divider" id="m21" data-title="20 明日、最初に何を指示しますか？" data-layout="Hero" data-note="冒頭の市民講座の事例に戻り、明日の打合せからすぐ実践できる具体的な指示フレーズ3ステップで締めくくります。">
+  <div style="display:grid; gap:26px; align-content:center;">
+    <div>
+      <span class="hero-eyebrow">20｜まとめ・自部署での実践</span>
+      <h2 class="hero-title" style="font-size:48px;">明日、最初に何を指示しますか？</h2>
+      <p class="hero-sub" style="font-size:21px; max-inline-size:none;">冒頭の市民講座の事例です。受講者名簿を誰が閲覧できるか、何を見れば説明できますか。</p>
+    </div>
+    <div class="m-close-steps">
+      <article class="m-close-card" data-step="1">
+        <span class="num">STEP 01</span>
+        <h3>明日の打合せで</h3>
+        <p>「住民の情報を扱うサービスを一つ選び、台帳と現在の公開設定を見せてください」</p>
+      </article>
+      <article class="m-close-card" data-step="2">
+        <span class="num">STEP 02</span>
+        <h3>担当と期限を決める</h3>
+        <p>「主担当と副担当で、閲覧できる人を金曜日までに確認してください。異常があればすぐに連絡を」</p>
+      </article>
+      <article class="m-close-card" data-step="3">
+        <span class="num">STEP 03</span>
+        <h3>結果を確かめる</h3>
+        <p>「次の打合せで点検記録を一緒に見ます。未対応の項目は、次に確認する日を決めましょう」</p>
+      </article>
+    </div>
+  </div>
+  <footer class="slide-foot" style="color:var(--ink-on-dark-muted); border-color:rgba(255,255,255,0.2);">
+    <span>実践の一歩：最後に、自部署で確認することを一つ、担当者と期限を添えて決めてください。</span>
+    <span class="slide-num">21 / 21</span>
+  </footer>
+</section>
