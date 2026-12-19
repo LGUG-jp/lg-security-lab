@@ -15,9 +15,9 @@
 <meta name="lgsl-foundation-version" content="${foundation_version}">
 <title>${title}</title>
 <style>
-@layer tokens, base, layouts, components, modes, print;
+@layer tokens, base, layouts, components, deck, modes, print;
 
-${inline_css}
+${inline_css}${deck_css_block}
 </style>
 </head>
 <body>
@@ -28,7 +28,7 @@ ${inline_css}
         <span class="toolbar-pill">${pill}</span>
       </span>
       <div class="toolbar-group js-only">
-        <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false">自己学習モードへ</button>
+        <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false" title="全スライドを縦に並べて閲覧（スマホ・復習向け）">縦スクロール表示へ</button>
         <button type="button" id="btn-menu-toggle" class="tb-btn tb-menu-toggle" aria-expanded="false" aria-controls="toolbar-controls">メニュー ▾</button>
       </div>
     </div>

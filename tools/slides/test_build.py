@@ -16,8 +16,8 @@ from tools.slides import build as slide_build
 ROOT = Path(__file__).resolve().parents[2]
 STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
 STARTER_OUT = ROOT / "tools/slides/starter/starter_view.html"
-PILOT_SRC = ROOT / "tools/slides/pilot/ai-vulnerability/deck.src.html"
-PILOT_OUT = ROOT / "tools/slides/pilot/ai-vulnerability/ai-vulnerability-training_pilot_view.html"
+PUB_V11_SRC = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html"
+PUB_V11_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html"
 VIEWER_JS = ROOT / "tools/slides/scripts/viewer.js"
 
 
@@ -49,24 +49,6 @@ class SlideBuilderTests(unittest.TestCase):
         # Generated starter_view.html must match --check
         rc = slide_build.main(["--check", str(STARTER_SRC), "-o", str(STARTER_OUT)])
         self.assertEqual(rc, 0)
-
-    def test_pilot_ai_vuln_deterministic_and_check(self) -> None:
-        first = slide_build.build_deck(PILOT_SRC)
-        second = slide_build.build_deck(PILOT_SRC)
-        self.assertEqual(
-            hashlib.sha256(first.encode("utf-8")).hexdigest(),
-            hashlib.sha256(second.encode("utf-8")).hexdigest(),
-        )
-        rc = slide_build.main(["--check", str(PILOT_SRC), "-o", str(PILOT_OUT)])
-        self.assertEqual(rc, 0)
-        self.assertEqual(slide_build.FOUNDATION_VERSION, "1.0.0")
-        self.assertIn('<meta name="lgsl-foundation-version" content="1.0.0">', first)
-        slides = re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', first)
-        self.assertEqual(len(slides), 25)
-        notes = re.findall(r'\bdata-note="[^"]+"', first)
-        self.assertEqual(len(notes), 25)
-        accessible_svgs = re.findall(r'<svg\b[^>]*\brole="img"', first)
-        self.assertGreaterEqual(len(accessible_svgs), 4)
 
     def test_check_fails_when_output_tampered(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -122,6 +104,27 @@ class SlideBuilderTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 slide_build.build_deck(bad)
 
+            bad_rel = Path(td) / "bad_rel.src.html"
+            bad_rel.write_text(
+                make_min_manuscript(
+                    '<style id="deck-style">.bg { background: url(./local.png); }</style>'
+                    '<section class="slide"><p>ng</p></section>'
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                slide_build.build_deck(bad_rel)
+
+            ok_frag = Path(td) / "ok_frag.src.html"
+            ok_frag.write_text(
+                make_min_manuscript(
+                    '<style id="deck-style">.g { fill: url(#hero-glow); }</style>'
+                    '<section class="slide"><p>ok</p></section>'
+                ),
+                encoding="utf-8",
+            )
+            self.assertIn("url(#hero-glow)", slide_build.build_deck(ok_frag))
+
             good = Path(td) / "good_svg.src.html"
             good.write_text(
                 make_min_manuscript(
@@ -158,19 +161,78 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn(".svg-layer.is-lit", built)
         self.assertIn("scrollY: window.scrollY", built)
         self.assertIn("getInitialStep(", built)
+        self.assertNotIn('e.key === "n"', built)
+        self.assertNotIn('e.key === "m"', built)
         self.assertIn('data-density="spacious"', built)
         self.assertIn('data-density="compact"', built)
         self.assertIn('data-show-layout-labels="true"', built)
         self.assertIn('el.inert = !visible', built)
         self.assertIn('data-compose="fill"', built)
 
-    def test_pilot_hides_layout_labels_and_uses_density(self) -> None:
-        built = slide_build.build_deck(PILOT_SRC)
+    def test_published_v1_1_hides_layout_labels_and_uses_density(self) -> None:
+        built = slide_build.build_deck(PUB_V11_SRC)
         self.assertIn('data-show-layout-labels="false"', built)
         for label in ("Comparison型", "Split型", "Process型", "Statement型", "Scenario型", "Explanation型", "Reference型"):
             self.assertNotIn(label, built)
-        self.assertIn('id="s6" data-density="spacious"', built)
-        self.assertIn('id="s18" data-density="compact"', built)
+        self.assertIn("@layer deck {", built)
+        self.assertIn('id="s23" data-compose="fill"', built)
+
+    def test_published_ai_vuln_v1_1_deterministic(self) -> None:
+        first = slide_build.build_deck(PUB_V11_SRC)
+        second = slide_build.build_deck(PUB_V11_SRC)
+        self.assertEqual(
+            hashlib.sha256(first.encode("utf-8")).hexdigest(),
+            hashlib.sha256(second.encode("utf-8")).hexdigest(),
+        )
+        rc = slide_build.main(["--check", str(PUB_V11_SRC), "-o", str(PUB_V11_OUT)])
+        self.assertEqual(rc, 0)
+        self.assertEqual(slide_build.FOUNDATION_VERSION, "1.0.0")
+        self.assertIn('<meta name="lgsl-material-version" content="v1.1">', first)
+        self.assertIn('<meta name="lgsl-foundation-version" content="1.0.0">', first)
+        self.assertIn('data-show-layout-labels="false"', first)
+        self.assertEqual(len(re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', first)), 25)
+        self.assertEqual(len(re.findall(r'\bdata-note="[^"]+"', first)), 25)
+        self.assertGreaterEqual(len(re.findall(r'<svg\b[^>]*\brole="img"', first)), 7)
+
+
+
+    def test_deck_style_extracted_into_layer_and_blocks_external_urls(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "deck.src.html"
+            src.write_text(
+                make_min_manuscript(
+                    '<style id="deck-style">.custom-box { padding: 24px; }</style>'
+                    '<section class="slide"><div class="custom-box">ok</div></section>'
+                ),
+                encoding="utf-8",
+            )
+            built = slide_build.build_deck(src)
+            self.assertIn("@layer deck {", built)
+            self.assertIn(".custom-box { padding: 24px; }", built)
+            self.assertNotIn('id="deck-style"', built)
+
+            bad = Path(td) / "bad.src.html"
+            bad.write_text(
+                make_min_manuscript(
+                    '<style id="deck-style">body { background: url(https://evil.example/a.png); }</style>'
+                    '<section class="slide"><p>ng</p></section>'
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                slide_build.build_deck(bad)
+
+
+
+    def test_watch_helpers_and_mutual_exclusion_with_check(self) -> None:
+        targets = slide_build.watch_targets(STARTER_SRC)
+        self.assertIn(STARTER_SRC, targets)
+        self.assertIn(slide_build.TEMPLATE_PATH, targets)
+        self.assertIn(VIEWER_JS, targets)
+        snap = slide_build.snapshot_mtimes(targets)
+        self.assertTrue(all(v > 0 for v in snap.values()))
+        rc = slide_build.main(["--check", "--watch", str(STARTER_SRC), "-o", str(STARTER_OUT)])
+        self.assertEqual(rc, 2)
 
 
 if __name__ == "__main__":

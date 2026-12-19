@@ -4,7 +4,7 @@
     "title": "LG-Security-Lab",
     "subtitle": "自治体職員のための情報セキュリティ対策支援ポータル",
     "repository_url": "https://github.com/LGUG-jp/lg-security-lab",
-    "updated_at": "2026-12-18"
+    "updated_at": "2026-12-19"
   },
   "taxonomies": {
     "purposes": [
@@ -324,11 +324,11 @@
         "advisor"
       ],
       "theme": "ai-vulnerability",
-      "version": "v1.0",
+      "version": "v1.1",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-17",
-      "reference_date": "2026-12-17",
+      "updated_at": "2026-12-19",
+      "reference_date": "2026-12-19",
       "published": true,
       "featured": true,
       "cover": {
@@ -338,7 +338,7 @@
         "image": "assets/thumbnails/training-ai-vuln-2026.svg"
       },
       "format_label": "HTMLスライド（オフライン対応）",
-      "shortcuts": "← → 移動 ／ N ノート ／ G 用語解説 ／ T 目次 ／ F 全画面",
+      "shortcuts": "← → / Space ステップ・移動 ／ Home・End 先頭・末尾 ／ 縦スクロール表示切替・目次・ノート・全画面・印刷（上部ボタン）",
       "meta": {
         "slides": 25,
         "duration": "本編23枚＋用語解説2枚",
@@ -349,14 +349,14 @@
       ],
       "primary_action": {
         "label": "スライドを開く",
-        "href": "training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_0_view.html"
+        "href": "training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html"
       },
       "secondary_actions": [
         {
           "label": "閲覧用HTMLをダウンロード",
           "sub": "オフライン投影・配布用",
-          "href": "training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_0_view.html",
-          "download": "ai-vulnerability-training_v1_0_view.html"
+          "href": "training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html",
+          "download": "ai-vulnerability-training_v1_1_view.html"
         },
         {
           "label": "利用手順（README_JA.txt）",
@@ -378,7 +378,8 @@
         "用語解説"
       ],
       "related_issues": [
-        16
+        16,
+        67
       ]
     },
     {
@@ -995,6 +996,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-19",
+      "label": "研修",
+      "title": "AI脆弱性診断 実践研修スライド（公開版 v1.1・共通基盤 v1.0.0 適用）",
+      "summary": "共通スライドデザインシステムへ移行し、2軸選択・候補絞り込み・契約関係図のSVG 3点追加、後半段階表示、PC自己学習モード切替、A4印刷一致に対応（#67）",
+      "item_id": "training-ai-vuln-2026"
+    },
     {
       "date": "2026-12-18",
       "label": "Webツール",

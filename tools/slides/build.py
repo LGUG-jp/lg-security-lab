@@ -17,6 +17,7 @@ import difflib
 import json
 import re
 import sys
+import time
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -57,7 +58,7 @@ REQUIRED_META_KEYS = (
 )
 
 EXTERNAL_URL_RE = re.compile(r"(?:https?:|//)", re.IGNORECASE)
-CSS_EXT_URL_RE = re.compile(r"url\(\s*['\"]?(?:https?:|//)", re.IGNORECASE)
+CSS_EXT_URL_RE = re.compile(r"url\(\s*['\"]?(?!data:|#)[^\)'\"]+", re.IGNORECASE)
 CSS_IMPORT_RE = re.compile(r"@import\b", re.IGNORECASE)
 JS_URL_RE = re.compile(r"^\s*javascript:", re.IGNORECASE)
 INLINE_EVENT_RE = re.compile(r"^on[a-z]+$", re.IGNORECASE)
@@ -137,7 +138,7 @@ def extract_block(html: str, tag: str, elem_id: str) -> tuple[str | None, str]:
     return inner, rest
 
 
-def parse_manuscript(source_path: Path) -> tuple[dict, str, str]:
+def parse_manuscript(source_path: Path) -> tuple[dict, str, str, str]:
     """原稿HTMLからメタデータ・出典HTML・スライド本体HTMLを抽出・検証する。"""
     raw = source_path.read_text(encoding="utf-8")
 
@@ -173,13 +174,18 @@ def parse_manuscript(source_path: Path) -> tuple[dict, str, str]:
     sources_raw, rest = extract_block(rest, "template", "deck-sources")
     sources_html = sources_raw if sources_raw is not None else ""
 
+    deck_style_raw, rest = extract_block(rest, "style", "deck-style")
+    deck_css = deck_style_raw if deck_style_raw is not None else ""
+    if deck_css and (CSS_EXT_URL_RE.search(deck_css) or CSS_IMPORT_RE.search(deck_css)):
+        raise ValueError("#deck-style 内に外部URL参照または @import が含まれています")
+
     body_match = re.search(r"<body\b[^>]*>(.*)</body>", rest, re.IGNORECASE | re.DOTALL)
     slides_html = (body_match.group(1) if body_match else rest).strip()
 
     if CSS_EXT_URL_RE.search(slides_html) or CSS_IMPORT_RE.search(slides_html):
         raise ValueError("原稿内に外部URL参照または @import が含まれています")
 
-    return meta, sources_html, slides_html
+    return meta, sources_html, deck_css, slides_html
 
 
 def load_inline_css() -> str:
@@ -222,7 +228,7 @@ def count_slides(slides_html: str) -> int:
 
 def build_deck(source_path: Path, theme_override: str | None = None) -> str:
     """原稿HTMLから決定的な単体HTML文字列を生成する。"""
-    meta, sources_html, slides_html = parse_manuscript(source_path)
+    meta, sources_html, deck_css, slides_html = parse_manuscript(source_path)
 
     theme = theme_override or str(meta["theme"]).strip()
     if theme not in ALLOWED_THEMES:
@@ -259,19 +265,53 @@ def build_deck(source_path: Path, theme_override: str | None = None) -> str:
         slides_html=slides_html,
         sources_html=sources_html,
         inline_css=load_inline_css(),
+        deck_css_block=(f"\n\n/* ===== deck-style ===== */\n@layer deck {{\n{deck_css}\n}}" if deck_css else ""),
         inline_js=load_inline_js(),
     )
 
     return rendered.replace("\r\n", "\n").replace("\r", "\n")
 
 
+def watch_targets(source_path: Path) -> list[Path]:
+    """--watch で監視する対象ファイル一覧（原稿・テンプレート・共通CSS/JS）を返す。"""
+    targets = [source_path, TEMPLATE_PATH, SCRIPTS_DIR / "viewer.js"]
+    targets.extend(STYLES_DIR / name for name in CSS_ORDER)
+    return targets
+
+
+def snapshot_mtimes(paths: list[Path]) -> dict[Path, int]:
+    """監視対象ファイルの更新時刻（ns）スナップショットを取得する。"""
+    snap: dict[Path, int] = {}
+    for p in paths:
+        try:
+            snap[p] = p.stat().st_mtime_ns
+        except OSError:
+            snap[p] = -1
+    return snap
+
+
+def build_once(source_path: Path, output_path: Path, theme_override: str | None = None) -> int:
+    """単発ビルドを実行して出力ファイルを書き出す。"""
+    try:
+        built = build_deck(source_path, theme_override=theme_override)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(built, encoding="utf-8", newline="\n")
+    print(f"BUILT: {output_path} <- {source_path} (foundation v{FOUNDATION_VERSION}, {len(built.encode('utf-8')):,} bytes)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="LG-Security-Lab 共通スライド基盤 単体HTMLビルダー（対象指定ビルド / --check）"
+        description="LG-Security-Lab 共通スライド基盤 単体HTMLビルダー（対象指定ビルド / --check / --watch）"
     )
     parser.add_argument("source", type=Path, help="原稿HTMLファイル（例: tools/slides/starter/deck.src.html）")
     parser.add_argument("-o", "--output", type=Path, required=True, help="出力先の単体HTMLファイルパス")
     parser.add_argument("--check", action="store_true", help="書き出さず、既存出力と生成結果がバイト一致するか検証する")
+    parser.add_argument("--watch", action="store_true", help="原稿や共通基盤の変更を監視し、保存時に自動で再ビルドする（Ctrl+C で終了）")
+    parser.add_argument("--interval", type=float, default=0.5, help="--watch 時の監視間隔（秒・既定 0.5）")
     parser.add_argument(
         "--theme",
         choices=sorted(ALLOWED_THEMES),
@@ -279,6 +319,10 @@ def main(argv: list[str] | None = None) -> int:
         help="原稿の theme 指定を一時上書きする（検証用）",
     )
     args = parser.parse_args(argv)
+
+    if args.check and args.watch:
+        print("ERROR: --check と --watch は同時に指定できません", file=sys.stderr)
+        return 2
 
     if not args.source.is_file():
         print(f"ERROR: 原稿ファイルが見つかりません: {args.source}", file=sys.stderr)
@@ -313,6 +357,24 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"OK: {args.output} matches {args.source} (foundation v{FOUNDATION_VERSION}, {len(built.encode('utf-8')):,} bytes)")
         return 0
+
+    if args.watch:
+        rc = build_once(args.source, args.output, theme_override=args.theme)
+        targets = watch_targets(args.source)
+        prev = snapshot_mtimes(targets)
+        interval = max(0.1, float(args.interval))
+        print(f"WATCHING: {args.source} (+ foundation files) -> {args.output} (Ctrl+C to stop)")
+        try:
+            while True:
+                time.sleep(interval)
+                curr = snapshot_mtimes(targets)
+                if curr != prev:
+                    prev = curr
+                    build_once(args.source, args.output, theme_override=args.theme)
+        except KeyboardInterrupt:
+            print("\nSTOPPED: watch mode ended.")
+            return 0
+        return rc
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(built, encoding="utf-8", newline="\n")

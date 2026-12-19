@@ -24,15 +24,9 @@ tools/slides/
 │   └── print.css             # A4横印刷（モード非依存・全展開）
 ├── scripts/
 │   └── viewer.js             # 閲覧制御（モード判定・ステップ・キーボード・タッチ・印刷状態維持）
-├── starter/
-│   ├── deck.src.html         # 新規教材用スターター原稿
-│   └── starter_view.html     # スターター原稿からの生成物
-├── pilot/
-│   └── ai-vulnerability/
-│       ├── deck.src.html                           # Phase 1-C 25枚実教材パイロット原稿
-│       └── ai-vulnerability-training_pilot_view.html # パイロット生成物（docs/無変更）
-└── showcase/
-    └── ai-vuln-showcase.html # Phase 1-A 比較ショーケース
+└── starter/
+    ├── deck.src.html         # 新規教材用スターター原稿
+    └── starter_view.html     # スターター原稿からの生成物
 ```
 
 ## 基本コマンド
@@ -43,20 +37,28 @@ tools/slides/
 
 ```sh
 python3 tools/slides/build.py tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
-python3 tools/slides/build.py tools/slides/pilot/ai-vulnerability/deck.src.html -o tools/slides/pilot/ai-vulnerability/ai-vulnerability-training_pilot_view.html
+python3 tools/slides/build.py docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html
 ```
 
 ### 2. 原稿と生成物の一致を検証する（`--check`）
 
 ```sh
 python3 tools/slides/build.py --check tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
-python3 tools/slides/build.py --check tools/slides/pilot/ai-vulnerability/deck.src.html -o tools/slides/pilot/ai-vulnerability/ai-vulnerability-training_pilot_view.html
+python3 tools/slides/build.py --check docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html
 ```
 
 - 決定的に生成されるため、同一の原稿・基盤から生成した出力はバイト単位で完全一致します。
 - 生成物（`*_view.html`）を直接編集すると `--check` が失敗します。必ず原稿（`*.src.html`）を編集して再ビルドしてください。
 
-### 3. 自動テストを実行する
+### 3. 保存時に自動再ビルドする（`--watch`・制作時の手間軽減）
+
+```sh
+python3 tools/slides/build.py --watch docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html
+```
+
+- 原稿（`*.src.html`）および共通CSS/JS/テンプレートの変更を検知して自動再ビルドします（外部パッケージ不要、`Ctrl+C` で終了）。
+
+### 4. 自動テストを実行する
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/slides -p "test_*.py" -v
@@ -75,7 +77,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/slides -p "test_
    - `license_code`: HTML/CSS/JS コードのライセンス
    - 任意項目: `brand`（既定 `"LG-Security-Lab"`）、`pill`（ツールバーのバッジ文言）、`allow_theme_switch`（`true` でツールバーにテーマ切替を表示、本番教材は既定 `false`）、`show_layout_labels`（`true` で目次・ノート・見出しにレイアウト名称を表示、本番教材は既定 `false`）
 2. **出典・補足ブロック（任意）**: `<template id="deck-sources">` に出典一覧や注記を HTML で記述すると、「出典・権利」モーダルへ差し込まれます。
-3. **スライド本体**: `<section class="slide ..." data-title="..." data-layout="..." data-note="...">` を並べます。
+3. **教材固有CSS（任意・推奨）**: `<style id="deck-style">` に教材固有のレイアウト・図解調整用CSSを記述すると、共通CSSの直後（`@layer deck`、閲覧モード・印刷ルールの直前）に安全に差し込まれます（外部URL参照・`@import` は自動拒否）。縦スクロール（`[data-view="study"]`）向けのレスポンシブ調整は `@media screen` 内に記述してください。
+4. **スライド本体**: `<section class="slide ..." data-title="..." data-note="...">` を並べます（`data-layout` / `data-density` / `data-compose` や `layouts.css` の各クラスはすべて任意利用です。共通部品に無理に当てはめず、スライド内容に最適な構図・図解・枠なしタイポグラフィを自由に組んでください）。
    - 段階表示したい要素には `data-step="1"`, `data-step="2"` を付与します（既定で初期表示はステップ1が表示済み。全要素を初期非表示にしたい場合のみスライドへ `data-step-start="0"` を指定）。
    - 情報密度に応じてスライドへ `data-density="spacious"`（少量情報・投影文字拡大）/ `standard`（既定）/ `compact`（高密度スライド向け）を指定できます。
    - 構図（空間の使い方）は `data-compose="center"`（既定）/ `fill`（比較・工程・グリッドの領域伸長）/ `focus`（数値・図解・大メッセージ）/ `top`（表・演習・参考資料の上寄せ）で独立制御できます。
@@ -94,8 +97,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/slides -p "test_
 
 - **3モード分離**:
   - **プレゼン（16:9）**: 固定比率（1600×900）を `.deck-viewport` 実測サイズに合わせて中央縮小表示（`ResizeObserver` 追従）。
-  - **自己学習（縦スクロール）**: 可変幅1カラム・全展開。画面幅 `<= 768px` または高さ `< 520px` で自動選択。PC でも手動切替可能で、手動設定を優先し現在スライド位置を維持します。
-  - **印刷（A4横）**: プレゼン／自己学習のどちらから印刷しても同一の 16:9・全展開ページを出力し、印刷後も元の閲覧状態（モード・ページ・ステップ・スクロール位置）を維持します。
+  - **縦スクロール表示（スマホ・復習向け）**: ツールバーの「縦スクロール表示へ」⇔「スライド表示へ」で切替。可変幅1カラム・全展開。画面幅 `<= 768px` または高さ `< 520px` で自動選択。PC でも手動切替可能で、手動設定を優先し現在スライド位置を維持します。
+  - **印刷（A4横）**: スライド表示／縦スクロール表示のどちらから印刷しても同一の 16:9・全展開ページを出力し、印刷後も元の閲覧状態（モード・ページ・ステップ・スクロール位置）を維持します。
 - **ステップ進行**:
   - 次へ（`→` / `PageDown` / `Space` / 左スワイプ）: 未展開ステップを優先して展開し、展開完了後に次スライド初期状態へ進みます。
   - 戻る（`←` / `PageUp` / 右スワイプ）: 直前ステップへ戻り、先頭ステップなら前スライドを**全展開**で表示します。

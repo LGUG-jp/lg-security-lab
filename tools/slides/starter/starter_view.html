@@ -15,7 +15,7 @@
 <meta name="lgsl-foundation-version" content="1.0.0">
 <title>スターター研修スライド｜LG-Security-Lab 共通スライド基盤</title>
 <style>
-@layer tokens, base, layouts, components, modes, print;
+@layer tokens, base, layouts, components, deck, modes, print;
 
 /* LG-Security-Lab Common Slide Foundation — Design Tokens */
 @layer tokens {
@@ -328,7 +328,36 @@
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
     gap: 36px;
-    align-items: center;
+    align-items: stretch;
+  }
+
+  .split-grid > .layer-stack,
+  .split-grid > .q-list {
+    display: grid;
+    align-content: stretch;
+  }
+
+  .split-grid > .pane-stack {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 14px;
+    align-content: stretch;
+  }
+
+  .split-grid > .pane-stack.is-tco {
+    grid-template-rows: auto 1fr;
+  }
+
+  .split-grid > .pane-stack > .tco-list {
+    display: grid;
+    align-content: stretch;
+  }
+
+  .split-grid > .side-brief,
+  .split-grid > .tco-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .split-grid.is-42-58 { grid-template-columns: 0.84fr 1.16fr; }
@@ -1423,7 +1452,7 @@
   .data-table {
     inline-size: 100%;
     border-collapse: collapse;
-    font-size: 19px;
+    font-size: 20px;
     background: #ffffff;
   }
 
@@ -1431,16 +1460,16 @@
     background: var(--theme-dark);
     color: #ffffff;
     text-align: start;
-    padding: 12px 16px;
+    padding: 16px 18px;
     font-weight: 800;
-    font-size: 18px;
+    font-size: 18.5px;
   }
 
   .data-table td {
-    padding: 12px 16px;
+    padding: 18px 18px;
     border-block-start: 1px solid var(--border-subtle);
     vertical-align: middle;
-    line-height: 1.4;
+    line-height: 1.5;
   }
 
   .data-table tbody tr.row-urgent {
@@ -1907,7 +1936,7 @@
         <span class="toolbar-pill">Starter v0.1</span>
       </span>
       <div class="toolbar-group js-only">
-        <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false">自己学習モードへ</button>
+        <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false" title="全スライドを縦に並べて閲覧（スマホ・復習向け）">縦スクロール表示へ</button>
         <button type="button" id="btn-menu-toggle" class="tb-btn tb-menu-toggle" aria-expanded="false" aria-controls="toolbar-controls">メニュー ▾</button>
       </div>
     </div>
@@ -2401,7 +2430,8 @@
     const isStudy = mode === "study";
     if (btnMode) {
       btnMode.setAttribute("aria-pressed", String(isStudy));
-      btnMode.textContent = isStudy ? "プレゼン16:9へ" : "自己学習モードへ";
+      btnMode.textContent = isStudy ? "スライド表示へ" : "縦スクロール表示へ";
+      btnMode.title = isStudy ? "1枚ずつ切り替えるプレゼン表示へ戻る" : "全スライドを縦に並べて閲覧（スマホ・復習向け）";
     }
     if (btnReveal) btnReveal.hidden = isStudy;
     if (btnFs) btnFs.hidden = isStudy;
@@ -2598,10 +2628,6 @@
         e.preventDefault();
         goToSlide(slides.length - 1, "initial");
       }
-    } else if (e.key === "n" || e.key === "N") {
-      btnNotes?.click();
-    } else if (e.key === "m" || e.key === "M") {
-      btnMode?.click();
     }
   });
 
