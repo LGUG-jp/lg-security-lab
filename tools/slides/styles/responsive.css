@@ -3,19 +3,22 @@
   @media screen {
     /* Step Reveal in Presentation Mode */
     .js-ready[data-view="present"] [data-step] {
-      opacity: 0.14;
+      opacity: 0;
       transform: translateY(6px);
+      pointer-events: none;
       transition: opacity var(--t-fast), transform var(--t-fast);
     }
 
     .js-ready[data-view="present"] [data-step].is-visible {
       opacity: 1;
       transform: none;
+      pointer-events: auto;
     }
 
     .js-ready[data-view="present"][data-reveal-all="true"] [data-step] {
       opacity: 1;
       transform: none;
+      pointer-events: auto;
     }
 
     /* PRESENTATION MODE (Fixed 16:9 Stage, Centered & Scaled to Actual Viewport) */
@@ -214,6 +217,14 @@
     [data-view="study"] .phase-bar { grid-template-columns: minmax(0, 1fr); }
     [data-view="study"] .callout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
     [data-view="study"] .svg-layer.is-dim { opacity: 1; }
+    [data-view="study"] .process-rail .proc-node::after { display: none; }
+    [data-view="study"] .slide[data-density="spacious"] .compare-panel,
+    [data-view="study"] .slide[data-density="spacious"] .grid-2x2 .cell-card,
+    [data-view="study"] .slide[data-density="spacious"] .grid-3x2 .cell-card,
+    [data-view="study"] .slide[data-density="spacious"] .proc-node {
+      min-block-size: auto;
+      padding: 16px;
+    }
 
     @media (min-width: 720px) {
       [data-view="study"] .strip-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -233,6 +244,7 @@
     .js-ready[data-view="present"] [data-step] {
       opacity: 1 !important;
       transform: none !important;
+      pointer-events: auto !important;
     }
   }
 

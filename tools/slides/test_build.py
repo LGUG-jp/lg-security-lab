@@ -157,6 +157,18 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn(".layer-item.is-focus", built)
         self.assertIn(".svg-layer.is-lit", built)
         self.assertIn("scrollY: window.scrollY", built)
+        self.assertIn("getInitialStep(", built)
+        self.assertIn('data-density="spacious"', built)
+        self.assertIn('data-density="compact"', built)
+        self.assertIn('data-show-layout-labels="true"', built)
+
+    def test_pilot_hides_layout_labels_and_uses_density(self) -> None:
+        built = slide_build.build_deck(PILOT_SRC)
+        self.assertIn('data-show-layout-labels="false"', built)
+        for label in ("Comparison型", "Split型", "Process型", "Statement型", "Scenario型", "Explanation型", "Reference型"):
+            self.assertNotIn(label, built)
+        self.assertIn('id="s6" data-density="spacious"', built)
+        self.assertIn('id="s18" data-density="compact"', built)
 
 
 if __name__ == "__main__":

@@ -73,10 +73,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/slides -p "test_
    - `reference_date`: 基準日（例: `"2026年12月19日"`）
    - `license_content`: 本文・オリジナル図解のライセンス
    - `license_code`: HTML/CSS/JS コードのライセンス
-   - 任意項目: `brand`（既定 `"LG-Security-Lab"`）、`pill`（ツールバーのバッジ文言）、`allow_theme_switch`（`true` でツールバーにテーマ切替を表示、本番教材は既定 `false`）
+   - 任意項目: `brand`（既定 `"LG-Security-Lab"`）、`pill`（ツールバーのバッジ文言）、`allow_theme_switch`（`true` でツールバーにテーマ切替を表示、本番教材は既定 `false`）、`show_layout_labels`（`true` で目次・ノート・見出しにレイアウト名称を表示、本番教材は既定 `false`）
 2. **出典・補足ブロック（任意）**: `<template id="deck-sources">` に出典一覧や注記を HTML で記述すると、「出典・権利」モーダルへ差し込まれます。
 3. **スライド本体**: `<section class="slide ..." data-title="..." data-layout="..." data-note="...">` を並べます。
-   - 段階表示したい要素には `data-step="1"`, `data-step="2"` を付与します。
+   - 段階表示したい要素には `data-step="1"`, `data-step="2"` を付与します（既定で初期表示はステップ1が表示済み。全要素を初期非表示にしたい場合のみスライドへ `data-step-start="0"` を指定）。
+   - 情報密度に応じてスライドへ `data-density="spacious"`（少量情報・拡大余白最適化）/ `standard`（既定）/ `compact`（高密度スライド向け）を指定できます（16:9投影で本文領域の65〜85%使用が目安）。
    - 演習と解答は必ず別スライドに分けてください。
    - 主要レイアウト補助クラス（`styles/layouts.css`）:
      - `.layout-hero` / `.layout-divider`（表紙・章扉・クロージング濃色スライド）
