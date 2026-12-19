@@ -1,8 +1,9 @@
-# LG-Security-Lab 研修HTMLスライド 共通デザインガイド（Phase 1-A 承認用ドラフト）
+# LG-Security-Lab 研修HTMLスライド 共通デザインガイド（v1.0）
 
-- **ステータス**: Draft v0.1（Issue #56 / #64 Phase 1-A 責任者レビュー用）
+- **ステータス**: v1.0（Issue #56 / #64・#65・#66 実教材25枚パイロット検証済み）
 - **正本パス**: `tools/slides/DESIGN.md`
 - **比較用ショーケース**: `tools/slides/showcase/ai-vuln-showcase.html`
+- **実教材検証パイロット（25枚）**: `tools/slides/pilot/ai-vulnerability/ai-vulnerability-training_pilot_view.html`
 - **適用対象**: 新規教材（#39 新人職員向け、#40 新人情シス向け）および次版改訂で段階移行する既存教材（#67）。公開済みの現行教材は本ガイド作成時点で変更しない。
 
 ---
@@ -186,7 +187,7 @@ Phase 1-A ショーケースでは主要5型を実装見本として提示し、
 
 ## 8. 後続フェーズとの接続
 
-- **Phase 1-A（`#64`・本フェーズ）**: 本ガイドとショーケースの実画面比較（改修前後・PC/スマホ/投影・4テーマ）を行い、責任者のデザイン承認を得る。
-- **Phase 1-B（`#65`）**: デザイン承認後、`tools/slides/` 配下に共通CSS（tokens/base/layouts/components/responsive/print/themes）・`viewer.js`・Python標準ライブラリによる単体HTMLビルド＆`--check` 検査・starter・README を実装する。
-- **Phase 1-C（`#66`）**: `#39`（新人職員向け）第1章を実教材として制作・検証し、Scenario/Explanation/Reference 部品を実需に合わせて仕上げ、共通基盤 **v1.0** を確定する。
-- **後続バックログ（`#67`）**: 既存3教材は次版改訂に合わせて段階移行する（一般・管理職は編集可能版と閲覧版をペア移行）。
+- **Phase 1-A（`#64`・完了 / PR `#68`）**: 本ガイドとショーケースの実画面比較を行い、デザイン承認を完了。
+- **Phase 1-B（`#65`・完了 / PR `#69`）**: `tools/slides/` 配下に共通CSS・`viewer.js`・Python標準ライブラリによる単体HTMLビルダー＆`--check` 検査・starter・README を実装。
+- **Phase 1-C（`#66`・本フェーズ）**: AI脆弱性診断研修 全25枚を `tools/slides/pilot/ai-vulnerability/` にパイロット実装（`docs/` 無変更）して実教材検証を行い、章扉・2列対比・2x2/3x2グリッド・出典一覧などの実需部品を仕上げて共通基盤 **v1.0.0** を確定。
+- **後続バックログ（`#67`）**: 公開済み教材（`docs/` 配下）の段階移行を実施する（AI脆弱性診断研修の `v1.1` 昇格、および一般・管理職版の編集可能版／閲覧版ペア移行）。

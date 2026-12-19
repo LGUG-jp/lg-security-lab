@@ -3,7 +3,7 @@
   GENERATED FILE — DO NOT EDIT DIRECTLY.
   Source: tools/slides/starter/deck.src.html
   Material Version: v0.1
-  Slide Foundation Version: 0.2.0
+  Slide Foundation Version: 1.0.0
   Build: python3 tools/slides/build.py tools/slides/starter/deck.src.html -o <output.html>
 -->
 <html lang="ja" class="no-js" data-theme="onboarding" data-view="study">
@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="lgsl-material-version" content="v0.1">
-<meta name="lgsl-foundation-version" content="0.2.0">
+<meta name="lgsl-foundation-version" content="1.0.0">
 <title>スターター研修スライド｜LG-Security-Lab 共通スライド基盤</title>
 <style>
 @layer tokens, base, layouts, components, modes, print;
@@ -606,6 +606,166 @@
     align-content: center;
     min-block-size: 0;
     min-inline-size: 0;
+  }
+
+  /* Chapter Divider & Closing Dark Slide (Hero variant) */
+  .slide.layout-divider {
+    background: linear-gradient(135deg, var(--theme-dark) 0%, var(--theme-primary) 72%, var(--theme-accent) 145%);
+    color: var(--ink-on-dark);
+    grid-template-rows: 1fr auto;
+    padding: 64px 80px 44px;
+  }
+
+  .divider-center {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 20px;
+    max-inline-size: 1120px;
+  }
+
+  .divider-center .hero-title {
+    font-size: 52px;
+    margin-block-end: 6px;
+  }
+
+  /* 2-Column Semantic Comparison (Strengths vs Limits / Risk vs Action) */
+  .compare-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .compare-panel {
+    padding: 24px 26px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 5px solid var(--theme-primary);
+    display: grid;
+    align-content: start;
+    gap: 14px;
+  }
+
+  .compare-panel.is-accent { border-block-start-color: var(--theme-accent); }
+  .compare-panel.is-warn { border-block-start-color: var(--sem-warn); background: var(--sem-warn-bg); border-color: var(--sem-warn-bd); }
+  .compare-panel.is-danger { border-block-start-color: var(--sem-danger); background: var(--sem-danger-bg); border-color: var(--sem-danger-bd); }
+
+  .compare-panel h3 {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .bullet-list {
+    display: grid;
+    gap: 10px;
+    font-size: 19px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+
+  .bullet-list li {
+    padding-inline-start: 18px;
+    position: relative;
+  }
+
+  .bullet-list li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.62em;
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 999px;
+    background: var(--theme-accent);
+  }
+
+  .compare-panel.is-warn .bullet-list li::before { background: var(--sem-warn); }
+  .compare-panel.is-danger .bullet-list li::before { background: var(--sem-danger); }
+
+  /* 2x2 Matrix & 3x2 Structured Grid */
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .grid-3x2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .cell-card {
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 5px solid var(--theme-primary);
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+
+  .cell-card.is-dark {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.24);
+    border-inline-start-color: var(--theme-accent-bright);
+    color: var(--ink-on-dark);
+  }
+
+  .cell-card.is-dark h3 { color: #ffffff; }
+  .cell-card.is-dark p { color: var(--ink-on-dark-muted); }
+
+  .cell-card .cell-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cell-card h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.3;
+  }
+
+  .cell-card p {
+    font-size: 17.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  /* Structured Reference List (Slide 23) */
+  .ref-list {
+    display: grid;
+    gap: 8px;
+    font-size: 16.5px;
+    line-height: 1.45;
+  }
+
+  .ref-list li {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-secondary);
+  }
+
+  .ref-list li strong {
+    color: var(--ink-primary);
+    margin-inline-end: 8px;
+  }
+
+  .ref-list .ref-url {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--theme-primary);
+    word-break: break-all;
   }
 }
 
@@ -1395,6 +1555,19 @@
       gap: 16px;
     }
 
+    [data-view="study"] .slide.layout-divider { padding: clamp(24px, 4vw, 48px); }
+    [data-view="study"] .divider-center .hero-title { font-size: clamp(1.5rem, 1.1rem + 2vw, 2.4rem); }
+    [data-view="study"] .compare-cols,
+    [data-view="study"] .grid-2x2,
+    [data-view="study"] .grid-3x2 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    [data-view="study"] .compare-panel,
+    [data-view="study"] .cell-card,
+    [data-view="study"] .ref-list li { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+    [data-view="study"] .compare-panel h3,
+    [data-view="study"] .cell-card h3 { font-size: 1.08rem; }
+    [data-view="study"] .bullet-list,
+    [data-view="study"] .cell-card p,
+    [data-view="study"] .ref-list { font-size: 0.94rem; }
     [data-view="study"] .strip-list { grid-template-columns: minmax(0, 1fr); }
     [data-view="study"] .axis-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px; }
     [data-view="study"] .process-rail,
@@ -1406,7 +1579,10 @@
 
     @media (min-width: 720px) {
       [data-view="study"] .strip-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      [data-view="study"] .glossary-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      [data-view="study"] .glossary-cats,
+      [data-view="study"] .compare-cols,
+      [data-view="study"] .grid-2x2,
+      [data-view="study"] .grid-3x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   }
 
@@ -1843,7 +2019,7 @@
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p><strong>教材版:</strong> v0.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v0.2.0</p>
+      <p><strong>教材版:</strong> v0.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v1.0.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
 <p>このファイルは <code>tools/slides/starter/deck.src.html</code> を正本として <code>tools/slides/build.py</code> で生成したスターター見本です。</p>
   <p>詳細なデザイン原則・レイアウト分類・色設計は <code>tools/slides/DESIGN.md</code>、ビルド手順は <code>tools/slides/README.md</code> を参照してください。</p>
