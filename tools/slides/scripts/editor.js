@@ -34,7 +34,9 @@
   const slideTitleMeta = slides.map((s) => {
     const orig = s.dataset.title || "";
     const m = orig.match(/^(\d+\s+|表紙[：:])/);
-    return { slide: s, prefix: m ? m[1] : "", orig };
+    const heading = s.querySelector("h2.slide-title, h1.hero-title, h2.hero-title");
+    const origHeading = heading ? heading.textContent.replace(/\s+/g, " ").trim() : "";
+    return { slide: s, prefix: m ? m[1] : "", orig, origHeading };
   });
 
   const read = (el) => [el.textContent, el.style.fontSize || ""];
@@ -61,7 +63,9 @@
       if (!heading) return;
       const cleanHeading = heading.textContent.replace(/\s+/g, " ").trim();
       if (!cleanHeading) return;
-      const nextTitle = `${meta.prefix}${cleanHeading}`;
+      const nextTitle = cleanHeading === meta.origHeading
+        ? meta.orig
+        : `${meta.prefix}${cleanHeading}`;
       if (s.dataset.title !== nextTitle) {
         s.dataset.title = nextTitle;
       }
