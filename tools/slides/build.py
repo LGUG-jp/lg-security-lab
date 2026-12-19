@@ -23,7 +23,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from string import Template
 
-FOUNDATION_VERSION = "1.0.0"
+FOUNDATION_VERSION = "1.1.0"
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]

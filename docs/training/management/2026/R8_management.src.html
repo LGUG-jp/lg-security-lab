@@ -1,5 +1,5 @@
 <!--
-  LG-Security-Lab 共通スライド基盤 v1.0.0 正本原稿
+  LG-Security-Lab 共通スライド基盤 v1.1.0 正本原稿
   教材: 令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）
   生成: python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management_view.html
 -->
@@ -18,7 +18,7 @@
 </script>
 
 <template id="deck-sources">
-  <p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.0.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
+  <p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.1.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
   <p>主な公開出典：地方自治法 第244条の5第2項・第244条の6、地方自治法施行規則 第16条の3（令和8年総務省令第80号）、IPA『AIセキュリティ短信』2026年11月号・12月号、IPA PHPの脆弱性（CVE-2024-4577）注意喚起、個人情報保護委員会『個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）』令和8年12月一部改正版（詳細は同ディレクトリの SOURCES.md 参照）。</p>
 </template>
 
@@ -28,6 +28,9 @@
   #m01 .hero-sub {
     max-inline-size: none;
     font-size: 24px;
+  }
+  .hero-line {
+    display: block;
   }
 
   .m-body {
@@ -1015,10 +1018,10 @@
     <div>
       <span class="hero-eyebrow">令和8年度 管理職向け情報セキュリティ研修｜標準版</span>
       <h1 class="hero-title">
-        管理職の判断で、
+        <span class="hero-line">管理職の判断で、</span>
         <span class="accent-line">住民の情報を守る</span>
       </h1>
-      <p class="hero-sub">自部署で、誰がどんな情報を扱っていますか？<br>日頃の点検から、事故の第一報を受けたときの指示まで。</p>
+      <p class="hero-sub"><span class="hero-line">自部署で、誰がどんな情報を扱っていますか？</span><span class="hero-line">日頃の点検から、事故の第一報を受けたときの指示まで。</span></p>
     </div>
     <div>
       <svg viewBox="0 0 520 480" width="520" height="480" role="img" aria-labelledby="mgmt-hero-svg-title">
@@ -1047,7 +1050,7 @@
   </div>
   <div class="hero-meta">
     <span><strong>対象</strong>管理職向け（部長級・課長級等）</span>
-    <span><strong>版数</strong>全国自治体共通版 v1.1（共通基盤 v1.0.0）</span>
+    <span><strong>版数</strong>全国自治体共通版 v1.1（共通基盤 v1.1.0）</span>
     <span><strong>所要時間</strong>個人受講 20〜30分／演習込み 約45分</span>
     <span><strong>ライセンス</strong>本文 CC BY 4.0 ／ コード MIT</span>
   </div>

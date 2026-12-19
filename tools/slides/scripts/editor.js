@@ -14,14 +14,16 @@
 
   const EDIT_SELECTOR = [
     "h1", "h2", "h3", "p", "li",
+    ".accent-line", ".hero-line",
     ".slide-kicker", ".hero-eyebrow", ".callout > span:last-child",
     ".m-case-ask", ".m-score-q", ".m-score-cat",
     ".slide-foot > span:first-child"
   ].join(", ");
 
+  /* 構造破壊を防ぐため、子要素を持たない純粋テキスト葉ノードのみ編集対象にする */
   const all = Array.from(stage.querySelectorAll(EDIT_SELECTOR)).filter((el) => {
     if (el.closest("svg, .m-pdf-stage, [aria-hidden='true'], button")) return false;
-    if (el.querySelector("h1, h2, h3, p, li")) return false;
+    if (el.childElementCount > 0) return false;
     return el.textContent.trim().length > 0;
   });
 
@@ -29,8 +31,17 @@
     el.dataset.edSlot = String(idx);
   });
 
+  const slideTitleMeta = slides.map((s) => {
+    const orig = s.dataset.title || "";
+    const m = orig.match(/^(\d+\s+|表紙[：:])/);
+    return { slide: s, prefix: m ? m[1] : "", orig };
+  });
+
   const read = (el) => [el.textContent, el.style.fontSize || ""];
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+
   const write = (el, pair) => {
+    if (same(read(el), pair)) return;
     el.textContent = pair[0];
     if (pair[1]) {
       el.style.fontSize = pair[1];
@@ -39,6 +50,32 @@
       if (!el.getAttribute("style")) el.removeAttribute("style");
     }
   };
+
+  function syncSlideTitles(doc) {
+    const targetSlides = Array.from(doc.querySelectorAll("section.slide"));
+    const tocButtons = Array.from(doc.querySelectorAll("#toc-list button"));
+    targetSlides.forEach((s, idx) => {
+      const meta = slideTitleMeta[idx];
+      if (!meta) return;
+      const heading = s.querySelector("h2.slide-title, h1.hero-title, h2.hero-title");
+      if (!heading) return;
+      const cleanHeading = heading.textContent.replace(/\s+/g, " ").trim();
+      if (!cleanHeading) return;
+      const nextTitle = `${meta.prefix}${cleanHeading}`;
+      if (s.dataset.title !== nextTitle) {
+        s.dataset.title = nextTitle;
+      }
+      if (tocButtons[idx]) {
+        const numSpan = tocButtons[idx].querySelector(".toc-num");
+        const numText = numSpan ? numSpan.textContent : String(idx + 1).padStart(2, "0");
+        tocButtons[idx].textContent = "";
+        const sp = doc.createElement ? doc.createElement("span") : document.createElement("span");
+        sp.className = "toc-num";
+        sp.textContent = numText;
+        tocButtons[idx].append(sp, document.createTextNode(` ${nextTitle}`));
+      }
+    });
+  }
 
   const originals = all.map(read);
   const stored = originals.map((a) => a.slice());
@@ -58,7 +95,6 @@
   let lastData = null;
   let busy = false;
 
-  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
   const active = () => mode === "edit";
   const isModified = () => all.some((el, i) => !same(read(el), originals[i]));
   const changed = () => JSON.stringify(mode === "before" && after ? after : all.map(read)) !== latest;
@@ -118,6 +154,7 @@
 
   function status() {
     updateCredit(document);
+    syncSlideTitles(document);
     editBtn.setAttribute("aria-pressed", String(mode !== "off"));
     editBtn.textContent = mode === "off" ? "編集" : "編集終了";
     if (mode === "off") return;
@@ -225,6 +262,7 @@
    * publicCopy === true の場合は編集用UI・スタイル・スクリプトをすべて除去して配布用HTMLにする。
    */
   function serializeDocument(publicCopy) {
+    syncSlideTitles(document);
     const out = root.cloneNode(true);
 
     // 1. <html> / <body> の実行時状態を初期値へ戻す
@@ -246,9 +284,16 @@
       s.removeAttribute("style");
     });
 
-    // 4. 段階表示（data-step）を初期未展開へリセット
+    // 4. 段階表示（data-step）・SVGフォーカス状態・inert を初期未展開へリセット
     out.querySelectorAll("[data-step]").forEach((el) => {
       el.classList.remove("is-visible");
+      el.removeAttribute("inert");
+    });
+    out.querySelectorAll("[inert]").forEach((el) => {
+      el.removeAttribute("inert");
+    });
+    out.querySelectorAll(".is-focus, .is-lit, .is-dim").forEach((el) => {
+      el.classList.remove("is-focus", "is-lit", "is-dim");
     });
 
     // 5. インタラクティブ実演・回答トグルを初期閉状態へリセット
@@ -287,6 +332,10 @@
       outModeBtn.setAttribute("aria-pressed", "false");
       outModeBtn.textContent = "縦スクロール表示へ";
     }
+    const outMenuBtn = out.querySelector("#btn-menu-toggle");
+    if (outMenuBtn) outMenuBtn.setAttribute("aria-expanded", "false");
+    const outControls = out.querySelector("#toolbar-controls");
+    if (outControls) outControls.classList.remove("is-open");
     const outRevealBtn = out.querySelector("#btn-reveal");
     if (outRevealBtn) {
       outRevealBtn.setAttribute("aria-pressed", "false");
@@ -443,6 +492,7 @@
   stage.addEventListener("input", (e) => {
     if (!active() || !e.target.hasAttribute("data-ed-slot")) return;
     updateCredit(document);
+    syncSlideTitles(document);
     flash = "";
     if (!e.isComposing) status();
   });

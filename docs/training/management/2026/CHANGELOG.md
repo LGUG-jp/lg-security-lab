@@ -2,7 +2,7 @@
 
 ## 標準版 v1.1（共通スライド基盤移行・図解＆編集基盤統合） 2026-12-20 改訂
 
-- [#67](https://github.com/LGUG-jp/lg-security-lab/issues/67) に基づき、共通スライド基盤 v1.0.0（`tools/slides/build.py`）へ移行し、正本原稿 `R8_management.src.html` から [閲覧用](R8_management_view.html) と [編集可能版](R8_management.html)（`--editable`）を単一ソースで決定的に生成する構成へ統一。
+- [#67](https://github.com/LGUG-jp/lg-security-lab/issues/67) に基づき、共通スライド基盤 v1.1.0（`tools/slides/build.py`）へ移行し、正本原稿 `R8_management.src.html` から [閲覧用](R8_management_view.html) と [編集可能版](R8_management.html)（`--editable`）を単一ソースで決定的に生成する構成へ統一。
 - 以降のURL互換性を保つためファイル名からバージョン番号を廃止し、版数は `#deck-meta`・`CHANGELOG.md`・ポータルカタログで管理。旧 `v0_1` / `v0_2` / `v1_0` HTMLファイルは整理（過去の版は Git 履歴で参照可能）。
 - 全21枚のレイアウトをカード偏重から脱却し、12枚の専用インライン図解SVG・濃淡コントラスト・画面表示用アニメーション（`prefers-reduced-motion` / A4印刷整合対応）を追加。
 - 共通編集プラグイン（`tools/slides/scripts/editor.js`）を導入し、「配布用を出力」時に実演・回答トグルや段階表示などの一時DOM状態を完全リセットする仕様を実装。WCAG 2.2 2.1.4 に配慮し、単一文字キーではなくツールバーの「編集」ボタンから起動する方式へ変更。
