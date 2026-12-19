@@ -352,10 +352,6 @@
         e.preventDefault();
         goToSlide(slides.length - 1, "initial");
       }
-    } else if (e.key === "n" || e.key === "N") {
-      btnNotes?.click();
-    } else if (e.key === "m" || e.key === "M") {
-      btnMode?.click();
     }
   });
 

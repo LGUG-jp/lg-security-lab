@@ -162,6 +162,8 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn(".svg-layer.is-lit", built)
         self.assertIn("scrollY: window.scrollY", built)
         self.assertIn("getInitialStep(", built)
+        self.assertNotIn('e.key === "n"', built)
+        self.assertNotIn('e.key === "m"', built)
         self.assertIn('data-density="spacious"', built)
         self.assertIn('data-density="compact"', built)
         self.assertIn('data-show-layout-labels="true"', built)
