@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import shutil
 import subprocess
 import tempfile
@@ -15,6 +16,8 @@ from tools.slides import build as slide_build
 ROOT = Path(__file__).resolve().parents[2]
 STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
 STARTER_OUT = ROOT / "tools/slides/starter/starter_view.html"
+PILOT_SRC = ROOT / "tools/slides/pilot/ai-vulnerability/deck.src.html"
+PILOT_OUT = ROOT / "tools/slides/pilot/ai-vulnerability/ai-vulnerability-training_pilot_view.html"
 VIEWER_JS = ROOT / "tools/slides/scripts/viewer.js"
 
 
@@ -46,6 +49,24 @@ class SlideBuilderTests(unittest.TestCase):
         # Generated starter_view.html must match --check
         rc = slide_build.main(["--check", str(STARTER_SRC), "-o", str(STARTER_OUT)])
         self.assertEqual(rc, 0)
+
+    def test_pilot_ai_vuln_deterministic_and_check(self) -> None:
+        first = slide_build.build_deck(PILOT_SRC)
+        second = slide_build.build_deck(PILOT_SRC)
+        self.assertEqual(
+            hashlib.sha256(first.encode("utf-8")).hexdigest(),
+            hashlib.sha256(second.encode("utf-8")).hexdigest(),
+        )
+        rc = slide_build.main(["--check", str(PILOT_SRC), "-o", str(PILOT_OUT)])
+        self.assertEqual(rc, 0)
+        self.assertEqual(slide_build.FOUNDATION_VERSION, "1.0.0")
+        self.assertIn('<meta name="lgsl-foundation-version" content="1.0.0">', first)
+        slides = re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', first)
+        self.assertEqual(len(slides), 25)
+        notes = re.findall(r'\bdata-note="[^"]+"', first)
+        self.assertEqual(len(notes), 25)
+        accessible_svgs = re.findall(r'<svg\b[^>]*\brole="img"', first)
+        self.assertGreaterEqual(len(accessible_svgs), 4)
 
     def test_check_fails_when_output_tampered(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -131,12 +152,26 @@ class SlideBuilderTests(unittest.TestCase):
         res = subprocess.run([node, "--check", str(VIEWER_JS)], capture_output=True, text=True)
         self.assertEqual(res.returncode, 0, msg=res.stderr)
 
-
     def test_print_and_study_sync_guards(self) -> None:
         built = slide_build.build_deck(STARTER_SRC)
         self.assertIn(".layer-item.is-focus", built)
         self.assertIn(".svg-layer.is-lit", built)
         self.assertIn("scrollY: window.scrollY", built)
+        self.assertIn("getInitialStep(", built)
+        self.assertIn('data-density="spacious"', built)
+        self.assertIn('data-density="compact"', built)
+        self.assertIn('data-show-layout-labels="true"', built)
+        self.assertIn('el.inert = !visible', built)
+        self.assertIn('data-compose="fill"', built)
+
+    def test_pilot_hides_layout_labels_and_uses_density(self) -> None:
+        built = slide_build.build_deck(PILOT_SRC)
+        self.assertIn('data-show-layout-labels="false"', built)
+        for label in ("Comparison型", "Split型", "Process型", "Statement型", "Scenario型", "Explanation型", "Reference型"):
+            self.assertNotIn(label, built)
+        self.assertIn('id="s6" data-density="spacious"', built)
+        self.assertIn('id="s18" data-density="compact"', built)
+
 
 if __name__ == "__main__":
     unittest.main()

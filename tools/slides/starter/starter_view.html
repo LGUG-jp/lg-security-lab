@@ -3,16 +3,16 @@
   GENERATED FILE — DO NOT EDIT DIRECTLY.
   Source: tools/slides/starter/deck.src.html
   Material Version: v0.1
-  Slide Foundation Version: 0.2.0
+  Slide Foundation Version: 1.0.0
   Build: python3 tools/slides/build.py tools/slides/starter/deck.src.html -o <output.html>
 -->
-<html lang="ja" class="no-js" data-theme="onboarding" data-view="study">
+<html lang="ja" class="no-js" data-theme="onboarding" data-view="study" data-show-layout-labels="true">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="lgsl-material-version" content="v0.1">
-<meta name="lgsl-foundation-version" content="0.2.0">
+<meta name="lgsl-foundation-version" content="1.0.0">
 <title>スターター研修スライド｜LG-Security-Lab 共通スライド基盤</title>
 <style>
 @layer tokens, base, layouts, components, modes, print;
@@ -318,7 +318,7 @@
   }
 
   .strip-item p {
-    font-size: 18px;
+    font-size: 20px;
     color: var(--ink-secondary);
     line-height: 1.48;
   }
@@ -369,7 +369,7 @@
   }
 
   .layer-item p {
-    font-size: 18px;
+    font-size: 20px;
     color: var(--ink-secondary);
     line-height: 1.45;
   }
@@ -437,7 +437,7 @@
   .axis-body {
     display: grid;
     gap: 10px;
-    font-size: 19px;
+    font-size: 21px;
     color: var(--ink-secondary);
   }
 
@@ -606,6 +606,370 @@
     align-content: center;
     min-block-size: 0;
     min-inline-size: 0;
+  }
+
+  /* Chapter Divider & Closing Dark Slide (Hero variant) */
+  .slide.layout-divider {
+    background: linear-gradient(135deg, var(--theme-dark) 0%, var(--theme-primary) 72%, var(--theme-accent) 145%);
+    color: var(--ink-on-dark);
+    grid-template-rows: 1fr auto;
+    padding: 64px 80px 44px;
+  }
+
+  .divider-center {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 20px;
+    max-inline-size: 1120px;
+  }
+
+  .divider-center .hero-title {
+    font-size: 52px;
+    margin-block-end: 6px;
+  }
+
+  /* 2-Column Semantic Comparison (Strengths vs Limits / Risk vs Action) */
+  .compare-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .compare-panel {
+    padding: 24px 26px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 5px solid var(--theme-primary);
+    display: grid;
+    align-content: start;
+    gap: 14px;
+  }
+
+  .compare-panel.is-accent { border-block-start-color: var(--theme-accent); }
+  .compare-panel.is-warn { border-block-start-color: var(--sem-warn); background: var(--sem-warn-bg); border-color: var(--sem-warn-bd); }
+  .compare-panel.is-danger { border-block-start-color: var(--sem-danger); background: var(--sem-danger-bg); border-color: var(--sem-danger-bd); }
+
+  .compare-panel h3 {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .bullet-list {
+    display: grid;
+    gap: 11px;
+    font-size: 20.5px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+
+  .bullet-list li {
+    padding-inline-start: 18px;
+    position: relative;
+  }
+
+  .bullet-list li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.62em;
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 999px;
+    background: var(--theme-accent);
+  }
+
+  .compare-panel.is-warn .bullet-list li::before { background: var(--sem-warn); }
+  .compare-panel.is-danger .bullet-list li::before { background: var(--sem-danger); }
+
+  /* 2x2 Matrix & 3x2 Structured Grid */
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .grid-3x2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .cell-card {
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 5px solid var(--theme-primary);
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+
+  .cell-card.is-dark {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.24);
+    border-inline-start-color: var(--theme-accent-bright);
+    color: var(--ink-on-dark);
+  }
+
+  .cell-card.is-dark h3 { color: #ffffff; }
+  .cell-card.is-dark p { color: var(--ink-on-dark-muted); }
+
+  .cell-card .cell-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cell-card h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.3;
+  }
+
+  .cell-card p {
+    font-size: 17.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  /* Structured Reference List (Slide 23) */
+  .ref-list {
+    display: grid;
+    gap: 8px;
+    font-size: 16.5px;
+    line-height: 1.45;
+  }
+
+  .ref-list li {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-secondary);
+  }
+
+  .ref-list li strong {
+    color: var(--ink-primary);
+    margin-inline-end: 8px;
+  }
+
+  .ref-list .ref-url {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--theme-primary);
+    word-break: break-all;
+  }
+
+  /* Layout Label Visibility (hidden by default for published/pilot decks) */
+  html:not([data-show-layout-labels="true"]) .layout-tag {
+    display: none;
+  }
+
+  /* Process Rail Directional Connectors (16:9 Presentation & Print) */
+  .process-rail {
+    gap: 24px;
+  }
+
+  .process-rail .proc-node:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    inset-inline-end: -21px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--theme-accent);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* Spatial Composition System (center / fill / focus / top)
+     Separates spatial allocation from content density (data-density) */
+  .slide[data-compose="center"] .slide-body {
+    align-content: center;
+  }
+
+  .slide[data-compose="focus"] .slide-body {
+    align-content: center;
+    justify-items: stretch;
+  }
+
+  .slide[data-compose="top"] .slide-body {
+    align-content: start;
+  }
+
+  .slide[data-compose="fill"] .slide-body {
+    display: grid;
+    align-content: center;
+    gap: 24px;
+  }
+
+  .slide[data-compose="fill"] .compare-cols,
+  .slide[data-compose="fill"] .grid-2x2,
+  .slide[data-compose="fill"] .grid-3x2,
+  .slide[data-compose="fill"] .process-rail {
+    align-items: stretch;
+  }
+
+  .slide[data-compose="fill"] .compare-panel,
+  .slide[data-compose="fill"] .cell-card {
+    align-content: start;
+  }
+
+  /* 3-Tier Content Density System (spacious / standard / compact)
+     Upgrades projection typography (1600x900) without adding filler text */
+  .slide[data-density="spacious"] {
+    padding: 46px 68px 34px;
+    gap: 24px;
+  }
+
+  .slide[data-density="spacious"] .slide-title {
+    font-size: 44px;
+  }
+
+  .slide[data-density="spacious"] .slide-lead {
+    font-size: 25px;
+  }
+
+  .slide[data-density="spacious"] .slide-body {
+    gap: 24px;
+  }
+
+  .slide[data-density="spacious"] .compare-cols {
+    gap: 28px;
+  }
+
+  .slide[data-density="spacious"] .compare-panel {
+    padding: 32px 38px;
+    gap: 20px;
+  }
+
+  .slide[data-density="spacious"] .compare-panel h3 {
+    font-size: 30px;
+  }
+
+  .slide[data-density="spacious"] .bullet-list {
+    gap: 18px;
+    font-size: 25px;
+    line-height: 1.54;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 {
+    gap: 24px;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 .cell-card {
+    padding: 28px 34px;
+    gap: 14px;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 .cell-card h3 {
+    font-size: 28px;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 .cell-card p {
+    font-size: 24px;
+    line-height: 1.52;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 {
+    gap: 22px;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 .cell-card {
+    padding: 24px 26px;
+    gap: 12px;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 .cell-card h3 {
+    font-size: 25px;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 .cell-card p {
+    font-size: 22px;
+    line-height: 1.48;
+  }
+
+  .slide[data-density="spacious"] .phase-bar {
+    gap: 24px;
+    margin-block-end: 0;
+  }
+
+  .slide[data-density="spacious"] .phase-pill {
+    padding: 10px 14px;
+    font-size: 16.5px;
+  }
+
+  .slide[data-density="spacious"] .proc-node {
+    padding: 26px 20px;
+    gap: 14px;
+  }
+
+  .slide[data-density="spacious"] .proc-num {
+    inline-size: 44px;
+    block-size: 44px;
+    font-size: 20px;
+  }
+
+  .slide[data-density="spacious"] .proc-node h3 {
+    font-size: 24px;
+  }
+
+  .slide[data-density="spacious"] .proc-node p {
+    font-size: 20.5px;
+    line-height: 1.52;
+  }
+
+  .slide[data-density="spacious"] .callout {
+    padding: 18px 26px;
+    font-size: 22px;
+  }
+
+  .slide[data-density="compact"] {
+    padding: 36px 58px 28px;
+    gap: 16px;
+  }
+
+  .slide[data-density="compact"] .slide-title {
+    font-size: 36px;
+  }
+
+  .slide[data-density="compact"] .slide-lead {
+    font-size: 20px;
+  }
+
+  .slide[data-density="compact"] .slide-body {
+    gap: 14px;
+  }
+
+  .slide[data-density="compact"] .q-list {
+    gap: 10px;
+  }
+
+  .slide[data-density="compact"] .q-item {
+    padding: 11px 16px;
+  }
+
+  .slide[data-density="compact"] .q-item h3 {
+    font-size: 19px;
+  }
+
+  .slide[data-density="compact"] .q-item p {
+    font-size: 16.5px;
+    line-height: 1.4;
+  }
+
+  .slide[data-density="compact"] .callout {
+    padding: 11px 16px;
+    font-size: 17px;
   }
 }
 
@@ -1205,19 +1569,22 @@
   @media screen {
     /* Step Reveal in Presentation Mode */
     .js-ready[data-view="present"] [data-step] {
-      opacity: 0.14;
+      opacity: 0;
       transform: translateY(6px);
+      pointer-events: none;
       transition: opacity var(--t-fast), transform var(--t-fast);
     }
 
     .js-ready[data-view="present"] [data-step].is-visible {
       opacity: 1;
       transform: none;
+      pointer-events: auto;
     }
 
     .js-ready[data-view="present"][data-reveal-all="true"] [data-step] {
       opacity: 1;
       transform: none;
+      pointer-events: auto;
     }
 
     /* PRESENTATION MODE (Fixed 16:9 Stage, Centered & Scaled to Actual Viewport) */
@@ -1395,6 +1762,19 @@
       gap: 16px;
     }
 
+    [data-view="study"] .slide.layout-divider { padding: clamp(24px, 4vw, 48px); }
+    [data-view="study"] .divider-center .hero-title { font-size: clamp(1.5rem, 1.1rem + 2vw, 2.4rem); }
+    [data-view="study"] .compare-cols,
+    [data-view="study"] .grid-2x2,
+    [data-view="study"] .grid-3x2 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    [data-view="study"] .compare-panel,
+    [data-view="study"] .cell-card,
+    [data-view="study"] .ref-list li { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+    [data-view="study"] .compare-panel h3,
+    [data-view="study"] .cell-card h3 { font-size: 1.08rem; }
+    [data-view="study"] .bullet-list,
+    [data-view="study"] .cell-card p,
+    [data-view="study"] .ref-list { font-size: 0.94rem; }
     [data-view="study"] .strip-list { grid-template-columns: minmax(0, 1fr); }
     [data-view="study"] .axis-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px; }
     [data-view="study"] .process-rail,
@@ -1403,10 +1783,23 @@
     [data-view="study"] .phase-bar { grid-template-columns: minmax(0, 1fr); }
     [data-view="study"] .callout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
     [data-view="study"] .svg-layer.is-dim { opacity: 1; }
+    [data-view="study"] .process-rail .proc-node::after { display: none; }
+    [data-view="study"] .slide[data-compose="fill"] .slide-body {
+      align-content: start;
+    }
+    [data-view="study"] .slide[data-density="spacious"] .compare-panel,
+    [data-view="study"] .slide[data-density="spacious"] .grid-2x2 .cell-card,
+    [data-view="study"] .slide[data-density="spacious"] .grid-3x2 .cell-card,
+    [data-view="study"] .slide[data-density="spacious"] .proc-node {
+      padding: 16px;
+    }
 
     @media (min-width: 720px) {
       [data-view="study"] .strip-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      [data-view="study"] .glossary-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      [data-view="study"] .glossary-cats,
+      [data-view="study"] .compare-cols,
+      [data-view="study"] .grid-2x2,
+      [data-view="study"] .grid-3x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   }
 
@@ -1419,6 +1812,7 @@
     .js-ready[data-view="present"] [data-step] {
       opacity: 1 !important;
       transform: none !important;
+      pointer-events: auto !important;
     }
   }
 
@@ -1843,7 +2237,7 @@
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p><strong>教材版:</strong> v0.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v0.2.0</p>
+      <p><strong>教材版:</strong> v0.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v1.0.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
 <p>このファイルは <code>tools/slides/starter/deck.src.html</code> を正本として <code>tools/slides/build.py</code> で生成したスターター見本です。</p>
   <p>詳細なデザイン原則・レイアウト分類・色設計は <code>tools/slides/DESIGN.md</code>、ビルド手順は <code>tools/slides/README.md</code> を参照してください。</p>
@@ -1888,6 +2282,7 @@
   const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
   const prefersReduced = () => reducedMotionMq.matches;
   const shouldAutoStudy = () => window.innerWidth <= 768 || window.innerHeight < 520;
+  const showLayoutLabels = root.dataset.showLayoutLabels === "true";
 
   let current = 0;
   let currentStep = 0;
@@ -1902,6 +2297,16 @@
       if (n > max) max = n;
     });
     return max;
+  }
+
+  function getInitialStep(slide) {
+    const maxStep = getMaxStep(slide);
+    if (maxStep === 0) return 0;
+    if (slide.dataset.stepStart !== undefined) {
+      const parsed = Number(slide.dataset.stepStart);
+      if (!Number.isNaN(parsed)) return Math.max(0, Math.min(maxStep, parsed));
+    }
+    return 1;
   }
 
   function applyScale() {
@@ -1923,8 +2328,10 @@
 
     slide.querySelectorAll("[data-step]").forEach((el) => {
       const n = Number(el.dataset.step) || 0;
-      el.classList.toggle("is-visible", n <= effStep);
+      const visible = n <= effStep;
+      el.classList.toggle("is-visible", visible);
       el.classList.toggle("is-focus", !full && maxStep > 0 && n === effStep);
+      el.inert = !visible;
     });
 
     if (slide.dataset.svgSync === "layers") {
@@ -1958,15 +2365,16 @@
     if (progressFill) progressFill.style.inlineSize = `${((current + 1) / slides.length) * 100}%`;
 
     const maxStep = getMaxStep(slide);
+    const initialStep = getInitialStep(slide);
     const isStudy = root.dataset.view === "study";
-    if (btnPrev) btnPrev.disabled = isStudy ? current === 0 : (current === 0 && currentStep === 0);
+    if (btnPrev) btnPrev.disabled = isStudy ? current === 0 : (current === 0 && currentStep <= initialStep);
     const atEnd = isStudy
       ? current === slides.length - 1
       : (current === slides.length - 1 && (revealAll || prefersReduced() || currentStep >= maxStep));
     if (btnNext) btnNext.disabled = atEnd;
 
     if (notesTitle) {
-      const layoutLabel = slide.dataset.layout ? `：${slide.dataset.layout}` : "";
+      const layoutLabel = (showLayoutLabels && slide.dataset.layout) ? `：${slide.dataset.layout}` : "";
       notesTitle.textContent = `発表者ノート（${current + 1} / ${slides.length}${layoutLabel}）`;
     }
     if (notesBody) {
@@ -2010,7 +2418,7 @@
     const nextIdx = Math.max(0, Math.min(slides.length - 1, index));
     current = nextIdx;
     const maxStep = getMaxStep(slides[current]);
-    currentStep = stepMode === "full" ? maxStep : 0;
+    currentStep = stepMode === "full" ? maxStep : getInitialStep(slides[current]);
     renderSlide();
     if (root.dataset.view === "study") {
       slides[current].scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
@@ -2036,7 +2444,8 @@
       goToSlide(current - 1, "initial");
       return;
     }
-    if (!revealAll && !prefersReduced() && currentStep > 0) {
+    const initialStep = getInitialStep(slides[current]);
+    if (!revealAll && !prefersReduced() && currentStep > initialStep) {
       currentStep -= 1;
       renderSlide();
     } else if (current > 0) {
@@ -2064,7 +2473,7 @@
       btn.appendChild(numSpan);
       btn.appendChild(titleSpan);
 
-      if (s.dataset.layout) {
+      if (showLayoutLabels && s.dataset.layout) {
         const badgeSpan = document.createElement("span");
         badgeSpan.className = "badge badge-theme";
         badgeSpan.style.marginInlineStart = "auto";
@@ -2292,6 +2701,7 @@
     requestAnimationFrame(applyScale);
   });
 
+  currentStep = getInitialStep(slides[0]);
   setMode(shouldAutoStudy() ? "study" : "present", false);
 })();
 </script>

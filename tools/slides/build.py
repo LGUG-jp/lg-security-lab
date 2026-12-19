@@ -22,7 +22,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from string import Template
 
-FOUNDATION_VERSION = "0.2.0"
+FOUNDATION_VERSION = "1.0.0"
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -238,6 +238,7 @@ def build_deck(source_path: Path, theme_override: str | None = None) -> str:
         rel_source = source_path.name
 
     allow_theme_switch = bool(meta.get("allow_theme_switch", False))
+    show_layout_labels = "true" if bool(meta.get("show_layout_labels", False)) else "false"
     tmpl = Template(TEMPLATE_PATH.read_text(encoding="utf-8"))
 
     rendered = tmpl.substitute(
@@ -246,6 +247,7 @@ def build_deck(source_path: Path, theme_override: str | None = None) -> str:
         foundation_version=FOUNDATION_VERSION,
         lang=escape(str(meta.get("lang", "ja"))),
         theme=escape(theme),
+        show_layout_labels=show_layout_labels,
         title=escape(str(meta["title"])),
         brand=escape(str(meta.get("brand", "LG-Security-Lab"))),
         pill=escape(str(meta.get("pill", meta["material_version"]))),

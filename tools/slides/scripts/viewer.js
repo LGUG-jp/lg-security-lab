@@ -35,6 +35,7 @@
   const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
   const prefersReduced = () => reducedMotionMq.matches;
   const shouldAutoStudy = () => window.innerWidth <= 768 || window.innerHeight < 520;
+  const showLayoutLabels = root.dataset.showLayoutLabels === "true";
 
   let current = 0;
   let currentStep = 0;
@@ -49,6 +50,16 @@
       if (n > max) max = n;
     });
     return max;
+  }
+
+  function getInitialStep(slide) {
+    const maxStep = getMaxStep(slide);
+    if (maxStep === 0) return 0;
+    if (slide.dataset.stepStart !== undefined) {
+      const parsed = Number(slide.dataset.stepStart);
+      if (!Number.isNaN(parsed)) return Math.max(0, Math.min(maxStep, parsed));
+    }
+    return 1;
   }
 
   function applyScale() {
@@ -70,8 +81,10 @@
 
     slide.querySelectorAll("[data-step]").forEach((el) => {
       const n = Number(el.dataset.step) || 0;
-      el.classList.toggle("is-visible", n <= effStep);
+      const visible = n <= effStep;
+      el.classList.toggle("is-visible", visible);
       el.classList.toggle("is-focus", !full && maxStep > 0 && n === effStep);
+      el.inert = !visible;
     });
 
     if (slide.dataset.svgSync === "layers") {
@@ -105,15 +118,16 @@
     if (progressFill) progressFill.style.inlineSize = `${((current + 1) / slides.length) * 100}%`;
 
     const maxStep = getMaxStep(slide);
+    const initialStep = getInitialStep(slide);
     const isStudy = root.dataset.view === "study";
-    if (btnPrev) btnPrev.disabled = isStudy ? current === 0 : (current === 0 && currentStep === 0);
+    if (btnPrev) btnPrev.disabled = isStudy ? current === 0 : (current === 0 && currentStep <= initialStep);
     const atEnd = isStudy
       ? current === slides.length - 1
       : (current === slides.length - 1 && (revealAll || prefersReduced() || currentStep >= maxStep));
     if (btnNext) btnNext.disabled = atEnd;
 
     if (notesTitle) {
-      const layoutLabel = slide.dataset.layout ? `：${slide.dataset.layout}` : "";
+      const layoutLabel = (showLayoutLabels && slide.dataset.layout) ? `：${slide.dataset.layout}` : "";
       notesTitle.textContent = `発表者ノート（${current + 1} / ${slides.length}${layoutLabel}）`;
     }
     if (notesBody) {
@@ -157,7 +171,7 @@
     const nextIdx = Math.max(0, Math.min(slides.length - 1, index));
     current = nextIdx;
     const maxStep = getMaxStep(slides[current]);
-    currentStep = stepMode === "full" ? maxStep : 0;
+    currentStep = stepMode === "full" ? maxStep : getInitialStep(slides[current]);
     renderSlide();
     if (root.dataset.view === "study") {
       slides[current].scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
@@ -183,7 +197,8 @@
       goToSlide(current - 1, "initial");
       return;
     }
-    if (!revealAll && !prefersReduced() && currentStep > 0) {
+    const initialStep = getInitialStep(slides[current]);
+    if (!revealAll && !prefersReduced() && currentStep > initialStep) {
       currentStep -= 1;
       renderSlide();
     } else if (current > 0) {
@@ -211,7 +226,7 @@
       btn.appendChild(numSpan);
       btn.appendChild(titleSpan);
 
-      if (s.dataset.layout) {
+      if (showLayoutLabels && s.dataset.layout) {
         const badgeSpan = document.createElement("span");
         badgeSpan.className = "badge badge-theme";
         badgeSpan.style.marginInlineStart = "auto";
@@ -439,5 +454,6 @@
     requestAnimationFrame(applyScale);
   });
 
+  currentStep = getInitialStep(slides[0]);
   setMode(shouldAutoStudy() ? "study" : "present", false);
 })();

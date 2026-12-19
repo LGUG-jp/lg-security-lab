@@ -1,6 +1,6 @@
 # 共通スライド基盤（`tools/slides/`）
 
-通常の HTML 原稿（`*.src.html`）を正本とし、共通 CSS・`viewer.js` を Python 標準ライブラリのみで埋め込んで、**オフライン動作する単体 HTML スライド**を決定的に生成する基盤です。
+通常の HTML 原稿（`*.src.html`）を正本とし、共通 CSS・`viewer.js` を Python 標準ライブラリのみで埋め込んで、**オフライン動作する単体 HTML スライド**を決定的に生成する基盤です（現行基盤バージョン: **v1.0.0**）。
 
 デザイン原則・トークン・レイアウト分類・色設計の正本は [`DESIGN.md`](./DESIGN.md) を参照してください。
 
@@ -8,7 +8,7 @@
 
 ```text
 tools/slides/
-├── DESIGN.md                 # デザインガイド正本
+├── DESIGN.md                 # デザインガイド正本（v1.0）
 ├── README.md                 # 本ドキュメント（使い方・運用ルール）
 ├── build.py                  # 単体HTMLビルダー（Python標準ライブラリのみ / --check 対応）
 ├── test_build.py             # ビルダー・検証ルールの自動テスト
@@ -18,7 +18,7 @@ tools/slides/
 │   ├── tokens.css            # Neutral / Semantic / Scale トークン
 │   ├── themes.css            # 4テーマ（ai-vuln / general / management / onboarding）
 │   ├── base.css              # リセット・タイポグラフィ・フォーカス・sr-only
-│   ├── layouts.css           # 9種レイアウト（Hero〜Free）
+│   ├── layouts.css           # 9種レイアウト＋実教材検証済みグリッド・対比・章扉・出典部品
 │   ├── components.css        # ツールバー・カード・表・コールアウト・ダイアログ・ノート
 │   ├── responsive.css        # プレゼン16:9 / 自己学習（縦スクロール）/ reduced-motion / forced-colors
 │   └── print.css             # A4横印刷（モード非依存・全展開）
@@ -27,6 +27,10 @@ tools/slides/
 ├── starter/
 │   ├── deck.src.html         # 新規教材用スターター原稿
 │   └── starter_view.html     # スターター原稿からの生成物
+├── pilot/
+│   └── ai-vulnerability/
+│       ├── deck.src.html                           # Phase 1-C 25枚実教材パイロット原稿
+│       └── ai-vulnerability-training_pilot_view.html # パイロット生成物（docs/無変更）
 └── showcase/
     └── ai-vuln-showcase.html # Phase 1-A 比較ショーケース
 ```
@@ -39,12 +43,14 @@ tools/slides/
 
 ```sh
 python3 tools/slides/build.py tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
+python3 tools/slides/build.py tools/slides/pilot/ai-vulnerability/deck.src.html -o tools/slides/pilot/ai-vulnerability/ai-vulnerability-training_pilot_view.html
 ```
 
 ### 2. 原稿と生成物の一致を検証する（`--check`）
 
 ```sh
 python3 tools/slides/build.py --check tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
+python3 tools/slides/build.py --check tools/slides/pilot/ai-vulnerability/deck.src.html -o tools/slides/pilot/ai-vulnerability/ai-vulnerability-training_pilot_view.html
 ```
 
 - 決定的に生成されるため、同一の原稿・基盤から生成した出力はバイト単位で完全一致します。
@@ -67,18 +73,29 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/slides -p "test_
    - `reference_date`: 基準日（例: `"2026年12月19日"`）
    - `license_content`: 本文・オリジナル図解のライセンス
    - `license_code`: HTML/CSS/JS コードのライセンス
-   - 任意項目: `brand`（既定 `"LG-Security-Lab"`）、`pill`（ツールバーのバッジ文言）、`allow_theme_switch`（`true` でツールバーにテーマ切替を表示、本番教材は既定 `false`）
+   - 任意項目: `brand`（既定 `"LG-Security-Lab"`）、`pill`（ツールバーのバッジ文言）、`allow_theme_switch`（`true` でツールバーにテーマ切替を表示、本番教材は既定 `false`）、`show_layout_labels`（`true` で目次・ノート・見出しにレイアウト名称を表示、本番教材は既定 `false`）
 2. **出典・補足ブロック（任意）**: `<template id="deck-sources">` に出典一覧や注記を HTML で記述すると、「出典・権利」モーダルへ差し込まれます。
 3. **スライド本体**: `<section class="slide ..." data-title="..." data-layout="..." data-note="...">` を並べます。
-   - 段階表示したい要素には `data-step="1"`, `data-step="2"` を付与します。
+   - 段階表示したい要素には `data-step="1"`, `data-step="2"` を付与します（既定で初期表示はステップ1が表示済み。全要素を初期非表示にしたい場合のみスライドへ `data-step-start="0"` を指定）。
+   - 情報密度に応じてスライドへ `data-density="spacious"`（少量情報・投影文字拡大）/ `standard`（既定）/ `compact`（高密度スライド向け）を指定できます。
+   - 構図（空間の使い方）は `data-compose="center"`（既定）/ `fill`（比較・工程・グリッドの領域伸長）/ `focus`（数値・図解・大メッセージ）/ `top`（表・演習・参考資料の上寄せ）で独立制御できます。
    - 演習と解答は必ず別スライドに分けてください。
+   - 主要レイアウト補助クラス（`styles/layouts.css`）:
+     - `.layout-hero` / `.layout-divider`（表紙・章扉・クロージング濃色スライド）
+     - `.layout-statement`（大メッセージ＋3点ストリップ）
+     - `.split-grid`（非対称2分割・図解併用）
+     - `.compare-cols` / `.compare-panel` / `.bullet-list`（2列対比・強み/限界・判定軸）
+     - `.grid-2x2` / `.grid-3x2` / `.cell-card`（`.is-dark` 対応。4論点・6原則・安全管理ゲート等）
+     - `.process-flow`（3〜5段階プロセス）
+     - `.data-table`（優先度バッジ付き構造化表）
+     - `.ref-list` / `.glossary-grid`（公開出典一覧・2列用語集）
 
 ## 閲覧・操作仕様
 
 - **3モード分離**:
   - **プレゼン（16:9）**: 固定比率（1600×900）を `.deck-viewport` 実測サイズに合わせて中央縮小表示（`ResizeObserver` 追従）。
   - **自己学習（縦スクロール）**: 可変幅1カラム・全展開。画面幅 `<= 768px` または高さ `< 520px` で自動選択。PC でも手動切替可能で、手動設定を優先し現在スライド位置を維持します。
-  - **印刷（A4横）**: プレゼン／自己学習のどちらから印刷しても同一の 16:9・全展開ページを出力し、印刷後も元の閲覧状態（モード・ページ・ステップ）を維持します。
+  - **印刷（A4横）**: プレゼン／自己学習のどちらから印刷しても同一の 16:9・全展開ページを出力し、印刷後も元の閲覧状態（モード・ページ・ステップ・スクロール位置）を維持します。
 - **ステップ進行**:
   - 次へ（`→` / `PageDown` / `Space` / 左スワイプ）: 未展開ステップを優先して展開し、展開完了後に次スライド初期状態へ進みます。
   - 戻る（`←` / `PageUp` / 右スワイプ）: 直前ステップへ戻り、先頭ステップなら前スライドを**全展開**で表示します。
