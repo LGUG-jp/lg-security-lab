@@ -274,7 +274,7 @@ def build_deck(source_path: Path, theme_override: str | None = None) -> str:
 
 def watch_targets(source_path: Path) -> list[Path]:
     """--watch で監視する対象ファイル一覧（原稿・テンプレート・共通CSS/JS）を返す。"""
-    targets = [source_path, TEMPLATE_PATH, SCRIPT_PATH]
+    targets = [source_path, TEMPLATE_PATH, SCRIPTS_DIR / "viewer.js"]
     targets.extend(STYLES_DIR / name for name in CSS_ORDER)
     return targets
 

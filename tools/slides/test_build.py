@@ -207,7 +207,7 @@ class SlideBuilderTests(unittest.TestCase):
         targets = slide_build.watch_targets(STARTER_SRC)
         self.assertIn(STARTER_SRC, targets)
         self.assertIn(slide_build.TEMPLATE_PATH, targets)
-        self.assertIn(slide_build.SCRIPT_PATH, targets)
+        self.assertIn(VIEWER_JS, targets)
         snap = slide_build.snapshot_mtimes(targets)
         self.assertTrue(all(v > 0 for v in snap.values()))
         rc = slide_build.main(["--check", "--watch", str(STARTER_SRC), "-o", str(STARTER_OUT)])
