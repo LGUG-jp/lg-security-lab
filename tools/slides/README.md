@@ -24,15 +24,9 @@ tools/slides/
 │   └── print.css             # A4横印刷（モード非依存・全展開）
 ├── scripts/
 │   └── viewer.js             # 閲覧制御（モード判定・ステップ・キーボード・タッチ・印刷状態維持）
-├── starter/
-│   ├── deck.src.html         # 新規教材用スターター原稿
-│   └── starter_view.html     # スターター原稿からの生成物
-├── pilot/
-│   └── ai-vulnerability/
-│       ├── deck.src.html                           # Phase 1-C 25枚実教材パイロット原稿
-│       └── ai-vulnerability-training_pilot_view.html # パイロット生成物（docs/無変更）
-└── showcase/
-    └── ai-vuln-showcase.html # Phase 1-A 比較ショーケース
+└── starter/
+    ├── deck.src.html         # 新規教材用スターター原稿
+    └── starter_view.html     # スターター原稿からの生成物
 ```
 
 ## 基本コマンド
@@ -43,14 +37,14 @@ tools/slides/
 
 ```sh
 python3 tools/slides/build.py tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
-python3 tools/slides/build.py tools/slides/pilot/ai-vulnerability/deck.src.html -o tools/slides/pilot/ai-vulnerability/ai-vulnerability-training_pilot_view.html
+python3 tools/slides/build.py docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html
 ```
 
 ### 2. 原稿と生成物の一致を検証する（`--check`）
 
 ```sh
 python3 tools/slides/build.py --check tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
-python3 tools/slides/build.py --check tools/slides/pilot/ai-vulnerability/deck.src.html -o tools/slides/pilot/ai-vulnerability/ai-vulnerability-training_pilot_view.html
+python3 tools/slides/build.py --check docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html
 ```
 
 - 決定的に生成されるため、同一の原稿・基盤から生成した出力はバイト単位で完全一致します。

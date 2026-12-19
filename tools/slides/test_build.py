@@ -16,8 +16,6 @@ from tools.slides import build as slide_build
 ROOT = Path(__file__).resolve().parents[2]
 STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
 STARTER_OUT = ROOT / "tools/slides/starter/starter_view.html"
-PILOT_SRC = ROOT / "tools/slides/pilot/ai-vulnerability/deck.src.html"
-PILOT_OUT = ROOT / "tools/slides/pilot/ai-vulnerability/ai-vulnerability-training_pilot_view.html"
 PUB_V11_SRC = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html"
 PUB_V11_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html"
 PUB_V10_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_0_view.html"
@@ -52,24 +50,6 @@ class SlideBuilderTests(unittest.TestCase):
         # Generated starter_view.html must match --check
         rc = slide_build.main(["--check", str(STARTER_SRC), "-o", str(STARTER_OUT)])
         self.assertEqual(rc, 0)
-
-    def test_pilot_ai_vuln_deterministic_and_check(self) -> None:
-        first = slide_build.build_deck(PILOT_SRC)
-        second = slide_build.build_deck(PILOT_SRC)
-        self.assertEqual(
-            hashlib.sha256(first.encode("utf-8")).hexdigest(),
-            hashlib.sha256(second.encode("utf-8")).hexdigest(),
-        )
-        rc = slide_build.main(["--check", str(PILOT_SRC), "-o", str(PILOT_OUT)])
-        self.assertEqual(rc, 0)
-        self.assertEqual(slide_build.FOUNDATION_VERSION, "1.0.0")
-        self.assertIn('<meta name="lgsl-foundation-version" content="1.0.0">', first)
-        slides = re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', first)
-        self.assertEqual(len(slides), 25)
-        notes = re.findall(r'\bdata-note="[^"]+"', first)
-        self.assertEqual(len(notes), 25)
-        accessible_svgs = re.findall(r'<svg\b[^>]*\brole="img"', first)
-        self.assertGreaterEqual(len(accessible_svgs), 4)
 
     def test_check_fails_when_output_tampered(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -167,26 +147,31 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn('el.inert = !visible', built)
         self.assertIn('data-compose="fill"', built)
 
-    def test_pilot_hides_layout_labels_and_uses_density(self) -> None:
-        built = slide_build.build_deck(PILOT_SRC)
+    def test_published_v1_1_hides_layout_labels_and_uses_density(self) -> None:
+        built = slide_build.build_deck(PUB_V11_SRC)
         self.assertIn('data-show-layout-labels="false"', built)
         for label in ("Comparison型", "Split型", "Process型", "Statement型", "Scenario型", "Explanation型", "Reference型"):
             self.assertNotIn(label, built)
         self.assertIn('id="s6" data-density="spacious"', built)
         self.assertIn('id="s18" data-density="compact"', built)
 
-
     def test_published_ai_vuln_v1_1_deterministic_and_preserves_v1_0(self) -> None:
         self.assertTrue(PUB_V10_OUT.exists(), "Published v1.0 HTML must remain preserved for URL compatibility")
+        first = slide_build.build_deck(PUB_V11_SRC)
+        second = slide_build.build_deck(PUB_V11_SRC)
+        self.assertEqual(
+            hashlib.sha256(first.encode("utf-8")).hexdigest(),
+            hashlib.sha256(second.encode("utf-8")).hexdigest(),
+        )
         rc = slide_build.main(["--check", str(PUB_V11_SRC), "-o", str(PUB_V11_OUT)])
         self.assertEqual(rc, 0)
-        built = slide_build.build_deck(PUB_V11_SRC)
-        self.assertIn('<meta name="lgsl-material-version" content="v1.1">', built)
-        self.assertIn('<meta name="lgsl-foundation-version" content="1.0.0">', built)
-        self.assertIn('data-show-layout-labels="false"', built)
-        self.assertEqual(len(re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', built)), 25)
-        self.assertEqual(len(re.findall(r'\bdata-note="[^"]+"', built)), 25)
-        self.assertGreaterEqual(len(re.findall(r'<svg\b[^>]*\brole="img"', built)), 7)
+        self.assertEqual(slide_build.FOUNDATION_VERSION, "1.0.0")
+        self.assertIn('<meta name="lgsl-material-version" content="v1.1">', first)
+        self.assertIn('<meta name="lgsl-foundation-version" content="1.0.0">', first)
+        self.assertIn('data-show-layout-labels="false"', first)
+        self.assertEqual(len(re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', first)), 25)
+        self.assertEqual(len(re.findall(r'\bdata-note="[^"]+"', first)), 25)
+        self.assertGreaterEqual(len(re.findall(r'<svg\b[^>]*\brole="img"', first)), 7)
 
 
 if __name__ == "__main__":
