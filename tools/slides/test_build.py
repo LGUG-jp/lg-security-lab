@@ -18,6 +18,9 @@ STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
 STARTER_OUT = ROOT / "tools/slides/starter/starter_view.html"
 PILOT_SRC = ROOT / "tools/slides/pilot/ai-vulnerability/deck.src.html"
 PILOT_OUT = ROOT / "tools/slides/pilot/ai-vulnerability/ai-vulnerability-training_pilot_view.html"
+PUB_V11_SRC = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html"
+PUB_V11_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html"
+PUB_V10_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_0_view.html"
 VIEWER_JS = ROOT / "tools/slides/scripts/viewer.js"
 
 
@@ -171,6 +174,19 @@ class SlideBuilderTests(unittest.TestCase):
             self.assertNotIn(label, built)
         self.assertIn('id="s6" data-density="spacious"', built)
         self.assertIn('id="s18" data-density="compact"', built)
+
+
+    def test_published_ai_vuln_v1_1_deterministic_and_preserves_v1_0(self) -> None:
+        self.assertTrue(PUB_V10_OUT.exists(), "Published v1.0 HTML must remain preserved for URL compatibility")
+        rc = slide_build.main(["--check", str(PUB_V11_SRC), "-o", str(PUB_V11_OUT)])
+        self.assertEqual(rc, 0)
+        built = slide_build.build_deck(PUB_V11_SRC)
+        self.assertIn('<meta name="lgsl-material-version" content="v1.1">', built)
+        self.assertIn('<meta name="lgsl-foundation-version" content="1.0.0">', built)
+        self.assertIn('data-show-layout-labels="false"', built)
+        self.assertEqual(len(re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', built)), 25)
+        self.assertEqual(len(re.findall(r'\bdata-note="[^"]+"', built)), 25)
+        self.assertGreaterEqual(len(re.findall(r'<svg\b[^>]*\brole="img"', built)), 7)
 
 
 if __name__ == "__main__":
