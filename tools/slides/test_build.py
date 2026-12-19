@@ -174,5 +174,33 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertGreaterEqual(len(re.findall(r'<svg\b[^>]*\brole="img"', first)), 7)
 
 
+
+    def test_deck_style_extracted_into_layer_and_blocks_external_urls(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "deck.src.html"
+            src.write_text(
+                make_min_manuscript(
+                    '<style id="deck-style">.custom-box { padding: 24px; }</style>'
+                    '<section class="slide"><div class="custom-box">ok</div></section>'
+                ),
+                encoding="utf-8",
+            )
+            built = slide_build.build_deck(src)
+            self.assertIn("@layer deck {", built)
+            self.assertIn(".custom-box { padding: 24px; }", built)
+            self.assertNotIn('id="deck-style"', built)
+
+            bad = Path(td) / "bad.src.html"
+            bad.write_text(
+                make_min_manuscript(
+                    '<style id="deck-style">body { background: url(https://evil.example/a.png); }</style>'
+                    '<section class="slide"><p>ng</p></section>'
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                slide_build.build_deck(bad)
+
+
 if __name__ == "__main__":
     unittest.main()

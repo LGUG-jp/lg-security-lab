@@ -137,7 +137,7 @@ def extract_block(html: str, tag: str, elem_id: str) -> tuple[str | None, str]:
     return inner, rest
 
 
-def parse_manuscript(source_path: Path) -> tuple[dict, str, str]:
+def parse_manuscript(source_path: Path) -> tuple[dict, str, str, str]:
     """原稿HTMLからメタデータ・出典HTML・スライド本体HTMLを抽出・検証する。"""
     raw = source_path.read_text(encoding="utf-8")
 
@@ -173,13 +173,18 @@ def parse_manuscript(source_path: Path) -> tuple[dict, str, str]:
     sources_raw, rest = extract_block(rest, "template", "deck-sources")
     sources_html = sources_raw if sources_raw is not None else ""
 
+    deck_style_raw, rest = extract_block(rest, "style", "deck-style")
+    deck_css = deck_style_raw if deck_style_raw is not None else ""
+    if deck_css and (CSS_EXT_URL_RE.search(deck_css) or CSS_IMPORT_RE.search(deck_css)):
+        raise ValueError("#deck-style 内に外部URL参照または @import が含まれています")
+
     body_match = re.search(r"<body\b[^>]*>(.*)</body>", rest, re.IGNORECASE | re.DOTALL)
     slides_html = (body_match.group(1) if body_match else rest).strip()
 
     if CSS_EXT_URL_RE.search(slides_html) or CSS_IMPORT_RE.search(slides_html):
         raise ValueError("原稿内に外部URL参照または @import が含まれています")
 
-    return meta, sources_html, slides_html
+    return meta, sources_html, deck_css, slides_html
 
 
 def load_inline_css() -> str:
@@ -222,7 +227,7 @@ def count_slides(slides_html: str) -> int:
 
 def build_deck(source_path: Path, theme_override: str | None = None) -> str:
     """原稿HTMLから決定的な単体HTML文字列を生成する。"""
-    meta, sources_html, slides_html = parse_manuscript(source_path)
+    meta, sources_html, deck_css, slides_html = parse_manuscript(source_path)
 
     theme = theme_override or str(meta["theme"]).strip()
     if theme not in ALLOWED_THEMES:
@@ -259,6 +264,7 @@ def build_deck(source_path: Path, theme_override: str | None = None) -> str:
         slides_html=slides_html,
         sources_html=sources_html,
         inline_css=load_inline_css(),
+        deck_css_block=(f"\n\n/* ===== deck-style ===== */\n@layer deck {{\n{deck_css}\n}}" if deck_css else ""),
         inline_js=load_inline_js(),
     )
 
