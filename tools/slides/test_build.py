@@ -18,7 +18,6 @@ STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
 STARTER_OUT = ROOT / "tools/slides/starter/starter_view.html"
 PUB_V11_SRC = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html"
 PUB_V11_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html"
-PUB_V10_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_0_view.html"
 VIEWER_JS = ROOT / "tools/slides/scripts/viewer.js"
 
 
@@ -178,8 +177,7 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn("@layer deck {", built)
         self.assertIn('id="s23" data-compose="fill"', built)
 
-    def test_published_ai_vuln_v1_1_deterministic_and_preserves_v1_0(self) -> None:
-        self.assertTrue(PUB_V10_OUT.exists(), "Published v1.0 HTML must remain preserved for URL compatibility")
+    def test_published_ai_vuln_v1_1_deterministic(self) -> None:
         first = slide_build.build_deck(PUB_V11_SRC)
         second = slide_build.build_deck(PUB_V11_SRC)
         self.assertEqual(

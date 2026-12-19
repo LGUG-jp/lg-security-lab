@@ -338,7 +338,7 @@
         "image": "assets/thumbnails/training-ai-vuln-2026.svg"
       },
       "format_label": "HTMLスライド（オフライン対応）",
-      "shortcuts": "← → / Space ステップ・移動 ／ 自己学習モード切替 ／ N ノート ／ T 目次 ／ F 全画面 ／ 印刷",
+      "shortcuts": "← → / Space ステップ・移動 ／ Home・End 先頭・末尾 ／ 縦スクロール表示切替・目次・ノート・全画面・印刷（上部ボタン）",
       "meta": {
         "slides": 25,
         "duration": "本編23枚＋用語解説2枚",
