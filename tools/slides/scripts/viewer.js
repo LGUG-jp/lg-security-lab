@@ -154,7 +154,8 @@
     const isStudy = mode === "study";
     if (btnMode) {
       btnMode.setAttribute("aria-pressed", String(isStudy));
-      btnMode.textContent = isStudy ? "プレゼン16:9へ" : "自己学習モードへ";
+      btnMode.textContent = isStudy ? "スライド表示へ" : "縦スクロール表示へ";
+      btnMode.title = isStudy ? "1枚ずつ切り替えるプレゼン表示へ戻る" : "全スライドを縦に並べて閲覧（スマホ・復習向け）";
     }
     if (btnReveal) btnReveal.hidden = isStudy;
     if (btnFs) btnFs.hidden = isStudy;

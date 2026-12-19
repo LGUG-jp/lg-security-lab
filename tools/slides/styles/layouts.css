@@ -147,7 +147,36 @@
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
     gap: 36px;
-    align-items: center;
+    align-items: stretch;
+  }
+
+  .split-grid > .layer-stack,
+  .split-grid > .q-list {
+    display: grid;
+    align-content: stretch;
+  }
+
+  .split-grid > .pane-stack {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 14px;
+    align-content: stretch;
+  }
+
+  .split-grid > .pane-stack.is-tco {
+    grid-template-rows: auto 1fr;
+  }
+
+  .split-grid > .pane-stack > .tco-list {
+    display: grid;
+    align-content: stretch;
+  }
+
+  .split-grid > .side-brief,
+  .split-grid > .tco-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .split-grid.is-42-58 { grid-template-columns: 0.84fr 1.16fr; }
