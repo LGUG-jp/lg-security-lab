@@ -58,7 +58,7 @@ REQUIRED_META_KEYS = (
 )
 
 EXTERNAL_URL_RE = re.compile(r"(?:https?:|//)", re.IGNORECASE)
-CSS_EXT_URL_RE = re.compile(r"url\(\s*['\"]?(?:https?:|//)", re.IGNORECASE)
+CSS_EXT_URL_RE = re.compile(r"url\(\s*['\"]?(?!data:|#)[^\)'\"]+", re.IGNORECASE)
 CSS_IMPORT_RE = re.compile(r"@import\b", re.IGNORECASE)
 JS_URL_RE = re.compile(r"^\s*javascript:", re.IGNORECASE)
 INLINE_EVENT_RE = re.compile(r"^on[a-z]+$", re.IGNORECASE)

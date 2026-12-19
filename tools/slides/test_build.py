@@ -105,6 +105,27 @@ class SlideBuilderTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 slide_build.build_deck(bad)
 
+            bad_rel = Path(td) / "bad_rel.src.html"
+            bad_rel.write_text(
+                make_min_manuscript(
+                    '<style id="deck-style">.bg { background: url(./local.png); }</style>'
+                    '<section class="slide"><p>ng</p></section>'
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                slide_build.build_deck(bad_rel)
+
+            ok_frag = Path(td) / "ok_frag.src.html"
+            ok_frag.write_text(
+                make_min_manuscript(
+                    '<style id="deck-style">.g { fill: url(#hero-glow); }</style>'
+                    '<section class="slide"><p>ok</p></section>'
+                ),
+                encoding="utf-8",
+            )
+            self.assertIn("url(#hero-glow)", slide_build.build_deck(ok_frag))
+
             good = Path(td) / "good_svg.src.html"
             good.write_text(
                 make_min_manuscript(
