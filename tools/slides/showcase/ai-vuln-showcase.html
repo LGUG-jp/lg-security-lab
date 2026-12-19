@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-theme="ai-vuln" data-view="study">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LG-Security-Lab 共通スライドデザイン ショーケース（Phase 1-A｜AI脆弱性診断研修 抜粋10枚）</title>
+<style>
+@layer tokens, base, themes, layouts, components, modes, print;
+
+@layer tokens {
+  :root {
+    /* Neutral Surfaces & Ink (WCAG AA 4.5:1+) */
+    --surface-canvas: #eef2f7;
+    --surface-slide: #ffffff;
+    --surface-subtle: #f3f6fa;
+    --surface-elevated: #ffffff;
+    --ink-primary: #102033;
+    --ink-secondary: #3b4e63;
+    --ink-muted: #52657a;
+    --ink-on-dark: #ffffff;
+    --ink-on-dark-muted: #cbd7e6;
+    --border-subtle: #d5dfe9;
+    --border-strong: #8fa3b8;
+
+    /* Semantic Colors (always paired with icon/symbol + text label) */
+    --sem-ok: #0f7b47;
+    --sem-ok-bg: #e9f8f0;
+    --sem-ok-bd: #8bd3ae;
+    --sem-warn: #9a5404;
+    --sem-warn-bg: #fef6e6;
+    --sem-warn-bd: #ebc16e;
+    --sem-danger: #b91c1c;
+    --sem-danger-bg: #fdecec;
+    --sem-danger-bd: #f0a1a1;
+    --sem-info: #1d4ed8;
+    --sem-info-bg: #edf3ff;
+    --sem-info-bd: #9ebcf7;
+
+    /* Theme Tokens (default: ai-vuln) */
+    --theme-dark: #13263e;
+    --theme-dark-2: #0c1a2c;
+    --theme-primary: #1d4673;
+    --theme-accent: #0f766e;
+    --theme-accent-strong: #0b5c56;
+    --theme-soft: #e6f5f3;
+    --theme-soft-2: #eaf1f8;
+    --theme-ring: #0f766e;
+
+    /* Typography & Spacing Scale (1600x900 presentation reference) */
+    --font-sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --fs-hero: 64px;
+    --fs-title: 40px;
+    --fs-lead: 23px;
+    --fs-body: 26px;
+    --fs-compact: 21px;
+    --fs-caption: 18px;
+    --fs-kpi: 62px;
+
+    --pad-top: 64px;
+    --pad-x: 76px;
+    --pad-bottom: 56px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-card: 0 2px 10px rgba(16, 32, 51, 0.06);
+    --shadow-stage: 0 18px 48px rgba(12, 26, 44, 0.22);
+
+    --stage-w: 1600px;
+    --stage-h: 900px;
+    --stage-scale: 1;
+    --t-fast: 0.22s ease-out;
+  }
+}
+
+@layer themes {
+  [data-theme="ai-vuln"] {
+    --theme-dark: #13263e;
+    --theme-dark-2: #0c1a2c;
+    --theme-primary: #1d4673;
+    --theme-accent: #0f766e;
+    --theme-accent-strong: #0b5c56;
+    --theme-soft: #e6f5f3;
+    --theme-soft-2: #eaf1f8;
+    --theme-ring: #0f766e;
+  }
+  [data-theme="general"] {
+    --theme-dark: #0b1e3a;
+    --theme-dark-2: #071428;
+    --theme-primary: #1557a0;
+    --theme-accent: #0369a1;
+    --theme-accent-strong: #075985;
+    --theme-soft: #ebf5ff;
+    --theme-soft-2: #eef4fb;
+    --theme-ring: #0369a1;
+  }
+  [data-theme="management"] {
+    --theme-dark: #361425;
+    --theme-dark-2: #240c18;
+    --theme-primary: #7a2044;
+    --theme-accent: #9f2854;
+    --theme-accent-strong: #7d1d41;
+    --theme-soft: #fdf2f6;
+    --theme-soft-2: #f8eef2;
+    --theme-ring: #9f2854;
+  }
+  [data-theme="onboarding"] {
+    --theme-dark: #1b3040;
+    --theme-dark-2: #11212d;
+    --theme-primary: #156e55;
+    --theme-accent: #b45309;
+    --theme-accent-strong: #92400e;
+    --theme-soft: #eaf7f2;
+    --theme-soft-2: #fef5e7;
+    --theme-ring: #156e55;
+  }
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    font-family: var(--font-sans);
+    color: var(--ink-primary);
+    background: var(--surface-canvas);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    line-height: 1.5;
+    min-block-size: 100dvh;
+  }
+  h1, h2, h3, h4 {
+    margin: 0;
+    line-height: 1.24;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  p, ul, ol, dl, figure { margin: 0; }
+  button, select {
+    font: inherit;
+    color: inherit;
+  }
+  button { cursor: pointer; }
+  :where(button, select, a, [tabindex]):focus-visible {
+    outline: 3px solid var(--theme-ring);
+    outline-offset: 2px;
+  }
+  svg { display: block; max-inline-size: 100%; height: auto; }
+  .num { font-variant-numeric: tabular-nums; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@layer components {
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 10px 18px;
+    background: var(--theme-dark);
+    color: var(--ink-on-dark);
+    border-block-end: 2px solid var(--theme-accent);
+    font-size: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .toolbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toolbar-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .tb-btn, .tb-select {
+    min-block-size: 34px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background var(--t-fast), border-color var(--t-fast);
+  }
+  .tb-select option {
+    color: #102033;
+    background: #ffffff;
+  }
+  .tb-btn:hover, .tb-select:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .tb-btn[aria-pressed="true"] {
+    background: var(--theme-accent);
+    border-color: #ffffff;
+  }
+  .tb-counter {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    padding-inline: 6px;
+    min-inline-size: 56px;
+    text-align: center;
+  }
+  .tb-step-badge {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--ink-on-dark-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .no-js .js-only { display: none !important; }
+
+  .progress-track {
+    block-size: 4px;
+    background: rgba(16, 32, 51, 0.14);
+    inline-size: 100%;
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 35;
+  }
+  .progress-fill {
+    block-size: 100%;
+    inline-size: 10%;
+    background: var(--theme-accent);
+    transition: inline-size var(--t-fast);
+  }
+
+  .slide-head {
+    display: grid;
+    gap: 10px;
+  }
+  .slide-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--theme-accent);
+  }
+  .slide-kicker .layout-tag {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    border: 1px solid var(--border-subtle);
+  }
+  .slide-title {
+    font-size: var(--fs-title);
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+  .slide-lead {
+    font-size: var(--fs-lead);
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+  .slide-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block-start: 14px;
+    border-block-start: 1px solid var(--border-subtle);
+    font-size: var(--fs-caption);
+    color: var(--ink-muted);
+  }
+  .slide-num {
+    font-weight: 800;
+    color: var(--theme-primary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-accent);
+    background: var(--theme-soft);
+    font-size: var(--fs-compact);
+    color: var(--ink-primary);
+  }
+  .callout.is-danger {
+    background: var(--sem-danger-bg);
+    border-color: var(--sem-danger-bd);
+    border-inline-start-color: var(--sem-danger);
+  }
+  .callout.is-warn {
+    background: var(--sem-warn-bg);
+    border-color: var(--sem-warn-bd);
+    border-inline-start-color: var(--sem-warn);
+  }
+  .callout-label {
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .callout.is-danger .callout-label { color: var(--sem-danger); }
+  .callout.is-warn .callout-label { color: var(--sem-warn); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .badge-danger { background: var(--sem-danger-bg); color: var(--sem-danger); border-color: var(--sem-danger-bd); }
+  .badge-warn { background: var(--sem-warn-bg); color: var(--sem-warn); border-color: var(--sem-warn-bd); }
+  .badge-ok { background: var(--sem-ok-bg); color: var(--sem-ok); border-color: var(--sem-ok-bd); }
+  .badge-info { background: var(--sem-info-bg); color: var(--sem-info); border-color: var(--sem-info-bd); }
+  .badge-theme { background: var(--theme-soft); color: var(--theme-primary); border-color: var(--border-subtle); }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  dialog.modal {
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    max-inline-size: min(760px, 92vw);
+    max-block-size: 84dvh;
+    background: #ffffff;
+    color: var(--ink-primary);
+    box-shadow: 0 20px 60px rgba(12, 26, 44, 0.35);
+  }
+  dialog.modal::backdrop {
+    background: rgba(12, 26, 44, 0.56);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    background: var(--theme-dark);
+    color: #ffffff;
+  }
+  .modal-body {
+    padding: 18px 22px;
+    overflow: auto;
+    max-block-size: calc(84dvh - 64px);
+    font-size: 15px;
+  }
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .toc-btn {
+    inline-size: 100%;
+    text-align: start;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-subtle);
+    font-size: 15px;
+  }
+  .toc-btn:hover { background: var(--theme-soft); border-color: var(--theme-accent); }
+  .toc-btn[aria-current="true"] {
+    background: var(--theme-soft);
+    border-color: var(--theme-accent);
+    font-weight: 800;
+  }
+
+  .notes-drawer {
+    position: fixed;
+    inset-inline: 18px;
+    inset-block-end: 18px;
+    max-inline-size: 920px;
+    margin-inline: auto;
+    background: rgba(16, 32, 51, 0.95);
+    color: #ffffff;
+    border: 1px solid var(--theme-accent);
+    border-radius: 14px;
+    padding: 14px 20px;
+    z-index: 45;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    font-size: 15px;
+  }
+  .notes-drawer[hidden] { display: none; }
+  .notes-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-block-end: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #9ddbd4;
+  }
+}
+
+@layer layouts {
+  .slide {
+    background: var(--surface-slide);
+    color: var(--ink-primary);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 22px;
+    padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+    position: relative;
+    overflow: clip;
+  }
+  .slide-main {
+    display: grid;
+    align-content: center;
+    gap: 22px;
+    min-block-size: 0;
+  }
+
+  /* 1. HERO */
+  .slide.layout-hero {
+    background: linear-gradient(135deg, var(--theme-dark-2) 0%, var(--theme-dark) 58%, var(--theme-primary) 100%);
+    color: var(--ink-on-dark);
+    grid-template-rows: 1fr auto;
+    padding: 76px 88px 60px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-block-end: 20px;
+  }
+  .hero-title {
+    font-size: var(--fs-hero);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.15;
+    margin-block-end: 20px;
+  }
+  .hero-title .accent-line {
+    display: block;
+    color: #7ee2d8;
+    margin-block-start: 6px;
+  }
+  [data-theme="general"] .hero-title .accent-line { color: #7dd3fc; }
+  [data-theme="management"] .hero-title .accent-line { color: #f9a8c9; }
+  [data-theme="onboarding"] .hero-title .accent-line { color: #fcd34d; }
+  .hero-sub {
+    font-size: 25px;
+    color: var(--ink-on-dark-muted);
+    line-height: 1.5;
+    max-inline-size: 38ch;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-block-start: 22px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 18px;
+    color: var(--ink-on-dark-muted);
+  }
+  .hero-meta strong { color: #ffffff; }
+
+  /* 2. STATEMENT */
+  .statement-banner {
+    background: var(--theme-soft-2);
+    border: 2px solid var(--theme-primary);
+    border-radius: var(--radius-lg);
+    padding: 28px 34px;
+    display: grid;
+    gap: 10px;
+  }
+  .statement-banner .big-claim {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--theme-dark);
+    line-height: 1.3;
+  }
+  .statement-banner p {
+    font-size: 23px;
+    color: var(--ink-secondary);
+  }
+  .strip-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .strip-item {
+    background: var(--surface-slide);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 5px solid var(--theme-accent);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .strip-num {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--theme-accent);
+    letter-spacing: 0.04em;
+  }
+  .strip-item h3 { font-size: 24px; color: var(--ink-primary); }
+  .strip-item p { font-size: 20px; color: var(--ink-secondary); }
+
+  /* 3. SPLIT */
+  .split-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .split-grid.is-42-58 { grid-template-columns: 0.84fr 1.16fr; }
+  .split-grid.is-48-52 { grid-template-columns: 0.96fr 1.04fr; }
+
+  .layer-stack-list {
+    display: grid;
+    gap: 14px;
+  }
+  .layer-item {
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-primary);
+    background: var(--surface-subtle);
+    display: grid;
+    gap: 6px;
+    transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+  }
+  .layer-item.is-focus {
+    background: var(--theme-soft);
+    border-color: var(--theme-accent);
+    border-inline-start-color: var(--theme-accent);
+    box-shadow: 0 6px 20px rgba(15, 118, 110, 0.14);
+  }
+  .layer-item .kicker {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--theme-accent);
+  }
+  .layer-item h3 { font-size: 24px; }
+  .layer-item p { font-size: 20px; color: var(--ink-secondary); }
+
+  .diagram-panel {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: grid;
+    place-items: center;
+  }
+
+  .svg-layer { transition: opacity var(--t-fast); }
+  .svg-layer.is-dim { opacity: 0.34; }
+  .svg-layer.is-lit .layer-box {
+    stroke: var(--theme-accent);
+    stroke-width: 4;
+  }
+
+  /* 4. COMPARISON */
+  .axis-rows {
+    display: grid;
+    gap: 16px;
+  }
+  .axis-row {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 22px 26px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-slide);
+    box-shadow: var(--shadow-card);
+    border-inline-start: 7px solid var(--theme-primary);
+    transition: border-color var(--t-fast), background var(--t-fast);
+  }
+  .axis-row.is-focus {
+    background: var(--theme-soft);
+    border-inline-start-color: var(--theme-accent);
+  }
+  .axis-head { display: grid; gap: 4px; }
+  .axis-num {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--theme-accent);
+    letter-spacing: 0.06em;
+  }
+  .axis-head h3 { font-size: 26px; }
+  .axis-head .axis-q { font-size: 18px; color: var(--ink-muted); font-weight: 700; }
+  .axis-body {
+    display: grid;
+    gap: 10px;
+    font-size: 21px;
+    color: var(--ink-secondary);
+  }
+
+  /* 5. PROCESS */
+  .process-rail {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  .proc-node {
+    background: var(--surface-subtle);
+    border: 2px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 20px 18px;
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 10px;
+    position: relative;
+    transition: border-color var(--t-fast), background var(--t-fast);
+  }
+  .proc-node.is-focus {
+    background: var(--theme-soft);
+    border-color: var(--theme-accent);
+    box-shadow: 0 8px 22px rgba(15, 118, 110, 0.14);
+  }
+  .proc-step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .proc-circle {
+    inline-size: 40px;
+    block-size: 40px;
+    border-radius: 50%;
+    background: var(--theme-primary);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .proc-node.is-focus .proc-circle { background: var(--theme-accent); }
+  .proc-code {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+  .proc-node h3 { font-size: 22px; color: var(--ink-primary); }
+  .proc-node p { font-size: 19px; color: var(--ink-secondary); line-height: 1.45; }
+
+  .phase-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr;
+    gap: 14px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .phase-seg {
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--theme-soft-2);
+    color: var(--theme-primary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  /* Numbered List (Slide 6) */
+  .q-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .q-item {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-slide);
+    box-shadow: var(--shadow-card);
+  }
+  .q-num {
+    inline-size: 38px;
+    block-size: 38px;
+    border-radius: 10px;
+    background: var(--theme-primary);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-item h3 { font-size: 21px; margin-block-end: 3px; }
+  .q-item p { font-size: 19px; color: var(--ink-secondary); line-height: 1.4; }
+
+  .side-brief {
+    background: var(--theme-dark);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 30px 28px;
+    display: grid;
+    gap: 18px;
+    align-content: start;
+  }
+  .side-brief .brief-kpi {
+    font-size: 52px;
+    font-weight: 800;
+    color: #7ee2d8;
+    line-height: 1.1;
+  }
+  [data-theme="general"] .side-brief .brief-kpi { color: #7dd3fc; }
+  [data-theme="management"] .side-brief .brief-kpi { color: #f9a8c9; }
+  [data-theme="onboarding"] .side-brief .brief-kpi { color: #fcd34d; }
+  .side-brief h3 { font-size: 24px; color: #ffffff; }
+  .side-brief p { font-size: 20px; color: var(--ink-on-dark-muted); }
+  .side-brief .mini-note {
+    padding-block-start: 14px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 17px;
+    color: var(--ink-on-dark-muted);
+  }
+
+  /* KPI + TCO Panel (Slide 7) */
+  .kpi-box {
+    background: var(--theme-soft-2);
+    border: 2px solid var(--theme-primary);
+    border-radius: var(--radius-lg);
+    padding: 26px 28px;
+    display: grid;
+    gap: 16px;
+  }
+  .kpi-figure {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .kpi-figure .big {
+    font-size: var(--fs-kpi);
+    font-weight: 800;
+    color: var(--theme-dark);
+    line-height: 1;
+  }
+  .kpi-figure .unit {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--theme-primary);
+  }
+  .tco-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .tco-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: 20px;
+  }
+  .tco-list li.is-extra {
+    background: var(--sem-warn-bg);
+    border-color: var(--sem-warn-bd);
+  }
+
+  /* Data Table (Slide 9) */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+  }
+  .data-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 19px;
+    background: #ffffff;
+  }
+  .data-table th {
+    background: var(--theme-dark);
+    color: #ffffff;
+    text-align: start;
+    padding: 12px 16px;
+    font-weight: 800;
+    font-size: 18px;
+  }
+  .data-table td {
+    padding: 12px 16px;
+    border-block-start: 1px solid var(--border-subtle);
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+  .data-table tbody tr.row-urgent {
+    background: var(--sem-danger-bg);
+  }
+
+  /* Reference Glossary Grid (Slide 10) */
+  .glossary-cats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 24px;
+  }
+  .gloss-group {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .gloss-cat-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--theme-primary);
+    padding-block-end: 4px;
+    border-block-end: 2px solid var(--theme-accent);
+  }
+  .gloss-dl { display: grid; gap: 8px; }
+  .gloss-row {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+  .gloss-row dt {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    margin-block-end: 2px;
+  }
+  .gloss-row dd {
+    margin: 0;
+    font-size: 16.5px;
+    color: var(--ink-secondary);
+    line-height: 1.38;
+  }
+}
+
+@layer modes {
+  .js-ready[data-view="present"] [data-step] {
+    opacity: 0.14;
+    transform: translateY(6px);
+    transition: opacity var(--t-fast), transform var(--t-fast);
+  }
+  .js-ready[data-view="present"] [data-step].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .js-ready[data-view="present"][data-reveal-all="true"] [data-step] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js-ready[data-view="present"] body {
+    overflow: hidden;
+    background: #1a2433;
+  }
+  .js-ready[data-view="present"] .deck-viewport {
+    position: fixed;
+    inset-block-start: 56px;
+    inset-block-end: 4px;
+    inset-inline: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .js-ready[data-view="present"] .stage {
+    inline-size: var(--stage-w);
+    block-size: var(--stage-h);
+    transform: scale(var(--stage-scale));
+    transform-origin: center center;
+    position: relative;
+    box-shadow: var(--shadow-stage);
+    border-radius: 6px;
+    overflow: clip;
+  }
+  .js-ready[data-view="present"] .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  .js-ready[data-view="present"] .slide.is-active {
+    display: grid;
+  }
+
+  /* STUDY MODE */
+  [data-view="study"] .progress-track { display: none; }
+  [data-view="study"] .deck-viewport {
+    padding: 20px 16px 56px;
+  }
+  [data-view="study"] .stage {
+    max-inline-size: 980px;
+    margin-inline: auto;
+    display: grid;
+    gap: 24px;
+  }
+  [data-view="study"] .slide {
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    padding: clamp(20px, 3vw, 38px);
+    gap: 18px;
+    min-block-size: auto;
+    overflow: visible;
+  }
+  [data-view="study"] .slide.layout-hero {
+    padding: clamp(26px, 4vw, 48px);
+  }
+  [data-view="study"] .slide-title { font-size: clamp(1.3rem, 1.05rem + 1.2vw, 1.85rem); }
+  [data-view="study"] .slide-lead { font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.125rem); }
+  [data-view="study"] .hero-title { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); }
+  [data-view="study"] .hero-sub { font-size: clamp(1rem, 0.92rem + 0.4vw, 1.2rem); }
+  [data-view="study"] .hero-meta,
+  [data-view="study"] .slide-foot,
+  [data-view="study"] .callout,
+  [data-view="study"] .strip-item p,
+  [data-view="study"] .layer-item p,
+  [data-view="study"] .axis-body,
+  [data-view="study"] .proc-node p,
+  [data-view="study"] .q-item p,
+  [data-view="study"] .tco-list li,
+  [data-view="study"] .side-brief p { font-size: 0.98rem; }
+  [data-view="study"] .strip-item h3,
+  [data-view="study"] .layer-item h3,
+  [data-view="study"] .axis-head h3,
+  [data-view="study"] .proc-node h3,
+  [data-view="study"] .q-item h3,
+  [data-view="study"] .side-brief h3 { font-size: 1.15rem; }
+  [data-view="study"] .statement-banner .big-claim { font-size: clamp(1.2rem, 1rem + 0.8vw, 1.55rem); }
+  [data-view="study"] .statement-banner p { font-size: 1rem; }
+  [data-view="study"] .kpi-figure .big { font-size: clamp(2.1rem, 1.6rem + 2vw, 3rem); }
+  [data-view="study"] .kpi-figure .unit { font-size: 1.1rem; }
+  [data-view="study"] .side-brief .brief-kpi { font-size: 2.2rem; }
+  [data-view="study"] .chip,
+  [data-view="study"] .badge { font-size: 0.86rem; }
+  [data-view="study"] .data-table { font-size: 0.92rem; }
+  [data-view="study"] .data-table th { font-size: 0.9rem; }
+  [data-view="study"] .gloss-row dt { font-size: 0.98rem; }
+  [data-view="study"] .gloss-row dd { font-size: 0.9rem; }
+  [data-view="study"] .hero-grid,
+  [data-view="study"] .split-grid,
+  [data-view="study"] .split-grid.is-42-58,
+  [data-view="study"] .split-grid.is-48-52,
+  [data-view="study"] .glossary-cats {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  [data-view="study"] .strip-list { grid-template-columns: 1fr; }
+  [data-view="study"] .axis-row { grid-template-columns: 1fr; gap: 10px; padding: 16px 18px; }
+  [data-view="study"] .process-rail { grid-template-columns: 1fr; }
+  [data-view="study"] .phase-bar { grid-template-columns: 1fr; }
+  [data-view="study"] .callout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
+  [data-view="study"] .svg-layer.is-dim { opacity: 1; }
+
+  @media (min-width: 720px) {
+    [data-view="study"] .strip-list { grid-template-columns: repeat(3, 1fr); }
+    [data-view="study"] .glossary-cats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .js-ready[data-view="present"] [data-step] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .slide, .strip-item, .layer-item, .axis-row, .proc-node, .q-item, .callout, .badge, .chip {
+      border: 1px solid CanvasText !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+@layer print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  @media print {
+    html, body {
+      background: #ffffff !important;
+      overflow: visible !important;
+      height: auto !important;
+    }
+    .toolbar, .progress-track, .notes-drawer, dialog {
+      display: none !important;
+    }
+    .deck-viewport {
+      position: static !important;
+      padding: 0 !important;
+      display: block !important;
+      overflow: visible !important;
+    }
+    .stage {
+      transform: none !important;
+      inline-size: auto !important;
+      max-inline-size: none !important;
+      block-size: auto !important;
+      box-shadow: none !important;
+      display: block !important;
+    }
+    .slide {
+      display: grid !important;
+      position: relative !important;
+      inline-size: 1600px !important;
+      block-size: 900px !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: hidden !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: page;
+      page-break-after: always;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+      zoom: 0.701;
+    }
+    .slide:last-of-type {
+      break-after: auto;
+      page-break-after: auto;
+    }
+    [data-step], .svg-layer.is-dim {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+</style>
+</head>
+<body>
+  <header class="toolbar" role="banner">
+    <div class="toolbar-group">
+      <span class="toolbar-brand">
+        LG-Security-Lab
+        <span class="toolbar-pill">Phase 1-A ショーケース（10枚）</span>
+      </span>
+      <label class="sr-only" for="theme-select">テーマ切替</label>
+      <select id="theme-select" class="tb-select js-only" aria-label="テーマ切替">
+        <option value="ai-vuln" selected>テーマ：AI診断（ネイビー×ティール）</option>
+        <option value="general">テーマ：一般職員（ネイビー×ブルー）</option>
+        <option value="management">テーマ：管理職（バーガンディ）</option>
+        <option value="onboarding">テーマ：新人職員（試作：スレート×グリーン）</option>
+      </select>
+      <button type="button" id="btn-mode" class="tb-btn js-only" aria-pressed="false">自己学習モードへ</button>
+    </div>
+
+    <div class="toolbar-group js-only" role="navigation" aria-label="スライド操作">
+      <button type="button" id="btn-prev" class="tb-btn" aria-label="前へ">← 前へ</button>
+      <span id="counter" class="tb-counter" aria-live="polite">1 / 10</span>
+      <button type="button" id="btn-next" class="tb-btn" aria-label="次へ">次へ →</button>
+      <span id="step-badge" class="tb-step-badge" hidden>Step 0/0</span>
+      <button type="button" id="btn-reveal" class="tb-btn" aria-pressed="false">全展開</button>
+      <button type="button" id="btn-toc" class="tb-btn">目次</button>
+      <button type="button" id="btn-notes" class="tb-btn" aria-pressed="false">ノート</button>
+      <button type="button" id="btn-fs" class="tb-btn">全画面</button>
+      <button type="button" id="btn-print" class="tb-btn">印刷</button>
+      <button type="button" id="btn-sources" class="tb-btn">出典・権利</button>
+    </div>
+  </header>
+
+  <main class="deck-viewport" id="main-content">
+    <div class="stage" id="stage">
+
+      <!-- SLIDE 01: HERO (元 Slide 1: 表紙) -->
+      <section class="slide layout-hero is-active" id="s1" data-title="表紙：自治体のためのAI脆弱性診断" data-layout="Hero"
+        data-note="Phase 1-A ショーケースの表紙見本（Hero型）。テーマ切替で一般・管理職・AI診断・新人職員試作の4配色を即座に確認できます。">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-eyebrow">LG-SECURITY-LAB 実践研修教材（比較ショーケース）</span>
+            <h1 class="hero-title">
+              自治体のための
+              <span class="accent-line">AI脆弱性診断</span>
+            </h1>
+            <p class="hero-sub">学ぶ・判断する・実践する ― 自治体支援アドバイザー向け標準スライド（既存v1.0から10枚を抜粋・再設計）</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 520 420" width="520" height="420" role="img" aria-labelledby="svg-hero-title">
+              <title id="svg-hero-title">基本対策・ASM・AI診断の3層と自治体支援を象徴するシールド図解</title>
+              <rect x="20" y="20" width="480" height="380" rx="22" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+              <path d="M260 64 L390 112 V214 C390 296 334 344 260 368 C186 344 130 296 130 214 V112 Z"
+                fill="rgba(255,255,255,0.09)" stroke="rgba(126,226,216,0.9)" stroke-width="3"/>
+              <rect x="172" y="132" width="176" height="44" rx="10" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>
+              <text x="260" y="160" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">第3層：AI診断</text>
+              <rect x="156" y="192" width="208" height="44" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1.8"/>
+              <text x="260" y="220" text-anchor="middle" fill="#e2eef9" font-size="18" font-weight="700">第2層：ASM（資産把握）</text>
+              <rect x="140" y="252" width="240" height="46" rx="10" fill="rgba(15,118,110,0.48)" stroke="rgba(126,226,216,0.85)" stroke-width="2"/>
+              <text x="260" y="281" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">第1層：基本対策（土台）</text>
+            </svg>
+          </div>
+        </div>
+        <footer class="hero-meta">
+          <span><strong>基準日</strong> 2026年12月17日</span>
+          <span><strong>出典元</strong> AI脆弱性診断実践研修 公開版 v1.0</span>
+          <span><strong>ライセンス</strong> 本文 CC BY 4.0 ／ コード MIT</span>
+          <span><strong>構成</strong> 比較抜粋 10枚（5実装型＋ケース・用語表）</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 02: STATEMENT (元 Slide 3: 最優先原則) -->
+      <section class="slide" id="s2" data-title="最優先原則：「公開×個人情報」システム" data-layout="Statement"
+        data-note="Statement型見本。均等3カード＋大きな下部余白を改め、最優先原則の主役バナー＋3判断軸ストリップ＋緊急インシデント分離の3段構成に整理。">
+        <header class="slide-head">
+          <div class="slide-kicker">01｜背景・必要性 <span class="layout-tag">Statement型</span></div>
+          <h2 class="slide-title">「公開×個人情報」システムを最優先で診断・防御する</h2>
+          <p class="slide-lead">攻撃の高速化に対し、従来の点検に加えAIを活用した踏み込んだ診断が求められる</p>
+        </header>
+        <div class="slide-main">
+          <div class="statement-banner">
+            <div class="big-claim">まず守るべきは「インターネット公開 × 個人情報処理」の資産</div>
+            <p>委託先提供・独自調達・放置された検証環境まで含め、漏らさず棚卸しして優先度を決める。</p>
+          </div>
+          <div class="strip-list">
+            <article class="strip-item" data-step="1">
+              <span class="strip-num">POINT 01｜対象範囲</span>
+              <h3>公開×個人情報を最優先</h3>
+              <p>委託先提供・独自調達・放置検証環境も含めて対象から漏らさない。</p>
+            </article>
+            <article class="strip-item" data-step="2">
+              <span class="strip-num">POINT 02｜診断の2軸</span>
+              <h3>コード解析＋AI侵入検証</h3>
+              <p>ソースコード解析と、侵入可否・影響範囲の踏み込んだ検証を組み合わせる。</p>
+            </article>
+            <article class="strip-item" data-step="3">
+              <span class="strip-num">POINT 03｜未対策時</span>
+              <h3>迅速な遮断・制限判断</h3>
+              <p>対策未了時はアクセス制限・WAF・一時停止等を迅速に検討する。</p>
+            </article>
+          </div>
+          <div class="callout is-danger" data-step="4">
+            <span class="callout-label">[!] 重要（インシデント分離）</span>
+            <span>不正アクセスや情報漏えいが疑われる場合は、脆弱性診断計画とは切り分け、直ちにインシデント対応手順へ移行する。</span>
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>出典：LG-Security-Lab ガイド01・02（AI脆弱性診断実践研修 v1.0 Slide 3 より再設計）</span>
+          <span class="slide-num">02 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 03: SPLIT + SVG連動ハイライト (元 Slide 4: 3層構造) -->
+      <section class="slide" id="s3" data-title="3層構造：基本対策・ASM・AI診断の役割" data-layout="Split" data-svg-sync="layers"
+        data-note="Split型＋図解変化見本。ステップ送り（Step 1→2→3）に連動して、左の要点と右のSVGピラミッドの各層が同期してハイライトされます。">
+        <header class="slide-head">
+          <div class="slide-kicker">01｜背景・必要性 <span class="layout-tag">Split型＋図解連動</span></div>
+          <h2 class="slide-title">基本対策・ASM・AI診断の3層は役割が異なる</h2>
+          <p class="slide-lead">AI診断は基本対策の代替ではない。3層の役割を分けて積み上げる</p>
+        </header>
+        <div class="slide-main">
+          <div class="split-grid is-48-52">
+            <div class="layer-stack-list">
+              <article class="layer-item" data-step="1" data-layer-id="1">
+                <span class="kicker">第1層：土台（最優先）</span>
+                <h3>基本対策</h3>
+                <p>最新パッチ・MFA・情報最小化を徹底し、既知の入口を塞ぐ。</p>
+              </article>
+              <article class="layer-item" data-step="2" data-layer-id="2">
+                <span class="kicker">第2層：資産把握</span>
+                <h3>ASM（Attack Surface Management）</h3>
+                <p>外部公開資産を網羅把握し、放置環境など診断対象の漏れを防ぐ。</p>
+              </article>
+              <article class="layer-item" data-step="3" data-layer-id="3">
+                <span class="kicker">第3層：深層検証（補完手段）</span>
+                <h3>AI診断（リスクに応じた補完）</h3>
+                <p>業務ロジック欠陥や攻撃経路を探索し、<strong>人が最終確認</strong>する。</p>
+              </article>
+            </div>
+            <div class="diagram-panel">
+              <svg viewBox="0 0 640 440" width="640" height="440" role="img" aria-labelledby="svg-layers-title">
+                <title id="svg-layers-title">第1層：基本対策、第2層：ASM、第3層：AI診断の3層構造図</title>
+                <g class="svg-layer" data-svg-layer="3">
+                  <rect class="layer-box" x="120" y="24" width="400" height="106" rx="14" fill="#e6f5f3" stroke="#0f766e" stroke-width="2.5"/>
+                  <text x="320" y="64" text-anchor="middle" fill="#0b5c56" font-size="18" font-weight="800">第3層｜深層検証（補完）</text>
+                  <text x="320" y="96" text-anchor="middle" fill="#102033" font-size="22" font-weight="800">AI診断 ＋ 人の最終確認</text>
+                  <text x="320" y="118" text-anchor="middle" fill="#3b4e63" font-size="15">業務ロジック欠陥・攻撃経路の探索</text>
+                </g>
+                <path d="M320 156 V136 M312 144 L320 134 L328 144" fill="none" stroke="#52657a" stroke-width="2.5" stroke-linecap="round"/>
+                <g class="svg-layer" data-svg-layer="2">
+                  <rect class="layer-box" x="72" y="160" width="496" height="106" rx="14" fill="#eaf1f8" stroke="#1d4673" stroke-width="2.5"/>
+                  <text x="320" y="198" text-anchor="middle" fill="#1d4673" font-size="18" font-weight="800">第2層｜資産把握</text>
+                  <text x="320" y="230" text-anchor="middle" fill="#102033" font-size="22" font-weight="800">ASM（外部公開資産の網羅把握）</text>
+                  <text x="320" y="252" text-anchor="middle" fill="#3b4e63" font-size="15">診断対象の漏れ・放置検証環境を発見</text>
+                </g>
+                <path d="M320 292 V272 M312 280 L320 270 L328 280" fill="none" stroke="#52657a" stroke-width="2.5" stroke-linecap="round"/>
+                <g class="svg-layer" data-svg-layer="1">
+                  <rect class="layer-box" x="24" y="296" width="592" height="118" rx="14" fill="#13263e" stroke="#13263e" stroke-width="2.5"/>
+                  <text x="320" y="336" text-anchor="middle" fill="#7ee2d8" font-size="18" font-weight="800">第1層｜土台（最優先）</text>
+                  <text x="320" y="370" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="800">基本対策（パッチ・MFA・情報最小化）</text>
+                  <text x="320" y="398" text-anchor="middle" fill="#cbd7e6" font-size="16">ここを徹底しつつ、安全な検証環境があれば診断準備を並行可</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>※基本対策を最優先しつつ、安全な検証環境がある場合は診断準備を並行できる。（元 Slide 4）</span>
+          <span class="slide-num">03 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 04: COMPARISON (元 Slide 5: 3軸整理) -->
+      <section class="slide" id="s4" data-title="3軸整理：実行主体・診断手法・実施方式" data-layout="Comparison"
+        data-note="Comparison型見本。均等3カードに長文が詰まっていた現行案を、誰が・何を・どうの3行構造化バンド＋タグ分解へ刷新し、下部余白を解消。">
+        <header class="slide-head">
+          <div class="slide-kicker">02｜基本知識 <span class="layout-tag">Comparison型</span></div>
+          <h2 class="slide-title">診断は「実行主体・手法・方式」の3軸で整理する</h2>
+          <p class="slide-lead">誰が・何を・どう診断するかを分けると、予算と体制に合う現実解が見える</p>
+        </header>
+        <div class="slide-main">
+          <div class="axis-rows">
+            <article class="axis-row" data-step="1">
+              <div class="axis-head">
+                <span class="axis-num">AXIS 01</span>
+                <h3>実行主体</h3>
+                <span class="axis-q">「誰が」行うか（3類型）</span>
+              </div>
+              <div class="axis-body">
+                <div class="tag-row">
+                  <span class="chip">外部専門事業者</span>
+                  <span class="chip">開発／保守ベンダー</span>
+                  <span class="chip">自治体内製</span>
+                </div>
+                <p>高リスク案件（公開×個人情報等）では、独立性を担保する<strong>第三者評価</strong>を重視する。</p>
+              </div>
+            </article>
+            <article class="axis-row" data-step="2">
+              <div class="axis-head">
+                <span class="axis-num">AXIS 02</span>
+                <h3>診断手法</h3>
+                <span class="axis-q">「何を」調べるか（6種）</span>
+              </div>
+              <div class="axis-body">
+                <div class="tag-row">
+                  <span class="chip">ソースコード診断</span>
+                  <span class="chip">フロンティアAIテスト</span>
+                  <span class="chip">従来型Webアプリ診断</span>
+                  <span class="chip">プラットフォーム診断</span>
+                  <span class="chip">依存ライブラリ・SBOM</span>
+                  <span class="chip">設定・構成確認</span>
+                </div>
+              </div>
+            </article>
+            <article class="axis-row" data-step="3">
+              <div class="axis-head">
+                <span class="axis-num">AXIS 03</span>
+                <h3>実施方式</h3>
+                <span class="axis-q">「どう」実行するか</span>
+              </div>
+              <div class="axis-body">
+                <div class="tag-row">
+                  <span class="chip">従来型ルールベースツール</span>
+                  <span class="chip">AI支援・自律型エージェント</span>
+                  <span class="chip">専門家による人手診断</span>
+                </div>
+                <p>単一方式に頼らず、対象の重要度と予算に応じて3方式を相互補完的に組み合わせる。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>出典：LG-Security-Lab ガイド02・03（元 Slide 5）</span>
+          <span class="slide-num">04 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 05: PROCESS (元 Slide 7: 5段階相談) -->
+      <section class="slide" id="s5" data-title="標準支援プロセス：5段階で相談を進める" data-layout="Process"
+        data-note="Process型見本。5枚の細いカード羅列を、番号ノード＋上部フェーズ帯＋ステップ連動の水平プロセスへ整理。">
+        <header class="slide-head">
+          <div class="slide-kicker">03｜導入判断 <span class="layout-tag">Process型</span></div>
+          <h2 class="slide-title">最初からサービス名を選ばず、5段階で相談を進める</h2>
+          <p class="slide-lead">導入ステップガイド（母艦）に沿ったアドバイザーの標準支援プロセス</p>
+        </header>
+        <div class="slide-main">
+          <div class="phase-bar" aria-hidden="true">
+            <div class="phase-seg">現状把握・優先整理（STEP 1–2）</div>
+            <div class="phase-seg">方針選定（STEP 3）</div>
+            <div class="phase-seg">安全実施・是正定着（STEP 4–5）</div>
+          </div>
+          <div class="process-rail">
+            <article class="proc-node" data-step="1">
+              <div class="proc-step-head">
+                <span class="proc-circle">1</span>
+                <span class="proc-code">STEP 1</span>
+              </div>
+              <h3>初回ヒアリング</h3>
+              <p>相談目的と「必須5問」で全体像と緊急課題を把握する。</p>
+            </article>
+            <article class="proc-node" data-step="2">
+              <div class="proc-step-head">
+                <span class="proc-circle">2</span>
+                <span class="proc-code">STEP 2</span>
+              </div>
+              <h3>優先順位・分界</h3>
+              <p>責任分界とリスク評価5軸で対象を仕分ける。</p>
+            </article>
+            <article class="proc-node" data-step="3">
+              <div class="proc-step-head">
+                <span class="proc-circle">3</span>
+                <span class="proc-code">STEP 3</span>
+              </div>
+              <h3>手法・主体選定</h3>
+              <p>必須・希望の条件適合で実行主体と候補を絞る。</p>
+            </article>
+            <article class="proc-node" data-step="4">
+              <div class="proc-step-head">
+                <span class="proc-circle">4</span>
+                <span class="proc-code">STEP 4</span>
+              </div>
+              <h3>安全実施・評価</h3>
+              <p>安全管理ゲートを徹底し、6観点で結果を評価する。</p>
+            </article>
+            <article class="proc-node" data-step="5">
+              <div class="proc-step-head">
+                <span class="proc-circle">5</span>
+                <span class="proc-code">STEP 5</span>
+              </div>
+              <h3>是正・継続管理</h3>
+              <p>改修・再診断・残存リスク受容までを継続管理する。</p>
+            </article>
+          </div>
+          <div class="callout">
+            <span class="callout-label">[i] 中立原則</span>
+            <span>特定の製品・サービス名から入らず、自治体の制約条件と安全管理要件を整理したうえで複数選択肢を提示する。</span>
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>出典：LG-Security-Lab 導入ステップガイド（元 Slide 7）</span>
+          <span class="slide-num">05 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 06: SPLIT + 構造化リスト (元 Slide 8: 必須5問) -->
+      <section class="slide" id="s6" data-title="初回ヒアリング：最初の15分で聞く必須5問" data-layout="Split"
+        data-note="Split型応用。左に15分ヒアリングの進め方と記録方針を濃色パネルでまとめ、右に必須5問を番号リストで高密度かつ明快に配置。">
+        <header class="slide-head">
+          <div class="slide-kicker">03｜導入判断 <span class="layout-tag">Split型</span></div>
+          <h2 class="slide-title">最初の15分は「必須5問」で全体像を掴む</h2>
+          <p class="slide-lead">詳細24項目の前に、まず5つの事実確認で初期見通しと緊急措置の有無を判断する</p>
+        </header>
+        <div class="slide-main">
+          <div class="split-grid is-42-58">
+            <aside class="side-brief">
+              <div>
+                <div class="brief-kpi num">15 min</div>
+                <h3>紙・メモ＋ガイド01で完結</h3>
+              </div>
+              <p>まず必須5問で初期見通しを立て、詳細24項目（自治体全体10・個別システム14）はガイド01に沿って事実を個別確認する。</p>
+              <div class="mini-note">
+                任意拡張：初回ヒアリングWebツール（#17）およびExcelヒアリングシートでも記録・JSON保存・A4印刷が可能。
+              </div>
+            </aside>
+            <ol class="q-list">
+              <li class="q-item" data-step="1">
+                <span class="q-num">1</span>
+                <div>
+                  <h3>対象要件</h3>
+                  <p>インターネット公開×個人情報処理のシステムか（放置検証環境・独自調達含む）。</p>
+                </div>
+              </li>
+              <li class="q-item" data-step="2">
+                <span class="q-num">2</span>
+                <div>
+                  <h3>提供形態</h3>
+                  <p>スクラッチ、カスタマイズ有パッケージ、標準パッケージ、SaaSのいずれか。</p>
+                </div>
+              </li>
+              <li class="q-item" data-step="3">
+                <span class="q-num">3</span>
+                <div>
+                  <h3>基本対策</h3>
+                  <p>最新パッチ、管理画面・保守経路のMFA、保有情報最小化・暗号化は完了済みか。</p>
+                </div>
+              </li>
+              <li class="q-item" data-step="4">
+                <span class="q-num">4</span>
+                <div>
+                  <h3>既存証跡</h3>
+                  <p>直近の脆弱性診断やISMAP等の証跡はあるか（範囲・時期・変更・是正を含む）。</p>
+                </div>
+              </li>
+              <li class="q-item" data-step="5">
+                <span class="q-num">5</span>
+                <div>
+                  <h3>技術体制</h3>
+                  <p>庁内または委託先に、AI結果の妥当性を人が検証し修正判断できる担当がいるか。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>出典：LG-Security-Lab ガイド01 第3.2版（元 Slide 8）</span>
+          <span class="slide-num">06 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 07: SPLIT + KPI＆SVG構成比図 (元 Slide 14: 費用構成・TCO) -->
+      <section class="slide" id="s7" data-title="予算・TCO：診断料以外の5区分で予算化する" data-layout="Split"
+        data-note="Split型（数値＋SVG構成比図）。年間90万円の仮定モデルのうち人的工数が60万円（約67%）を占める構造を視覚化し、右にTCO 5区分を整理。">
+        <header class="slide-head">
+          <div class="slide-kicker">06｜予算・契約 <span class="layout-tag">Split型＋KPI図解</span></div>
+          <h2 class="slide-title">診断料だけで組まず、総コスト（TCO）5区分で予算化する</h2>
+          <p class="slide-lead">低コスト運用・年間90万円仮定モデル（5システム×年4回＝計20回）と全体費用構造</p>
+        </header>
+        <div class="slide-main">
+          <div class="split-grid is-48-52">
+            <div class="kpi-box">
+              <div>
+                <span class="badge badge-theme">簡易試算モデル合計（仮定値）</span>
+                <div class="kpi-figure">
+                  <span class="big num">90</span>
+                  <span class="unit">万円 / 年</span>
+                </div>
+                <p style="font-size:19px; color:var(--ink-secondary); margin-top:6px;">
+                  5システム × 年4回 ＝ 20回・人的工数120時間（6h×5,000円/時）
+                </p>
+              </div>
+              <svg viewBox="0 0 600 220" width="600" height="220" role="img" aria-labelledby="svg-tco-title">
+                <title id="svg-tco-title">年間90万円仮定モデルの内訳：ツール利用料20万円、人的工数60万円、検証環境維持費10万円</title>
+                <rect x="20" y="16" width="124" height="44" rx="6" fill="#1d4673"/>
+                <rect x="148" y="16" width="370" height="44" rx="6" fill="#0f766e"/>
+                <rect x="522" y="16" width="58" height="44" rx="6" fill="#64748b"/>
+                <text x="82" y="44" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">22%</text>
+                <text x="333" y="44" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">人的工数 67%（60万円）</text>
+                <text x="551" y="44" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">11%</text>
+                <text x="20" y="102" fill="#102033" font-size="18" font-weight="700">ツール利用料</text>
+                <rect x="210" y="84" width="120" height="24" rx="6" fill="#1d4673"/>
+                <text x="342" y="102" fill="#102033" font-size="18" font-weight="800">20万円</text>
+                <text x="20" y="148" fill="#102033" font-size="18" font-weight="700">人的工数（120h）</text>
+                <rect x="210" y="130" width="320" height="24" rx="6" fill="#0f766e"/>
+                <text x="542" y="148" fill="#0b5c56" font-size="18" font-weight="800">60万円</text>
+                <text x="20" y="194" fill="#102033" font-size="18" font-weight="700">検証環境維持費</text>
+                <rect x="210" y="176" width="60" height="24" rx="6" fill="#64748b"/>
+                <text x="282" y="194" fill="#102033" font-size="18" font-weight="800">10万円</text>
+              </svg>
+            </div>
+            <div style="display:grid; gap:14px;">
+              <h3 style="font-size:25px; color:var(--theme-dark);">ガイド03：TCO 5区分の全体費用構造</h3>
+              <ul class="tco-list">
+                <li data-step="1"><span class="badge badge-theme">① 初期</span><span>導入設計・環境準備・初期研修（別途計上）</span></li>
+                <li data-step="1"><span class="badge badge-theme">② 固定</span><span>ツール利用料・検証環境の維持費</span></li>
+                <li data-step="2"><span class="badge badge-ok">③ 変動</span><span>検証・トリアージの人的工数（仮定モデルでは最大の67%）</span></li>
+                <li class="is-extra" data-step="3"><span class="badge badge-warn">[!] ④ 是正関連</span><span><strong>改修費・再診断費</strong>（仮定90万円とは別に必ず見込む）</span></li>
+                <li class="is-extra" data-step="3"><span class="badge badge-warn">[!] ⑤ 外部委託</span><span>高リスク資産向けの第三者専門診断費（別途計上）</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>※ガイド03第3章の説明用仮定モデル（実測値ではない）。自団体の対象数・頻度・単価に置き換えて試算する。（元 Slide 14）</span>
+          <span class="slide-num">07 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 08: SPLIT / SCENARIO参考 (元 Slide 17: A市6資産ケース) -->
+      <section class="slide" id="s8" data-title="演習条件：担当2名・対象6資産のA市" data-layout="Split（Scenario参考）"
+        data-note="Scenario参考見本。演習条件と解答解説（次スライド）を分離。右SVGでは外部公開・境界・イントラ閉域の3ゾーンで6資産を構造化。">
+        <header class="slide-head">
+          <div class="slide-kicker">WORK 1｜演習条件（架空事例） <span class="layout-tag">Split / Scenario参考</span></div>
+          <h2 class="slide-title">担当2名・対象6資産のA市から相談を受けた</h2>
+          <p class="slide-lead">「AI脆弱性診断を進めたいが、何から始めればよいか分からない」</p>
+        </header>
+        <div class="slide-main">
+          <div class="split-grid is-42-58">
+            <div style="display:grid; gap:16px;">
+              <div class="callout">
+                <span class="callout-label">[i] 体制制約</span>
+                <span>情報システム担当 <strong>2名</strong>（他業務と兼任）。予算・委託範囲・既存証跡の詳細は未確定として追加確認事項も洗い出す。</span>
+              </div>
+              <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:20px 22px; display:grid; gap:10px;">
+                <h3 style="font-size:22px; color:var(--theme-dark);">演習で整理するポイント</h3>
+                <ul style="padding-inline-start:22px; display:grid; gap:8px; font-size:20px; color:var(--ink-secondary);">
+                  <li>診断より先に動くべき<strong>緊急措置</strong>はどれか？</li>
+                  <li>6資産の<strong>優先順位と責任分界</strong>はどう切るか？</li>
+                  <li>イントラ限定の内製システムに<strong>AI診断は必要か／どう実施するか</strong>？</li>
+                </ul>
+              </div>
+              <p style="font-size:18px; color:var(--ink-muted);">※解答・整理例は次のスライドへ分離しています。</p>
+            </div>
+            <div class="diagram-panel" style="padding:18px;">
+              <svg viewBox="0 0 740 460" width="740" height="460" role="img" aria-labelledby="svg-acity-title">
+                <title id="svg-acity-title">架空自治体A市の6資産ネットワーク構成図：外部公開4資産、境界1資産、イントラ限定1資産</title>
+                <rect x="14" y="14" width="712" height="222" rx="14" fill="#fdecec" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+                <text x="32" y="42" fill="#b91c1c" font-size="17" font-weight="800">[!] インターネット公開ゾーン（4資産）</text>
+
+                <rect x="30" y="56" width="330" height="74" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+                <text x="46" y="84" fill="#102033" font-size="18" font-weight="800">① 独自Webアプリ（職員AI開発）</text>
+                <text x="46" y="112" fill="#b91c1c" font-size="15" font-weight="700">外部公開・個人情報あり・ソースあり・未診断</text>
+
+                <rect x="380" y="56" width="330" height="74" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+                <text x="396" y="84" fill="#102033" font-size="18" font-weight="800">⑤ 旧検証サイト（個別環境）</text>
+                <text x="396" y="112" fill="#b91c1c" font-size="15" font-weight="700">不要な外部公開のまま放置</text>
+
+                <rect x="30" y="146" width="330" height="74" rx="10" fill="#ffffff" stroke="#1d4673" stroke-width="2"/>
+                <text x="46" y="174" fill="#102033" font-size="18" font-weight="800">③ 施設予約（SaaS）</text>
+                <text x="46" y="202" fill="#3b4e63" font-size="15">事業者側の既存診断証跡が未確認</text>
+
+                <rect x="380" y="146" width="330" height="74" rx="10" fill="#ffffff" stroke="#9a5404" stroke-width="2"/>
+                <text x="396" y="174" fill="#102033" font-size="18" font-weight="800">④ 公式サイト（CMS）</text>
+                <text x="396" y="202" fill="#9a5404" font-size="15" font-weight="700">更新・パッチ適用状況が不明</text>
+
+                <rect x="14" y="250" width="712" height="86" rx="14" fill="#fef6e6" stroke="#9a5404" stroke-width="2"/>
+                <text x="32" y="278" fill="#9a5404" font-size="17" font-weight="800">[▲] 境界機器（1資産）</text>
+                <text x="32" y="314" fill="#102033" font-size="19" font-weight="800">⑥ 保守用VPN装置</text>
+                <text x="260" y="314" fill="#b91c1c" font-size="17" font-weight="800">MFA（多要素認証）未導入・保守経路の要</text>
+
+                <rect x="14" y="350" width="712" height="96" rx="14" fill="#edf3ff" stroke="#1d4ed8" stroke-width="2"/>
+                <text x="32" y="378" fill="#1d4ed8" font-size="17" font-weight="800">[○] 庁内イントラ閉域ゾーン（1資産）</text>
+                <text x="32" y="416" fill="#102033" font-size="19" font-weight="800">② 庁内内製システム（昔ながらの自作）</text>
+                <text x="396" y="416" fill="#475569" font-size="13.5">個人情報あり・閉域利用（診断要否を検討）</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>※研修用の架空自治体設定です。（元 Slide 17：6資産構成版）</span>
+          <span class="slide-num">08 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 09: COMPARISON / EXPLANATION参考 (元 Slide 19: A市解説表) -->
+      <section class="slide" id="s9" data-title="解説ポイント：緊急措置・優先順位・責任分界" data-layout="Comparison（Explanation参考）"
+        data-note="Explanation参考見本。色だけでなく記号ラベル（[!]最優先/[●]高優先/[▲]確認先行/[○]次段階）を併用。Step 1で緊急2資産、Step 2で残り4資産を段階確認。">
+        <header class="slide-head">
+          <div class="slide-kicker">WORK 3｜解説ポイント①（緊急措置・優先順位・責任分界） <span class="layout-tag">Explanation参考</span></div>
+          <h2 class="slide-title">診断より先に「放置環境遮断」と「VPN基本対策」を動かす</h2>
+          <p class="slide-lead">A市6資産の整理例（判断根拠と追加確認事項。これが唯一の正解ではない）</p>
+        </header>
+        <div class="slide-main">
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">A市6資産の優先順位・初動・診断アプローチ・追加確認事項の整理表</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width:20%;">対象資産</th>
+                  <th scope="col" style="width:15%;">優先区分</th>
+                  <th scope="col" style="width:24%;">初動・責任分界</th>
+                  <th scope="col" style="width:22%;">診断アプローチの例</th>
+                  <th scope="col" style="width:19%;">主な追加確認事項</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-urgent" data-step="1">
+                  <td><strong>旧検証サイト</strong></td>
+                  <td><span class="badge badge-danger">[!] 最優先</span></td>
+                  <td>公開遮断・停止を最優先</td>
+                  <td>廃止なら診断不要</td>
+                  <td>業務課の利用有無・停止承認</td>
+                </tr>
+                <tr class="row-urgent" data-step="1">
+                  <td><strong>保守用VPN</strong></td>
+                  <td><span class="badge badge-danger">[!] 最優先</span></td>
+                  <td>MFA・最新パッチ・侵害確認</td>
+                  <td>入口基本対策を先行</td>
+                  <td>EOSL・保守契約・侵害有無</td>
+                </tr>
+                <tr data-step="2">
+                  <td><strong>独自Webアプリ</strong><br><span style="font-size:15px; color:var(--ink-muted);">AI開発・公開</span></td>
+                  <td><span class="badge badge-danger">[●] 高優先</span></td>
+                  <td>自治体主体・最優先診断</td>
+                  <td>外部専門事業者 or 検証環境で併用</td>
+                  <td>認証情報除外・公開範囲・予算</td>
+                </tr>
+                <tr data-step="2">
+                  <td><strong>施設予約（SaaS）</strong></td>
+                  <td><span class="badge badge-info">[i] 事業者確認</span></td>
+                  <td>事業者証跡＋設定点検</td>
+                  <td>承認なき外部テスト厳禁</td>
+                  <td>ISMAP範囲・既存証跡4観点</td>
+                </tr>
+                <tr data-step="2">
+                  <td><strong>公式サイト（CMS）</strong></td>
+                  <td><span class="badge badge-warn">[▲] 確認先行</span></td>
+                  <td>更新・パッチ状況を優先確認</td>
+                  <td>重要度に応じ低コスト併用</td>
+                  <td>個人情報処理の有無・委託範囲</td>
+                </tr>
+                <tr data-step="2">
+                  <td><strong>庁内内製システム</strong><br><span style="font-size:15px; color:var(--ink-muted);">イントラ限定</span></td>
+                  <td><span class="badge badge-theme">[○] 次段階</span></td>
+                  <td>公開系より優先度を下げ判断</td>
+                  <td>外部クラウド不可／SAST・ローカルAI・閉域持込</td>
+                  <td>内部不正・横展開・外部連携有無</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>出典：LG-Security-Lab ガイド01・03・07（元 Slide 19）</span>
+          <span class="slide-num">09 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 10: REFERENCE参考 (元 Slide 24: 用語解説) -->
+      <section class="slide" id="s10" data-title="付録：主な技術・評価指標の用語" data-layout="Reference参考"
+        data-note="Reference参考見本。現行の10枚カード羅列から、2カテゴリ別の2列定義グリッドへ整理し、付録らしい検索性と一覧性を両立。">
+        <header class="slide-head">
+          <div class="slide-kicker">APPENDIX 01｜用語解説（技術・指標編） <span class="layout-tag">Reference参考</span></div>
+          <h2 class="slide-title">研修で登場する主な技術・評価指標の用語</h2>
+          <p class="slide-lead">相談現場や報告書で頻出する専門用語の要点（詳細はガイド02・03・06を参照）</p>
+        </header>
+        <div class="slide-main">
+          <div class="glossary-cats">
+            <div class="gloss-group">
+              <div class="gloss-cat-title">資産把握・解析手法</div>
+              <dl class="gloss-dl">
+                <div class="gloss-row">
+                  <dt>ASM（Attack Surface Management）</dt>
+                  <dd>外部から見える公開資産・設定不備を継続的に洗い出す手法。AI診断の代替ではなく入口把握として併用する。</dd>
+                </div>
+                <div class="gloss-row">
+                  <dt>SAST / SCA</dt>
+                  <dd>SASTはソースコードの静的解析、SCAは利用中のOSS・依存ライブラリの既知脆弱性を検査する定型手法。</dd>
+                </div>
+                <div class="gloss-row">
+                  <dt>SBOM / CBOM</dt>
+                  <dd>SBOMはソフトウェア構成部品表（SPDX/CycloneDX等）。CBOMは暗号方式・鍵長等を把握する発展的な確認事項。</dd>
+                </div>
+                <div class="gloss-row">
+                  <dt>フォレンジックトリアージ</dt>
+                  <dd>境界機器や公開Webの重大脆弱性に対し、パッチ適用だけでなく「修正前に既に侵害されていないか」を確認する工程。</dd>
+                </div>
+                <div class="gloss-row">
+                  <dt>EOSL（End of Service Life）</dt>
+                  <dd>機器やソフトウェアのサポート終了。修正パッチが提供されなくなるため、VPN装置等の棚卸しで最優先確認する。</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="gloss-group">
+              <div class="gloss-cat-title">評価指標・AI特有の基準と限界</div>
+              <dl class="gloss-dl">
+                <div class="gloss-row">
+                  <dt>CVSS（共通脆弱性評価システム）</dt>
+                  <dd>脆弱性の技術的深刻度を0.0〜10.0で示す指標。基本スコア単体で優先度を決めず、悪用状況や資産重要度と併用する。</dd>
+                </div>
+                <div class="gloss-row">
+                  <dt>CISA KEV（既知悪用脆弱性カタログ）</dt>
+                  <dd>米国CISAが実際の悪用を確認した脆弱性一覧。掲載は高優先だが、未掲載だけを理由に低リスクと判断してはならない。</dd>
+                </div>
+                <div class="gloss-row">
+                  <dt>FIRST EPSS v5</dt>
+                  <dd>今後30日間に脆弱性が悪用観測される確率を推定する予測指標（2026年6月v5開始）。KEVと役割分離し補助指標に使う。</dd>
+                </div>
+                <div class="gloss-row">
+                  <dt>OWASP Agentic Top 10</dt>
+                  <dd>自律型AIエージェント特有の脅威（目的乗っ取り・ツール誤用・権限昇格等：ASI01〜ASI10）を整理した国際指針。</dd>
+                </div>
+                <div class="gloss-row">
+                  <dt>非決定性（AI診断の限界）</dt>
+                  <dd>同じ対象をAIで診断しても実行ごとに結果が変わり得る性質。「検出0件＝安全保証ではない」ため人の最終確認が必須。</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>本文・オリジナルSVG図解：CC BY 4.0（LG-Security-Lab）／ 実装コード：MIT License（元 Slide 24）</span>
+          <span class="slide-num">10 / 10</span>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <aside class="notes-drawer" id="notes-drawer" aria-label="発表者ノート" hidden>
+    <div class="notes-head">
+      <span id="notes-title">発表者ノート</span>
+      <button type="button" class="tb-btn" id="btn-notes-close" style="min-block-size:26px; padding:2px 8px;">閉じる</button>
+    </div>
+    <p id="notes-body"></p>
+  </aside>
+
+  <dialog class="modal" id="toc-dialog" aria-labelledby="toc-heading">
+    <div class="modal-head">
+      <h2 id="toc-heading" style="font-size:18px;">目次（ショーケース 10枚）</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="modal-body">
+      <ul class="toc-list" id="toc-list"></ul>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="sources-dialog" aria-labelledby="sources-heading">
+    <div class="modal-head">
+      <h2 id="sources-heading" style="font-size:18px;">出典・ライセンス（内容保持確認）</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="modal-body" style="display:grid; gap:12px;">
+      <p>本ショーケースは、公開済み教材 <code>docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_0_view.html</code>（公開版 v1.0）から10枚を抜粋し、Phase 1-A デザイン検証用に再設計したものです（公開済み教材は未変更）。</p>
+      <ul style="padding-inline-start:20px; display:grid; gap:6px;">
+        <li>総務省「自治体サイバーセキュリティサポートチーム ポータルサイト」「脆弱性診断事業者チームのサービスリスト（令和8年12月1日時点）」「サプライチェーン・リスク対策手引書（令和8年7月31日・総行サ第54号）」</li>
+        <li>内閣官房国家サイバー統括室（NCO）サイバー対応特設サイト</li>
+        <li>デジタル庁「脆弱性診断導入ガイドライン（DS-221）」「AI駆動開発実践ガイドブック（DS-930 v1.0）」</li>
+        <li>IPA「脆弱性診断内製化ガイド」（2025年8月）</li>
+        <li>OWASP「OWASP Top 10 for Agentic Applications for 2026」／ FIRST「EPSS v5」（2026年6月開始）</li>
+        <li>政府広報オンライン「2026年1月施行・取適法解説」</li>
+        <li>LG-Security-Lab 公開資料群：ガイド01（第3.2版）・02〜05（第2.2版）・06〜08・独立技術検証手順</li>
+      </ul>
+      <p><strong>ライセンス</strong>：本文・教材・オリジナルSVG図解は <strong>CC BY 4.0</strong>（LG-Security-Lab）、HTML・CSS・JS実装コードは <strong>MIT License</strong>（Copyright (c) 2026 LGUG-jp and contributors）。</p>
+    </div>
+  </dialog>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  root.classList.remove("no-js");
+  root.classList.add("js-ready");
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const counter = document.getElementById("counter");
+  const stepBadge = document.getElementById("step-badge");
+  const progressFill = document.getElementById("progress-fill");
+  const themeSelect = document.getElementById("theme-select");
+  const btnMode = document.getElementById("btn-mode");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnReveal = document.getElementById("btn-reveal");
+  const btnToc = document.getElementById("btn-toc");
+  const btnNotes = document.getElementById("btn-notes");
+  const btnNotesClose = document.getElementById("btn-notes-close");
+  const btnFs = document.getElementById("btn-fs");
+  const btnPrint = document.getElementById("btn-print");
+  const btnSources = document.getElementById("btn-sources");
+  const tocDialog = document.getElementById("toc-dialog");
+  const tocList = document.getElementById("toc-list");
+  const sourcesDialog = document.getElementById("sources-dialog");
+  const notesDrawer = document.getElementById("notes-drawer");
+  const notesTitle = document.getElementById("notes-title");
+  const notesBody = document.getElementById("notes-body");
+
+  const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const shouldAutoStudy = () => window.innerWidth <= 768 || window.innerHeight < 520;
+
+  let current = 0;
+  let currentStep = 0;
+  let manualMode = null;
+  let revealAll = false;
+
+  function getMaxStep(slide) {
+    let max = 0;
+    slide.querySelectorAll("[data-step]").forEach((el) => {
+      const n = Number(el.dataset.step) || 0;
+      if (n > max) max = n;
+    });
+    return max;
+  }
+
+  function applyScale() {
+    if (root.dataset.view !== "present") {
+      root.style.setProperty("--stage-scale", "1");
+      return;
+    }
+    const vw = window.innerWidth - 32;
+    const vh = window.innerHeight - 76;
+    const s = Math.max(0.25, Math.min(vw / 1600, vh / 900, 1.35));
+    root.style.setProperty("--stage-scale", s.toFixed(4));
+  }
+
+  function syncSteps(slide) {
+    const maxStep = getMaxStep(slide);
+    const full = revealAll || prefersReduced() || root.dataset.view === "study";
+    const effStep = full ? maxStep : currentStep;
+
+    slide.querySelectorAll("[data-step]").forEach((el) => {
+      const n = Number(el.dataset.step) || 0;
+      el.classList.toggle("is-visible", n <= effStep);
+      el.classList.toggle("is-focus", !full && maxStep > 0 && n === effStep);
+    });
+
+    if (slide.dataset.svgSync === "layers") {
+      slide.querySelectorAll("[data-svg-layer]").forEach((g) => {
+        const lid = Number(g.dataset.svgLayer) || 0;
+        const dim = !full && effStep > 0 && lid !== effStep;
+        const lit = !full && effStep > 0 && lid === effStep;
+        g.classList.toggle("is-dim", dim);
+        g.classList.toggle("is-lit", lit);
+      });
+    }
+
+    if (root.dataset.view === "present" && maxStep > 0 && !full) {
+      stepBadge.hidden = false;
+      stepBadge.textContent = `Step ${effStep}/${maxStep}`;
+    } else {
+      stepBadge.hidden = true;
+    }
+  }
+
+  function renderSlide() {
+    slides.forEach((s, idx) => {
+      s.classList.toggle("is-active", idx === current);
+    });
+    const slide = slides[current];
+    syncSteps(slide);
+
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    progressFill.style.inlineSize = `${((current + 1) / slides.length) * 100}%`;
+    btnPrev.disabled = current === 0 && currentStep === 0;
+    const maxStep = getMaxStep(slide);
+    const atEnd = current === slides.length - 1 && (revealAll || prefersReduced() || currentStep >= maxStep);
+    btnNext.disabled = root.dataset.view === "present" && atEnd;
+
+    notesTitle.textContent = `発表者ノート（${current + 1} / ${slides.length}：${slide.dataset.layout || ""}）`;
+    notesBody.textContent = slide.dataset.note || "";
+
+    tocList.querySelectorAll(".toc-btn").forEach((b, idx) => {
+      b.setAttribute("aria-current", idx === current ? "true" : "false");
+    });
+  }
+
+  function setMode(mode, isManual = false) {
+    if (isManual) manualMode = mode;
+    root.dataset.view = mode;
+    const isStudy = mode === "study";
+    btnMode.setAttribute("aria-pressed", String(isStudy));
+    btnMode.textContent = isStudy ? "プレゼン16:9へ" : "自己学習モードへ";
+    btnReveal.hidden = isStudy;
+    btnFs.hidden = isStudy;
+    applyScale();
+    renderSlide();
+    if (isStudy && slides[current]) {
+      slides[current].scrollIntoView({ block: "start" });
+    }
+  }
+
+  function goToSlide(index, stepMode = "initial") {
+    const nextIdx = Math.max(0, Math.min(slides.length - 1, index));
+    current = nextIdx;
+    const maxStep = getMaxStep(slides[current]);
+    currentStep = stepMode === "full" ? maxStep : 0;
+    renderSlide();
+    if (root.dataset.view === "study") {
+      slides[current].scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function nextAction() {
+    if (root.dataset.view === "study") {
+      goToSlide(current + 1, "initial");
+      return;
+    }
+    const maxStep = getMaxStep(slides[current]);
+    if (!revealAll && !prefersReduced() && currentStep < maxStep) {
+      currentStep += 1;
+      renderSlide();
+    } else if (current < slides.length - 1) {
+      goToSlide(current + 1, "initial");
+    }
+  }
+
+  function prevAction() {
+    if (root.dataset.view === "study") {
+      goToSlide(current - 1, "initial");
+      return;
+    }
+    if (!revealAll && !prefersReduced() && currentStep > 0) {
+      currentStep -= 1;
+      renderSlide();
+    } else if (current > 0) {
+      goToSlide(current - 1, "full");
+    }
+  }
+
+  slides.forEach((s, idx) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toc-btn";
+    btn.innerHTML = `<span class="num" style="min-inline-size:28px;font-weight:800;">${String(idx + 1).padStart(2, "0")}</span><span>${s.dataset.title || ""}</span><span class="badge badge-theme" style="margin-inline-start:auto;font-size:12px;">${s.dataset.layout || ""}</span>`;
+    btn.addEventListener("click", () => {
+      tocDialog.close();
+      goToSlide(idx, "initial");
+    });
+    li.appendChild(btn);
+    tocList.appendChild(li);
+  });
+
+  themeSelect.addEventListener("change", (e) => {
+    root.dataset.theme = e.target.value;
+  });
+  btnMode.addEventListener("click", () => {
+    setMode(root.dataset.view === "present" ? "study" : "present", true);
+  });
+  btnNext.addEventListener("click", nextAction);
+  btnPrev.addEventListener("click", prevAction);
+  btnReveal.addEventListener("click", () => {
+    revealAll = !revealAll;
+    root.dataset.revealAll = String(revealAll);
+    btnReveal.setAttribute("aria-pressed", String(revealAll));
+    renderSlide();
+  });
+  btnToc.addEventListener("click", () => tocDialog.showModal());
+  btnSources.addEventListener("click", () => sourcesDialog.showModal());
+  btnNotes.addEventListener("click", () => {
+    const open = notesDrawer.hidden;
+    notesDrawer.hidden = !open;
+    btnNotes.setAttribute("aria-pressed", String(open));
+  });
+  btnNotesClose.addEventListener("click", () => {
+    notesDrawer.hidden = true;
+    btnNotes.setAttribute("aria-pressed", "false");
+  });
+  btnFs.addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+  btnPrint.addEventListener("click", () => window.print());
+
+  document.querySelectorAll("[data-close-dialog]").forEach((b) => {
+    b.addEventListener("click", () => b.closest("dialog")?.close());
+  });
+  [tocDialog, sourcesDialog].forEach((d) => {
+    d.addEventListener("click", (e) => {
+      if (e.target === d) d.close();
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (tocDialog.open || sourcesDialog.open) return;
+    const tag = e.target?.tagName;
+    if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        nextAction();
+      }
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        prevAction();
+      }
+    } else if (e.key === "Home") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        goToSlide(0, "initial");
+      }
+    } else if (e.key === "End") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        goToSlide(slides.length - 1, "initial");
+      }
+    } else if (e.key === "n" || e.key === "N") {
+      btnNotes.click();
+    } else if (e.key === "m" || e.key === "M") {
+      btnMode.click();
+    }
+  });
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (root.dataset.view !== "study") return;
+      let best = null;
+      for (const ent of entries) {
+        if (ent.isIntersecting && (!best || ent.intersectionRatio > best.intersectionRatio)) {
+          best = ent;
+        }
+      }
+      if (best) {
+        const idx = slides.indexOf(best.target);
+        if (idx >= 0 && idx !== current) {
+          current = idx;
+          counter.textContent = `${current + 1} / ${slides.length}`;
+        }
+      }
+    }, { threshold: [0.35, 0.6] });
+    slides.forEach((s) => io.observe(s));
+  }
+
+  window.addEventListener("resize", () => {
+    if (!manualMode) {
+      const target = shouldAutoStudy() ? "study" : "present";
+      if (root.dataset.view !== target) setMode(target, false);
+    }
+    applyScale();
+  });
+
+  setMode(shouldAutoStudy() ? "study" : "present", false);
+})();
+</script>
+</body>
+</html>
