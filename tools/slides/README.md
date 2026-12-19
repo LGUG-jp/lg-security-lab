@@ -50,7 +50,15 @@ python3 tools/slides/build.py --check docs/training/topics/ai-vulnerability/2026
 - 決定的に生成されるため、同一の原稿・基盤から生成した出力はバイト単位で完全一致します。
 - 生成物（`*_view.html`）を直接編集すると `--check` が失敗します。必ず原稿（`*.src.html`）を編集して再ビルドしてください。
 
-### 3. 自動テストを実行する
+### 3. 保存時に自動再ビルドする（`--watch`・制作時の手間軽減）
+
+```sh
+python3 tools/slides/build.py --watch docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html
+```
+
+- 原稿（`*.src.html`）および共通CSS/JS/テンプレートの変更を検知して自動再ビルドします（外部パッケージ不要、`Ctrl+C` で終了）。
+
+### 4. 自動テストを実行する
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/slides -p "test_*.py" -v

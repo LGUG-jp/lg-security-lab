@@ -17,6 +17,7 @@ import difflib
 import json
 import re
 import sys
+import time
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -271,13 +272,46 @@ def build_deck(source_path: Path, theme_override: str | None = None) -> str:
     return rendered.replace("\r\n", "\n").replace("\r", "\n")
 
 
+def watch_targets(source_path: Path) -> list[Path]:
+    """--watch で監視する対象ファイル一覧（原稿・テンプレート・共通CSS/JS）を返す。"""
+    targets = [source_path, TEMPLATE_PATH, SCRIPT_PATH]
+    targets.extend(STYLES_DIR / name for name in CSS_ORDER)
+    return targets
+
+
+def snapshot_mtimes(paths: list[Path]) -> dict[Path, int]:
+    """監視対象ファイルの更新時刻（ns）スナップショットを取得する。"""
+    snap: dict[Path, int] = {}
+    for p in paths:
+        try:
+            snap[p] = p.stat().st_mtime_ns
+        except OSError:
+            snap[p] = -1
+    return snap
+
+
+def build_once(source_path: Path, output_path: Path, theme_override: str | None = None) -> int:
+    """単発ビルドを実行して出力ファイルを書き出す。"""
+    try:
+        built = build_deck(source_path, theme_override=theme_override)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(built, encoding="utf-8", newline="\n")
+    print(f"BUILT: {output_path} <- {source_path} (foundation v{FOUNDATION_VERSION}, {len(built.encode('utf-8')):,} bytes)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="LG-Security-Lab 共通スライド基盤 単体HTMLビルダー（対象指定ビルド / --check）"
+        description="LG-Security-Lab 共通スライド基盤 単体HTMLビルダー（対象指定ビルド / --check / --watch）"
     )
     parser.add_argument("source", type=Path, help="原稿HTMLファイル（例: tools/slides/starter/deck.src.html）")
     parser.add_argument("-o", "--output", type=Path, required=True, help="出力先の単体HTMLファイルパス")
     parser.add_argument("--check", action="store_true", help="書き出さず、既存出力と生成結果がバイト一致するか検証する")
+    parser.add_argument("--watch", action="store_true", help="原稿や共通基盤の変更を監視し、保存時に自動で再ビルドする（Ctrl+C で終了）")
+    parser.add_argument("--interval", type=float, default=0.5, help="--watch 時の監視間隔（秒・既定 0.5）")
     parser.add_argument(
         "--theme",
         choices=sorted(ALLOWED_THEMES),
@@ -285,6 +319,10 @@ def main(argv: list[str] | None = None) -> int:
         help="原稿の theme 指定を一時上書きする（検証用）",
     )
     args = parser.parse_args(argv)
+
+    if args.check and args.watch:
+        print("ERROR: --check と --watch は同時に指定できません", file=sys.stderr)
+        return 2
 
     if not args.source.is_file():
         print(f"ERROR: 原稿ファイルが見つかりません: {args.source}", file=sys.stderr)
@@ -319,6 +357,24 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"OK: {args.output} matches {args.source} (foundation v{FOUNDATION_VERSION}, {len(built.encode('utf-8')):,} bytes)")
         return 0
+
+    if args.watch:
+        rc = build_once(args.source, args.output, theme_override=args.theme)
+        targets = watch_targets(args.source)
+        prev = snapshot_mtimes(targets)
+        interval = max(0.1, float(args.interval))
+        print(f"WATCHING: {args.source} (+ foundation files) -> {args.output} (Ctrl+C to stop)")
+        try:
+            while True:
+                time.sleep(interval)
+                curr = snapshot_mtimes(targets)
+                if curr != prev:
+                    prev = curr
+                    build_once(args.source, args.output, theme_override=args.theme)
+        except KeyboardInterrupt:
+            print("\nSTOPPED: watch mode ended.")
+            return 0
+        return rc
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(built, encoding="utf-8", newline="\n")
