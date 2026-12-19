@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+  GENERATED FILE — DO NOT EDIT DIRECTLY.
+  Source: ${source_path}
+  Material Version: ${material_version}
+  Slide Foundation Version: ${foundation_version}
+  Build: python3 tools/slides/build.py ${source_path} -o <output.html>
+-->
+<html lang="${lang}" class="no-js" data-theme="${theme}" data-view="study">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="lgsl-material-version" content="${material_version}">
+<meta name="lgsl-foundation-version" content="${foundation_version}">
+<title>${title}</title>
+<style>
+@layer tokens, base, layouts, components, modes, print;
+
+${inline_css}
+</style>
+</head>
+<body>
+  <header class="toolbar" id="toolbar" role="banner">
+    <div class="toolbar-primary">
+      <span class="toolbar-brand">
+        ${brand}
+        <span class="toolbar-pill">${pill}</span>
+      </span>
+      <div class="toolbar-group js-only">
+        <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false">自己学習モードへ</button>
+        <button type="button" id="btn-menu-toggle" class="tb-btn tb-menu-toggle" aria-expanded="false" aria-controls="toolbar-controls">メニュー ▾</button>
+      </div>
+    </div>
+
+    <div class="toolbar-controls js-only" id="toolbar-controls">
+${theme_selector_html}
+      <div class="toolbar-group" role="navigation" aria-label="スライド操作">
+        <button type="button" id="btn-prev" class="tb-btn" aria-label="前へ">← 前へ</button>
+        <span id="counter" class="tb-counter" aria-live="polite">1 / ${slide_count}</span>
+        <button type="button" id="btn-next" class="tb-btn" aria-label="次へ">次へ →</button>
+        <span id="step-badge" class="tb-step-badge" hidden>Step 0/0</span>
+        <button type="button" id="btn-reveal" class="tb-btn" aria-pressed="false">全展開</button>
+        <button type="button" id="btn-toc" class="tb-btn">目次</button>
+        <button type="button" id="btn-notes" class="tb-btn" aria-pressed="false">ノート</button>
+        <button type="button" id="btn-fs" class="tb-btn">全画面</button>
+        <button type="button" id="btn-print" class="tb-btn">印刷</button>
+        <button type="button" id="btn-sources" class="tb-btn">出典・権利</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="deck-viewport" id="main-content">
+    <div class="stage" id="stage">
+${slides_html}
+    </div>
+  </main>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <aside class="notes-drawer" id="notes-drawer" hidden aria-label="発表者ノート">
+    <div class="notes-head">
+      <span id="notes-title">発表者ノート</span>
+      <button type="button" class="tb-btn" id="btn-notes-close" style="min-block-size:28px; padding:2px 10px;">閉じる</button>
+    </div>
+    <p class="notes-body" id="notes-body"></p>
+  </aside>
+
+  <dialog class="deck-dialog" id="toc-dialog" aria-labelledby="toc-heading">
+    <div class="dialog-head">
+      <h2 id="toc-heading">スライド目次（全${slide_count}枚）</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <ul class="toc-list" id="toc-list"></ul>
+    </div>
+  </dialog>
+
+  <dialog class="deck-dialog" id="sources-dialog" aria-labelledby="sources-heading">
+    <div class="dialog-head">
+      <h2 id="sources-heading">出典・ライセンス・版情報</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <p><strong>教材版:</strong> ${material_version} / <strong>基準日:</strong> ${reference_date} / <strong>スライド基盤版:</strong> v${foundation_version}</p>
+      <p><strong>ライセンス:</strong> 本文・オリジナル図解 ${license_content} ／ HTML・CSS・JS 実装 ${license_code}</p>
+${sources_html}
+    </div>
+  </dialog>
+
+<script>
+${inline_js}
+</script>
+</body>
+</html>

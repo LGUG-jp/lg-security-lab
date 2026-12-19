@@ -1,0 +1,66 @@
+/* LG-Security-Lab Common Slide Foundation — A4 Landscape Print (Mode-Independent) */
+@layer print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  @media print {
+    html, body {
+      background: #ffffff !important;
+      overflow: visible !important;
+      block-size: auto !important;
+      display: block !important;
+    }
+
+    .toolbar, .progress-track, .notes-drawer, dialog {
+      display: none !important;
+    }
+
+    .deck-viewport {
+      position: static !important;
+      padding: 0 !important;
+      display: block !important;
+      overflow: visible !important;
+    }
+
+    .stage {
+      position: static !important;
+      transform: none !important;
+      inline-size: auto !important;
+      max-inline-size: none !important;
+      block-size: auto !important;
+      box-shadow: none !important;
+      display: block !important;
+    }
+
+    .slide {
+      display: grid !important;
+      position: relative !important;
+      inline-size: 1600px !important;
+      block-size: 900px !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: hidden !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: page;
+      page-break-after: always;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+      zoom: 0.701;
+    }
+
+    .slide:last-of-type {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    [data-step], .svg-layer.is-dim {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}

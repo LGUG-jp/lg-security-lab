@@ -1,0 +1,285 @@
+<script type="application/json" id="deck-meta">
+{
+  "title": "スターター研修スライド｜LG-Security-Lab 共通スライド基盤",
+  "brand": "LG-Security-Lab",
+  "pill": "Starter v0.1",
+  "theme": "onboarding",
+  "allow_theme_switch": true,
+  "material_version": "v0.1",
+  "reference_date": "2026年12月19日",
+  "license_content": "CC BY 4.0（LG-Security-Lab）",
+  "license_code": "MIT License"
+}
+</script>
+
+<template id="deck-sources">
+  <p>このファイルは <code>tools/slides/starter/deck.src.html</code> を正本として <code>tools/slides/build.py</code> で生成したスターター見本です。</p>
+  <p>詳細なデザイン原則・レイアウト分類・色設計は <code>tools/slides/DESIGN.md</code>、ビルド手順は <code>tools/slides/README.md</code> を参照してください。</p>
+</template>
+
+<!-- SLIDE 01: HERO -->
+<section class="slide layout-hero is-active" id="s1" data-title="表紙：スターター研修スライド" data-layout="Hero"
+  data-note="表紙（Hero型）の見本です。テーマ切替（onboarding / ai-vuln / general / management）やプレゼン16:9⇔自己学習モード切替をそのまま試せます。">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-eyebrow">LG-SECURITY-LAB 共通スライド基盤 スターター</span>
+      <h1 class="hero-title">
+        新規研修スライド
+        <span class="accent-line">スターターテンプレート</span>
+      </h1>
+      <p class="hero-sub">通常のHTML原稿（*.src.html）を正本とし、オフライン単体HTMLを再現可能に生成する標準構成です。</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 480 360" width="480" height="360" role="img" aria-labelledby="starter-hero-svg-title">
+        <title id="starter-hero-svg-title">プレゼン16:9・自己学習・A4印刷の3モードを単一原稿から生成する概念図</title>
+        <rect x="16" y="16" width="448" height="328" rx="20" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
+        <rect x="120" y="54" width="240" height="58" rx="12" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>
+        <text x="240" y="90" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">単一のHTML原稿（正本）</text>
+        <line x1="240" y1="112" x2="240" y2="150" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <line x1="94" y1="150" x2="386" y2="150" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <line x1="94" y1="150" x2="94" y2="180" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <line x1="240" y1="150" x2="240" y2="180" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <line x1="386" y1="150" x2="386" y2="180" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+        <rect x="38" y="182" width="112" height="106" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+        <text x="94" y="226" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">プレゼン</text>
+        <text x="94" y="252" text-anchor="middle" fill="#e2eef9" font-size="14">16:9 投影</text>
+        <rect x="184" y="182" width="112" height="106" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+        <text x="240" y="226" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">自己学習</text>
+        <text x="240" y="252" text-anchor="middle" fill="#e2eef9" font-size="14">縦スクロール</text>
+        <rect x="330" y="182" width="112" height="106" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+        <text x="386" y="226" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">A4横印刷</text>
+        <text x="386" y="252" text-anchor="middle" fill="#e2eef9" font-size="14">全展開出力</text>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <span><strong>教材版</strong>v0.1</span>
+    <span><strong>基準日</strong>2026年12月19日</span>
+    <span><strong>ライセンス</strong>本文 CC BY 4.0 ／ コード MIT</span>
+  </div>
+</section>
+
+<!-- SLIDE 02: STATEMENT -->
+<section class="slide" id="s2" data-title="基本方針：単一原稿から3モードを出力" data-layout="Statement"
+  data-note="Statement型の見本です。1枚の主張をバナーで示し、3点の要点ストリップとコールアウトで補完します。">
+  <header class="slide-head">
+    <div class="slide-kicker">01｜基本方針 <span class="layout-tag">Statement型</span></div>
+    <h2 class="slide-title">本文を二重管理せず、投影・学習・印刷を一貫させる</h2>
+    <p class="slide-lead">通常のHTML原稿に共通CSS・JSを埋め込み、オフライン環境（file://）でも安全に閲覧できる</p>
+  </header>
+
+  <div class="slide-body">
+    <div class="statement-banner">
+      <div class="big-claim">「原稿HTMLが正本・生成物は直接編集しない」運用を徹底する</div>
+      <p>ビルドは Python 標準ライブラリのみで決定的に実行でき、対象指定の <code>--check</code> で差分漏れを防ぎます。</p>
+    </div>
+
+    <div class="strip-list">
+      <article class="strip-item" data-step="1">
+        <span class="eyebrow">MODE 01｜投影</span>
+        <h3>プレゼン 16:9</h3>
+        <p>1280×720〜1920×1080 まで欠落なく中央縮小表示し、段階表示で話を進められる。</p>
+      </article>
+      <article class="strip-item" data-step="2">
+        <span class="eyebrow">MODE 02｜個人閲覧</span>
+        <h3>自己学習（縦スクロール）</h3>
+        <p>スマホ・狭幅画面でも横はみ出しなく全展開で読め、PCでも手動切替できる。</p>
+      </article>
+      <article class="strip-item" data-step="3">
+        <span class="eyebrow">MODE 03｜配布</span>
+        <h3>A4横 印刷・PDF化</h3>
+        <p>どのモードから印刷しても同一の16:9・全展開ページが出力され、印刷後も閲覧位置を維持する。</p>
+      </article>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">[i] 運用ルール</span>
+      <span>原稿（<code>*.src.html</code>）と生成物（<code>*_view.html</code>）は同一PRで更新し、公開済み教材の一括再生成は行いません。</span>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>出典：LG-Security-Lab 共通スライド基盤（DESIGN.md / README.md）</span>
+    <span class="slide-num">02 / 06</span>
+  </footer>
+</section>
+
+<!-- SLIDE 03: SPLIT + STEP-SYNCED SVG -->
+<section class="slide" id="s3" data-title="段階表示と図解連動のサンプル" data-layout="Split" data-svg-sync="layers"
+  data-note="Split型＋SVGレイヤー連動の見本です。プレゼンモードで「次へ」を押すと左のカードと右のSVGが1層ずつ強調されます。">
+  <header class="slide-head">
+    <div class="slide-kicker">02｜段階表示と図解 <span class="layout-tag">Split型＋SVG連動</span></div>
+    <h2 class="slide-title">ステップ送りとSVG図解を連動させ、視線を誘導する</h2>
+    <p class="slide-lead"><code>data-step</code> と <code>data-svg-layer</code> を揃えるだけで、色だけに頼らない強調表示が動作する</p>
+  </header>
+
+  <div class="slide-body">
+    <div class="split-grid">
+      <div class="layer-stack">
+        <article class="layer-item" data-step="1">
+          <span class="tag">STEP 1｜土台</span>
+          <h3>共通トークンとベースCSS</h3>
+          <p>色・文字サイズ・余白・フォーカス表示を統一し、教材ごとのブレを防ぐ。</p>
+        </article>
+        <article class="layer-item" data-step="2">
+          <span class="tag">STEP 2｜構造</span>
+          <h3>9種のレイアウトとコンポーネント</h3>
+          <p>カードの過剰利用を避け、主張・比較・手順・演習・用語表を構造で表現する。</p>
+        </article>
+        <article class="layer-item" data-step="3">
+          <span class="tag">STEP 3｜配信</span>
+          <h3>オフライン単体HTML出力</h3>
+          <p>外部通信ゼロ・CSP設定・権利表示付きで、自治体ネットワークでもそのまま開ける。</p>
+        </article>
+      </div>
+      <div class="diagram-panel">
+        <svg viewBox="0 0 600 400" width="600" height="400" role="img" aria-labelledby="starter-layers-svg-title">
+          <title id="starter-layers-svg-title">共通トークン、9種レイアウト、オフライン単体HTMLの3層構造図</title>
+          <g class="svg-layer" data-svg-layer="3">
+            <rect x="70" y="34" width="460" height="92" rx="14" fill="#eaf7f2" stroke="#156e55" stroke-width="2.5"/>
+            <text x="300" y="72" text-anchor="middle" fill="#1b3040" font-size="20" font-weight="800">STEP 3｜オフライン単体HTML出力</text>
+            <text x="300" y="102" text-anchor="middle" fill="#3b4e63" font-size="15">外部通信なし・CSP準拠・file:// 動作</text>
+          </g>
+          <g class="svg-layer" data-svg-layer="2">
+            <rect x="46" y="152" width="508" height="96" rx="14" fill="#eef2f7" stroke="#1b3040" stroke-width="2.5"/>
+            <text x="300" y="192" text-anchor="middle" fill="#1b3040" font-size="20" font-weight="800">STEP 2｜9種レイアウト・コンポーネント</text>
+            <text x="300" y="222" text-anchor="middle" fill="#3b4e63" font-size="15">Hero / Statement / Split / Comparison / Process ほか</text>
+          </g>
+          <g class="svg-layer" data-svg-layer="1">
+            <rect x="22" y="274" width="556" height="96" rx="14" fill="#1b3040" stroke="#1b3040" stroke-width="2.5"/>
+            <text x="300" y="314" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800">STEP 1｜共通トークン・テーマ・ベースCSS</text>
+            <text x="300" y="344" text-anchor="middle" fill="#e2eef9" font-size="15">4テーマ切替・高コントラスト・reduced-motion 対応</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>※自己学習モード・印刷・reduced-motion時は自動的に全展開されます。</span>
+    <span class="slide-num">03 / 06</span>
+  </footer>
+</section>
+
+<!-- SLIDE 04: PROCESS -->
+<section class="slide" id="s4" data-title="制作・公開フロー（4ステップ）" data-layout="Process"
+  data-note="Process型の見本です。原稿作成からビルド・検査・PR提出までの標準フローを示しています。">
+  <header class="slide-head">
+    <div class="slide-kicker">03｜制作フロー <span class="layout-tag">Process型</span></div>
+    <h2 class="slide-title">原稿作成から公開前検査までを4段階で進める</h2>
+    <p class="slide-lead">Python標準ライブラリのみで再現可能なビルドと対象指定チェックを行う</p>
+  </header>
+
+  <div class="slide-body">
+    <div class="process-rail cols-4">
+      <article class="proc-node">
+        <div class="proc-step"><span class="proc-num">1</span><span class="badge badge-theme">STEP 1</span></div>
+        <h3>原稿HTMLを編集</h3>
+        <p><code>deck.src.html</code> を複製し、メタ情報・スライド・出典を通常のHTMLで記述する。</p>
+      </article>
+      <article class="proc-node">
+        <div class="proc-step"><span class="proc-num">2</span><span class="badge badge-theme">STEP 2</span></div>
+        <h3>単体HTMLを生成</h3>
+        <p><code>build.py</code> で対象ファイルをビルドし、PC・スマホ・印刷の表示を目視確認する。</p>
+      </article>
+      <article class="proc-node">
+        <div class="proc-step"><span class="proc-num">3</span><span class="badge badge-theme">STEP 3</span></div>
+        <h3>再現性・秘密検査</h3>
+        <p><code>build.py --check</code> と <code>tools/check_publication.py</code> で整合性と安全性を検証する。</p>
+      </article>
+      <article class="proc-node">
+        <div class="proc-step"><span class="proc-num">4</span><span class="badge badge-theme">STEP 4</span></div>
+        <h3>同一PRで提出</h3>
+        <p>原稿と生成物を同一PRに含め、レビュー承認後に公開へ反映する。</p>
+      </article>
+    </div>
+
+    <div class="callout is-warn">
+      <span class="callout-label">[!] 注意</span>
+      <span>生成済みHTML（<code>*_view.html</code>）は直接編集せず、必ず原稿HTMLを修正してから再ビルドしてください。</span>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>参照：tools/slides/README.md・tools/README.md（公開前秘密情報検査）</span>
+    <span class="slide-num">04 / 06</span>
+  </footer>
+</section>
+
+<!-- SLIDE 05: SCENARIO (Exercise separate from Answer) -->
+<section class="slide" id="s5" data-title="演習例：シナリオ提示（解答は次スライド）" data-layout="Scenario"
+  data-note="Scenario型の見本です。演習条件と設問だけを提示し、解答・解説は必ず次のスライドに分離します。">
+  <header class="slide-head">
+    <div class="slide-kicker">04｜演習サンプル <span class="layout-tag">Scenario型</span></div>
+    <h2 class="slide-title">演習スライドでは条件と問いのみを提示する</h2>
+    <p class="slide-lead">受講者が考える時間を確保するため、解答・解説は別スライドに分離する</p>
+  </header>
+
+  <div class="slide-body">
+    <div class="scenario-card">
+      <h3>想定シナリオ（架空事例）</h3>
+      <p>新規採用職員向け研修の資料を庁内ネットワーク（インターネット非接続の業務端末）で配布・投影することになった。</p>
+      <p>受講者は自席PCで投影を見ながら受講し、研修後はスマートフォンやA4配布資料で復習する予定である。</p>
+    </div>
+
+    <div class="scenario-card">
+      <h3>考えてみよう（チェックポイント）</h3>
+      <ul class="prompt-list">
+        <li>・外部CDNのフォントや画像リンクを含めると、庁内端末で何が起きるか？</li>
+        <li>・スマホ閲覧とA4横印刷の両立で、どのような確認が必要か？</li>
+        <li>・出典やライセンス表記はどこに明記すべきか？</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>※解答・整理例は次のスライド（06 / 06）に記載しています。</span>
+    <span class="slide-num">05 / 06</span>
+  </footer>
+</section>
+
+<!-- SLIDE 06: EXPLANATION (Answer) -->
+<section class="slide" id="s6" data-title="解答・解説：チェックポイントの整理" data-layout="Explanation"
+  data-note="Explanation型の見本です。演習の整理例を表形式で簡潔に提示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">05｜解答・解説 <span class="layout-tag">Explanation型</span></div>
+    <h2 class="slide-title">オフライン完結・3モード検証・権利明記が必須要件</h2>
+    <p class="slide-lead">共通スライド基盤のビルダー検証と目視確認を組み合わせることで品質を担保する</p>
+  </header>
+
+  <div class="slide-body">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>確認観点</th>
+            <th>起こりうる問題</th>
+            <th>共通スライド基盤での対策</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>オフライン動作</strong></td>
+            <td>外部CDN・画像が読み込めず表示崩れ</td>
+            <td><span class="badge badge-ok">自動検証</span> <code>build.py</code> で外部参照を拒否し、CSPで遮断</td>
+          </tr>
+          <tr>
+            <td><strong>スマホ・印刷両立</strong></td>
+            <td>16:9縮小のまま極小表示／印刷欠落</td>
+            <td><span class="badge badge-info">3モード分離</span> 画面幅・高さ判定＋印刷は常に16:9全展開</td>
+          </tr>
+          <tr>
+            <td><strong>出典・権利表記</strong></td>
+            <td>再利用条件や基準日が不明になる</td>
+            <td><span class="badge badge-theme">必須メタ</span> <code>#deck-meta</code> と出典モーダルに版・権利を記録</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>本文・オリジナル図解：CC BY 4.0（LG-Security-Lab）／ 実装コード：MIT License</span>
+    <span class="slide-num">06 / 06</span>
+  </footer>
+</section>
