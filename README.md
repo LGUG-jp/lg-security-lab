@@ -20,9 +20,9 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 - **令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）｜表紙＋本文01〜20**
   所要時間の目安は個人受講で25〜35分、実演・自己点検込みで約45分です。
-  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common_v1_1_view.html)（研修投影・閲覧用）
-  - [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common_v1_1.html)（`E` キーで簡易エディターを起動し、自団体向けにカスタマイズ可能）
-  - [利用手順（README_JA_v1_1.txt）](docs/training/general/2026/README_JA_v1_1.txt)
+  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common_view.html)（研修投影・閲覧用）
+  - [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common.html)（ツールバーの「編集」ボタンで簡易エディターを起動し、自団体向けにカスタマイズ可能）
+  - [利用手順（README_JA.txt）](docs/training/general/2026/README_JA.txt)
   - [出典・確認状況](docs/training/general/2026/SOURCES.md) ／ [変更履歴](docs/training/general/2026/CHANGELOG.md)
 
 #### セキュリティ研修　管理職向け・標準版 v1.0
@@ -75,20 +75,20 @@ AI脆弱性診断は、これらの分類を横断するテーマ別コンテン
 
 ### 1. そのまま研修で使う
 
-1. ポータルサイトから対象の閲覧版（一般職員向け `R8_security_common_v1_1_view.html`、管理職向け `R8_management_view.html`） を開くか、端末に保存して Edge または Chrome で開きます。
+1. ポータルサイトから対象の閲覧版（一般職員向け `R8_security_common_view.html`、管理職向け `R8_management_view.html`） を開くか、端末に保存して Edge または Chrome で開きます。
 2. 左右の矢印キーでページ移動、`Home` で表紙、`End` でまとめ、`F` で全画面表示に切り替えられます。
 3. 研修スライドの表示にインターネット接続は不要です（閉域環境でも動作します）。
 
 ### 2. 所属自治体に合わせてカスタマイズする
 
-1. 編集可能版（一般職員向け `R8_security_common_v1_1.html`、管理職向け `R8_management.html`）を端末に保存してブラウザで開き、ツールバーの「編集」ボタン（一般職員向け v1.1 は `E` キー）で簡易エディターを起動します。
+1. 編集可能版（一般職員向け `R8_security_common.html`、管理職向け `R8_management.html`）を端末に保存してブラウザで開き、ツールバーの「編集」ボタンで簡易エディターを起動します。
 2. 団体名、報告先や初動の手順（一般職員向け20ページ、管理職向け17ページ）、庁内ルールやツール利用範囲などを書き換えます。
 3. 「コピーを取得」で再編集用 HTML を保存し、「配布用を出力」で編集機能を除いた閲覧用 HTML を出力します。
 4. PDF で配布する場合は、出力した閲覧用 HTML をブラウザで開き、`Ctrl + P`（背景のグラフィックを有効、ヘッダー・フッターをオフ）で PDF として保存します。表紙を含む研修21ページと末尾の権利表示1ページを一緒に配布してください。
 
 HTML は画面下部の「出典・ライセンス」で配布元と利用条件を確認できます。権利表示のない旧ファイルをお持ちの場合は、再配布前に上記リンクから取得し直してください。
 
-詳しい操作は [一般職員向けの利用手順](docs/training/general/2026/README_JA_v1_1.txt) または [管理職向けの利用手順](docs/training/management/2026/README_JA.txt) を参照してください。
+詳しい操作は [一般職員向けの利用手順](docs/training/general/2026/README_JA.txt) または [管理職向けの利用手順](docs/training/management/2026/README_JA.txt) を参照してください。
 
 ## ディレクトリ構成
 

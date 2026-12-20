@@ -4,7 +4,7 @@
     "title": "LG-Security-Lab",
     "subtitle": "自治体職員のための情報セキュリティ対策支援ポータル",
     "repository_url": "https://github.com/LGUG-jp/lg-security-lab",
-    "updated_at": "2026-12-19"
+    "updated_at": "2026-12-20"
   },
   "taxonomies": {
     "purposes": [
@@ -166,11 +166,11 @@
         "newcomer"
       ],
       "theme": "governance",
-      "version": "v1.1",
+      "version": "v1.2",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-16",
-      "reference_date": "2026-12-16",
+      "updated_at": "2026-12-20",
+      "reference_date": "2026-12-20",
       "published": true,
       "featured": true,
       "cover": {
@@ -180,7 +180,7 @@
         "image": "assets/thumbnails/training-general-2026.svg"
       },
       "format_label": "HTMLスライド（閲覧版・編集可能版）",
-      "shortcuts": "← → 移動 ／ Home 表紙 ／ End まとめ ／ F 全画面 ／ E 編集（編集可能版）",
+      "shortcuts": "← → / Space ステップ・移動 ／ Home・End 先頭・末尾 ／ 縦スクロール表示・目次・ノート・印刷・編集（編集可能版）",
       "meta": {
         "slides": 21,
         "duration": "個人受講25〜35分（実演込み約45分）",
@@ -192,30 +192,30 @@
       ],
       "primary_action": {
         "label": "スライドを開く",
-        "href": "training/general/2026/R8_security_common_v1_1_view.html"
+        "href": "training/general/2026/R8_security_common_view.html"
       },
       "secondary_actions": [
         {
           "label": "閲覧用HTMLをダウンロード",
           "sub": "オフライン投影・配布用",
-          "href": "training/general/2026/R8_security_common_v1_1_view.html",
-          "download": "R8_security_common_v1_1_view.html"
+          "href": "training/general/2026/R8_security_common_view.html",
+          "download": "R8_security_common_view.html"
         },
         {
           "label": "編集可能版を開く",
-          "sub": "Eキーで自団体向けにカスタマイズ可能",
-          "href": "training/general/2026/R8_security_common_v1_1.html"
+          "sub": "ツールバー「編集」で自団体向けにカスタマイズ可能",
+          "href": "training/general/2026/R8_security_common.html"
         },
         {
           "label": "編集可能版をダウンロード",
-          "sub": "R8_security_common_v1_1.html",
-          "href": "training/general/2026/R8_security_common_v1_1.html",
-          "download": "R8_security_common_v1_1.html"
+          "sub": "R8_security_common.html",
+          "href": "training/general/2026/R8_security_common.html",
+          "download": "R8_security_common.html"
         },
         {
-          "label": "利用手順・カスタマイズ箇所一覧",
-          "sub": "README_JA_v1_1.txt",
-          "href": "training/general/2026/README_JA_v1_1.txt"
+          "label": "利用手順（README_JA.txt）",
+          "sub": "カスタマイズ・配布ガイド",
+          "href": "training/general/2026/README_JA.txt"
         }
       ],
       "keywords": [
@@ -230,7 +230,8 @@
       ],
       "related_issues": [
         2,
-        26
+        26,
+        67
       ]
     },
     {
@@ -997,6 +998,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-20",
+      "label": "研修",
+      "title": "一般職員向け情報セキュリティ研修 v1.2（共通スライド基盤 v1.2.0 適用）",
+      "summary": "共通基盤移行（閲覧版／編集版ペア）、投影文字サイズ底上げ、スマホ縦スクロール最適化、P04回答トグル・P17 PDF黒塗り実演の統合、URL版サフィックス整理を完了（#67）",
+      "item_id": "training-general-2026"
+    },
     {
       "date": "2026-12-19",
       "label": "研修",

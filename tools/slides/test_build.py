@@ -190,9 +190,9 @@ class SlideBuilderTests(unittest.TestCase):
         )
         rc = slide_build.main(["--check", str(PUB_V11_SRC), "-o", str(PUB_V11_OUT)])
         self.assertEqual(rc, 0)
-        self.assertEqual(slide_build.FOUNDATION_VERSION, "1.1.0")
+        self.assertEqual(slide_build.FOUNDATION_VERSION, "1.2.0")
         self.assertIn('<meta name="lgsl-material-version" content="v1.1">', first)
-        self.assertIn('<meta name="lgsl-foundation-version" content="1.1.0">', first)
+        self.assertIn('<meta name="lgsl-foundation-version" content="1.2.0">', first)
         self.assertIn('data-show-layout-labels="false"', first)
         self.assertEqual(len(re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', first)), 25)
         self.assertEqual(len(re.findall(r'\bdata-note="[^"]+"', first)), 25)
@@ -280,6 +280,15 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn("data-editor-only", edit_first)
         self.assertNotIn('key === "e"', edit_first)
         self.assertIn(EDITOR_JS, slide_build.watch_targets(MGMT_SRC, editable=True))
+
+
+    def test_general_view_and_editable_deterministic(self) -> None:
+        src = ROOT / "docs/training/general/2026/R8_security_common.src.html"
+        view_out = ROOT / "docs/training/general/2026/R8_security_common_view.html"
+        edit_out = ROOT / "docs/training/general/2026/R8_security_common.html"
+        self.assertEqual(slide_build.main(["--check", str(src), "-o", str(view_out)]), 0)
+        self.assertEqual(slide_build.main(["--check", "--editable", str(src), "-o", str(edit_out)]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

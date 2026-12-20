@@ -3,7 +3,7 @@
   GENERATED FILE — DO NOT EDIT DIRECTLY.
   Source: docs/training/management/2026/R8_management.src.html
   Material Version: v1.1
-  Slide Foundation Version: 1.1.0
+  Slide Foundation Version: 1.2.0
   Build: python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o <output.html>
 -->
 <html lang="ja" class="no-js" data-theme="management" data-view="study" data-show-layout-labels="false">
@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="lgsl-material-version" content="v1.1">
-<meta name="lgsl-foundation-version" content="1.1.0">
+<meta name="lgsl-foundation-version" content="1.2.0">
 <title>令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）</title>
 <style>
 @layer tokens, base, layouts, components, deck, modes, print;
@@ -69,6 +69,14 @@
     --fs-compact: 21px;
     --fs-caption: 18px;
     --fs-kpi: 62px;
+
+    /* Type Scale (Self-Study / Mobile Vertical Scroll) */
+    --fs-study-kicker: 0.875rem;
+    --fs-study-title: clamp(1.3rem, 1.1rem + 1.2vw, 1.85rem);
+    --fs-study-lead: clamp(0.95rem, 0.9rem + 0.35vw, 1.125rem);
+    --fs-study-h3: 1.1rem;
+    --fs-study-body: 0.96rem;
+    --fs-study-small: 0.85rem;
 
     /* Radius & Shadows */
     --radius-sm: 8px;
@@ -1000,6 +1008,57 @@
     padding: 11px 16px;
     font-size: 17px;
   }
+
+  /* Pyramid-aligned 3-layer stack (bottom=1st layer in 16:9 & print, natural 1->3 order in study) */
+  .split-grid > .layer-stack.is-pyramid {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 14px;
+  }
+  .layer-stack.is-pyramid > .layer-item {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Accessible inline reveal / demo toggle button & answer box */
+  .toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--theme-primary);
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    transition: background var(--t-fast), transform var(--t-fast), border-color var(--t-fast);
+  }
+  .toggle-btn:hover {
+    background: var(--theme-dark);
+    border-color: var(--theme-dark);
+  }
+  .toggle-btn[aria-expanded="true"] {
+    background: var(--surface-slide);
+    color: var(--theme-primary);
+  }
+  .reveal-box {
+    margin-block-start: 10px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--theme-soft);
+    border: 1.5px solid var(--theme-primary);
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink-primary);
+  }
+  .reveal-box[hidden] {
+    display: none;
+  }
+
 }
 
 /* LG-Security-Lab Common Slide Foundation — UI & Content Components */
@@ -1591,6 +1650,16 @@
     color: #ffffff;
     border-color: rgba(255, 255, 255, 0.35);
   }
+
+  /* High-contrast header/footer on dark divider & closing slides */
+  .slide.layout-divider .slide-kicker { color: var(--theme-accent-bright); }
+  .slide.layout-divider .slide-title { color: #ffffff; }
+  .slide.layout-divider .slide-lead { color: rgba(255, 255, 255, 0.86); }
+  .slide.layout-divider .slide-foot {
+    color: rgba(255, 255, 255, 0.78);
+    border-block-start-color: rgba(255, 255, 255, 0.22);
+  }
+  .slide.layout-divider .slide-num { color: var(--theme-accent-bright); }
 }
 
 /* LG-Security-Lab Common Slide Foundation — Presentation & Self-Study Modes */
@@ -1830,6 +1899,39 @@
       [data-view="study"] .grid-2x2,
       [data-view="study"] .grid-3x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    [data-view="study"] .split-grid > .layer-stack.is-pyramid {
+      flex-direction: column;
+    }
+    [data-view="study"] .layer-stack.is-pyramid > .layer-item {
+      flex: 0 0 auto;
+    }
+    [data-view="study"] .toggle-btn {
+      font-size: 0.9rem;
+      padding: 8px 14px;
+    }
+    [data-view="study"] .reveal-box {
+      font-size: var(--fs-study-body);
+      padding: 12px 14px;
+    }
+  }
+
+  /* Screen-Only Presentation Motion (static in print & prefers-reduced-motion: reduce) */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes lgsl-fade-up {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lgsl-pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 2px var(--sem-danger), 0 0 0 5px rgba(185, 28, 28, 0.14); }
+      50% { box-shadow: 0 0 0 2px var(--sem-danger), 0 0 0 10px rgba(185, 28, 28, 0.28); }
+    }
+    .js-ready[data-view="present"] .slide.is-active [data-motion="rise"] {
+      animation: lgsl-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .js-ready[data-view="present"] .slide.is-active [data-motion="pulse"] {
+      animation: lgsl-pulse-ring 2.4s ease-in-out infinite;
+    }
   }
 
   /* Reduced Motion & High Contrast */
@@ -1923,6 +2025,14 @@
       background: var(--surface-subtle) !important;
       border-color: var(--border-subtle) !important;
       border-inline-start-color: var(--theme-primary) !important;
+    }
+
+    button[data-toggle-target] {
+      display: none !important;
+    }
+
+    .reveal-box[hidden] {
+      display: block !important;
     }
   }
 }
@@ -3144,16 +3254,20 @@
           <circle cx="0" cy="-206" r="6" fill="#f9a8d4" stroke="none"/>
           <circle cx="178" cy="103" r="6" fill="#f9a8d4" stroke="none"/>
           <circle cx="-178" cy="103" r="6" fill="#f9a8d4" stroke="none"/>
-          <path d="M0 -92 L78 -58 V12 C78 66 44 106 0 124 C-44 106 -78 66 -78 12 V-58 Z"
+          <!-- 管理職向け固有モチーフ：判断と指揮を象徴する羅針盤（コンパス）＋盾 -->
+          <path d="M0 -94 L80 -60 V12 C80 68 45 108 0 126 C-45 108 -80 68 -80 12 V-60 Z"
                 fill="rgba(159,40,84,0.38)" stroke="#f9a8d4" stroke-opacity="0.92" stroke-width="4"/>
-          <path d="M-28 8 L-6 30 L34 -18" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="0" cy="8" r="40" fill="rgba(255,255,255,0.06)" stroke="#f9a8d4" stroke-width="2.5" stroke-opacity="0.75"/>
+          <polygon points="0,-24 11,8 0,2 -11,8" fill="#ffffff" stroke="none"/>
+          <polygon points="0,40 11,8 0,14 -11,8" fill="#f9a8d4" fill-opacity="0.78" stroke="none"/>
+          <circle cx="0" cy="8" r="5" fill="#9f2854" stroke="#ffffff" stroke-width="2"/>
         </g>
       </svg>
     </div>
   </div>
   <div class="hero-meta">
     <span><strong>対象</strong>管理職向け（部長級・課長級等）</span>
-    <span><strong>版数</strong>全国自治体共通版 v1.1（共通基盤 v1.1.0）</span>
+    <span><strong>版数</strong>全国自治体共通版 v1.1（共通基盤 v1.2.0）</span>
     <span><strong>所要時間</strong>個人受講 20〜30分／演習込み 約45分</span>
     <span><strong>ライセンス</strong>本文 CC BY 4.0 ／ コード MIT</span>
   </div>
@@ -4446,7 +4560,7 @@
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p><strong>教材版:</strong> v1.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v1.1.0</p>
+      <p><strong>教材版:</strong> v1.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v1.2.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
 <p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.1.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
   <p>主な公開出典：地方自治法 第244条の5第2項・第244条の6、地方自治法施行規則 第16条の3（令和8年総務省令第80号）、IPA『AIセキュリティ短信』2026年11月号・12月号、IPA PHPの脆弱性（CVE-2024-4577）注意喚起、個人情報保護委員会『個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）』令和8年12月一部改正版（詳細は同ディレクトリの SOURCES.md 参照）。</p>
