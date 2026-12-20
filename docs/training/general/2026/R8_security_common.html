@@ -2330,26 +2330,55 @@
     place-items: center;
   }
 
-  /* P06 8項目（カード脱却：2列×4行の開放的インデックス表） */
-  .g-law-grid {
+  /* P06 8項目（2領域グループ化＋#4人的な対策を濃色スポットライト強調） */
+  .g-law-zones {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: 34px;
-    row-gap: 4px;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .g-law-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .g-law-zone-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    border-inline-start: 5px solid var(--theme-primary);
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--theme-dark);
+    margin-block-end: 4px;
+  }
+  .g-law-zone-head.is-ops {
+    border-inline-start-color: var(--theme-accent);
+  }
+  .g-law-zone-head span {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-muted);
   }
   .g-law-row {
     display: grid;
-    grid-template-columns: 42px 1fr;
+    grid-template-columns: 40px 1fr;
     gap: 12px;
     align-items: center;
-    padding: 11px 14px;
+    padding: 10px 14px;
     border-block-end: 1.5px solid var(--border-subtle);
   }
+  .g-law-row:last-child { border-block-end: none; }
   .g-law-row.is-focus {
     border-radius: var(--radius-md);
-    background: var(--theme-soft);
-    border: 2px solid var(--theme-primary);
-    box-shadow: 0 6px 18px rgba(21, 87, 160, 0.14);
+    background: linear-gradient(135deg, var(--theme-dark), var(--theme-primary));
+    border: none;
+    padding: 13px 16px;
+    margin-block-start: 2px;
+    box-shadow: 0 10px 24px rgba(11, 30, 58, 0.22);
   }
   .g-law-num {
     display: inline-grid;
@@ -2357,34 +2386,40 @@
     width: 36px;
     height: 36px;
     border-radius: 9px;
-    background: var(--theme-primary);
-    color: #ffffff;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
     font-size: 18px;
     font-weight: 900;
   }
+  .g-law-row.is-focus .g-law-num {
+    background: #fde047;
+    color: #0b1e3a;
+  }
   .g-law-row h3 {
-    font-size: 22px;
+    font-size: 21.5px;
     font-weight: 900;
     color: var(--ink-primary);
-    line-height: 1.25;
+    line-height: 1.24;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
   }
+  .g-law-row.is-focus h3 { color: #ffffff; }
   .g-law-row p {
-    font-size: 19px;
+    font-size: 18.5px;
     color: var(--ink-secondary);
-    line-height: 1.38;
+    line-height: 1.36;
     margin-block-start: 2px;
   }
+  .g-law-row.is-focus p { color: #e2ecf8; font-weight: 600; }
   .g-law-pill {
-    padding: 2px 10px;
+    padding: 3px 11px;
     border-radius: 999px;
-    background: var(--theme-primary);
-    color: #ffffff;
+    background: #fde047;
+    color: #0b1e3a;
     font-size: 13.5px;
-    font-weight: 800;
+    font-weight: 900;
   }
 
   /* P05 法改正 3義務リスト */
@@ -2596,18 +2631,24 @@
   .g-pdf-arrow { font-size: 30px; font-weight: 900; color: var(--theme-primary); }
   #demo { font-size: 18px; padding: 12px 20px; }
 
-  /* P20 自己点検（カード脱却：2列×3行チェックシート） */
+  /* P20 自己点検（左：3柱タグ付き6チェック項目 × 右：判定ガイドパネル） */
+  .g-audit-layout {
+    display: grid;
+    grid-template-columns: 1.38fr 0.62fr;
+    gap: 26px;
+    align-items: stretch;
+  }
   .g-check-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: 36px;
+    column-gap: 22px;
     row-gap: 4px;
   }
   .g-check-item {
     display: grid;
-    grid-template-columns: 42px 1fr;
-    gap: 14px;
-    padding: 14px 4px;
+    grid-template-columns: 32px 1fr;
+    gap: 11px;
+    padding: 11px 2px;
     border-block-end: 1.5px solid var(--border-subtle);
     align-items: start;
   }
@@ -2615,97 +2656,188 @@
   .g-check-box {
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
     border: 2.5px solid var(--theme-primary);
-    background: var(--theme-soft);
+    background: #ffffff;
     color: var(--theme-primary);
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 900;
     margin-block-start: 2px;
   }
-  .g-check-item h3 { font-size: 23px; font-weight: 900; color: var(--ink-primary); margin-block-end: 4px; }
-  .g-check-item p { font-size: 19.5px; color: var(--ink-secondary); line-height: 1.44; }
+  .g-check-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-block-end: 4px;
+  }
+  .g-check-item h3 { font-size: 21px; font-weight: 900; color: var(--ink-primary); line-height: 1.24; }
+  .g-check-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .g-check-pill.is-p2 { background: #ecfeff; color: #0e7490; }
+  .g-check-pill.is-p3 { background: #fff7ed; color: #c2410c; }
+  .g-check-item p { font-size: 17.5px; color: var(--ink-secondary); line-height: 1.42; }
+  .g-audit-guide {
+    padding: 20px 22px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(155deg, var(--theme-dark), #143661);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 12px 28px rgba(11, 30, 58, 0.2);
+  }
+  .g-audit-guide h3 {
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--theme-accent-bright);
+  }
+  .g-audit-legend {
+    display: grid;
+    gap: 10px;
+  }
+  .g-audit-row {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.36;
+  }
+  .g-audit-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 17px;
+    font-weight: 900;
+  }
+  .g-audit-mark.is-ok { background: #22c55e; color: #052e16; }
+  .g-audit-mark.is-mid { background: #fde047; color: #0b1e3a; }
+  .g-audit-mark.is-ask { background: #7dd3fc; color: #0b1e3a; }
+  .g-audit-foot {
+    padding-block-start: 10px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #fde047;
+    line-height: 1.42;
+  }
 
-  /* P21 まとめ（ダーク2ペイン＋ハイライト帯） */
+  /* P21 まとめ（管理職最終スライド準拠の縦中央バランス） */
+  .g-p21-wrap {
+    display: grid;
+    gap: 22px;
+    align-content: center;
+  }
+  .g-p21-title {
+    font-size: 46px;
+    margin-block-start: 6px;
+  }
+  .g-p21-sub {
+    font-size: 22px;
+    max-inline-size: none;
+    margin-block-start: 12px;
+    color: #e2ecf8;
+  }
   .g-close-grid {
     display: grid;
-    grid-template-columns: 1.22fr 0.78fr;
+    grid-template-columns: 1.18fr 0.82fr;
     gap: 28px;
     align-items: stretch;
   }
   .g-close-col {
+    padding: 20px 24px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 10px;
   }
   .g-close-col h3 {
-    font-size: 24px;
+    font-size: 22.5px;
     font-weight: 900;
     color: var(--theme-accent-bright);
     padding-block-end: 8px;
-    border-block-end: 2px solid rgba(125, 211, 252, 0.32);
+    border-block-end: 2px solid rgba(125, 211, 252, 0.28);
+  }
+  .g-close-list {
+    display: grid;
+    gap: 2px;
   }
   .g-close-item {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 13px;
     padding: 8px 0;
-    border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+    border-block-end: 1px solid rgba(255, 255, 255, 0.12);
     color: #ffffff;
-    font-size: 21.5px;
+    font-size: 20.5px;
     font-weight: 700;
   }
   .g-close-item:last-child { border-block-end: none; }
   .g-close-dot {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: #fde047;
     flex: none;
   }
   .g-close-steps {
     display: grid;
-    gap: 12px;
+    gap: 10px;
   }
   .g-close-step {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 13px 18px;
-    border-radius: 12px;
+    gap: 14px;
+    padding: 11px 16px;
+    border-radius: 10px;
     background: rgba(255, 255, 255, 0.12);
     border-inline-start: 5px solid var(--theme-accent-bright);
     color: #ffffff;
-    font-size: 23.5px;
+    font-size: 22px;
     font-weight: 900;
   }
   .g-close-step-num {
     display: inline-grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
     background: var(--theme-accent-bright);
     color: var(--theme-dark);
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 900;
     flex: none;
   }
   .g-close-note {
-    font-size: 18.5px;
+    font-size: 17.5px;
     color: #e2ecf8;
-    line-height: 1.48;
-    margin-block-start: 4px;
+    line-height: 1.46;
   }
   .g-close-banner {
-    margin-block-start: 8px;
-    padding: 16px 24px;
+    padding: 15px 24px;
     border-radius: var(--radius-md);
     background: #fde047;
     color: #0b1e3a;
-    font-size: 23px;
+    font-size: 22.5px;
     font-weight: 900;
     text-align: center;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
@@ -2775,7 +2907,8 @@
     [data-view="study"] .g-cols-3,
     [data-view="study"] .g-compare-2,
     [data-view="study"] .g-shift-grid,
-    [data-view="study"] .g-law-grid,
+    [data-view="study"] .g-law-zones,
+    [data-view="study"] .g-audit-layout,
     [data-view="study"] .g-pillars,
     [data-view="study"] .g-eq-bar,
     [data-view="study"] .g-pdf-demo,
@@ -2829,8 +2962,11 @@
     [data-view="study"] .g-kpi-unit { font-size: 16px; }
     [data-view="study"] .g-col,
     [data-view="study"] .g-pillar { min-height: auto; padding: 15px 16px; }
-    [data-view="study"] .g-p7-title { font-size: clamp(1.55rem, 1.15rem + 2.2vw, 2.2rem); }
-    [data-view="study"] .g-p7-sub { font-size: 16px; margin-block-start: 10px; }
+    [data-view="study"] .g-p7-title,
+    [data-view="study"] .g-p21-title { font-size: clamp(1.55rem, 1.15rem + 2.2vw, 2.2rem); }
+    [data-view="study"] .g-p7-sub,
+    [data-view="study"] .g-p21-sub { font-size: 16px; margin-block-start: 10px; }
+    [data-view="study"] .g-close-col { padding: 15px 16px; }
     [data-view="study"] .g-col-ex,
     [data-view="study"] .g-law-ob-item { font-size: 15px; }
     [data-view="study"] .g-pillar-num { font-size: 34px; }
@@ -3298,18 +3434,24 @@
   <header class="slide-head">
     <div class="slide-kicker">05｜イントロ ／ 地方自治法施行規則の改正（令和9年7月1日施行予定）</div>
     <h2 class="slide-title">法律が求める「必要な措置」を8項目に具体化</h2>
-    <p class="slide-lead">体制・資産・物理・人的・技術・運用・委託・評価の8領域で対策を整理</p>
+    <p class="slide-lead">体制・資産・物理・人的の「土台」と、技術・運用・委託・評価の「実践」の8領域</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-law-grid">
-      <div class="g-law-row"><span class="g-law-num">1</span><div><h3>組織体制の整備</h3><p>担当者や報告先を決める</p></div></div>
-      <div class="g-law-row"><span class="g-law-num">5</span><div><h3>技術的な対策</h3><p>必要なアクセス権だけを付与</p></div></div>
-      <div class="g-law-row"><span class="g-law-num">2</span><div><h3>情報資産の分類・管理</h3><p>重要度に応じて情報を扱う</p></div></div>
-      <div class="g-law-row"><span class="g-law-num">6</span><div><h3>対策の運用</h3><p>異常を把握し、事故に対応する</p></div></div>
-      <div class="g-law-row"><span class="g-law-num">3</span><div><h3>物理的な対策</h3><p>端末や書類の盗難を防ぐ</p></div></div>
-      <div class="g-law-row"><span class="g-law-num">7</span><div><h3>委託・クラウド利用</h3><p>委託先が扱う情報を確認する</p></div></div>
-      <div class="g-law-row is-focus"><span class="g-law-num">4</span><div><h3>人的な対策 <span class="g-law-pill">今日の研修</span></h3><p>研修でルールや報告手順を学ぶ</p></div></div>
-      <div class="g-law-row"><span class="g-law-num">8</span><div><h3>評価・見直し</h3><p>対策の効果を点検し、改善する</p></div></div>
+    <div class="g-law-zones">
+      <div class="g-law-zone">
+        <div class="g-law-zone-head">準備と人の土台<span>項目 1〜4</span></div>
+        <div class="g-law-row"><span class="g-law-num">1</span><div><h3>組織体制の整備</h3><p>担当者や報告先を決める</p></div></div>
+        <div class="g-law-row"><span class="g-law-num">2</span><div><h3>情報資産の分類・管理</h3><p>重要度に応じて情報を扱う</p></div></div>
+        <div class="g-law-row"><span class="g-law-num">3</span><div><h3>物理的な対策</h3><p>端末や書類の盗難を防ぐ</p></div></div>
+        <div class="g-law-row is-focus"><span class="g-law-num">4</span><div><h3>人的な対策 <span class="g-law-pill">★ 今日の研修</span></h3><p>研修でルールや報告手順を学ぶ</p></div></div>
+      </div>
+      <div class="g-law-zone">
+        <div class="g-law-zone-head is-ops">守る・動かす・見直す<span>項目 5〜8</span></div>
+        <div class="g-law-row"><span class="g-law-num">5</span><div><h3>技術的な対策</h3><p>必要なアクセス権だけを付与</p></div></div>
+        <div class="g-law-row"><span class="g-law-num">6</span><div><h3>対策の運用</h3><p>異常を把握し、事故に対応する</p></div></div>
+        <div class="g-law-row"><span class="g-law-num">7</span><div><h3>委託・クラウド利用</h3><p>委託先が扱う情報を確認する</p></div></div>
+        <div class="g-law-row"><span class="g-law-num">8</span><div><h3>評価・見直し</h3><p>対策の効果を点検し、改善する</p></div></div>
+      </div>
     </div>
     <div class="callout is-info">
       <span class="callout-label">本編へ</span>
@@ -4016,24 +4158,67 @@
 </section>
 
 <!-- SLIDE 20: 自己点検 -->
-<section class="slide" id="g20" data-compose="fill" data-title="19｜自分の部署で、確認できていることは？" data-layout="Comparison" data-note="研修の振り返りとして、6つの観点から自分の担当業務と部署の状況を確認します。分からない項目があれば、研修後に部署内で確認してください。">
+<section class="slide" id="g20" data-compose="fill" data-title="19｜自分の部署で、確認できていることは？" data-layout="Split" data-note="研修の振り返りとして、6つの観点から自分の担当業務と部署の状況を確認します。分からない項目があれば、研修後に部署内で確認してください。">
   <header class="slide-head">
     <div class="slide-kicker">19｜自己点検 ／ 自分の担当業務を振り返る</div>
     <h2 class="slide-title">自分の部署で、確認できていることは？</h2>
-    <p class="slide-lead">今日の6つのテーマを、自分の担当業務に当てはめて点検しましょう</p>
+    <p class="slide-lead">今日の3つの柱・6テーマを自分の担当業務に当てはめて点検しましょう</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-check-grid">
-      <div class="g-check-item"><span class="g-check-box">1</span><div><h3>システム台帳</h3><p>無料サービスや委託業務のシステムも含め、台帳と実際の利用状況が一致している。</p></div></div>
-      <div class="g-check-item"><span class="g-check-box">4</span><div><h3>ID・権限と認証</h3><p>不要なIDや権限が残っておらず、組織の手順に従って多要素認証を利用している。</p></div></div>
-      <div class="g-check-item"><span class="g-check-box">2</span><div><h3>個人情報</h3><p>必要な情報だけを集め、作業用のコピーを放置していない。</p></div></div>
-      <div class="g-check-item"><span class="g-check-box">5</span><div><h3>公開用PDF</h3><p>公開するPDFを開き直し、目視・検索・コピーなどで個人情報が残っていないか確認している。</p></div></div>
-      <div class="g-check-item"><span class="g-check-box">3</span><div><h3>生成AI・翻訳</h3><p>生成AIや翻訳サービスで、入力してよい情報の範囲を守っている。</p></div></div>
-      <div class="g-check-item"><span class="g-check-box">6</span><div><h3>独自ドメイン</h3><p>過去の特設サイトの管理者とドメインの更新期限を把握している。</p></div></div>
-    </div>
-    <div class="callout is-info">
-      <span class="callout-label">次のアクション</span>
-      <span>分からない項目があれば、部署内で確認してください。</span>
+    <div class="g-audit-layout">
+      <div class="g-check-grid">
+        <div class="g-check-item">
+          <span class="g-check-box">1</span>
+          <div>
+            <div class="g-check-head"><h3>システム台帳</h3><span class="g-check-pill">柱1 ツール</span></div>
+            <p>無料サービスや委託業務も含め、台帳と実際の利用状況が一致している。</p>
+          </div>
+        </div>
+        <div class="g-check-item">
+          <span class="g-check-box">4</span>
+          <div>
+            <div class="g-check-head"><h3>ID・権限と認証</h3><span class="g-check-pill is-p2">柱2 ID</span></div>
+            <p>不要なIDや権限が残っておらず、手順に従って多要素認証を使っている。</p>
+          </div>
+        </div>
+        <div class="g-check-item">
+          <span class="g-check-box">2</span>
+          <div>
+            <div class="g-check-head"><h3>個人情報</h3><span class="g-check-pill">柱1 情報</span></div>
+            <p>必要な情報だけを集め、作業用のコピーを放置していない。</p>
+          </div>
+        </div>
+        <div class="g-check-item">
+          <span class="g-check-box">5</span>
+          <div>
+            <div class="g-check-head"><h3>公開用PDF</h3><span class="g-check-pill is-p3">柱3 事故防止</span></div>
+            <p>公開PDFを開き直し、目視・検索・コピーで個人情報残存を確認している。</p>
+          </div>
+        </div>
+        <div class="g-check-item">
+          <span class="g-check-box">3</span>
+          <div>
+            <div class="g-check-head"><h3>生成AI・翻訳</h3><span class="g-check-pill">柱1 情報</span></div>
+            <p>生成AIや翻訳サービスで、入力してよい情報の範囲を守っている。</p>
+          </div>
+        </div>
+        <div class="g-check-item">
+          <span class="g-check-box">6</span>
+          <div>
+            <div class="g-check-head"><h3>独自ドメイン</h3><span class="g-check-pill is-p3">柱3 事故防止</span></div>
+            <p>過去の特設サイトの管理者とドメインの更新期限を把握している。</p>
+          </div>
+        </div>
+      </div>
+      <aside class="g-audit-guide">
+        <h3>点検の進め方（1分間）</h3>
+        <div class="g-audit-legend">
+          <div class="g-audit-row"><span class="g-audit-mark is-ok">○</span><span>今すぐ「できている」と言える</span></div>
+          <div class="g-audit-row"><span class="g-audit-mark is-mid">△</span><span>一部あやしい・見直しが必要</span></div>
+          <div class="g-audit-row"><span class="g-audit-mark is-ask">？</span><span>状況が分からない・確認できていない</span></div>
+        </div>
+        <div class="g-audit-foot">△・？ が1つでもあれば、研修後に部署内で確認してください。</div>
+      </aside>
     </div>
   </div>
   <footer class="slide-foot">
@@ -4044,20 +4229,22 @@
 
 <!-- SLIDE 21: まとめ -->
 <section class="slide layout-divider" id="g21" data-title="20｜まとめ：「おかしい」と思ったら、すぐに報告" data-layout="Hero" data-note="事故を防ぐことと同じくらい、早く報告して被害を小さく抑えることも大切です。事故かどうか分からなくても、自分のミスかもしれなくても、分かっている範囲でまず上司と情報セキュリティ窓口へ一報してください。">
-  <header class="slide-head">
-    <div class="slide-kicker">20｜まとめ ／ 事故に気づいたときの初動</div>
-    <h2 class="slide-title">「おかしい」と思ったら、すぐに報告</h2>
-    <p class="slide-lead">事故を防ぐことと同じくらい、早く報告して被害を小さく抑えることも大切</p>
-  </header>
-  <div class="slide-body g-body">
+  <div class="g-p21-wrap">
+    <div>
+      <span class="hero-eyebrow" style="font-size:15.5px;">20｜まとめ ／ 事故に気づいたときの初動</span>
+      <h2 class="hero-title g-p21-title">「おかしい」と思ったら、すぐに報告</h2>
+      <p class="hero-sub g-p21-sub">事故を防ぐことと同じくらい、早く報告して被害を小さく抑えることも大切</p>
+    </div>
     <div class="g-close-grid">
       <div class="g-close-col">
         <h3>こんなときは迷わず報告</h3>
-        <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>不審なメールのリンクを開いてしまった</span></div>
-        <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>個人情報を含むメールを誤送信した</span></div>
-        <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>身に覚えのないログイン通知が届いた</span></div>
-        <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>パソコンやシステムの動きが普段と違う</span></div>
-        <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>公開した資料に個人情報が含まれていた</span></div>
+        <div class="g-close-list">
+          <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>不審なメールのリンクを開いてしまった</span></div>
+          <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>個人情報を含むメールを誤送信した</span></div>
+          <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>身に覚えのないログイン通知が届いた</span></div>
+          <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>パソコンやシステムの動きが普段と違う</span></div>
+          <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>公開した資料に個人情報が含まれていた</span></div>
+        </div>
       </div>
       <div class="g-close-col">
         <h3>報告するときに伝える3点</h3>
