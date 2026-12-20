@@ -402,21 +402,22 @@
       "version": "第1.1版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-17",
+      "updated_at": "2026-12-20",
       "reference_date": "2026-12-17",
       "published": true,
       "featured": false,
-      "format_label": "Markdown（GitHub閲覧・原本保存）",
+      "format_label": "HTML閲覧・印刷対応 / Markdown",
       "meta": {
         "guide_number": "08",
         "offline": true
       },
       "formats": [
+        "html-view",
         "markdown"
       ],
       "primary_action": {
-        "label": "GitHubで読む",
-        "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/guides/governance/08_local-government-cybersecurity-governance-guide.md"
+        "label": "HTMLで読む",
+        "href": "guides/governance/08_local-government-cybersecurity-governance-guide.html"
       },
       "secondary_actions": [
         {
@@ -441,7 +442,8 @@
         "財政措置"
       ],
       "related_issues": [
-        12
+        12,
+        79
       ]
     },
     {
@@ -461,21 +463,22 @@
       "version": "第1版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-17",
+      "updated_at": "2026-12-20",
       "reference_date": "2026-12-17",
       "published": true,
       "featured": false,
-      "format_label": "Markdown（GitHub閲覧・原本保存）",
+      "format_label": "HTML閲覧・印刷対応 / Markdown",
       "meta": {
         "guide_number": "07",
         "offline": true
       },
       "formats": [
+        "html-view",
         "markdown"
       ],
       "primary_action": {
-        "label": "GitHubで読む",
-        "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/guides/architecture/07_local-government-security-architecture-guide.md"
+        "label": "HTMLで読む",
+        "href": "guides/architecture/07_local-government-security-architecture-guide.html"
       },
       "secondary_actions": [
         {
@@ -500,7 +503,8 @@
         "セキュリティクラウド"
       ],
       "related_issues": [
-        13
+        13,
+        79
       ]
     },
     {
@@ -520,21 +524,22 @@
       "version": "第1版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-17",
+      "updated_at": "2026-12-20",
       "reference_date": "2026-12-17",
       "published": true,
       "featured": false,
-      "format_label": "Markdown（研究レポート）",
+      "format_label": "HTML閲覧・印刷対応 / Markdown（研究レポート）",
       "meta": {
         "guide_number": "06",
         "offline": true
       },
       "formats": [
+        "html-view",
         "markdown"
       ],
       "primary_action": {
-        "label": "GitHubで読む",
-        "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.md"
+        "label": "HTMLで読む",
+        "href": "research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html"
       },
       "secondary_actions": [
         {
@@ -566,7 +571,8 @@
       ],
       "related_issues": [
         14,
-        20
+        20,
+        79
       ]
     },
     {
@@ -1139,6 +1145,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-20",
+      "label": "ガイド",
+      "title": "実務ガイド・研究（01〜08）のインラインSVG図解対応・06〜08 HTML版公開",
+      "summary": "Markdown正本から安全な自作インラインSVG図解を自動展開する仕組みを整備し、全8ガイド（01〜08）へ要点図解を追加。未HTML化だった06（国際脅威）・07（自治体NW）・08（法制度）のオフラインHTML・A4印刷版を公開（#79）",
+      "item_id": "guide-07-architecture"
+    },
     {
       "date": "2026-12-20",
       "label": "Webツール",

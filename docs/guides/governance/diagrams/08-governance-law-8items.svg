@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-labelledby="t-08">
+  <title id="t-08">地方自治法改正の施行タイムラインと施行規則第16条の3（法定8項目）の構造</title>
+  <defs>
+    <marker id="arr08" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="430" rx="12" fill="#ffffff"/>
+  <text x="360" y="26" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">地方自治法改正タイムラインと施行規則第16条の3（8項目）</text>
+
+  <rect x="18" y="42" width="212" height="72" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+  <text x="124" y="62" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#334155">令和6年9月26日【施行済】</text>
+  <text x="124" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#0b1f3a">第244条の5（基本原則）</text>
+  <text x="124" y="103" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">適正利用・必要な措置義務</text>
+
+  <line x1="230" y1="78" x2="250" y2="78" stroke="#0369a1" stroke-width="2" marker-end="url(#arr08)"/>
+
+  <rect x="254" y="42" width="212" height="72" rx="8" fill="#f0f7ff" stroke="#0369a1" stroke-width="1.8"/>
+  <text x="360" y="62" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0369a1">令和8年4月1日【施行済】</text>
+  <text x="360" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#0b1f3a">第244条の6（方針・公表）</text>
+  <text x="360" y="103" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">方針策定・措置・遅滞なく公表</text>
+
+  <line x1="466" y1="78" x2="486" y2="78" stroke="#0369a1" stroke-width="2" marker-end="url(#arr08)"/>
+
+  <rect x="490" y="42" width="212" height="72" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <text x="596" y="62" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">令和9年7月1日【施行予定】</text>
+  <text x="596" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#0b1f3a">施行規則 第16条の3</text>
+  <text x="596" y="103" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">8項目の義務化（一部経過措置）</text>
+
+  <rect x="18" y="128" width="684" height="248" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="34" y="152" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#0b1f3a">施行規則第16条の3第1項：省令上の規定（太字）と、ガイドラインに基づく実務対応の例（下段）</text>
+
+  <rect x="30" y="164" width="158" height="94" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+  <text x="40" y="185" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#0369a1">第1号 組織体制の整備</text>
+  <text x="40" y="207" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：CISO・責任者任命</text>
+  <text x="40" y="226" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">委員会・連絡体制整備</text>
+
+  <rect x="197" y="164" width="158" height="94" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+  <text x="207" y="185" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#0369a1">第2号 情報資産管理</text>
+  <text x="207" y="207" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：機密性5区分分類</text>
+  <text x="207" y="226" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">管理台帳・定期棚卸し</text>
+
+  <rect x="364" y="164" width="158" height="94" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="374" y="185" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#0f766e">第3号 物理的な対策</text>
+  <text x="374" y="207" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：管理区域入退室、</text>
+  <text x="374" y="226" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">媒体持出制限・廃棄</text>
+
+  <rect x="531" y="164" width="159" height="94" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="541" y="185" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#0f766e">第4号 人的な対策</text>
+  <text x="541" y="207" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：全職員研修・訓練</text>
+  <text x="541" y="226" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">ID管理・報告徹底</text>
+
+  <rect x="30" y="268" width="158" height="96" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+  <text x="40" y="289" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#b45309">第5号 技術的な対策</text>
+  <text x="40" y="311" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：三層分離・MFA、</text>
+  <text x="40" y="330" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">診断・ASM・情報収集</text>
+  <text x="40" y="349" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#92400e">※一部経過措置あり</text>
+
+  <rect x="197" y="268" width="158" height="96" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+  <text x="207" y="289" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#b45309">第6号 適切な運用</text>
+  <text x="207" y="311" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：ログ監視・遵守確認</text>
+  <text x="207" y="330" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">CSIRT・ICT-BCP対応</text>
+
+  <rect x="364" y="268" width="158" height="96" rx="7" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
+  <text x="374" y="289" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#5b21b6">第7号 委託・クラウド</text>
+  <text x="374" y="311" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：仕様書・ISMAP・</text>
+  <text x="374" y="330" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">サプライチェーン対策</text>
+  <text x="374" y="349" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#5b21b6">※一部経過措置あり</text>
+
+  <rect x="531" y="268" width="159" height="96" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="541" y="289" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#1e293b">第8号 評価・見直し</text>
+  <text x="541" y="311" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：定期自己点検、</text>
+  <text x="541" y="330" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">監査・方針規程改定</text>
+
+  <rect x="18" y="384" width="684" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="406" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#1e293b">※省令（法的義務の枠組み）とポリシーガイドライン（技術的助言・具体例）を区別して段階整備する</text>
+</svg>
