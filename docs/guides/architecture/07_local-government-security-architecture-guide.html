@@ -34,7 +34,6 @@ h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4
 h3 { color: #075985; margin-top: 1.8em }
 blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
 hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
-.scroll-note { display: none }
 .scroll { overflow-x: auto; margin: 1.4em 0 }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
 th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
@@ -44,7 +43,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
 .diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
 .diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
 .diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
-.diagram-scroll-hint { display: none; margin: .45rem 0 0; font-size: .8rem; color: #075985; text-align: center }
 .diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
 footer { margin-top: 3em; color: #435773 }
 @media screen and (max-width: 58rem) {
@@ -52,16 +50,14 @@ footer { margin-top: 3em; color: #435773 }
   nav { position: static; max-height: none }
   nav ul { max-height: 24vh; overflow: auto; padding: .3em }
   .bar b { width: 100% }
-  .scroll-note { display: block; margin: 0; color: #075985; font-size: .9rem }
   .diagram-figure { padding: .65rem }
 }
 @media screen and (max-width: 44rem) {
   .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
-  .diagram-scroll-hint { display: block }
 }
 @page { size: A4 portrait; margin: 15mm 13mm }
 @media print {
-  header,nav,.skip,footer a,.diagram-scroll-hint { display: none }
+  header,nav,.skip,footer a { display: none }
   .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
   body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
   body, body * { color: black; background: white }
@@ -132,7 +128,6 @@ footer { margin-top: 3em; color: #435773 }
 <li class="level-2"><a href="#section-40">ライセンス・免責事項</a></li>
 </ul></details></nav>
 <main id="main" tabindex="-1">
-<p class="scroll-note">画面に収まらない表は、左右にスクロールしてご覧ください。</p>
 <article>
 <h1>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1版）</h1>
 <blockquote>
@@ -481,7 +476,7 @@ footer { margin-top: 3em; color: #435773 }
 
   <rect x="16" y="414" width="688" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="360" y="437" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#1e293b">※総務省ポリシーガイドラインの推奨構成の整理。境界を広げるモデルほど追加の技術的・組織的対策が必須</text>
-</svg></div><p class="diagram-scroll-hint" aria-hidden="true">※ 画面幅が狭い場合は図解を左右にスクロールしてご覧いただけます</p><figcaption>三層の対策（α・α&#x27;・β・β&#x27;モデル）と主要ネットワーク境界の概念図</figcaption></figure>
+</svg></div><figcaption>三層の対策（α・α&#x27;・β・β&#x27;モデル）と主要ネットワーク境界の概念図</figcaption></figure>
 <p>総務省ポリシーガイドラインおよび関連検討会資料で整理されている4モデルの正式な位置づけ・特徴・適用条件は以下のとおりです。</p>
 <div class="scroll"><table>
 <thead>
@@ -526,42 +521,117 @@ footer { margin-top: 3em; color: #435773 }
 </table></div>
 <p>※総務省の令和5年調査（令和5年4月1日現在）では、αモデル採用団体のうち政令指定都市の約8割・都道府県の約7割・中核市/特別区の半数以上がβ/β&#x27;移行を検討したものの、「住民情報を多く扱う性質上の判断困難」「LGWAN-ASPへの集約」「機器配置の根本見直し」「システムごとの更改時期のズレ」等の理由で移行に至っていないケースが多く、現実的な選択肢としてα&#x27;モデルが追加規定された経緯があります。</p>
 <h3 id="section-9">3.2 架空自治体における概念図（モデル比較と通信境界）</h3>
-<p>以下は、実在自治体の構成によらない<strong>架空の標準構成</strong>として、4モデルの配置と通信経路の違いを示した概念図です（Markdown上で管理でき、GitHubやHTML変換時に描画されます。オフライン・印刷時は直上の3.1比較表と併せて参照できます）。</p>
-<pre><code class="language-mermaid">flowchart TB
-    subgraph MN[&quot;1. マイナンバー利用事務系（全モデル共通で分離）&quot;]
-        MN_PC[&quot;専用端末（多要素認証・持出不可）&quot;]
-        MN_SYS[&quot;基幹業務・住基・税・福祉（オンプレ or ガバメントクラウド閉域接続）&quot;]
-        MN_PC --&gt; MN_SYS
-    end
+<p>以下は、実在自治体の構成によらない<strong>モデル別の概念構成例</strong>として、三層と外部通信先の通信境界（特定通信のMAC/IP＋ポート限定、αモデルの無害化・画面転送等の境界制御、α&#x27;モデルのLBO制御点）を示した模式図です。具体的な製品・実装構成を指定するものではありません。</p>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" role="img" aria-labelledby="t07b d07b">
+  <title id="t07b">モデル別の概念構成例（三層と外部通信先の通信境界）</title>
+  <desc id="d07b">マイナンバー利用事務系、LGWAN接続系、インターネット接続系の3層と、特定通信先・許可済クラウドサービス・一般インターネットとの通信境界（特定通信のMAC/IP＋ポート限定、αモデルの無害化・画面転送等の境界制御、α&#x27;モデルのLBO接続先・テナント制御点）を示す概念構成例。</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f3460"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
 
-    subgraph LG[&quot;2. LGWAN接続系&quot;]
-        LG_PC[&quot;LGWAN系端末（α / α' の主業務端末）&quot;]
-        LG_SYS[&quot;庁内業務システム（α / α' / β）&quot;]
-        LG_ASP[&quot;LGWAN-ASP・第五次LGWAN（LGCS経由でガバメントクラウド接続可）&quot;]
-        LG_PC --&gt; LG_SYS
-        LG_PC --&gt; LG_ASP
-    end
+  <rect x="0" y="0" width="720" height="520" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 
-    subgraph INET[&quot;3. インターネット接続系&quot;]
-        IN_PC[&quot;ネット系端末（β / β' の主業務端末：EDR必須）&quot;]
-        IN_SYS[&quot;業務システム・SaaS連携（β' で配置）&quot;]
-        IN_WEB[&quot;自治体公式Web・公開システム&quot;]
-        SEC_CLD[&quot;自治体情報セキュリティクラウド（FW / IPS / WAF / メール対策 / SOC監視）&quot;]
-        IN_PC --&gt; SEC_CLD
-        IN_SYS --&gt; SEC_CLD
-        IN_WEB --&gt; SEC_CLD
-    end
+  <text x="20" y="30" font-family="sans-serif" font-size="16" font-weight="700" fill="#0b1f3a">モデル別の概念構成例（三層と外部通信先の通信境界）</text>
+  <text x="20" y="49" font-family="sans-serif" font-size="12" fill="#475569">実線はモデルや構成に応じた通信経路例、破線は境界制御を伴うモデル別経路例（製品・実装構成は非指定）</text>
 
-    EXT_SPEC[&quot;特定通信先（住基ネット / eLTAX / マイナポータル等）&quot;]
-    EXT_SAAS[&quot;許可済クラウドサービス（Web会議・特定SaaS）&quot;]
-    EXT_NET[&quot;一般インターネット&quot;]
+  <text x="205" y="73" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f3460">庁内ネットワーク（三層の分離）</text>
+  <text x="612" y="73" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#475569">外部通信先・クラウド</text>
 
-    MN_SYS &lt;--&gt;|&quot;特定通信（MAC/IP＋ポート限定）&quot;| EXT_SPEC
-    LG_PC -.-&gt;|&quot;α：無害化通信3方式（メール無害化 / 画面転送 / ファイル無害化）&quot;| INET
-    LG_PC -.-&gt;|&quot;α'：ローカルブレイクアウト（接続先・テナント制限必須）&quot;| EXT_SAAS
-    SEC_CLD &lt;--&gt; EXT_NET
-    SEC_CLD &lt;--&gt; EXT_SAAS
-</code></pre>
+  <rect x="20" y="84" width="372" height="102" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="20" y="84" width="372" height="26" rx="10" fill="#dc2626"/>
+  <rect x="20" y="98" width="372" height="12" fill="#dc2626"/>
+  <text x="32" y="102" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">1. マイナンバー利用事務系（全モデル共通で分離）</text>
+
+  <rect x="32" y="120" width="142" height="54" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="103" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#7f1d1d">専用端末</text>
+  <text x="103" y="160" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">多要素認証・持出不可</text>
+
+  <line x1="174" y1="147" x2="196" y2="147" stroke="#0f3460" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+
+  <rect x="200" y="120" width="180" height="54" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="290" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#7f1d1d">基幹業務（住基・税・福祉）</text>
+  <text x="290" y="160" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">オンプレ / ガバクラ閉域</text>
+
+  <rect x="20" y="202" width="372" height="114" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <rect x="20" y="202" width="372" height="26" rx="10" fill="#1d4ed8"/>
+  <rect x="20" y="216" width="372" height="12" fill="#1d4ed8"/>
+  <text x="32" y="220" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">2. LGWAN接続系（α / α&#x27; の主業務領域）</text>
+
+  <rect x="32" y="238" width="142" height="66" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="103" y="262" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">LGWAN系端末</text>
+  <text x="103" y="281" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">α / α&#x27; の主業務端末</text>
+
+  <line x1="174" y1="255" x2="196" y2="255" stroke="#0f3460" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+  <line x1="174" y1="286" x2="196" y2="286" stroke="#0f3460" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+
+  <rect x="200" y="236" width="180" height="30" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="290" y="256" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">庁内業務システム（α/α&#x27;/β）</text>
+
+  <rect x="200" y="272" width="180" height="34" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="290" y="287" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">LGWAN-ASP・第五次LGWAN</text>
+  <text x="290" y="302" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">LGCS経由ガバクラ接続可</text>
+
+  <line x1="103" y1="304" x2="103" y2="326" stroke="#b45309" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-amber)"/>
+  <rect x="24" y="328" width="364" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="206" y="349" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#92400e">境界制御（α）：無害化通信3方式（メール / 画面転送 / ファイル）</text>
+  <line x1="103" y1="360" x2="103" y2="378" stroke="#b45309" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-amber)"/>
+
+  <rect x="20" y="382" width="372" height="122" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="20" y="382" width="372" height="26" rx="10" fill="#0f766e"/>
+  <rect x="20" y="396" width="372" height="12" fill="#0f766e"/>
+  <text x="32" y="400" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">3. インターネット接続系（β / β&#x27; の主業務領域）</text>
+
+  <rect x="32" y="418" width="164" height="36" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="114" y="434" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#134e4a">ネット系端末（β / β&#x27;）</text>
+  <text x="114" y="449" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">EDR・即応体制が前提</text>
+
+  <rect x="32" y="460" width="164" height="34" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="114" y="482" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#134e4a">業務系(β&#x27;)・公式Web/公開</text>
+
+  <line x1="196" y1="436" x2="218" y2="448" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="196" y1="477" x2="218" y2="466" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <rect x="222" y="420" width="158" height="72" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="301" y="442" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#134e4a">自治体情報</text>
+  <text x="301" y="459" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#134e4a">セキュリティクラウド</text>
+  <text x="301" y="479" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">FW/IPS/WAF/SOC</text>
+
+  <rect x="524" y="100" width="176" height="76" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="612" y="124" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0b1f3a">特定通信先</text>
+  <text x="612" y="144" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">住基ネット / eLTAX /</text>
+  <text x="612" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">マイナポータル等</text>
+
+  <line x1="384" y1="147" x2="520" y2="147" stroke="#0f3460" stroke-width="1.8" marker-start="url(#arr-navy)" marker-end="url(#arr-navy)"/>
+  <text x="452" y="128" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f3460">特定通信</text>
+  <text x="452" y="166" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">MAC/IP＋ポート限定</text>
+
+  <line x1="392" y1="266" x2="408" y2="266" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+  <rect x="412" y="236" width="90" height="60" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="457" y="254" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#92400e">α&#x27; 制御点</text>
+  <text x="457" y="271" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#92400e">LBO・接続先</text>
+  <text x="457" y="287" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#92400e">テナント制限</text>
+  <line x1="502" y1="266" x2="520" y2="266" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+
+  <rect x="524" y="234" width="176" height="76" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="612" y="260" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0369a1">許可済クラウド</text>
+  <text x="612" y="280" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Web会議・特定SaaS</text>
+  <text x="612" y="298" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">（設定・仕様を定期確認）</text>
+
+  <rect x="524" y="420" width="176" height="72" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="612" y="450" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#0b1f3a">一般インターネット</text>
+  <text x="612" y="470" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">外部Web・メール・公開先</text>
+
+  <line x1="384" y1="458" x2="520" y2="458" stroke="#0f766e" stroke-width="1.8" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+  <path d="M 380 434 L 460 434 L 460 304 L 520 304" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+</svg></div><figcaption>モデル別の概念構成例（三層と外部通信先の通信境界）</figcaption></figure>
 <hr />
 <h2 id="section-10">4. 情報資産の区分と利用・接続条件</h2>
 <h3 id="section-11">4.1 自治体機密性5区分と国の政府統一基準の対照</h3>

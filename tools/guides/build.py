@@ -307,7 +307,6 @@ def create_markdown_renderer(source_set: set[Path], root_dir: Path) -> MarkdownI
         return (
             f'<figure class="diagram-figure">'
             f'<div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示">{svg_markup}</div>'
-            f'<p class="diagram-scroll-hint" aria-hidden="true">※ 画面幅が狭い場合は図解を左右にスクロールしてご覧いただけます</p>'
             f'<figcaption>{escape(alt)}</figcaption>'
             f'</figure>'
         )

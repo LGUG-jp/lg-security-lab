@@ -34,7 +34,6 @@ h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4
 h3 { color: #075985; margin-top: 1.8em }
 blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
 hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
-.scroll-note { display: none }
 .scroll { overflow-x: auto; margin: 1.4em 0 }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
 th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
@@ -44,7 +43,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
 .diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
 .diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
 .diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
-.diagram-scroll-hint { display: none; margin: .45rem 0 0; font-size: .8rem; color: #075985; text-align: center }
 .diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
 footer { margin-top: 3em; color: #435773 }
 @media screen and (max-width: 58rem) {
@@ -52,16 +50,14 @@ footer { margin-top: 3em; color: #435773 }
   nav { position: static; max-height: none }
   nav ul { max-height: 24vh; overflow: auto; padding: .3em }
   .bar b { width: 100% }
-  .scroll-note { display: block; margin: 0; color: #075985; font-size: .9rem }
   .diagram-figure { padding: .65rem }
 }
 @media screen and (max-width: 44rem) {
   .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
-  .diagram-scroll-hint { display: block }
 }
 @page { size: A4 portrait; margin: 15mm 13mm }
 @media print {
-  header,nav,.skip,footer a,.diagram-scroll-hint { display: none }
+  header,nav,.skip,footer a { display: none }
   .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
   body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
   body, body * { color: black; background: white }
@@ -123,7 +119,6 @@ footer { margin-top: 3em; color: #435773 }
 <li class="level-2"><a href="#section-31">ライセンス・免責事項</a></li>
 </ul></details></nav>
 <main id="main" tabindex="-1">
-<p class="scroll-note">画面に収まらない表は、左右にスクロールしてご覧ください。</p>
 <article>
 <h1>地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.1版）</h1>
 <blockquote>
@@ -394,7 +389,7 @@ footer { margin-top: 3em; color: #435773 }
 
   <rect x="18" y="384" width="684" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="360" y="406" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#1e293b">※省令（法的義務の枠組み）とポリシーガイドライン（技術的助言・具体例）を区別して段階整備する</text>
-</svg></div><p class="diagram-scroll-hint" aria-hidden="true">※ 画面幅が狭い場合は図解を左右にスクロールしてご覧いただけます</p><figcaption>地方自治法改正の施行タイムラインと施行規則第16条の3（8項目）の全体構造</figcaption></figure>
+</svg></div><figcaption>地方自治法改正の施行タイムラインと施行規則第16条の3（8項目）の全体構造</figcaption></figure>
 <p>令和8年6月26日に公布された<strong>令和8年総務省令第80号</strong>は、地方自治法第244条の5第2項の「必要な措置」として、新規則第16条の3第1項に<strong>8項目の措置</strong>を規定し、第2項で「情報資産」「管理区域」「サイバーセキュリティに関するインシデント」の3用語を定義しています。施行期日は<strong>令和9年7月1日</strong>です（同省令附則第1項）。</p>
 <h3 id="section-12">3.1 第16条の3第1項（8項目）と実務対応の対応表</h3>
 <p>各号の具体的な実施内容については、総務省通知（総行サ第42号 第4留意事項）において<strong>「地方公共団体における情報セキュリティポリシーに関するガイドライン」を参照すること</strong>とされています。下表では、省令上の義務（条文要旨）と実務上の具体対応・参照先を区別して整理します。</p>

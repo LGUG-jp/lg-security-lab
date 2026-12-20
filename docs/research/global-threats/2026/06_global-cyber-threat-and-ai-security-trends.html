@@ -34,7 +34,6 @@ h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4
 h3 { color: #075985; margin-top: 1.8em }
 blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
 hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
-.scroll-note { display: none }
 .scroll { overflow-x: auto; margin: 1.4em 0 }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
 th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
@@ -44,7 +43,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
 .diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
 .diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
 .diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
-.diagram-scroll-hint { display: none; margin: .45rem 0 0; font-size: .8rem; color: #075985; text-align: center }
 .diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
 footer { margin-top: 3em; color: #435773 }
 @media screen and (max-width: 58rem) {
@@ -52,16 +50,14 @@ footer { margin-top: 3em; color: #435773 }
   nav { position: static; max-height: none }
   nav ul { max-height: 24vh; overflow: auto; padding: .3em }
   .bar b { width: 100% }
-  .scroll-note { display: block; margin: 0; color: #075985; font-size: .9rem }
   .diagram-figure { padding: .65rem }
 }
 @media screen and (max-width: 44rem) {
   .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
-  .diagram-scroll-hint { display: block }
 }
 @page { size: A4 portrait; margin: 15mm 13mm }
 @media print {
-  header,nav,.skip,footer a,.diagram-scroll-hint { display: none }
+  header,nav,.skip,footer a { display: none }
   .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
   body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
   body, body * { color: black; background: white }
@@ -120,7 +116,6 @@ footer { margin-top: 3em; color: #435773 }
 <li class="level-2"><a href="#section-28">ライセンス・免責事項</a></li>
 </ul></details></nav>
 <main id="main" tabindex="-1">
-<p class="scroll-note">画面に収まらない表は、左右にスクロールしてご覧ください。</p>
 <article>
 <h1>国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1版）</h1>
 <blockquote>
@@ -269,7 +264,7 @@ footer { margin-top: 3em; color: #435773 }
   <text x="360" y="319" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#0f766e">フィードバック循環：資産台帳・照会手順・仕様書を更新</text>
 
   <text x="360" y="358" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">海外動向は知識収集で終わらせず、自庁の初動判断と次期調達仕様へ還元し続ける</text>
-</svg></div><p class="diagram-scroll-hint" aria-hidden="true">※ 画面幅が狭い場合は図解を左右にスクロールしてご覧いただけます</p><figcaption>海外一次情報から自治体の初動判断・委託照会・調達仕様へ還元する運用フロー</figcaption></figure>
+</svg></div><figcaption>海外一次情報から自治体の初動判断・委託照会・調達仕様へ還元する運用フロー</figcaption></figure>
 <p>※自団体のインシデント対応手順や契約で定めた連絡経路を最優先してください。不審な認証や設定変更など侵害の兆候がある場合は、照会完了を待たず直ちに所定の事故対応窓口へ連絡します。</p>
 <div class="scroll"><table>
 <thead>
