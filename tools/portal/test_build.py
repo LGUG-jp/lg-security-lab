@@ -246,6 +246,71 @@ class PortalBuildTest(unittest.TestCase):
                 continue
             target = (hub_path.parent / href.split("#", 1)[0]).resolve()
             self.assertTrue(target.exists(), f"Broken local link in AI hub: {href} -> {target}")
+        # Verify AI hub counts stay in sync with catalog.json (P3-1)
+        ai_items = [
+            it for it in self.catalog["items"]
+            if it.get("published") and it.get("theme") == "ai-vulnerability"
+        ]
+        self.assertIn(f"全{len(ai_items)}点", hub_html)
+        self.assertIn(f"実務ガイド（{sum(1 for it in ai_items if it['type'] == 'guide')}本）", hub_html)
+        self.assertIn(f"オフラインWebツール（{sum(1 for it in ai_items if it['type'] == 'tool')}本）", hub_html)
+        self.assertIn(f"実践研修スライド（{sum(1 for it in ai_items if it['type'] == 'training')}本）", hub_html)
+
+    def test_build_portal_tracks_catalog_count_changes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            docs_dir = tmp_root / "docs"
+            tmpl_dir = tmp_root / "templates"
+            (docs_dir / "topics" / "ai-vulnerability").mkdir(parents=True)
+            (docs_dir / "topics" / "ai-vulnerability" / "index.html").write_text("ok", encoding="utf-8")
+            (docs_dir / "item.html").write_text("ok", encoding="utf-8")
+            tmpl_dir.mkdir()
+            (tmpl_dir / "index.html.tmpl").write_text(
+                "pub=${published_count};tr=${training_count};gu=${guide_count};"
+                "tl=${tool_count};rs=${research_count};ai=${theme_ai_vuln_count};"
+                "<script>${inline_catalog_json}</script><noscript>${noscript_catalog_html}</noscript>\n",
+                encoding="utf-8",
+            )
+            (tmpl_dir / "portal-home.css").write_text("body{}\n", encoding="utf-8")
+            (tmpl_dir / "portal-home.js").write_text("'use strict';\n", encoding="utf-8")
+
+            sample = copy.deepcopy(self.catalog)
+            base_item = copy.deepcopy(sample["items"][0])
+            base_item["primary_action"] = {"label": "開く", "href": "item.html"}
+            base_item["secondary_actions"] = []
+            base_item.pop("cover", None)
+
+            def make_item(item_id: str, item_type: str, purpose: str, mgmt: str) -> dict:
+                it = copy.deepcopy(base_item)
+                it.update({
+                    "id": item_id,
+                    "type": item_type,
+                    "purpose": purpose,
+                    "management_category": mgmt,
+                    "theme": "ai-vulnerability",
+                    "published": True,
+                })
+                return it
+
+            sample["taxonomies"]["themes"] = [
+                {"id": "ai-vulnerability", "label": "AI脆弱性診断", "topic_href": "topics/ai-vulnerability/index.html"}
+            ]
+            sample["items"] = [
+                make_item("t1", "training", "learn", "training"),
+                make_item("g1", "guide", "research", "guides"),
+                make_item("g2", "guide", "research", "guides"),
+                make_item("w1", "tool", "practice", "tools"),
+                make_item("r1", "research", "trends", "research"),
+            ]
+            sample["collections"] = []
+            sample["changelog"] = []
+            cat_path = tmp_root / "catalog.json"
+            cat_path.write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
+
+            rc = build.main(["--catalog", str(cat_path), "--templates", str(tmpl_dir), "--docs", str(docs_dir)])
+            self.assertEqual(rc, 0)
+            rendered = (docs_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn("pub=5;tr=1;gu=2;tl=1;rs=1;ai=5;", rendered)
 
 if __name__ == "__main__":
     unittest.main()

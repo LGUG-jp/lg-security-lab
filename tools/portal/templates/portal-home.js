@@ -154,6 +154,7 @@
     "#topics": "theme-heading",
     "#updates": "updates-section",
     "#howto": "howto-section",
+    "#roadmap": "roadmap-section",
     "#contribute": "contribute-section"
   };
 
@@ -223,7 +224,11 @@
     if (!route) return;
     if (route.scrollToId) {
       const target = document.getElementById(route.scrollToId);
-      if (target) target.scrollIntoView({ behavior: "auto" });
+      if (target) {
+        const fold = target.tagName === "DETAILS" ? target : target.querySelector("details");
+        if (fold) fold.open = true;
+        target.scrollIntoView({ behavior: "auto" });
+      }
     }
     if (route.openItemId) {
       openDetailModal(route.openItemId);
