@@ -1,42 +1,36 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="x-dns-prefetch-control" content="off">
-<title>$title | LG-Security-Lab</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>$title</title>
 <style>
 * { box-sizing: border-box }
-body { margin: 0; background: #f5f8fc; color: #15253b; font: 1rem/1.85 "BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif; overflow-wrap: anywhere }
-a { color: #0369a1; text-underline-offset: .2em }
-a:hover { color: #075985 }
-:focus-visible { outline: 3px solid #0e7490; outline-offset: 2px }
-.skip { position: absolute; left: 1em; top: -8em; background: white; padding: .6em }
-.skip:focus { top: 1em }
-header { background: #0b1f3a; color: white; border-bottom: 4px solid #0369a1 }
-header :focus-visible { outline-color: #67e8f9 }
-.bar, .layout { max-width: 82rem; margin: auto; padding: 1rem 3vw }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem }
-.bar b { margin-right: auto; letter-spacing: .04em }
-.bar a { color: white }
-button { background: #e0f2fe; color: #0b1f3a; border: none; border-radius: .4em; padding: .5em 1em; cursor: pointer; font: inherit; font-weight: bold }
-.bar span { font-size: .9rem }
-.layout { display: grid; grid-template-columns: 17rem minmax(0,1fr); gap: 2rem; padding-block: 2rem }
-nav { align-self: start; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding: .5rem }
-summary { cursor: pointer; font-weight: bold; color: #0369a1 }
-ul, ol { padding-left: 1.5em }
-nav ul { list-style: none; padding: 0; font-size: .9rem; line-height: 1.55 }
-nav a { display: block; padding: .45em .25em; text-decoration: none }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
 nav a:hover { text-decoration: underline }
-.level-2 { font-weight: bold; border-top: 1px solid #dbe4ee; margin-top: .5em }
-.level-3 { padding-left: 1em }
-.level-4 { padding-left: 2em }
-main { min-width: 0; background: white; padding: clamp(1rem,3vw,3rem); border: 1px solid #dbe4ee; border-radius: .75rem }
-h1,h2,h3,h4 { line-height: 1.5; color: #0b1f3a; scroll-margin-top: 1rem }
-h1 { font-size: clamp(1.4rem,2.4vw,2rem); margin-top: 0 }
-h2 { font-size: 1.4rem; border-left: .3rem solid #0369a1; padding-left: .65em; margin-top: 2em }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
 h3 { color: #075985; margin-top: 1.8em }
 blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
 hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
@@ -48,9 +42,10 @@ th { background: #153a59; color: white }
 tr:nth-child(even) { background: #f5f8fc }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
 .diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
-.diagram-canvas { overflow-x: auto }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
 .diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
-.diagram-figure figcaption { margin-top: .7rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+.diagram-scroll-hint { display: none; margin: .45rem 0 0; font-size: .8rem; color: #075985; text-align: center }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
 footer { margin-top: 3em; color: #435773 }
 @media screen and (max-width: 58rem) {
   .layout { display: block; padding: .7rem }
@@ -60,9 +55,13 @@ footer { margin-top: 3em; color: #435773 }
   .scroll-note { display: block; margin: 0; color: #075985; font-size: .9rem }
   .diagram-figure { padding: .65rem }
 }
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+  .diagram-scroll-hint { display: block }
+}
 @page { size: A4 portrait; margin: 15mm 13mm }
 @media print {
-  header,nav,.skip,footer a { display: none }
+  header,nav,.skip,footer a,.diagram-scroll-hint { display: none }
   .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
   body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
   body, body * { color: black; background: white }
@@ -70,8 +69,8 @@ footer { margin-top: 3em; color: #435773 }
   h2 { font-size: 14pt; margin-top: 1em; border-color: black }
   h1,h2,h3,h4,thead,hr { break-after: avoid }
   tr,blockquote,.diagram-figure { break-inside: avoid; page-break-inside: avoid }
-  .diagram-figure { margin: .8em 0; padding: .5rem; border: 1px solid #666; border-radius: 0 }
-  .diagram-canvas svg { max-width: 100%; max-height: 115mm; width: auto; height: auto }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
   .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
   table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
   th,td { min-width: 0; padding: .35em; border-color: #555 }

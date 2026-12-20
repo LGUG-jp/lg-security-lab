@@ -23,25 +23,77 @@ GUIDE_DIRS = [
 PAGE = Template((HERE / "page.html").read_text(encoding="utf-8"))
 URL_RE = re.compile(r"https://[A-Za-z0-9.-]+/[A-Za-z0-9_./?=&%+#~-]*")
 DIAGRAM_SRC_RE = re.compile(r"^(?:\./)?diagrams/[a-z0-9][a-z0-9_-]*\.svg$")
-URL_FUNC_RE = re.compile(r"url\s*\(\s*(['\"]?)([^)'\"]+)\1\s*\)", re.IGNORECASE)
-FORBIDDEN_SVG_TAGS = {
-    "script",
-    "foreignobject",
-    "iframe",
-    "object",
-    "embed",
-    "audio",
-    "video",
-    "animate",
-    "animatemotion",
-    "animatetransform",
-    "set",
-    "handler",
-    "style",
-    "image",
-    "feimage",
-    "a",
+URL_FUNC_RE = re.compile(r"^url\(#([A-Za-z][A-Za-z0-9_-]*)\)$")
+ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
+VIEWBOX_RE = re.compile(r"^-?\d+(?:\.\d+)?(?:\s+-?\d+(?:\.\d+)?){3}$")
+TRANSFORM_RE = re.compile(
+    r"^(?:\s*(?:translate|rotate|scale)\(\s*-?\d+(?:\.\d+)?(?:\s*[,\s]\s*-?\d+(?:\.\d+)?){0,2}\s*\))+\s*$"
+)
+
+SVG_NS = "http://www.w3.org/2000/svg"
+COMMON_SVG_ATTRS = frozenset(
+    {
+        "id",
+        "role",
+        "aria-label",
+        "aria-labelledby",
+        "fill",
+        "fill-opacity",
+        "stroke",
+        "stroke-width",
+        "stroke-dasharray",
+        "stroke-linecap",
+        "stroke-linejoin",
+        "stroke-opacity",
+        "opacity",
+        "transform",
+    }
+)
+ALLOWED_SVG_ELEMENTS: dict[str, frozenset[str]] = {
+    "svg": COMMON_SVG_ATTRS | {"viewBox", "width", "height", "preserveAspectRatio"},
+    "title": frozenset({"id"}),
+    "desc": frozenset({"id"}),
+    "defs": frozenset({"id"}),
+    "g": COMMON_SVG_ATTRS,
+    "rect": COMMON_SVG_ATTRS | {"x", "y", "width", "height", "rx", "ry"},
+    "circle": COMMON_SVG_ATTRS | {"cx", "cy", "r"},
+    "ellipse": COMMON_SVG_ATTRS | {"cx", "cy", "rx", "ry"},
+    "line": COMMON_SVG_ATTRS | {"x1", "y1", "x2", "y2", "marker-start", "marker-mid", "marker-end"},
+    "polyline": COMMON_SVG_ATTRS | {"points", "marker-start", "marker-mid", "marker-end"},
+    "polygon": COMMON_SVG_ATTRS | {"points", "marker-start", "marker-mid", "marker-end"},
+    "path": COMMON_SVG_ATTRS | {"d", "marker-start", "marker-mid", "marker-end"},
+    "text": COMMON_SVG_ATTRS
+    | {
+        "x",
+        "y",
+        "dx",
+        "dy",
+        "text-anchor",
+        "dominant-baseline",
+        "font-family",
+        "font-size",
+        "font-weight",
+        "letter-spacing",
+    },
+    "tspan": COMMON_SVG_ATTRS
+    | {
+        "x",
+        "y",
+        "dx",
+        "dy",
+        "text-anchor",
+        "dominant-baseline",
+        "font-family",
+        "font-size",
+        "font-weight",
+        "letter-spacing",
+    },
+    "marker": frozenset(
+        {"id", "viewBox", "refX", "refY", "markerWidth", "markerHeight", "orient", "markerUnits"}
+    ),
 }
+URL_REF_ATTRS = frozenset({"marker-start", "marker-mid", "marker-end"})
+TEXT_CONTAINER_TAGS = frozenset({"title", "desc", "text", "tspan"})
 
 
 def discover_sources(guide_dirs: list[Path] | None = None) -> list[Path]:
@@ -53,10 +105,34 @@ def discover_sources(guide_dirs: list[Path] | None = None) -> list[Path]:
     return sorted(found, key=lambda p: (p.name[:2], str(p)))
 
 
-def _local_tag(tag: str) -> str:
-    if "}" in tag:
-        return tag.rsplit("}", 1)[1].lower()
-    return tag.lower()
+def _split_ns_tag(tag: str) -> tuple[str | None, str]:
+    if tag.startswith("{") and "}" in tag:
+        ns, local = tag[1:].split("}", 1)
+        return ns, local
+    return None, tag
+
+
+def _serialize_svg_element(elem: ET.Element, is_root: bool = False) -> str:
+    _, local = _split_ns_tag(elem.tag)
+    attrs: list[str] = []
+    if is_root:
+        attrs.append(f'xmlns="{SVG_NS}"')
+    for k, v in elem.attrib.items():
+        attrs.append(f'{k}="{escape(v.strip(), quote=True)}"')
+    open_tag = f"<{local}" + (" " + " ".join(attrs) if attrs else "")
+    children = list(elem)
+    text = elem.text or ""
+    if not children and not text.strip():
+        return f"{open_tag}/>"
+    parts = [f"{open_tag}>"]
+    if text:
+        parts.append(escape(text))
+    for child in children:
+        parts.append(_serialize_svg_element(child, is_root=False))
+        if child.tail:
+            parts.append(escape(child.tail))
+    parts.append(f"</{local}>")
+    return "".join(parts)
 
 
 def load_and_validate_svg(svg_path: Path, allowed_diagrams_dir: Path) -> str:
@@ -70,60 +146,105 @@ def load_and_validate_svg(svg_path: Path, allowed_diagrams_dir: Path) -> str:
         raise ValueError(f"SVGファイルが見つかりません: {svg_path}")
 
     raw = resolved_svg.read_text(encoding="utf-8").strip()
-    if "<!" in raw:
-        # DOCTYPE / ENTITY / CDATA / コメント由来の攻撃面を遮断
-        if re.search(r"<!\s*(?:DOCTYPE|ENTITY|ELEMENT|ATTLIST)", raw, re.IGNORECASE):
-            raise ValueError(f"SVGに禁止された宣言（DOCTYPE/ENTITY等）が含まれています: {svg_path.name}")
+    # XML宣言・DOCTYPE・ENTITY・CDATA・XMLコメント・処理命令を拒否（パーサー差異を遮断）
+    if "<!" in raw or "<?" in raw:
+        raise ValueError(
+            f"SVGに禁止された宣言・コメント・処理命令（<! / <?）が含まれています: {svg_path.name}"
+        )
 
     try:
         root = ET.fromstring(raw)
     except ET.ParseError as exc:
         raise ValueError(f"SVGのXML構文が不正です: {svg_path.name}") from exc
 
-    if _local_tag(root.tag) != "svg":
-        raise ValueError(f"ルート要素がsvgではありません: {svg_path.name}")
-    if not root.attrib.get("viewBox"):
-        raise ValueError(f"SVGにviewBox属性がありません: {svg_path.name}")
+    root_ns, root_local = _split_ns_tag(root.tag)
+    if root_ns != SVG_NS or root_local != "svg":
+        raise ValueError(
+            f"ルート要素はSVG名前空間の <svg> である必要があります: {svg_path.name}"
+        )
+    view_box = (root.attrib.get("viewBox") or "").strip()
+    if not VIEWBOX_RE.fullmatch(view_box):
+        raise ValueError(f"SVGに有効なviewBox属性がありません: {svg_path.name}")
     if root.attrib.get("role") != "img":
-        raise ValueError(f"SVGにrole=\"img\"がありません: {svg_path.name}")
+        raise ValueError(f'SVGにrole="img"がありません: {svg_path.name}')
 
-    # アクセシビリティ検査（<title> または有効な aria-labelledby / aria-label）
     all_ids: set[str] = set()
+    referenced_ids: list[str] = []
     has_title = False
+
     for elem in root.iter():
-        tag = _local_tag(elem.tag)
-        if tag in FORBIDDEN_SVG_TAGS:
-            raise ValueError(f"SVGに禁止要素 <{tag}> が含まれています: {svg_path.name}")
-        if tag == "title" and (elem.text or "").strip():
+        ns, local = _split_ns_tag(elem.tag)
+        if ns != SVG_NS:
+            raise ValueError(
+                f"SVG名前空間以外の要素は禁止されています（<{local}>, ns={ns!r}）: {svg_path.name}"
+            )
+        allowed_attrs = ALLOWED_SVG_ELEMENTS.get(local)
+        if allowed_attrs is None:
+            raise ValueError(f"SVGに許可されていない要素 <{local}> が含まれています: {svg_path.name}")
+
+        if local == "title" and (elem.text or "").strip():
             has_title = True
-        eid = elem.attrib.get("id")
-        if eid:
-            all_ids.add(eid)
+        if local not in TEXT_CONTAINER_TAGS and (elem.text or "").strip():
+            raise ValueError(f"テキストを持たない要素 <{local}> に本文があります: {svg_path.name}")
+
         for attr_name, attr_val in elem.attrib.items():
-            aname = _local_tag(attr_name)
+            attr_ns, attr_local = _split_ns_tag(attr_name)
+            if attr_ns is not None:
+                raise ValueError(
+                    f"名前空間付き属性 {attr_name} は禁止されています: {svg_path.name}"
+                )
+            if attr_local not in allowed_attrs:
+                raise ValueError(
+                    f"要素 <{local}> で許可されていない属性 {attr_local} が含まれています: {svg_path.name}"
+                )
             aval = attr_val.strip()
-            if aname.startswith("on"):
-                raise ValueError(f"SVGにイベント属性 {aname} が含まれています: {svg_path.name}")
-            if aname == "style":
-                raise ValueError(f"SVGにインラインstyle属性が含まれています（プレゼンテーション属性を使用してください）: {svg_path.name}")
-            if aname in {"href", "src"}:
-                if not aval.startswith("#"):
-                    raise ValueError(f"SVGに外部または不正な参照 {aname}={aval!r} が含まれています: {svg_path.name}")
             if re.search(r"(?:https?:|javascript:|data:|//)", aval, re.IGNORECASE):
                 raise ValueError(f"SVG属性に外部URLまたは危険スキームが含まれています: {svg_path.name}")
-            for _, ref in URL_FUNC_RE.findall(aval):
-                if not ref.strip().startswith("#"):
-                    raise ValueError(f"SVGのurl()参照は内部#IDのみ許可されます: {svg_path.name}")
+            if attr_local == "id":
+                if not ID_RE.fullmatch(aval):
+                    raise ValueError(f"SVGのid属性が不正です: {aval!r} ({svg_path.name})")
+                if aval in all_ids:
+                    raise ValueError(f"SVG内でidが重複しています: {aval!r} ({svg_path.name})")
+                all_ids.add(aval)
+            elif attr_local == "transform":
+                if not TRANSFORM_RE.fullmatch(aval):
+                    raise ValueError(f"SVGのtransform属性が許可形式外です: {aval!r} ({svg_path.name})")
+            elif attr_local in URL_REF_ATTRS:
+                m = URL_FUNC_RE.fullmatch(aval)
+                if not m:
+                    raise ValueError(
+                        f"SVGの {attr_local} は url(#内部ID) のみ許可されます: {aval!r} ({svg_path.name})"
+                    )
+                referenced_ids.append(m.group(1))
+            elif "url(" in aval.lower():
+                m = URL_FUNC_RE.fullmatch(aval)
+                if not m:
+                    raise ValueError(
+                        f"SVGのurl()参照は内部#IDのみ許可されます: {aval!r} ({svg_path.name})"
+                    )
+                referenced_ids.append(m.group(1))
+
+    for ref_id in referenced_ids:
+        if ref_id not in all_ids:
+            raise ValueError(
+                f"SVG内の参照先ID #{ref_id} が存在しません: {svg_path.name}"
+            )
 
     aria_label = (root.attrib.get("aria-label") or "").strip()
     labelled_by = (root.attrib.get("aria-labelledby") or "").strip()
-    valid_labelledby = bool(labelled_by) and all(ref in all_ids for ref in labelled_by.split())
-    if not (has_title or valid_labelledby or aria_label):
-        raise ValueError(f"SVGに<title>または有効なaria-labelledby/aria-labelがありません: {svg_path.name}")
+    if labelled_by:
+        missing = [ref for ref in labelled_by.split() if ref not in all_ids]
+        if missing:
+            raise ValueError(
+                f"SVGのaria-labelledby参照先IDが存在しません: {missing} ({svg_path.name})"
+            )
+    if not (has_title or bool(labelled_by) or aria_label):
+        raise ValueError(
+            f"SVGに<title>または有効なaria-labelledby/aria-labelがありません: {svg_path.name}"
+        )
 
-    # XML宣言を除去してインライン埋め込み用に返す
-    cleaned = re.sub(r"^\s*<\?xml[^>]*\?>\s*", "", raw, flags=re.IGNORECASE)
-    return cleaned
+    # 検証済みElementTreeから正規化・再シリアライズして埋め込む
+    return _serialize_svg_element(root, is_root=True)
 
 
 def create_markdown_renderer(source_set: set[Path], root_dir: Path) -> MarkdownIt:
@@ -185,7 +306,8 @@ def create_markdown_renderer(source_set: set[Path], root_dir: Path) -> MarkdownI
         svg_markup = load_and_validate_svg(svg_path, current_source.parent / "diagrams")
         return (
             f'<figure class="diagram-figure">'
-            f'<div class="diagram-canvas">{svg_markup}</div>'
+            f'<div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示">{svg_markup}</div>'
+            f'<p class="diagram-scroll-hint" aria-hidden="true">※ 画面幅が狭い場合は図解を左右にスクロールしてご覧いただけます</p>'
             f'<figcaption>{escape(alt)}</figcaption>'
             f'</figure>'
         )
@@ -250,48 +372,54 @@ def render_guide_html(
         body,
         flags=re.DOTALL,
     )
-    body = body.replace("<table>", '<div class="scroll" role="region" aria-label="表" tabindex="0"><table>')
-    body = body.replace("</table>", "</table></div>")
+    body = body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
+    license_text = (root_dir / "LICENSE").read_text(encoding="utf-8").strip()
     return PAGE.substitute(
-        title=escape(tokens[1].content),
+        title=escape("".join(t.content for t in tokens[1].children)),
         number=source.name[:2],
         source=source.name,
         toc="\n".join(toc),
         body=body,
-        license=escape((root_dir / "LICENSE").read_text(encoding="utf-8").strip()),
+        license=escape(license_text),
     )
 
 
-def build_all(guide_dirs: list[Path] | None = None, check: bool = False) -> int:
-    sources = discover_sources(guide_dirs)
-    source_set = {p.resolve() for p in sources}
-    renderer = create_markdown_renderer(source_set, ROOT)
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="実務ガイドHTMLの生成および再現性チェック")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="既存のHTMLと生成結果が一致するかを検証する（書き込みなし）",
+    )
+    args = parser.parse_args(argv)
+
+    sources = discover_sources()
+    if not sources:
+        raise ValueError("対象のMarkdownファイルが見つかりません")
+    source_set = {s.resolve() for s in sources}
+    md = create_markdown_renderer(source_set, ROOT)
+
     diffs: list[Path] = []
     for source in sources:
-        rendered = render_guide_html(source, source_set, ROOT, renderer).encode("utf-8")
-        target = source.with_suffix(".html")
-        if check:
-            if not target.is_file() or target.read_bytes() != rendered:
-                diffs.append(target)
+        rendered = render_guide_html(source, source_set, ROOT, md)
+        out_path = source.with_suffix(".html")
+        if args.check:
+            if not out_path.is_file() or out_path.read_text(encoding="utf-8") != rendered:
+                diffs.append(out_path)
         else:
-            target.write_bytes(rendered)
-    if check:
+            out_path.write_text(rendered, encoding="utf-8")
+
+    if args.check:
         if diffs:
             for d in diffs:
-                print(f"DIFF: {d.relative_to(ROOT)}")
+                print(f"DIFF: {d.relative_to(ROOT)}", file=sys.stderr)
             return 1
         print(f"OK: {len(sources)} guides are up to date")
         return 0
+
     print(f"BUILT: {len(sources)} guides")
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="実務ガイドHTML生成ツール")
-    parser.add_argument("--check", action="store_true", help="差分がないか検証のみ行う")
-    args = parser.parse_args(argv)
-    return build_all(check=args.check)
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

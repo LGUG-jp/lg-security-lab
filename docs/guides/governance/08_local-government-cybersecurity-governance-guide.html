@@ -1,42 +1,36 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="x-dns-prefetch-control" content="off">
-<title>地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.1版） | LG-Security-Lab</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.1版）</title>
 <style>
 * { box-sizing: border-box }
-body { margin: 0; background: #f5f8fc; color: #15253b; font: 1rem/1.85 "BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif; overflow-wrap: anywhere }
-a { color: #0369a1; text-underline-offset: .2em }
-a:hover { color: #075985 }
-:focus-visible { outline: 3px solid #0e7490; outline-offset: 2px }
-.skip { position: absolute; left: 1em; top: -8em; background: white; padding: .6em }
-.skip:focus { top: 1em }
-header { background: #0b1f3a; color: white; border-bottom: 4px solid #0369a1 }
-header :focus-visible { outline-color: #67e8f9 }
-.bar, .layout { max-width: 82rem; margin: auto; padding: 1rem 3vw }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem }
-.bar b { margin-right: auto; letter-spacing: .04em }
-.bar a { color: white }
-button { background: #e0f2fe; color: #0b1f3a; border: none; border-radius: .4em; padding: .5em 1em; cursor: pointer; font: inherit; font-weight: bold }
-.bar span { font-size: .9rem }
-.layout { display: grid; grid-template-columns: 17rem minmax(0,1fr); gap: 2rem; padding-block: 2rem }
-nav { align-self: start; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding: .5rem }
-summary { cursor: pointer; font-weight: bold; color: #0369a1 }
-ul, ol { padding-left: 1.5em }
-nav ul { list-style: none; padding: 0; font-size: .9rem; line-height: 1.55 }
-nav a { display: block; padding: .45em .25em; text-decoration: none }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
 nav a:hover { text-decoration: underline }
-.level-2 { font-weight: bold; border-top: 1px solid #dbe4ee; margin-top: .5em }
-.level-3 { padding-left: 1em }
-.level-4 { padding-left: 2em }
-main { min-width: 0; background: white; padding: clamp(1rem,3vw,3rem); border: 1px solid #dbe4ee; border-radius: .75rem }
-h1,h2,h3,h4 { line-height: 1.5; color: #0b1f3a; scroll-margin-top: 1rem }
-h1 { font-size: clamp(1.4rem,2.4vw,2rem); margin-top: 0 }
-h2 { font-size: 1.4rem; border-left: .3rem solid #0369a1; padding-left: .65em; margin-top: 2em }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
 h3 { color: #075985; margin-top: 1.8em }
 blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
 hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
@@ -48,9 +42,10 @@ th { background: #153a59; color: white }
 tr:nth-child(even) { background: #f5f8fc }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
 .diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
-.diagram-canvas { overflow-x: auto }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
 .diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
-.diagram-figure figcaption { margin-top: .7rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+.diagram-scroll-hint { display: none; margin: .45rem 0 0; font-size: .8rem; color: #075985; text-align: center }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
 footer { margin-top: 3em; color: #435773 }
 @media screen and (max-width: 58rem) {
   .layout { display: block; padding: .7rem }
@@ -60,9 +55,13 @@ footer { margin-top: 3em; color: #435773 }
   .scroll-note { display: block; margin: 0; color: #075985; font-size: .9rem }
   .diagram-figure { padding: .65rem }
 }
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+  .diagram-scroll-hint { display: block }
+}
 @page { size: A4 portrait; margin: 15mm 13mm }
 @media print {
-  header,nav,.skip,footer a { display: none }
+  header,nav,.skip,footer a,.diagram-scroll-hint { display: none }
   .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
   body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
   body, body * { color: black; background: white }
@@ -70,8 +69,8 @@ footer { margin-top: 3em; color: #435773 }
   h2 { font-size: 14pt; margin-top: 1em; border-color: black }
   h1,h2,h3,h4,thead,hr { break-after: avoid }
   tr,blockquote,.diagram-figure { break-inside: avoid; page-break-inside: avoid }
-  .diagram-figure { margin: .8em 0; padding: .5rem; border: 1px solid #666; border-radius: 0 }
-  .diagram-canvas svg { max-width: 100%; max-height: 115mm; width: auto; height: auto }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
   .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
   table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
   th,td { min-width: 0; padding: .35em; border-color: #555 }
@@ -137,7 +136,7 @@ footer { margin-top: 3em; color: #435773 }
 <h2 id="section-1">本資料の位置づけと読み方</h2>
 <p>本ガイドは、地方自治法の一部を改正する法律（令和6年法律第65号）および地方自治法施行規則の一部を改正する省令（令和8年総務省令第80号、令和9年7月1日施行予定）を中心に、地方公共団体におけるサイバーセキュリティ対策の法制度全体像と実務対応を整理したリファレンスです。</p>
 <p>AI脆弱性診断や個別の技術対策（<a href="../ai-vulnerability/01_initial-hearing-and-adoption-guide.html">AI脆弱性診断 実務ガイド群</a> 等）は、この法制度全体の中で求められる対策の一部に位置づけられます。本資料では、情報システム部門・セキュリティ担当者はもとより、総務・契約・監査・各所管課の職員や管理職が、<strong>現行制度と将来施行予定の制度</strong>、および以下の3つの性質を混同せずに実務計画を立てられるよう整理しています。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">区分</th>
@@ -206,7 +205,7 @@ footer { margin-top: 3em; color: #435773 }
 <p>従来、地方公共団体の情報セキュリティ対策は、サイバーセキュリティ基本法（平成26年法律第104号）第5条に地方公共団体の一般的な責務規定があるものの、地方自治法上に情報システムやサイバーセキュリティに関する直接の義務規定はなく、総務省が技術的助言として示す「地方公共団体における情報セキュリティポリシーに関するガイドライン」を踏まえ、各団体が自主的に方針（ポリシー）を定めて対策を講じる運用となっていました。</p>
 <p>しかし、住民手続のオンライン化やクラウド利用、国・地方・民間・住民を結ぶネットワーク（LGWAN等）の相互接続が進展する中で、一団体の対策不備やインシデントがネットワークを介して他の地方公共団体や国の機関へ波及するリスクが高まっています。こうした背景から、第33次地方制度調査会「ポストコロナの経済社会に対応する地方制度のあり方に関する答申」（令和5年12月21日）において、国による指針の提示と、地方公共団体に対する方針策定および措置実施の義務付けが提言され、<strong>地方自治法の一部を改正する法律（令和6年法律第65号・令和6年6月26日公布）</strong>により、地方自治法に第11章「情報システム」（第244条の5・第244条の6）が新設されました。</p>
 <h3 id="section-5">1.2 現行制度と将来施行予定の制度のタイムライン</h3>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">時期</th>
@@ -278,7 +277,7 @@ footer { margin-top: 3em; color: #435773 }
 </li>
 </ul>
 <h3 id="section-9">2.3 適用範囲と準用関係</h3>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">対象機関・法人</th>
@@ -319,81 +318,87 @@ footer { margin-top: 3em; color: #435773 }
 <p>なお、地方公共団体の議会は、原則として個人情報保護法第5章の行政機関等に関する規律の対象外です（同法第2条第11項第2号）。議会における個人情報の取扱いは、議会の個人情報保護条例等の適用規定を確認してください。地方自治法第244条の6に基づく議会の方針策定・措置・公表義務とは別の論点です（個人情報保護委員会ガイドライン（行政機関等編）参照）。</p>
 <hr />
 <h2 id="section-11">3. 地方自治法施行規則第16条の3（令和9年7月1日施行予定）の8項目と実務対応</h2>
-<figure class="diagram-figure"><div class="diagram-canvas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" role="img" aria-labelledby="t-08">
-  <title id="t-08">地方自治法改正の施行タイムラインと施行規則第16条の3（8項目）の全体構造</title>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-labelledby="t-08">
+  <title id="t-08">地方自治法改正の施行タイムラインと施行規則第16条の3（法定8項目）の構造</title>
   <defs>
-    <marker id="arr08" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arr08" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#0369a1"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="880" height="360" rx="12" fill="#ffffff"/>
-  <text x="440" y="32" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">地方自治法改正タイムラインと施行規則第16条の3（8項目）（ガイド08）</text>
+  <rect x="0" y="0" width="720" height="430" rx="12" fill="#ffffff"/>
+  <text x="360" y="26" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">地方自治法改正タイムラインと施行規則第16条の3（8項目）</text>
 
-  <!-- Top Timeline -->
-  <rect x="20" y="50" width="260" height="74" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
-  <text x="150" y="72" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#334155">令和6年9月26日【施行済】</text>
-  <text x="150" y="92" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">第244条の5（基本原則）</text>
-  <text x="150" y="110" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#475569">情報システムの適正な利用・安全確保</text>
+  <rect x="18" y="42" width="212" height="72" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+  <text x="124" y="62" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#334155">令和6年9月26日【施行済】</text>
+  <text x="124" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#0b1f3a">第244条の5（基本原則）</text>
+  <text x="124" y="103" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">適正利用・必要な措置義務</text>
 
-  <line x1="280" y1="87" x2="306" y2="87" stroke="#0369a1" stroke-width="2" marker-end="url(#arr08)"/>
+  <line x1="230" y1="78" x2="250" y2="78" stroke="#0369a1" stroke-width="2" marker-end="url(#arr08)"/>
 
-  <rect x="310" y="50" width="260" height="74" rx="8" fill="#f0f7ff" stroke="#0369a1" stroke-width="2"/>
-  <text x="440" y="72" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0369a1">令和8年4月1日【施行済】</text>
-  <text x="440" y="92" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">第244条の6（方針策定・措置）</text>
-  <text x="440" y="110" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">サイバーセキュリティ方針の策定・公表等</text>
+  <rect x="254" y="42" width="212" height="72" rx="8" fill="#f0f7ff" stroke="#0369a1" stroke-width="1.8"/>
+  <text x="360" y="62" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0369a1">令和8年4月1日【施行済】</text>
+  <text x="360" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#0b1f3a">第244条の6（方針・公表）</text>
+  <text x="360" y="103" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">方針策定・措置・遅滞なく公表</text>
 
-  <line x1="570" y1="87" x2="596" y2="87" stroke="#0369a1" stroke-width="2" marker-end="url(#arr08)"/>
+  <line x1="466" y1="78" x2="486" y2="78" stroke="#0369a1" stroke-width="2" marker-end="url(#arr08)"/>
 
-  <rect x="600" y="50" width="260" height="74" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
-  <text x="730" y="72" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">令和9年7月1日【施行予定】</text>
-  <text x="730" y="92" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">施行規則 第16条の3（8項目）</text>
-  <text x="730" y="110" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">省令で定める具体的措置・証跡の整備</text>
+  <rect x="490" y="42" width="212" height="72" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <text x="596" y="62" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">令和9年7月1日【施行予定】</text>
+  <text x="596" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#0b1f3a">施行規則 第16条の3</text>
+  <text x="596" y="103" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">8項目の義務化（一部経過措置）</text>
 
-  <!-- 8 Items Grid -->
-  <rect x="20" y="140" width="840" height="154" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="440" y="164" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#0b1f3a">施行規則 第16条の3 が求める8項目の全体像（体制・予防・検知/対応・委託統制）</text>
+  <rect x="18" y="128" width="684" height="248" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="34" y="152" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#0b1f3a">施行規則第16条の3第1項：省令上の規定（太字）と、ガイドラインに基づく実務対応の例（下段）</text>
 
-  <!-- Row 1 (items 1-4) -->
-  <rect x="36" y="178" width="194" height="46" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
-  <text x="133" y="198" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0369a1">① 推進体制の整備</text>
-  <text x="133" y="214" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">CISO・CSIRT・全庁責任体制</text>
+  <rect x="30" y="164" width="158" height="94" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+  <text x="40" y="185" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#0369a1">第1号 組織体制の整備</text>
+  <text x="40" y="207" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：CISO・責任者任命</text>
+  <text x="40" y="226" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">委員会・連絡体制整備</text>
 
-  <rect x="241" y="178" width="194" height="46" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
-  <text x="338" y="198" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0369a1">② 情報資産・リスク把握</text>
-  <text x="338" y="214" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">棚卸し・重要度分類・評価</text>
+  <rect x="197" y="164" width="158" height="94" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+  <text x="207" y="185" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#0369a1">第2号 情報資産管理</text>
+  <text x="207" y="207" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：機密性5区分分類</text>
+  <text x="207" y="226" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">管理台帳・定期棚卸し</text>
 
-  <rect x="446" y="178" width="194" height="46" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
-  <text x="543" y="198" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">③ 技術的・物理的対策</text>
-  <text x="543" y="214" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">アクセス制御・脆弱性管理・分離</text>
+  <rect x="364" y="164" width="158" height="94" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="374" y="185" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#0f766e">第3号 物理的な対策</text>
+  <text x="374" y="207" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：管理区域入退室、</text>
+  <text x="374" y="226" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">媒体持出制限・廃棄</text>
 
-  <rect x="651" y="178" width="193" height="46" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
-  <text x="747" y="198" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">④ 職員の教育・研修</text>
-  <text x="747" y="214" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">全職員研修・役割別実践訓練</text>
+  <rect x="531" y="164" width="159" height="94" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="541" y="185" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#0f766e">第4号 人的な対策</text>
+  <text x="541" y="207" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：全職員研修・訓練</text>
+  <text x="541" y="226" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">ID管理・報告徹底</text>
 
-  <!-- Row 2 (items 5-8) -->
-  <rect x="36" y="234" width="194" height="46" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
-  <text x="133" y="254" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#b45309">⑤ 監視・検知・初動対応</text>
-  <text x="133" y="270" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">ログ監視・インシデント手順/報告</text>
+  <rect x="30" y="268" width="158" height="96" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+  <text x="40" y="289" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#b45309">第5号 技術的な対策</text>
+  <text x="40" y="311" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：三層分離・MFA、</text>
+  <text x="40" y="330" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">診断・ASM・情報収集</text>
+  <text x="40" y="349" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#92400e">※一部経過措置あり</text>
 
-  <rect x="241" y="234" width="194" height="46" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
-  <text x="338" y="254" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#b45309">⑥ 業務継続・復旧計画</text>
-  <text x="338" y="270" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">バックアップ・BCP・復旧訓練</text>
+  <rect x="197" y="268" width="158" height="96" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+  <text x="207" y="289" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#b45309">第6号 適切な運用</text>
+  <text x="207" y="311" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：ログ監視・遵守確認</text>
+  <text x="207" y="330" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">CSIRT・ICT-BCP対応</text>
 
-  <rect x="446" y="234" width="194" height="46" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4"/>
-  <text x="543" y="254" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#6d28d9">⑦ 外部委託・クラウド管理</text>
-  <text x="543" y="270" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">仕様書要件・再委託/SaaS統制</text>
+  <rect x="364" y="268" width="158" height="96" rx="7" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
+  <text x="374" y="289" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#5b21b6">第7号 委託・クラウド</text>
+  <text x="374" y="311" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：仕様書・ISMAP・</text>
+  <text x="374" y="330" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">サプライチェーン対策</text>
+  <text x="374" y="349" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#5b21b6">※一部経過措置あり</text>
 
-  <rect x="651" y="234" width="193" height="46" rx="6" fill="#ffffff" stroke="#153a59" stroke-width="1.4"/>
-  <text x="747" y="254" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#153a59">⑧ 点検・監査・継続見直し</text>
-  <text x="747" y="270" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">自己点検・外部監査・PDCA記録</text>
+  <rect x="531" y="268" width="159" height="96" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="541" y="289" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#1e293b">第8号 評価・見直し</text>
+  <text x="541" y="311" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">例：定期自己点検、</text>
+  <text x="541" y="330" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">監査・方針規程改定</text>
 
-  <rect x="20" y="306" width="840" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
-  <text x="440" y="331" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#1e293b">ポイント：法令（義務）・省令（8項目）・ガイドライン（技術的助言）の位置づけを区別し、施行日までに証跡を残して段階整備する</text>
-</svg></div><figcaption>地方自治法改正の施行タイムラインと施行規則第16条の3（8項目）の全体構造</figcaption></figure>
+  <rect x="18" y="384" width="684" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="406" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#1e293b">※省令（法的義務の枠組み）とポリシーガイドライン（技術的助言・具体例）を区別して段階整備する</text>
+</svg></div><p class="diagram-scroll-hint" aria-hidden="true">※ 画面幅が狭い場合は図解を左右にスクロールしてご覧いただけます</p><figcaption>地方自治法改正の施行タイムラインと施行規則第16条の3（8項目）の全体構造</figcaption></figure>
 <p>令和8年6月26日に公布された<strong>令和8年総務省令第80号</strong>は、地方自治法第244条の5第2項の「必要な措置」として、新規則第16条の3第1項に<strong>8項目の措置</strong>を規定し、第2項で「情報資産」「管理区域」「サイバーセキュリティに関するインシデント」の3用語を定義しています。施行期日は<strong>令和9年7月1日</strong>です（同省令附則第1項）。</p>
 <h3 id="section-12">3.1 第16条の3第1項（8項目）と実務対応の対応表</h3>
 <p>各号の具体的な実施内容については、総務省通知（総行サ第42号 第4留意事項）において<strong>「地方公共団体における情報セキュリティポリシーに関するガイドライン」を参照すること</strong>とされています。下表では、省令上の義務（条文要旨）と実務上の具体対応・参照先を区別して整理します。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">号</th>
@@ -488,7 +493,7 @@ footer { margin-top: 3em; color: #435773 }
 <hr />
 <h2 id="section-17">4. 総務大臣指針・ガイドライン・各種通知・他法令との関係</h2>
 <p>地方公共団体のセキュリティ関連文書は、法的拘束力と役割の階層が異なります。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">階層</th>
@@ -530,7 +535,7 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>委託先・指定管理者への監督実務</strong>：個人情報保護法第66条第2項により、行政機関等から個人情報の取扱いを委託された者はその受託業務について、指定管理者は公の施設の管理業務について、またこれらの業務の再委託先（二以上の段階にわたる委託を含む）はその受託業務について、行政機関等と同様の安全管理措置を講じる義務を負います（個人情報保護委員会ガイドライン（行政機関等編）5-3-1（2）、総行サ第1号第2の1）。すべての委託業務に一律に同項が適用されるという意味ではありません。自治体側は、業務委託契約の仕様書管理に加え、指定管理者に対しても条例に基づく協定への個人情報保護条項の組込みや、地方自治法第244条の2第10項・第11項の監督権限の行使を含めて管理状況を把握します。</li>
 </ul>
 <h3 id="section-20">5.2 主体別の役割分担モデル（例）</h3>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">主体・役割</th>
@@ -577,7 +582,7 @@ footer { margin-top: 3em; color: #435773 }
 <hr />
 <h2 id="section-22">6. 国の支援制度・財政措置（2026年12月確認時点）</h2>
 <p>総務省公表資料（「地方公共団体におけるサイバーセキュリティ対策について」）に基づき、自治体が制度対応を進める上で活用できる主な国の支援策・財政措置は以下のとおりです。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">支援・財政措置の名称</th>
@@ -620,7 +625,7 @@ footer { margin-top: 3em; color: #435773 }
 <h2 id="section-23">7. 施行に向けた準備ロードマップと実務展開（提案）</h2>
 <p>※本章は、法令・指針・助言に基づく実務を各団体で計画的に進めるための<strong>本プロジェクトによる実務提案・展開例</strong>です。実際のスケジュールや様式は各団体の規模・予算・規程に合わせて調整してください。</p>
 <h3 id="section-24">7.1 令和9年7月1日施行に向けた準備工程（フェーズ例）</h3>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">時期</th>
@@ -666,7 +671,7 @@ footer { margin-top: 3em; color: #435773 }
 <blockquote>
 <p>各号の適用対象となる場合に、法令上求められる措置を整理した表です。「現場での具体的な確認行動」と「残すべき証跡」は実務上の例です。各団体の規程や情報資産の特性、リスクに応じて具体的な対応を検討してください。第5号・第7号の経過措置は既存の法令上の義務や対策を免除するものではありません。既存システム・委託でも必要な措置を継続してください。</p>
 </blockquote>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">区分</th>

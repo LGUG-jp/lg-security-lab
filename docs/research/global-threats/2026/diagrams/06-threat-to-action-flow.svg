@@ -1,51 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" role="img" aria-labelledby="t-06">
-  <title id="t-06">海外一次情報から自治体の初動・委託照会・調達へ還元する運用フロー</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-labelledby="t-06">
+  <title id="t-06">海外一次情報から自治体の初動・委託照会・調達仕様へ循環還元する運用ループ</title>
   <defs>
-    <marker id="arr06" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arr06" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#0369a1"/>
     </marker>
+    <marker id="arr06-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
   </defs>
-  <rect x="0" y="0" width="880" height="320" rx="12" fill="#ffffff"/>
-  <text x="440" y="32" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">海外一次情報から自治体の初動・委託照会・調達へ還元する流れ（ガイド06）</text>
+  <rect x="0" y="0" width="720" height="380" rx="12" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">海外一次情報から初動対応・仕組み化へつなぐ循環ループ</text>
 
-  <!-- Col 1: Primary sources -->
-  <rect x="20" y="56" width="236" height="190" rx="10" fill="#f0f7ff" stroke="#0369a1" stroke-width="1.8"/>
-  <rect x="20" y="56" width="236" height="30" rx="10" fill="#0b1f3a"/>
-  <text x="138" y="76" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. 国際一次情報（観測・基準）</text>
-  <text x="34" y="108" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">・ENISA / CERT-EU / NCSC</text>
-  <text x="42" y="124" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">公共機関への最新攻撃傾向・教訓</text>
-  <text x="34" y="148" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">・CISA KEV / BOD 26-02, 26-04</text>
-  <text x="42" y="164" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">悪用済み脆弱性・境界機器の超短期対応</text>
-  <text x="34" y="188" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">・OWASP Agentic / EPSS / EU CRA</text>
-  <text x="42" y="204" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">AIエージェント固有脅威・悪用確率・SBOM</text>
-  <text x="34" y="232" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#0369a1">※実観測・実験・予測を区別して解釈</text>
+  <rect x="20" y="48" width="210" height="224" rx="10" fill="#f0f7ff" stroke="#0369a1" stroke-width="2"/>
+  <rect x="20" y="48" width="210" height="30" rx="10" fill="#0b1f3a"/>
+  <text x="125" y="68" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">1. 国際一次情報</text>
+  <text x="32" y="100" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">・ENISA / CERT-EU / NCSC</text>
+  <text x="38" y="118" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">公共機関への攻撃傾向</text>
+  <text x="32" y="144" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">・CISA KEV / BOD 26-02</text>
+  <text x="38" y="162" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">悪用済み・境界機器対応</text>
+  <text x="32" y="188" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">・OWASP / EPSS / CRA</text>
+  <text x="38" y="206" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">AI固有脅威・悪用確率</text>
+  <text x="32" y="240" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#0369a1">※実観測・実験・予測を</text>
+  <text x="42" y="257" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#0369a1">区別して解釈する</text>
 
-  <line x1="256" y1="151" x2="286" y2="151" stroke="#0369a1" stroke-width="2" marker-end="url(#arr06)"/>
+  <line x1="230" y1="160" x2="252" y2="160" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr06)"/>
 
-  <!-- Col 2: Triage & Investigation -->
-  <rect x="290" y="56" width="256" height="190" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
-  <rect x="290" y="56" width="256" height="30" rx="10" fill="#b45309"/>
-  <text x="418" y="76" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. 悪用情報受領時の初動判断</text>
-  <text x="304" y="108" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">パッチ適用前に「侵害有無」を確認</text>
-  <text x="304" y="132" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">① 情報システム/CSIRT：対象資産・境界機器特定</text>
-  <text x="304" y="154" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">② 業務主管課：SaaS/委託先へ影響とログ照会</text>
-  <text x="304" y="176" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">③ 運用/委託先：暫定遮断・IoC確認・修正適用</text>
-  <text x="304" y="198" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">④ 管理職/CISO：停止判断・対外報告・記録承認</text>
-  <text x="304" y="230" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="9.5" fill="#92400e">CVSS単体でなく KEV（悪用実態）+ EPSS で優先付け</text>
+  <rect x="256" y="48" width="208" height="224" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <rect x="256" y="48" width="208" height="30" rx="10" fill="#b45309"/>
+  <text x="360" y="68" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">2. 悪用情報時の初動</text>
+  <text x="268" y="100" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">緊急遮断・パッチ適用と</text>
+  <text x="268" y="117" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">並行して侵害有無を確認</text>
+  <text x="268" y="143" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">① 情報系：境界機器特定</text>
+  <text x="268" y="165" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">② 主管課：委託先へ照会</text>
+  <text x="268" y="187" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">③ 運用側：遮断・IoC確認</text>
+  <text x="268" y="209" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">④ 管理職：停止・報告判断</text>
+  <text x="268" y="242" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#92400e">KEV（悪用実態）＋EPSS</text>
+  <text x="268" y="259" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#92400e">で優先度を判断する</text>
 
-  <line x1="546" y1="151" x2="576" y2="151" stroke="#0369a1" stroke-width="2" marker-end="url(#arr06)"/>
+  <line x1="464" y1="160" x2="486" y2="160" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr06)"/>
 
-  <!-- Col 3: Structural feedback -->
-  <rect x="580" y="56" width="280" height="190" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
-  <rect x="580" y="56" width="280" height="30" rx="10" fill="#0f766e"/>
-  <text x="720" y="76" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. 自治体の仕組みへ継続還元</text>
-  <text x="594" y="110" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">・調達・契約仕様への反映</text>
-  <text x="604" y="128" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">SBOM・EOSL・緊急連絡体制・ログ保管の明記</text>
-  <text x="594" y="154" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">・ネットワーク・診断計画の見直し</text>
-  <text x="604" y="172" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">境界機器/VPN/認証・APIの重点診断（ガイド01〜07）</text>
-  <text x="594" y="198" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">・法制度対応・研修教材の更新</text>
-  <text x="604" y="216" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">地方自治法8項目（ガイド08）・職員研修へ反映</text>
+  <rect x="490" y="48" width="210" height="224" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="490" y="48" width="210" height="30" rx="10" fill="#0f766e"/>
+  <text x="595" y="68" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">3. 自治体の仕組みへ還元</text>
+  <text x="502" y="100" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">・調達・契約仕様への反映</text>
+  <text x="508" y="118" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">SBOM・EOSL・緊急連絡</text>
+  <text x="502" y="146" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">・診断計画・NWの見直し</text>
+  <text x="508" y="164" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">境界機器/VPN/APIの重点化</text>
+  <text x="502" y="192" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">・法令対応・研修の更新</text>
+  <text x="508" y="210" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">地方自治法施行規則</text>
+  <text x="508" y="227" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">第16条の3（8項目）に反映</text>
+  <text x="508" y="253" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#0f766e">（ガイド01〜08と連動）</text>
 
-  <rect x="20" y="260" width="840" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
-  <text x="440" y="286" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#1e293b">海外動向は「知識収集」で終わらせず、自庁の資産台帳・委託照会テンプレート・次期仕様書へ落とし込んで初めて防御力になる</text>
+  <path d="M 595 272 L 595 314 L 125 314 L 125 276" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arr06-g)"/>
+  <rect x="170" y="299" width="380" height="30" rx="15" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="360" y="319" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#0f766e">フィードバック循環：資産台帳・照会手順・仕様書を更新</text>
+
+  <text x="360" y="358" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">海外動向は知識収集で終わらせず、自庁の初動判断と次期調達仕様へ還元し続ける</text>
 </svg>

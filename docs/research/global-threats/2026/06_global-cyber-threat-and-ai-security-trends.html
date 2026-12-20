@@ -1,42 +1,36 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="x-dns-prefetch-control" content="off">
-<title>国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1版） | LG-Security-Lab</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1版）</title>
 <style>
 * { box-sizing: border-box }
-body { margin: 0; background: #f5f8fc; color: #15253b; font: 1rem/1.85 "BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif; overflow-wrap: anywhere }
-a { color: #0369a1; text-underline-offset: .2em }
-a:hover { color: #075985 }
-:focus-visible { outline: 3px solid #0e7490; outline-offset: 2px }
-.skip { position: absolute; left: 1em; top: -8em; background: white; padding: .6em }
-.skip:focus { top: 1em }
-header { background: #0b1f3a; color: white; border-bottom: 4px solid #0369a1 }
-header :focus-visible { outline-color: #67e8f9 }
-.bar, .layout { max-width: 82rem; margin: auto; padding: 1rem 3vw }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem }
-.bar b { margin-right: auto; letter-spacing: .04em }
-.bar a { color: white }
-button { background: #e0f2fe; color: #0b1f3a; border: none; border-radius: .4em; padding: .5em 1em; cursor: pointer; font: inherit; font-weight: bold }
-.bar span { font-size: .9rem }
-.layout { display: grid; grid-template-columns: 17rem minmax(0,1fr); gap: 2rem; padding-block: 2rem }
-nav { align-self: start; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding: .5rem }
-summary { cursor: pointer; font-weight: bold; color: #0369a1 }
-ul, ol { padding-left: 1.5em }
-nav ul { list-style: none; padding: 0; font-size: .9rem; line-height: 1.55 }
-nav a { display: block; padding: .45em .25em; text-decoration: none }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
 nav a:hover { text-decoration: underline }
-.level-2 { font-weight: bold; border-top: 1px solid #dbe4ee; margin-top: .5em }
-.level-3 { padding-left: 1em }
-.level-4 { padding-left: 2em }
-main { min-width: 0; background: white; padding: clamp(1rem,3vw,3rem); border: 1px solid #dbe4ee; border-radius: .75rem }
-h1,h2,h3,h4 { line-height: 1.5; color: #0b1f3a; scroll-margin-top: 1rem }
-h1 { font-size: clamp(1.4rem,2.4vw,2rem); margin-top: 0 }
-h2 { font-size: 1.4rem; border-left: .3rem solid #0369a1; padding-left: .65em; margin-top: 2em }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
 h3 { color: #075985; margin-top: 1.8em }
 blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
 hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
@@ -48,9 +42,10 @@ th { background: #153a59; color: white }
 tr:nth-child(even) { background: #f5f8fc }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
 .diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
-.diagram-canvas { overflow-x: auto }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
 .diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
-.diagram-figure figcaption { margin-top: .7rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+.diagram-scroll-hint { display: none; margin: .45rem 0 0; font-size: .8rem; color: #075985; text-align: center }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
 footer { margin-top: 3em; color: #435773 }
 @media screen and (max-width: 58rem) {
   .layout { display: block; padding: .7rem }
@@ -60,9 +55,13 @@ footer { margin-top: 3em; color: #435773 }
   .scroll-note { display: block; margin: 0; color: #075985; font-size: .9rem }
   .diagram-figure { padding: .65rem }
 }
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+  .diagram-scroll-hint { display: block }
+}
 @page { size: A4 portrait; margin: 15mm 13mm }
 @media print {
-  header,nav,.skip,footer a { display: none }
+  header,nav,.skip,footer a,.diagram-scroll-hint { display: none }
   .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
   body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
   body, body * { color: black; background: white }
@@ -70,8 +69,8 @@ footer { margin-top: 3em; color: #435773 }
   h2 { font-size: 14pt; margin-top: 1em; border-color: black }
   h1,h2,h3,h4,thead,hr { break-after: avoid }
   tr,blockquote,.diagram-figure { break-inside: avoid; page-break-inside: avoid }
-  .diagram-figure { margin: .8em 0; padding: .5rem; border: 1px solid #666; border-radius: 0 }
-  .diagram-canvas svg { max-width: 100%; max-height: 115mm; width: auto; height: auto }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
   .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
   table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
   th,td { min-width: 0; padding: .35em; border-color: #555 }
@@ -134,7 +133,7 @@ footer { margin-top: 3em; color: #435773 }
 <p>本ガイドは、世界のサイバー脅威動向、AIによる攻撃・防御とAIエージェントの安全性、脆弱性悪用と優先順位付け、境界機器・認証・API・クラウド・OSSサプライチェーンの課題、および海外の主要な法制度・基準に関する公開一次情報を整理し、日本の地方公共団体の実務（初動対応・委託管理・調達・自己点検・研修）に還元することを目的とした初回研究レポートです（Issue #14・設計方針 <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/research-policy.md">planning/research-policy.md</a> に準拠）。</p>
 <p><a href="../../../guides/governance/08_local-government-cybersecurity-governance-guide.html">地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（08）</a> が「国内の法制度・ガバナンス」、<a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（07）</a> が「自治体固有のネットワーク・情報区分・技術構成」、<a href="../../../guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.html">AI脆弱性診断 実務ガイド群（01〜05）</a> が「公開ウェブシステム等への個別診断実務」を扱うのに対し、本資料は<strong>海外の脅威・技術研究・国際基準を日本の自治体実務へ橋渡しする役割</strong>を担います。</p>
 <p>国際動向の読み誤りを防ぐため、本資料では情報の性質を以下の6区分で明示して記述します。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">区分</th>
@@ -212,59 +211,67 @@ footer { margin-top: 3em; color: #435773 }
 </li>
 </ul>
 <h3 id="section-3">1.1 海外の悪用情報を受領した際の初動4役割と委託先への照会例（独自提案）</h3>
-<figure class="diagram-figure"><div class="diagram-canvas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" role="img" aria-labelledby="t-06">
-  <title id="t-06">海外一次情報から自治体の初動・委託照会・調達へ還元する運用フロー</title>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-labelledby="t-06">
+  <title id="t-06">海外一次情報から自治体の初動・委託照会・調達仕様へ循環還元する運用ループ</title>
   <defs>
-    <marker id="arr06" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arr06" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#0369a1"/>
     </marker>
+    <marker id="arr06-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
   </defs>
-  <rect x="0" y="0" width="880" height="320" rx="12" fill="#ffffff"/>
-  <text x="440" y="32" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">海外一次情報から自治体の初動・委託照会・調達へ還元する流れ（ガイド06）</text>
+  <rect x="0" y="0" width="720" height="380" rx="12" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">海外一次情報から初動対応・仕組み化へつなぐ循環ループ</text>
 
-  <!-- Col 1: Primary sources -->
-  <rect x="20" y="56" width="236" height="190" rx="10" fill="#f0f7ff" stroke="#0369a1" stroke-width="1.8"/>
-  <rect x="20" y="56" width="236" height="30" rx="10" fill="#0b1f3a"/>
-  <text x="138" y="76" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. 国際一次情報（観測・基準）</text>
-  <text x="34" y="108" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">・ENISA / CERT-EU / NCSC</text>
-  <text x="42" y="124" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">公共機関への最新攻撃傾向・教訓</text>
-  <text x="34" y="148" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">・CISA KEV / BOD 26-02, 26-04</text>
-  <text x="42" y="164" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">悪用済み脆弱性・境界機器の超短期対応</text>
-  <text x="34" y="188" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">・OWASP Agentic / EPSS / EU CRA</text>
-  <text x="42" y="204" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">AIエージェント固有脅威・悪用確率・SBOM</text>
-  <text x="34" y="232" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#0369a1">※実観測・実験・予測を区別して解釈</text>
+  <rect x="20" y="48" width="210" height="224" rx="10" fill="#f0f7ff" stroke="#0369a1" stroke-width="2"/>
+  <rect x="20" y="48" width="210" height="30" rx="10" fill="#0b1f3a"/>
+  <text x="125" y="68" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">1. 国際一次情報</text>
+  <text x="32" y="100" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">・ENISA / CERT-EU / NCSC</text>
+  <text x="38" y="118" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">公共機関への攻撃傾向</text>
+  <text x="32" y="144" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">・CISA KEV / BOD 26-02</text>
+  <text x="38" y="162" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">悪用済み・境界機器対応</text>
+  <text x="32" y="188" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">・OWASP / EPSS / CRA</text>
+  <text x="38" y="206" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">AI固有脅威・悪用確率</text>
+  <text x="32" y="240" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#0369a1">※実観測・実験・予測を</text>
+  <text x="42" y="257" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#0369a1">区別して解釈する</text>
 
-  <line x1="256" y1="151" x2="286" y2="151" stroke="#0369a1" stroke-width="2" marker-end="url(#arr06)"/>
+  <line x1="230" y1="160" x2="252" y2="160" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr06)"/>
 
-  <!-- Col 2: Triage & Investigation -->
-  <rect x="290" y="56" width="256" height="190" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
-  <rect x="290" y="56" width="256" height="30" rx="10" fill="#b45309"/>
-  <text x="418" y="76" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. 悪用情報受領時の初動判断</text>
-  <text x="304" y="108" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">パッチ適用前に「侵害有無」を確認</text>
-  <text x="304" y="132" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">① 情報システム/CSIRT：対象資産・境界機器特定</text>
-  <text x="304" y="154" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">② 業務主管課：SaaS/委託先へ影響とログ照会</text>
-  <text x="304" y="176" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">③ 運用/委託先：暫定遮断・IoC確認・修正適用</text>
-  <text x="304" y="198" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">④ 管理職/CISO：停止判断・対外報告・記録承認</text>
-  <text x="304" y="230" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="9.5" fill="#92400e">CVSS単体でなく KEV（悪用実態）+ EPSS で優先付け</text>
+  <rect x="256" y="48" width="208" height="224" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <rect x="256" y="48" width="208" height="30" rx="10" fill="#b45309"/>
+  <text x="360" y="68" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">2. 悪用情報時の初動</text>
+  <text x="268" y="100" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">緊急遮断・パッチ適用と</text>
+  <text x="268" y="117" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">並行して侵害有無を確認</text>
+  <text x="268" y="143" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">① 情報系：境界機器特定</text>
+  <text x="268" y="165" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">② 主管課：委託先へ照会</text>
+  <text x="268" y="187" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">③ 運用側：遮断・IoC確認</text>
+  <text x="268" y="209" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">④ 管理職：停止・報告判断</text>
+  <text x="268" y="242" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#92400e">KEV（悪用実態）＋EPSS</text>
+  <text x="268" y="259" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#92400e">で優先度を判断する</text>
 
-  <line x1="546" y1="151" x2="576" y2="151" stroke="#0369a1" stroke-width="2" marker-end="url(#arr06)"/>
+  <line x1="464" y1="160" x2="486" y2="160" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr06)"/>
 
-  <!-- Col 3: Structural feedback -->
-  <rect x="580" y="56" width="280" height="190" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
-  <rect x="580" y="56" width="280" height="30" rx="10" fill="#0f766e"/>
-  <text x="720" y="76" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. 自治体の仕組みへ継続還元</text>
-  <text x="594" y="110" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">・調達・契約仕様への反映</text>
-  <text x="604" y="128" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">SBOM・EOSL・緊急連絡体制・ログ保管の明記</text>
-  <text x="594" y="154" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">・ネットワーク・診断計画の見直し</text>
-  <text x="604" y="172" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">境界機器/VPN/認証・APIの重点診断（ガイド01〜07）</text>
-  <text x="594" y="198" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">・法制度対応・研修教材の更新</text>
-  <text x="604" y="216" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">地方自治法8項目（ガイド08）・職員研修へ反映</text>
+  <rect x="490" y="48" width="210" height="224" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+  <rect x="490" y="48" width="210" height="30" rx="10" fill="#0f766e"/>
+  <text x="595" y="68" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">3. 自治体の仕組みへ還元</text>
+  <text x="502" y="100" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">・調達・契約仕様への反映</text>
+  <text x="508" y="118" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">SBOM・EOSL・緊急連絡</text>
+  <text x="502" y="146" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">・診断計画・NWの見直し</text>
+  <text x="508" y="164" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">境界機器/VPN/APIの重点化</text>
+  <text x="502" y="192" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">・法令対応・研修の更新</text>
+  <text x="508" y="210" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">地方自治法施行規則</text>
+  <text x="508" y="227" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#334155">第16条の3（8項目）に反映</text>
+  <text x="508" y="253" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#0f766e">（ガイド01〜08と連動）</text>
 
-  <rect x="20" y="260" width="840" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
-  <text x="440" y="286" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#1e293b">海外動向は「知識収集」で終わらせず、自庁の資産台帳・委託照会テンプレート・次期仕様書へ落とし込んで初めて防御力になる</text>
-</svg></div><figcaption>海外一次情報から自治体の初動判断・委託照会・調達仕様へ還元する運用フロー</figcaption></figure>
+  <path d="M 595 272 L 595 314 L 125 314 L 125 276" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arr06-g)"/>
+  <rect x="170" y="299" width="380" height="30" rx="15" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="360" y="319" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12.5" font-weight="bold" fill="#0f766e">フィードバック循環：資産台帳・照会手順・仕様書を更新</text>
+
+  <text x="360" y="358" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">海外動向は知識収集で終わらせず、自庁の初動判断と次期調達仕様へ還元し続ける</text>
+</svg></div><p class="diagram-scroll-hint" aria-hidden="true">※ 画面幅が狭い場合は図解を左右にスクロールしてご覧いただけます</p><figcaption>海外一次情報から自治体の初動判断・委託照会・調達仕様へ還元する運用フロー</figcaption></figure>
 <p>※自団体のインシデント対応手順や契約で定めた連絡経路を最優先してください。不審な認証や設定変更など侵害の兆候がある場合は、照会完了を待たず直ちに所定の事故対応窓口へ連絡します。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">役割</th>
@@ -303,7 +310,7 @@ footer { margin-top: 3em; color: #435773 }
 <h2 id="section-4">2. 国際サイバー脅威の全体像と海外公共機関の動向</h2>
 <h3 id="section-5">2.1 欧米公的機関の最新年次報告（2025〜2026年観測）</h3>
 <p>2026年に公表された欧米公的機関の年次報告は、いずれも<strong>インターネット公開資産・境界機器の脆弱性悪用</strong>、<strong>公共行政セクターへの集中標的</strong>、および<strong>メール以外のソーシャルエンジニアリングへの移行</strong>を共通の潮流として報告しています。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">公的機関・資料名</th>
@@ -341,7 +348,7 @@ footer { margin-top: 3em; color: #435773 }
 </table></div>
 <h3 id="section-6">2.2 国際犯罪・国家関連活動・海外公共機関の代表的教訓</h3>
 <p>以下の事例は、件数推移や日本の自治体の被害率を推計するための標本ではなく、<strong>業務影響と確認手法が異なる代表的な事象</strong>として整理したものです。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">事象の類型と概要（公表日・観測時期）</th>
@@ -393,7 +400,7 @@ footer { margin-top: 3em; color: #435773 }
 </ul>
 <h3 id="section-9">3.2 AIアプリケーション・AIエージェント固有のリスク枠組み（2025〜2026年）</h3>
 <p>2025年末から2026年にかけて、生成AIの主戦場が「質問に答えるチャット型LLM」から「ツール・API・MCP（Model Context Protocol）等を介して自律的に計画・実行するAIエージェント」へ移行したことに伴い、主要な国際フレームワークが大きく改訂されました。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">フレームワーク・基準</th>
@@ -430,7 +437,7 @@ footer { margin-top: 3em; color: #435773 }
 </tbody>
 </table></div>
 <h4 id="section-10">OWASP Top 10 for Agentic Applications（2026年版：ASI01〜ASI10）と自治体設計の要点</h4>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">ID</th>
@@ -503,7 +510,7 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>日本の自治体への適用（独自提案）</strong>：上記の5区分・開始目安は米国連邦機関向けの指令要件であり日本の自治体への法的義務ではありませんが、本プロジェクトでは安全側の実務提案として、悪用確認済みの公開機器・委託先システムではパッチ適用と並行して「修正前の侵害有無確認」を委託先へ照会することを推奨します。</li>
 </ul>
 <h3 id="section-13">4.2 CVSS v4.0・CISA KEV・FIRST EPSS v5 の役割分担と限界</h3>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">指標・カタログ</th>
@@ -558,7 +565,7 @@ footer { margin-top: 3em; color: #435773 }
 </ul>
 <h3 id="section-18">5.3 API・クラウド・OSSサプライチェーンの3つの境界</h3>
 <p>調達・システム更新時に自治体が見落としやすい3領域と、受領すべき証跡の例を整理します。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">対象領域</th>
@@ -587,7 +594,7 @@ footer { margin-top: 3em; color: #435773 }
 <hr />
 <h2 id="section-19">6. 海外の法制度・標準・基準と国内制度との切り分け</h2>
 <p>海外のサイバーセキュリティ法制度・基準は、日本の自治体に直接の法的義務を課すものではありませんが、<strong>調達するグローバル製品（クラウド・ネットワーク機器・ソフトウェア）の仕様や脆弱性報告の標準</strong>を規定するため、中長期の調達・運用設計に大きく影響します。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">海外制度・基準</th>
@@ -626,7 +633,7 @@ footer { margin-top: 3em; color: #435773 }
 <hr />
 <h2 id="section-20">7. 日本の自治体実務への還元と既存資料への反映候補（Issue #15 向け）</h2>
 <h3 id="section-21">7.1 海外動向の国内自治体への還元マトリクス</h3>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">海外の脅威・技術動向</th>
@@ -678,7 +685,7 @@ footer { margin-top: 3em; color: #435773 }
 <hr />
 <h2 id="section-23">8. 独立技術検証候補（Issue #20 向け・未実施）</h2>
 <p>以下の検証は<strong>現時点で未実施</strong>です。具体的な実施計画は、Issue #20 で確定した共通手順（<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/methodology/README.md">独立技術検証の進め方（lab/methodology/README.md）</a>）に沿って個別の後続Issueとして設計します。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left">検証テーマ</th>
@@ -734,7 +741,7 @@ A. 最新の攻撃手口を把握するうえで有用ですが、そのまま�
 </ol>
 <h3 id="section-27">9.3 参考資料・公開出典一覧</h3>
 <p>すべての出典について、基準日・確認日は <strong>2026年12月17日</strong> です。</p>
-<div class="scroll" role="region" aria-label="表" tabindex="0"><table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align:left" class="number">No.</th>
