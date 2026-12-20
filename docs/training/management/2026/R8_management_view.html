@@ -2221,20 +2221,22 @@
     line-height: 1.45;
   }
 
-  /* P04・P11・P14・P16: 上部図解SVG＋下部3ステップコンパクト帯 */
+  /* P04・P11・P12・P14・P16・P18: 上部図解SVG＋下部3ステップ広々カード */
   .m-tri-strip {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 18px;
+    align-items: stretch;
   }
   .m-strip-card {
-    padding: 14px 16px;
+    padding: 20px 22px;
+    min-height: 188px;
     border-radius: var(--radius-md);
     background: #ffffff;
-    border: 1px solid var(--border-subtle);
-    border-block-start: 4px solid var(--theme-primary);
+    border: 1.5px solid var(--border-subtle);
+    border-block-start: 5px solid var(--theme-primary);
     display: grid;
-    gap: 6px;
+    gap: 10px;
     align-content: start;
   }
   .m-strip-card.is-accent {
@@ -2628,37 +2630,44 @@
     margin-inline-end: 10px;
   }
 
-  /* P19: NG → OK 対話比較 */
+  /* P19: NG → OK 対話比較（高さを広げてゆったり表示） */
+  #m19 .m-body {
+    gap: 24px;
+  }
   .m-ngok-list {
     display: grid;
-    gap: 16px;
+    gap: 22px;
   }
   .m-ngok-row {
     display: grid;
     grid-template-columns: 0.78fr auto 1.22fr;
     gap: 18px;
-    align-items: center;
+    align-items: stretch;
   }
   .m-ng-box {
-    padding: 17px 22px;
+    padding: 24px 26px;
+    min-height: 112px;
     border-radius: var(--radius-md);
     background: var(--sem-danger-bg);
-    border: 1px solid var(--sem-danger-bd);
-    border-inline-start: 5px solid var(--sem-danger);
+    border: 1.5px solid var(--sem-danger-bd);
+    border-inline-start: 6px solid var(--sem-danger);
     display: grid;
-    gap: 4px;
+    gap: 8px;
+    align-content: center;
   }
   .m-ng-box span { font-size: 15px; font-weight: 900; color: var(--sem-danger); }
   .m-ng-box p { font-size: 22px; font-weight: 800; color: var(--ink-primary); }
-  .m-ngok-arrow { font-size: 24px; font-weight: 900; color: var(--theme-accent); }
+  .m-ngok-arrow { display: grid; place-items: center; font-size: 26px; font-weight: 900; color: var(--theme-accent); }
   .m-ok-box {
-    padding: 17px 24px;
+    padding: 24px 26px;
+    min-height: 112px;
     border-radius: var(--radius-md);
     background: var(--sem-ok-bg);
-    border: 1px solid var(--sem-ok-bd);
-    border-inline-start: 5px solid var(--sem-ok);
+    border: 1.5px solid var(--sem-ok-bd);
+    border-inline-start: 6px solid var(--sem-ok);
     display: grid;
-    gap: 4px;
+    gap: 8px;
+    align-content: center;
   }
   .m-ok-box span { font-size: 15px; font-weight: 900; color: var(--sem-ok); }
   .m-ok-box p { font-size: 21px; font-weight: 800; color: var(--ink-primary); line-height: 1.44; }
@@ -2731,6 +2740,8 @@
   }
 
   /* P21: クロージング3ステップ（大判カード＆大型文字） */
+  .m-close-title { font-size: 52px; margin-block-start: 6px; }
+  .m-close-sub { font-size: 24px; max-inline-size: none; margin-block-start: 10px; }
   .m-close-steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2808,21 +2819,25 @@
     color: var(--theme-accent);
   }
 
-  /* P20: 6項目スコアカード（ワークシート強化版） */
+  /* P20: 6項目スコアカード（ワークシート強化版・高さ拡大） */
+  #m20 .m-body {
+    gap: 20px;
+  }
   .m-score-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 18px;
+    gap: 18px 20px;
   }
   .m-score-row {
-    padding: 13px 16px;
+    padding: 20px 20px;
+    min-height: 112px;
     border-radius: var(--radius-md);
     background: #ffffff;
     border: 1.5px solid var(--border-subtle);
     border-inline-start: 5px solid var(--theme-primary);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px;
+    gap: 14px;
     align-items: center;
   }
   .m-score-row.cat-2 { border-inline-start-color: #9f2854; }
@@ -2870,7 +2885,7 @@
     color: #b45309;
   }
   .m-plan-strip {
-    padding: 12px 20px;
+    padding: 18px 22px;
     border-radius: var(--radius-md);
     background: var(--theme-soft);
     border: 1.5px dashed var(--theme-primary);
@@ -3001,6 +3016,58 @@
     [data-view="study"] .m-dialog-arrow {
       display: none;
     }
+    /* スマホ縦スクロール閲覧時の文字サイズ最適化（PC投影・印刷には影響しない） */
+    [data-view="study"] .slide-kicker { font-size: 13.5px; }
+    [data-view="study"] .slide-title { font-size: clamp(1.3rem, 1.1rem + 1.2vw, 1.8rem); }
+    [data-view="study"] .slide-lead { font-size: 15.5px; }
+    [data-view="study"] .callout { font-size: 15px; padding: 12px 14px; }
+    [data-view="study"] .slide-foot { font-size: 13px; }
+    [data-view="study"] #m01 .hero-sub,
+    [data-view="study"] .m-close-sub { font-size: 16px; }
+    [data-view="study"] .m-close-title { font-size: clamp(1.55rem, 1.15rem + 2.2vw, 2.2rem); }
+    [data-view="study"] .m-role-card {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    [data-view="study"] .m-role-num { width: 48px; height: 48px; font-size: 22px; border-radius: 12px; }
+    [data-view="study"] .m-role-card h3 { font-size: 20px; }
+    [data-view="study"] .m-stack-item h3,
+    [data-view="study"] .m-strip-card h3,
+    [data-view="study"] .m-law-card h3,
+    [data-view="study"] .m-chevron-step h3,
+    [data-view="study"] .m-close-card h3,
+    [data-view="study"] .m-paper h3,
+    [data-view="study"] .m-pdf-rule strong,
+    [data-view="study"] .m-pdf-notes strong { font-size: 18px; }
+    [data-view="study"] .m-role-card p,
+    [data-view="study"] .m-stack-item p,
+    [data-view="study"] .m-strip-card p,
+    [data-view="study"] .m-law-card p,
+    [data-view="study"] .m-chevron-step p,
+    [data-view="study"] .m-close-card p,
+    [data-view="study"] .m-scenario p,
+    [data-view="study"] .m-speech,
+    [data-view="study"] .m-case-ask,
+    [data-view="study"] .m-case-answer,
+    [data-view="study"] .m-ng-box p,
+    [data-view="study"] .m-ok-box p,
+    [data-view="study"] .m-dialog-card p,
+    [data-view="study"] .m-score-q,
+    [data-view="study"] .m-pdf-rule p,
+    [data-view="study"] .m-pdf-notes,
+    [data-view="study"] .m-action-band p,
+    [data-view="study"] .m-bar-note,
+    [data-view="study"] .m-bubble-bar p,
+    [data-view="study"] .m-plan-strip { font-size: 15.5px; line-height: 1.5; }
+    [data-view="study"] .m-paper-row { font-size: 17.5px; }
+    [data-view="study"] .m-pdf-result .m-before { font-size: 16px; }
+    [data-view="study"] .m-demo-btn { font-size: 16px; padding: 12px 18px; }
+    [data-view="study"] .m-strip-card,
+    [data-view="study"] .m-ng-box,
+    [data-view="study"] .m-ok-box,
+    [data-view="study"] .m-score-row,
+    [data-view="study"] .m-close-card { min-height: auto; padding: 15px 16px; }
   }
 }
 </style>
@@ -3433,21 +3500,48 @@
       <p>「今年度、住民からの申請や予約を何で受け付けましたか」と担当者に聞いてみます。</p>
     </div>
     <div class="m-visual-split is-narrow-left">
-      <div class="m-svg-box" style="padding:12px; background:#ffffff;">
-        <svg viewBox="0 0 440 276" width="440" height="276" role="img">
+      <div class="m-svg-box" style="padding:10px; background:#ffffff;">
+        <svg viewBox="0 0 460 324" width="460" height="324" role="img">
           <title>契約書で見えるシステムは一部であり、無料フォームや一時利用は水面下の死角になりやすいことを示す氷山図</title>
-          <rect x="0" y="0" width="440" height="112" rx="10" fill="#f8fafc"/>
-          <rect x="0" y="112" width="440" height="164" rx="10" fill="#fdf2f5"/>
-          <line x1="0" y1="112" x2="440" y2="112" stroke="#9f2854" stroke-width="2.5" stroke-dasharray="6 5"/>
-          <polygon points="220,26 308,112 132,112" fill="#334155"/>
-          <polygon points="132,112 308,112 362,256 78,256" fill="#9f2854" fill-opacity="0.18" stroke="#9f2854" stroke-width="2"/>
-          <text x="16" y="26" fill="#334155" font-size="13.5" font-weight="bold" font-family="sans-serif">見える範囲（契約書あり）</text>
-          <text x="220" y="94" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">基幹・有料システム</text>
-          <text x="16" y="138" fill="#be123c" font-size="13.5" font-weight="bold" font-family="sans-serif">見落としやすい死角</text>
-          <rect x="136" y="152" width="168" height="34" rx="6" fill="#ffffff" stroke="#be123c" stroke-width="1.5"/>
-          <text x="220" y="174" fill="#881337" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">無料アンケート・フォーム</text>
-          <rect x="120" y="198" width="200" height="34" rx="6" fill="#ffffff" stroke="#be123c" stroke-width="1.5"/>
-          <text x="220" y="220" fill="#881337" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">市民相談予約・一時保育受付</text>
+          <defs>
+            <linearGradient id="ice-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f1f5f9"/>
+              <stop offset="100%" stop-color="#e2e8f0"/>
+            </linearGradient>
+            <linearGradient id="ice-sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fdf2f5"/>
+              <stop offset="100%" stop-color="#f8d7e3"/>
+            </linearGradient>
+            <linearGradient id="ice-below" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9f2854" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#6b1d35" stop-opacity="0.34"/>
+            </linearGradient>
+          </defs>
+          <!-- 空と海の背景 -->
+          <rect x="0" y="0" width="460" height="122" rx="12" fill="url(#ice-sky)"/>
+          <rect x="0" y="114" width="460" height="210" rx="12" fill="url(#ice-sea)"/>
+          <!-- 氷山（水面上：光と影の2面） -->
+          <polygon points="230,28 158,118 230,118" fill="#475569"/>
+          <polygon points="230,28 302,118 230,118" fill="#1e293b"/>
+          <!-- 氷山（水面下：大きく広がる死角） -->
+          <polygon points="158,118 302,118 378,246 318,306 142,306 82,246" fill="url(#ice-below)" stroke="#9f2854" stroke-width="2"/>
+          <polygon points="230,118 302,118 378,246 318,306 230,306" fill="#6b1d35" fill-opacity="0.1"/>
+          <!-- 水面の波線 -->
+          <path d="M0 118 Q58 110 115 118 T230 118 T345 118 T460 118" fill="none" stroke="#9f2854" stroke-width="3"/>
+          <!-- 上部ラベル（重なりゼロ） -->
+          <rect x="14" y="14" width="184" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="106" y="33" fill="#334155" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">見える範囲（契約書あり）</text>
+          <rect x="136" y="72" width="188" height="34" rx="17" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+          <text x="230" y="94" fill="#1e293b" font-size="15" font-weight="bold" text-anchor="middle" font-family="sans-serif">基幹・有料システム</text>
+          <!-- 水面下ラベル（重なりゼロ） -->
+          <rect x="14" y="132" width="194" height="28" rx="14" fill="#9f2854"/>
+          <text x="111" y="151" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">見落としやすい死角（水面下）</text>
+          <!-- 死角カード2枚（十分な余白） -->
+          <rect x="102" y="176" width="256" height="42" rx="8" fill="#ffffff" stroke="#be123c" stroke-width="1.8"/>
+          <text x="230" y="203" fill="#881337" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">無料アンケート・フォーム</text>
+          <rect x="86" y="232" width="288" height="42" rx="8" fill="#ffffff" stroke="#be123c" stroke-width="1.8"/>
+          <text x="230" y="259" fill="#881337" font-size="16" font-weight="bold" text-anchor="middle" font-family="sans-serif">市民相談予約・一時保育受付</text>
+          <text x="230" y="298" fill="#881337" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">※ 契約書に載らない一時利用も業務起点で棚卸し</text>
         </svg>
       </div>
       <div class="m-stack-list">
@@ -4295,8 +4389,8 @@
   <div style="display:grid; gap:30px; align-content:center;">
     <div>
       <span class="hero-eyebrow" style="font-size:16px;">20｜まとめ・自部署での実践</span>
-      <h2 class="hero-title" style="font-size:52px; margin-block-start:6px;">明日、最初に何を指示しますか？</h2>
-      <p class="hero-sub" style="font-size:24px; max-inline-size:none; margin-block-start:10px;">冒頭の市民講座の事例です。受講者名簿を誰が閲覧できるか、何を見れば説明できますか。</p>
+      <h2 class="hero-title m-close-title">明日、最初に何を指示しますか？</h2>
+      <p class="hero-sub m-close-sub">冒頭の市民講座の事例です。受講者名簿を誰が閲覧できるか、何を見れば説明できますか。</p>
     </div>
     <div class="m-close-steps">
       <article class="m-close-card" data-step="1">
