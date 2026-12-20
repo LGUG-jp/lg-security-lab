@@ -458,10 +458,22 @@ def build_portal(
     index_tmpl = templates_dir / "index.html.tmpl"
     if index_tmpl.is_file():
         tmpl = Template(index_tmpl.read_text(encoding="utf-8"))
+        published_items = [i for i in catalog["items"] if i.get("published")]
+        by_type = lambda t: sum(1 for i in published_items if i.get("type") == t)
+        by_theme = lambda th: sum(1 for i in published_items if i.get("theme") == th)
         rendered = tmpl.substitute(
             site_title=escape(catalog["site"]["title"]),
             updated_at=escape(catalog["site"]["updated_at"]),
             published_count=str(counts["published_items"]),
+            training_count=str(by_type("training")),
+            guide_count=str(by_type("guide")),
+            tool_count=str(by_type("tool")),
+            research_count=str(by_type("research")),
+            theme_governance_count=str(by_theme("governance")),
+            theme_architecture_count=str(by_theme("architecture")),
+            theme_ai_vuln_count=str(by_theme("ai-vulnerability")),
+            theme_global_threats_count=str(by_theme("global-threats")),
+            changelog_count=str(counts["changelog"]),
             inline_catalog_json=render_inline_json(catalog),
             noscript_catalog_html=render_noscript_catalog(catalog),
         )

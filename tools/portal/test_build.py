@@ -216,5 +216,36 @@ class PortalBuildTest(unittest.TestCase):
             with self.assertRaises(build.ValidationError):
                 build.validate_catalog(broken, build.DEFAULT_DOCS)
 
+    def test_generated_index_has_synced_counts_and_ai_hub_links(self) -> None:
+        index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("${", index_html)
+        self.assertNotIn("整備計画中", index_html)
+        self.assertIn('id="count-tool"', index_html)
+        self.assertIn('data-type="tool"', index_html)
+        self.assertIn('href="topics/ai-vulnerability/index.html"', index_html)
+
+    def test_ai_vulnerability_hub_has_all_steps_and_valid_local_links(self) -> None:
+        import re
+        hub_path = build.DEFAULT_DOCS / "topics" / "ai-vulnerability" / "index.html"
+        hub_html = hub_path.read_text(encoding="utf-8")
+        for expected in (
+            'id="role-routes"',
+            'id="roadmap"',
+            'id="step-1"',
+            'id="step-2"',
+            'id="step-3"',
+            'id="step-4"',
+            'id="step-5"',
+            'id="all-resources"',
+            'href="../../assets/topic-hub.css"',
+        ):
+            self.assertIn(expected, hub_html)
+        hrefs = re.findall(r'href="([^"]+)"', hub_html)
+        for href in hrefs:
+            if href.startswith(("http://", "https://", "#")):
+                continue
+            target = (hub_path.parent / href.split("#", 1)[0]).resolve()
+            self.assertTrue(target.exists(), f"Broken local link in AI hub: {href} -> {target}")
+
 if __name__ == "__main__":
     unittest.main()
