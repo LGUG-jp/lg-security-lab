@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="低コスト診断セルフチェック・TCO試算Webツール（AI脆弱性診断）画面イメージ">
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f3f4"/>
+      <stop offset="100%" stop-color="#d7e8ec"/>
+    </linearGradient>
+    <linearGradient id="appbar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#13263e"/>
+      <stop offset="100%" stop-color="#0f5c5c"/>
+    </linearGradient>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f2942" flood-opacity="0.14"/>
+    </filter>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#0f766e" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <!-- 明るいアプリ系背景 -->
+  <rect width="640" height="360" fill="url(#canvas)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+
+  <!-- ミニアプリウィンドウ -->
+  <g filter="url(#shadow)">
+    <rect x="24" y="20" width="592" height="320" rx="14" fill="#ffffff" stroke="#b8d0d6" stroke-width="1.2"/>
+  </g>
+
+  <!-- アプリヘッダーバー -->
+  <path d="M 38 20 H 602 A 14 14 0 0 1 616 34 V 64 H 24 V 34 A 14 14 0 0 1 38 20 Z" fill="url(#appbar)"/>
+  <circle cx="44" cy="42" r="4.5" fill="#f87171"/>
+  <circle cx="60" cy="42" r="4.5" fill="#fbbf24"/>
+  <circle cx="76" cy="42" r="4.5" fill="#34d399"/>
+
+  <g font-family="BIZ UDPGothic, Noto Sans CJK JP, Yu Gothic UI, Meiryo, sans-serif">
+    <rect x="94" y="31" width="66" height="22" rx="11" fill="#2dd4bf" fill-opacity="0.22" stroke="#5eead4" stroke-opacity="0.7"/>
+    <text x="127" y="45.5" text-anchor="middle" fill="#ccfbf1" font-size="10.5" font-weight="800">WEBツール</text>
+    <text x="172" y="46" fill="#ffffff" font-size="13.5" font-weight="800">低コスト診断・TCO試算ツール</text>
+
+    <!-- ヘッダー右 -->
+    <rect x="466" y="31" width="66" height="22" rx="6" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.28"/>
+    <text x="499" y="45.5" text-anchor="middle" fill="#e2f8f5" font-size="10" font-weight="700">JSON保存</text>
+    <rect x="540" y="31" width="60" height="22" rx="6" fill="#0f766e" stroke="#5eead4" stroke-opacity="0.6"/>
+    <text x="570" y="45.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">A4印刷</text>
+
+    <!-- ステップバー -->
+    <rect x="40" y="76" width="560" height="32" rx="8" fill="#f1f5f9" stroke="#dbe5ec"/>
+    <g font-size="10.5" font-weight="700">
+      <rect x="46" y="81" width="124" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="108" y="95.5" text-anchor="middle" fill="#475569">1. 実行環境・除外実態</text>
+
+      <rect x="178" y="81" width="136" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="246" y="95.5" text-anchor="middle" fill="#475569">2. 適用条件12項目</text>
+
+      <rect x="322" y="81" width="142" height="22" rx="6" fill="#0f766e"/>
+      <text x="393" y="95.5" text-anchor="middle" fill="#ffffff">3. TCO 5区分・90万モデル</text>
+
+      <rect x="472" y="81" width="122" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="533" y="95.5" text-anchor="middle" fill="#475569">4. 責任者確認欄</text>
+    </g>
+
+    <!-- 左ペイン：内製適用条件12項目 -->
+    <rect x="40" y="120" width="244" height="176" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="54" y="142" fill="#0f766e" font-size="11.5" font-weight="800">適用条件セルフチェック（12項目）</text>
+    <line x1="54" y1="150" x2="270" y2="150" stroke="#e2e8f0"/>
+
+    <rect x="54" y="160" width="14" height="14" rx="3" fill="#0f766e"/>
+    <path d="M 57.5 167 L 60 169.5 L 65 164" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="76" y="171" fill="#1e293b" font-size="10.5" font-weight="700">常に必須 7項目（除外不可）</text>
+    <rect x="76" y="178" width="192" height="16" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="84" y="189.5" fill="#475569" font-size="9" font-weight="700">人的評価・事前承諾・ログ管理</text>
+
+    <rect x="54" y="204" width="14" height="14" rx="3" fill="#0f766e"/>
+    <path d="M 57.5 211 L 60 213.5 L 65 208" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="76" y="215" fill="#1e293b" font-size="10.5" font-weight="700">条件付き必須 3＋推奨 2項目</text>
+    <rect x="76" y="222" width="192" height="16" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="84" y="233.5" fill="#475569" font-size="9" font-weight="700">外部AI・動的検証・エージェント統制</text>
+
+    <rect x="54" y="248" width="214" height="36" rx="6" fill="#fff3db" stroke="#e7b863"/>
+    <text x="64" y="263" fill="#7c4400" font-size="9.5" font-weight="800">自動判定 ≠ 実施承認</text>
+    <text x="64" y="276" fill="#7c4400" font-size="8.8" font-weight="700">未充足・除外根拠未記入を自動遮断</text>
+
+    <!-- 右ペイン：TCO 5区分 & 90万円仮定モデル -->
+    <rect x="296" y="120" width="304" height="176" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="310" y="142" fill="#1d4673" font-size="11.5" font-weight="800">TCO 5区分（初年度/翌年度）・簡易モデル</text>
+    <line x1="310" y1="150" x2="586" y2="150" stroke="#e2e8f0"/>
+
+    <!-- 簡易90万円モデルカード -->
+    <rect x="310" y="158" width="276" height="44" rx="7" fill="#ffffff" stroke="#99d5ce"/>
+    <text x="320" y="173" fill="#0f766e" font-size="9.5" font-weight="800">ガイド03 仮定モデル（5件×4回・仮定値）</text>
+    <text x="320" y="191" fill="#0b1f3a" font-size="13" font-weight="800">年額 900,000円</text>
+    <text x="424" y="190" fill="#475569" font-size="8.8" font-weight="700">ツール20万＋工数60万＋環境10万</text>
+
+    <!-- TCO 5区分バー -->
+    <rect x="310" y="210" width="276" height="74" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="320" y="226" fill="#1e293b" font-size="9.5" font-weight="800">TCO 5区分（二重計上・負値・未入力を検知）</text>
+
+    <rect x="320" y="234" width="46" height="16" rx="4" fill="#edf3ff" stroke="#9dbbf7"/>
+    <text x="343" y="245" text-anchor="middle" fill="#1d4ed8" font-size="8.5" font-weight="800">初期費</text>
+
+    <rect x="372" y="234" width="46" height="16" rx="4" fill="#e6f5f3" stroke="#99d5ce"/>
+    <text x="395" y="245" text-anchor="middle" fill="#0f766e" font-size="8.5" font-weight="800">固定費</text>
+
+    <rect x="424" y="234" width="46" height="16" rx="4" fill="#e6f6ec" stroke="#86cfa3"/>
+    <text x="447" y="245" text-anchor="middle" fill="#115e37" font-size="8.5" font-weight="800">変動費</text>
+
+    <rect x="476" y="234" width="46" height="16" rx="4" fill="#fff3db" stroke="#e7b863"/>
+    <text x="499" y="245" text-anchor="middle" fill="#7c4400" font-size="8.5" font-weight="800">是正費</text>
+
+    <rect x="528" y="234" width="48" height="16" rx="4" fill="#f3efff" stroke="#c5b3ef"/>
+    <text x="552" y="245" text-anchor="middle" fill="#533696" font-size="8.5" font-weight="800">外部委託</text>
+
+    <rect x="320" y="258" width="256" height="16" rx="4" fill="#f1f5f9"/>
+    <text x="328" y="269.5" fill="#475569" font-size="8.8" font-weight="700">初年度 ／ 翌年度 ／ 2年間累計を分けて整理</text>
+
+    <!-- フッターステータスバー -->
+    <line x1="40" y1="308" x2="600" y2="308" stroke="#e2e8f0"/>
+    <text x="42" y="326" fill="#475569" font-size="10" font-weight="700">完全オフライン完結（LGWAN対応）・外部送信なし・JSON保存/復元・A4印刷</text>
+    <text x="598" y="326" text-anchor="end" fill="#0f766e" font-size="10" font-weight="800">第2.2版準拠</text>
+  </g>
+</svg>
