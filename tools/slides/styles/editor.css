@@ -98,5 +98,11 @@
     [data-editor-only] {
       display: none !important;
     }
+    body.ed-writing [data-ed-slot],
+    body.ed-writing [data-ed-slot].ed-picked,
+    body.ed-writing [data-ed-slot]:focus {
+      outline: none !important;
+      background: transparent !important;
+    }
   }
 }

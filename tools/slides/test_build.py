@@ -279,6 +279,8 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn("syncSlideTitles", edit_first)
         self.assertIn(".is-focus, .is-lit, .is-dim", edit_first)
         self.assertIn("data-editor-only", edit_first)
+        self.assertIn(".print-rights-sheet [data-change]", edit_first)
+        self.assertEqual(edit_first.count("<p data-change></p>"), 2)
         self.assertNotIn('key === "e"', edit_first)
         self.assertIn(EDITOR_JS, slide_build.watch_targets(MGMT_SRC, editable=True))
 
