@@ -919,7 +919,13 @@
       ],
       "related_issues": [
         17
-      ]
+      ],
+      "cover": {
+        "style": "ai",
+        "role": "Webツール",
+        "caption": "WEB TOOL",
+        "image": "assets/thumbnails/tool-ai-vuln-hearing.svg"
+      }
     }
   ],
   "collections": [
