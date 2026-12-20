@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" role="img" aria-labelledby="t-07">
+  <title id="t-07">自治体の三層の対策（α・αプライム・β・βプライムモデル）と通信境界の概念図</title>
+  <rect x="0" y="0" width="880" height="360" rx="12" fill="#ffffff"/>
+  <text x="440" y="32" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">三層の対策（α／α'／β／β'モデル）と主要ネットワーク境界（ガイド07）</text>
+
+  <!-- Layer 1: MyNumber -->
+  <rect x="20" y="52" width="210" height="232" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <rect x="20" y="52" width="210" height="32" rx="10" fill="#991b1b"/>
+  <text x="125" y="73" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">① マイナンバー利用事務系</text>
+  <text x="34" y="106" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#991b1b">最高度の分離・厳格統制</text>
+  <text x="34" y="128" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・住民記録・税・福祉等</text>
+  <text x="34" y="148" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・住基ネット/情報提供NW接続</text>
+  <text x="34" y="168" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・二要素認証・通信経路限定</text>
+  <rect x="34" y="188" width="182" height="82" rx="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="125" y="209" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#991b1b">ガバメントクラウド移行後</text>
+  <text x="125" y="228" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">標準準拠システムは閉域接続</text>
+  <text x="125" y="245" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">（LGCS / 専用線・閉域VPN等）</text>
+  <text x="125" y="261" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">で接続先を厳格に限定</text>
+
+  <!-- Layer 2: LGWAN -->
+  <rect x="246" y="52" width="292" height="232" rx="10" fill="#f0f7ff" stroke="#0369a1" stroke-width="2"/>
+  <rect x="246" y="52" width="292" height="32" rx="10" fill="#0369a1"/>
+  <text x="392" y="73" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">② LGWAN接続系（庁内業務の中心）</text>
+  <text x="260" y="106" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">α vs α' の違い（LGWAN中心）</text>
+  <rect x="260" y="116" width="264" height="72" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.2"/>
+  <text x="272" y="135" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0369a1">αモデル（従来基本）</text>
+  <text x="272" y="153" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">・LGWAN系とインターネット系を完全分離</text>
+  <text x="272" y="169" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">・ファイル授受は必ず無害化・承認経路を経由</text>
+  <rect x="260" y="196" width="264" height="76" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="272" y="215" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">α'モデル（ローカルブレイクアウト活用）</text>
+  <text x="272" y="233" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">・業務端末はLGWAN接続系に維持しつつ、</text>
+  <text x="272" y="249" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">　審査済みの特定SaaS（Web会議等）のみ</text>
+  <text x="272" y="264" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">　条件付きで直接通信（認証・統制強化が前提）</text>
+
+  <!-- Layer 3: Internet -->
+  <rect x="554" y="52" width="306" height="232" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <rect x="554" y="52" width="306" height="32" rx="10" fill="#b45309"/>
+  <text x="707" y="73" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">③ インターネット接続系（β／β'含む）</text>
+  <text x="568" y="106" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">β vs β' の違い（業務端末をネット側へ配置）</text>
+  <rect x="568" y="116" width="278" height="72" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+  <text x="580" y="135" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#b45309">βモデル（インターネット系業務端末）</text>
+  <text x="580" y="153" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">・メール・文書作成等をネット接続系へ移行し、</text>
+  <text x="580" y="169" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">　自治体情報セキュリティクラウド＋EDR等で防御</text>
+  <rect x="568" y="196" width="278" height="76" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="580" y="215" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#6d28d9">β'モデル（ゼロトラスト志向の高度統制）</text>
+  <text x="580" y="233" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">・端末/ID単位の常時検証・最小権限・ログ監視を</text>
+  <text x="580" y="249" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">　前提に、クラウド活用とテレワークを柔軟化</text>
+  <text x="580" y="264" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">・運用体制・SOC/CSIRTの成熟度が不可欠</text>
+
+  <!-- Bottom note -->
+  <rect x="20" y="298" width="840" height="46" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="440" y="318" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">選定の原則：モデルの優劣ではなく「自庁の機密性5区分・クラウド利用実態・運用監視体制」に適合する構成を選ぶ</text>
+  <text x="440" y="335" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">境界を緩める（α'／β／β'）ほど、ID・端末管理（EDR/MDM）・ログ監視・委託先統制の代替対策を厚くする必要がある</text>
+</svg>
