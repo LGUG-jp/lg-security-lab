@@ -1,6 +1,6 @@
 # 共通スライド基盤（`tools/slides/`）
 
-通常の HTML 原稿（`*.src.html`）を正本とし、共通 CSS・`viewer.js` を Python 標準ライブラリのみで埋め込んで、**オフライン動作する単体 HTML スライド**を決定的に生成する基盤です（現行基盤バージョン: **v1.0.0**）。
+通常の HTML 原稿（`*.src.html`）を正本とし、共通 CSS・`viewer.js` を Python 標準ライブラリのみで埋め込んで、**オフライン動作する単体 HTML スライド**を決定的に生成する基盤です（現行基盤バージョン: **v1.1.0**）。
 
 デザイン原則・トークン・レイアウト分類・色設計の正本は [`DESIGN.md`](./DESIGN.md) を参照してください。
 
@@ -8,9 +8,9 @@
 
 ```text
 tools/slides/
-├── DESIGN.md                 # デザインガイド正本（v1.0）
+├── DESIGN.md                 # デザインガイド正本（v1.1）
 ├── README.md                 # 本ドキュメント（使い方・運用ルール）
-├── build.py                  # 単体HTMLビルダー（Python標準ライブラリのみ / --check 対応）
+├── build.py                  # 単体HTMLビルダー（Python標準ライブラリのみ / --check / --editable 対応）
 ├── test_build.py             # ビルダー・検証ルールの自動テスト
 ├── templates/
 │   └── deck.html.tmpl        # 単体HTMLシェル（CSP・版情報・UI枠）
@@ -21,9 +21,11 @@ tools/slides/
 │   ├── layouts.css           # 9種レイアウト＋実教材検証済みグリッド・対比・章扉・出典部品
 │   ├── components.css        # ツールバー・カード・表・コールアウト・ダイアログ・ノート
 │   ├── responsive.css        # プレゼン16:9 / 自己学習（縦スクロール）/ reduced-motion / forced-colors
-│   └── print.css             # A4横印刷（モード非依存・全展開）
+│   ├── print.css             # A4横印刷（モード非依存・全展開）
+│   └── editor.css            # 編集版専用UI（--editable 指定時のみ埋め込み）
 ├── scripts/
-│   └── viewer.js             # 閲覧制御（モード判定・ステップ・キーボード・タッチ・印刷状態維持）
+│   ├── viewer.js             # 閲覧制御（モード判定・ステップ・キーボード・タッチ・印刷状態維持）
+│   └── editor.js             # 編集版制御（葉ノード限定編集・Undo/Redo・配布用HTML出力）
 └── starter/
     ├── deck.src.html         # 新規教材用スターター原稿
     └── starter_view.html     # スターター原稿からの生成物
@@ -33,11 +35,16 @@ tools/slides/
 
 外部パッケージ不要（Python 3.10+ 標準ライブラリのみ）。リポジトリ直下から実行します。
 
-### 1. 単体HTMLを生成する（対象指定）
+### 1. 単体HTMLを生成する（対象指定・閲覧版／編集版）
 
 ```sh
+# 閲覧版（*_view.html）
 python3 tools/slides/build.py tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
 python3 tools/slides/build.py docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html
+python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management_view.html
+
+# 編集版（*.html / --editable 指定で editor.css・editor.js を埋め込み）
+python3 tools/slides/build.py --editable docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management.html
 ```
 
 ### 2. 原稿と生成物の一致を検証する（`--check`）
@@ -45,10 +52,13 @@ python3 tools/slides/build.py docs/training/topics/ai-vulnerability/2026/ai-vuln
 ```sh
 python3 tools/slides/build.py --check tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
 python3 tools/slides/build.py --check docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html
+python3 tools/slides/build.py --check docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management_view.html
+python3 tools/slides/build.py --check --editable docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management.html
 ```
 
 - 決定的に生成されるため、同一の原稿・基盤から生成した出力はバイト単位で完全一致します。
-- 生成物（`*_view.html`）を直接編集すると `--check` が失敗します。必ず原稿（`*.src.html`）を編集して再ビルドしてください。
+- 生成物（`*_view.html` および `--editable` で生成した `*.html`）を直接編集すると `--check` が失敗します。必ず原稿（`*.src.html`）を編集して再ビルドしてください。
+- **ファイル名・版管理方針**: ファイル名には `_v1_1` 等の版サフィックスを付けず URL を固定し、版管理は Git 履歴と `#deck-meta` の `material_version` で行います。
 
 ### 3. 保存時に自動再ビルドする（`--watch`・制作時の手間軽減）
 
@@ -77,7 +87,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/slides -p "test_
    - `license_code`: HTML/CSS/JS コードのライセンス
    - 任意項目: `brand`（既定 `"LG-Security-Lab"`）、`pill`（ツールバーのバッジ文言）、`allow_theme_switch`（`true` でツールバーにテーマ切替を表示、本番教材は既定 `false`）、`show_layout_labels`（`true` で目次・ノート・見出しにレイアウト名称を表示、本番教材は既定 `false`）
 2. **出典・補足ブロック（任意）**: `<template id="deck-sources">` に出典一覧や注記を HTML で記述すると、「出典・権利」モーダルへ差し込まれます。
-3. **教材固有CSS（任意・推奨）**: `<style id="deck-style">` に教材固有のレイアウト・図解調整用CSSを記述すると、共通CSSの直後（`@layer deck`、閲覧モード・印刷ルールの直前）に安全に差し込まれます（外部URL参照・`@import` は自動拒否）。縦スクロール（`[data-view="study"]`）向けのレスポンシブ調整は `@media screen` 内に記述してください。
+3. **教材固有CSS（任意・推奨）**: `<style id="deck-style">` に教材固有のレイアウト・図解調整用CSSを記述すると、共通CSSの直後（`@layer deck`、閲覧モード・印刷ルールの直前）に安全に差し込まれます（外部URL参照・`@import` は自動拒否）。縦スクロール（`[data-view="study"]`）向けのレスポンシブ・スマホ文字サイズ調整は `@media screen` 内（目安 `max-width: 960px`）に記述し、画面投影専用モーションは `@media screen and (prefers-reduced-motion: no-preference)` 内に限定してください（印刷時への影響防止）。
 4. **スライド本体**: `<section class="slide ..." data-title="..." data-note="...">` を並べます（`data-layout` / `data-density` / `data-compose` や `layouts.css` の各クラスはすべて任意利用です。共通部品に無理に当てはめず、スライド内容に最適な構図・図解・枠なしタイポグラフィを自由に組んでください）。
    - 段階表示したい要素には `data-step="1"`, `data-step="2"` を付与します（既定で初期表示はステップ1が表示済み。全要素を初期非表示にしたい場合のみスライドへ `data-step-start="0"` を指定）。
    - 情報密度に応じてスライドへ `data-density="spacious"`（少量情報・投影文字拡大）/ `standard`（既定）/ `compact`（高密度スライド向け）を指定できます。
@@ -113,6 +123,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/slides -p "test_
 - 生成 HTML には外部通信を遮断する CSP メタタグ（`default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; ...`）を埋め込みます。
 - `build.py` は原稿内の外部アセット参照、インラインイベント属性（`onclick=` 等）、`javascript:` URL、実行可能な `<script>`、および `role="img"` + `<title>` のない `<svg>`（装飾用 `aria-hidden="true"` を除く）をエラーとして拒否します。
 - PR 提出時は以下を順守してください。
-  1. 原稿（`*.src.html`）と生成物（`*_view.html`）を同一 PR に含める（生成物の直接編集は禁止）。
+  1. 原稿（`*.src.html`）と生成物（`*_view.html`、編集版がある場合は `*.html` も含む）を同一 PR に含める（生成物の直接編集は禁止）。
   2. 公開済み教材の一括再生成は行わず、対象教材のみをビルド・`--check` する。
   3. 公開前に [`tools/README.md`](../README.md) に従い `python3 tools/check_publication.py --base origin/main` を実行する。
