@@ -22,7 +22,7 @@
 
   /* 構造破壊を防ぐため、子要素を持たない純粋テキスト葉ノードのみ編集対象にする */
   const all = Array.from(stage.querySelectorAll(EDIT_SELECTOR)).filter((el) => {
-    if (el.closest("svg, .m-pdf-stage, [aria-hidden='true'], button")) return false;
+    if (el.closest("svg, .m-pdf-stage, .print-rights-sheet, [aria-hidden='true'], button")) return false;
     if (el.childElementCount > 0) return false;
     return el.textContent.trim().length > 0;
   });
@@ -104,11 +104,13 @@
   const changed = () => JSON.stringify(mode === "before" && after ? after : all.map(read)) !== latest;
 
   function updateCredit(doc) {
-    const mod = isModified();
-    const targetChange = doc.querySelector("#sources-dialog [data-change]");
-    if (targetChange) {
-      targetChange.textContent = mod ? "利用者による改変あり（元の出典・権利表記は保持）" : previousChange;
-    }
+    const mod = (mode === "before" && after)
+      ? after.some((vals, i) => !same(vals, originals[i]))
+      : isModified();
+    const changeText = mod ? "利用者による改変あり（元の出典・権利表記は保持）" : previousChange;
+    doc.querySelectorAll("#sources-dialog [data-change], .print-rights-sheet [data-change]").forEach((el) => {
+      el.textContent = changeText;
+    });
     const titleEl = doc.querySelector("title");
     if (titleEl) {
       titleEl.textContent = mod

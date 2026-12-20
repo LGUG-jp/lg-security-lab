@@ -1,44 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="自治体のためのAI脆弱性診断 実践研修スライド 表紙">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="自治体のためのAI脆弱性診断 実践研修スライド 表紙（公開版 v1.1）">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b182a"/>
-      <stop offset="55%" stop-color="#112842"/>
-      <stop offset="100%" stop-color="#0d3448"/>
+      <stop offset="0%" stop-color="#13263e"/>
+      <stop offset="56%" stop-color="#183d5e"/>
+      <stop offset="100%" stop-color="#0f5c5c"/>
     </linearGradient>
-    <radialGradient id="glow" cx="76%" cy="48%" r="42%">
-      <stop offset="0%" stop-color="#0f766e" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#0f1d30" stop-opacity="0"/>
+    <radialGradient id="glow" cx="78%" cy="45%" r="42%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.3"/>
+      <stop offset="65%" stop-color="#0f766e" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#13263e" stop-opacity="0"/>
     </radialGradient>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#72def3" stroke-opacity="0.05" stroke-width="1"/>
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#5eead4" stroke-opacity="0.06" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="640" height="360" fill="url(#bg)"/>
   <rect width="640" height="360" fill="url(#glow)"/>
   <rect width="640" height="360" fill="url(#grid)"/>
-  <g transform="translate(476, 178)">
-    <circle r="108" fill="none" stroke="#5ce1e6" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 4"/>
-    <circle r="80" fill="none" stroke="#5ce1e6" stroke-opacity="0.26" stroke-width="1.4"/>
-    <circle r="54" fill="none" stroke="#5ce1e6" stroke-opacity="0.18" stroke-width="1.2"/>
-    <path d="M 0 -46 L 38 -31 V 4 C 38 28 22 44 0 54 C -22 44 -38 28 -38 4 V -31 Z" fill="#0f766e" fill-opacity="0.28" stroke="#5ce1e6" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M -14 2 L -3 13 L 17 -10" fill="none" stroke="#5ce1e6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- AI脆弱性診断固有モチーフ：盾＋診断スキャン（虫眼鏡・照準） -->
+  <g transform="translate(504, 154) scale(0.42)" fill="none" stroke="#5eead4">
+    <circle r="222" stroke-opacity="0.18" stroke-width="2.2" stroke-dasharray="9 9"/>
+    <circle r="170" stroke-opacity="0.28" stroke-width="2.2"/>
+    <circle r="120" stroke-opacity="0.4" stroke-width="2.2"/>
+    <circle cx="0" cy="-222" r="6" fill="#5eead4" fill-opacity="0.75" stroke="none"/>
+    <circle cx="192" cy="111" r="6" fill="#5eead4" fill-opacity="0.75" stroke="none"/>
+    <circle cx="-192" cy="111" r="6" fill="#5eead4" fill-opacity="0.75" stroke="none"/>
+    <path d="M0 -98 L82 -62 V14 C82 70 46 112 0 132 C-46 112 -82 70 -82 14 V-62 Z"
+          fill="#0f766e" fill-opacity="0.36" stroke="#5eead4" stroke-opacity="0.94" stroke-width="4.4"/>
+    <circle cx="-6" cy="4" r="30" fill="#5eead4" fill-opacity="0.14" stroke="#ffffff" stroke-width="4.8"/>
+    <line x1="16" y1="26" x2="40" y2="50" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="-6" y1="-12" x2="-6" y2="20" stroke="#7ee2d8" stroke-width="2.8"/>
+    <line x1="-22" y1="4" x2="10" y2="4" stroke="#7ee2d8" stroke-width="2.8"/>
+    <circle cx="-6" cy="4" r="6.5" fill="#7ee2d8" stroke="none"/>
   </g>
+
   <g font-family="BIZ UDPGothic, Noto Sans CJK JP, Yu Gothic UI, Meiryo, sans-serif">
-    <text x="36" y="72" fill="#8fa8c2" font-size="11.5" font-weight="700" letter-spacing="1.2">LG-SECURITY-LAB 実践研修教材</text>
-    <rect x="36" y="82" width="44" height="3" rx="1.5" fill="#5ce1e6"/>
-    <text x="36" y="128" fill="#ffffff" font-size="33" font-weight="800">自治体のための</text>
-    <text x="36" y="170" fill="#5ce1e6" font-size="33" font-weight="800">AI脆弱性診断</text>
-    <text x="36" y="206" fill="#cbd8e6" font-size="13.5">学ぶ・判断する・実践する</text>
-    <text x="36" y="226" fill="#cbd8e6" font-size="13.5">自治体支援アドバイザー向け標準スライド</text>
-    <g font-size="11" fill="#d8e6f3">
-      <rect x="36" y="252" width="112" height="23" rx="11.5" fill="#ffffff" fill-opacity="0.07" stroke="#72def3" stroke-opacity="0.32"/>
-      <text x="92" y="267" text-anchor="middle">2026年12月17日基準</text>
-      <rect x="155" y="252" width="76" height="23" rx="11.5" fill="#ffffff" fill-opacity="0.07" stroke="#72def3" stroke-opacity="0.32"/>
-      <text x="193" y="267" text-anchor="middle">公開版 v1.0</text>
-      <rect x="238" y="252" width="116" height="23" rx="11.5" fill="#ffffff" fill-opacity="0.07" stroke="#72def3" stroke-opacity="0.32"/>
-      <text x="296" y="267" text-anchor="middle">CC BY 4.0 / MIT</text>
-      <rect x="36" y="283" width="180" height="23" rx="11.5" fill="#ffffff" fill-opacity="0.07" stroke="#72def3" stroke-opacity="0.32"/>
-      <text x="126" y="298" text-anchor="middle">全25枚（本編23枚＋用語解説2枚）</text>
+    <rect x="34" y="42" width="318" height="24" rx="12" fill="#ffffff" fill-opacity="0.09" stroke="#5eead4" stroke-opacity="0.4"/>
+    <text x="193" y="58" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="700">LG-SECURITY-LAB 実践研修教材（公開版 v1.1・全25枚）</text>
+
+    <text x="34" y="122" fill="#ffffff" font-size="33" font-weight="800">自治体のための</text>
+    <text x="34" y="166" fill="#5eead4" font-size="33" font-weight="800">AI脆弱性診断</text>
+
+    <text x="34" y="206" fill="#ccfbf1" font-size="13">学ぶ・判断する・実践する</text>
+    <text x="34" y="228" fill="#ccfbf1" font-size="13">自治体支援アドバイザー向け標準スライド（ガイド01〜08連携）</text>
+
+    <!-- 統一フッターメタ帯 -->
+    <line x1="34" y1="286" x2="606" y2="286" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/>
+    <g font-size="10.5" fill="#ccfbf1">
+      <text x="34" y="310"><tspan fill="#5eead4" font-weight="700">基準日 </tspan>2026年12月19日</text>
+      <text x="194" y="310"><tspan fill="#5eead4" font-weight="700">教材版 </tspan>公開版 v1.1</text>
+      <text x="334" y="310"><tspan fill="#5eead4" font-weight="700">構成 </tspan>全25枚（本編22枚＋出典・用語集3枚）</text>
     </g>
+    <text x="34" y="334" fill="#99f6e4" font-size="10">LG-Security-Lab ／ 本文 CC BY 4.0・コード MIT ／ 共通基盤 v1.2.0</text>
   </g>
 </svg>

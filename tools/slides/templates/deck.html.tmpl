@@ -53,6 +53,32 @@ ${theme_selector_html}
   <main class="deck-viewport" id="main-content">
     <div class="stage" id="stage">
 ${slides_html}
+      <section class="print-rights-sheet" aria-label="出典・ライセンス・版情報">
+        <header class="prs-head">
+          <div class="prs-kicker">出典・ライセンス・権利表示（印刷・配布用付録）</div>
+          <h2 class="prs-title">${title}</h2>
+        </header>
+        <div class="prs-body">
+          <div class="prs-meta">
+            <div><strong>配布元</strong><span>${brand}</span></div>
+            <div><strong>教材版</strong><span>${material_version}</span></div>
+            <div><strong>基準日</strong><span>${reference_date}</span></div>
+            <div><strong>スライド基盤</strong><span>v${foundation_version}</span></div>
+          </div>
+          <div class="prs-license">
+            <p><strong>ライセンス：</strong>本文・オリジナル図解 ${license_content} ／ HTML・CSS・JS 実装 ${license_code}</p>
+            <p>改変・再配布時は、配布元・初版制作クレジット・版情報・ライセンス表記および変更履歴を保持してください。</p>
+          </div>
+          <div class="prs-sources">
+            <h3>出典・配布情報</h3>
+${sources_html}${editor_credit_html}
+          </div>
+        </div>
+        <footer class="prs-foot">
+          <span>※ 本ページは印刷・PDF配布時の権利表示・出典案内ページです（画面投影時は非表示）。</span>
+          <span>出典・権利</span>
+        </footer>
+      </section>
     </div>
   </main>
 
