@@ -315,7 +315,7 @@
     {
       "id": "training-ai-vuln-2026",
       "title": "自治体のためのAI脆弱性診断 実践研修スライド",
-      "short_note": "全25枚（本編23枚＋用語解説2枚）・HTML閲覧版",
+      "short_note": "全25枚（本編23枚＋用語解説2枚）・編集可能版あり",
       "summary": "自治体支援アドバイザー・情報システム担当・管理職向けに、AI脆弱性診断の仕組み、優先順位付け、契約・TCO、A市ケーススタディ演習、専門用語解説までをまとめたオフライン動作の標準教材。",
       "purpose": "learn",
       "management_category": "training",
@@ -339,7 +339,7 @@
         "caption": "AI SECURITY",
         "image": "assets/thumbnails/training-ai-vuln-2026.svg"
       },
-      "format_label": "HTMLスライド（オフライン対応）",
+      "format_label": "HTMLスライド（閲覧版・編集可能版・オフライン対応）",
       "shortcuts": "← → / Space ステップ・移動 ／ Home・End 先頭・末尾 ／ 縦スクロール表示切替・目次・ノート・全画面・印刷（上部ボタン）",
       "meta": {
         "slides": 25,
@@ -347,13 +347,20 @@
         "offline": true
       },
       "formats": [
-        "html-view"
+        "html-view",
+        "html-edit"
       ],
       "primary_action": {
         "label": "スライドを開く",
         "href": "training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html"
       },
       "secondary_actions": [
+        {
+          "label": "編集可能版HTMLをダウンロード",
+          "sub": "団体名・事例を庁内向けに調整",
+          "href": "training/topics/ai-vulnerability/2026/ai-vulnerability-training.html",
+          "download": "ai-vulnerability-training.html"
+        },
         {
           "label": "閲覧用HTMLをダウンロード",
           "sub": "オフライン投影・配布用",

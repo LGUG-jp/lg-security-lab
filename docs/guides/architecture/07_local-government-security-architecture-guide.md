@@ -111,44 +111,9 @@
 
 ## 3.2 架空自治体における概念図（モデル比較と通信境界）
 
-以下は、実在自治体の構成によらない**架空の標準構成**として、4モデルの配置と通信経路の違いを示した概念図です（Markdown上で管理でき、GitHubやHTML変換時に描画されます。オフライン・印刷時は直上の3.1比較表と併せて参照できます）。
+以下は、実在自治体の構成によらない**架空の標準構成**として、三層と外部通信先の通信境界およびモデル別の経路（特定通信・無害化通信3方式・ローカルブレイクアウト）を示した概念図です。
 
-```mermaid
-flowchart TB
-    subgraph MN["1. マイナンバー利用事務系（全モデル共通で分離）"]
-        MN_PC["専用端末（多要素認証・持出不可）"]
-        MN_SYS["基幹業務・住基・税・福祉（オンプレ or ガバメントクラウド閉域接続）"]
-        MN_PC --> MN_SYS
-    end
-
-    subgraph LG["2. LGWAN接続系"]
-        LG_PC["LGWAN系端末（α / α' の主業務端末）"]
-        LG_SYS["庁内業務システム（α / α' / β）"]
-        LG_ASP["LGWAN-ASP・第五次LGWAN（LGCS経由でガバメントクラウド接続可）"]
-        LG_PC --> LG_SYS
-        LG_PC --> LG_ASP
-    end
-
-    subgraph INET["3. インターネット接続系"]
-        IN_PC["ネット系端末（β / β' の主業務端末：EDR必須）"]
-        IN_SYS["業務システム・SaaS連携（β' で配置）"]
-        IN_WEB["自治体公式Web・公開システム"]
-        SEC_CLD["自治体情報セキュリティクラウド（FW / IPS / WAF / メール対策 / SOC監視）"]
-        IN_PC --> SEC_CLD
-        IN_SYS --> SEC_CLD
-        IN_WEB --> SEC_CLD
-    end
-
-    EXT_SPEC["特定通信先（住基ネット / eLTAX / マイナポータル等）"]
-    EXT_SAAS["許可済クラウドサービス（Web会議・特定SaaS）"]
-    EXT_NET["一般インターネット"]
-
-    MN_SYS <-->|"特定通信（MAC/IP＋ポート限定）"| EXT_SPEC
-    LG_PC -.->|"α：無害化通信3方式（メール無害化 / 画面転送 / ファイル無害化）"| INET
-    LG_PC -.->|"α'：ローカルブレイクアウト（接続先・テナント制限必須）"| EXT_SAAS
-    SEC_CLD <--> EXT_NET
-    SEC_CLD <--> EXT_SAAS
-```
+![架空自治体における三層と外部通信先の通信境界概念図](./diagrams/07-network-boundary-flow.svg)
 
 ---
 
