@@ -2,7 +2,7 @@
 
 - **ステータス**: v1.0（Issue #56 / #64・#65・#66 実教材25枚パイロット検証済み）
 - **正本パス**: `tools/slides/DESIGN.md`
-- **公開適用リファレンス（25枚）**: `docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html`（Phase 1-A ショーケース・Phase 1-C パイロットは公開版 v1.1 昇格に伴い削除整理済み）
+- **公開適用リファレンス（25枚）**: `docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html`（Phase 1-A ショーケース・Phase 1-C パイロットは公開版 v1.1 昇格に伴い削除整理済み）
 - **適用対象**: 新規教材（#39 新人職員向け、#40 新人情シス向け）および次版改訂で段階移行する既存教材（#67）。公開済みの現行教材は本ガイド作成時点で変更しない。
 
 ---

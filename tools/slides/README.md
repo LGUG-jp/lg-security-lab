@@ -37,14 +37,14 @@ tools/slides/
 
 ```sh
 python3 tools/slides/build.py tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
-python3 tools/slides/build.py docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html
+python3 tools/slides/build.py docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html
 ```
 
 ### 2. 原稿と生成物の一致を検証する（`--check`）
 
 ```sh
 python3 tools/slides/build.py --check tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
-python3 tools/slides/build.py --check docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html
+python3 tools/slides/build.py --check docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html
 ```
 
 - 決定的に生成されるため、同一の原稿・基盤から生成した出力はバイト単位で完全一致します。
@@ -53,7 +53,7 @@ python3 tools/slides/build.py --check docs/training/topics/ai-vulnerability/2026
 ### 3. 保存時に自動再ビルドする（`--watch`・制作時の手間軽減）
 
 ```sh
-python3 tools/slides/build.py --watch docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html
+python3 tools/slides/build.py --watch docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html
 ```
 
 - 原稿（`*.src.html`）および共通CSS/JS/テンプレートの変更を検知して自動再ビルドします（外部パッケージ不要、`Ctrl+C` で終了）。

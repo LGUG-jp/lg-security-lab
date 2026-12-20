@@ -36,7 +36,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 - **自治体のためのAI脆弱性診断 実践研修スライド（公開版 v1.1・全25枚：本編23枚＋用語解説付録2枚）**
   自治体支援アドバイザー・情報システム担当・管理職向けに、AI脆弱性診断の仕組み、優先順位付け、契約・TCO、A市ケーススタディ演習、専門用語解説までをまとめた標準教材です（完全オフライン動作・編集機能なし）。
-  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html)
+  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html)
   - [利用手順](docs/training/topics/ai-vulnerability/2026/README_JA.txt) ／ [出典・確認状況](docs/training/topics/ai-vulnerability/2026/SOURCES.md) ／ [変更履歴](docs/training/topics/ai-vulnerability/2026/CHANGELOG.md)
 
 #### 実務ガイド・解説（Markdown原本）
