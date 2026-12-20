@@ -587,4 +587,14 @@
     color: #ffffff;
     border-color: rgba(255, 255, 255, 0.35);
   }
+
+  /* High-contrast header/footer on dark divider & closing slides */
+  .slide.layout-divider .slide-kicker { color: var(--theme-accent-bright); }
+  .slide.layout-divider .slide-title { color: #ffffff; }
+  .slide.layout-divider .slide-lead { color: rgba(255, 255, 255, 0.86); }
+  .slide.layout-divider .slide-foot {
+    color: rgba(255, 255, 255, 0.78);
+    border-block-start-color: rgba(255, 255, 255, 0.22);
+  }
+  .slide.layout-divider .slide-num { color: var(--theme-accent-bright); }
 }

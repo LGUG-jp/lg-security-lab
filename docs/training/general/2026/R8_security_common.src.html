@@ -1,0 +1,1479 @@
+<!--
+  LG-Security-Lab 共通スライド基盤 v1.2.0 正本原稿
+  教材: 令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2・全21枚）
+  生成:
+    python3 tools/slides/build.py docs/training/general/2026/R8_security_common.src.html -o docs/training/general/2026/R8_security_common_view.html
+    python3 tools/slides/build.py --editable docs/training/general/2026/R8_security_common.src.html -o docs/training/general/2026/R8_security_common.html
+-->
+<script id="deck-meta" type="application/json">
+{
+  "title": "令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2・全21枚）",
+  "brand": "LG-Security-Lab",
+  "pill": "全職員向け研修（全国自治体共通版 v1.2）",
+  "theme": "general",
+  "allow_theme_switch": false,
+  "material_version": "v1.2",
+  "reference_date": "2026年12月20日",
+  "license_content": "CC BY 4.0（LG-Security-Lab）",
+  "license_code": "MIT License"
+}
+</script>
+
+<template id="deck-sources">
+  <p>本教材は <code>docs/training/general/2026/R8_security_common_view.html</code>（全国自治体共通版 v1.2・全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.2.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
+  <p>主な公開出典：東京商工リサーチ「上場企業『個人情報漏えい』、過去最悪を更新」（2026年1〜10月速報値）、IPA「AIセキュリティ短信」2026年12月号、The PHP Foundation・IPA「PHP2shell」・JPCERT-AT-2026-0033・Check Point社・W3Techs（2026年12月）、地方自治法第244条の5第2項・第244条の6、地方自治法施行規則第16条の3（令和8年総務省令第80号）、総務省通知（令和8年11月6日付け総行サ第94号）、IPA「中小企業の情報セキュリティ対策ガイドライン 第4.0版」、JPRS「ドメイン名の廃止に関する注意」（詳細は同ディレクトリの SOURCES.md 参照）。</p>
+</template>
+
+<style id="deck-style">
+  /* ===== 令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2） ===== */
+
+  /* プロジェクター投影・幅広い職員層向けの視認性強化 */
+  .slide-kicker { font-size: 16px; }
+  .slide-title { font-size: 37px; line-height: 1.24; }
+  .slide-lead { font-size: 20.5px; line-height: 1.44; }
+  .callout { font-size: 18.5px; padding: 13px 18px; line-height: 1.45; }
+  .slide-foot { font-size: 14.5px; }
+
+  .hero-line { display: block; }
+  .hero-accent { color: var(--theme-accent-bright); }
+  #g01 .hero-sub { max-inline-size: none; font-size: 25px; }
+
+  .g-body {
+    display: grid;
+    gap: 18px;
+    align-content: center;
+  }
+
+  /* 図解SVGコンテナ */
+  .g-svg-box {
+    width: 100%;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    padding: 14px 18px;
+    display: grid;
+    place-items: center;
+  }
+  .g-svg-box svg { width: 100%; height: auto; display: block; }
+
+  /* 2分割グリッド */
+  .g-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .g-split.is-wide-left { grid-template-columns: 1.12fr 0.88fr; }
+  .g-split.is-wide-right { grid-template-columns: 0.88fr 1.12fr; }
+
+  /* 3列カード・フロー */
+  .g-cards-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .g-card {
+    padding: 22px 24px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 4px solid var(--theme-primary);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .g-card.is-accent { border-block-start-color: var(--theme-accent); background: var(--theme-soft); }
+  .g-card.is-danger { border-block-start-color: var(--sem-danger); background: var(--sem-danger-bg); }
+  .g-card.is-ok { border-block-start-color: var(--sem-ok); background: var(--sem-ok-bg); }
+  .g-card.is-warn { border-block-start-color: var(--sem-warn); background: var(--sem-warn-bg); }
+  .g-card-num {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--theme-primary), var(--theme-accent));
+    color: #ffffff;
+    font-size: 16.5px;
+    font-weight: 900;
+  }
+  .g-card-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .g-card.is-danger .g-card-tag { background: #ffffff; color: var(--sem-danger); }
+  .g-card.is-ok .g-card-tag { background: #ffffff; color: var(--sem-ok); }
+  .g-card h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.32;
+  }
+  .g-card p {
+    font-size: 19px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+  .g-card-sub {
+    margin-block-start: auto;
+    padding-block-start: 10px;
+    border-block-start: 1px dashed var(--border-strong);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--theme-primary);
+    line-height: 1.45;
+  }
+
+  /* 枠なし番号リスト */
+  .g-stack {
+    display: grid;
+    gap: 0;
+  }
+  .g-stack-item {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 14px;
+    padding: 13px 0;
+    border-block-end: 1px solid var(--border-subtle);
+    align-items: start;
+  }
+  .g-stack-item:first-child { padding-block-start: 0; }
+  .g-stack-item:last-child { border-block-end: none; padding-block-end: 0; }
+  .g-stack-num {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    font-size: 16px;
+    font-weight: 900;
+  }
+  .g-stack-item h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.34;
+    margin-block-end: 3px;
+  }
+  .g-stack-item p {
+    font-size: 19px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+
+  /* 箇条書き（NG/OK対比・説明パネル） */
+  .g-panel {
+    padding: 24px 26px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1.5px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .g-panel.is-dark {
+    background: linear-gradient(145deg, var(--theme-dark), #143661);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 12px 28px rgba(11, 30, 58, 0.22);
+  }
+  .g-panel.is-dark h3 { color: #ffffff; }
+  .g-panel.is-dark p { color: #e2ecf8; }
+  .g-panel.is-danger {
+    background: var(--sem-danger-bg);
+    border-color: var(--sem-danger-bd);
+    border-inline-start: 6px solid var(--sem-danger);
+  }
+  .g-panel.is-ok {
+    background: var(--sem-ok-bg);
+    border-color: var(--sem-ok-bd);
+    border-inline-start: 6px solid var(--sem-ok);
+  }
+  .g-panel.is-primary {
+    background: var(--theme-soft);
+    border-color: #b7d7f6;
+    border-inline-start: 6px solid var(--theme-primary);
+  }
+  .g-panel h3 {
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--ink-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .g-panel.is-danger h3 { color: var(--sem-danger); }
+  .g-panel.is-ok h3 { color: var(--sem-ok); }
+  .g-panel.is-primary h3 { color: var(--theme-primary); }
+  .g-list {
+    display: grid;
+    gap: 12px;
+  }
+  .g-list li {
+    position: relative;
+    padding-inline-start: 24px;
+    font-size: 20px;
+    line-height: 1.48;
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+  .g-list li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 11px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--theme-primary);
+  }
+  .g-panel.is-danger .g-list li::before { background: var(--sem-danger); }
+  .g-panel.is-ok .g-list li::before { background: var(--sem-ok); }
+  .g-panel.is-dark .g-list li { color: #f1f5f9; }
+  .g-panel.is-dark .g-list li::before { background: var(--theme-accent-bright); }
+
+  /* P02 KPIハイライト */
+  .g-kpi-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-block: 4px;
+  }
+  .g-kpi-before {
+    font-size: 22px;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+  .g-kpi-arrow {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--theme-accent-bright);
+  }
+  .g-kpi-num {
+    font-size: 56px;
+    font-weight: 900;
+    color: #fde047;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .g-kpi-unit {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  /* P04 インタラクティブQ&A帯 */
+  .g-qa-bar {
+    padding: 16px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1.5px solid var(--border-strong);
+  }
+  .g-qa-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .g-qa-q {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+  .g-qa-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  /* P05 Before/After */
+  .g-ba-grid {
+    display: grid;
+    grid-template-columns: 1fr 56px 1.15fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .g-ba-arrow {
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--theme-primary);
+  }
+
+  /* P06 8項目 4x2 グリッド */
+  .g-grid-8 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .g-item-8 {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1.5px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .g-item-8.is-focus-card {
+    background: var(--theme-soft);
+    border-color: var(--theme-primary);
+    border-width: 2px;
+    box-shadow: 0 6px 18px rgba(21, 87, 160, 0.14);
+  }
+  .g-item-8-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .g-item-8-num {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 900;
+    flex: none;
+  }
+  .g-item-8 h3 { font-size: 19px; font-weight: 800; color: var(--ink-primary); line-height: 1.28; }
+  .g-item-8 p { font-size: 17px; color: var(--ink-secondary); line-height: 1.42; }
+
+  /* P07 & P21 ダーク高インパクトカード */
+  .g-dark-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-block-start: 10px;
+  }
+  .g-dark-card {
+    padding: 28px 26px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.11);
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    border-block-start: 5px solid var(--theme-accent-bright);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .g-dark-num {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(125, 211, 252, 0.2);
+    border: 1.5px solid var(--theme-accent-bright);
+    color: var(--theme-accent-bright);
+    font-size: 24px;
+    font-weight: 900;
+  }
+  .g-dark-card h3 { font-size: 25px; font-weight: 900; color: #ffffff; line-height: 1.32; }
+  .g-dark-card p { font-size: 19.5px; color: #e2ecf8; line-height: 1.52; font-weight: 600; }
+
+  /* P15 MFA 数式帯 */
+  .g-eq-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1.1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 22px;
+    border-radius: var(--radius-md);
+    background: var(--theme-soft);
+    border: 1.5px solid #b7d7f6;
+  }
+  .g-eq-box {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    text-align: center;
+  }
+  .g-eq-box.is-result {
+    background: var(--theme-dark);
+    color: #ffffff;
+    border-color: var(--theme-dark);
+  }
+  .g-eq-box strong { display: block; font-size: 21px; font-weight: 900; }
+  .g-eq-box span { display: block; font-size: 15px; color: var(--ink-muted); margin-block-start: 2px; }
+  .g-eq-box.is-result span { color: var(--theme-accent-bright); }
+  .g-eq-op { font-size: 30px; font-weight: 900; color: var(--theme-primary); text-align: center; }
+
+  /* P17 PDF黒塗り漏れ インタラクティブ実演 */
+  .g-pdf-demo {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1.5px solid var(--border-strong);
+  }
+  .g-paper {
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    border: 1.5px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+  }
+  .g-paper-head {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--theme-primary);
+    margin-block-end: 10px;
+    padding-block-end: 6px;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+  .g-paper-row {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .g-redact-bar {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 4px;
+    background: #111827;
+    color: #111827;
+    user-select: text;
+  }
+  .g-paste-wait {
+    padding: 16px 12px;
+    text-align: center;
+    font-size: 18px;
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+  .g-paste-leak {
+    display: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--sem-danger-bg);
+    border: 2px solid var(--sem-danger);
+    color: var(--sem-danger);
+  }
+  .g-pdf-demo.show .g-paste-wait { display: none; }
+  .g-pdf-demo.show .g-paste-leak { display: block; }
+  .g-pdf-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .g-pdf-arrow { font-size: 28px; font-weight: 900; color: var(--theme-primary); }
+
+  /* P18 STEP横フロー */
+  .g-flow-3 {
+    display: grid;
+    grid-template-columns: 1fr 34px 1fr 34px 1fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .g-flow-arrow {
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--sem-danger);
+  }
+
+  /* P20 自己点検 3x2 */
+  .g-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* P21 まとめ（2カラムダーク） */
+  .g-close-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .g-close-panel {
+    padding: 24px 26px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .g-close-panel h3 {
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--theme-accent-bright);
+  }
+  .g-close-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 19.5px;
+    font-weight: 700;
+  }
+  .g-close-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fde047;
+    flex: none;
+  }
+  .g-close-3 {
+    display: grid;
+    gap: 10px;
+  }
+  .g-close-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border-inline-start: 4px solid var(--theme-accent-bright);
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 800;
+  }
+  .g-close-step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--theme-accent-bright);
+    color: var(--theme-dark);
+    font-size: 17px;
+    font-weight: 900;
+    flex: none;
+  }
+  .g-close-banner {
+    margin-block-start: 14px;
+    padding: 16px 22px;
+    border-radius: var(--radius-md);
+    background: rgba(125, 211, 252, 0.18);
+    border: 1.5px solid var(--theme-accent-bright);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  /* 印刷時：PDF黒塗り実演も「貼り付けた結果」を開示して配布資料で意味が伝わるようにする */
+  @media print {
+    .g-pdf-demo .g-paste-wait { display: none !important; }
+    .g-pdf-demo .g-paste-leak { display: block !important; }
+  }
+
+  /* スマホ・縦スクロール閲覧時のレスポンシブ最適化（PC投影・A4印刷には影響しない） */
+  @media screen and (max-width: 960px) {
+    [data-view="study"] .g-split,
+    [data-view="study"] .g-split.is-wide-left,
+    [data-view="study"] .g-split.is-wide-right,
+    [data-view="study"] .g-cards-3,
+    [data-view="study"] .g-ba-grid,
+    [data-view="study"] .g-grid-8,
+    [data-view="study"] .g-grid-6,
+    [data-view="study"] .g-dark-cards,
+    [data-view="study"] .g-eq-bar,
+    [data-view="study"] .g-pdf-demo,
+    [data-view="study"] .g-flow-3,
+    [data-view="study"] .g-close-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    [data-view="study"] .g-ba-arrow,
+    [data-view="study"] .g-flow-arrow,
+    [data-view="study"] .g-pdf-arrow {
+      transform: rotate(90deg);
+      padding-block: 2px;
+    }
+    [data-view="study"] .slide-kicker { font-size: 13.5px; }
+    [data-view="study"] .slide-title { font-size: clamp(1.3rem, 1.1rem + 1.2vw, 1.8rem); }
+    [data-view="study"] .slide-lead { font-size: 15.5px; }
+    [data-view="study"] .callout { font-size: 15px; padding: 12px 14px; }
+    [data-view="study"] .slide-foot { font-size: 13px; }
+    [data-view="study"] #g01 .hero-sub { font-size: 16px; }
+    [data-view="study"] .g-card,
+    [data-view="study"] .g-panel,
+    [data-view="study"] .g-dark-card,
+    [data-view="study"] .g-close-panel { padding: 16px 18px; }
+    [data-view="study"] .g-card h3,
+    [data-view="study"] .g-panel h3,
+    [data-view="study"] .g-stack-item h3,
+    [data-view="study"] .g-dark-card h3,
+    [data-view="study"] .g-close-panel h3 { font-size: 18.5px; }
+    [data-view="study"] .g-card p,
+    [data-view="study"] .g-stack-item p,
+    [data-view="study"] .g-list li,
+    [data-view="study"] .g-item-8 p,
+    [data-view="study"] .g-dark-card p,
+    [data-view="study"] .g-close-item,
+    [data-view="study"] .g-close-step,
+    [data-view="study"] .g-close-banner,
+    [data-view="study"] .g-qa-q,
+    [data-view="study"] .g-paper-row { font-size: 15.5px; line-height: 1.5; }
+    [data-view="study"] .g-kpi-num { font-size: 38px; }
+    [data-view="study"] .g-kpi-before,
+    [data-view="study"] .g-kpi-unit { font-size: 16px; }
+  }
+</style>
+
+<!-- SLIDE 01: 表紙 -->
+<section class="slide layout-hero is-active" id="g01" data-title="表紙：一人ひとりの行動で、住民の情報を守る" data-layout="Hero" data-note="令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版）です。全職員（会計年度任用職員を含む）を対象に、普段のパソコン・システム・データ・IDの扱いと事故時の初動報告を確認します。個人受講で25〜35分、実演や自己点検を含めて約45分を目安に進行してください。">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-eyebrow">令和8年度 情報セキュリティ研修</span>
+      <h1 class="hero-title">
+        <span class="hero-line">一人ひとりの行動で、</span>
+        <span class="hero-line"><span class="hero-accent">住民の情報</span>を守る</span>
+      </h1>
+      <p class="hero-sub">
+        <span class="hero-line">普段のパソコン・システム・データ・ID の扱いを見直し、</span>
+        <span class="hero-line">「うっかり」「知らなかった」による事故を防ぎます。</span>
+      </p>
+      <div class="hero-meta">
+        <span>全職員対象（会計年度任用職員を含む）</span>
+        <span>全国自治体共通版 v1.2</span>
+        <span>個人受講 25〜35分／実演・自己点検込み 約45分</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 340 340" width="340" height="340" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-hero-shield" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#1557a0" stop-opacity="0.16"/>
+          </linearGradient>
+        </defs>
+        <circle cx="170" cy="170" r="146" fill="none" stroke="rgba(125,211,252,0.18)" stroke-width="2" stroke-dasharray="8 8"/>
+        <circle cx="170" cy="170" r="112" fill="none" stroke="rgba(125,211,252,0.28)" stroke-width="2"/>
+        <path d="M170 52 L262 92 V168 C262 228 222 272 170 292 C118 272 78 228 78 168 V92 Z" fill="url(#g-hero-shield)" stroke="#7dd3fc" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M136 168 L160 192 L208 142" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 02: イントロ 01 -->
+<section class="slide" id="g02" data-compose="fill" data-title="01｜事故は「すぐそば」で起きている" data-layout="Split" data-note="上場企業とその子会社が公表した個人情報漏えい事故は、2026年1〜9月の月10件台から10月速報値で109件へ急増しました（不正アクセス以外の原因も含む総数）。セキュリティは担当部署だけでなく、職員一人ひとりの日々の行動で守るものです。">
+  <header class="slide-head">
+    <div class="slide-kicker">01｜イントロ ／ 最近の状況</div>
+    <h2 class="slide-title">事故は「すぐそば」で起きている</h2>
+    <p class="slide-lead">大規模な情報漏えいや脆弱性への緊急対応が相次ぎ、日常の扱いが問われている</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-split is-wide-left">
+      <div class="g-panel is-dark" data-motion="rise">
+        <h3>個人情報の漏えい事故が急増</h3>
+        <p>上場企業とその子会社が公表した情報漏えい事故（不正アクセス以外の原因も含む総数）</p>
+        <div class="g-kpi-row">
+          <span class="g-kpi-before">2026年1〜9月 月10件台</span>
+          <span class="g-kpi-arrow">→</span>
+          <span class="g-kpi-num">109</span>
+          <span class="g-kpi-unit">件（10月速報値）</span>
+        </div>
+        <svg viewBox="0 0 460 110" width="460" height="110" role="img" aria-labelledby="g02-chart-title">
+          <title id="g02-chart-title">2026年1〜9月の月10件台から10月速報値109件への急増を示す棒グラフ</title>
+          <rect x="20" y="76" width="38" height="22" rx="4" fill="rgba(125,211,252,0.45)"/>
+          <rect x="74" y="74" width="38" height="24" rx="4" fill="rgba(125,211,252,0.45)"/>
+          <rect x="128" y="78" width="38" height="20" rx="4" fill="rgba(125,211,252,0.45)"/>
+          <rect x="182" y="72" width="38" height="26" rx="4" fill="rgba(125,211,252,0.45)"/>
+          <rect x="236" y="75" width="38" height="23" rx="4" fill="rgba(125,211,252,0.45)"/>
+          <rect x="290" y="73" width="38" height="25" rx="4" fill="rgba(125,211,252,0.45)"/>
+          <rect x="358" y="14" width="66" height="84" rx="6" fill="#fde047"/>
+          <text x="174" y="58" text-anchor="middle" fill="#cbd5e1" font-size="14" font-weight="700">1〜9月：月10件台</text>
+          <text x="391" y="48" text-anchor="middle" fill="#0b1e3a" font-size="18" font-weight="900">109件</text>
+          <text x="391" y="68" text-anchor="middle" fill="#0b1e3a" font-size="12" font-weight="800">10月速報</text>
+        </svg>
+        <ul class="g-list">
+          <li>大手事業者でも大規模な漏えいが相次ぐ</li>
+          <li>PHPの脆弱性への緊急対応も話題に</li>
+        </ul>
+      </div>
+      <div class="g-panel is-primary">
+        <h3>私たち職員にできること</h3>
+        <div class="g-stack">
+          <div class="g-stack-item" data-step="1">
+            <span class="g-stack-num">01</span>
+            <div>
+              <h3>決められたツールだけを使う</h3>
+              <p>所属自治体が認めたシステム・サービスだけを使い、無断利用を避ける。</p>
+            </div>
+          </div>
+          <div class="g-stack-item" data-step="2">
+            <span class="g-stack-num">02</span>
+            <div>
+              <h3>個人情報を持ちすぎない・出さない</h3>
+              <p>不要な収集や作業コピーの放置をやめ、公開前の確認を徹底する。</p>
+            </div>
+          </div>
+          <div class="g-stack-item" data-step="3">
+            <span class="g-stack-num">03</span>
+            <div>
+              <h3>「おかしい」と思ったらすぐ報告</h3>
+              <p>迷った時点で上司・窓口へ一報し、被害の拡大を防ぐ。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="callout is-info">
+      <span class="callout-label">ポイント</span>
+      <span>セキュリティは担当部署だけでなく、一人ひとりの行動で守るもの</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>出典：東京商工リサーチ「上場企業『個人情報漏えい』、過去最悪を更新」（2026年1〜10月速報値）</span>
+    <span class="slide-num">02 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 03: イントロ 02 -->
+<section class="slide" id="g03" data-compose="fill" data-title="02｜AIはすでにサイバー攻撃に使われている" data-layout="Comparison" data-note="IPA『AIセキュリティ短信』2026年12月号（5ページ）で紹介されているとおり、複数の組織を狙った攻撃でAIツールが使われ、一部を自動化したとの報告があります。どの程度の作業を自動化したかははっきりしていませんが、自治体の規模にかかわらず不審なメールや通知に気づいたらすぐ報告することが重要です。">
+  <header class="slide-head">
+    <div class="slide-kicker">02｜イントロ ／ 攻撃の変化</div>
+    <h2 class="slide-title">AIはすでにサイバー攻撃に使われている</h2>
+    <p class="slide-lead">攻撃側の手法が高度化・省力化しており、自治体の規模を問わず備えが必要</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-cards-3">
+      <article class="g-card" data-step="1">
+        <span class="g-card-num">01</span>
+        <span class="g-card-tag">標的</span>
+        <h3>複数の組織を狙った攻撃事例</h3>
+        <p>特定の巨大組織だけでなく、複数の組織を標的とした攻撃の事例が報告されています。</p>
+      </article>
+      <article class="g-card is-accent" data-step="2">
+        <span class="g-card-num">02</span>
+        <span class="g-card-tag">AIの利用</span>
+        <h3>攻撃にAIツールが使われた</h3>
+        <p>従来の手作業だけでなく、攻撃の過程にAIツールを組み込んだ実例が確認されています。</p>
+      </article>
+      <article class="g-card is-warn" data-step="3">
+        <span class="g-card-num">03</span>
+        <span class="g-card-tag">自動化</span>
+        <h3>攻撃の一部を自動化した報告</h3>
+        <p>攻撃作業の一部を自動化したとの報告があります（どの程度の作業を自動化したかは、はっきりしていません）。</p>
+      </article>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">日々の心がけ</span>
+      <span>自治体の規模にかかわらず、不審なメールや通知に気づいたら、すぐに報告しましょう。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：IPA「AIセキュリティ短信」2026年12月号（5ページ）</span>
+    <span class="slide-num">03 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 04: イントロ 03（インタラクティブQ&A） -->
+<section class="slide" id="g04" data-compose="fill" data-title="03｜PHPの脆弱性は、なぜ大きな話題になったのか" data-layout="Split" data-note="2026年10月の『PHP2shell』では、調査対象サイトの約7割（67.3%）がPHPを使用していたため多くの組織で影響確認が必要になりました。質問ボタンをクリックすると、修正版公開からわずか1週間後に未適用機器への侵入が確認された事実を表示できます。">
+  <header class="slide-head">
+    <div class="slide-kicker">03｜イントロ ／ 脆弱性（システムの弱点）</div>
+    <h2 class="slide-title">PHPの脆弱性は、なぜ大きな話題になったのか</h2>
+    <p class="slide-lead">Webサーバー上でPHPプログラムを実行するソフトウェアに深刻な脆弱性が見つかった</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-split is-wide-left">
+      <div class="g-panel is-primary">
+        <h3>2026年10月の「PHP2shell」</h3>
+        <ul class="g-list">
+          <li>調査対象の約7割のサイトがPHPを使用（※）。多くの組織で影響の確認が必要になった</li>
+          <li>特定の条件では、第三者がログインせずにサーバー上で勝手にプログラムを動かせるおそれがあった</li>
+          <li>情報の事前流出で、修正版を1日早く公開</li>
+        </ul>
+      </div>
+      <div class="g-panel is-ok">
+        <h3>職員として気をつけること</h3>
+        <ul class="g-list">
+          <li>アップデートを後回しにしない</li>
+          <li>動作がおかしいと感じたら報告する</li>
+          <li>委託事業者の連絡先を確認しておく</li>
+        </ul>
+      </div>
+    </div>
+    <div class="g-qa-bar">
+      <div class="g-qa-head">
+        <div class="g-qa-q" id="caseQuestion">
+          <span class="g-qa-badge" aria-hidden="true">？</span>
+          <span>実際に被害は発生したのか？</span>
+        </div>
+        <button type="button" class="toggle-btn" id="caseToggle" data-toggle-target="caseAnswer" data-label-open="クリックして回答を表示" data-label-close="回答を閉じる" aria-controls="caseAnswer" aria-expanded="false">
+          <span data-toggle-label>クリックして回答を表示</span>
+        </button>
+      </div>
+      <div class="reveal-box" id="caseAnswer" hidden>
+        <strong>実際に被害が発生しています。</strong> Check Point社の報告では、修正プログラムの提供からわずか1週間後に、未適用の機器への侵入が確認されました。更新を後回しにすることが、実際の被害につながります。
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>※ サーバー側言語が判明したサイトの67.3％（W3Techs、2026年12月）｜出典：The PHP Foundation、IPA「PHP2shell」、JPCERT-AT-2026-0033、Check Point社</span>
+    <span class="slide-num">04 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 05: イントロ 04 -->
+<section class="slide" id="g05" data-compose="fill" data-title="04｜自治体のサイバーセキュリティ対策、何が変わった？" data-layout="Comparison" data-note="令和8年4月1日施行の地方自治法第244条の6により、従来のガイドラインに基づく自主的な取組から、方針の策定・公表と必要な措置の講出が法律上の義務となりました。">
+  <header class="slide-head">
+    <div class="slide-kicker">04｜イントロ ／ 地方自治法第244条の6（令和8年4月1日施行）</div>
+    <h2 class="slide-title">自治体のサイバーセキュリティ対策、何が変わった？</h2>
+    <p class="slide-lead">ガイドライン参考の自主的取組から、法律に基づく「方針の策定・公表・措置」へ</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-ba-grid">
+      <div class="g-panel" data-step="1">
+        <h3>改正前：ガイドラインに基づく自主的な取組</h3>
+        <ul class="g-list">
+          <li>総務省が、技術的助言としてガイドラインを示していた</li>
+          <li>各自治体はこれを参考に、自らの判断で情報セキュリティポリシーを定めていた</li>
+        </ul>
+      </div>
+      <div class="g-ba-arrow" aria-hidden="true">→</div>
+      <div class="g-panel is-primary" data-step="2">
+        <h3>改正後：方針の策定・公表を義務化</h3>
+        <ul class="g-list">
+          <li>自治体の議会、長、教育委員会などは、それぞれが管理する情報システムについて、サイバーセキュリティを確保するための方針を定める</li>
+          <li>方針に基づき、<strong>必要な措置を講じなければならない</strong></li>
+          <li>方針を定めたときや変更したときは、遅滞なく公表する</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout is-info">
+      <span class="callout-label">一人ひとりの役割</span>
+      <span>所属する自治体の方針を日々の業務で実践するのは、私たち一人ひとりです。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>出典：地方自治法第244条の5第2項・第244条の6 ／ 総務省「地方自治法改正の概要（サイバーセキュリティ関係）」</span>
+    <span class="slide-num">05 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 06: イントロ 05 -->
+<section class="slide" id="g06" data-compose="fill" data-title="05｜法律が求める「必要な措置」を8項目に具体化" data-layout="Comparison" data-note="令和9年7月1日施行予定の地方自治法施行規則第16条の3第1項では、必要な措置が8項目に具体化されています。今日の研修はそのうち4番目の『人的な対策』にあたります。">
+  <header class="slide-head">
+    <div class="slide-kicker">05｜イントロ ／ 地方自治法施行規則の改正（令和9年7月1日施行予定）</div>
+    <h2 class="slide-title">法律が求める「必要な措置」を8項目に具体化</h2>
+    <p class="slide-lead">体制・資産・物理・人的・技術・運用・委託・評価の8領域で対策を整理</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-grid-8">
+      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">1</span><h3>組織体制の整備</h3></div><p>担当者や報告先を決める</p></article>
+      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">2</span><h3>情報資産の分類・管理</h3></div><p>重要度に応じて情報を扱う</p></article>
+      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">3</span><h3>物理的な対策</h3></div><p>端末や書類の盗難を防ぐ</p></article>
+      <article class="g-item-8 is-focus-card"><div class="g-item-8-head"><span class="g-item-8-num">4</span><h3>人的な対策</h3></div><p>研修でルールや報告手順を学ぶ（今日の研修）</p></article>
+      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">5</span><h3>技術的な対策</h3></div><p>必要なアクセス権だけを付与</p></article>
+      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">6</span><h3>対策の運用</h3></div><p>異常を把握し、事故に対応する</p></article>
+      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">7</span><h3>委託・クラウド利用</h3></div><p>委託先が扱う情報を確認する</p></article>
+      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">8</span><h3>評価・見直し</h3></div><p>対策の効果を点検し、改善する</p></article>
+    </div>
+    <div class="callout is-info">
+      <span class="callout-label">本編へ</span>
+      <span>今日の研修も「人的な対策」の一つです。ここから、日々の業務での具体的な行動を見ていきます。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>※ 取組例・適用除外あり。既存システム等・実施中委託は⑤⑦に経過措置｜出典：地方自治法施行規則第16条の3第1項（令和8年総務省令第80号）</span>
+    <span class="slide-num">06 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 07: 本編チャプター（3つのこと） -->
+<section class="slide layout-divider" id="g07" data-title="06｜職員が守る3つのこと" data-layout="Hero" data-note="ここから研修本編です。日々の業務で職員が守るべき行動を3つの柱（ツールと情報、ID・パスワード、身近な事故防止）に分けて確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">06｜研修本編 ／ 本日のポイント</div>
+    <h2 class="slide-title">職員が守る 3 つのこと</h2>
+    <p class="slide-lead">日々の業務で「これだけは外さない」3つの柱を順に確認します</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-dark-cards">
+      <article class="g-dark-card" data-step="1">
+        <span class="g-dark-num">1</span>
+        <h3>決められたツールを使い、情報を持ちすぎない</h3>
+        <p>使っているサービスと保存している情報を確認する</p>
+      </article>
+      <article class="g-dark-card" data-step="2">
+        <span class="g-dark-num">2</span>
+        <h3>ID・パスワードを正しく管理する</h3>
+        <p>IDを貸さず、権限を見直す。多要素認証を使う</p>
+      </article>
+      <article class="g-dark-card" data-step="3">
+        <span class="g-dark-num">3</span>
+        <h3>身近な事故を防ぐ</h3>
+        <p>PDFの黒塗り漏れ、古いURLの放置に注意する</p>
+      </article>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>令和8年度 自治体職員向け情報セキュリティ研修</span>
+    <span class="slide-num">07 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 08: ポイント1（決められたツール） -->
+<section class="slide" id="g08" data-compose="fill" data-title="07｜決められたツールだけを使う" data-layout="Comparison" data-note="便利な無料クラウドや生成AIを無断で業務利用すること（シャドーIT）は、情報漏えいや台帳漏れの原因になります。新しいツールを使いたいときは必ず事前に相談しましょう。">
+  <header class="slide-head">
+    <div class="slide-kicker">07｜ポイント 1</div>
+    <h2 class="slide-title">決められたツールだけを使う</h2>
+    <p class="slide-lead">「ちょっと便利だから」の無断利用（シャドーIT）が、管理外の漏えい経路になる</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-split">
+      <div class="g-panel is-danger" data-step="1">
+        <h3>[×] やってはいけない</h3>
+        <ul class="g-list">
+          <li>無断で無料クラウドやAIツールを業務利用する（シャドーIT）</li>
+          <li>許可なく私物のPC・スマホ・USBで業務データを扱う</li>
+        </ul>
+      </div>
+      <div class="g-panel is-ok" data-step="2">
+        <h3>[○] やること</h3>
+        <ul class="g-list">
+          <li>所属する自治体が認めたツールを使う</li>
+          <li>新しいツールは、まず上司に相談する</li>
+          <li>システムの導入を検討する段階で、情報システム担当に相談する</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">鉄則</span>
+      <span>便利そうでも、勝手に使わない</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>ポイント1：ツール・システム管理</span>
+    <span class="slide-num">08 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 09: ポイント1（新規システム調達） -->
+<section class="slide" id="g09" data-compose="fill" data-title="08｜新規システムの導入、いつ相談しますか？" data-layout="Process" data-note="インターネット公開かつ個人情報を処理するウェブシステム等の新規調達時は、AI脆弱性診断と修正の実施確認が求められます。予算要求や仕様書作成の前に情報システム担当へ相談してください。">
+  <header class="slide-head">
+    <div class="slide-kicker">08｜ポイント 1 ／ システムの調達</div>
+    <h2 class="slide-title">新規システムの導入、いつ相談しますか？</h2>
+    <p class="slide-lead">調達後に「診断が抜けていた」とならないよう、企画・予算段階から確認する</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-cards-3">
+      <article class="g-card" data-step="1">
+        <span class="g-card-num">01</span>
+        <h3>AI脆弱性診断の対象</h3>
+        <p>インターネットに公開され、個人情報を処理するウェブシステム等が対象です。委託先が提供するものも含みます。</p>
+      </article>
+      <article class="g-card is-accent" data-step="2">
+        <span class="g-card-num">02</span>
+        <h3>求められる診断</h3>
+        <p>AIを活用したソースコード診断とフロンティアAIテストを行い、発見された脆弱性や設定不備を修正します。</p>
+      </article>
+      <article class="g-card" data-step="3">
+        <span class="g-card-num">03</span>
+        <h3>調達前の確認</h3>
+        <p>新規調達時は「上記の診断と修正を実施済み」または「開発段階でAIによる診断と修正を実施済み」のいずれかを満たすことを確認します。</p>
+      </article>
+    </div>
+    <div class="callout is-info">
+      <span class="callout-label">相談のタイミング</span>
+      <span>予算要求・仕様書作成の前に、情報システム担当に相談してください（※対象や調達条件は最新通知と自団体の調達手順で確認）。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>出典：総務省通知（令和8年11月6日付け総行サ第94号）1（3）・（5）／ 関連資料：サイバーセキュリティ緊急対策パッケージ</span>
+    <span class="slide-num">09 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 10: ポイント1（システムの棚卸し） -->
+<section class="slide" id="g10" data-compose="fill" data-title="09｜自分の部署で使っているシステムを把握していますか？" data-layout="Comparison" data-note="住民向け講座の申込みを例に、何を使うか・何がどこにあるか・誰が使えるかの3点を確認します。台帳にないサービスや変更点を見つけたら必ず管理担当者へ連絡しましょう。">
+  <header class="slide-head">
+    <div class="slide-kicker">09｜ポイント 1 ／ システムの棚卸し（例：住民向け講座の申込み）</div>
+    <h2 class="slide-title">自分の部署で使っているシステムを把握していますか？</h2>
+    <p class="slide-lead">「サービス・データの所在・利用者」の3点をシステム管理台帳と照合する</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-cards-3">
+      <article class="g-card" data-step="1">
+        <span class="g-card-num">01</span>
+        <h3>何を使う？</h3>
+        <p>日々の業務で使うシステムやクラウドサービスをシステム管理台帳と照合します。</p>
+        <div class="g-card-sub">例：住民が申込みに使う電子申請サービスは、システム管理台帳に載っていますか？</div>
+      </article>
+      <article class="g-card is-accent" data-step="2">
+        <span class="g-card-num">02</span>
+        <h3>何がどこにある？</h3>
+        <p>入力した個人情報と、そのデータを取り出して保存した場所を確認します。</p>
+        <div class="g-card-sub">例：申込者の氏名や電話番号は、クラウド上とダウンロードしたExcelの両方に残っていませんか？</div>
+      </article>
+      <article class="g-card" data-step="3">
+        <span class="g-card-num">03</span>
+        <h3>誰が使える？</h3>
+        <p>委託先も含め、誰が閲覧・変更できるかを確認します。</p>
+        <div class="g-card-sub">例：委託先が変わった後も、以前の委託事業者が参加者名簿を閲覧できる状態になっていませんか？</div>
+      </article>
+    </div>
+    <div class="callout is-info">
+      <span class="callout-label">台帳の更新</span>
+      <span>台帳にないサービスや変更点を見つけたら、部署内で共有し、台帳の管理担当者に連絡して最新の状態に保ちます。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>ポイント1：システム棚卸し</span>
+    <span class="slide-num">10 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 11: ポイント1（脆弱性への対応） -->
+<section class="slide" id="g11" data-compose="fill" data-title="10｜「影響を調べてください」と連絡が来たら" data-layout="Process" data-note="緊急の脆弱性照会が来たとき、使っている人・システム担当者・上司と担当者がそれぞれの役割で動くことで漏れを防ぎます。普段は名前を意識しないPHPなどの実行環境が使われていることもあります。">
+  <header class="slide-head">
+    <div class="slide-kicker">10｜ポイント 1 ／ 脆弱性への対応</div>
+    <h2 class="slide-title">「影響を調べてください」と連絡が来たら</h2>
+    <p class="slide-lead">使う人・システム担当者・上司の3役で連携し、回答待ちや完了確認まで管理する</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-cards-3">
+      <article class="g-card" data-step="1">
+        <span class="g-card-num">01</span>
+        <h3>使っている人</h3>
+        <p>自分が使っているサービスを部署内で共有します。台帳に載っていないものや、判断に迷うものも伝えます。</p>
+      </article>
+      <article class="g-card is-accent" data-step="2">
+        <span class="g-card-num">02</span>
+        <h3>システム担当者</h3>
+        <p>台帳で対象と連絡先を確認し、委託先に影響の有無と対応予定を問い合わせます。回答期限を伝え、回答待ちのものも管理します。</p>
+      </article>
+      <article class="g-card" data-step="3">
+        <span class="g-card-num">03</span>
+        <h3>上司と担当者</h3>
+        <p>誰が、いつまでに対応するかを決めます。期限までに回答できない場合も途中経過を報告し、作業後は完了を確認して結果を伝えます。</p>
+      </article>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">見落とし注意</span>
+      <span>PHPの実行環境のように、普段は名前を意識しないソフトウェアが使われていることもあります。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>ポイント1：脆弱性照会への対応</span>
+    <span class="slide-num">11 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 12: ポイント1（個人情報を持ちすぎない） -->
+<section class="slide" id="g12" data-compose="fill" data-title="11｜個人情報を持ちすぎない" data-layout="Statement" data-note="持っていないデータは漏れません。慣例で集め続けている情報、使い終わったファイルや紙の廃棄、認められた翻訳・生成AIへの個人情報入力可否を常に確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">11｜ポイント 1</div>
+    <h2 class="slide-title">個人情報を持ちすぎない</h2>
+    <p class="slide-lead">集める量・残す期間・入力する先を最小限に抑えることが最大の予防策</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="statement-banner" data-motion="rise">
+      <div class="big-claim">持っていないデータは、漏れない。</div>
+      <p>日々の「念のため保存」「昔から同じ様式」を見直すだけで、漏えいリスクは大きく減らせます。</p>
+    </div>
+    <div class="g-cards-3">
+      <article class="g-card" data-step="1">
+        <span class="g-card-num">01</span>
+        <h3>不要な収集を見直す</h3>
+        <p>「昔からそうだから」と、業務に不要な個人情報を集めて保存していないか確認する。</p>
+      </article>
+      <article class="g-card is-accent" data-step="2">
+        <span class="g-card-num">02</span>
+        <h3>保存期間と廃棄を守る</h3>
+        <p>使い終わったファイルや紙は保存期間を確認し、定められた廃棄の手順を守る。</p>
+      </article>
+      <article class="g-card is-warn" data-step="3">
+        <span class="g-card-num">03</span>
+        <h3>翻訳・生成AIの入力確認</h3>
+        <p>利用が認められた翻訳サービスや生成AIでも、個人情報を入力してよいか必ず確認する。</p>
+      </article>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>ポイント1：個人情報の最小化</span>
+    <span class="slide-num">12 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 13: ポイント2（アカウント・ID） -->
+<section class="slide" id="g13" data-compose="fill" data-title="12｜アカウント（ID）の正しい使い方" data-layout="Comparison" data-note="IDの貸し借り・共有や、使われていないID・テスト用IDの放置は、不正侵入の入口になりやすく、事故時の追跡も困難にします。">
+  <header class="slide-head">
+    <div class="slide-kicker">12｜ポイント 2</div>
+    <h2 class="slide-title">アカウント（ID）の正しい使い方</h2>
+    <p class="slide-lead">IDは「本人確認と操作履歴の証跡」。貸し借り・放置をゼロにする</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-split">
+      <div class="g-panel is-danger" data-step="1">
+        <h3>[×] やってはいけない</h3>
+        <ul class="g-list">
+          <li>ID・パスワードを貸す、共有する</li>
+          <li>他の人のIDでログインする</li>
+        </ul>
+      </div>
+      <div class="g-panel is-ok" data-step="2">
+        <h3>[○] やること</h3>
+        <ul class="g-list">
+          <li>異動・退職・委託終了時は、不要になるIDや権限を管理担当者に伝える</li>
+          <li>使われていないID・テスト用IDに気づいたら、上司やIDの管理担当者へ報告する</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout is-danger">
+      <span class="callout-label">注意</span>
+      <span>放置されたIDは、侵入の「入口」になりやすい</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>ポイント2：アカウント・ID管理</span>
+    <span class="slide-num">13 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 14: ポイント2（異動・アクセス権） -->
+<section class="slide" id="g14" data-compose="fill" data-title="13｜担当が変わったら、アクセス権も見直す" data-layout="Process" data-note="異動・退職・委託終了は権限の棚卸しのタイミングです。異動後も前の部署の共有フォルダが見えてしまった場合は、開かずに上司と管理担当者へ報告してください。">
+  <header class="slide-head">
+    <div class="slide-kicker">13｜ポイント 2 ／ 異動・退職・委託終了</div>
+    <h2 class="slide-title">担当が変わったら、アクセス権も見直す</h2>
+    <p class="slide-lead">洗い出し・速やかな解除・一覧照合の3ステップで不要な権限を残さない</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-cards-3">
+      <article class="g-card" data-step="1">
+        <span class="g-card-num">01</span>
+        <h3>事前に洗い出す</h3>
+        <p>本人と上司で、利用中のシステムや共有フォルダを確認します。委託先のIDも、契約の終了日とあわせて確認します。</p>
+      </article>
+      <article class="g-card is-accent" data-step="2">
+        <span class="g-card-num">02</span>
+        <h3>不要な権限を速やかに解除</h3>
+        <p>管理担当者は、異動・退職・委託終了に合わせて、不要になる権限を解除し、不要なIDを停止・削除します。</p>
+      </article>
+      <article class="g-card" data-step="3">
+        <span class="g-card-num">03</span>
+        <h3>変更を確認する</h3>
+        <p>権限の一覧と現在の担当者を照合します。前任者の権限や、構築時に作ったテスト用IDも見落とさないようにします。</p>
+      </article>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">気づいたときの対応</span>
+      <span>異動後も前の部署の共有フォルダが見えたら、それ以上開かず、上司と管理担当者に報告します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>ポイント2：アクセス権の見直し</span>
+    <span class="slide-num">14 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 15: ポイント2（多要素認証・パスワード） -->
+<section class="slide" id="g15" data-compose="fill" data-title="14｜多要素認証とパスワード管理" data-layout="Comparison" data-note="知識・所持・生体など異なる種類の認証要素を組み合わせる多要素認証を使います。自分でログインしていないのに認証通知が届いた場合は、絶対に承認せず速やかに情報システム担当へ報告してください。">
+  <header class="slide-head">
+    <div class="slide-kicker">14｜ポイント 2</div>
+    <h2 class="slide-title">多要素認証とパスワード管理</h2>
+    <p class="slide-lead">知識・所持・生体など異なる認証要素を組み合わせ、使い回しを防ぐ</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-eq-bar" data-motion="rise">
+      <div class="g-eq-box"><strong>パスワード</strong><span>知識要素</span></div>
+      <div class="g-eq-op" aria-hidden="true">＋</div>
+      <div class="g-eq-box"><strong>指紋認証・ワンタイム認証</strong><span>生体・所持要素</span></div>
+      <div class="g-eq-op" aria-hidden="true">＝</div>
+      <div class="g-eq-box is-result"><strong>多要素認証（MFA）</strong><span>異なる要素を組み合わせて保護</span></div>
+    </div>
+    <div class="g-split">
+      <div class="g-panel is-ok" data-step="1">
+        <h3>[○] 実践すること</h3>
+        <ul class="g-list">
+          <li>組織の手順に従い、多要素認証を使う</li>
+          <li>長く、推測されにくいパスワードにする</li>
+        </ul>
+      </div>
+      <div class="g-panel is-danger" data-step="2">
+        <h3>[×] やってはいけないこと</h3>
+        <ul class="g-list">
+          <li>パスワードの使い回し</li>
+          <li>付箋に書いて貼る・人に見える場所に置く</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout is-danger">
+      <span class="callout-label">[!] 自分でログインしていないのに認証通知が届いたら？</span>
+      <span>絶対に承認せず、速やかに情報システム担当に報告してください。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>ポイント2：多要素認証・パスワード</span>
+    <span class="slide-num">15 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 16: ポイント2（管理者IDの保護） -->
+<section class="slide" id="g16" data-compose="fill" data-title="15｜管理者IDでは、何ができるのか？" data-layout="Comparison" data-note="管理者IDは利用者の追加や権限変更ができる強い権限を持ちます。一般利用者は不要な管理機能が見えたら触らず報告し、管理担当者は日常業務IDとの分離・多要素認証・接続元制限・試行回数制限を徹底します。">
+  <header class="slide-head">
+    <div class="slide-kicker">15｜ポイント 2 ／ 管理者IDの保護</div>
+    <h2 class="slide-title">管理者IDでは、何ができるのか？</h2>
+    <p class="slide-lead">強い権限を持つ管理者IDは、一般利用者・管理担当者それぞれの立場で厳重に守る</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-split">
+      <div class="g-panel is-primary" data-step="1">
+        <h3>一般の利用者が気をつけること</h3>
+        <ul class="g-list">
+          <li>利用者の追加や権限の変更ができるIDもある。日常業務では自分の業務用IDを使う</li>
+          <li>必要のない管理機能が見えたら、操作せず、管理担当者に伝える</li>
+        </ul>
+      </div>
+      <div class="g-panel is-ok" data-step="2">
+        <h3>管理担当者が確認すること</h3>
+        <ul class="g-list">
+          <li>管理者IDと日常業務用のIDを分け、管理作業が必要なときだけ管理者IDを使う</li>
+          <li>管理者IDは特に優先して多要素認証を有効にする</li>
+          <li>管理画面に接続できる端末や場所を制限する</li>
+          <li>ログインに連続して失敗したときの試行回数を制限する</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout is-info">
+      <span class="callout-label">委託先への確認</span>
+      <span>委託しているシステムでも、管理者IDの保護について委託先に確認しましょう。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：IPA「中小企業の情報セキュリティ対策ガイドライン 第4.0版」</span>
+    <span class="slide-num">16 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 17: ポイント3（PDF黒塗り漏れ・実演） -->
+<section class="slide" id="g17" data-compose="fill" data-title="16｜PDFの黒塗り漏れ（実演）" data-layout="Free" data-note="図形で黒く覆っただけのPDFは、文字データが残っているためコピー＆ペーストや検索で読めてしまいます。中央の『② コピーして貼り付ける』ボタンをクリックして実演してください。">
+  <header class="slide-head">
+    <div class="slide-kicker">16｜ポイント 3</div>
+    <h2 class="slide-title">PDFの黒塗り漏れ</h2>
+    <p class="slide-lead">黒く見えているだけでは、情報が削除されたとは限らない</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-pdf-demo" id="pdf-demo-box">
+      <div class="g-paper">
+        <div class="g-paper-head">① 図形で黒塗りしたPDF</div>
+        <div class="g-paper-row"><span>氏名</span><span class="g-redact-bar">見本 太郎</span></div>
+        <div class="g-paper-row"><span>住所</span><span class="g-redact-bar">○○町1-2-3</span></div>
+      </div>
+      <div class="g-pdf-action">
+        <span class="g-pdf-arrow" aria-hidden="true">→</span>
+        <button type="button" class="toggle-btn" id="demo" data-toggle-target="pdf-demo-box" data-toggle-class="show" data-label-open="② コピーして貼り付ける" data-label-close="元に戻す" aria-controls="pdf-demo-result" aria-expanded="false">
+          <span data-toggle-label>② コピーして貼り付ける</span>
+        </button>
+      </div>
+      <div class="g-paper" id="pdf-demo-result" aria-live="polite">
+        <div class="g-paper-head">③ 貼り付けた結果</div>
+        <div class="g-paste-wait">黒塗りした部分は、どうなるでしょうか？</div>
+        <div class="g-paste-leak">
+          <div class="g-paper-row"><span>氏名</span><span>見本 太郎</span></div>
+          <div class="g-paper-row"><span>住所</span><span>○○町1-2-3</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="g-cards-3">
+      <article class="g-card">
+        <h3>印刷してスキャンする場合</h3>
+        <p>黒塗りした箇所が読めないことを紙で確認し、スキャンしたPDFも点検する。</p>
+      </article>
+      <article class="g-card is-accent">
+        <h3>コピーして確認</h3>
+        <p>公開用PDFを開き直し、全選択して貼り付け、隠した文字が残っていないか確認する。</p>
+      </article>
+      <article class="g-card">
+        <h3>墨消し機能を使う場合</h3>
+        <p>墨消しを適用して対象のデータを削除し、非表示の情報も確認・削除。保存後に開き直して確認する。</p>
+      </article>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>※ 画像内の個人情報はコピーで確認できないため目視も必要。公開前にPDF内検索や文書プロパティも確認してください。</span>
+    <span class="slide-num">17 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 18: ポイント3（古いWebサイトのURL放置） -->
+<section class="slide" id="g18" data-compose="fill" data-title="17｜古いWebサイトのURLを放置すると？" data-layout="Process" data-note="イベントや特設サイトの独自ドメインを契約終了後に放置すると、第三者が取得して同じURLから不適切なサイトへ誘導される事故が起きます。まずは公式サイト内掲載を検討し、別ドメインが必要な場合は事前相談と契約時の取り決めが重要です。">
+  <header class="slide-head">
+    <div class="slide-kicker">17｜ポイント 3</div>
+    <h2 class="slide-title">古いWebサイトのURLを放置すると？</h2>
+    <p class="slide-lead">契約終了後のドメイン放置は、第三者による乗っ取り・不適切サイト誘導につながる</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-flow-3">
+      <article class="g-card is-warn" data-step="1">
+        <span class="g-card-tag">STEP 1</span>
+        <h3>ドメインを放置</h3>
+        <p>イベント・特設サイトの独自ドメインを閉鎖後に放置する</p>
+      </article>
+      <div class="g-flow-arrow" aria-hidden="true">▶</div>
+      <article class="g-card is-danger" data-step="2">
+        <span class="g-card-tag">STEP 2</span>
+        <h3>第三者が取得</h3>
+        <p>契約終了後、失効したドメインを第三者が取得する</p>
+      </article>
+      <div class="g-flow-arrow" aria-hidden="true">▶</div>
+      <article class="g-card is-danger" data-step="3">
+        <span class="g-card-tag">STEP 3</span>
+        <h3>不適切なサイトへ誘導</h3>
+        <p>過去の広報紙やQRコードの同じURLから不適切なサイトへ誘導される</p>
+      </article>
+    </div>
+    <div class="g-cards-3">
+      <article class="g-card is-ok">
+        <h3>公式サイトを使う</h3>
+        <p>まずは自治体の公式サイト内での掲載を検討し、別のドメインが必要な場合は事前に相談する。</p>
+      </article>
+      <article class="g-card is-ok">
+        <h3>見つけたら報告</h3>
+        <p>管理者が分からない過去の特設サイトを見つけたら、上司に報告する。</p>
+      </article>
+      <article class="g-card is-ok">
+        <h3>委託先と確認する</h3>
+        <p>委託前に、ドメインの登録名義、更新担当者、契約終了後の扱いを決めておく。</p>
+      </article>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>※ ドメインの取得や更新は、所属する自治体のルールに従ってください。</span>
+    <span class="slide-num">18 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 19: ポイント3（取得済み独自ドメイン） -->
+<section class="slide" id="g19" data-compose="fill" data-title="18｜サイトを閉鎖した後も、ドメインの管理を忘れずに" data-layout="Process" data-note="配布済みチラシやQRコード、SNS投稿からのアクセスはサイト閉鎖後も続きます。契約を自己判断で終了せず、更新期限が来る前に上司とドメイン管理担当者へ相談しましょう。">
+  <header class="slide-head">
+    <div class="slide-kicker">18｜ポイント 3 ／ 取得済みの独自ドメイン</div>
+    <h2 class="slide-title">サイトを閉鎖した後も、ドメインの管理を忘れずに</h2>
+    <p class="slide-lead">「過去の案内・契約・引継ぎ」の3点を押さえ、自己判断での解約を避ける</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-cards-3">
+      <article class="g-card" data-step="1">
+        <span class="g-card-num">01</span>
+        <h3>過去の案内を探す</h3>
+        <p>配布済みのチラシや広報紙のQRコード、他のサイトのリンク、SNSの過去の投稿から、今もアクセスする人がいます。</p>
+        <div class="g-card-sub">確認するもの：URL・QRコード</div>
+      </article>
+      <article class="g-card is-accent" data-step="2">
+        <span class="g-card-num">02</span>
+        <h3>契約を確認する</h3>
+        <p>取得済みのドメインを誰が管理し、いつ更新するのかを確認します。委託先が取得したものも含みます。</p>
+        <div class="g-card-sub">確認するもの：契約者・更新期限</div>
+      </article>
+      <article class="g-card" data-step="3">
+        <span class="g-card-num">03</span>
+        <h3>引き継ぐ</h3>
+        <p>イベントの終了や担当者の異動に合わせて、更新手続きと連絡先を後任に引き継ぎます。</p>
+        <div class="g-card-sub">確認するもの：次の更新担当者</div>
+      </article>
+    </div>
+    <div class="callout is-warn">
+      <span class="callout-label">更新・終了前の相談</span>
+      <span>契約を自己判断で終了せず、更新期限が来る前に上司とドメイン管理担当者へ相談します。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参考：JPRS「ドメイン名の廃止に関する注意」 https://jprs.jp/registration/suspended/</span>
+    <span class="slide-num">19 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 20: 自己点検 -->
+<section class="slide" id="g20" data-compose="fill" data-title="19｜自分の部署で、確認できていることは？" data-layout="Comparison" data-note="研修の振り返りとして、6つの観点から自分の担当業務と部署の状況を確認します。分からない項目があれば、研修後に部署内で確認してください。">
+  <header class="slide-head">
+    <div class="slide-kicker">19｜自己点検 ／ 自分の担当業務を振り返る</div>
+    <h2 class="slide-title">自分の部署で、確認できていることは？</h2>
+    <p class="slide-lead">今日の6つのテーマを、自分の担当業務に当てはめて点検しましょう</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-grid-6">
+      <article class="g-card"><span class="g-card-num">01</span><h3>システム台帳</h3><p>無料サービスや委託業務のシステムも含め、台帳と実際の利用状況が一致している。</p></article>
+      <article class="g-card"><span class="g-card-num">02</span><h3>個人情報</h3><p>必要な情報だけを集め、作業用のコピーを放置していない。</p></article>
+      <article class="g-card"><span class="g-card-num">03</span><h3>生成AI・翻訳</h3><p>生成AIや翻訳サービスで、入力してよい情報の範囲を守っている。</p></article>
+      <article class="g-card"><span class="g-card-num">04</span><h3>ID・権限と認証</h3><p>不要なIDや権限が残っておらず、組織の手順に従って多要素認証を利用している。</p></article>
+      <article class="g-card"><span class="g-card-num">05</span><h3>公開用PDF</h3><p>公開するPDFを開き直し、目視・検索・コピーなどで個人情報が残っていないか確認している。</p></article>
+      <article class="g-card"><span class="g-card-num">06</span><h3>独自ドメイン</h3><p>過去の特設サイトの管理者とドメインの更新期限を把握している。</p></article>
+    </div>
+    <div class="callout is-info">
+      <span class="callout-label">次のアクション</span>
+      <span>分からない項目があれば、部署内で確認してください。</span>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>自己点検チェックリスト</span>
+    <span class="slide-num">20 / 21</span>
+  </footer>
+</section>
+
+<!-- SLIDE 21: まとめ -->
+<section class="slide layout-divider" id="g21" data-title="20｜まとめ：「おかしい」と思ったら、すぐに報告" data-layout="Hero" data-note="事故を防ぐことと同じくらい、早く報告して被害を小さく抑えることも大切です。事故かどうか分からなくても、自分のミスかもしれなくても、分かっている範囲でまず上司と情報セキュリティ窓口へ一報してください。">
+  <header class="slide-head">
+    <div class="slide-kicker">20｜まとめ ／ 事故に気づいたときの初動</div>
+    <h2 class="slide-title">「おかしい」と思ったら、すぐに報告</h2>
+    <p class="slide-lead">事故を防ぐことと同じくらい、早く報告して被害を小さく抑えることも大切</p>
+  </header>
+  <div class="slide-body g-body">
+    <div class="g-close-grid">
+      <div class="g-close-panel">
+        <h3>こんなときは迷わず報告</h3>
+        <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>不審なメールのリンクを開いてしまった</span></div>
+        <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>個人情報を含むメールを誤送信した</span></div>
+        <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>身に覚えのないログイン通知が届いた</span></div>
+        <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>パソコンやシステムの動きが普段と違う</span></div>
+        <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>公開した資料に個人情報が含まれていた</span></div>
+      </div>
+      <div class="g-close-panel">
+        <h3>報告するときに伝えること</h3>
+        <div class="g-close-3">
+          <div class="g-close-step"><span class="g-close-step-num">1</span><span>いつ</span></div>
+          <div class="g-close-step"><span class="g-close-step-num">2</span><span>何が起きたか</span></div>
+          <div class="g-close-step"><span class="g-close-step-num">3</span><span>どのような操作をしたか</span></div>
+        </div>
+        <p style="font-size:17.5px; color:#e2ecf8; line-height:1.5; margin-block-start:4px;">事故かどうか分からなくても、自分のミスかもしれなくても、分かっている範囲でまず一報を。</p>
+      </div>
+    </div>
+    <div class="g-close-banner">迷ったら、すぐに上司と組織の情報セキュリティ窓口へ報告してください。</div>
+  </div>
+  <footer class="slide-foot">
+    <span>令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2）</span>
+    <span class="slide-num">21 / 21</span>
+  </footer>
+</section>

@@ -190,8 +190,8 @@ class PortalBuildTest(unittest.TestCase):
             'id="howto"',
             'id="contribute"',
             'download="08_local-government-cybersecurity-governance-guide.md"',
-            'download="R8_security_common_v1_1.html"',
-            'href="training/general/2026/README_JA_v1_1.txt"',
+            'download="R8_security_common.html"',
+            'href="training/general/2026/README_JA.txt"',
         ):
             self.assertIn(expected, html_out)
 

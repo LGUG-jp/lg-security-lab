@@ -51,6 +51,14 @@
     --fs-caption: 18px;
     --fs-kpi: 62px;
 
+    /* Type Scale (Self-Study / Mobile Vertical Scroll) */
+    --fs-study-kicker: 0.875rem;
+    --fs-study-title: clamp(1.3rem, 1.1rem + 1.2vw, 1.85rem);
+    --fs-study-lead: clamp(0.95rem, 0.9rem + 0.35vw, 1.125rem);
+    --fs-study-h3: 1.1rem;
+    --fs-study-body: 0.96rem;
+    --fs-study-small: 0.85rem;
+
     /* Radius & Shadows */
     --radius-sm: 8px;
     --radius-md: 12px;

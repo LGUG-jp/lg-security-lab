@@ -1,10 +1,11 @@
-# LG-Security-Lab 研修HTMLスライド 共通デザインガイド（v1.1）
+# LG-Security-Lab 研修HTMLスライド 共通デザインガイド（v1.2）
 
-- **ステータス**: v1.1（基盤 **v1.1.0**：AI脆弱性診断研修25枚・管理職向け研修21枚 公開適用済み）
+- **ステータス**: v1.2（基盤 **v1.2.0**：AI脆弱性診断研修25枚・管理職向け研修21枚・一般職員向け研修21枚 既存全3教材 公開適用済み）
 - **正本パス**: `tools/slides/DESIGN.md`
 - **公開適用リファレンス**:
   - AI脆弱性診断実践研修（25枚・閲覧版）: `docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html`
   - 管理職向け研修（21枚・閲覧版／編集版ペア）: `docs/training/management/2026/R8_management_view.html` / `docs/training/management/2026/R8_management.html`
+  - 一般職員向け研修（21枚・閲覧版／編集版ペア）: `docs/training/general/2026/R8_security_common_view.html` / `docs/training/general/2026/R8_security_common.html`
 - **適用対象**: 新規教材（#39 新人職員向け、#40 新人情シス向け）および段階移行する既存教材（#67）。
 - **ファイル名・版管理方針**: 公開ファイル名に `_v1_1` 等の版サフィックスを含めず URL を固定する。版管理は Git 履歴と原稿内 `#deck-meta` の `material_version`（および基盤 `FOUNDATION_VERSION`）で行う。
 
@@ -223,4 +224,4 @@ Phase 1-A の比較用ショーケース（公開版 `v1.1` 昇格に伴い削�
 - **後続バックログ（`#67`・進行中）**:
   - AI脆弱性診断研修: 共通基盤移行・投影文字サイズ底上げ・スマホ最適化・版サフィックス整理を完了（PR `#74`）。
   - 管理職向け研修: 共通基盤 `v1.1.0`（閲覧版／編集版ペア）移行・投影文字サイズ底上げ・スマホ最適化を完了（PR `#73`・Merge済み）。
-  - 次ステップ: 一般職員向け研修の共通基盤移行にあわせ、投影向け文字サイズ基準・スマホ調整・画面限定モーションの共通 CSS（`tools/slides/styles/`）側への昇格を実施予定。
+  - 一般職員向け研修: 共通基盤 `v1.2.0`（閲覧版／編集版ペア）移行、共通 CSS 側へのスマホ用トークン・`.is-pyramid`・トグルUI・ダーク背景コントラスト・画面限定モーションの昇格、URL版サフィックス整理を完了（#67 既存3教材移行完了）。

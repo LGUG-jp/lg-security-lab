@@ -1,6 +1,6 @@
 # 共通スライド基盤（`tools/slides/`）
 
-通常の HTML 原稿（`*.src.html`）を正本とし、共通 CSS・`viewer.js` を Python 標準ライブラリのみで埋め込んで、**オフライン動作する単体 HTML スライド**を決定的に生成する基盤です（現行基盤バージョン: **v1.1.0**）。
+通常の HTML 原稿（`*.src.html`）を正本とし、共通 CSS・`viewer.js` を Python 標準ライブラリのみで埋め込んで、**オフライン動作する単体 HTML スライド**を決定的に生成する基盤です（現行基盤バージョン: **v1.2.0**）。
 
 デザイン原則・トークン・レイアウト分類・色設計の正本は [`DESIGN.md`](./DESIGN.md) を参照してください。
 
@@ -8,7 +8,7 @@
 
 ```text
 tools/slides/
-├── DESIGN.md                 # デザインガイド正本（v1.1）
+├── DESIGN.md                 # デザインガイド正本（v1.2）
 ├── README.md                 # 本ドキュメント（使い方・運用ルール）
 ├── build.py                  # 単体HTMLビルダー（Python標準ライブラリのみ / --check / --editable 対応）
 ├── test_build.py             # ビルダー・検証ルールの自動テスト
@@ -42,9 +42,11 @@ tools/slides/
 python3 tools/slides/build.py tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
 python3 tools/slides/build.py docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html
 python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management_view.html
+python3 tools/slides/build.py docs/training/general/2026/R8_security_common.src.html -o docs/training/general/2026/R8_security_common_view.html
 
 # 編集版（*.html / --editable 指定で editor.css・editor.js を埋め込み）
 python3 tools/slides/build.py --editable docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management.html
+python3 tools/slides/build.py --editable docs/training/general/2026/R8_security_common.src.html -o docs/training/general/2026/R8_security_common.html
 ```
 
 ### 2. 原稿と生成物の一致を検証する（`--check`）

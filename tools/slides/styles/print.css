@@ -69,5 +69,13 @@
       border-color: var(--border-subtle) !important;
       border-inline-start-color: var(--theme-primary) !important;
     }
+
+    button[data-toggle-target] {
+      display: none !important;
+    }
+
+    .reveal-box[hidden] {
+      display: block !important;
+    }
   }
 }
