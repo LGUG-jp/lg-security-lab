@@ -4,7 +4,7 @@
     "title": "LG-Security-Lab",
     "subtitle": "自治体職員のための情報セキュリティ対策支援ポータル",
     "repository_url": "https://github.com/LGUG-jp/lg-security-lab",
-    "updated_at": "2026-12-20"
+    "updated_at": "2026-12-21"
   },
   "taxonomies": {
     "purposes": [
@@ -1145,6 +1145,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "label": "ポータル再構成・特設ページ",
+      "title": "ポータルトップのスリム化と AI脆弱性診断 特設ガイドページの刷新",
+      "summary": "トップページを5ブロック構成へ整理して件数自動同期・Webツール導線を整備し、AI脆弱性診断のガイド5本・Webツール3本・研修1本を5ステップと立場別ルートで辿れる特設ハブページを公開",
+      "theme": "ai-vulnerability"
+    },
     {
       "date": "2026-12-20",
       "label": "ガイド",

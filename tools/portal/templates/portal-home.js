@@ -122,6 +122,7 @@
   function tagClassForType(type) {
     if (type === "training") return "tag tag-training";
     if (type === "research") return "tag tag-research";
+    if (type === "tool") return "tag tag-tool";
     return "tag tag-guide";
   }
 
@@ -153,6 +154,7 @@
     "#topics": "theme-heading",
     "#updates": "updates-section",
     "#howto": "howto-section",
+    "#roadmap": "roadmap-section",
     "#contribute": "contribute-section"
   };
 
@@ -222,7 +224,11 @@
     if (!route) return;
     if (route.scrollToId) {
       const target = document.getElementById(route.scrollToId);
-      if (target) target.scrollIntoView({ behavior: "auto" });
+      if (target) {
+        const fold = target.tagName === "DETAILS" ? target : target.querySelector("details");
+        if (fold) fold.open = true;
+        target.scrollIntoView({ behavior: "auto" });
+      }
     }
     if (route.openItemId) {
       openDetailModal(route.openItemId);
@@ -280,6 +286,7 @@
       if (state.page === "catalog") {
         if (target === "learn" && state.type === "training") active = true;
         else if (target === "reference" && state.type === "guide") active = true;
+        else if (target === "practice" && state.type === "tool") active = true;
         else if (target === "research" && state.type === "research") active = true;
         else if (target === "catalog" && state.type === "all") active = true;
       }
@@ -291,7 +298,7 @@
   const ALLOWED_COVER_STYLES = new Set(["general", "management", "ai"]);
 
   function renderHomeFeatured() {
-    const items = CATALOG.filter((c) => c.featured);
+    const items = CATALOG.filter((c) => c.featured && c.type === "training");
     el.homeFeaturedGrid.innerHTML = items.map((item) => {
       const cov = item.cover || { style: "general", role: item.typeLabel, caption: "SECURITY" };
       const style = ALLOWED_COVER_STYLES.has(cov.style) ? cov.style : "general";
@@ -706,11 +713,15 @@
   document.getElementById("crumb-home-btn").addEventListener("click", () => goToHome());
   document.getElementById("go-all-from-purpose").addEventListener("click", () => goToCatalog({}));
   document.getElementById("go-all-from-new").addEventListener("click", () => goToCatalog({ type: "training" }));
-  document.getElementById("purpose-practice-btn").addEventListener("click", () => goToHome("roadmap-section"));
-  document.getElementById("audience-newcomer-btn").addEventListener("click", () => {
-    goToHome("roadmap-section");
-    showToast("新人向け教材（#39・#40）は開発ロードマップで整備中です");
-  });
+  const practiceBtn = document.getElementById("purpose-practice-btn");
+  if (practiceBtn) practiceBtn.addEventListener("click", () => goToCatalog({ type: "tool" }));
+  const newcomerBtn = document.getElementById("audience-newcomer-btn");
+  if (newcomerBtn) {
+    newcomerBtn.addEventListener("click", () => {
+      goToHome("roadmap-section");
+      showToast("新人向け教材（#39・#40）は開発ロードマップで整備中です");
+    });
+  }
 
   document.querySelectorAll("[data-nav]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -718,7 +729,7 @@
       if (nav === "home") goToHome();
       else if (nav === "learn") goToCatalog({ type: "training" });
       else if (nav === "reference") goToCatalog({ type: "guide" });
-      else if (nav === "practice") goToHome("roadmap-section");
+      else if (nav === "practice") goToCatalog({ type: "tool" });
       else if (nav === "research") goToCatalog({ type: "research" });
       else if (nav === "catalog") goToCatalog({});
     });
@@ -889,12 +900,16 @@
   for (const btn of document.querySelectorAll("[data-jump-audience]")) {
     btn.querySelector(".pill-sub").textContent = CATALOG.filter((x) => x.audiences.includes(btn.dataset.jumpAudience)).length + "件";
   }
-  for (const btn of document.querySelectorAll(".theme-card[data-jump-theme]")) {
-    btn.querySelector(".pill-sub").textContent = CATALOG.filter((x) => x.themes.includes(btn.dataset.jumpTheme)).length + "件";
+  for (const card of document.querySelectorAll(".theme-card[data-theme-label], .theme-card[data-jump-theme]")) {
+    const label = card.dataset.themeLabel || card.dataset.jumpTheme;
+    const badge = card.querySelector(".pill-sub");
+    if (badge && label) badge.textContent = CATALOG.filter((x) => x.themes.includes(label)).length + "件";
   }
-  document.getElementById("go-all-from-purpose").textContent = "すべての資料を見る（" + CATALOG.length + "件） →";
-  for (const type of ["all", "training", "guide", "research"]) {
-    document.getElementById("count-" + type).textContent = CATALOG.filter((x) => type === "all" || x.type === type).length;
+  const goAllBtn = document.getElementById("go-all-from-purpose");
+  if (goAllBtn) goAllBtn.textContent = "すべての資料を見る（" + CATALOG.length + "件） →";
+  for (const type of ["all", "training", "guide", "tool", "research"]) {
+    const cEl = document.getElementById("count-" + type);
+    if (cEl) cEl.textContent = CATALOG.filter((x) => type === "all" || x.type === type).length;
   }
 
   renderHomeFeatured();
