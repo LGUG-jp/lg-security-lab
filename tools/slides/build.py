@@ -23,7 +23,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from string import Template
 
-FOUNDATION_VERSION = "1.0.0"
+FOUNDATION_VERSION = "1.1.0"
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -203,6 +203,65 @@ def load_inline_js() -> str:
     js_path = SCRIPTS_DIR / "viewer.js"
     return js_path.read_text(encoding="utf-8").strip()
 
+EDITOR_BTN_HTML = '\n        <button type="button" id="btn-edit" class="tb-btn" aria-pressed="false" data-editor-only>編集</button>'
+
+EDITOR_CREDIT_HTML = '\n      <p data-change></p>'
+
+EDITOR_UI_HTML = """  <aside class="ed-bar" id="editor-bar" hidden aria-label="スライド編集ツールバー" data-editor-only>
+    <div class="ed-group">
+      <button type="button" class="ed-btn" id="ed-undo" disabled>元に戻す</button>
+      <button type="button" class="ed-btn" id="ed-redo" disabled>やり直す</button>
+      <button type="button" class="ed-btn" id="ed-less" disabled>文字−</button>
+      <button type="button" class="ed-btn" id="ed-size" disabled title="クリックで標準サイズに戻す">文字</button>
+      <button type="button" class="ed-btn" id="ed-more" disabled>文字＋</button>
+      <button type="button" class="ed-btn" id="ed-compare">変更前</button>
+      <button type="button" class="ed-btn" id="ed-preview">プレビュー</button>
+    </div>
+    <div class="ed-status">
+      <span id="ed-mode"></span>
+      <span id="ed-dirty" class="ed-dirty"></span>
+      <span id="ed-flash" class="ed-flash" aria-live="polite"></span>
+      <span id="ed-dest"></span>
+    </div>
+    <div class="ed-group">
+      <button type="button" class="ed-btn" id="ed-overwrite">上書き保存</button>
+      <button type="button" class="ed-btn" id="ed-save-as">別名で保存</button>
+      <button type="button" class="ed-btn" id="ed-backup">コピーを取得</button>
+      <button type="button" class="ed-btn is-primary" id="ed-publish">配布用を出力</button>
+      <button type="button" class="ed-btn" id="ed-help">使い方</button>
+      <button type="button" class="ed-btn" id="ed-leave">終了</button>
+    </div>
+  </aside>
+
+  <dialog class="deck-dialog" id="ed-help-dialog" aria-labelledby="ed-help-heading" data-editor-only>
+    <div class="dialog-head">
+      <h2 id="ed-help-heading">編集モードの使い方</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <p><strong>1. 文字の編集:</strong> ツールバーの「編集」を押すと、点線枠の文章をクリックして自自治体向けに書き換えられます（Esc で確定、Ctrl+Z / Ctrl+Y でやり直し）。</p>
+      <p><strong>2. 保存（再編集用）:</strong> 「上書き保存」「別名で保存」（対応ブラウザ）または「コピーを取得」で、次回も編集できるHTMLを保存します。</p>
+      <p><strong>3. 配布用を出力:</strong> 受講者へ配布する閲覧専用HTML（編集バーなし・実演や段階表示を初期状態へリセット済み）を書き出します。</p>
+      <p><strong>4. 出典・ライセンス:</strong> 本文を改変して保存・出力すると、「出典・権利」に改変の旨が自動記録されます。</p>
+    </div>
+  </dialog>
+
+"""
+
+
+def load_editor_css() -> str:
+    css_path = STYLES_DIR / "editor.css"
+    content = css_path.read_text(encoding="utf-8").strip()
+    if CSS_EXT_URL_RE.search(content) or CSS_IMPORT_RE.search(content):
+        raise ValueError(f"編集用CSSに外部参照が含まれています: {css_path}")
+    return content
+
+
+def load_editor_js() -> str:
+    js_path = SCRIPTS_DIR / "editor.js"
+    return js_path.read_text(encoding="utf-8").strip()
+
+
 
 def render_theme_selector(active_theme: str, allow_switch: bool) -> str:
     if not allow_switch:
@@ -226,7 +285,7 @@ def count_slides(slides_html: str) -> int:
     return len(re.findall(r"<section\b[^>]*\bclass=[\"'][^\"']*\bslide\b[^\"']*[\"'][^>]*>", slides_html, re.IGNORECASE))
 
 
-def build_deck(source_path: Path, theme_override: str | None = None) -> str:
+def build_deck(source_path: Path, theme_override: str | None = None, editable: bool = False) -> str:
     """原稿HTMLから決定的な単体HTML文字列を生成する。"""
     meta, sources_html, deck_css, slides_html = parse_manuscript(source_path)
 
@@ -267,15 +326,22 @@ def build_deck(source_path: Path, theme_override: str | None = None) -> str:
         inline_css=load_inline_css(),
         deck_css_block=(f"\n\n/* ===== deck-style ===== */\n@layer deck {{\n{deck_css}\n}}" if deck_css else ""),
         inline_js=load_inline_js(),
+        editor_css_block=(f"\n<style data-editor-only>\n{load_editor_css()}\n</style>" if editable else ""),
+        editor_btn_html=(EDITOR_BTN_HTML if editable else ""),
+        editor_credit_html=(EDITOR_CREDIT_HTML if editable else ""),
+        editor_ui_html=(EDITOR_UI_HTML if editable else ""),
+        editor_js_block=(f"\n<script data-editor-only>\n{load_editor_js()}\n</script>" if editable else ""),
     )
 
     return rendered.replace("\r\n", "\n").replace("\r", "\n")
 
 
-def watch_targets(source_path: Path) -> list[Path]:
+def watch_targets(source_path: Path, editable: bool = False) -> list[Path]:
     """--watch で監視する対象ファイル一覧（原稿・テンプレート・共通CSS/JS）を返す。"""
     targets = [source_path, TEMPLATE_PATH, SCRIPTS_DIR / "viewer.js"]
     targets.extend(STYLES_DIR / name for name in CSS_ORDER)
+    if editable:
+        targets.extend([STYLES_DIR / "editor.css", SCRIPTS_DIR / "editor.js"])
     return targets
 
 
@@ -290,10 +356,10 @@ def snapshot_mtimes(paths: list[Path]) -> dict[Path, int]:
     return snap
 
 
-def build_once(source_path: Path, output_path: Path, theme_override: str | None = None) -> int:
+def build_once(source_path: Path, output_path: Path, theme_override: str | None = None, editable: bool = False) -> int:
     """単発ビルドを実行して出力ファイルを書き出す。"""
     try:
-        built = build_deck(source_path, theme_override=theme_override)
+        built = build_deck(source_path, theme_override=theme_override, editable=editable)
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
@@ -312,6 +378,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true", help="書き出さず、既存出力と生成結果がバイト一致するか検証する")
     parser.add_argument("--watch", action="store_true", help="原稿や共通基盤の変更を監視し、保存時に自動で再ビルドする（Ctrl+C で終了）")
     parser.add_argument("--interval", type=float, default=0.5, help="--watch 時の監視間隔（秒・既定 0.5）")
+    parser.add_argument("--editable", action="store_true", help="自治体向けカスタマイズ編集バー＋配布用出力機能を組み込んだ編集可能版HTMLを生成する")
     parser.add_argument(
         "--theme",
         choices=sorted(ALLOWED_THEMES),
@@ -329,7 +396,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     try:
-        built = build_deck(args.source, theme_override=args.theme)
+        built = build_deck(args.source, theme_override=args.theme, editable=args.editable)
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
@@ -359,8 +426,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.watch:
-        rc = build_once(args.source, args.output, theme_override=args.theme)
-        targets = watch_targets(args.source)
+        rc = build_once(args.source, args.output, theme_override=args.theme, editable=args.editable)
+        targets = watch_targets(args.source, editable=args.editable)
         prev = snapshot_mtimes(targets)
         interval = max(0.1, float(args.interval))
         print(f"WATCHING: {args.source} (+ foundation files) -> {args.output} (Ctrl+C to stop)")
@@ -370,7 +437,7 @@ def main(argv: list[str] | None = None) -> int:
                 curr = snapshot_mtimes(targets)
                 if curr != prev:
                     prev = curr
-                    build_once(args.source, args.output, theme_override=args.theme)
+                    build_once(args.source, args.output, theme_override=args.theme, editable=args.editable)
         except KeyboardInterrupt:
             print("\nSTOPPED: watch mode ended.")
             return 0

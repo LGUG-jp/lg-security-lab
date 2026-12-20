@@ -29,7 +29,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 - **令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版・全21枚）**
   部長級・課長級等が単独で受講できます。所要時間の目安は個人受講で20〜30分、事例検討などの演習込みで約45分です。編集可能版では、事故時の報告先や役割分担を自団体の手順に合わせて変更できます。
-  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v1_0_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_v1_0.html)
+  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management.html)
   - [利用手順](docs/training/management/2026/README_JA.txt) ／ [出典・確認状況](docs/training/management/2026/SOURCES.md) ／ [変更履歴](docs/training/management/2026/CHANGELOG.md)
 
 #### セキュリティ研修　テーマ別（AI脆弱性診断・公開版 v1.1）
@@ -75,13 +75,13 @@ AI脆弱性診断は、これらの分類を横断するテーマ別コンテン
 
 ### 1. そのまま研修で使う
 
-1. ポータルサイトから対象の閲覧版（一般職員向け `R8_security_common_v1_1_view.html`、管理職向け `R8_management_v1_0_view.html`） を開くか、端末に保存して Edge または Chrome で開きます。
+1. ポータルサイトから対象の閲覧版（一般職員向け `R8_security_common_v1_1_view.html`、管理職向け `R8_management_view.html`） を開くか、端末に保存して Edge または Chrome で開きます。
 2. 左右の矢印キーでページ移動、`Home` で表紙、`End` でまとめ、`F` で全画面表示に切り替えられます。
 3. 研修スライドの表示にインターネット接続は不要です（閉域環境でも動作します）。
 
 ### 2. 所属自治体に合わせてカスタマイズする
 
-1. 編集可能版（一般職員向け `R8_security_common_v1_1.html`、管理職向け `R8_management_v1_0.html`）を端末に保存してブラウザで開き、`E` キーで簡易エディターを起動します。
+1. 編集可能版（一般職員向け `R8_security_common_v1_1.html`、管理職向け `R8_management.html`）を端末に保存してブラウザで開き、ツールバーの「編集」ボタン（一般職員向け v1.1 は `E` キー）で簡易エディターを起動します。
 2. 団体名、報告先や初動の手順（一般職員向け20ページ、管理職向け17ページ）、庁内ルールやツール利用範囲などを書き換えます。
 3. 「コピーを取得」で再編集用 HTML を保存し、「配布用を出力」で編集機能を除いた閲覧用 HTML を出力します。
 4. PDF で配布する場合は、出力した閲覧用 HTML をブラウザで開き、`Ctrl + P`（背景のグラフィックを有効、ヘッダー・フッターをオフ）で PDF として保存します。表紙を含む研修21ページと末尾の権利表示1ページを一緒に配布してください。

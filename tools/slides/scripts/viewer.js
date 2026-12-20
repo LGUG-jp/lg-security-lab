@@ -114,6 +114,12 @@
     const slide = slides[current];
     syncSteps(slide);
 
+    if (root.dataset.view === "present") {
+      document.querySelectorAll("button[data-toggle-target]").forEach((btn) => {
+        if (!slide.contains(btn)) setToggleState(btn, false);
+      });
+    }
+
     if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
     if (progressFill) progressFill.style.inlineSize = `${((current + 1) / slides.length) * 100}%`;
 
@@ -206,6 +212,33 @@
       goToSlide(current - 1, "full");
     }
   }
+
+  /* Generic accessible reveal/demo toggles (data-toggle-target / data-toggle-class) */
+  function setToggleState(btn, open) {
+    const targetId = btn.dataset.toggleTarget;
+    const target = targetId ? document.getElementById(targetId) : null;
+    if (!target) return;
+    btn.setAttribute("aria-expanded", String(open));
+    const cls = btn.dataset.toggleClass;
+    if (cls) {
+      target.classList.toggle(cls, open);
+    } else {
+      target.hidden = !open;
+    }
+    const labelEl = btn.querySelector("[data-toggle-label]") || btn;
+    const openLabel = btn.dataset.labelOpen;
+    const closeLabel = btn.dataset.labelClose;
+    if (openLabel && closeLabel) {
+      labelEl.textContent = open ? closeLabel : openLabel;
+    }
+  }
+
+  document.querySelectorAll("button[data-toggle-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      setToggleState(btn, open);
+    });
+  });
 
   /* Populate TOC */
   if (tocList) {
