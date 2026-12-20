@@ -1957,6 +1957,9 @@
 
 /* LG-Security-Lab Common Slide Foundation — A4 Landscape Print (Mode-Independent) */
 @layer print {
+  .print-rights-sheet {
+    display: none;
+  }
   @page {
     size: A4 landscape;
     margin: 0;
@@ -2011,8 +2014,114 @@
     }
 
     .slide:last-of-type {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .print-rights-sheet {
+      display: grid !important;
+      grid-template-rows: auto 1fr auto;
+      gap: 24px;
+      position: relative;
+      inline-size: 1600px !important;
+      block-size: 900px !important;
+      padding: 48px 64px 36px !important;
+      margin: 0 !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: none !important;
+      overflow: hidden !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
       break-after: auto;
       page-break-after: auto;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+      zoom: 0.701;
+    }
+    .prs-head {
+      padding-block-end: 16px;
+      border-block-end: 3px solid var(--theme-primary);
+    }
+    .prs-kicker {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--theme-primary);
+      letter-spacing: 0.04em;
+      margin-block-end: 8px;
+    }
+    .prs-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .prs-body {
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+    .prs-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+    }
+    .prs-meta strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #475569;
+      margin-block-end: 4px;
+    }
+    .prs-meta span {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .prs-license {
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: var(--theme-soft);
+      border-inline-start: 6px solid var(--theme-primary);
+      display: grid;
+      gap: 8px;
+      font-size: 19px;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+    .prs-sources {
+      display: grid;
+      gap: 10px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+    .prs-sources h3 {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--theme-primary);
+    }
+    .prs-sources code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16.5px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .prs-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block-start: 14px;
+      border-block-start: 1px solid #cbd5e1;
+      font-size: 15px;
+      color: #475569;
+      font-weight: 700;
     }
 
     [data-step], .svg-layer.is-dim, .svg-layer.is-lit {
@@ -3215,7 +3324,7 @@
   <main class="deck-viewport" id="main-content">
     <div class="stage" id="stage">
 <!--
-  LG-Security-Lab 共通スライド基盤 v1.1.0 正本原稿
+  LG-Security-Lab 共通スライド基盤 v1.2.0 正本原稿
   教材: 令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）
   生成: python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management_view.html
 -->
@@ -4529,6 +4638,33 @@
     <span class="slide-num" style="color:rgba(255,255,255,0.88);">21 / 21</span>
   </footer>
 </section>
+      <section class="print-rights-sheet" aria-label="出典・ライセンス・版情報">
+        <header class="prs-head">
+          <div class="prs-kicker">出典・ライセンス・権利表示（印刷・配布用付録）</div>
+          <h2 class="prs-title">令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）</h2>
+        </header>
+        <div class="prs-body">
+          <div class="prs-meta">
+            <div><strong>配布元</strong><span>LG-Security-Lab</span></div>
+            <div><strong>教材版</strong><span>v1.1</span></div>
+            <div><strong>基準日</strong><span>2026年12月19日</span></div>
+            <div><strong>スライド基盤</strong><span>v1.2.0</span></div>
+          </div>
+          <div class="prs-license">
+            <p><strong>ライセンス：</strong>本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
+            <p>改変・再配布時は、配布元・初版制作クレジット・版情報・ライセンス表記および変更履歴を保持してください。</p>
+          </div>
+          <div class="prs-sources">
+            <h3>出典・配布情報</h3>
+<p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.2.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
+  <p>主な公開出典：地方自治法 第244条の5第2項・第244条の6、地方自治法施行規則 第16条の3（令和8年総務省令第80号）、IPA『AIセキュリティ短信』2026年11月号・12月号、IPA PHPの脆弱性（CVE-2024-4577）注意喚起、個人情報保護委員会『個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）』令和8年12月一部改正版（詳細は同ディレクトリの SOURCES.md 参照）。</p>
+          </div>
+        </div>
+        <footer class="prs-foot">
+          <span>※ 本ページは印刷・PDF配布時の権利表示・出典案内ページです（画面投影時は非表示）。</span>
+          <span>出典・権利</span>
+        </footer>
+      </section>
     </div>
   </main>
 
@@ -4562,7 +4698,7 @@
     <div class="dialog-body">
       <p><strong>教材版:</strong> v1.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v1.2.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
-<p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.1.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
+<p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.2.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
   <p>主な公開出典：地方自治法 第244条の5第2項・第244条の6、地方自治法施行規則 第16条の3（令和8年総務省令第80号）、IPA『AIセキュリティ短信』2026年11月号・12月号、IPA PHPの脆弱性（CVE-2024-4577）注意喚起、個人情報保護委員会『個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）』令和8年12月一部改正版（詳細は同ディレクトリの SOURCES.md 参照）。</p>
     </div>
   </dialog>

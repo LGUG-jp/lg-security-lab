@@ -1,33 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="令和8年度 管理職向け情報セキュリティ研修 表紙">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="令和8年度 管理職向け情報セキュリティ研修 表紙（全国自治体共通版 v1.1）">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#331222"/>
-      <stop offset="55%" stop-color="#4e1d34"/>
-      <stop offset="100%" stop-color="#612541"/>
+      <stop offset="0%" stop-color="#361425"/>
+      <stop offset="58%" stop-color="#5a1b36"/>
+      <stop offset="100%" stop-color="#7a2044"/>
     </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="45%" r="42%">
+      <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#9f2854" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#361425" stop-opacity="0"/>
+    </radialGradient>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#f5cb8a" stroke-opacity="0.06" stroke-width="1"/>
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#f9a8d4" stroke-opacity="0.06" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
   <rect width="640" height="360" fill="url(#grid)"/>
-  <circle cx="566" cy="212" r="102" fill="none" stroke="#f5cb8a" stroke-opacity="0.34" stroke-width="1.5"/>
-  <circle cx="554" cy="204" r="88" fill="none" stroke="#f5cb8a" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- 管理職向け固有モチーフ：盾＋羅針盤（コンパス） -->
+  <g transform="translate(504, 154) scale(0.45)" fill="none" stroke="#f9a8d4">
+    <circle r="206" stroke-opacity="0.24" stroke-width="2.2" stroke-dasharray="8 8"/>
+    <circle r="154" stroke-opacity="0.32" stroke-width="2.2"/>
+    <circle r="106" stroke-opacity="0.46" stroke-width="2.2"/>
+    <circle cx="0" cy="-206" r="7" fill="#f9a8d4" stroke="none"/>
+    <circle cx="178" cy="103" r="7" fill="#f9a8d4" stroke="none"/>
+    <circle cx="-178" cy="103" r="7" fill="#f9a8d4" stroke="none"/>
+    <path d="M0 -94 L80 -60 V12 C80 68 45 108 0 126 C-45 108 -80 68 -80 12 V-60 Z"
+          fill="#9f2854" fill-opacity="0.42" stroke="#f9a8d4" stroke-opacity="0.95" stroke-width="4.4"/>
+    <circle cx="0" cy="8" r="40" fill="#ffffff" fill-opacity="0.07" stroke="#f9a8d4" stroke-width="2.6" stroke-opacity="0.78"/>
+    <polygon points="0,-24 11,8 0,2 -11,8" fill="#ffffff" stroke="none"/>
+    <polygon points="0,40 11,8 0,14 -11,8" fill="#f9a8d4" fill-opacity="0.82" stroke="none"/>
+    <circle cx="0" cy="8" r="5" fill="#9f2854" stroke="#ffffff" stroke-width="2.2"/>
+  </g>
+
   <g font-family="BIZ UDPGothic, Noto Sans CJK JP, Yu Gothic UI, Meiryo, sans-serif">
-    <text x="36" y="78" fill="#f5cb8a" font-size="14" font-weight="700" letter-spacing="1.2">令和8年度　管理職向け情報セキュリティ研修</text>
-    <text x="36" y="128" fill="#ffffff" font-size="34" font-weight="800">管理職の判断で、</text>
-    <text x="36" y="172" fill="#f5cb8a" font-size="34" font-weight="800">住民の情報<tspan fill="#ffffff">を守る</tspan></text>
-    <text x="36" y="210" fill="#ebd6df" font-size="14">自部署で、誰がどんな情報を扱っていますか？</text>
-    <text x="36" y="232" fill="#ebd6df" font-size="14">日頃の点検から、事故の第一報を受けたときの指示まで。</text>
-    <g font-size="11.5" fill="#f3e2ea">
-      <rect x="36" y="256" width="110" height="24" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#f5cb8a" stroke-opacity="0.4"/>
-      <text x="91" y="272" text-anchor="middle">管理職向け 標準版</text>
-      <rect x="154" y="256" width="108" height="24" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#f5cb8a" stroke-opacity="0.4"/>
-      <text x="208" y="272" text-anchor="middle">全国自治体共通版</text>
-      <rect x="270" y="256" width="46" height="24" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#f5cb8a" stroke-opacity="0.4"/>
-      <text x="293" y="272" text-anchor="middle">v1.0</text>
-      <rect x="36" y="288" width="218" height="24" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#f5cb8a" stroke-opacity="0.4"/>
-      <text x="145" y="304" text-anchor="middle">個人受講 20〜30分／演習込み 約45分</text>
+    <rect x="34" y="42" width="288" height="24" rx="12" fill="#ffffff" fill-opacity="0.09" stroke="#f9a8d4" stroke-opacity="0.4"/>
+    <text x="178" y="58" text-anchor="middle" fill="#f9a8d4" font-size="10.5" font-weight="700">令和8年度 管理職向け情報セキュリティ研修｜標準版</text>
+
+    <text x="34" y="122" fill="#ffffff" font-size="33" font-weight="800">管理職の判断で、</text>
+    <text x="34" y="166" fill="#f9a8d4" font-size="33" font-weight="800">住民の情報を守る</text>
+
+    <text x="34" y="206" fill="#fce7f3" font-size="13">自部署で、誰がどんな情報を扱っていますか？</text>
+    <text x="34" y="228" fill="#fce7f3" font-size="13">日頃の点検から、事故の第一報を受けたときの指示まで。</text>
+
+    <!-- 統一フッターメタ帯 -->
+    <line x1="34" y1="286" x2="606" y2="286" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/>
+    <g font-size="10.5" fill="#fce7f3">
+      <text x="34" y="310"><tspan fill="#f9a8d4" font-weight="700">対象 </tspan>管理職向け（部長級・課長級等）</text>
+      <text x="234" y="310"><tspan fill="#f9a8d4" font-weight="700">版数 </tspan>全国自治体共通版 v1.1</text>
+      <text x="394" y="310"><tspan fill="#f9a8d4" font-weight="700">所要時間 </tspan>個人 20〜30分／演習込み 約45分</text>
     </g>
+    <text x="34" y="334" fill="#f5b8d5" font-size="10">LG-Security-Lab ／ 本文 CC BY 4.0・コード MIT ／ 共通基盤 v1.2.0</text>
   </g>
 </svg>

@@ -172,6 +172,7 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn('data-show-layout-labels="true"', built)
         self.assertIn('el.inert = !visible', built)
         self.assertIn('data-compose="fill"', built)
+        self.assertIn('class="print-rights-sheet"', built)
 
     def test_published_v1_1_hides_layout_labels_and_uses_density(self) -> None:
         built = slide_build.build_deck(PUB_V11_SRC)
@@ -288,6 +289,10 @@ class SlideBuilderTests(unittest.TestCase):
         edit_out = ROOT / "docs/training/general/2026/R8_security_common.html"
         self.assertEqual(slide_build.main(["--check", str(src), "-o", str(view_out)]), 0)
         self.assertEqual(slide_build.main(["--check", "--editable", str(src), "-o", str(edit_out)]), 0)
+        built = slide_build.build_deck(src)
+        self.assertEqual(len(re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', built)), 21)
+        self.assertIn('class="print-rights-sheet"', built)
+        self.assertIn('@yu-k5', built)
 
 
 if __name__ == "__main__":

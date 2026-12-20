@@ -1,5 +1,8 @@
 /* LG-Security-Lab Common Slide Foundation — A4 Landscape Print (Mode-Independent) */
 @layer print {
+  .print-rights-sheet {
+    display: none;
+  }
   @page {
     size: A4 landscape;
     margin: 0;
@@ -54,8 +57,114 @@
     }
 
     .slide:last-of-type {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .print-rights-sheet {
+      display: grid !important;
+      grid-template-rows: auto 1fr auto;
+      gap: 24px;
+      position: relative;
+      inline-size: 1600px !important;
+      block-size: 900px !important;
+      padding: 48px 64px 36px !important;
+      margin: 0 !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: none !important;
+      overflow: hidden !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
       break-after: auto;
       page-break-after: auto;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+      zoom: 0.701;
+    }
+    .prs-head {
+      padding-block-end: 16px;
+      border-block-end: 3px solid var(--theme-primary);
+    }
+    .prs-kicker {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--theme-primary);
+      letter-spacing: 0.04em;
+      margin-block-end: 8px;
+    }
+    .prs-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .prs-body {
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+    .prs-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+    }
+    .prs-meta strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #475569;
+      margin-block-end: 4px;
+    }
+    .prs-meta span {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .prs-license {
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: var(--theme-soft);
+      border-inline-start: 6px solid var(--theme-primary);
+      display: grid;
+      gap: 8px;
+      font-size: 19px;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+    .prs-sources {
+      display: grid;
+      gap: 10px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+    .prs-sources h3 {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--theme-primary);
+    }
+    .prs-sources code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16.5px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .prs-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block-start: 14px;
+      border-block-start: 1px solid #cbd5e1;
+      font-size: 15px;
+      color: #475569;
+      font-weight: 700;
     }
 
     [data-step], .svg-layer.is-dim, .svg-layer.is-lit {
