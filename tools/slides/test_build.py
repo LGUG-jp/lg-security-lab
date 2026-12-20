@@ -16,8 +16,8 @@ from tools.slides import build as slide_build
 ROOT = Path(__file__).resolve().parents[2]
 STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
 STARTER_OUT = ROOT / "tools/slides/starter/starter_view.html"
-PUB_V11_SRC = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1.src.html"
-PUB_V11_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html"
+PUB_V11_SRC = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html"
+PUB_V11_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html"
 EDITOR_JS = slide_build.SCRIPTS_DIR / "editor.js"
 MGMT_SRC = slide_build.ROOT / "docs/training/management/2026/R8_management.src.html"
 MGMT_VIEW_OUT = slide_build.ROOT / "docs/training/management/2026/R8_management_view.html"

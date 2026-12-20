@@ -350,14 +350,14 @@
       ],
       "primary_action": {
         "label": "スライドを開く",
-        "href": "training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html"
+        "href": "training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html"
       },
       "secondary_actions": [
         {
           "label": "閲覧用HTMLをダウンロード",
           "sub": "オフライン投影・配布用",
-          "href": "training/topics/ai-vulnerability/2026/ai-vulnerability-training_v1_1_view.html",
-          "download": "ai-vulnerability-training_v1_1_view.html"
+          "href": "training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html",
+          "download": "ai-vulnerability-training_view.html"
         },
         {
           "label": "利用手順（README_JA.txt）",
