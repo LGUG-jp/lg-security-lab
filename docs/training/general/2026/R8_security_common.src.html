@@ -25,18 +25,17 @@
 </template>
 
 <style id="deck-style">
-  /* ===== 令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2） ===== */
+  /* ===== 令和8年度 自治体職員向け情報セキュリティ研修（プロジェクター投影・図解重視版 v1.2） ===== */
 
-  /* プロジェクター投影・幅広い職員層向けの視認性強化 */
-  .slide-kicker { font-size: 16px; }
-  .slide-title { font-size: 37px; line-height: 1.24; }
-  .slide-lead { font-size: 20.5px; line-height: 1.44; }
-  .callout { font-size: 18.5px; padding: 13px 18px; line-height: 1.45; }
+  /* プロジェクター投影・後方座席からの視認性を最優先した文字サイズ設計 */
+  .slide-kicker { font-size: 16.5px; }
+  .slide-title { font-size: 39px; line-height: 1.22; letter-spacing: -0.015em; }
+  .slide-lead { font-size: 21.5px; line-height: 1.42; }
+  .callout { font-size: 20px; padding: 14px 20px; line-height: 1.44; font-weight: 700; }
   .slide-foot { font-size: 14.5px; }
 
   .hero-line { display: block; }
-  .hero-accent { color: var(--theme-accent-bright); }
-  #g01 .hero-sub { max-inline-size: none; font-size: 25px; }
+  #g01 .hero-sub { max-inline-size: none; font-size: 25.5px; line-height: 1.5; }
 
   .g-body {
     display: grid;
@@ -44,8 +43,8 @@
     align-content: center;
   }
 
-  /* 図解SVGコンテナ */
-  .g-svg-box {
+  /* 図解SVGステージ（枠を最小限に抑え、図を大きく見せる） */
+  .g-svg-stage {
     width: 100%;
     border-radius: var(--radius-md);
     background: var(--surface-subtle);
@@ -54,95 +53,34 @@
     display: grid;
     place-items: center;
   }
-  .g-svg-box svg { width: 100%; height: auto; display: block; }
+  .g-svg-stage.is-transparent {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .g-svg-stage svg { width: 100%; height: auto; display: block; }
 
-  /* 2分割グリッド */
-  .g-split {
+  /* 2ペイン図解レイアウト（図解 × 枠なしリスト） */
+  .g-visual-split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    align-items: stretch;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+    align-items: center;
   }
-  .g-split.is-wide-left { grid-template-columns: 1.12fr 0.88fr; }
-  .g-split.is-wide-right { grid-template-columns: 0.88fr 1.12fr; }
+  .g-visual-split.is-wide-left { grid-template-columns: 1.15fr 0.85fr; }
+  .g-visual-split.is-wide-right { grid-template-columns: 0.88fr 1.12fr; }
 
-  /* 3列カード・フロー */
-  .g-cards-3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
-  }
-  .g-card {
-    padding: 22px 24px;
-    border-radius: var(--radius-md);
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-subtle);
-    border-block-start: 4px solid var(--theme-primary);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .g-card.is-accent { border-block-start-color: var(--theme-accent); background: var(--theme-soft); }
-  .g-card.is-danger { border-block-start-color: var(--sem-danger); background: var(--sem-danger-bg); }
-  .g-card.is-ok { border-block-start-color: var(--sem-ok); background: var(--sem-ok-bg); }
-  .g-card.is-warn { border-block-start-color: var(--sem-warn); background: var(--sem-warn-bg); }
-  .g-card-num {
-    display: inline-grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--theme-primary), var(--theme-accent));
-    color: #ffffff;
-    font-size: 16.5px;
-    font-weight: 900;
-  }
-  .g-card-tag {
-    display: inline-block;
-    align-self: flex-start;
-    padding: 3px 11px;
-    border-radius: 999px;
-    background: var(--theme-soft);
-    color: var(--theme-primary);
-    font-size: 13.5px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-  }
-  .g-card.is-danger .g-card-tag { background: #ffffff; color: var(--sem-danger); }
-  .g-card.is-ok .g-card-tag { background: #ffffff; color: var(--sem-ok); }
-  .g-card h3 {
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--ink-primary);
-    line-height: 1.32;
-  }
-  .g-card p {
-    font-size: 19px;
-    color: var(--ink-secondary);
-    line-height: 1.5;
-  }
-  .g-card-sub {
-    margin-block-start: auto;
-    padding-block-start: 10px;
-    border-block-start: 1px dashed var(--border-strong);
-    font-size: 16.5px;
-    font-weight: 700;
-    color: var(--theme-primary);
-    line-height: 1.45;
-  }
-
-  /* 枠なし番号リスト */
+  /* 枠なし番号付きタイポグラフィリスト（カード脱却・大文字） */
   .g-stack {
     display: grid;
     gap: 0;
   }
   .g-stack-item {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-columns: 48px minmax(0, 1fr);
     gap: 14px;
     padding: 13px 0;
-    border-block-end: 1px solid var(--border-subtle);
+    border-block-end: 1.5px solid var(--border-subtle);
     align-items: start;
   }
   .g-stack-item:first-child { padding-block-start: 0; }
@@ -150,84 +88,126 @@
   .g-stack-num {
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
     border-radius: 10px;
     background: var(--theme-soft);
     color: var(--theme-primary);
-    font-size: 16px;
+    font-size: 19px;
     font-weight: 900;
+    margin-block-start: 2px;
   }
   .g-stack-item h3 {
-    font-size: 21px;
+    font-size: 24px;
     font-weight: 800;
     color: var(--ink-primary);
-    line-height: 1.34;
-    margin-block-end: 3px;
+    line-height: 1.3;
+    margin-block-end: 4px;
   }
   .g-stack-item p {
-    font-size: 19px;
+    font-size: 20.5px;
+    color: var(--ink-secondary);
+    line-height: 1.46;
+  }
+  .g-stack-ex {
+    margin-block-start: 6px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--theme-primary);
+    line-height: 1.42;
+  }
+
+  /* 枠なし3列ストリップ（上線アクセントのみ・カード箱を作らない） */
+  .g-cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    align-items: start;
+  }
+  .g-col {
+    padding-block-start: 14px;
+    border-block-start: 4px solid var(--theme-primary);
+    display: grid;
+    gap: 8px;
+  }
+  .g-col.is-accent { border-block-start-color: var(--theme-accent); }
+  .g-col.is-ok { border-block-start-color: var(--sem-ok); }
+  .g-col.is-warn { border-block-start-color: var(--sem-warn); }
+  .g-col-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .g-col-num {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--theme-primary);
+    line-height: 1;
+  }
+  .g-col.is-ok .g-col-num { color: var(--sem-ok); }
+  .g-col.is-warn .g-col-num { color: var(--sem-warn); }
+  .g-col h3 {
+    font-size: 23.5px;
+    font-weight: 900;
+    color: var(--ink-primary);
+    line-height: 1.28;
+  }
+  .g-col p {
+    font-size: 20px;
     color: var(--ink-secondary);
     line-height: 1.48;
   }
 
-  /* 箇条書き（NG/OK対比・説明パネル） */
-  .g-panel {
-    padding: 24px 26px;
+  /* オープン NG / OK 帯（枠線ではなく左アクセントバー＋余白で整理） */
+  .g-compare-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .g-band {
+    padding: 20px 24px;
     border-radius: var(--radius-md);
     background: var(--surface-subtle);
-    border: 1.5px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-primary);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
-  .g-panel.is-dark {
-    background: linear-gradient(145deg, var(--theme-dark), #143661);
+  .g-band.is-danger { background: var(--sem-danger-bg); border-inline-start-color: var(--sem-danger); }
+  .g-band.is-ok { background: var(--sem-ok-bg); border-inline-start-color: var(--sem-ok); }
+  .g-band.is-primary { background: var(--theme-soft); border-inline-start-color: var(--theme-primary); }
+  .g-band.is-dark {
+    background: linear-gradient(148deg, var(--theme-dark), #143661);
     color: #ffffff;
-    border-color: transparent;
-    box-shadow: 0 12px 28px rgba(11, 30, 58, 0.22);
+    border-inline-start: 6px solid var(--theme-accent-bright);
+    box-shadow: 0 14px 30px rgba(11, 30, 58, 0.22);
   }
-  .g-panel.is-dark h3 { color: #ffffff; }
-  .g-panel.is-dark p { color: #e2ecf8; }
-  .g-panel.is-danger {
-    background: var(--sem-danger-bg);
-    border-color: var(--sem-danger-bd);
-    border-inline-start: 6px solid var(--sem-danger);
-  }
-  .g-panel.is-ok {
-    background: var(--sem-ok-bg);
-    border-color: var(--sem-ok-bd);
-    border-inline-start: 6px solid var(--sem-ok);
-  }
-  .g-panel.is-primary {
-    background: var(--theme-soft);
-    border-color: #b7d7f6;
-    border-inline-start: 6px solid var(--theme-primary);
-  }
-  .g-panel h3 {
-    font-size: 23px;
+  .g-band h3 {
+    font-size: 25px;
     font-weight: 900;
     color: var(--ink-primary);
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    line-height: 1.28;
   }
-  .g-panel.is-danger h3 { color: var(--sem-danger); }
-  .g-panel.is-ok h3 { color: var(--sem-ok); }
-  .g-panel.is-primary h3 { color: var(--theme-primary); }
-  .g-list {
+  .g-band.is-danger h3 { color: var(--sem-danger); }
+  .g-band.is-ok h3 { color: var(--sem-ok); }
+  .g-band.is-primary h3 { color: var(--theme-primary); }
+  .g-band.is-dark h3 { color: #ffffff; }
+  .g-band.is-dark p { color: #e2ecf8; font-size: 19px; line-height: 1.46; }
+
+  .g-bullets {
     display: grid;
     gap: 12px;
   }
-  .g-list li {
+  .g-bullets li {
     position: relative;
     padding-inline-start: 24px;
-    font-size: 20px;
-    line-height: 1.48;
+    font-size: 22px;
+    line-height: 1.44;
     color: var(--ink-primary);
-    font-weight: 600;
+    font-weight: 700;
   }
-  .g-list li::before {
+  .g-bullets li::before {
     content: "";
     position: absolute;
     inset-inline-start: 0;
@@ -237,48 +217,29 @@
     border-radius: 50%;
     background: var(--theme-primary);
   }
-  .g-panel.is-danger .g-list li::before { background: var(--sem-danger); }
-  .g-panel.is-ok .g-list li::before { background: var(--sem-ok); }
-  .g-panel.is-dark .g-list li { color: #f1f5f9; }
-  .g-panel.is-dark .g-list li::before { background: var(--theme-accent-bright); }
+  .g-band.is-danger .g-bullets li::before { background: var(--sem-danger); }
+  .g-band.is-ok .g-bullets li::before { background: var(--sem-ok); }
+  .g-band.is-dark .g-bullets li { color: #f8fafc; font-size: 20px; }
+  .g-band.is-dark .g-bullets li::before { background: var(--theme-accent-bright); }
 
-  /* P02 KPIハイライト */
+  /* P02 KPIビッグナンバー */
   .g-kpi-row {
     display: flex;
     align-items: baseline;
     gap: 14px;
     flex-wrap: wrap;
-    margin-block: 4px;
   }
-  .g-kpi-before {
-    font-size: 22px;
-    font-weight: 700;
-    color: #cbd5e1;
-  }
-  .g-kpi-arrow {
-    font-size: 24px;
-    font-weight: 900;
-    color: var(--theme-accent-bright);
-  }
-  .g-kpi-num {
-    font-size: 56px;
-    font-weight: 900;
-    color: #fde047;
-    line-height: 1.05;
-    font-variant-numeric: tabular-nums;
-  }
-  .g-kpi-unit {
-    font-size: 24px;
-    font-weight: 800;
-    color: #ffffff;
-  }
+  .g-kpi-before { font-size: 23px; font-weight: 700; color: #cbd5e1; }
+  .g-kpi-arrow { font-size: 26px; font-weight: 900; color: var(--theme-accent-bright); }
+  .g-kpi-num { font-size: 62px; font-weight: 900; color: #fde047; line-height: 1; font-variant-numeric: tabular-nums; }
+  .g-kpi-unit { font-size: 25px; font-weight: 800; color: #ffffff; }
 
   /* P04 インタラクティブQ&A帯 */
   .g-qa-bar {
-    padding: 16px 22px;
+    padding: 15px 22px;
     border-radius: var(--radius-md);
-    background: var(--surface-subtle);
-    border: 1.5px solid var(--border-strong);
+    background: var(--theme-soft);
+    border: 1.5px solid #b7d7f6;
   }
   .g-qa-head {
     display: flex;
@@ -291,114 +252,161 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 21px;
-    font-weight: 800;
-    color: var(--ink-primary);
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--theme-dark);
   }
   .g-qa-badge {
     display: inline-grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 900;
+  }
+  #caseAnswer { font-size: 20px; line-height: 1.48; }
+
+  /* P05 Before / After シフト */
+  .g-shift-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 70px 1.18fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .g-shift-arrow {
+    display: grid;
+    place-items: center;
+  }
+
+  /* P06 8項目（カード脱却：2列×4行の開放的インデックス表） */
+  .g-law-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 34px;
+    row-gap: 4px;
+  }
+  .g-law-row {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 11px 14px;
+    border-block-end: 1.5px solid var(--border-subtle);
+  }
+  .g-law-row.is-focus {
+    border-radius: var(--radius-md);
+    background: var(--theme-soft);
+    border: 2px solid var(--theme-primary);
+    box-shadow: 0 6px 18px rgba(21, 87, 160, 0.14);
+  }
+  .g-law-num {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
     background: var(--theme-primary);
     color: #ffffff;
     font-size: 18px;
     font-weight: 900;
   }
-
-  /* P05 Before/After */
-  .g-ba-grid {
-    display: grid;
-    grid-template-columns: 1fr 56px 1.15fr;
-    gap: 16px;
-    align-items: stretch;
-  }
-  .g-ba-arrow {
-    display: grid;
-    place-items: center;
-    font-size: 36px;
+  .g-law-row h3 {
+    font-size: 22px;
     font-weight: 900;
-    color: var(--theme-primary);
-  }
-
-  /* P06 8項目 4x2 グリッド */
-  .g-grid-8 {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .g-item-8 {
-    padding: 16px 18px;
-    border-radius: var(--radius-md);
-    background: var(--surface-subtle);
-    border: 1.5px solid var(--border-subtle);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .g-item-8.is-focus-card {
-    background: var(--theme-soft);
-    border-color: var(--theme-primary);
-    border-width: 2px;
-    box-shadow: 0 6px 18px rgba(21, 87, 160, 0.14);
-  }
-  .g-item-8-head {
+    color: var(--ink-primary);
+    line-height: 1.25;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
-  .g-item-8-num {
-    display: inline-grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
+  .g-law-row p {
+    font-size: 19px;
+    color: var(--ink-secondary);
+    line-height: 1.38;
+    margin-block-start: 2px;
+  }
+  .g-law-pill {
+    padding: 2px 10px;
+    border-radius: 999px;
     background: var(--theme-primary);
     color: #ffffff;
-    font-size: 15px;
-    font-weight: 900;
-    flex: none;
+    font-size: 13.5px;
+    font-weight: 800;
   }
-  .g-item-8 h3 { font-size: 19px; font-weight: 800; color: var(--ink-primary); line-height: 1.28; }
-  .g-item-8 p { font-size: 17px; color: var(--ink-secondary); line-height: 1.42; }
 
-  /* P07 & P21 ダーク高インパクトカード */
-  .g-dark-cards {
+  /* P07 ダーク3本柱（カードではなく大型タイポグラフィ柱） */
+  .g-pillars {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    margin-block-start: 10px;
+    gap: 32px;
+    margin-block-start: 8px;
   }
-  .g-dark-card {
-    padding: 28px 26px;
-    border-radius: var(--radius-lg);
-    background: rgba(255, 255, 255, 0.11);
-    border: 1.5px solid rgba(255, 255, 255, 0.24);
+  .g-pillar {
+    position: relative;
+    padding-block-start: 20px;
     border-block-start: 5px solid var(--theme-accent-bright);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
-  .g-dark-num {
-    display: inline-grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: rgba(125, 211, 252, 0.2);
-    border: 1.5px solid var(--theme-accent-bright);
-    color: var(--theme-accent-bright);
-    font-size: 24px;
+  .g-pillar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .g-pillar-num {
+    font-size: 56px;
     font-weight: 900;
+    line-height: 1;
+    color: var(--theme-accent-bright);
+    font-variant-numeric: tabular-nums;
   }
-  .g-dark-card h3 { font-size: 25px; font-weight: 900; color: #ffffff; line-height: 1.32; }
-  .g-dark-card p { font-size: 19.5px; color: #e2ecf8; line-height: 1.52; font-weight: 600; }
+  .g-pillar h3 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.32;
+  }
+  .g-pillar p {
+    font-size: 21px;
+    color: #e2ecf8;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  /* P12 大見出しステートメント帯 */
+  .g-claim-hero {
+    padding: 24px 32px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--theme-dark), var(--theme-primary));
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: 0 14px 30px rgba(11, 30, 58, 0.2);
+  }
+  .g-claim-hero .big-claim {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #fde047;
+  }
+  .g-claim-hero p {
+    font-size: 21px;
+    color: #e2ecf8;
+    line-height: 1.48;
+    margin-block-start: 6px;
+  }
 
   /* P15 MFA 数式帯 */
   .g-eq-bar {
     display: grid;
-    grid-template-columns: 1fr auto 1fr auto 1.1fr;
+    grid-template-columns: 1fr auto 1fr auto 1.15fr;
     gap: 14px;
     align-items: center;
     padding: 16px 22px;
@@ -407,10 +415,10 @@
     border: 1.5px solid #b7d7f6;
   }
   .g-eq-box {
-    padding: 12px 16px;
+    padding: 13px 16px;
     border-radius: var(--radius-sm);
     background: #ffffff;
-    border: 1px solid var(--border-subtle);
+    border: 1.5px solid var(--border-subtle);
     text-align: center;
   }
   .g-eq-box.is-result {
@@ -418,10 +426,10 @@
     color: #ffffff;
     border-color: var(--theme-dark);
   }
-  .g-eq-box strong { display: block; font-size: 21px; font-weight: 900; }
-  .g-eq-box span { display: block; font-size: 15px; color: var(--ink-muted); margin-block-start: 2px; }
+  .g-eq-box strong { display: block; font-size: 23px; font-weight: 900; }
+  .g-eq-box span { display: block; font-size: 16px; color: var(--ink-muted); margin-block-start: 2px; font-weight: 700; }
   .g-eq-box.is-result span { color: var(--theme-accent-bright); }
-  .g-eq-op { font-size: 30px; font-weight: 900; color: var(--theme-primary); text-align: center; }
+  .g-eq-op { font-size: 34px; font-weight: 900; color: var(--theme-primary); text-align: center; }
 
   /* P17 PDF黒塗り漏れ インタラクティブ実演 */
   .g-pdf-demo {
@@ -442,25 +450,25 @@
     box-shadow: var(--shadow-card);
   }
   .g-paper-head {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 900;
     color: var(--theme-primary);
     margin-block-end: 10px;
     padding-block-end: 6px;
-    border-block-end: 1px solid var(--border-subtle);
+    border-block-end: 1.5px solid var(--border-subtle);
   }
   .g-paper-row {
     display: grid;
-    grid-template-columns: 64px 1fr;
+    grid-template-columns: 72px 1fr;
     gap: 10px;
     align-items: center;
-    padding: 6px 0;
-    font-size: 19px;
-    font-weight: 700;
+    padding: 7px 0;
+    font-size: 22px;
+    font-weight: 800;
   }
   .g-redact-bar {
     display: inline-block;
-    padding: 3px 12px;
+    padding: 4px 14px;
     border-radius: 4px;
     background: #111827;
     color: #111827;
@@ -469,9 +477,9 @@
   .g-paste-wait {
     padding: 16px 12px;
     text-align: center;
-    font-size: 18px;
+    font-size: 20px;
     color: var(--ink-muted);
-    font-weight: 700;
+    font-weight: 800;
   }
   .g-paste-leak {
     display: none;
@@ -489,110 +497,175 @@
     align-items: center;
     gap: 8px;
   }
-  .g-pdf-arrow { font-size: 28px; font-weight: 900; color: var(--theme-primary); }
+  .g-pdf-arrow { font-size: 30px; font-weight: 900; color: var(--theme-primary); }
+  #demo { font-size: 18px; padding: 12px 20px; }
 
-  /* P18 STEP横フロー */
-  .g-flow-3 {
+  /* P20 自己点検（カード脱却：2列×3行チェックシート） */
+  .g-check-grid {
     display: grid;
-    grid-template-columns: 1fr 34px 1fr 34px 1fr;
-    gap: 10px;
-    align-items: stretch;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 36px;
+    row-gap: 4px;
   }
-  .g-flow-arrow {
+  .g-check-item {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 14px;
+    padding: 14px 4px;
+    border-block-end: 1.5px solid var(--border-subtle);
+    align-items: start;
+  }
+  .g-check-item:nth-last-child(-n+2) { border-block-end: none; }
+  .g-check-box {
     display: grid;
     place-items: center;
-    font-size: 26px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 2.5px solid var(--theme-primary);
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    font-size: 18px;
     font-weight: 900;
-    color: var(--sem-danger);
+    margin-block-start: 2px;
   }
+  .g-check-item h3 { font-size: 23px; font-weight: 900; color: var(--ink-primary); margin-block-end: 4px; }
+  .g-check-item p { font-size: 19.5px; color: var(--ink-secondary); line-height: 1.44; }
 
-  /* P20 自己点検 3x2 */
-  .g-grid-6 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  /* P21 まとめ（2カラムダーク） */
+  /* P21 まとめ（ダーク2ペイン＋ハイライト帯） */
   .g-close-grid {
     display: grid;
-    grid-template-columns: 1.18fr 0.82fr;
-    gap: 24px;
+    grid-template-columns: 1.22fr 0.78fr;
+    gap: 28px;
     align-items: stretch;
   }
-  .g-close-panel {
-    padding: 24px 26px;
-    border-radius: var(--radius-lg);
-    background: rgba(255, 255, 255, 0.1);
-    border: 1.5px solid rgba(255, 255, 255, 0.22);
+  .g-close-col {
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
-  .g-close-panel h3 {
-    font-size: 23px;
+  .g-close-col h3 {
+    font-size: 24px;
     font-weight: 900;
     color: var(--theme-accent-bright);
+    padding-block-end: 8px;
+    border-block-end: 2px solid rgba(125, 211, 252, 0.32);
   }
   .g-close-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 9px 14px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.08);
+    gap: 14px;
+    padding: 8px 0;
+    border-block-end: 1px solid rgba(255, 255, 255, 0.14);
     color: #ffffff;
-    font-size: 19.5px;
+    font-size: 21.5px;
     font-weight: 700;
   }
+  .g-close-item:last-child { border-block-end: none; }
   .g-close-dot {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background: #fde047;
     flex: none;
   }
-  .g-close-3 {
+  .g-close-steps {
     display: grid;
-    gap: 10px;
+    gap: 12px;
   }
   .g-close-step {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 12px 16px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.14);
-    border-inline-start: 4px solid var(--theme-accent-bright);
+    gap: 16px;
+    padding: 13px 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border-inline-start: 5px solid var(--theme-accent-bright);
     color: #ffffff;
-    font-size: 21px;
-    font-weight: 800;
+    font-size: 23.5px;
+    font-weight: 900;
   }
   .g-close-step-num {
     display: inline-grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
     background: var(--theme-accent-bright);
     color: var(--theme-dark);
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 900;
     flex: none;
   }
+  .g-close-note {
+    font-size: 18.5px;
+    color: #e2ecf8;
+    line-height: 1.48;
+    margin-block-start: 4px;
+  }
   .g-close-banner {
-    margin-block-start: 14px;
-    padding: 16px 22px;
+    margin-block-start: 8px;
+    padding: 16px 24px;
     border-radius: var(--radius-md);
-    background: rgba(125, 211, 252, 0.18);
-    border: 1.5px solid var(--theme-accent-bright);
-    color: #ffffff;
-    font-size: 20px;
-    font-weight: 800;
+    background: #fde047;
+    color: #0b1e3a;
+    font-size: 23px;
+    font-weight: 900;
     text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
   }
 
-  /* 印刷時：PDF黒塗り実演も「貼り付けた結果」を開示して配布資料で意味が伝わるようにする */
+  /* 画面投影専用アニメーション（印刷・reduced-motion時は自動停止） */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes g-pulse-soft {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 0.42; transform: scale(1.045); }
+    }
+    @keyframes g-dash-move {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes g-bar-rise {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    @keyframes g-fade-up {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes g-pop-alert {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: g-pulse-soft 2.6s ease-in-out infinite;
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-flow {
+      stroke-dasharray: 6 6;
+      animation: g-dash-move 1.2s linear infinite;
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-bar-v {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      animation: g-bar-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .js-ready[data-view="present"] .slide.is-active .anim-bar-v.delay-1 {
+      animation-delay: 0.22s;
+    }
+    .js-ready[data-view="present"] .slide.is-active .g-svg-stage,
+    .js-ready[data-view="present"] .slide.is-active .g-claim-hero,
+    .js-ready[data-view="present"] .slide.is-active .g-eq-bar {
+      animation: g-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .g-pdf-demo.show .g-paste-leak,
+    #caseAnswer:not([hidden]) {
+      animation: g-pop-alert 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  /* 印刷時：PDF黒塗り実演も「貼り付けた結果」を開示して配布資料で完結させる */
   @media print {
     .g-pdf-demo .g-paste-wait { display: none !important; }
     .g-pdf-demo .g-paste-leak { display: block !important; }
@@ -600,26 +673,30 @@
 
   /* スマホ・縦スクロール閲覧時のレスポンシブ最適化（PC投影・A4印刷には影響しない） */
   @media screen and (max-width: 960px) {
-    [data-view="study"] .g-split,
-    [data-view="study"] .g-split.is-wide-left,
-    [data-view="study"] .g-split.is-wide-right,
-    [data-view="study"] .g-cards-3,
-    [data-view="study"] .g-ba-grid,
-    [data-view="study"] .g-grid-8,
-    [data-view="study"] .g-grid-6,
-    [data-view="study"] .g-dark-cards,
+    [data-view="study"] .g-visual-split,
+    [data-view="study"] .g-visual-split.is-wide-left,
+    [data-view="study"] .g-visual-split.is-wide-right,
+    [data-view="study"] .g-cols-3,
+    [data-view="study"] .g-compare-2,
+    [data-view="study"] .g-shift-grid,
+    [data-view="study"] .g-law-grid,
+    [data-view="study"] .g-pillars,
     [data-view="study"] .g-eq-bar,
     [data-view="study"] .g-pdf-demo,
-    [data-view="study"] .g-flow-3,
+    [data-view="study"] .g-check-grid,
     [data-view="study"] .g-close-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 14px;
     }
-    [data-view="study"] .g-ba-arrow,
-    [data-view="study"] .g-flow-arrow,
+    [data-view="study"] .g-shift-arrow,
     [data-view="study"] .g-pdf-arrow {
       transform: rotate(90deg);
       padding-block: 2px;
+    }
+    [data-view="study"] .g-claim-hero {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 18px 20px;
     }
     [data-view="study"] .slide-kicker { font-size: 13.5px; }
     [data-view="study"] .slide-title { font-size: clamp(1.3rem, 1.1rem + 1.2vw, 1.8rem); }
@@ -627,64 +704,83 @@
     [data-view="study"] .callout { font-size: 15px; padding: 12px 14px; }
     [data-view="study"] .slide-foot { font-size: 13px; }
     [data-view="study"] #g01 .hero-sub { font-size: 16px; }
-    [data-view="study"] .g-card,
-    [data-view="study"] .g-panel,
-    [data-view="study"] .g-dark-card,
-    [data-view="study"] .g-close-panel { padding: 16px 18px; }
-    [data-view="study"] .g-card h3,
-    [data-view="study"] .g-panel h3,
+    [data-view="study"] .g-band { padding: 16px 18px; }
     [data-view="study"] .g-stack-item h3,
-    [data-view="study"] .g-dark-card h3,
-    [data-view="study"] .g-close-panel h3 { font-size: 18.5px; }
-    [data-view="study"] .g-card p,
+    [data-view="study"] .g-col h3,
+    [data-view="study"] .g-band h3,
+    [data-view="study"] .g-law-row h3,
+    [data-view="study"] .g-pillar h3,
+    [data-view="study"] .g-check-item h3,
+    [data-view="study"] .g-close-col h3 { font-size: 18.5px; }
     [data-view="study"] .g-stack-item p,
-    [data-view="study"] .g-list li,
-    [data-view="study"] .g-item-8 p,
-    [data-view="study"] .g-dark-card p,
+    [data-view="study"] .g-stack-ex,
+    [data-view="study"] .g-col p,
+    [data-view="study"] .g-bullets li,
+    [data-view="study"] .g-law-row p,
+    [data-view="study"] .g-pillar p,
+    [data-view="study"] .g-check-item p,
     [data-view="study"] .g-close-item,
     [data-view="study"] .g-close-step,
+    [data-view="study"] .g-close-note,
     [data-view="study"] .g-close-banner,
     [data-view="study"] .g-qa-q,
-    [data-view="study"] .g-paper-row { font-size: 15.5px; line-height: 1.5; }
-    [data-view="study"] .g-kpi-num { font-size: 38px; }
+    [data-view="study"] #caseAnswer,
+    [data-view="study"] .g-paper-row,
+    [data-view="study"] .g-claim-hero p { font-size: 15.5px; line-height: 1.5; }
+    [data-view="study"] .g-claim-hero .big-claim { font-size: 24px; }
+    [data-view="study"] .g-kpi-num { font-size: 40px; }
     [data-view="study"] .g-kpi-before,
     [data-view="study"] .g-kpi-unit { font-size: 16px; }
+    [data-view="study"] .g-pillar-num { font-size: 36px; }
   }
 </style>
 
 <!-- SLIDE 01: 表紙 -->
-<section class="slide layout-hero is-active" id="g01" data-title="表紙：一人ひとりの行動で、住民の情報を守る" data-layout="Hero" data-note="令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版）です。全職員（会計年度任用職員を含む）を対象に、普段のパソコン・システム・データ・IDの扱いと事故時の初動報告を確認します。個人受講で25〜35分、実演や自己点検を含めて約45分を目安に進行してください。">
+<section class="slide layout-hero is-active" id="g01" data-title="表紙：一人ひとりの行動で、住民の情報を守る" data-layout="Hero" data-note="令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2）です。全職員（会計年度任用職員を含む）を対象に、普段のパソコン・システム・データ・IDの扱いと事故時の初動報告を確認します。個人受講で25〜35分、実演や自己点検を含めて約45分を目安に進行してください。">
   <div class="hero-grid">
     <div>
-      <span class="hero-eyebrow">令和8年度 情報セキュリティ研修</span>
+      <span class="hero-eyebrow">令和8年度 自治体職員向け情報セキュリティ研修｜標準版</span>
       <h1 class="hero-title">
         <span class="hero-line">一人ひとりの行動で、</span>
-        <span class="hero-line"><span class="hero-accent">住民の情報</span>を守る</span>
+        <span class="accent-line">住民の情報を守る</span>
       </h1>
       <p class="hero-sub">
         <span class="hero-line">普段のパソコン・システム・データ・ID の扱いを見直し、</span>
         <span class="hero-line">「うっかり」「知らなかった」による事故を防ぎます。</span>
       </p>
-      <div class="hero-meta">
-        <span>全職員対象（会計年度任用職員を含む）</span>
-        <span>全国自治体共通版 v1.2</span>
-        <span>個人受講 25〜35分／実演・自己点検込み 約45分</span>
-      </div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg viewBox="0 0 340 340" width="340" height="340" aria-hidden="true">
+    <div>
+      <svg viewBox="0 0 520 480" width="520" height="480" role="img" aria-labelledby="gen-hero-svg-title">
+        <title id="gen-hero-svg-title">全職員の日常行動（ツール・ID・身近な点検）で住民の情報を守るシールド図</title>
         <defs>
-          <linearGradient id="g-hero-shield" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
-            <stop offset="100%" stop-color="#1557a0" stop-opacity="0.16"/>
-          </linearGradient>
+          <radialGradient id="gen-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.3"/>
+            <stop offset="65%" stop-color="#1557a0" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#0b1e3a" stop-opacity="0"/>
+          </radialGradient>
         </defs>
-        <circle cx="170" cy="170" r="146" fill="none" stroke="rgba(125,211,252,0.18)" stroke-width="2" stroke-dasharray="8 8"/>
-        <circle cx="170" cy="170" r="112" fill="none" stroke="rgba(125,211,252,0.28)" stroke-width="2"/>
-        <path d="M170 52 L262 92 V168 C262 228 222 272 170 292 C118 272 78 228 78 168 V92 Z" fill="url(#g-hero-shield)" stroke="#7dd3fc" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M136 168 L160 192 L208 142" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="260" cy="240" r="224" fill="url(#gen-glow)"/>
+        <g transform="translate(260,240)" fill="none" stroke="#7dd3fc">
+          <circle class="anim-pulse" r="206" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="8 8"/>
+          <circle r="154" stroke-opacity="0.32" stroke-width="2"/>
+          <circle r="106" stroke-opacity="0.46" stroke-width="2"/>
+          <!-- 3軌道ノード（ツール・ID・報告の3本柱） -->
+          <circle cx="0" cy="-206" r="7" fill="#7dd3fc" stroke="none"/>
+          <circle cx="178" cy="103" r="7" fill="#7dd3fc" stroke="none"/>
+          <circle cx="-178" cy="103" r="7" fill="#7dd3fc" stroke="none"/>
+          <!-- 一般職員向け固有モチーフ：住民を守る盾＋チェックマーク -->
+          <path d="M0 -94 L80 -60 V12 C80 68 45 108 0 126 C-45 108 -80 68 -80 12 V-60 Z"
+                fill="rgba(21,87,160,0.4)" stroke="#7dd3fc" stroke-opacity="0.95" stroke-width="4"/>
+          <path d="M-30 8 L-7 32 L36 -18" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
       </svg>
     </div>
+  </div>
+  <div class="hero-meta">
+    <span><strong>対象</strong>全職員（会計年度任用職員含む）</span>
+    <span><strong>版数</strong>全国自治体共通版 v1.2（共通基盤 v1.2.0）</span>
+    <span><strong>所要時間</strong>個人 25〜35分／実演・点検込み 約45分</span>
+    <span><strong>ライセンス</strong>本文 CC BY 4.0 ／ コード MIT</span>
   </div>
 </section>
 
@@ -696,8 +792,8 @@
     <p class="slide-lead">大規模な情報漏えいや脆弱性への緊急対応が相次ぎ、日常の扱いが問われている</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-split is-wide-left">
-      <div class="g-panel is-dark" data-motion="rise">
+    <div class="g-visual-split is-wide-left">
+      <div class="g-band is-dark">
         <h3>個人情報の漏えい事故が急増</h3>
         <p>上場企業とその子会社が公表した情報漏えい事故（不正アクセス以外の原因も含む総数）</p>
         <div class="g-kpi-row">
@@ -706,26 +802,26 @@
           <span class="g-kpi-num">109</span>
           <span class="g-kpi-unit">件（10月速報値）</span>
         </div>
-        <svg viewBox="0 0 460 110" width="460" height="110" role="img" aria-labelledby="g02-chart-title">
+        <svg viewBox="0 0 480 128" width="480" height="128" role="img" aria-labelledby="g02-chart-title">
           <title id="g02-chart-title">2026年1〜9月の月10件台から10月速報値109件への急増を示す棒グラフ</title>
-          <rect x="20" y="76" width="38" height="22" rx="4" fill="rgba(125,211,252,0.45)"/>
-          <rect x="74" y="74" width="38" height="24" rx="4" fill="rgba(125,211,252,0.45)"/>
-          <rect x="128" y="78" width="38" height="20" rx="4" fill="rgba(125,211,252,0.45)"/>
-          <rect x="182" y="72" width="38" height="26" rx="4" fill="rgba(125,211,252,0.45)"/>
-          <rect x="236" y="75" width="38" height="23" rx="4" fill="rgba(125,211,252,0.45)"/>
-          <rect x="290" y="73" width="38" height="25" rx="4" fill="rgba(125,211,252,0.45)"/>
-          <rect x="358" y="14" width="66" height="84" rx="6" fill="#fde047"/>
-          <text x="174" y="58" text-anchor="middle" fill="#cbd5e1" font-size="14" font-weight="700">1〜9月：月10件台</text>
-          <text x="391" y="48" text-anchor="middle" fill="#0b1e3a" font-size="18" font-weight="900">109件</text>
-          <text x="391" y="68" text-anchor="middle" fill="#0b1e3a" font-size="12" font-weight="800">10月速報</text>
+          <line x1="16" y1="112" x2="460" y2="112" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+          <rect class="anim-bar-v" x="24" y="88" width="38" height="24" rx="4" fill="rgba(125,211,252,0.5)"/>
+          <rect class="anim-bar-v" x="78" y="86" width="38" height="26" rx="4" fill="rgba(125,211,252,0.5)"/>
+          <rect class="anim-bar-v" x="132" y="90" width="38" height="22" rx="4" fill="rgba(125,211,252,0.5)"/>
+          <rect class="anim-bar-v" x="186" y="84" width="38" height="28" rx="4" fill="rgba(125,211,252,0.5)"/>
+          <rect class="anim-bar-v" x="240" y="87" width="38" height="25" rx="4" fill="rgba(125,211,252,0.5)"/>
+          <rect class="anim-bar-v" x="294" y="85" width="38" height="27" rx="4" fill="rgba(125,211,252,0.5)"/>
+          <rect class="anim-bar-v delay-1" x="364" y="12" width="76" height="100" rx="7" fill="#fde047"/>
+          <text x="178" y="64" text-anchor="middle" fill="#cbd5e1" font-size="16" font-weight="800">1〜9月：月10件台</text>
+          <text x="402" y="54" text-anchor="middle" fill="#0b1e3a" font-size="22" font-weight="900">109件</text>
+          <text x="402" y="78" text-anchor="middle" fill="#0b1e3a" font-size="13.5" font-weight="800">10月速報</text>
         </svg>
-        <ul class="g-list">
+        <ul class="g-bullets">
           <li>大手事業者でも大規模な漏えいが相次ぐ</li>
           <li>PHPの脆弱性への緊急対応も話題に</li>
         </ul>
       </div>
-      <div class="g-panel is-primary">
-        <h3>私たち職員にできること</h3>
+      <div>
         <div class="g-stack">
           <div class="g-stack-item" data-step="1">
             <span class="g-stack-num">01</span>
@@ -763,32 +859,64 @@
 </section>
 
 <!-- SLIDE 03: イントロ 02 -->
-<section class="slide" id="g03" data-compose="fill" data-title="02｜AIはすでにサイバー攻撃に使われている" data-layout="Comparison" data-note="IPA『AIセキュリティ短信』2026年12月号（5ページ）で紹介されているとおり、複数の組織を狙った攻撃でAIツールが使われ、一部を自動化したとの報告があります。どの程度の作業を自動化したかははっきりしていませんが、自治体の規模にかかわらず不審なメールや通知に気づいたらすぐ報告することが重要です。">
+<section class="slide" id="g03" data-compose="fill" data-title="02｜AIはすでにサイバー攻撃に使われている" data-layout="Split" data-note="IPA『AIセキュリティ短信』2026年12月号（5ページ）で紹介されているとおり、複数の組織を狙った攻撃でAIツールが使われ、一部を自動化したとの報告があります。どの程度の作業を自動化したかははっきりしていませんが、自治体の規模にかかわらず不審なメールや通知に気づいたらすぐ報告することが重要です。">
   <header class="slide-head">
     <div class="slide-kicker">02｜イントロ ／ 攻撃の変化</div>
     <h2 class="slide-title">AIはすでにサイバー攻撃に使われている</h2>
-    <p class="slide-lead">攻撃側の手法が高度化・省力化しており、自治体の規模を問わず備えが必要</p>
+    <p class="slide-lead">攻撃の高度化・省力化により、「うちは小規模だから大丈夫」は通用しない</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-cards-3">
-      <article class="g-card" data-step="1">
-        <span class="g-card-num">01</span>
-        <span class="g-card-tag">標的</span>
-        <h3>複数の組織を狙った攻撃事例</h3>
-        <p>特定の巨大組織だけでなく、複数の組織を標的とした攻撃の事例が報告されています。</p>
-      </article>
-      <article class="g-card is-accent" data-step="2">
-        <span class="g-card-num">02</span>
-        <span class="g-card-tag">AIの利用</span>
-        <h3>攻撃にAIツールが使われた</h3>
-        <p>従来の手作業だけでなく、攻撃の過程にAIツールを組み込んだ実例が確認されています。</p>
-      </article>
-      <article class="g-card is-warn" data-step="3">
-        <span class="g-card-num">03</span>
-        <span class="g-card-tag">自動化</span>
-        <h3>攻撃の一部を自動化した報告</h3>
-        <p>攻撃作業の一部を自動化したとの報告があります（どの程度の作業を自動化したかは、はっきりしていません）。</p>
-      </article>
+    <div class="g-visual-split is-wide-left">
+      <div class="g-svg-stage">
+        <svg viewBox="0 0 600 320" width="600" height="320" role="img" aria-labelledby="g03-svg-title">
+          <title id="g03-svg-title">攻撃者がAIツールを使い一部自動化して複数組織へ同時攻撃する構造図</title>
+          <!-- 左：攻撃者＋AI -->
+          <rect x="20" y="96" width="144" height="128" rx="14" fill="#0b1e3a"/>
+          <text x="92" y="142" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="800">攻撃側</text>
+          <text x="92" y="176" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="900">AIツール</text>
+          <text x="92" y="204" text-anchor="middle" fill="#fde047" font-size="14" font-weight="800">一部作業を自動化</text>
+          <!-- 中央：フロー矢印 -->
+          <path class="anim-flow" d="M168 160 L270 160" stroke="#b91c1c" stroke-width="4" fill="none"/>
+          <path class="anim-flow" d="M270 160 L374 68" stroke="#b91c1c" stroke-width="3.5" fill="none"/>
+          <path class="anim-flow" d="M270 160 L374 160" stroke="#b91c1c" stroke-width="3.5" fill="none"/>
+          <path class="anim-flow" d="M270 160 L374 252" stroke="#b91c1c" stroke-width="3.5" fill="none"/>
+          <circle class="anim-pulse" cx="270" cy="160" r="24" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+          <text x="270" y="166" text-anchor="middle" fill="#b91c1c" font-size="14" font-weight="900">拡大</text>
+          <!-- 右：複数組織 -->
+          <rect x="380" y="34" width="200" height="66" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="480" y="64" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="900">大規模自治体・企業</text>
+          <text x="480" y="86" text-anchor="middle" fill="#475569" font-size="13.5" font-weight="700">従来からの標的</text>
+          <rect x="380" y="126" width="200" height="68" rx="12" fill="#fff1f2" stroke="#b91c1c" stroke-width="2.5"/>
+          <text x="480" y="157" text-anchor="middle" fill="#b91c1c" font-size="18.5" font-weight="900">中小規模の自治体</text>
+          <text x="480" y="180" text-anchor="middle" fill="#991b1b" font-size="13.5" font-weight="800">規模を問わず標的に</text>
+          <rect x="380" y="220" width="200" height="66" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="480" y="250" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="900">委託先・関連団体</text>
+          <text x="480" y="272" text-anchor="middle" fill="#475569" font-size="13.5" font-weight="700">複数組織を同時探索</text>
+        </svg>
+      </div>
+      <div class="g-stack">
+        <div class="g-stack-item" data-step="1">
+          <span class="g-stack-num">01</span>
+          <div>
+            <h3>複数組織を狙った実例</h3>
+            <p>特定の巨大組織だけでなく、複数の組織を標的とした攻撃事例が報告されています。</p>
+          </div>
+        </div>
+        <div class="g-stack-item" data-step="2">
+          <span class="g-stack-num">02</span>
+          <div>
+            <h3>攻撃にAIツールを利用</h3>
+            <p>従来の手作業だけでなく、攻撃の過程にAIツールを組み込んだ実例が確認されています。</p>
+          </div>
+        </div>
+        <div class="g-stack-item" data-step="3">
+          <span class="g-stack-num">03</span>
+          <div>
+            <h3>作業の一部を自動化</h3>
+            <p>一部を自動化した報告があります（どこまで自動化したかははっきりしていません）。</p>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="callout is-warn">
       <span class="callout-label">日々の心がけ</span>
@@ -809,18 +937,31 @@
     <p class="slide-lead">Webサーバー上でPHPプログラムを実行するソフトウェアに深刻な脆弱性が見つかった</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-split is-wide-left">
-      <div class="g-panel is-primary">
-        <h3>2026年10月の「PHP2shell」</h3>
-        <ul class="g-list">
-          <li>調査対象の約7割のサイトがPHPを使用（※）。多くの組織で影響の確認が必要になった</li>
-          <li>特定の条件では、第三者がログインせずにサーバー上で勝手にプログラムを動かせるおそれがあった</li>
-          <li>情報の事前流出で、修正版を1日早く公開</li>
-        </ul>
+    <div class="g-visual-split is-wide-left">
+      <div class="g-svg-stage">
+        <svg viewBox="0 0 620 240" width="620" height="240" role="img" aria-labelledby="g04-svg-title">
+          <title id="g04-svg-title">PHP2shellの影響範囲（調査対象の67.3%）と未ログイン侵入リスクの図解</title>
+          <!-- 左：約7割ドーナツ -->
+          <circle cx="116" cy="120" r="76" fill="none" stroke="#dbeafe" stroke-width="22"/>
+          <circle cx="116" cy="120" r="76" fill="none" stroke="#1557a0" stroke-width="22"
+                  stroke-dasharray="321 478" transform="rotate(-90 116 120)"/>
+          <text x="116" y="114" text-anchor="middle" fill="#0b1e3a" font-size="34" font-weight="900">約7割</text>
+          <text x="116" y="140" text-anchor="middle" fill="#1557a0" font-size="16" font-weight="800">67.3%（※）</text>
+          <text x="116" y="224" text-anchor="middle" fill="#334155" font-size="15" font-weight="800">PHP使用サイト割合</text>
+          <!-- 右：2026年10月 PHP2shell 要点図 -->
+          <rect x="234" y="16" width="368" height="92" rx="12" fill="#fff1f2" stroke="#fca5a5" stroke-width="2"/>
+          <text x="254" y="48" fill="#b91c1c" font-size="18.5" font-weight="900">2026年10月「PHP2shell」</text>
+          <text x="254" y="76" fill="#0f172a" font-size="16.5" font-weight="700">特定条件でログインせずサーバー上で</text>
+          <text x="254" y="98" fill="#0f172a" font-size="16.5" font-weight="700">勝手にプログラムを動かせるおそれ</text>
+          <rect x="234" y="124" width="368" height="98" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+          <text x="254" y="156" fill="#1557a0" font-size="18" font-weight="900">影響確認が広範囲に発生</text>
+          <text x="254" y="184" fill="#0f172a" font-size="16.5" font-weight="700">・多くの組織で影響の有無を緊急確認</text>
+          <text x="254" y="208" fill="#0f172a" font-size="16.5" font-weight="700">・情報の事前流出で修正版を1日早く公開</text>
+        </svg>
       </div>
-      <div class="g-panel is-ok">
+      <div class="g-band is-ok">
         <h3>職員として気をつけること</h3>
-        <ul class="g-list">
+        <ul class="g-bullets">
           <li>アップデートを後回しにしない</li>
           <li>動作がおかしいと感じたら報告する</li>
           <li>委託事業者の連絡先を確認しておく</li>
@@ -856,21 +997,26 @@
     <p class="slide-lead">ガイドライン参考の自主的取組から、法律に基づく「方針の策定・公表・措置」へ</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-ba-grid">
-      <div class="g-panel" data-step="1">
-        <h3>改正前：ガイドラインに基づく自主的な取組</h3>
-        <ul class="g-list">
+    <div class="g-shift-grid">
+      <div class="g-band" data-step="1">
+        <h3>改正前：自主的な取組</h3>
+        <ul class="g-bullets">
           <li>総務省が、技術的助言としてガイドラインを示していた</li>
           <li>各自治体はこれを参考に、自らの判断で情報セキュリティポリシーを定めていた</li>
         </ul>
       </div>
-      <div class="g-ba-arrow" aria-hidden="true">→</div>
-      <div class="g-panel is-primary" data-step="2">
+      <div class="g-shift-arrow" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+          <path class="anim-flow" d="M6 32 L46 32" stroke="#1557a0" stroke-width="6" fill="none"/>
+          <path d="M36 16 L56 32 L36 48" stroke="#1557a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="g-band is-primary" data-step="2">
         <h3>改正後：方針の策定・公表を義務化</h3>
-        <ul class="g-list">
-          <li>自治体の議会、長、教育委員会などは、それぞれが管理する情報システムについて、サイバーセキュリティを確保するための方針を定める</li>
+        <ul class="g-bullets">
+          <li>議会・長・教育委員会などは、管理する情報システムについてサイバーセキュリティ確保の方針を定める</li>
           <li>方針に基づき、<strong>必要な措置を講じなければならない</strong></li>
-          <li>方針を定めたときや変更したときは、遅滞なく公表する</li>
+          <li>方針を定めたとき・変更したときは、遅滞なく公表する</li>
         </ul>
       </div>
     </div>
@@ -893,15 +1039,15 @@
     <p class="slide-lead">体制・資産・物理・人的・技術・運用・委託・評価の8領域で対策を整理</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-grid-8">
-      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">1</span><h3>組織体制の整備</h3></div><p>担当者や報告先を決める</p></article>
-      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">2</span><h3>情報資産の分類・管理</h3></div><p>重要度に応じて情報を扱う</p></article>
-      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">3</span><h3>物理的な対策</h3></div><p>端末や書類の盗難を防ぐ</p></article>
-      <article class="g-item-8 is-focus-card"><div class="g-item-8-head"><span class="g-item-8-num">4</span><h3>人的な対策</h3></div><p>研修でルールや報告手順を学ぶ（今日の研修）</p></article>
-      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">5</span><h3>技術的な対策</h3></div><p>必要なアクセス権だけを付与</p></article>
-      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">6</span><h3>対策の運用</h3></div><p>異常を把握し、事故に対応する</p></article>
-      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">7</span><h3>委託・クラウド利用</h3></div><p>委託先が扱う情報を確認する</p></article>
-      <article class="g-item-8"><div class="g-item-8-head"><span class="g-item-8-num">8</span><h3>評価・見直し</h3></div><p>対策の効果を点検し、改善する</p></article>
+    <div class="g-law-grid">
+      <div class="g-law-row"><span class="g-law-num">1</span><div><h3>組織体制の整備</h3><p>担当者や報告先を決める</p></div></div>
+      <div class="g-law-row"><span class="g-law-num">5</span><div><h3>技術的な対策</h3><p>必要なアクセス権だけを付与</p></div></div>
+      <div class="g-law-row"><span class="g-law-num">2</span><div><h3>情報資産の分類・管理</h3><p>重要度に応じて情報を扱う</p></div></div>
+      <div class="g-law-row"><span class="g-law-num">6</span><div><h3>対策の運用</h3><p>異常を把握し、事故に対応する</p></div></div>
+      <div class="g-law-row"><span class="g-law-num">3</span><div><h3>物理的な対策</h3><p>端末や書類の盗難を防ぐ</p></div></div>
+      <div class="g-law-row"><span class="g-law-num">7</span><div><h3>委託・クラウド利用</h3><p>委託先が扱う情報を確認する</p></div></div>
+      <div class="g-law-row is-focus"><span class="g-law-num">4</span><div><h3>人的な対策 <span class="g-law-pill">今日の研修</span></h3><p>研修でルールや報告手順を学ぶ</p></div></div>
+      <div class="g-law-row"><span class="g-law-num">8</span><div><h3>評価・見直し</h3><p>対策の効果を点検し、改善する</p></div></div>
     </div>
     <div class="callout is-info">
       <span class="callout-label">本編へ</span>
@@ -922,22 +1068,41 @@
     <p class="slide-lead">日々の業務で「これだけは外さない」3つの柱を順に確認します</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-dark-cards">
-      <article class="g-dark-card" data-step="1">
-        <span class="g-dark-num">1</span>
+    <div class="g-pillars">
+      <div class="g-pillar" data-step="1">
+        <div class="g-pillar-top">
+          <span class="g-pillar-num">01</span>
+          <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+            <rect x="6" y="10" width="36" height="24" rx="4" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+            <path d="M16 40 H32 M24 34 V40" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
         <h3>決められたツールを使い、情報を持ちすぎない</h3>
         <p>使っているサービスと保存している情報を確認する</p>
-      </article>
-      <article class="g-dark-card" data-step="2">
-        <span class="g-dark-num">2</span>
+      </div>
+      <div class="g-pillar" data-step="2">
+        <div class="g-pillar-top">
+          <span class="g-pillar-num">02</span>
+          <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+            <circle cx="18" cy="24" r="9" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+            <path d="M27 24 H42 M36 24 V31 M42 24 V29" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
         <h3>ID・パスワードを正しく管理する</h3>
         <p>IDを貸さず、権限を見直す。多要素認証を使う</p>
-      </article>
-      <article class="g-dark-card" data-step="3">
-        <span class="g-dark-num">3</span>
+      </div>
+      <div class="g-pillar" data-step="3">
+        <div class="g-pillar-top">
+          <span class="g-pillar-num">03</span>
+          <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+            <path d="M24 8 L42 38 H6 Z" fill="none" stroke="#fde047" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 20 V29" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="24" cy="34" r="2" fill="#fde047"/>
+          </svg>
+        </div>
         <h3>身近な事故を防ぐ</h3>
         <p>PDFの黒塗り漏れ、古いURLの放置に注意する</p>
-      </article>
+      </div>
     </div>
   </div>
   <footer class="slide-foot">
@@ -954,17 +1119,40 @@
     <p class="slide-lead">「ちょっと便利だから」の無断利用（シャドーIT）が、管理外の漏えい経路になる</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-split">
-      <div class="g-panel is-danger" data-step="1">
+    <div class="g-svg-stage">
+      <svg viewBox="0 0 1080 120" width="1080" height="120" role="img" aria-labelledby="g08-svg-title">
+        <title id="g08-svg-title">無断利用ツール（シャドーIT）は管理外へ流出し、承認ツールは台帳管理下で安全に運用される比較図</title>
+        <!-- 左：NG -->
+        <rect x="16" y="16" width="160" height="88" rx="12" fill="#0b1e3a"/>
+        <text x="96" y="54" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="900">業務データ</text>
+        <text x="96" y="80" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">個人情報・庁内資料</text>
+        <path class="anim-flow" d="M180 60 L264 60" stroke="#b91c1c" stroke-width="4" fill="none"/>
+        <rect x="270" y="16" width="234" height="88" rx="12" fill="#fff1f2" stroke="#b91c1c" stroke-width="2.5"/>
+        <text x="387" y="52" text-anchor="middle" fill="#b91c1c" font-size="19.5" font-weight="900">× 無断クラウド・私物</text>
+        <text x="387" y="80" text-anchor="middle" fill="#991b1b" font-size="15" font-weight="700">シャドーIT＝管理外の漏えい経路</text>
+        <!-- 中央区切り -->
+        <line x1="540" y1="14" x2="540" y2="106" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+        <!-- 右：OK -->
+        <rect x="576" y="16" width="160" height="88" rx="12" fill="#0b1e3a"/>
+        <text x="656" y="54" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="900">業務データ</text>
+        <text x="656" y="80" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">個人情報・庁内資料</text>
+        <path class="anim-flow" d="M740 60 L824 60" stroke="#15803d" stroke-width="4" fill="none"/>
+        <rect x="830" y="16" width="234" height="88" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+        <text x="947" y="52" text-anchor="middle" fill="#15803d" font-size="19.5" font-weight="900">○ 自治体承認ツール</text>
+        <text x="947" y="80" text-anchor="middle" fill="#166534" font-size="15" font-weight="700">事前相談・台帳管理で安全運用</text>
+      </svg>
+    </div>
+    <div class="g-compare-2">
+      <div class="g-band is-danger" data-step="1">
         <h3>[×] やってはいけない</h3>
-        <ul class="g-list">
+        <ul class="g-bullets">
           <li>無断で無料クラウドやAIツールを業務利用する（シャドーIT）</li>
           <li>許可なく私物のPC・スマホ・USBで業務データを扱う</li>
         </ul>
       </div>
-      <div class="g-panel is-ok" data-step="2">
+      <div class="g-band is-ok" data-step="2">
         <h3>[○] やること</h3>
-        <ul class="g-list">
+        <ul class="g-bullets">
           <li>所属する自治体が認めたツールを使う</li>
           <li>新しいツールは、まず上司に相談する</li>
           <li>システムの導入を検討する段階で、情報システム担当に相談する</li>
@@ -990,22 +1178,46 @@
     <p class="slide-lead">調達後に「診断が抜けていた」とならないよう、企画・予算段階から確認する</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-cards-3">
-      <article class="g-card" data-step="1">
-        <span class="g-card-num">01</span>
-        <h3>AI脆弱性診断の対象</h3>
+    <div class="g-svg-stage">
+      <svg viewBox="0 0 1080 148" width="1080" height="148" role="img" aria-labelledby="g09-svg-title">
+        <title id="g09-svg-title">新規システム調達のタイムライン（予算要求・仕様書作成の前に情報システム担当へ相談）</title>
+        <!-- 相談ハイライト -->
+        <rect x="20" y="12" width="268" height="122" rx="14" fill="#ebf5ff" stroke="#1557a0" stroke-width="3"/>
+        <circle class="anim-pulse" cx="50" cy="42" r="14" fill="#1557a0"/>
+        <text x="50" y="47" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">★</text>
+        <text x="74" y="48" fill="#1557a0" font-size="18" font-weight="900">ここで相談！</text>
+        <text x="154" y="84" text-anchor="middle" fill="#0b1e3a" font-size="22" font-weight="900">企画・予算要求前</text>
+        <text x="154" y="112" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">情報システム担当へ事前確認</text>
+        <path class="anim-flow" d="M294 74 L350 74" stroke="#1557a0" stroke-width="4" fill="none"/>
+        <!-- 仕様書 -->
+        <rect x="356" y="28" width="210" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="461" y="68" text-anchor="middle" fill="#0f172a" font-size="20" font-weight="900">仕様書作成・調達</text>
+        <text x="461" y="96" text-anchor="middle" fill="#475569" font-size="14.5" font-weight="700">診断・修正要件を明記</text>
+        <path class="anim-flow" d="M572 74 L628 74" stroke="#1557a0" stroke-width="4" fill="none"/>
+        <!-- 診断・修正 -->
+        <rect x="634" y="28" width="234" height="92" rx="12" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+        <text x="751" y="68" text-anchor="middle" fill="#0369a1" font-size="20" font-weight="900">AI脆弱性診断・修正</text>
+        <text x="751" y="96" text-anchor="middle" fill="#475569" font-size="14.5" font-weight="700">ソースコード＋フロンティアAI</text>
+        <path class="anim-flow" d="M874 74 L922 74" stroke="#15803d" stroke-width="4" fill="none"/>
+        <!-- 公開 -->
+        <rect x="928" y="28" width="132" height="92" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+        <text x="994" y="68" text-anchor="middle" fill="#15803d" font-size="20" font-weight="900">安全に公開</text>
+        <text x="994" y="96" text-anchor="middle" fill="#166534" font-size="14.5" font-weight="700">台帳へ登録</text>
+      </svg>
+    </div>
+    <div class="g-cols-3">
+      <div class="g-col" data-step="1">
+        <div class="g-col-head"><span class="g-col-num">01</span><h3>対象システム</h3></div>
         <p>インターネットに公開され、個人情報を処理するウェブシステム等が対象です。委託先が提供するものも含みます。</p>
-      </article>
-      <article class="g-card is-accent" data-step="2">
-        <span class="g-card-num">02</span>
-        <h3>求められる診断</h3>
+      </div>
+      <div class="g-col is-accent" data-step="2">
+        <div class="g-col-head"><span class="g-col-num">02</span><h3>求められる診断</h3></div>
         <p>AIを活用したソースコード診断とフロンティアAIテストを行い、発見された脆弱性や設定不備を修正します。</p>
-      </article>
-      <article class="g-card" data-step="3">
-        <span class="g-card-num">03</span>
-        <h3>調達前の確認</h3>
-        <p>新規調達時は「上記の診断と修正を実施済み」または「開発段階でAIによる診断と修正を実施済み」のいずれかを満たすことを確認します。</p>
-      </article>
+      </div>
+      <div class="g-col is-ok" data-step="3">
+        <div class="g-col-head"><span class="g-col-num">03</span><h3>調達前の確認</h3></div>
+        <p>新規調達時は「上記の診断と修正を実施済み」または「開発段階でAIによる診断と修正を実施済み」を確認します。</p>
+      </div>
     </div>
     <div class="callout is-info">
       <span class="callout-label">相談のタイミング</span>
@@ -1019,32 +1231,64 @@
 </section>
 
 <!-- SLIDE 10: ポイント1（システムの棚卸し） -->
-<section class="slide" id="g10" data-compose="fill" data-title="09｜自分の部署で使っているシステムを把握していますか？" data-layout="Comparison" data-note="住民向け講座の申込みを例に、何を使うか・何がどこにあるか・誰が使えるかの3点を確認します。台帳にないサービスや変更点を見つけたら必ず管理担当者へ連絡しましょう。">
+<section class="slide" id="g10" data-compose="fill" data-title="09｜自分の部署で使っているシステムを把握していますか？" data-layout="Split" data-note="住民向け講座の申込みを例に、何を使うか・何がどこにあるか・誰が使えるかの3点を確認します。台帳にないサービスや変更点を見つけたら必ず管理担当者へ連絡しましょう。">
   <header class="slide-head">
     <div class="slide-kicker">09｜ポイント 1 ／ システムの棚卸し（例：住民向け講座の申込み）</div>
     <h2 class="slide-title">自分の部署で使っているシステムを把握していますか？</h2>
     <p class="slide-lead">「サービス・データの所在・利用者」の3点をシステム管理台帳と照合する</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-cards-3">
-      <article class="g-card" data-step="1">
-        <span class="g-card-num">01</span>
-        <h3>何を使う？</h3>
-        <p>日々の業務で使うシステムやクラウドサービスをシステム管理台帳と照合します。</p>
-        <div class="g-card-sub">例：住民が申込みに使う電子申請サービスは、システム管理台帳に載っていますか？</div>
-      </article>
-      <article class="g-card is-accent" data-step="2">
-        <span class="g-card-num">02</span>
-        <h3>何がどこにある？</h3>
-        <p>入力した個人情報と、そのデータを取り出して保存した場所を確認します。</p>
-        <div class="g-card-sub">例：申込者の氏名や電話番号は、クラウド上とダウンロードしたExcelの両方に残っていませんか？</div>
-      </article>
-      <article class="g-card" data-step="3">
-        <span class="g-card-num">03</span>
-        <h3>誰が使える？</h3>
-        <p>委託先も含め、誰が閲覧・変更できるかを確認します。</p>
-        <div class="g-card-sub">例：委託先が変わった後も、以前の委託事業者が参加者名簿を閲覧できる状態になっていませんか？</div>
-      </article>
+    <div class="g-visual-split is-wide-right">
+      <div class="g-svg-stage">
+        <svg viewBox="0 0 460 330" width="460" height="330" role="img" aria-labelledby="g10-svg-title">
+          <title id="g10-svg-title">システム管理台帳を中心に、サービス・データの所在・利用者の3点を確認するハブ図</title>
+          <!-- 中央ハブ：台帳 -->
+          <rect x="130" y="122" width="200" height="86" rx="14" fill="#0b1e3a"/>
+          <text x="230" y="159" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="800">部署で確認</text>
+          <text x="230" y="188" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="900">システム管理台帳</text>
+          <!-- 接続線 -->
+          <path class="anim-flow" d="M230 120 L230 76" stroke="#1557a0" stroke-width="3.5" fill="none"/>
+          <path class="anim-flow" d="M170 210 L115 246" stroke="#0369a1" stroke-width="3.5" fill="none"/>
+          <path class="anim-flow" d="M290 210 L345 246" stroke="#15803d" stroke-width="3.5" fill="none"/>
+          <!-- 上：01 -->
+          <rect x="108" y="12" width="244" height="60" rx="10" fill="#ebf5ff" stroke="#1557a0" stroke-width="2"/>
+          <text x="230" y="48" text-anchor="middle" fill="#1557a0" font-size="18.5" font-weight="900">01 何を使う？（電子申請等）</text>
+          <!-- 左下：02 -->
+          <rect x="14" y="250" width="204" height="66" rx="10" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>
+          <text x="116" y="279" text-anchor="middle" fill="#0369a1" font-size="18" font-weight="900">02 何がどこにある？</text>
+          <text x="116" y="302" text-anchor="middle" fill="#334155" font-size="13.5" font-weight="700">クラウド＋Excel名簿</text>
+          <!-- 右下：03 -->
+          <rect x="242" y="250" width="204" height="66" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+          <text x="344" y="279" text-anchor="middle" fill="#15803d" font-size="18" font-weight="900">03 誰が使える？</text>
+          <text x="344" y="302" text-anchor="middle" fill="#334155" font-size="13.5" font-weight="700">職員＋委託事業者</text>
+        </svg>
+      </div>
+      <div class="g-stack">
+        <div class="g-stack-item" data-step="1">
+          <span class="g-stack-num">01</span>
+          <div>
+            <h3>何を使う？</h3>
+            <p>業務で使うシステムやクラウドを台帳と照合する。</p>
+            <div class="g-stack-ex">例：講座申込みの電子申請サービスは台帳に載っているか？</div>
+          </div>
+        </div>
+        <div class="g-stack-item" data-step="2">
+          <span class="g-stack-num">02</span>
+          <div>
+            <h3>何がどこにある？</h3>
+            <p>入力した個人情報と、取り出して保存した場所を確認する。</p>
+            <div class="g-stack-ex">例：申込者の氏名・電話番号がクラウドとExcelの両方に残っていないか？</div>
+          </div>
+        </div>
+        <div class="g-stack-item" data-step="3">
+          <span class="g-stack-num">03</span>
+          <div>
+            <h3>誰が使える？</h3>
+            <p>委託先も含め、誰が閲覧・変更できるかを確認する。</p>
+            <div class="g-stack-ex">例：委託先変更後も、前の事業者が名簿を見られる状態になっていないか？</div>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="callout is-info">
       <span class="callout-label">台帳の更新</span>
@@ -1065,22 +1309,35 @@
     <p class="slide-lead">使う人・システム担当者・上司の3役で連携し、回答待ちや完了確認まで管理する</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-cards-3">
-      <article class="g-card" data-step="1">
-        <span class="g-card-num">01</span>
-        <h3>使っている人</h3>
+    <div class="g-svg-stage">
+      <svg viewBox="0 0 1080 128" width="1080" height="128" role="img" aria-labelledby="g11-svg-title">
+        <title id="g11-svg-title">脆弱性影響照会における3者（使う人・システム担当者・上司と担当者）の連携リレー図</title>
+        <rect x="20" y="20" width="290" height="88" rx="12" fill="#ebf5ff" stroke="#1557a0" stroke-width="2.5"/>
+        <text x="165" y="56" text-anchor="middle" fill="#1557a0" font-size="22" font-weight="900">① 使っている人</text>
+        <text x="165" y="84" text-anchor="middle" fill="#334155" font-size="15.5" font-weight="700">利用サービスを漏れなく共有</text>
+        <path class="anim-flow" d="M316 64 L388 64" stroke="#1557a0" stroke-width="4.5" fill="none"/>
+        <rect x="394" y="20" width="296" height="88" rx="12" fill="#0b1e3a"/>
+        <text x="542" y="56" text-anchor="middle" fill="#7dd3fc" font-size="22" font-weight="900">② システム担当者</text>
+        <text x="542" y="84" text-anchor="middle" fill="#e2ecf8" font-size="15.5" font-weight="700">台帳照合 → 委託先へ期限付き照会</text>
+        <path class="anim-flow" d="M696 64 L768 64" stroke="#15803d" stroke-width="4.5" fill="none"/>
+        <rect x="774" y="20" width="286" height="88" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+        <text x="917" y="56" text-anchor="middle" fill="#15803d" font-size="22" font-weight="900">③ 上司と担当者</text>
+        <text x="917" y="84" text-anchor="middle" fill="#166534" font-size="15.5" font-weight="700">担当・期限決定 → 完了確認・報告</text>
+      </svg>
+    </div>
+    <div class="g-cols-3">
+      <div class="g-col" data-step="1">
+        <div class="g-col-head"><span class="g-col-num">01</span><h3>使っている人</h3></div>
         <p>自分が使っているサービスを部署内で共有します。台帳に載っていないものや、判断に迷うものも伝えます。</p>
-      </article>
-      <article class="g-card is-accent" data-step="2">
-        <span class="g-card-num">02</span>
-        <h3>システム担当者</h3>
-        <p>台帳で対象と連絡先を確認し、委託先に影響の有無と対応予定を問い合わせます。回答期限を伝え、回答待ちのものも管理します。</p>
-      </article>
-      <article class="g-card" data-step="3">
-        <span class="g-card-num">03</span>
-        <h3>上司と担当者</h3>
-        <p>誰が、いつまでに対応するかを決めます。期限までに回答できない場合も途中経過を報告し、作業後は完了を確認して結果を伝えます。</p>
-      </article>
+      </div>
+      <div class="g-col is-accent" data-step="2">
+        <div class="g-col-head"><span class="g-col-num">02</span><h3>システム担当者</h3></div>
+        <p>台帳で対象と連絡先を確認し、委託先に影響の有無と対応予定を問い合わせます。回答期限を伝え、回答待ちも管理します。</p>
+      </div>
+      <div class="g-col is-ok" data-step="3">
+        <div class="g-col-head"><span class="g-col-num">03</span><h3>上司と担当者</h3></div>
+        <p>誰が、いつまでに対応するかを決めます。期限内に回答できない場合も途中経過を報告し、作業後は完了を確認して結果を伝えます。</p>
+      </div>
     </div>
     <div class="callout is-warn">
       <span class="callout-label">見落とし注意</span>
@@ -1101,26 +1358,29 @@
     <p class="slide-lead">集める量・残す期間・入力する先を最小限に抑えることが最大の予防策</p>
   </header>
   <div class="slide-body g-body">
-    <div class="statement-banner" data-motion="rise">
-      <div class="big-claim">持っていないデータは、漏れない。</div>
-      <p>日々の「念のため保存」「昔から同じ様式」を見直すだけで、漏えいリスクは大きく減らせます。</p>
+    <div class="g-claim-hero">
+      <div>
+        <div class="big-claim">持っていないデータは、漏れない。</div>
+        <p>日々の「念のため保存」「昔から同じ様式」を見直すだけで、漏えいリスクは大きく減らせます。</p>
+      </div>
+      <svg viewBox="0 0 120 100" width="120" height="100" aria-hidden="true">
+        <path d="M16 18 H104 L72 56 V84 L48 76 V56 Z" fill="rgba(125,211,252,0.24)" stroke="#7dd3fc" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle class="anim-pulse" cx="60" cy="34" r="7" fill="#fde047"/>
+      </svg>
     </div>
-    <div class="g-cards-3">
-      <article class="g-card" data-step="1">
-        <span class="g-card-num">01</span>
-        <h3>不要な収集を見直す</h3>
+    <div class="g-cols-3">
+      <div class="g-col" data-step="1">
+        <div class="g-col-head"><span class="g-col-num">01</span><h3>不要な収集を見直す</h3></div>
         <p>「昔からそうだから」と、業務に不要な個人情報を集めて保存していないか確認する。</p>
-      </article>
-      <article class="g-card is-accent" data-step="2">
-        <span class="g-card-num">02</span>
-        <h3>保存期間と廃棄を守る</h3>
+      </div>
+      <div class="g-col is-accent" data-step="2">
+        <div class="g-col-head"><span class="g-col-num">02</span><h3>保存期間と廃棄を守る</h3></div>
         <p>使い終わったファイルや紙は保存期間を確認し、定められた廃棄の手順を守る。</p>
-      </article>
-      <article class="g-card is-warn" data-step="3">
-        <span class="g-card-num">03</span>
-        <h3>翻訳・生成AIの入力確認</h3>
+      </div>
+      <div class="g-col is-warn" data-step="3">
+        <div class="g-col-head"><span class="g-col-num">03</span><h3>翻訳・生成AIの入力確認</h3></div>
         <p>利用が認められた翻訳サービスや生成AIでも、個人情報を入力してよいか必ず確認する。</p>
-      </article>
+      </div>
     </div>
   </div>
   <footer class="slide-foot">
@@ -1130,27 +1390,44 @@
 </section>
 
 <!-- SLIDE 13: ポイント2（アカウント・ID） -->
-<section class="slide" id="g13" data-compose="fill" data-title="12｜アカウント（ID）の正しい使い方" data-layout="Comparison" data-note="IDの貸し借り・共有や、使われていないID・テスト用IDの放置は、不正侵入の入口になりやすく、事故時の追跡も困難にします。">
+<section class="slide" id="g13" data-compose="fill" data-title="12｜アカウント（ID）の正しい使い方" data-layout="Split" data-note="IDの貸し借り・共有や、使われていないID・テスト用IDの放置は、不正侵入の入口になりやすく、事故時の追跡も困難にします。">
   <header class="slide-head">
     <div class="slide-kicker">12｜ポイント 2</div>
     <h2 class="slide-title">アカウント（ID）の正しい使い方</h2>
     <p class="slide-lead">IDは「本人確認と操作履歴の証跡」。貸し借り・放置をゼロにする</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-split">
-      <div class="g-panel is-danger" data-step="1">
-        <h3>[×] やってはいけない</h3>
-        <ul class="g-list">
-          <li>ID・パスワードを貸す、共有する</li>
-          <li>他の人のIDでログインする</li>
-        </ul>
+    <div class="g-visual-split is-wide-right">
+      <div class="g-svg-stage">
+        <svg viewBox="0 0 420 300" width="420" height="300" role="img" aria-labelledby="g13-svg-title">
+          <title id="g13-svg-title">ID共有や放置IDが不正侵入の入口・操作追跡不能を招く図解</title>
+          <rect x="20" y="18" width="380" height="114" rx="12" fill="#fff1f2" stroke="#b91c1c" stroke-width="2.5"/>
+          <text x="42" y="54" fill="#b91c1c" font-size="20" font-weight="900">× ID共有・貸し借り</text>
+          <text x="42" y="84" fill="#0f172a" font-size="16.5" font-weight="700">事故時に「誰が操作したか」追えない</text>
+          <text x="42" y="110" fill="#991b1b" font-size="15.5" font-weight="800">本人以外の操作が正当な利用に見える</text>
+          <rect x="20" y="158" width="380" height="122" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+          <circle class="anim-pulse" cx="364" cy="196" r="14" fill="#c2410c"/>
+          <text x="364" y="202" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">!</text>
+          <text x="42" y="194" fill="#c2410c" font-size="20" font-weight="900">! 放置ID・テスト用ID</text>
+          <text x="42" y="224" fill="#0f172a" font-size="16.5" font-weight="700">誰も監視していないため悪用に気づきにくい</text>
+          <text x="42" y="252" fill="#9a3412" font-size="15.5" font-weight="800">攻撃者にとって最も狙いやすい「入口」</text>
+        </svg>
       </div>
-      <div class="g-panel is-ok" data-step="2">
-        <h3>[○] やること</h3>
-        <ul class="g-list">
-          <li>異動・退職・委託終了時は、不要になるIDや権限を管理担当者に伝える</li>
-          <li>使われていないID・テスト用IDに気づいたら、上司やIDの管理担当者へ報告する</li>
-        </ul>
+      <div style="display:grid; gap:18px;">
+        <div class="g-band is-danger" data-step="1">
+          <h3>[×] やってはいけない</h3>
+          <ul class="g-bullets">
+            <li>ID・パスワードを貸す、共有する</li>
+            <li>他の人のIDでログインする</li>
+          </ul>
+        </div>
+        <div class="g-band is-ok" data-step="2">
+          <h3>[○] やること</h3>
+          <ul class="g-bullets">
+            <li>異動・退職・委託終了時は、不要になるIDや権限を管理担当者に伝える</li>
+            <li>使われていないID・テスト用IDに気づいたら、上司やIDの管理担当者へ報告する</li>
+          </ul>
+        </div>
       </div>
     </div>
     <div class="callout is-danger">
@@ -1172,22 +1449,35 @@
     <p class="slide-lead">洗い出し・速やかな解除・一覧照合の3ステップで不要な権限を残さない</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-cards-3">
-      <article class="g-card" data-step="1">
-        <span class="g-card-num">01</span>
-        <h3>事前に洗い出す</h3>
-        <p>本人と上司で、利用中のシステムや共有フォルダを確認します。委託先のIDも、契約の終了日とあわせて確認します。</p>
-      </article>
-      <article class="g-card is-accent" data-step="2">
-        <span class="g-card-num">02</span>
-        <h3>不要な権限を速やかに解除</h3>
+    <div class="g-svg-stage">
+      <svg viewBox="0 0 1080 124" width="1080" height="124" role="img" aria-labelledby="g14-svg-title">
+        <title id="g14-svg-title">異動・退職・委託終了に伴うアクセス権見直し3ステップのフロー図</title>
+        <rect x="20" y="20" width="296" height="84" rx="12" fill="#ebf5ff" stroke="#1557a0" stroke-width="2.5"/>
+        <text x="168" y="54" text-anchor="middle" fill="#1557a0" font-size="22" font-weight="900">STEP 1 事前に洗い出す</text>
+        <text x="168" y="82" text-anchor="middle" fill="#334155" font-size="15.5" font-weight="700">本人・上司・委託契約終了日</text>
+        <path class="anim-flow" d="M322 62 L386 62" stroke="#1557a0" stroke-width="4.5" fill="none"/>
+        <rect x="392" y="20" width="296" height="84" rx="12" fill="#0b1e3a"/>
+        <text x="540" y="54" text-anchor="middle" fill="#fde047" font-size="22" font-weight="900">STEP 2 速やかに解除</text>
+        <text x="540" y="82" text-anchor="middle" fill="#e2ecf8" font-size="15.5" font-weight="700">不要な権限解除・ID停止削除</text>
+        <path class="anim-flow" d="M694 62 L758 62" stroke="#15803d" stroke-width="4.5" fill="none"/>
+        <rect x="764" y="20" width="296" height="84" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+        <text x="912" y="54" text-anchor="middle" fill="#15803d" font-size="22" font-weight="900">STEP 3 一覧と照合</text>
+        <text x="912" y="82" text-anchor="middle" fill="#166534" font-size="15.5" font-weight="700">前任者権限・テストIDも点検</text>
+      </svg>
+    </div>
+    <div class="g-cols-3">
+      <div class="g-col" data-step="1">
+        <div class="g-col-head"><span class="g-col-num">01</span><h3>事前に洗い出す</h3></div>
+        <p>本人と上司で、利用中のシステムや共有フォルダを確認します。委託先のIDも、契約終了日とあわせて確認します。</p>
+      </div>
+      <div class="g-col is-accent" data-step="2">
+        <div class="g-col-head"><span class="g-col-num">02</span><h3>不要な権限を解除</h3></div>
         <p>管理担当者は、異動・退職・委託終了に合わせて、不要になる権限を解除し、不要なIDを停止・削除します。</p>
-      </article>
-      <article class="g-card" data-step="3">
-        <span class="g-card-num">03</span>
-        <h3>変更を確認する</h3>
+      </div>
+      <div class="g-col is-ok" data-step="3">
+        <div class="g-col-head"><span class="g-col-num">03</span><h3>変更を確認する</h3></div>
         <p>権限の一覧と現在の担当者を照合します。前任者の権限や、構築時に作ったテスト用IDも見落とさないようにします。</p>
-      </article>
+      </div>
     </div>
     <div class="callout is-warn">
       <span class="callout-label">気づいたときの対応</span>
@@ -1208,24 +1498,24 @@
     <p class="slide-lead">知識・所持・生体など異なる認証要素を組み合わせ、使い回しを防ぐ</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-eq-bar" data-motion="rise">
+    <div class="g-eq-bar">
       <div class="g-eq-box"><strong>パスワード</strong><span>知識要素</span></div>
       <div class="g-eq-op" aria-hidden="true">＋</div>
       <div class="g-eq-box"><strong>指紋認証・ワンタイム認証</strong><span>生体・所持要素</span></div>
       <div class="g-eq-op" aria-hidden="true">＝</div>
       <div class="g-eq-box is-result"><strong>多要素認証（MFA）</strong><span>異なる要素を組み合わせて保護</span></div>
     </div>
-    <div class="g-split">
-      <div class="g-panel is-ok" data-step="1">
+    <div class="g-compare-2">
+      <div class="g-band is-ok" data-step="1">
         <h3>[○] 実践すること</h3>
-        <ul class="g-list">
+        <ul class="g-bullets">
           <li>組織の手順に従い、多要素認証を使う</li>
           <li>長く、推測されにくいパスワードにする</li>
         </ul>
       </div>
-      <div class="g-panel is-danger" data-step="2">
+      <div class="g-band is-danger" data-step="2">
         <h3>[×] やってはいけないこと</h3>
-        <ul class="g-list">
+        <ul class="g-bullets">
           <li>パスワードの使い回し</li>
           <li>付箋に書いて貼る・人に見える場所に置く</li>
         </ul>
@@ -1243,29 +1533,46 @@
 </section>
 
 <!-- SLIDE 16: ポイント2（管理者IDの保護） -->
-<section class="slide" id="g16" data-compose="fill" data-title="15｜管理者IDでは、何ができるのか？" data-layout="Comparison" data-note="管理者IDは利用者の追加や権限変更ができる強い権限を持ちます。一般利用者は不要な管理機能が見えたら触らず報告し、管理担当者は日常業務IDとの分離・多要素認証・接続元制限・試行回数制限を徹底します。">
+<section class="slide" id="g16" data-compose="fill" data-title="15｜管理者IDでは、何ができるのか？" data-layout="Split" data-note="管理者IDは利用者の追加や権限変更ができる強い権限を持ちます。一般利用者は不要な管理機能が見えたら触らず報告し、管理担当者は日常業務IDとの分離・多要素認証・接続元制限・試行回数制限を徹底します。">
   <header class="slide-head">
     <div class="slide-kicker">15｜ポイント 2 ／ 管理者IDの保護</div>
     <h2 class="slide-title">管理者IDでは、何ができるのか？</h2>
     <p class="slide-lead">強い権限を持つ管理者IDは、一般利用者・管理担当者それぞれの立場で厳重に守る</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-split">
-      <div class="g-panel is-primary" data-step="1">
-        <h3>一般の利用者が気をつけること</h3>
-        <ul class="g-list">
-          <li>利用者の追加や権限の変更ができるIDもある。日常業務では自分の業務用IDを使う</li>
-          <li>必要のない管理機能が見えたら、操作せず、管理担当者に伝える</li>
-        </ul>
+    <div class="g-visual-split is-wide-right">
+      <div class="g-svg-stage">
+        <svg viewBox="0 0 420 310" width="420" height="310" role="img" aria-labelledby="g16-svg-title">
+          <title id="g16-svg-title">一般業務用IDと管理者IDを分離し、多要素認証・接続元制限・試行回数制限で守る構造図</title>
+          <rect x="24" y="16" width="372" height="96" rx="12" fill="#ebf5ff" stroke="#1557a0" stroke-width="2"/>
+          <text x="210" y="52" text-anchor="middle" fill="#1557a0" font-size="21" font-weight="900">一般業務用ID（日常）</text>
+          <text x="210" y="84" text-anchor="middle" fill="#334155" font-size="16" font-weight="700">メール・文書作成・日常システム利用</text>
+          <!-- 分離線 -->
+          <line x1="24" y1="138" x2="396" y2="138" stroke="#b91c1c" stroke-width="3" stroke-dasharray="8 6"/>
+          <rect x="132" y="122" width="156" height="32" rx="16" fill="#b91c1c"/>
+          <text x="210" y="143" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="900">日常IDと必ず分離</text>
+          <!-- 管理者ID -->
+          <rect x="24" y="166" width="372" height="128" rx="12" fill="#0b1e3a"/>
+          <text x="210" y="202" text-anchor="middle" fill="#fde047" font-size="22" font-weight="900">管理者ID（必要な時だけ）</text>
+          <text x="210" y="232" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">利用者追加・権限変更・設定変更</text>
+          <text x="210" y="266" text-anchor="middle" fill="#7dd3fc" font-size="15.5" font-weight="800">MFA優先 ／ 接続元制限 ／ 試行回数制限</text>
+        </svg>
       </div>
-      <div class="g-panel is-ok" data-step="2">
-        <h3>管理担当者が確認すること</h3>
-        <ul class="g-list">
-          <li>管理者IDと日常業務用のIDを分け、管理作業が必要なときだけ管理者IDを使う</li>
-          <li>管理者IDは特に優先して多要素認証を有効にする</li>
-          <li>管理画面に接続できる端末や場所を制限する</li>
-          <li>ログインに連続して失敗したときの試行回数を制限する</li>
-        </ul>
+      <div style="display:grid; gap:16px;">
+        <div class="g-band is-primary" data-step="1">
+          <h3>一般の利用者が気をつけること</h3>
+          <ul class="g-bullets">
+            <li>日常業務では自分の業務用IDを使う</li>
+            <li>必要のない管理機能が見えたら、操作せず管理担当者に伝える</li>
+          </ul>
+        </div>
+        <div class="g-band is-ok" data-step="2">
+          <h3>管理担当者が確認すること</h3>
+          <ul class="g-bullets">
+            <li>管理者IDと日常業務用のIDを分け、必要なときだけ使う</li>
+            <li>多要素認証の優先適用・接続元（端末/場所）制限・ログイン試行回数制限を徹底する</li>
+          </ul>
+        </div>
       </div>
     </div>
     <div class="callout is-info">
@@ -1308,19 +1615,19 @@
         </div>
       </div>
     </div>
-    <div class="g-cards-3">
-      <article class="g-card">
-        <h3>印刷してスキャンする場合</h3>
+    <div class="g-cols-3">
+      <div class="g-col">
+        <div class="g-col-head"><span class="g-col-num">01</span><h3>印刷してスキャン</h3></div>
         <p>黒塗りした箇所が読めないことを紙で確認し、スキャンしたPDFも点検する。</p>
-      </article>
-      <article class="g-card is-accent">
-        <h3>コピーして確認</h3>
+      </div>
+      <div class="g-col is-accent">
+        <div class="g-col-head"><span class="g-col-num">02</span><h3>コピーして確認</h3></div>
         <p>公開用PDFを開き直し、全選択して貼り付け、隠した文字が残っていないか確認する。</p>
-      </article>
-      <article class="g-card">
-        <h3>墨消し機能を使う場合</h3>
-        <p>墨消しを適用して対象のデータを削除し、非表示の情報も確認・削除。保存後に開き直して確認する。</p>
-      </article>
+      </div>
+      <div class="g-col is-ok">
+        <div class="g-col-head"><span class="g-col-num">03</span><h3>墨消し機能を使う</h3></div>
+        <p>墨消しを適用して対象データを削除し、非表示情報も削除。保存後に開き直して確認する。</p>
+      </div>
     </div>
   </div>
   <footer class="slide-foot">
@@ -1337,38 +1644,39 @@
     <p class="slide-lead">契約終了後のドメイン放置は、第三者による乗っ取り・不適切サイト誘導につながる</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-flow-3">
-      <article class="g-card is-warn" data-step="1">
-        <span class="g-card-tag">STEP 1</span>
-        <h3>ドメインを放置</h3>
-        <p>イベント・特設サイトの独自ドメインを閉鎖後に放置する</p>
-      </article>
-      <div class="g-flow-arrow" aria-hidden="true">▶</div>
-      <article class="g-card is-danger" data-step="2">
-        <span class="g-card-tag">STEP 2</span>
-        <h3>第三者が取得</h3>
-        <p>契約終了後、失効したドメインを第三者が取得する</p>
-      </article>
-      <div class="g-flow-arrow" aria-hidden="true">▶</div>
-      <article class="g-card is-danger" data-step="3">
-        <span class="g-card-tag">STEP 3</span>
-        <h3>不適切なサイトへ誘導</h3>
-        <p>過去の広報紙やQRコードの同じURLから不適切なサイトへ誘導される</p>
-      </article>
+    <div class="g-svg-stage">
+      <svg viewBox="0 0 1080 156" width="1080" height="156" role="img" aria-labelledby="g18-svg-title">
+        <title id="g18-svg-title">独自ドメイン放置から第三者再取得・不適切サイト誘導に至る3段階の事故フロー図</title>
+        <rect x="20" y="18" width="296" height="120" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+        <text x="168" y="50" text-anchor="middle" fill="#c2410c" font-size="15" font-weight="900">STEP 1</text>
+        <text x="168" y="82" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="900">ドメインを放置</text>
+        <text x="168" y="112" text-anchor="middle" fill="#475569" font-size="15.5" font-weight="700">イベント・特設サイトの閉鎖後</text>
+        <path class="anim-flow" d="M322 78 L386 78" stroke="#b91c1c" stroke-width="4.5" fill="none"/>
+        <rect x="392" y="18" width="296" height="120" rx="14" fill="#fff1f2" stroke="#b91c1c" stroke-width="2.5"/>
+        <text x="540" y="50" text-anchor="middle" fill="#b91c1c" font-size="15" font-weight="900">STEP 2</text>
+        <text x="540" y="82" text-anchor="middle" fill="#b91c1c" font-size="22" font-weight="900">第三者が再取得</text>
+        <text x="540" y="112" text-anchor="middle" fill="#7f1d1d" font-size="15.5" font-weight="700">失効したドメインを悪用者が取得</text>
+        <path class="anim-flow" d="M694 78 L758 78" stroke="#b91c1c" stroke-width="4.5" fill="none"/>
+        <rect x="764" y="18" width="296" height="120" rx="14" fill="#b91c1c"/>
+        <circle class="anim-pulse" cx="1032" cy="44" r="12" fill="#fde047"/>
+        <text x="912" y="50" text-anchor="middle" fill="#fde047" font-size="15" font-weight="900">STEP 3</text>
+        <text x="912" y="82" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">不適切サイトへ誘導</text>
+        <text x="912" y="112" text-anchor="middle" fill="#fee2e2" font-size="15" font-weight="700">過去の広報紙・QRコードから到達</text>
+      </svg>
     </div>
-    <div class="g-cards-3">
-      <article class="g-card is-ok">
-        <h3>公式サイトを使う</h3>
+    <div class="g-cols-3">
+      <div class="g-col is-ok" data-step="1">
+        <div class="g-col-head"><span class="g-col-num">○</span><h3>公式サイトを使う</h3></div>
         <p>まずは自治体の公式サイト内での掲載を検討し、別のドメインが必要な場合は事前に相談する。</p>
-      </article>
-      <article class="g-card is-ok">
-        <h3>見つけたら報告</h3>
+      </div>
+      <div class="g-col is-ok" data-step="2">
+        <div class="g-col-head"><span class="g-col-num">○</span><h3>見つけたら報告</h3></div>
         <p>管理者が分からない過去の特設サイトを見つけたら、上司に報告する。</p>
-      </article>
-      <article class="g-card is-ok">
-        <h3>委託先と確認する</h3>
+      </div>
+      <div class="g-col is-ok" data-step="3">
+        <div class="g-col-head"><span class="g-col-num">○</span><h3>委託先と確認する</h3></div>
         <p>委託前に、ドメインの登録名義、更新担当者、契約終了後の扱いを決めておく。</p>
-      </article>
+      </div>
     </div>
   </div>
   <footer class="slide-foot">
@@ -1378,32 +1686,58 @@
 </section>
 
 <!-- SLIDE 19: ポイント3（取得済み独自ドメイン） -->
-<section class="slide" id="g19" data-compose="fill" data-title="18｜サイトを閉鎖した後も、ドメインの管理を忘れずに" data-layout="Process" data-note="配布済みチラシやQRコード、SNS投稿からのアクセスはサイト閉鎖後も続きます。契約を自己判断で終了せず、更新期限が来る前に上司とドメイン管理担当者へ相談しましょう。">
+<section class="slide" id="g19" data-compose="fill" data-title="18｜サイトを閉鎖した後も、ドメインの管理を忘れずに" data-layout="Split" data-note="配布済みチラシやQRコード、SNS投稿からのアクセスはサイト閉鎖後も続きます。契約を自己判断で終了せず、更新期限が来る前に上司とドメイン管理担当者へ相談しましょう。">
   <header class="slide-head">
     <div class="slide-kicker">18｜ポイント 3 ／ 取得済みの独自ドメイン</div>
     <h2 class="slide-title">サイトを閉鎖した後も、ドメインの管理を忘れずに</h2>
     <p class="slide-lead">「過去の案内・契約・引継ぎ」の3点を押さえ、自己判断での解約を避ける</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-cards-3">
-      <article class="g-card" data-step="1">
-        <span class="g-card-num">01</span>
-        <h3>過去の案内を探す</h3>
-        <p>配布済みのチラシや広報紙のQRコード、他のサイトのリンク、SNSの過去の投稿から、今もアクセスする人がいます。</p>
-        <div class="g-card-sub">確認するもの：URL・QRコード</div>
-      </article>
-      <article class="g-card is-accent" data-step="2">
-        <span class="g-card-num">02</span>
-        <h3>契約を確認する</h3>
-        <p>取得済みのドメインを誰が管理し、いつ更新するのかを確認します。委託先が取得したものも含みます。</p>
-        <div class="g-card-sub">確認するもの：契約者・更新期限</div>
-      </article>
-      <article class="g-card" data-step="3">
-        <span class="g-card-num">03</span>
-        <h3>引き継ぐ</h3>
-        <p>イベントの終了や担当者の異動に合わせて、更新手続きと連絡先を後任に引き継ぎます。</p>
-        <div class="g-card-sub">確認するもの：次の更新担当者</div>
-      </article>
+    <div class="g-visual-split is-wide-right">
+      <div class="g-svg-stage">
+        <svg viewBox="0 0 430 300" width="430" height="300" role="img" aria-labelledby="g19-svg-title">
+          <title id="g19-svg-title">サイト閉鎖後もチラシやQRコードからアクセスが続くため契約確認と引継ぎが必要な図解</title>
+          <rect x="20" y="16" width="174" height="72" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+          <text x="107" y="47" text-anchor="middle" fill="#c2410c" font-size="17" font-weight="900">チラシ・広報紙QR</text>
+          <text x="107" y="72" text-anchor="middle" fill="#475569" font-size="14" font-weight="700">SNS・他サイトリンク</text>
+          <path class="anim-flow" d="M198 52 L252 52" stroke="#c2410c" stroke-width="3.5" fill="none"/>
+          <rect x="256" y="16" width="154" height="72" rx="10" fill="#0b1e3a"/>
+          <text x="333" y="48" text-anchor="middle" fill="#fde047" font-size="17" font-weight="900">今もアクセスあり</text>
+          <text x="333" y="72" text-anchor="middle" fill="#e2ecf8" font-size="13.5" font-weight="700">閉鎖後もURLは残る</text>
+          <path class="anim-flow" d="M333 92 L333 134" stroke="#1557a0" stroke-width="3.5" fill="none"/>
+          <rect x="20" y="140" width="390" height="142" rx="12" fill="#ebf5ff" stroke="#1557a0" stroke-width="2.5"/>
+          <text x="215" y="176" text-anchor="middle" fill="#1557a0" font-size="20" font-weight="900">自己判断で解約しない！</text>
+          <text x="215" y="212" text-anchor="middle" fill="#0f172a" font-size="17" font-weight="800">① 契約者・更新期限を台帳で確認</text>
+          <text x="215" y="242" text-anchor="middle" fill="#0f172a" font-size="17" font-weight="800">② 異動・終了時に後任へ確実に引継ぎ</text>
+          <text x="215" y="268" text-anchor="middle" fill="#1557a0" font-size="15.5" font-weight="800">③ 期限前に上司＋ドメイン管理担当へ相談</text>
+        </svg>
+      </div>
+      <div class="g-stack">
+        <div class="g-stack-item" data-step="1">
+          <span class="g-stack-num">01</span>
+          <div>
+            <h3>過去の案内を探す</h3>
+            <p>配布済みのチラシ・広報紙のQRコード、他サイトリンク、SNSの過去投稿から今もアクセスがあります。</p>
+            <div class="g-stack-ex">確認するもの：URL・QRコード</div>
+          </div>
+        </div>
+        <div class="g-stack-item" data-step="2">
+          <span class="g-stack-num">02</span>
+          <div>
+            <h3>契約を確認する</h3>
+            <p>取得済みドメインを誰が管理し、いつ更新するか確認します（委託先が取得したものも含む）。</p>
+            <div class="g-stack-ex">確認するもの：契約者・更新期限</div>
+          </div>
+        </div>
+        <div class="g-stack-item" data-step="3">
+          <span class="g-stack-num">03</span>
+          <div>
+            <h3>引き継ぐ</h3>
+            <p>イベント終了や担当者の異動に合わせて、更新手続きと連絡先を後任に引き継ぎます。</p>
+            <div class="g-stack-ex">確認するもの：次の更新担当者</div>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="callout is-warn">
       <span class="callout-label">更新・終了前の相談</span>
@@ -1424,13 +1758,13 @@
     <p class="slide-lead">今日の6つのテーマを、自分の担当業務に当てはめて点検しましょう</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-grid-6">
-      <article class="g-card"><span class="g-card-num">01</span><h3>システム台帳</h3><p>無料サービスや委託業務のシステムも含め、台帳と実際の利用状況が一致している。</p></article>
-      <article class="g-card"><span class="g-card-num">02</span><h3>個人情報</h3><p>必要な情報だけを集め、作業用のコピーを放置していない。</p></article>
-      <article class="g-card"><span class="g-card-num">03</span><h3>生成AI・翻訳</h3><p>生成AIや翻訳サービスで、入力してよい情報の範囲を守っている。</p></article>
-      <article class="g-card"><span class="g-card-num">04</span><h3>ID・権限と認証</h3><p>不要なIDや権限が残っておらず、組織の手順に従って多要素認証を利用している。</p></article>
-      <article class="g-card"><span class="g-card-num">05</span><h3>公開用PDF</h3><p>公開するPDFを開き直し、目視・検索・コピーなどで個人情報が残っていないか確認している。</p></article>
-      <article class="g-card"><span class="g-card-num">06</span><h3>独自ドメイン</h3><p>過去の特設サイトの管理者とドメインの更新期限を把握している。</p></article>
+    <div class="g-check-grid">
+      <div class="g-check-item"><span class="g-check-box">1</span><div><h3>システム台帳</h3><p>無料サービスや委託業務のシステムも含め、台帳と実際の利用状況が一致している。</p></div></div>
+      <div class="g-check-item"><span class="g-check-box">4</span><div><h3>ID・権限と認証</h3><p>不要なIDや権限が残っておらず、組織の手順に従って多要素認証を利用している。</p></div></div>
+      <div class="g-check-item"><span class="g-check-box">2</span><div><h3>個人情報</h3><p>必要な情報だけを集め、作業用のコピーを放置していない。</p></div></div>
+      <div class="g-check-item"><span class="g-check-box">5</span><div><h3>公開用PDF</h3><p>公開するPDFを開き直し、目視・検索・コピーなどで個人情報が残っていないか確認している。</p></div></div>
+      <div class="g-check-item"><span class="g-check-box">3</span><div><h3>生成AI・翻訳</h3><p>生成AIや翻訳サービスで、入力してよい情報の範囲を守っている。</p></div></div>
+      <div class="g-check-item"><span class="g-check-box">6</span><div><h3>独自ドメイン</h3><p>過去の特設サイトの管理者とドメインの更新期限を把握している。</p></div></div>
     </div>
     <div class="callout is-info">
       <span class="callout-label">次のアクション</span>
@@ -1452,7 +1786,7 @@
   </header>
   <div class="slide-body g-body">
     <div class="g-close-grid">
-      <div class="g-close-panel">
+      <div class="g-close-col">
         <h3>こんなときは迷わず報告</h3>
         <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>不審なメールのリンクを開いてしまった</span></div>
         <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>個人情報を含むメールを誤送信した</span></div>
@@ -1460,14 +1794,14 @@
         <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>パソコンやシステムの動きが普段と違う</span></div>
         <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>公開した資料に個人情報が含まれていた</span></div>
       </div>
-      <div class="g-close-panel">
-        <h3>報告するときに伝えること</h3>
-        <div class="g-close-3">
+      <div class="g-close-col">
+        <h3>報告するときに伝える3点</h3>
+        <div class="g-close-steps">
           <div class="g-close-step"><span class="g-close-step-num">1</span><span>いつ</span></div>
           <div class="g-close-step"><span class="g-close-step-num">2</span><span>何が起きたか</span></div>
           <div class="g-close-step"><span class="g-close-step-num">3</span><span>どのような操作をしたか</span></div>
         </div>
-        <p style="font-size:17.5px; color:#e2ecf8; line-height:1.5; margin-block-start:4px;">事故かどうか分からなくても、自分のミスかもしれなくても、分かっている範囲でまず一報を。</p>
+        <p class="g-close-note">事故かどうか分からなくても、自分のミスかもしれなくても、分かっている範囲でまず一報を。</p>
       </div>
     </div>
     <div class="g-close-banner">迷ったら、すぐに上司と組織の情報セキュリティ窓口へ報告してください。</div>
