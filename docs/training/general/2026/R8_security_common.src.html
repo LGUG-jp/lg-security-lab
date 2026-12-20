@@ -617,24 +617,62 @@
   .g-pdf-arrow { font-size: 30px; font-weight: 900; color: var(--theme-primary); }
   #demo { font-size: 18px; padding: 12px 20px; }
 
-  /* P20 自己点検（左：3柱タグ付き6チェック項目 × 右：判定ガイドパネル） */
-  .g-audit-layout {
-    display: grid;
-    grid-template-columns: 1.38fr 0.62fr;
-    gap: 26px;
-    align-items: stretch;
+  /* P20 自己点検（上：判定ガイド帯 → 中：全幅2×3チェック項目 → 下：次のアクション帯） */
+  .g-audit-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px 22px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--theme-dark), #143661);
+    color: #ffffff;
+    flex-wrap: wrap;
   }
+  .g-audit-bar-title {
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--theme-accent-bright);
+    letter-spacing: 0.03em;
+  }
+  .g-audit-chips {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .g-audit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+  .g-audit-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 900;
+    flex: none;
+  }
+  .g-audit-mark.is-ok { background: #22c55e; color: #052e16; }
+  .g-audit-mark.is-mid { background: #fde047; color: #0b1e3a; }
+  .g-audit-mark.is-ask { background: #7dd3fc; color: #0b1e3a; }
   .g-check-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: 22px;
+    column-gap: 40px;
     row-gap: 4px;
   }
   .g-check-item {
     display: grid;
-    grid-template-columns: 32px 1fr;
-    gap: 11px;
-    padding: 11px 2px;
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+    padding: 15px 4px;
     border-block-end: 1.5px solid var(--border-subtle);
     align-items: start;
   }
@@ -642,87 +680,35 @@
   .g-check-box {
     display: grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 7px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
     border: 2.5px solid var(--theme-primary);
-    background: #ffffff;
+    background: var(--theme-soft);
     color: var(--theme-primary);
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 900;
     margin-block-start: 2px;
   }
   .g-check-head {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
     margin-block-end: 4px;
   }
-  .g-check-item h3 { font-size: 21px; font-weight: 900; color: var(--ink-primary); line-height: 1.24; }
+  .g-check-item h3 { font-size: 23px; font-weight: 900; color: var(--ink-primary); line-height: 1.24; }
   .g-check-pill {
-    padding: 2px 8px;
+    padding: 2px 10px;
     border-radius: 999px;
     background: var(--theme-soft);
     color: var(--theme-primary);
-    font-size: 12.5px;
+    font-size: 13.5px;
     font-weight: 800;
   }
   .g-check-pill.is-p2 { background: #ecfeff; color: #0e7490; }
   .g-check-pill.is-p3 { background: #fff7ed; color: #c2410c; }
-  .g-check-item p { font-size: 17.5px; color: var(--ink-secondary); line-height: 1.42; }
-  .g-audit-guide {
-    padding: 20px 22px;
-    border-radius: var(--radius-lg);
-    background: linear-gradient(155deg, var(--theme-dark), #143661);
-    color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-    box-shadow: 0 12px 28px rgba(11, 30, 58, 0.2);
-  }
-  .g-audit-guide h3 {
-    font-size: 21px;
-    font-weight: 900;
-    color: var(--theme-accent-bright);
-  }
-  .g-audit-legend {
-    display: grid;
-    gap: 10px;
-  }
-  .g-audit-row {
-    display: grid;
-    grid-template-columns: 36px 1fr;
-    gap: 10px;
-    align-items: center;
-    padding: 9px 11px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.1);
-    font-size: 16.5px;
-    font-weight: 700;
-    line-height: 1.36;
-  }
-  .g-audit-mark {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    font-size: 17px;
-    font-weight: 900;
-  }
-  .g-audit-mark.is-ok { background: #22c55e; color: #052e16; }
-  .g-audit-mark.is-mid { background: #fde047; color: #0b1e3a; }
-  .g-audit-mark.is-ask { background: #7dd3fc; color: #0b1e3a; }
-  .g-audit-foot {
-    padding-block-start: 10px;
-    border-block-start: 1px solid rgba(255, 255, 255, 0.22);
-    font-size: 16.5px;
-    font-weight: 800;
-    color: #fde047;
-    line-height: 1.42;
-  }
+  .g-check-item p { font-size: 19.5px; color: var(--ink-secondary); line-height: 1.44; }
 
   /* P21 まとめ（管理職最終スライド準拠の縦中央バランス） */
   .g-p21-wrap {
@@ -894,7 +880,7 @@
     [data-view="study"] .g-compare-2,
     [data-view="study"] .g-shift-grid,
     [data-view="study"] .g-law-zones,
-    [data-view="study"] .g-audit-layout,
+
     [data-view="study"] .g-pillars,
     [data-view="study"] .g-eq-bar,
     [data-view="study"] .g-pdf-demo,
@@ -953,6 +939,9 @@
     [data-view="study"] .g-p7-sub,
     [data-view="study"] .g-p21-sub { font-size: 16px; margin-block-start: 10px; }
     [data-view="study"] .g-close-col { padding: 15px 16px; }
+    [data-view="study"] .g-audit-bar { padding: 14px 16px; gap: 10px; }
+    [data-view="study"] .g-audit-bar-title,
+    [data-view="study"] .g-audit-chip { font-size: 15px; }
     [data-view="study"] .g-col-ex,
     [data-view="study"] .g-law-ob-item { font-size: 15px; }
     [data-view="study"] .g-pillar-num { font-size: 34px; }
@@ -1993,67 +1982,68 @@
 </section>
 
 <!-- SLIDE 20: 自己点検 -->
-<section class="slide" id="g20" data-compose="fill" data-title="19｜自分の部署で、確認できていることは？" data-layout="Split" data-note="研修の振り返りとして、6つの観点から自分の担当業務と部署の状況を確認します。分からない項目があれば、研修後に部署内で確認してください。">
+<section class="slide" id="g20" data-compose="fill" data-title="19｜自分の部署で、確認できていることは？" data-layout="Comparison" data-note="研修の振り返りとして、6つの観点から自分の担当業務と部署の状況を確認します。分からない項目があれば、研修後に部署内で確認してください。">
   <header class="slide-head">
     <div class="slide-kicker">19｜自己点検 ／ 自分の担当業務を振り返る</div>
     <h2 class="slide-title">自分の部署で、確認できていることは？</h2>
     <p class="slide-lead">今日の3つの柱・6テーマを自分の担当業務に当てはめて点検しましょう</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-audit-layout">
-      <div class="g-check-grid">
-        <div class="g-check-item">
-          <span class="g-check-box">1</span>
-          <div>
-            <div class="g-check-head"><h3>システム台帳</h3><span class="g-check-pill">柱1 ツール</span></div>
-            <p>無料サービスや委託業務も含め、台帳と実際の利用状況が一致している。</p>
-          </div>
-        </div>
-        <div class="g-check-item">
-          <span class="g-check-box">4</span>
-          <div>
-            <div class="g-check-head"><h3>ID・権限と認証</h3><span class="g-check-pill is-p2">柱2 ID</span></div>
-            <p>不要なIDや権限が残っておらず、手順に従って多要素認証を使っている。</p>
-          </div>
-        </div>
-        <div class="g-check-item">
-          <span class="g-check-box">2</span>
-          <div>
-            <div class="g-check-head"><h3>個人情報</h3><span class="g-check-pill">柱1 情報</span></div>
-            <p>必要な情報だけを集め、作業用のコピーを放置していない。</p>
-          </div>
-        </div>
-        <div class="g-check-item">
-          <span class="g-check-box">5</span>
-          <div>
-            <div class="g-check-head"><h3>公開用PDF</h3><span class="g-check-pill is-p3">柱3 事故防止</span></div>
-            <p>公開PDFを開き直し、目視・検索・コピーで個人情報残存を確認している。</p>
-          </div>
-        </div>
-        <div class="g-check-item">
-          <span class="g-check-box">3</span>
-          <div>
-            <div class="g-check-head"><h3>生成AI・翻訳</h3><span class="g-check-pill">柱1 情報</span></div>
-            <p>生成AIや翻訳サービスで、入力してよい情報の範囲を守っている。</p>
-          </div>
-        </div>
-        <div class="g-check-item">
-          <span class="g-check-box">6</span>
-          <div>
-            <div class="g-check-head"><h3>独自ドメイン</h3><span class="g-check-pill is-p3">柱3 事故防止</span></div>
-            <p>過去の特設サイトの管理者とドメインの更新期限を把握している。</p>
-          </div>
+    <div class="g-audit-bar">
+      <span class="g-audit-bar-title">点検の進め方（1分間）</span>
+      <div class="g-audit-chips">
+        <span class="g-audit-chip"><span class="g-audit-mark is-ok">○</span>できている</span>
+        <span class="g-audit-chip"><span class="g-audit-mark is-mid">△</span>一部見直しが必要</span>
+        <span class="g-audit-chip"><span class="g-audit-mark is-ask">？</span>分からない・未確認</span>
+      </div>
+    </div>
+    <div class="g-check-grid">
+      <div class="g-check-item">
+        <span class="g-check-box">1</span>
+        <div>
+          <div class="g-check-head"><h3>システム台帳</h3><span class="g-check-pill">柱1 ツール</span></div>
+          <p>無料サービスや委託業務も含め、台帳と実際の利用状況が一致している。</p>
         </div>
       </div>
-      <aside class="g-audit-guide">
-        <h3>点検の進め方（1分間）</h3>
-        <div class="g-audit-legend">
-          <div class="g-audit-row"><span class="g-audit-mark is-ok">○</span><span>今すぐ「できている」と言える</span></div>
-          <div class="g-audit-row"><span class="g-audit-mark is-mid">△</span><span>一部あやしい・見直しが必要</span></div>
-          <div class="g-audit-row"><span class="g-audit-mark is-ask">？</span><span>状況が分からない・確認できていない</span></div>
+      <div class="g-check-item">
+        <span class="g-check-box">4</span>
+        <div>
+          <div class="g-check-head"><h3>ID・権限と認証</h3><span class="g-check-pill is-p2">柱2 ID</span></div>
+          <p>不要なIDや権限が残っておらず、手順に従って多要素認証を使っている。</p>
         </div>
-        <div class="g-audit-foot">△・？ が1つでもあれば、研修後に部署内で確認してください。</div>
-      </aside>
+      </div>
+      <div class="g-check-item">
+        <span class="g-check-box">2</span>
+        <div>
+          <div class="g-check-head"><h3>個人情報</h3><span class="g-check-pill">柱1 情報</span></div>
+          <p>必要な情報だけを集め、作業用のコピーを放置していない。</p>
+        </div>
+      </div>
+      <div class="g-check-item">
+        <span class="g-check-box">5</span>
+        <div>
+          <div class="g-check-head"><h3>公開用PDF</h3><span class="g-check-pill is-p3">柱3 事故防止</span></div>
+          <p>公開PDFを開き直し、目視・検索・コピーで残存がないか確認している。</p>
+        </div>
+      </div>
+      <div class="g-check-item">
+        <span class="g-check-box">3</span>
+        <div>
+          <div class="g-check-head"><h3>生成AI・翻訳</h3><span class="g-check-pill">柱1 情報</span></div>
+          <p>生成AIや翻訳サービスで、入力してよい情報の範囲を守っている。</p>
+        </div>
+      </div>
+      <div class="g-check-item">
+        <span class="g-check-box">6</span>
+        <div>
+          <div class="g-check-head"><h3>独自ドメイン</h3><span class="g-check-pill is-p3">柱3 事故防止</span></div>
+          <p>過去の特設サイトの管理者とドメインの更新期限を把握している。</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout is-info">
+      <span class="callout-label">次のアクション</span>
+      <span>△・？ が1つでもあれば、研修後に部署内で確認してください。</span>
     </div>
   </div>
   <footer class="slide-foot">
