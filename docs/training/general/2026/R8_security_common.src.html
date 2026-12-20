@@ -117,35 +117,57 @@
     line-height: 1.42;
   }
 
-  /* 枠なし3列ストリップ（上線アクセントのみ・カード箱を作らない） */
+  /* 開放型3列ストリップ（高さに余裕を持たせ、カード箱を作らず見やすく） */
   .g-cols-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 26px;
-    align-items: start;
+    gap: 24px;
+    align-items: stretch;
   }
   .g-col {
-    padding-block-start: 14px;
+    padding: 20px 18px 18px;
+    min-height: 174px;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    background: linear-gradient(180deg, rgba(235, 245, 255, 0.55) 0%, rgba(248, 250, 252, 0.25) 100%);
     border-block-start: 4px solid var(--theme-primary);
-    display: grid;
-    gap: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
   }
   .g-col.is-accent { border-block-start-color: var(--theme-accent); }
-  .g-col.is-ok { border-block-start-color: var(--sem-ok); }
-  .g-col.is-warn { border-block-start-color: var(--sem-warn); }
+  .g-col.is-ok {
+    border-block-start-color: var(--sem-ok);
+    background: linear-gradient(180deg, rgba(240, 253, 244, 0.72) 0%, rgba(248, 250, 252, 0.2) 100%);
+  }
+  .g-col.is-warn {
+    border-block-start-color: var(--sem-warn);
+    background: linear-gradient(180deg, rgba(255, 247, 237, 0.72) 0%, rgba(248, 250, 252, 0.2) 100%);
+  }
   .g-col-head {
     display: flex;
     align-items: baseline;
     gap: 10px;
+    flex-wrap: wrap;
   }
   .g-col-num {
-    font-size: 26px;
+    font-size: 27px;
     font-weight: 900;
     color: var(--theme-primary);
     line-height: 1;
   }
   .g-col.is-ok .g-col-num { color: var(--sem-ok); }
   .g-col.is-warn .g-col-num { color: var(--sem-warn); }
+  .g-col-tag {
+    margin-inline-start: auto;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .g-col.is-accent .g-col-tag { background: var(--theme-accent); }
+  .g-col.is-warn .g-col-tag { background: var(--sem-warn); }
   .g-col h3 {
     font-size: 23.5px;
     font-weight: 900;
@@ -155,8 +177,21 @@
   .g-col p {
     font-size: 20px;
     color: var(--ink-secondary);
-    line-height: 1.48;
+    line-height: 1.52;
   }
+  .g-col-ex {
+    margin-block-start: auto;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #ffffff;
+    border-inline-start: 4px solid var(--theme-primary);
+    font-size: 17.5px;
+    font-weight: 700;
+    color: var(--theme-dark);
+    line-height: 1.44;
+  }
+  .g-col.is-accent .g-col-ex { border-inline-start-color: var(--theme-accent); }
+  .g-col.is-warn .g-col-ex { border-inline-start-color: var(--sem-warn); }
 
   /* オープン NG / OK 帯（枠線ではなく左アクセントバー＋余白で整理） */
   .g-compare-2 {
@@ -338,17 +373,64 @@
     font-weight: 800;
   }
 
-  /* P07 ダーク3本柱（カードではなく大型タイポグラフィ柱） */
+  /* P05 法改正 3義務リスト */
+  .g-law-obligations {
+    display: grid;
+    gap: 11px;
+  }
+  .g-law-ob-item {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+    align-items: start;
+    font-size: 20.5px;
+    line-height: 1.42;
+    color: #f8fafc;
+    font-weight: 700;
+  }
+  .g-law-ob-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #fde047;
+    color: #0b1e3a;
+    font-size: 17px;
+    font-weight: 900;
+    margin-block-start: 1px;
+  }
+
+  /* P07 ダーク3本柱（管理職最終スライドと同等の縦バランス） */
+  .g-p7-wrap {
+    display: grid;
+    gap: 30px;
+    align-content: center;
+  }
+  .g-p7-title {
+    font-size: 50px;
+    margin-block-start: 8px;
+  }
+  .g-p7-sub {
+    font-size: 24px;
+    max-inline-size: none;
+    margin-block-start: 18px;
+    color: #e2ecf8;
+  }
   .g-pillars {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-    margin-block-start: 8px;
+    gap: 24px;
+    align-items: stretch;
   }
   .g-pillar {
     position: relative;
-    padding-block-start: 20px;
-    border-block-start: 5px solid var(--theme-accent-bright);
+    padding: 24px 24px 26px;
+    min-height: 242px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.11);
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    border-block-start: 6px solid var(--theme-accent-bright);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -359,20 +441,20 @@
     justify-content: space-between;
   }
   .g-pillar-num {
-    font-size: 56px;
+    font-size: 46px;
     font-weight: 900;
     line-height: 1;
     color: var(--theme-accent-bright);
     font-variant-numeric: tabular-nums;
   }
   .g-pillar h3 {
-    font-size: 28px;
+    font-size: 26.5px;
     font-weight: 900;
     color: #ffffff;
     line-height: 1.32;
   }
   .g-pillar p {
-    font-size: 21px;
+    font-size: 20.5px;
     color: #e2ecf8;
     line-height: 1.5;
     font-weight: 600;
@@ -380,7 +462,7 @@
 
   /* P12 大見出しステートメント帯 */
   .g-claim-hero {
-    padding: 24px 32px;
+    padding: 18px 28px;
     border-radius: var(--radius-lg);
     background: linear-gradient(135deg, var(--theme-dark), var(--theme-primary));
     color: #ffffff;
@@ -391,7 +473,7 @@
     box-shadow: 0 14px 30px rgba(11, 30, 58, 0.2);
   }
   .g-claim-hero .big-claim {
-    font-size: 38px;
+    font-size: 35px;
     font-weight: 900;
     line-height: 1.25;
     color: #fde047;
@@ -731,7 +813,13 @@
     [data-view="study"] .g-kpi-num { font-size: 40px; }
     [data-view="study"] .g-kpi-before,
     [data-view="study"] .g-kpi-unit { font-size: 16px; }
-    [data-view="study"] .g-pillar-num { font-size: 36px; }
+    [data-view="study"] .g-col,
+    [data-view="study"] .g-pillar { min-height: auto; padding: 15px 16px; }
+    [data-view="study"] .g-p7-title { font-size: clamp(1.55rem, 1.15rem + 2.2vw, 2.2rem); }
+    [data-view="study"] .g-p7-sub { font-size: 16px; margin-block-start: 10px; }
+    [data-view="study"] .g-col-ex,
+    [data-view="study"] .g-law-ob-item { font-size: 15px; }
+    [data-view="study"] .g-pillar-num { font-size: 34px; }
   }
 </style>
 
@@ -994,10 +1082,25 @@
   <header class="slide-head">
     <div class="slide-kicker">04｜イントロ ／ 地方自治法第244条の6（令和8年4月1日施行）</div>
     <h2 class="slide-title">自治体のサイバーセキュリティ対策、何が変わった？</h2>
-    <p class="slide-lead">ガイドライン参考の自主的取組から、法律に基づく「方針の策定・公表・措置」へ</p>
+    <p class="slide-lead">「ガイドライン参考の自主的取組」から、法律が求める「3つの義務」へ転換</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-shift-grid">
+    <div class="g-svg-stage">
+      <svg viewBox="0 0 1080 104" width="1080" height="104" role="img" aria-labelledby="g05-svg-title">
+        <title id="g05-svg-title">令和8年4月1日の地方自治法改正による自主的取組から法的義務への転換タイムライン</title>
+        <rect x="16" y="14" width="330" height="76" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="181" y="45" text-anchor="middle" fill="#475569" font-size="16" font-weight="800">〜令和8年3月（改正前）</text>
+        <text x="181" y="74" text-anchor="middle" fill="#1e293b" font-size="21" font-weight="900">ガイドライン参考・自主判断</text>
+        <path class="anim-flow" d="M354 52 L448 52" stroke="#1557a0" stroke-width="5" fill="none"/>
+        <path d="M436 38 L456 52 L436 66" stroke="#1557a0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <rect x="454" y="10" width="610" height="84" rx="14" fill="#0b1e3a"/>
+        <circle class="anim-pulse" cx="486" cy="52" r="13" fill="#fde047"/>
+        <text x="486" y="57" text-anchor="middle" fill="#0b1e3a" font-size="14" font-weight="900">法</text>
+        <text x="512" y="43" fill="#7dd3fc" font-size="16" font-weight="800">令和8年4月1日施行（地方自治法第244条の6）</text>
+        <text x="512" y="75" fill="#ffffff" font-size="19.5" font-weight="900">① 方針を定める ／ ② 必要な措置を講じる ／ ③ 遅滞なく公表</text>
+      </svg>
+    </div>
+    <div class="g-compare-2">
       <div class="g-band" data-step="1">
         <h3>改正前：自主的な取組</h3>
         <ul class="g-bullets">
@@ -1005,19 +1108,13 @@
           <li>各自治体はこれを参考に、自らの判断で情報セキュリティポリシーを定めていた</li>
         </ul>
       </div>
-      <div class="g-shift-arrow" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
-          <path class="anim-flow" d="M6 32 L46 32" stroke="#1557a0" stroke-width="6" fill="none"/>
-          <path d="M36 16 L56 32 L36 48" stroke="#1557a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        </svg>
-      </div>
-      <div class="g-band is-primary" data-step="2">
-        <h3>改正後：方針の策定・公表を義務化</h3>
-        <ul class="g-bullets">
-          <li>議会・長・教育委員会などは、管理する情報システムについてサイバーセキュリティ確保の方針を定める</li>
-          <li>方針に基づき、<strong>必要な措置を講じなければならない</strong></li>
-          <li>方針を定めたとき・変更したときは、遅滞なく公表する</li>
-        </ul>
+      <div class="g-band is-dark" data-step="2">
+        <h3>改正後：法律上の3つの義務</h3>
+        <div class="g-law-obligations">
+          <div class="g-law-ob-item"><span class="g-law-ob-badge">1</span><span>議会・長・教育委員会などが、管理する情報システムの方針を定める</span></div>
+          <div class="g-law-ob-item"><span class="g-law-ob-badge">2</span><span>方針に基づき、<strong>必要な措置を講じなければならない</strong></span></div>
+          <div class="g-law-ob-item"><span class="g-law-ob-badge">3</span><span>方針を定めたとき・変更したときは、遅滞なく公表する</span></div>
+        </div>
       </div>
     </div>
     <div class="callout is-info">
@@ -1062,17 +1159,17 @@
 
 <!-- SLIDE 07: 本編チャプター（3つのこと） -->
 <section class="slide layout-divider" id="g07" data-title="06｜職員が守る3つのこと" data-layout="Hero" data-note="ここから研修本編です。日々の業務で職員が守るべき行動を3つの柱（ツールと情報、ID・パスワード、身近な事故防止）に分けて確認します。">
-  <header class="slide-head">
-    <div class="slide-kicker">06｜研修本編 ／ 本日のポイント</div>
-    <h2 class="slide-title">職員が守る 3 つのこと</h2>
-    <p class="slide-lead">日々の業務で「これだけは外さない」3つの柱を順に確認します</p>
-  </header>
-  <div class="slide-body g-body">
+  <div class="g-p7-wrap">
+    <div>
+      <span class="hero-eyebrow" style="font-size:16px;">06｜研修本編 ／ 本日のポイント</span>
+      <h2 class="hero-title g-p7-title">職員が守る 3 つのこと</h2>
+      <p class="hero-sub g-p7-sub">日々の業務で「これだけは外さない」3つの柱を順に確認します</p>
+    </div>
     <div class="g-pillars">
       <div class="g-pillar" data-step="1">
         <div class="g-pillar-top">
           <span class="g-pillar-num">01</span>
-          <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
             <rect x="6" y="10" width="36" height="24" rx="4" fill="none" stroke="#7dd3fc" stroke-width="3"/>
             <path d="M16 40 H32 M24 34 V40" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
           </svg>
@@ -1083,7 +1180,7 @@
       <div class="g-pillar" data-step="2">
         <div class="g-pillar-top">
           <span class="g-pillar-num">02</span>
-          <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
             <circle cx="18" cy="24" r="9" fill="none" stroke="#7dd3fc" stroke-width="3"/>
             <path d="M27 24 H42 M36 24 V31 M42 24 V29" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
           </svg>
@@ -1094,7 +1191,7 @@
       <div class="g-pillar" data-step="3">
         <div class="g-pillar-top">
           <span class="g-pillar-num">03</span>
-          <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
             <path d="M24 8 L42 38 H6 Z" fill="none" stroke="#fde047" stroke-width="3" stroke-linejoin="round"/>
             <path d="M24 20 V29" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
             <circle cx="24" cy="34" r="2" fill="#fde047"/>
@@ -1351,7 +1448,7 @@
 </section>
 
 <!-- SLIDE 12: ポイント1（個人情報を持ちすぎない） -->
-<section class="slide" id="g12" data-compose="fill" data-title="11｜個人情報を持ちすぎない" data-layout="Statement" data-note="持っていないデータは漏れません。慣例で集め続けている情報、使い終わったファイルや紙の廃棄、認められた翻訳・生成AIへの個人情報入力可否を常に確認します。">
+<section class="slide" id="g12" data-compose="fill" data-title="11｜個人情報を持ちすぎない" data-layout="Statement" data-note="持っていないデータは漏れません。慣例で集め続けている情報、使い終わったファイルや紙の廃棄、認められた翻訳・生成AIへの個人情報入力可否を具体例とあわせて確認します。">
   <header class="slide-head">
     <div class="slide-kicker">11｜ポイント 1</div>
     <h2 class="slide-title">個人情報を持ちすぎない</h2>
@@ -1361,25 +1458,28 @@
     <div class="g-claim-hero">
       <div>
         <div class="big-claim">持っていないデータは、漏れない。</div>
-        <p>日々の「念のため保存」「昔から同じ様式」を見直すだけで、漏えいリスクは大きく減らせます。</p>
+        <p>「念のため保存」「昔から同じ様式」を見直すだけで、漏えいリスクは大きく減らせます。</p>
       </div>
-      <svg viewBox="0 0 120 100" width="120" height="100" aria-hidden="true">
-        <path d="M16 18 H104 L72 56 V84 L48 76 V56 Z" fill="rgba(125,211,252,0.24)" stroke="#7dd3fc" stroke-width="3.5" stroke-linejoin="round"/>
-        <circle class="anim-pulse" cx="60" cy="34" r="7" fill="#fde047"/>
+      <svg viewBox="0 0 120 92" width="110" height="84" aria-hidden="true">
+        <path d="M16 14 H104 L72 50 V78 L48 70 V50 Z" fill="rgba(125,211,252,0.24)" stroke="#7dd3fc" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle class="anim-pulse" cx="60" cy="30" r="7" fill="#fde047"/>
       </svg>
     </div>
     <div class="g-cols-3">
       <div class="g-col" data-step="1">
-        <div class="g-col-head"><span class="g-col-num">01</span><h3>不要な収集を見直す</h3></div>
+        <div class="g-col-head"><span class="g-col-num">01</span><h3>不要な収集を見直す</h3><span class="g-col-tag">集めない</span></div>
         <p>「昔からそうだから」と、業務に不要な個人情報を集めて保存していないか確認する。</p>
+        <div class="g-col-ex">具体例：講座申込書に、不要な生年月日や住所欄が残ったままになっていないか</div>
       </div>
       <div class="g-col is-accent" data-step="2">
-        <div class="g-col-head"><span class="g-col-num">02</span><h3>保存期間と廃棄を守る</h3></div>
-        <p>使い終わったファイルや紙は保存期間を確認し、定められた廃棄の手順を守る。</p>
+        <div class="g-col-head"><span class="g-col-num">02</span><h3>保存期間と廃棄を守る</h3><span class="g-col-tag">残さない</span></div>
+        <p>使い終わったファイルや紙は保存期間を確認し、定められた手順で確実に廃棄する。</p>
+        <div class="g-col-ex">具体例：集計後にPCや共有フォルダへ残した参加者名簿の作業コピーを削除する</div>
       </div>
       <div class="g-col is-warn" data-step="3">
-        <div class="g-col-head"><span class="g-col-num">03</span><h3>翻訳・生成AIの入力確認</h3></div>
+        <div class="g-col-head"><span class="g-col-num">03</span><h3>翻訳・生成AIの入力確認</h3><span class="g-col-tag">入れない</span></div>
         <p>利用が認められた翻訳サービスや生成AIでも、個人情報を入力してよいか必ず確認する。</p>
+        <div class="g-col-ex">具体例：住民の氏名や相談内容をそのまま貼り付けて要約や翻訳をさせない</div>
       </div>
     </div>
   </div>
