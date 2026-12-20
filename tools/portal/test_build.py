@@ -21,8 +21,8 @@ class PortalBuildTest(unittest.TestCase):
 
     def test_production_catalog_is_valid(self) -> None:
         counts = build.validate_catalog(self.catalog, build.DEFAULT_DOCS)
-        self.assertEqual(counts["items"], 12)
-        self.assertEqual(counts["published_items"], 12)
+        self.assertEqual(counts["items"], 13)
+        self.assertEqual(counts["published_items"], 13)
         self.assertGreaterEqual(counts["roadmap"], 1)
         self.assertGreaterEqual(counts["changelog"], 1)
 
