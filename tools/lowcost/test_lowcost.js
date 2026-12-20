@@ -44,10 +44,17 @@ test('セルフチェック：未回答・除外根拠未記入・常に必須�
   assert.strictEqual(res.judgment, '要確認（未回答・条件未確定あり）');
   assert.strictEqual(res.itemResults['CHK-C01'], '除外根拠未記入');
 
-  // 除外根拠を記入すればクリアし、自動判定は「適用条件充足（責任者確認待ち）」になる（実施承認ではない）
+  // 除外根拠を記入しても、実行環境・アプローチが未選択なら確認待ち（P2-1）
   L.CONDITION_FLAGS.forEach((f) => {
     st.conditions[f.id].exclusionBasis = '完全ローカル静的解析のみ実施するため該当しない';
   });
+  res = L.evaluateSelfCheck(st);
+  assert.strictEqual(res.judgment, '要確認（未回答・条件未確定あり）');
+  assert.strictEqual(res.metaIssues.length, 2);
+
+  // 実行環境（ローカルモデル）とアプローチを選択すればクリアし、「適用条件充足（責任者確認待ち）」になる
+  st.meta.execEnv = 'local-model';
+  st.meta.approach = 'inhouse-oss';
   res = L.evaluateSelfCheck(st);
   assert.strictEqual(res.judgment, '適用条件充足（責任者確認待ち）');
   assert.strictEqual(res.requiredCleared, 10);
@@ -59,8 +66,44 @@ test('セルフチェック：未回答・除外根拠未記入・常に必須�
   assert.strictEqual(res.judgment, '適用見送り（必須未充足・外部委託等を検討）');
 });
 
-test('TCO試算：簡易90万円仮定モデルがガイド03 3.2と完全一致する', () => {
+test('P2-1回帰：実行環境・アプローチと外部AI実態フラグの矛盾を検知して充足判定を保留する', () => {
   const st = L.createEmptyState();
+  st.meta.execEnv = 'local-ext-ai';
+  st.meta.approach = 'hybrid';
+  L.CHECK_ITEMS.filter((x) => x.tier === 'always').forEach((item) => {
+    st.checks[item.id].status = '充足';
+  });
+  L.CONDITION_FLAGS.forEach((f) => {
+    st.conditions[f.id].answer = 'いいえ';
+    st.conditions[f.id].exclusionBasis = 'テスト除外根拠';
+  });
+
+  // local-ext-ai なのに usesExternalAI = いいえ → 矛盾検知で保留
+  let res = L.evaluateSelfCheck(st);
+  assert.strictEqual(res.conflicts.length, 1);
+  assert.strictEqual(res.itemResults['CHK-C01'], '実行環境と矛盾（要確認）');
+  assert.strictEqual(res.judgment, '要確認（未回答・条件未確定あり）');
+
+  // cloud-payg なのに usesExternalAI = いいえ → 矛盾検知
+  st.meta.execEnv = 'local-model';
+  st.meta.approach = 'cloud-payg';
+  res = L.evaluateSelfCheck(st);
+  assert.strictEqual(res.conflicts.length, 1);
+  assert.strictEqual(res.judgment, '要確認（未回答・条件未確定あり）');
+
+  // closed-lgwan なのに usesExternalAI = はい → 矛盾検知
+  st.meta.execEnv = 'closed-lgwan';
+  st.meta.approach = 'inhouse-oss';
+  st.conditions.usesExternalAI.answer = 'はい';
+  st.checks['CHK-C01'].status = '充足';
+  res = L.evaluateSelfCheck(st);
+  assert.strictEqual(res.conflicts.length, 1);
+  assert.strictEqual(res.judgment, '要確認（未回答・条件未確定あり）');
+});
+
+test('TCO試算：簡易90万円仮定モデルがガイド03 3.2と完全一致し、算入済みフラグの初期値はfalse（P2-2）', () => {
+  const st = L.createEmptyState();
+  assert.strictEqual(st.tco.simpleModelIncludedInTco, false);
   Object.assign(st.tco.simpleModel, {
     systems: String(L.SIMPLE_MODEL_PRESET.systems),
     runsPerYear: String(L.SIMPLE_MODEL_PRESET.runsPerYear),
@@ -79,18 +122,32 @@ test('TCO試算：簡易90万円仮定モデルがガイド03 3.2と完全一致
   assert.strictEqual(t.simpleModel.totalAnnual, 900000);
 });
 
-test('TCO異常系：未入力・負値・非数値・二重計上リスクを正しく検知する', () => {
+test('TCO異常系・年度別状態（P2-3）：未入力・負値・非数値・二重計上リスク・初年度のみ入力時の翌年度未入力判定', () => {
   const st = L.createEmptyState();
   // 未入力はemptyCellsとして検知（0扱いしない）
   let t = L.evaluateTco(st.tco);
   assert.strictEqual(t.tcoStatus, 'empty');
+  assert.strictEqual(t.year1Status, 'empty');
+  assert.strictEqual(t.year2Status, 'empty');
   assert.strictEqual(t.emptyCells, 10);
+
+  // 初年度のみ入力、翌年度はすべて未入力 → year1=partial, year2=empty（0円扱いにしない）
+  st.tco.categories.initial.year1 = '150000';
+  st.tco.categories.fixed.year1 = '100000';
+  t = L.evaluateTco(st.tco);
+  assert.strictEqual(t.year1Status, 'partial');
+  assert.strictEqual(t.year1Empty, 3);
+  assert.strictEqual(t.year2Status, 'empty');
+  assert.strictEqual(t.year2Empty, 5);
+  assert.strictEqual(t.twoYearStatus, 'partial');
 
   // 負値・非数値を遮断
   st.tco.categories.initial.year1 = '-10000';
   st.tco.categories.fixed.year1 = 'abc';
   t = L.evaluateTco(st.tco);
   assert.strictEqual(t.tcoStatus, 'invalid');
+  assert.strictEqual(t.year1Status, 'invalid');
+  assert.strictEqual(t.year2Status, 'empty');
   assert.strictEqual(t.invalidCells.length, 2);
 
   // 二重計上警告：簡易モデル入力済み＋TCO固定費入力済み＋算入済みフラグOFF
@@ -108,6 +165,33 @@ test('TCO異常系：未入力・負値・非数値・二重計上リスクを�
   assert.strictEqual(t.year1Total, 250000);
 });
 
+test('P3回帰：責任者判断の記録不完全検知と承認後の条件変更による再確認フラグ', () => {
+  const st = L.createEmptyState();
+  st.meta.execEnv = 'local-model';
+  st.meta.approach = 'inhouse-oss';
+  st.approval.decision = '試行実施を承認';
+  st.approval.checkedSnapshot = L.computeSelfCheckFingerprint(st);
+
+  // 確認者氏名・確認日が未入力 → 記録不完全
+  let sum = L.computeSummary(st);
+  assert.strictEqual(sum.approval.recorded, true);
+  assert.strictEqual(sum.approval.incomplete, true);
+  assert.deepStrictEqual(sum.approval.missingFields, ['確認者氏名・担当', '確認日']);
+  assert.strictEqual(sum.approval.needsReconfirm, false);
+
+  // 確認者氏名・確認日を入力 → 記録完了
+  st.approval.approverName = '情報政策課 確認者';
+  st.approval.approvalDate = '2026-12-20';
+  sum = L.computeSummary(st);
+  assert.strictEqual(sum.approval.complete, true);
+  assert.strictEqual(sum.approval.incomplete, false);
+
+  // 承認後にセルフチェック項目を変更 → 再確認フラグが立つ
+  st.checks['CHK-M01'].status = '未充足';
+  sum = L.computeSummary(st);
+  assert.strictEqual(sum.approval.needsReconfirm, true);
+});
+
 test('架空データでのJSON保存・復元往復一致および異常系・不完全JSON拒否・上限切り詰め警告', () => {
   const st = L.createEmptyState();
   st.meta.reviewDate = '2026-12-20';
@@ -117,7 +201,14 @@ test('架空データでのJSON保存・復元往復一致および異常系・�
   st.conditions.usesExternalAI = { answer: 'はい', exclusionBasis: '' };
   st.checks['CHK-M01'] = { status: '充足', evidence: '庁内DX担当＋開発ベンダー体制確認済', owner: '情報政策課' };
   st.tco.categories.initial = { year1: '200000', year2: '0', note: '検証環境・手順書整備' };
-  st.approval = { decision: '試行実施を承認', approverRole: 'CISO', approverName: '担当部長', approvalDate: '2026-12-20', note: '非本番1システム限定で試行' };
+  st.approval = {
+    decision: '試行実施を承認',
+    approverRole: 'CISO',
+    approverName: '担当部長',
+    approvalDate: '2026-12-20',
+    note: '非本番1システム限定で試行',
+    checkedSnapshot: L.computeSelfCheckFingerprint(st)
+  };
 
   const raw = L.serializeState(st);
   const restored = L.validateAndNormalizeImport(raw);
@@ -150,7 +241,7 @@ test('架空データでのJSON保存・復元往復一致および異常系・�
   assert.ok(res.warnings.some((w) => w.includes('不正な数値')));
 });
 
-test('静的検証：CSP・オフライン設計・インラインスタイル禁止・文字数上限・印刷ミラー・サムネイル存在', () => {
+test('静的検証：CSP・オフライン設計・インラインスタイル禁止・文字数上限・初期チェック状態・印刷ミラー・サムネイル存在', () => {
   const html = fs.readFileSync(path.join(lowcostDir, 'index.html'), 'utf8');
   const css = fs.readFileSync(path.join(lowcostDir, 'lowcost.css'), 'utf8');
   const appJs = fs.readFileSync(path.join(lowcostDir, 'lowcost-app.js'), 'utf8');
@@ -162,6 +253,9 @@ test('静的検証：CSP・オフライン設計・インラインスタイル�
   assert.ok(html.includes("style-src 'self'"), 'CSP style-src self missing');
   assert.ok(html.includes("base-uri 'none'"), 'CSP base-uri none missing');
   assert.ok(html.includes("form-action 'none'"), 'CSP form-action none missing');
+
+  // P2-2: chk-simple-included must NOT default to checked
+  assert.ok(html.includes('<input type="checkbox" id="chk-simple-included">'), 'chk-simple-included should not default to checked');
 
   // No inline script, event handlers, or inline style attributes/mutations
   assert.strictEqual(/\son[a-z]+\s*=/i.test(html), false, 'Inline event handler detected in HTML');
