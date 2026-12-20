@@ -926,6 +926,75 @@
         "caption": "WEB TOOL",
         "image": "assets/thumbnails/tool-ai-vuln-hearing.svg"
       }
+    },
+    {
+      "id": "tool-ai-vuln-contract",
+      "title": "責任分界・契約確認Webツール（AI脆弱性診断）",
+      "short_note": "オフライン完結・条件適合比較・JSON保存/A4印刷",
+      "summary": "4レイヤー責任分界、見積り・契約前確認18項目、およびガバナンス・調達運用13項目による条件適合方式の候補比較（最大5候補）をオフライン完結で整理。必須条件の不適合のみで除外し、未確認（？）は問い合わせ一覧へ自動集約します。",
+      "purpose": "practice",
+      "management_category": "tools",
+      "type": "tool",
+      "audiences": [
+        "advisor",
+        "it_staff",
+        "procurement",
+        "manager"
+      ],
+      "theme": "ai-vulnerability",
+      "version": "v2.1準拠",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-20",
+      "reference_date": "2026-12-20",
+      "published": true,
+      "featured": true,
+      "format_label": "オフラインWebツール（JSON保存・A4印刷対応）",
+      "meta": {
+        "offline": true,
+        "notes": "責任分界・契約確認シート v2.1準拠・条件適合方式（点数化なし）・外部送信なし"
+      },
+      "formats": [
+        "html-view"
+      ],
+      "primary_action": {
+        "label": "Webツールを開く",
+        "href": "tools/ai-vulnerability/contract/index.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "13サービス比較・選定ガイドを読む",
+          "sub": "04_mic-13-services-comparison-guide.html",
+          "href": "guides/ai-vulnerability/04_mic-13-services-comparison-guide.html"
+        },
+        {
+          "label": "テーマページを見る",
+          "sub": "AI脆弱性診断の関連資料",
+          "href": "topics/ai-vulnerability/index.html"
+        }
+      ],
+      "keywords": [
+        "責任分界",
+        "契約確認",
+        "条件適合方式",
+        "Webツール",
+        "オフライン",
+        "LGWAN",
+        "ISMAP",
+        "総行サ第54号",
+        "JSON保存",
+        "A4印刷",
+        "AI脆弱性診断"
+      ],
+      "related_issues": [
+        18
+      ],
+      "cover": {
+        "style": "ai",
+        "role": "Webツール",
+        "caption": "WEB TOOL",
+        "image": "assets/thumbnails/tool-ai-vuln-contract.svg"
+      }
     }
   ],
   "collections": [
@@ -940,12 +1009,14 @@
         "tool-ai-vuln-hearing",
         "guide-02-ai-vuln-practical",
         "guide-04-ai-vuln-mic-13",
+        "tool-ai-vuln-contract",
         "training-ai-vuln-2026"
       ],
       "related_issues": [
         15,
         16,
-        17
+        17,
+        18
       ]
     },
     {
@@ -983,10 +1054,10 @@
     },
     {
       "id": "rm-web-tools",
-      "title": "責任分界・契約確認／低コスト診断TCO試算Webツール",
+      "title": "低コスト診断・TCO試算Webツール",
       "purpose": "practice",
       "status": "planned",
-      "issue": 18
+      "issue": 19
     },
     {
       "id": "rm-self-check-audit",
@@ -1004,6 +1075,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-20",
+      "label": "Webツール",
+      "title": "責任分界・契約確認Webツール（AI脆弱性診断・v2.1準拠）",
+      "summary": "4レイヤー責任分界・契約前確認18項目・条件適合方式の候補比較13項目（最大5候補）と問い合わせ自動抽出をオフライン完結で提供。JSON保存/復元・A4印刷対応（#18）",
+      "item_id": "tool-ai-vuln-contract"
+    },
     {
       "date": "2026-12-20",
       "label": "研修",
