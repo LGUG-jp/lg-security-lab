@@ -1,4 +1,6 @@
-/* Shared mobile hamburger menu controller for static topic pages */
+/* Shared mobile hamburger menu controller (Single Source of Truth)
+ * Used by both Portal Top (docs/index.html) and all Topic Pages (docs/topics/<slug>/index.html).
+ */
 (() => {
   "use strict";
 
@@ -12,6 +14,12 @@
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
   }
+
+  window.LGPortalHeader = {
+    close() {
+      setOpen(false);
+    },
+  };
 
   toggle.addEventListener("click", () => {
     setOpen(!drawer.classList.contains("is-open"));
@@ -27,4 +35,14 @@
       toggle.focus();
     }
   });
+
+  const desktopMq = window.matchMedia("(min-width: 761px)");
+  const onDesktopChange = (ev) => {
+    if (ev.matches && drawer.classList.contains("is-open")) setOpen(false);
+  };
+  if (desktopMq.addEventListener) {
+    desktopMq.addEventListener("change", onDesktopChange);
+  } else if (desktopMq.addListener) {
+    desktopMq.addListener(onDesktopChange);
+  }
 })();

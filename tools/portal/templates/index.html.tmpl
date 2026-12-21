@@ -218,7 +218,7 @@ ${shared_header_html}
               <h2 id="updates-heading">更新情報</h2>
               <span class="updates-hint">全${changelog_count}件（枠内スクロールで過去履歴を閲覧）</span>
             </div>
-            <button type="button" class="link-more" id="toggle-updates-btn">全件を展開</button>
+            <button type="button" class="link-more" id="toggle-updates-btn" aria-expanded="false" aria-controls="updates-scroll-box">全件を展開</button>
           </div>
           <div class="updates-scroll-box" id="updates-scroll-box" tabindex="0" aria-label="更新情報一覧">
             <ul class="timeline" id="updates-timeline"></ul>
@@ -492,6 +492,7 @@ ${shared_header_html}
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script id="portal-catalog-data" type="application/json">${inline_catalog_json}</script>
+  <script src="assets/portal-header.js" defer></script>
   <script src="assets/portal-home.js" defer></script>
 </body>
 </html>

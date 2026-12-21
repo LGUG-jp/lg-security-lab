@@ -90,7 +90,10 @@ class PortalBuildTest(unittest.TestCase):
             docs_dir = tmp_root / "docs"
             tmpl_dir = tmp_root / "templates"
             (docs_dir / "topics" / "governance").mkdir(parents=True)
-            (docs_dir / "topics" / "governance" / "index.html").write_text("ok", encoding="utf-8")
+            (docs_dir / "topics" / "governance" / "index.html").write_text(
+                "<!-- SHARED_HEADER_START --><!-- SHARED_HEADER_END -->\n",
+                encoding="utf-8",
+            )
             (docs_dir / "guide.html").write_text("ok", encoding="utf-8")
             tmpl_dir.mkdir()
             (tmpl_dir / "index.html.tmpl").write_text(
@@ -100,6 +103,8 @@ class PortalBuildTest(unittest.TestCase):
                 "<noscript>${noscript_catalog_html}</noscript>\n",
                 encoding="utf-8",
             )
+            (tmpl_dir / "portal-header.css").write_text(":root{--max-w:1200px;--header-h:64px;}\n", encoding="utf-8")
+            (tmpl_dir / "portal-header.js").write_text("'use strict';\n", encoding="utf-8")
             (tmpl_dir / "portal-home.css").write_text(":root{--accent:#0369a1;}\n", encoding="utf-8")
             (tmpl_dir / "portal-home.js").write_text("'use strict';\n", encoding="utf-8")
 
@@ -156,6 +161,8 @@ class PortalBuildTest(unittest.TestCase):
             )
             self.assertEqual(rc_build, 0)
             self.assertTrue((docs_dir / "index.html").is_file())
+            self.assertTrue((docs_dir / "assets" / "portal-header.css").is_file())
+            self.assertTrue((docs_dir / "assets" / "portal-header.js").is_file())
             self.assertTrue((docs_dir / "assets" / "portal-home.css").is_file())
             self.assertTrue((docs_dir / "assets" / "portal-home.js").is_file())
             self.assertTrue((docs_dir / "data" / "catalog.json").is_file())
@@ -262,7 +269,10 @@ class PortalBuildTest(unittest.TestCase):
             docs_dir = tmp_root / "docs"
             tmpl_dir = tmp_root / "templates"
             (docs_dir / "topics" / "ai-vulnerability").mkdir(parents=True)
-            (docs_dir / "topics" / "ai-vulnerability" / "index.html").write_text("ok", encoding="utf-8")
+            (docs_dir / "topics" / "ai-vulnerability" / "index.html").write_text(
+                "<!-- SHARED_HEADER_START --><!-- SHARED_HEADER_END -->\n",
+                encoding="utf-8",
+            )
             (docs_dir / "item.html").write_text("ok", encoding="utf-8")
             tmpl_dir.mkdir()
             (tmpl_dir / "index.html.tmpl").write_text(
@@ -271,6 +281,8 @@ class PortalBuildTest(unittest.TestCase):
                 "<script>${inline_catalog_json}</script><noscript>${noscript_catalog_html}</noscript>\n",
                 encoding="utf-8",
             )
+            (tmpl_dir / "portal-header.css").write_text(":root{--max-w:1200px;--header-h:64px;}\n", encoding="utf-8")
+            (tmpl_dir / "portal-header.js").write_text("'use strict';\n", encoding="utf-8")
             (tmpl_dir / "portal-home.css").write_text("body{}\n", encoding="utf-8")
             (tmpl_dir / "portal-home.js").write_text("'use strict';\n", encoding="utf-8")
 
@@ -320,15 +332,26 @@ class PortalBuildTest(unittest.TestCase):
         portal_home_css = (build.DEFAULT_DOCS / "assets" / "portal-home.css").read_text(encoding="utf-8")
         portal_css = (build.DEFAULT_DOCS / "assets" / "portal.css").read_text(encoding="utf-8")
         self.assertIn("--max-w: 1200px;", portal_header_css)
-        self.assertIn("--max-w: 1200px;", portal_home_css)
-        self.assertIn("--max-w: 1200px;", portal_css)
+        self.assertIn("--header-h: 64px;", portal_header_css)
+        self.assertNotIn("--max-w:", portal_home_css)
+        self.assertNotIn("--header-h:", portal_home_css)
+        self.assertNotIn("--max-w:", portal_css)
+        self.assertNotIn("--header-h:", portal_css)
         self.assertIn("menu-toggle", portal_header_js)
+        self.assertIn("LGPortalHeader", portal_header_js)
+
+        portal_home_js = (build.DEFAULT_DOCS / "assets" / "portal-home.js").read_text(encoding="utf-8")
+        self.assertNotIn('getElementById("menu-toggle")', portal_home_js)
+        self.assertNotIn("getElementById('menu-toggle')", portal_home_js)
 
         index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="assets/portal-header.css"', index_html)
+        self.assertIn('src="assets/portal-header.js"', index_html)
         self.assertIn('<span class="hero-line">自治体の情報セキュリティを、</span>', index_html)
         self.assertIn('<span class="hero-line">共に支える。</span>', index_html)
         self.assertIn('id="updates-scroll-box"', index_html)
+        self.assertIn('aria-expanded="false"', index_html)
+        self.assertIn('aria-controls="updates-scroll-box"', index_html)
 
         for slug in ("ai-vulnerability", "architecture", "governance", "global-threats"):
             html = (build.DEFAULT_DOCS / "topics" / slug / "index.html").read_text(encoding="utf-8")
@@ -361,6 +384,101 @@ class PortalBuildTest(unittest.TestCase):
                 flags=re.S,
             ):
                 self.assertIn("↗", m.group(1), f"{slug}: missing ↗ in {m.group(0)}")
+
+    def test_rejects_missing_required_template_asset(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            docs_dir = tmp_root / "docs"
+            tmpl_dir = tmp_root / "templates"
+            (docs_dir / "topics" / "governance").mkdir(parents=True)
+            (docs_dir / "topics" / "governance" / "index.html").write_text(
+                "<!-- SHARED_HEADER_START --><!-- SHARED_HEADER_END -->\n",
+                encoding="utf-8",
+            )
+            (docs_dir / "guide.html").write_text("ok", encoding="utf-8")
+            tmpl_dir.mkdir()
+            (tmpl_dir / "index.html.tmpl").write_text("${site_title}\n", encoding="utf-8")
+            # Intentionally omit portal-header.css / portal-header.js
+            (tmpl_dir / "portal-home.css").write_text("body{}\n", encoding="utf-8")
+            (tmpl_dir / "portal-home.js").write_text("'use strict';\n", encoding="utf-8")
+
+            mini_catalog = {
+                "schema_version": "1.0",
+                "site": {"title": "LG-Security-Lab", "updated_at": "2026-12-18"},
+                "taxonomies": {
+                    "purposes": [{"id": "learn", "label": "学ぶ"}],
+                    "management_categories": [{"id": "training", "label": "研修"}],
+                    "types": [{"id": "training", "label": "研修"}],
+                    "audiences": [{"id": "general", "label": "一般職員"}],
+                    "themes": [{"id": "governance", "label": "法制度", "topic_href": "topics/governance/index.html"}],
+                    "formats": [{"id": "html-view", "label": "HTML閲覧版"}],
+                },
+                "items": [{
+                    "id": "sample-1", "title": "サンプル", "summary": "概要",
+                    "purpose": "learn", "management_category": "training", "type": "training",
+                    "audiences": ["general"], "theme": "governance", "version": "v1.0",
+                    "fiscal_year": "R8", "updated_at": "2026-12-18", "published": True,
+                    "formats": ["html-view"], "primary_action": {"label": "開く", "href": "guide.html"},
+                    "secondary_actions": [],
+                }],
+                "collections": [], "roadmap": [], "changelog": [],
+            }
+            cat_path = tmp_root / "catalog.json"
+            cat_path.write_text(json.dumps(mini_catalog, ensure_ascii=False), encoding="utf-8")
+
+            with self.assertRaises(ValueError):
+                build.build_portal(cat_path, tmpl_dir, docs_dir, check=True)
+            rc = build.main(["--catalog", str(cat_path), "--templates", str(tmpl_dir), "--docs", str(docs_dir), "--check"])
+            self.assertEqual(rc, 1)
+
+    def test_rejects_missing_or_malformed_shared_header_markers(self) -> None:
+        bad_variants = [
+            "<!doctype html><body>no markers</body>\n",
+            "<!-- SHARED_HEADER_END --><!-- SHARED_HEADER_START -->\n",
+            "<!-- SHARED_HEADER_START --><!-- SHARED_HEADER_START --><!-- SHARED_HEADER_END -->\n",
+        ]
+        for bad_html in bad_variants:
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp_root = Path(tmp)
+                docs_dir = tmp_root / "docs"
+                tmpl_dir = tmp_root / "templates"
+                (docs_dir / "topics" / "governance").mkdir(parents=True)
+                (docs_dir / "topics" / "governance" / "index.html").write_text(bad_html, encoding="utf-8")
+                (docs_dir / "guide.html").write_text("ok", encoding="utf-8")
+                tmpl_dir.mkdir()
+                (tmpl_dir / "index.html.tmpl").write_text("${site_title}\n", encoding="utf-8")
+                for name in ("portal-header.css", "portal-header.js", "portal-home.css", "portal-home.js"):
+                    (tmpl_dir / name).write_text("/* ok */\n", encoding="utf-8")
+
+                mini_catalog = {
+                    "schema_version": "1.0",
+                    "site": {"title": "LG-Security-Lab", "updated_at": "2026-12-18"},
+                    "taxonomies": {
+                        "purposes": [{"id": "learn", "label": "学ぶ"}],
+                        "management_categories": [{"id": "training", "label": "研修"}],
+                        "types": [{"id": "training", "label": "研修"}],
+                        "audiences": [{"id": "general", "label": "一般職員"}],
+                        "themes": [{"id": "governance", "label": "法制度", "topic_href": "topics/governance/index.html"}],
+                        "formats": [{"id": "html-view", "label": "HTML閲覧版"}],
+                    },
+                    "items": [{
+                        "id": "sample-1", "title": "サンプル", "summary": "概要",
+                        "purpose": "learn", "management_category": "training", "type": "training",
+                        "audiences": ["general"], "theme": "governance", "version": "v1.0",
+                        "fiscal_year": "R8", "updated_at": "2026-12-18", "published": True,
+                        "formats": ["html-view"], "primary_action": {"label": "開く", "href": "guide.html"},
+                        "secondary_actions": [],
+                    }],
+                    "collections": [], "roadmap": [], "changelog": [],
+                }
+                cat_path = tmp_root / "catalog.json"
+                cat_path.write_text(json.dumps(mini_catalog, ensure_ascii=False), encoding="utf-8")
+
+                with self.assertRaises(ValueError):
+                    build.build_portal(cat_path, tmpl_dir, docs_dir, check=True)
+                rc = build.main(["--catalog", str(cat_path), "--templates", str(tmpl_dir), "--docs", str(docs_dir), "--check"])
+                self.assertEqual(rc, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

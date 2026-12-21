@@ -20,8 +20,7 @@
   --radius-md: 10px;
   --shadow-sm: 0 2px 8px rgba(10, 40, 69, 0.06);
   --shadow-md: 0 8px 24px rgba(10, 40, 69, 0.08);
-  --max-w: 1200px;
-  --header-h: 64px;
+  /* --max-w and --header-h are defined in portal-header.css */
 }
 
 *,

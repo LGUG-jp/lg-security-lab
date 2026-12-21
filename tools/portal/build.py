@@ -581,11 +581,12 @@ def build_portal(
 
         for asset_name in ("portal-header.css", "portal-header.js", "portal-home.css", "portal-home.js"):
             asset_src = templates_dir / asset_name
-            if asset_src.is_file():
-                asset_target = docs_dir / "assets" / asset_name
-                if not _sync_file(asset_target, asset_src.read_bytes(), check=check):
-                    in_sync = False
-                written.append(f"assets/{asset_name}")
+            if not asset_src.is_file():
+                raise ValueError(f"必須アセットの正本が見つかりません: {asset_src}")
+            asset_target = docs_dir / "assets" / asset_name
+            if not _sync_file(asset_target, asset_src.read_bytes(), check=check):
+                in_sync = False
+            written.append(f"assets/{asset_name}")
 
         topics_dir = docs_dir / "topics"
         if topics_dir.is_dir():
@@ -595,16 +596,25 @@ def build_portal(
                 + f"\n  {SHARED_HEADER_END}"
             )
             header_re = re.compile(
-                rf"  {re.escape(SHARED_HEADER_START)}.*?{re.escape(SHARED_HEADER_END)}",
+                rf"[ \t]*{re.escape(SHARED_HEADER_START)}.*?{re.escape(SHARED_HEADER_END)}",
                 flags=re.S,
             )
             for topic_html in sorted(topics_dir.glob("*/index.html")):
                 raw = topic_html.read_text(encoding="utf-8")
-                if SHARED_HEADER_START in raw and SHARED_HEADER_END in raw:
-                    updated = header_re.sub(lambda _: static_header, raw, count=1)
-                    if not _sync_file(topic_html, updated.encode("utf-8"), check=check):
-                        in_sync = False
-                    written.append(str(topic_html.relative_to(docs_dir)))
+                start_cnt = raw.count(SHARED_HEADER_START)
+                end_cnt = raw.count(SHARED_HEADER_END)
+                if start_cnt != 1 or end_cnt != 1:
+                    raise ValueError(
+                        f"共通ヘッダーマーカーが不正です（start={start_cnt}, end={end_cnt}）: {topic_html}"
+                    )
+                if raw.index(SHARED_HEADER_START) > raw.index(SHARED_HEADER_END):
+                    raise ValueError(f"共通ヘッダーマーカーの順序が不正です: {topic_html}")
+                updated, replaced = header_re.subn(lambda _: static_header, raw, count=1)
+                if replaced != 1:
+                    raise ValueError(f"共通ヘッダーの置換に失敗しました: {topic_html}")
+                if not _sync_file(topic_html, updated.encode("utf-8"), check=check):
+                    in_sync = False
+                written.append(str(topic_html.relative_to(docs_dir)))
 
     return {"counts": counts, "synced": in_sync, "written": written}
 
@@ -645,7 +655,7 @@ def main(argv: list[str] | None = None) -> int:
             check=args.check,
             sync_data=args.sync_data,
         )
-    except ValidationError as exc:
+    except (ValidationError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
