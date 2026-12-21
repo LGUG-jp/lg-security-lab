@@ -94,7 +94,7 @@ ${shared_header_html}
           </div>
 
           <div class="purpose-grid">
-            <button type="button" class="purpose-card" data-jump-type="training">
+            <button type="button" class="purpose-card" data-jump-purpose="learn">
               <div class="purpose-top">
                 <span class="purpose-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -102,10 +102,10 @@ ${shared_header_html}
                     <path d="M6 12v5c3 3 9 3 12 0v-5"/>
                   </svg>
                 </span>
-                <span class="purpose-count tabular">公開中 ${training_count}件</span>
+                <span class="purpose-count tabular">公開中 ${learn_count}件</span>
               </div>
               <span class="purpose-title">学ぶ</span>
-              <p class="purpose-desc">研修スライド・自己学習教材</p>
+              <p class="purpose-desc">研修スライド・理解度テスト</p>
             </button>
 
             <button type="button" class="purpose-card" data-jump-type="guide">
@@ -170,6 +170,14 @@ ${shared_header_html}
                 <p>ガイド5本・Webツール3本・研修1本を、導入〜契約の5ステップと立場別ルートで順番に案内します。</p>
                 <span class="theme-card-link">5ステップで進める →</span>
               </a>
+              <a class="theme-card is-featured-hub" href="quiz/index.html" data-theme-label="eラーニング・理解度テスト">
+                <div class="theme-card-head">
+                  <h3>理解度テスト（eラーニング）</h3>
+                  <span class="pill-sub tabular">${theme_elearning_count}件</span>
+                </div>
+                <p>一般職員・情シス・管理職向けに4分野横断で学べる自己学習テスト。学習／テストモード・誤答再出題対応。</p>
+                <span class="theme-card-link">理解度テストを開く →</span>
+              </a>
               <a class="theme-card" href="topics/governance/index.html" data-theme-label="法制度・ガバナンス">
                 <div class="theme-card-head">
                   <h3>法制度・ガバナンス</h3>
@@ -199,10 +207,7 @@ ${shared_header_html}
 
           <div class="featured-column" aria-labelledby="new-heading">
             <div class="section-head">
-              <div>
-                <h2 id="new-heading">ピックアップ研修</h2>
-                <p class="section-sub">庁内研修・自己学習向け（オフライン対応・自団体向け編集可）</p>
-              </div>
+              <h2 id="new-heading">ピックアップ研修</h2>
               <button type="button" class="link-more" id="go-all-from-new">研修一覧へ →</button>
             </div>
             <div class="featured-grid" id="home-featured-grid"></div>
@@ -386,6 +391,7 @@ ${shared_header_html}
                   <option value="自治体ネットワーク">自治体ネットワーク</option>
                   <option value="AI脆弱性診断">AI脆弱性診断</option>
                   <option value="国際脅威動向">国際脅威動向</option>
+                  <option value="eラーニング・理解度テスト">eラーニング・理解度テスト</option>
                 </select>
               </label>
 

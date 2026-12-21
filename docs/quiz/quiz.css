@@ -22,7 +22,6 @@
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
-  --max-w: 1080px;
 }
 
 *,
@@ -93,83 +92,54 @@ a:hover {
   padding: 0 20px;
 }
 
-/* Header */
-.app-header {
-  background: var(--navy);
-  color: #ffffff;
-  border-bottom: 1px solid var(--navy-border);
+/* Quiz Title Band (below shared portal header) */
+.quiz-title-band {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
 }
 
-.app-header-inner {
+.quiz-title-inner {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 14px;
-  padding-bottom: 14px;
   flex-wrap: wrap;
 }
 
-.app-brand {
+.quiz-breadcrumb {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.quiz-breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
 }
 
-.app-kicker {
+.quiz-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.quiz-title-band h1 {
   margin: 0;
-  font-size: 0.78rem;
-  color: #63d7ed;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.app-brand h1 {
-  margin: 0;
-  font-size: 1.18rem;
+  font-size: 1.38rem;
   line-height: 1.3;
-  color: #ffffff;
-}
-
-.app-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  color: var(--ink);
 }
 
 .version-pill {
-  font-size: 0.78rem;
-  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(99, 215, 237, 0.14);
-  color: #bae6fd;
-  border: 1px solid rgba(99, 215, 237, 0.35);
-}
-
-.header-back-link {
-  color: #e2e8f0;
-  text-decoration: none;
-  font-size: 0.88rem;
-  font-weight: 600;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.header-back-link:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: 1px solid rgba(3, 105, 161, 0.25);
 }
 
 main {
@@ -1160,9 +1130,10 @@ main {
     color: #000000;
   }
 
+  .site-header,
   .no-print,
   .skip-link,
-  .header-back-link,
+  .quiz-breadcrumb,
   .disclaimer-box {
     display: none !important;
   }
