@@ -211,6 +211,10 @@ button:focus-visible {
 }
 
 @media (max-width: 760px) {
+  html {
+    scroll-padding-top: 124px;
+  }
+
   .site-header-static .header-inner {
     flex-wrap: wrap;
     padding-block: 8px;

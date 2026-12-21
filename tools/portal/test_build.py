@@ -327,7 +327,16 @@ class PortalBuildTest(unittest.TestCase):
         for slug in ("ai-vulnerability", "architecture", "governance", "global-threats"):
             html = (build.DEFAULT_DOCS / "topics" / slug / "index.html").read_text(encoding="utf-8")
             self.assertIn('<header class="site-header site-header-static">', html, slug)
-            self.assertIn('href="../../index.html#catalog?type=training"', html, slug)
+            for nav_href in (
+                'href="../../index.html#catalog?type=training"',
+                'href="../../index.html#catalog?type=guide"',
+                'href="../../index.html#catalog?type=tool"',
+                'href="../../index.html#catalog?type=research"',
+                'href="../../index.html#catalog"',
+            ):
+                self.assertIn(nav_href, html, f"{slug}: missing {nav_href}")
+            self.assertIn("scroll-padding-top: 124px;", portal_home_css)
+            self.assertIn("scroll-padding-top: 124px;", portal_css)
             for m in re.finditer(
                 r'<a\b[^>]*\bhref="\.\./\.\./(?:guides|research|tools|training)/[^"]+\.html(?:#[^"]*)?"[^>]*>',
                 html,

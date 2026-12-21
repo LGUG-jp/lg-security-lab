@@ -587,10 +587,6 @@
 }
 
 @media (max-width: 820px) {
-  .hub-header-nav {
-    display: none;
-  }
-
   .hub-hero-grid {
     grid-template-columns: 1fr;
   }
