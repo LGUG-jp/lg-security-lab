@@ -79,12 +79,20 @@ python3 tools/slides/build.py --watch docs/training/topics/ai-vulnerability/2026
 ### 4. 自動テスト・ブラウザ表示回帰検査を実行する
 
 ```sh
-# ビルド・検証ルールのユニットテスト
+# ビルド検証・表示回帰チェッカー（正常系・異常系）のユニットテスト一括実行
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/slides -p "test_*.py" -v
 
-# Headless Chromium による表示回帰チェック（はみ出し・段階表示・スマホ縦スクロール・印刷・外部通信0件）
+# Headless Chromium による表示回帰チェック（16:9 1280x720/1920x1080・全段階表示・スマホ縦スクロール・印刷CSS・外部通信遮断）
 PYTHONDONTWRITEBYTECODE=1 python3 tools/slides/check_visual_regression.py tools/slides/patterns/patterns_view.html
+
+# サンドボックスが利用できないコンテナ環境のみ --allow-no-sandbox を明示指定
+PYTHONDONTWRITEBYTECODE=1 python3 tools/slides/check_visual_regression.py --allow-no-sandbox --strict tools/slides/patterns/patterns_view.html
 ```
+
+> **表示回帰チェックの前提・検査範囲**:
+> - 検査対象は**信頼済みのローカル教材 HTML**に限定してください。
+> - Chromium のサンドボックスは原則有効・専用一時プロファイルで起動し、CDP `Fetch` により外部ネットワーク通信および対象HTML以外の `file://` 参照を検出・遮断します（コンテナ等で必要な場合のみ `--allow-no-sandbox` を明示指定）。
+> - 印刷検査は `@media print` の CSS エミュレーション（全スライド表示・ツールバー非表示・`.print-rights-sheet` の描画）に限定しており、実際の PDF ページ数や改ページ分割の解析は対象外です。
 
 ## 原稿HTML（`*.src.html`）の書き方
 
