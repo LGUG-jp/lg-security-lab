@@ -39,6 +39,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -159,6 +160,7 @@ button {
   padding: 6px 4px;
   cursor: pointer;
   color: #f1f7ff;
+  text-decoration: none;
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.01em;
@@ -198,6 +200,8 @@ button {
 }
 
 .nav-btn {
+  display: inline-flex;
+  align-items: center;
   background: transparent;
   border: 0;
   border-radius: 6px;
@@ -205,6 +209,7 @@ button {
   font-size: 0.9rem;
   font-weight: 600;
   color: #bfcee1;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
@@ -348,11 +353,16 @@ button {
 
 .hero h1 {
   color: #f6fbff;
-  font-size: clamp(1.8rem, 3.1vw, 2.6rem);
-  line-height: 1.34;
-  max-width: 690px;
-  letter-spacing: -0.04em;
+  font-size: clamp(1.7rem, 2.75vw, 2.45rem);
+  line-height: 1.32;
+  max-width: none;
+  letter-spacing: -0.025em;
+  text-wrap: normal;
   margin-bottom: 12px;
+}
+
+.hero-line {
+  display: block;
 }
 
 .hero-lead {
@@ -2180,5 +2190,30 @@ a.theme-card:hover {
   .hero-spotlight {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* Static topic pages keep main-nav visible on narrow screens */
+@media (max-width: 760px) {
+  html:has(.site-header-static) {
+    scroll-padding-top: 124px;
+  }
+
+  .site-header-static .header-inner {
+    flex-wrap: wrap;
+    padding-block: 8px;
+    row-gap: 8px;
+  }
+
+  .site-header-static .main-nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .site-header-static .main-nav .nav-btn[data-nav="catalog"] {
+    margin-left: 4px;
   }
 }

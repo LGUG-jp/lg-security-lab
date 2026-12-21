@@ -20,7 +20,8 @@
   --radius-md: 10px;
   --shadow-sm: 0 2px 8px rgba(10, 40, 69, 0.06);
   --shadow-md: 0 8px 24px rgba(10, 40, 69, 0.08);
-  --max-w: 1080px;
+  --max-w: 1200px;
+  --header-h: 64px;
 }
 
 *,
@@ -31,6 +32,8 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -57,6 +60,7 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+.site-header :focus-visible,
 .site-nav :focus-visible,
 .hero :focus-visible,
 .site-footer :focus-visible {
@@ -85,6 +89,149 @@ button:focus-visible {
   max-width: var(--max-w);
   margin: 0 auto;
   padding-inline: 20px;
+}
+
+
+/* Unified Sticky Header (aligned with portal-home.css) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #081629;
+  border-bottom: 1px solid #24405a;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--header-h);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 6px 4px;
+  cursor: pointer;
+  color: #f1f7ff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.brand-btn:hover {
+  color: #92edff;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #bfcee1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.nav-btn:hover,
+.nav-btn[aria-current="page"] {
+  background: #193650;
+  color: #92edff;
+}
+
+.main-nav .nav-btn[data-nav="catalog"] {
+  color: #a2efff;
+  border: 1px solid #486e8a;
+  margin-left: 8px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  color: #d8e6f7;
+  background: #10263f;
+  border: 1px solid #355472;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.github-link:hover {
+  color: #ffffff;
+  background: #193650;
+  border-color: #63d7ed;
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 124px;
+  }
+
+  .site-header-static .header-inner {
+    flex-wrap: wrap;
+    padding-block: 8px;
+    row-gap: 8px;
+  }
+
+  .site-header-static .main-nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .site-header-static .main-nav .nav-btn[data-nav="catalog"] {
+    margin-left: 4px;
+  }
 }
 
 /* Top navigation */

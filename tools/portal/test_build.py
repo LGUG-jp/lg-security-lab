@@ -312,5 +312,46 @@ class PortalBuildTest(unittest.TestCase):
             rendered = (docs_dir / "index.html").read_text(encoding="utf-8")
             self.assertIn("pub=5;tr=1;gu=2;tl=1;rs=1;ai=5;", rendered)
 
+    def test_topic_pages_share_unified_header_width_and_new_tab_content_links(self) -> None:
+        import re
+
+        portal_home_css = (build.DEFAULT_DOCS / "assets" / "portal-home.css").read_text(encoding="utf-8")
+        portal_css = (build.DEFAULT_DOCS / "assets" / "portal.css").read_text(encoding="utf-8")
+        self.assertIn("--max-w: 1200px;", portal_home_css)
+        self.assertIn("--max-w: 1200px;", portal_css)
+
+        index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<span class="hero-line">自治体の情報セキュリティを、</span>', index_html)
+        self.assertIn('<span class="hero-line">共に支える。</span>', index_html)
+
+        for slug in ("ai-vulnerability", "architecture", "governance", "global-threats"):
+            html = (build.DEFAULT_DOCS / "topics" / slug / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<header class="site-header site-header-static">', html, slug)
+            for nav_href in (
+                'href="../../index.html#catalog?type=training"',
+                'href="../../index.html#catalog?type=guide"',
+                'href="../../index.html#catalog?type=tool"',
+                'href="../../index.html#catalog?type=research"',
+                'href="../../index.html#catalog"',
+            ):
+                self.assertIn(nav_href, html, f"{slug}: missing {nav_href}")
+            self.assertIn("scroll-padding-top: 124px;", portal_home_css)
+            self.assertIn("scroll-padding-top: 124px;", portal_css)
+            for m in re.finditer(
+                r'<a\b[^>]*\bhref="\.\./\.\./(?:guides|research|tools|training)/[^"]+\.html(?:#[^"]*)?"[^>]*>',
+                html,
+            ):
+                tag = m.group(0)
+                if "download" in tag:
+                    continue
+                self.assertIn('target="_blank"', tag, f"{slug}: {tag}")
+                self.assertIn('rel="noopener"', tag, f"{slug}: {tag}")
+            for m in re.finditer(
+                r'<a\b[^>]*\bhref="\.\./\.\./(?:guides|research|tools|training)/[^"]+\.html(?:#[^"]*)?"[^>]*target="_blank"[^>]*>(.*?)</a>',
+                html,
+                flags=re.S,
+            ):
+                self.assertIn("↗", m.group(1), f"{slug}: missing ↗ in {m.group(0)}")
+
 if __name__ == "__main__":
     unittest.main()
