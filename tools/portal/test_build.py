@@ -315,18 +315,29 @@ class PortalBuildTest(unittest.TestCase):
     def test_topic_pages_share_unified_header_width_and_new_tab_content_links(self) -> None:
         import re
 
+        portal_header_css = (build.DEFAULT_DOCS / "assets" / "portal-header.css").read_text(encoding="utf-8")
+        portal_header_js = (build.DEFAULT_DOCS / "assets" / "portal-header.js").read_text(encoding="utf-8")
         portal_home_css = (build.DEFAULT_DOCS / "assets" / "portal-home.css").read_text(encoding="utf-8")
         portal_css = (build.DEFAULT_DOCS / "assets" / "portal.css").read_text(encoding="utf-8")
+        self.assertIn("--max-w: 1200px;", portal_header_css)
         self.assertIn("--max-w: 1200px;", portal_home_css)
         self.assertIn("--max-w: 1200px;", portal_css)
+        self.assertIn("menu-toggle", portal_header_js)
 
         index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="assets/portal-header.css"', index_html)
         self.assertIn('<span class="hero-line">自治体の情報セキュリティを、</span>', index_html)
         self.assertIn('<span class="hero-line">共に支える。</span>', index_html)
+        self.assertIn('id="updates-scroll-box"', index_html)
 
         for slug in ("ai-vulnerability", "architecture", "governance", "global-threats"):
             html = (build.DEFAULT_DOCS / "topics" / slug / "index.html").read_text(encoding="utf-8")
-            self.assertIn('<header class="site-header site-header-static">', html, slug)
+            self.assertIn('href="../../assets/portal-header.css"', html, slug)
+            self.assertIn('src="../../assets/portal-header.js"', html, slug)
+            self.assertIn("<!-- SHARED_HEADER_START -->", html, slug)
+            self.assertIn('<header class="site-header">', html, slug)
+            self.assertIn('id="menu-toggle"', html, slug)
+            self.assertIn('id="mobile-drawer"', html, slug)
             for nav_href in (
                 'href="../../index.html#catalog?type=training"',
                 'href="../../index.html#catalog?type=guide"',
@@ -335,8 +346,6 @@ class PortalBuildTest(unittest.TestCase):
                 'href="../../index.html#catalog"',
             ):
                 self.assertIn(nav_href, html, f"{slug}: missing {nav_href}")
-            self.assertIn("scroll-padding-top: 124px;", portal_home_css)
-            self.assertIn("scroll-padding-top: 124px;", portal_css)
             for m in re.finditer(
                 r'<a\b[^>]*\bhref="\.\./\.\./(?:guides|research|tools|training)/[^"]+\.html(?:#[^"]*)?"[^>]*>',
                 html,

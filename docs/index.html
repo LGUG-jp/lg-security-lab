@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="自治体職員による、自治体職員のための情報セキュリティ対策支援プロジェクト（LG-Security-Lab）。研修資料・自己点検・内部監査・実務支援ツール・実務ガイドを共同で整備・公開しています。">
   <title>LG-Security-Lab｜自治体職員のための情報セキュリティ対策支援</title>
+  <link rel="stylesheet" href="assets/portal-header.css">
   <link rel="stylesheet" href="assets/portal-home.css">
 </head>
 <body>
@@ -14,13 +15,7 @@
     <div class="wrap header-inner">
       <div class="brand-group">
         <button type="button" class="brand-btn" id="brand-home-btn" aria-label="LG-Security-Lab トップページへ戻る">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 40 40">
-              <path fill="#38d9f5" d="M20 2L35 8V19C35 29 28 35 20 38C12 35 5 29 5 19V8L20 2Z"/>
-              <path fill="none" stroke="#0b1f3a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M13 20L18 25L28 14"/>
-            </svg>
-          </span>
-          <span>LG-Security-Lab</span>
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#38d9f5" d="M20 2L35 8V19C35 29 28 35 20 38C12 35 5 29 5 19V8L20 2Z"/><path fill="none" stroke="#0b1f3a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M13 20L18 25L28 14"/></svg></span><span>LG-Security-Lab</span>
         </button>
       </div>
 
@@ -223,8 +218,8 @@
         </div>
       </section>
 
-      <!-- 3. Theme Hubs (Direct links to topic pages) & Updates -->
-      <section class="section" id="updates-section" aria-labelledby="theme-heading">
+      <!-- 3. Theme Hubs & Featured Training (Side-by-side primary discovery) -->
+      <section class="section" aria-labelledby="theme-heading">
         <div class="wrap editorial-grid">
           <div class="theme-column">
             <div class="section-head">
@@ -267,28 +262,32 @@
             </div>
           </div>
 
-          <div>
+          <div class="featured-column" aria-labelledby="new-heading">
             <div class="section-head">
-              <h2 id="updates-heading">更新情報</h2>
-              <button type="button" class="link-more" id="toggle-updates-btn">すべて表示（15件）</button>
+              <div>
+                <h2 id="new-heading">ピックアップ研修</h2>
+                <p class="section-sub">庁内研修・自己学習向け（オフライン対応・自団体向け編集可）</p>
+              </div>
+              <button type="button" class="link-more" id="go-all-from-new">研修一覧へ →</button>
             </div>
-            <ul class="timeline" id="updates-timeline"></ul>
+            <div class="featured-grid" id="home-featured-grid"></div>
           </div>
         </div>
       </section>
 
-      <!-- 4. Featured Training -->
-      <section class="section" aria-labelledby="new-heading">
+      <!-- 4. Compact Scrollable Updates -->
+      <section class="section updates-section" id="updates-section" aria-labelledby="updates-heading">
         <div class="wrap">
           <div class="section-head">
-            <div>
-              <h2 id="new-heading">ピックアップ研修</h2>
-              <p class="section-sub">今年度の庁内研修や自己学習に使える教材（閉域・オフライン対応、自団体向けに編集可）</p>
+            <div class="updates-head-meta">
+              <h2 id="updates-heading">更新情報</h2>
+              <span class="updates-hint">全15件（枠内スクロールで過去履歴を閲覧）</span>
             </div>
-            <button type="button" class="link-more" id="go-all-from-new">研修一覧へ →</button>
+            <button type="button" class="link-more" id="toggle-updates-btn">全件を展開</button>
           </div>
-
-          <div class="featured-grid" id="home-featured-grid"></div>
+          <div class="updates-scroll-box" id="updates-scroll-box" tabindex="0" aria-label="更新情報一覧">
+            <ul class="timeline" id="updates-timeline"></ul>
+          </div>
         </div>
       </section>
 

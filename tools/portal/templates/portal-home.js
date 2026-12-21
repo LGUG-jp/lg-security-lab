@@ -331,8 +331,7 @@
   }
 
   function renderUpdates() {
-    const list = state.showAllUpdates ? UPDATES : UPDATES.slice(0, 5);
-    el.updatesTimeline.innerHTML = list.map((u, idx) => `
+    el.updatesTimeline.innerHTML = UPDATES.map((u, idx) => `
       <li class="timeline-item">
         <time class="timeline-date tabular" datetime="${escapeHtml(u.date)}">${escapeHtml(u.date)}</time>
         <div class="timeline-body">
@@ -341,7 +340,9 @@
         </div>
       </li>
     `).join("");
-    el.toggleUpdatesBtn.textContent = state.showAllUpdates ? "直近5件に戻す" : `すべて表示（${UPDATES.length}件）`;
+    const box = document.getElementById("updates-scroll-box");
+    if (box) box.classList.toggle("is-expanded", state.showAllUpdates);
+    el.toggleUpdatesBtn.textContent = state.showAllUpdates ? "コンパクト表示に戻す" : `全件を展開（${UPDATES.length}件）`;
   }
 
   function renderActiveChips() {

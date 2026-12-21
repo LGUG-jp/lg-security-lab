@@ -420,6 +420,101 @@ def render_noscript_catalog(catalog: dict[str, Any]) -> str:
     return "\n".join(parts)
 
 
+
+SHARED_HEADER_START = "<!-- SHARED_HEADER_START -->"
+SHARED_HEADER_END = "<!-- SHARED_HEADER_END -->"
+
+
+def render_shared_header(repo_url: str, *, prefix: str = "", interactive: bool = True) -> str:
+    """ポータルトップ・全テーマページ共通のヘッダーHTMLを単一正本から生成する。"""
+    safe_repo = escape(repo_url, quote=True)
+    logo_svg = (
+        '<span class="brand-mark" aria-hidden="true">'
+        '<svg viewBox="0 0 40 40">'
+        '<path fill="#38d9f5" d="M20 2L35 8V19C35 29 28 35 20 38C12 35 5 29 5 19V8L20 2Z"/>'
+        '<path fill="none" stroke="#0b1f3a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M13 20L18 25L28 14"/>'
+        "</svg>"
+        "</span>"
+        "<span>LG-Security-Lab</span>"
+    )
+    if interactive:
+        brand_el = (
+            '        <button type="button" class="brand-btn" id="brand-home-btn" aria-label="LG-Security-Lab トップページへ戻る">\n'
+            f"          {logo_svg}\n"
+            "        </button>"
+        )
+        nav_items = "\n".join([
+            '        <button type="button" class="nav-btn" data-nav="learn">学ぶ</button>',
+            '        <button type="button" class="nav-btn" data-nav="reference">調べる</button>',
+            '        <button type="button" class="nav-btn" data-nav="practice">実務に使う</button>',
+            '        <button type="button" class="nav-btn" data-nav="research">研究・動向</button>',
+            '        <button type="button" class="nav-btn" data-nav="catalog">資料を探す</button>',
+        ])
+        mobile_items = "\n".join([
+            '        <button type="button" class="nav-btn" data-nav="home">トップページ</button>',
+            '        <button type="button" class="nav-btn" data-nav="learn">学ぶ（研修・入門）</button>',
+            '        <button type="button" class="nav-btn" data-nav="reference">調べる（実務ガイド）</button>',
+            '        <button type="button" class="nav-btn" data-nav="practice">実務に使う（Webツール）</button>',
+            '        <button type="button" class="nav-btn" data-nav="research">研究・動向</button>',
+            '        <button type="button" class="nav-btn" data-nav="catalog">資料を探す（全件カタログ）</button>',
+        ])
+    else:
+        idx = f"{prefix}index.html"
+        brand_el = (
+            f'        <a class="brand-btn" href="{idx}" aria-label="LG-Security-Lab トップページへ戻る">\n'
+            f"          {logo_svg}\n"
+            "        </a>"
+        )
+        nav_items = "\n".join([
+            f'        <a class="nav-btn" data-nav="learn" href="{idx}#catalog?type=training">学ぶ</a>',
+            f'        <a class="nav-btn" data-nav="reference" href="{idx}#catalog?type=guide">調べる</a>',
+            f'        <a class="nav-btn" data-nav="practice" href="{idx}#catalog?type=tool">実務に使う</a>',
+            f'        <a class="nav-btn" data-nav="research" href="{idx}#catalog?type=research">研究・動向</a>',
+            f'        <a class="nav-btn" data-nav="catalog" href="{idx}#catalog">資料を探す</a>',
+        ])
+        mobile_items = "\n".join([
+            f'        <a class="nav-btn" data-nav="home" href="{idx}">トップページ</a>',
+            f'        <a class="nav-btn" data-nav="learn" href="{idx}#catalog?type=training">学ぶ（研修・入門）</a>',
+            f'        <a class="nav-btn" data-nav="reference" href="{idx}#catalog?type=guide">調べる（実務ガイド）</a>',
+            f'        <a class="nav-btn" data-nav="practice" href="{idx}#catalog?type=tool">実務に使う（Webツール）</a>',
+            f'        <a class="nav-btn" data-nav="research" href="{idx}#catalog?type=research">研究・動向</a>',
+            f'        <a class="nav-btn" data-nav="catalog" href="{idx}#catalog">資料を探す（全件カタログ）</a>',
+        ])
+
+    return (
+        '  <header class="site-header">\n'
+        '    <div class="wrap header-inner">\n'
+        '      <div class="brand-group">\n'
+        f"{brand_el}\n"
+        "      </div>\n\n"
+        '      <nav class="main-nav" aria-label="メインナビゲーション">\n'
+        f"{nav_items}\n"
+        "      </nav>\n\n"
+        '      <div class="header-right">\n'
+        f'        <a class="github-link" href="{safe_repo}" target="_blank" rel="noopener">\n'
+        '          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n'
+        '            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>\n'
+        "          </svg>\n"
+        "          GitHub\n"
+        "        </a>\n"
+        '        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="メニューを開く">\n'
+        '          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">\n'
+        '            <line x1="4" y1="7" x2="20" y2="7"/>\n'
+        '            <line x1="4" y1="12" x2="20" y2="12"/>\n'
+        '            <line x1="4" y1="17" x2="20" y2="17"/>\n'
+        "          </svg>\n"
+        "        </button>\n"
+        "      </div>\n"
+        "    </div>\n\n"
+        '    <div class="mobile-drawer" id="mobile-drawer">\n'
+        '      <div class="mobile-nav-list">\n'
+        f"{mobile_items}\n"
+        "      </div>\n"
+        "    </div>\n"
+        "  </header>"
+    )
+
+
 def _sync_file(target: Path, content: bytes, check: bool) -> bool:
     """ファイルを書き込み、または check=True 時に差分有無を返す（一致ならTrue）。"""
     if check:
@@ -461,9 +556,11 @@ def build_portal(
         published_items = [i for i in catalog["items"] if i.get("published")]
         by_type = lambda t: sum(1 for i in published_items if i.get("type") == t)
         by_theme = lambda th: sum(1 for i in published_items if i.get("theme") == th)
+        repo_url = catalog["site"].get("repository_url", "https://github.com/LGUG-jp/lg-security-lab")
         rendered = tmpl.substitute(
             site_title=escape(catalog["site"]["title"]),
             updated_at=escape(catalog["site"]["updated_at"]),
+            shared_header_html=render_shared_header(repo_url, prefix="", interactive=True),
             published_count=str(counts["published_items"]),
             training_count=str(by_type("training")),
             guide_count=str(by_type("guide")),
@@ -482,13 +579,32 @@ def build_portal(
             in_sync = False
         written.append("index.html")
 
-        for asset_name in ("portal-home.css", "portal-home.js"):
+        for asset_name in ("portal-header.css", "portal-header.js", "portal-home.css", "portal-home.js"):
             asset_src = templates_dir / asset_name
             if asset_src.is_file():
                 asset_target = docs_dir / "assets" / asset_name
                 if not _sync_file(asset_target, asset_src.read_bytes(), check=check):
                     in_sync = False
                 written.append(f"assets/{asset_name}")
+
+        topics_dir = docs_dir / "topics"
+        if topics_dir.is_dir():
+            static_header = (
+                f"  {SHARED_HEADER_START}\n"
+                + render_shared_header(repo_url, prefix="../../", interactive=False)
+                + f"\n  {SHARED_HEADER_END}"
+            )
+            header_re = re.compile(
+                rf"  {re.escape(SHARED_HEADER_START)}.*?{re.escape(SHARED_HEADER_END)}",
+                flags=re.S,
+            )
+            for topic_html in sorted(topics_dir.glob("*/index.html")):
+                raw = topic_html.read_text(encoding="utf-8")
+                if SHARED_HEADER_START in raw and SHARED_HEADER_END in raw:
+                    updated = header_re.sub(lambda _: static_header, raw, count=1)
+                    if not _sync_file(topic_html, updated.encode("utf-8"), check=check):
+                        in_sync = False
+                    written.append(str(topic_html.relative_to(docs_dir)))
 
     return {"counts": counts, "synced": in_sync, "written": written}
 
