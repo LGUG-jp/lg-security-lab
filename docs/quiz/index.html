@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <meta name="description" content="自治体職員向け情報セキュリティ理解度テスト・eラーニング共通基盤（オフライン・閉域環境対応）。一般職員・情報システム担当・管理職向けに学習モード・テストモードで自己学習できます。">
+  <title>理解度テスト｜LG-Security-Lab</title>
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="app-header">
+    <div class="wrap app-header-inner">
+      <div class="app-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28">
+            <path fill="#38d9f5" d="M20 2L35 8V19C35 29 28 35 20 38C12 35 5 29 5 19V8L20 2Z"/>
+            <path fill="none" stroke="#0b1f3a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M13 20L18 25L28 14"/>
+          </svg>
+        </span>
+        <div>
+          <p class="app-kicker">LG-Security-Lab</p>
+          <h1>自治体情報セキュリティ 理解度テスト</h1>
+        </div>
+      </div>
+      <div class="app-header-actions">
+        <span class="version-pill tabular" id="bank-version-badge">読込中…</span>
+        <a class="header-back-link" href="../index.html">← ポータルへ戻る</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <noscript>
+        <section class="alert-box alert-warn" aria-label="JavaScriptが無効です">
+          <h2>JavaScriptを有効にしてください</h2>
+          <p>この理解度テストはブラウザ内のJavaScriptで問題読込・出題・採点を行います。JavaScriptを有効にして再度開いてください。</p>
+        </section>
+      </noscript>
+
+      <section id="file-protocol-notice" class="alert-box alert-warn" hidden aria-labelledby="file-notice-heading">
+        <h2 id="file-notice-heading">ローカルHTTPサーバーまたはWebサーバー経由で開いてください</h2>
+        <p>この理解度テストはジャンル別JSON問題バンクをブラウザから読み込む構成（ES Modules / fetch）のため、<code>file://</code>（HTMLファイルの直接ダブルクリック）ではブラウザのセキュリティ制限により問題データを読み込めません。</p>
+        <ol class="guide-steps">
+          <li><strong>手元のPCで確認する場合：</strong>リポジトリの <code>docs/</code> フォルダで <code>python3 -m http.server 8000</code> を実行し、ブラウザで <code>http://127.0.0.1:8000/quiz/</code> を開いてください。</li>
+          <li><strong>庁内（LGWAN等）で配信する場合：</strong><code>docs/</code> 一式を庁内Webサーバー（IIS / Apache / Nginx 等）に配置してアクセスしてください。外部ネットワーク通信は一切行いません。</li>
+        </ol>
+      </section>
+
+      <section id="app-error" class="alert-box alert-error" hidden aria-labelledby="app-error-heading">
+        <h2 id="app-error-heading">問題データの読み込みに失敗しました</h2>
+        <p id="app-error-message"></p>
+        <button type="button" class="btn btn-outline" id="retry-load-btn">再読み込み</button>
+      </section>
+
+      <section id="app-loading" class="loading-box" aria-label="読み込み中">
+        <p>問題バンクを読み込んでいます…</p>
+      </section>
+
+      <!-- VIEW 1: SETUP -->
+      <section id="view-setup" class="view" hidden aria-labelledby="setup-heading">
+        <div class="setup-intro">
+          <h2 id="setup-heading" tabindex="-1">出題条件の設定</h2>
+          <p class="lead-text">対象者・ジャンル・難易度・出題数を選んでテストを開始します。外部通信なしで動作し、学習モード（1問ずつ解説）とテストモード（まとめて採点）を切り替えられます。</p>
+        </div>
+
+        <div class="disclaimer-box" role="note" aria-label="利用上の注意">
+          <strong>自己学習・理解確認用です：</strong>
+          採点・解説はすべてブラウザ内で完結します。厳格な認定試験、不正防止、組織一括の受講管理（LMS）用途には適しません。
+        </div>
+
+        <div class="setup-grid">
+          <form id="setup-form" class="card setup-card">
+            <fieldset class="field-group">
+              <legend>1. 受験モード</legend>
+              <div class="radio-card-row">
+                <label class="choice-card" for="mode-study">
+                  <input type="radio" id="mode-study" name="mode" value="study" checked>
+                  <span class="choice-card-body">
+                    <strong>学習モード</strong>
+                    <span>1問回答するごとに正誤と解説を確認できます</span>
+                  </span>
+                </label>
+                <label class="choice-card" for="mode-test">
+                  <input type="radio" id="mode-test" name="mode" value="test">
+                  <span class="choice-card-body">
+                    <strong>テストモード</strong>
+                    <span>全問回答後にまとめて採点・解説を確認します</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>2. 対象者</legend>
+              <div class="radio-pill-row" id="audience-options"></div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>3. ジャンル（複数選択可）</legend>
+              <div class="genre-toolbar">
+                <button type="button" class="btn btn-ghost btn-sm" id="select-all-genres-btn">すべて選択</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="clear-all-genres-btn">すべて解除</button>
+              </div>
+              <div class="genre-grid" id="genre-options"></div>
+            </fieldset>
+
+            <div class="two-col-fields">
+              <fieldset class="field-group">
+                <legend>4. 難易度</legend>
+                <div class="radio-pill-row" id="difficulty-options"></div>
+              </fieldset>
+
+              <fieldset class="field-group">
+                <legend>5. 出題数</legend>
+                <div class="radio-pill-row" id="count-options">
+                  <label class="pill-choice" for="count-5"><input type="radio" id="count-5" name="count" value="5"><span>5問</span></label>
+                  <label class="pill-choice" for="count-10"><input type="radio" id="count-10" name="count" value="10" checked><span>10問</span></label>
+                  <label class="pill-choice" for="count-20"><input type="radio" id="count-20" name="count" value="20"><span>20問</span></label>
+                  <label class="pill-choice" for="count-30"><input type="radio" id="count-30" name="count" value="30"><span>30問</span></label>
+                  <label class="pill-choice" for="count-50"><input type="radio" id="count-50" name="count" value="50"><span>50問</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <fieldset class="field-group">
+              <legend>6. 出題の優先順位</legend>
+              <div class="radio-pill-row">
+                <label class="pill-choice" for="priority-weak">
+                  <input type="radio" id="priority-weak" name="priority" value="weak_first" checked>
+                  <span>未出題・誤答を優先</span>
+                </label>
+                <label class="pill-choice" for="priority-random">
+                  <input type="radio" id="priority-random" name="priority" value="random">
+                  <span>完全ランダム</span>
+                </label>
+              </div>
+              <p class="field-hint">※複数ジャンル選択時はジャンル均等出題を優先し、各ジャンル内で未出題・誤答を優先します。有限の問題バンクから抽出するため、複数回受験すると同一問題が再出題される場合があります（1回のテスト内では重複しません）。</p>
+            </fieldset>
+
+            <div class="pool-status-bar" id="pool-status-bar" role="status" aria-live="polite"></div>
+
+            <div class="setup-submit-row">
+              <button type="submit" class="btn btn-primary btn-lg" id="start-quiz-btn">テストを開始する</button>
+            </div>
+          </form>
+
+          <aside class="card history-card" aria-labelledby="history-heading">
+            <h3 id="history-heading">学習履歴（ブラウザ内保存）</h3>
+            <p class="history-note">履歴をオンにすると、受験回数・正答率・未出題／誤答優先出題がこのブラウザ内にのみ保存されます。</p>
+
+            <div class="storage-toggle-wrap">
+              <label class="toggle-label" for="history-enabled-toggle">
+                <input type="checkbox" id="history-enabled-toggle">
+                <span>このブラウザに学習履歴を保存する</span>
+              </label>
+              <p class="shared-pc-warn">※庁内共用PCや他者と共有する端末では<strong>オフ</strong>を推奨します。</p>
+              <p class="storage-unavailable-msg" id="storage-unavailable-msg" hidden>このブラウザではローカル保存（localStorage）が制限されているため、履歴保存は無効です（テスト自体は通常通り利用できます）。</p>
+              <p class="storage-unavailable-msg" id="storage-error-msg" role="alert" hidden></p>
+            </div>
+
+            <div id="history-summary" class="history-summary"></div>
+
+            <div class="history-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="clear-history-btn" hidden>保存済みの履歴を削除</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 2: RUNNER -->
+      <section id="view-runner" class="view" hidden aria-labelledby="runner-heading">
+        <div class="runner-topbar card">
+          <div class="runner-meta">
+            <span class="mode-badge" id="runner-mode-badge"></span>
+            <h2 id="runner-heading" tabindex="-1" class="runner-counter tabular"></h2>
+          </div>
+          <div class="runner-progress-wrap">
+            <progress id="runner-progress" value="1" max="10"></progress>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="abort-quiz-btn">設定へ戻る</button>
+        </div>
+
+        <div id="runner-shortfall-banner" class="alert-box alert-info" hidden></div>
+
+        <nav id="question-nav-strip" class="question-nav-strip" aria-label="問題番号ナビゲーション" hidden></nav>
+
+        <article class="card question-card" id="question-card">
+          <div class="question-tags" id="question-tags"></div>
+          <div class="scenario-box" id="question-scenario" hidden></div>
+          <h3 class="question-prompt" id="question-prompt"></h3>
+          <p class="question-instruction" id="question-instruction"></p>
+
+          <fieldset class="options-fieldset" id="options-fieldset">
+            <legend class="sr-only">回答の選択肢</legend>
+            <div id="options-container" class="options-list"></div>
+          </fieldset>
+
+          <div class="runner-actions" id="runner-actions">
+            <button type="button" class="btn btn-outline" id="prev-question-btn" hidden>← 前の問題</button>
+            <div class="runner-actions-right">
+              <button type="button" class="btn btn-primary" id="submit-study-btn" hidden>回答を確定する</button>
+              <button type="button" class="btn btn-primary" id="next-question-btn" hidden>次の問題 →</button>
+              <button type="button" class="btn btn-primary" id="finish-test-btn" hidden>採点して結果を見る</button>
+            </div>
+          </div>
+
+          <section id="study-feedback" class="feedback-panel" hidden aria-live="polite"></section>
+        </article>
+      </section>
+
+      <!-- VIEW 3: RESULT -->
+      <section id="view-result" class="view" hidden aria-labelledby="result-heading">
+        <div class="card result-hero">
+          <div class="result-hero-head">
+            <div>
+              <p class="result-kicker" id="result-meta-line"></p>
+              <h2 id="result-heading" tabindex="-1">テスト結果</h2>
+            </div>
+            <div class="score-display tabular">
+              <span class="score-percent" id="result-accuracy">0%</span>
+              <span class="score-fraction" id="result-fraction">0 / 0 問正解</span>
+            </div>
+          </div>
+          <p class="result-subnote" id="result-unanswered-note" hidden></p>
+          <div class="alert-box alert-warn no-print" id="result-save-warning" role="alert" hidden></div>
+          <div class="result-actions no-print">
+            <button type="button" class="btn btn-primary" id="retry-wrong-btn" hidden>誤答のみ再出題する</button>
+            <button type="button" class="btn btn-outline" id="print-result-btn">結果を印刷 / PDF保存</button>
+            <button type="button" class="btn btn-ghost" id="back-to-setup-btn">条件を変えてもう一度</button>
+          </div>
+        </div>
+
+        <section class="card result-section" aria-labelledby="genre-stats-heading">
+          <h3 id="genre-stats-heading">ジャンル別正答率</h3>
+          <div class="table-wrap">
+            <table class="stats-table">
+              <thead>
+                <tr>
+                  <th scope="col">ジャンル</th>
+                  <th scope="col" class="num">正答数</th>
+                  <th scope="col" class="num">出題数</th>
+                  <th scope="col" class="num">正答率</th>
+                </tr>
+              </thead>
+              <tbody id="genre-stats-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="result-section" aria-labelledby="review-heading">
+          <div class="review-header">
+            <h3 id="review-heading">問題別の回答・解説</h3>
+            <div class="review-filter no-print" role="group" aria-label="解説の表示切替">
+              <button type="button" class="btn btn-sm btn-outline" id="filter-review-all" aria-pressed="true">すべて表示</button>
+              <button type="button" class="btn btn-sm btn-outline" id="filter-review-wrong" aria-pressed="false">誤答・未回答のみ</button>
+            </div>
+          </div>
+          <div id="review-list" class="review-list"></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer no-print">
+    <div class="wrap app-footer-inner">
+      <p>LG-Security-Lab 理解度テスト共通基盤 — 外部通信なし・閉域／オフライン対応</p>
+      <a href="../index.html">LG-Security-Lab ポータルへ戻る</a>
+    </div>
+  </footer>
+
+  <!-- Native Dialog: Confirmation -->
+  <dialog id="confirm-dialog" class="app-dialog" aria-labelledby="confirm-dialog-title">
+    <h2 id="confirm-dialog-title">確認</h2>
+    <p id="confirm-dialog-message"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-outline" id="confirm-dialog-cancel">キャンセル</button>
+      <button type="button" class="btn btn-primary" id="confirm-dialog-ok">続行する</button>
+    </div>
+  </dialog>
+
+  <script src="js/file-guard.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

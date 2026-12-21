@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "genre": "governance",
+  "updated_at": "2026-12-21",
+  "questions": [
+    {
+      "id": "gov-001",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general", "manager", "it_staff"],
+      "genre": "governance",
+      "difficulty": "basic",
+      "type": "true_false",
+      "prompt": "PDFファイルの個人情報を隠す場合、PDF編集ソフトやWordの図形ツールで文字の上に黒い四角形を重ねて保存すれば、元の文字情報は完全に消去される。",
+      "options": [
+        {
+          "id": "true",
+          "text": "○（正しい）",
+          "rationale": "黒い図形を重ねただけでは背面のテキスト層が残り、コピーや検索で個人情報を復元できてしまいます。"
+        },
+        {
+          "id": "false",
+          "text": "×（誤り）",
+          "rationale": "正解です。専用の墨消し（リダクション）機能で文字データ自体を削除するか、画像化後に再確認する手順が必要です。"
+        }
+      ],
+      "shuffle_options": false,
+      "correct_option_ids": ["false"],
+      "explanation": "黒い図形を上に重ねただけの状態では、PDF内部にテキストデータがそのまま残存します。公開前に専用の墨消し（リダクション）機能で文字データを物理削除し、コピー・全文検索で抽出できないことを必ず確認する必要があります。",
+      "source": {
+        "title": "令和8年度 自治体職員向け情報セキュリティ研修",
+        "section": "PDF黒塗り漏れ実演・公開前確認",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "令和8年度 自治体職員向け情報セキュリティ研修",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-002",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general", "manager"],
+      "genre": "governance",
+      "difficulty": "basic",
+      "type": "single_choice",
+      "prompt": "業務中に不審なメールの添付ファイルを開いてしまい、端末の挙動に違和感がある場合の初動として、最も適切な行動はどれか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "自力で原因を調べるため、メールを他の職員にも転送して同じ現象が起きるか確認する",
+          "rationale": "不審な添付ファイルを拡散させる行為は被害を拡大させるため厳禁です。"
+        },
+        {
+          "id": "b",
+          "text": "ネットワークから切り離すなど自団体の手順に従いつつ、速やかに所属長および情報システム担当窓口へ報告する",
+          "rationale": "正解です。被害の封じ込めと初動報告の速さが、影響範囲の最小化につながります。"
+        },
+        {
+          "id": "c",
+          "text": "端末を再起動して画面が正常に戻れば、業務に支障がないため報告は不要とする",
+          "rationale": "再起動してもマルウェア感染や情報窃取が継続している可能性があり、無報告は重大なリスクです。"
+        },
+        {
+          "id": "d",
+          "text": "翌日以降に問題が再発したらまとめて報告する",
+          "rationale": "初動の遅れは横展開やランサムウェア被害の拡大を招きます。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["b"],
+      "explanation": "インシデントの疑いがある場合は「隠さない・抱え込まない・すぐ報告する」が原則です。自団体の初動手順（LANケーブル抜去・Wi-Fi切断等）を確認し、所属長と情報セキュリティ窓口へ速やかに連絡します。",
+      "source": {
+        "title": "令和8年度 自治体職員向け情報セキュリティ研修",
+        "section": "事故時の初動報告",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "令和8年度 自治体職員向け情報セキュリティ研修",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-003",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["manager", "it_staff"],
+      "genre": "governance",
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "prompt": "改正地方自治法および同法施行規則（第16条の3）に基づく自治体のサイバーセキュリティ確保の取組として、適切なものをすべて選べ。",
+      "options": [
+        {
+          "id": "a",
+          "text": "情報セキュリティに関する基本方針を策定し、組織体制と責任の所在を明確化する",
+          "rationale": "正解です。方針策定と体制整備はガバナンスの基盤となる必須要素です。"
+        },
+        {
+          "id": "b",
+          "text": "情報システム部門のみが責任を負い、原課（業務主管課）は方針や点検の対象外とする",
+          "rationale": "原課が所管する業務システムや独自Webサイトも含め、全庁横断での管理が必要です。"
+        },
+        {
+          "id": "c",
+          "text": "点検・監査や教育・訓練を継続的に実施し、実施記録や改善履歴を証跡として残す",
+          "rationale": "正解です。PDCAサイクルと証跡管理により、説明責任と実効性を担保します。"
+        },
+        {
+          "id": "d",
+          "text": "事業終了後に不要となった独自ドメインは放置しても、公開ページを削除していれば安全である",
+          "rationale": "失効ドメインを第三者に再取得されると、なりすましやフィッシングに悪用されるリスクがあります。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["a", "c"],
+      "explanation": "改正地方自治法・施行規則では、方針策定・体制整備・リスク評価・教育訓練・点検評価・インシデント対応などを全庁的に継続運用することが求められます。原課所管の独自ドメインや外部委託先も含めた管理と証跡の保全が重要です。",
+      "source": {
+        "title": "自治体サイバーセキュリティ法制度・ガバナンス実務ガイド",
+        "section": "施行規則第16条の3（8項目）と庁内体制",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "自治体サイバーセキュリティ法制度・ガバナンス実務ガイド",
+          "href": "../guides/governance/08_local-government-cybersecurity-governance-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-004",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["manager"],
+      "genre": "governance",
+      "difficulty": "practical",
+      "type": "case_study",
+      "scenario": "ある課で、観光イベント用に外部業者へ委託して作成した特設サイトの公開期間が終了した。担当職員から「イベントも終わったので、業者の保守契約を今月末で終了します」と口頭で報告があった。",
+      "prompt": "管理職として、契約終了前に担当者へ確認・指示する内容として最も適切なものはどれか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "契約終了に伴うドメイン・DNS・サーバー・管理者アカウント・個人情報データの廃止または返還手順と完了証跡を確認する",
+          "rationale": "正解です。廃止時の処理漏れ（放置ドメイン・残存データ・アカウント未削除）は典型的な事故原因です。"
+        },
+        {
+          "id": "b",
+          "text": "保守費用を削減するため、サーバーやドメインの扱いは業者任せにして契約書だけ終了処理を行う",
+          "rationale": "権利関係や削除確認を曖昧にすると、ドメイン乗っ取りやデータ残留事故につながります。"
+        },
+        {
+          "id": "c",
+          "text": "来年度また使うかもしれないため、保守契約だけを終了しサイトはそのまま公開状態にしておく",
+          "rationale": "保守のない公開サイトは脆弱性が放置され、改ざんや踏み台化の標的になります。"
+        },
+        {
+          "id": "d",
+          "text": "情報システム課への連絡は不要とし、課内の口頭報告のみで完了とする",
+          "rationale": "全庁の資産台帳・ドメイン管理と整合させるため、関係部署との連携と記録が不可欠です。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["a"],
+      "explanation": "管理職には「指示を出して終わり」ではなく、完了条件と証跡を確認する役割があります。外部委託サイトの終了時は、ドメイン・DNS設定・サーバー停止・データ消去・アカウント削除を一覧で確認し、情報システム担当とも共有することが重要です。",
+      "source": {
+        "title": "令和8年度 管理職向け情報セキュリティ研修",
+        "section": "日頃の指示・完了確認と外部委託・独自ドメイン管理",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "令和8年度 管理職向け情報セキュリティ研修",
+          "href": "../training/management/2026/R8_management_view.html"
+        },
+        {
+          "label": "自治体サイバーセキュリティ法制度・ガバナンス実務ガイド",
+          "href": "../guides/governance/08_local-government-cybersecurity-governance-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-005",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general", "it_staff"],
+      "genre": "governance",
+      "difficulty": "applied",
+      "type": "single_choice",
+      "prompt": "共用IDの運用やアカウント管理に関する記述として、最も適切なものはどれか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "業務効率を優先し、課内全員で1つの管理者IDとパスワードを共有する",
+          "rationale": "操作者の特定（責任追跡性）ができず、退職・異動時の漏えいリスクも高まります。"
+        },
+        {
+          "id": "b",
+          "text": "原則として個人ごとにIDを払い出し、異動・退職時には速やかに権限変更や無効化を行う",
+          "rationale": "正解です。最小権限の原則とライフサイクル管理が基本です。"
+        },
+        {
+          "id": "c",
+          "text": "パスワードは忘れないよう、付箋に書いてディスプレイの縁に貼っておく",
+          "rationale": "来庁者や部外者による覗き見・撮影のリスクが高く不適切です。"
+        },
+        {
+          "id": "d",
+          "text": "会計年度任用職員のアカウントは短期間のため、定期的な棚卸しの対象から除外する",
+          "rationale": "雇用形態にかかわらず、不要アカウントの残存は不正アクセスの入口になります。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["b"],
+      "explanation": "アカウントは原則個人単位で発行し、業務上必要な最小権限のみを付与します。異動・退職・契約終了時の速やかな無効化と定期的なアカウント棚卸しが、不正アクセス防止と監査対応の基本です。",
+      "source": {
+        "title": "令和8年度 自治体職員向け情報セキュリティ研修",
+        "section": "ID・パスワード管理と権限棚卸し",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "令和8年度 自治体職員向け情報セキュリティ研修",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    }
+  ]
+}

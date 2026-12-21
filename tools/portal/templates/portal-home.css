@@ -1973,6 +1973,12 @@ a.theme-card:hover {
   border: 1px solid rgba(15, 118, 110, 0.22);
 }
 
+.tag-quiz {
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1px solid rgba(67, 56, 202, 0.22);
+}
+
 .ops-stack {
   display: grid;
   gap: 12px;

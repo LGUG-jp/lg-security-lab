@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "genre": "global-threats",
+  "updated_at": "2026-12-21",
+  "questions": [
+    {
+      "id": "gth-001",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general", "it_staff", "manager"],
+      "genre": "global-threats",
+      "difficulty": "basic",
+      "type": "single_choice",
+      "prompt": "近年、自治体や医療機関など公共分野で深刻化しているランサムウェア攻撃の特徴として、最も適切な記述はどれか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "ファイルの暗号化だけでなく、事前に機密データを窃取して公開すると脅迫する「二重恐喝」が一般化している",
+          "rationale": "正解です。復旧だけでなく情報漏えい対応・住民説明まで含めた備えが必要です。"
+        },
+        {
+          "id": "b",
+          "text": "身代金を支払えば、窃取されたデータは必ず完全に削除され、二度と悪用されない",
+          "rationale": "支払ってもデータ削除や復号の保証はなく、攻撃者の資金源となるため支払わないことが原則です。"
+        },
+        {
+          "id": "c",
+          "text": "インターネットから切り離されたバックアップがあれば、VPN機器の脆弱性対策は不要になる",
+          "rationale": "バックアップは復旧手段であり、侵入経路（VPN機器等）の脆弱性対策を代替できません。"
+        },
+        {
+          "id": "d",
+          "text": "標的は大規模な都市自治体のみであり、小規模自治体や委託先事業者は狙われない",
+          "rationale": "攻撃者は規模を問わず、公開された脆弱な機器や委託先経由の経路を機械的に探索します。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["a"],
+      "explanation": "近年のランサムウェア攻撃は、暗号化に加えてデータ窃取・暴露を伴う二重恐喝が主流です。侵入経路（VPN機器・公開サーバー等）の迅速なパッチ適用、オフラインバックアップ、および漏えい想定の初動計画が不可欠です。",
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド",
+        "section": "ランサムウェア・公共機関向け脅威動向",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "国際サイバー脅威・AIセキュリティ動向 実務ガイド（研究06）",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html"
+        }
+      ]
+    },
+    {
+      "id": "gth-002",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general", "manager"],
+      "genre": "global-threats",
+      "difficulty": "basic",
+      "type": "true_false",
+      "prompt": "生成AIの普及により、自然な日本語のフィッシングメールやなりすまし文面を短時間で作成できるようになったため、文章の不自然さだけで不審メールを見分けることは難しくなっている。",
+      "options": [
+        {
+          "id": "true",
+          "text": "○（正しい）",
+          "rationale": "正解です。文面の自然さに頼らず、送信元ドメイン確認・別経路確認・多要素認証などの対策が必要です。"
+        },
+        {
+          "id": "false",
+          "text": "×（誤り）",
+          "rationale": "生成AIの活用で自然な敬語や業務文脈を模倣した攻撃メールが増えており、文面だけでの判別は困難です。"
+        }
+      ],
+      "shuffle_options": false,
+      "correct_option_ids": ["true"],
+      "explanation": "生成AIの悪用により、不自然な翻訳調ではない精巧な標的型メールが増えています。メール内のリンクを安易に開かず、公式ブックマークや電話など別経路で事実確認する習慣と、多要素認証の導入が有効です。",
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド",
+        "section": "AI悪用によるソーシャルエンジニアリングの高度化",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "国際サイバー脅威・AIセキュリティ動向 実務ガイド（研究06）",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html"
+        }
+      ]
+    },
+    {
+      "id": "gth-003",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["it_staff", "manager"],
+      "genre": "global-threats",
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "prompt": "自治体が業務システムやWebサービスへ生成AI（LLM）を組み込む際に、OWASP等の国際ガイドラインを踏まえて考慮すべきリスクをすべて選べ。",
+      "options": [
+        {
+          "id": "a",
+          "text": "悪意ある入力によってAIの挙動や指示を乗っ取るプロンプトインジェクション",
+          "rationale": "正解です。外部入力をそのままシステム指示やツール実行に渡さない設計が必要です。"
+        },
+        {
+          "id": "b",
+          "text": "プロンプトや外部連携を通じて、住民の個人情報や庁内機密情報が意図せず出力・漏えいするリスク",
+          "rationale": "正解です。機密情報の入力制限・アクセス制御・出力フィルタリングが重要です。"
+        },
+        {
+          "id": "c",
+          "text": "AIが事実と異なる内容（ハルシネーション）を自信満々に出力し、住民案内や行政判断を誤るリスク",
+          "rationale": "正解です。人による最終確認（Human-in-the-Loop）と根拠確認が不可欠です。"
+        },
+        {
+          "id": "d",
+          "text": "生成AIを利用すれば、Webアプリケーションの一般的な脆弱性（認証不備や権限昇格等）は発生しなくなる",
+          "rationale": "AIを組み込んでも従来のWeb脆弱性リスクは消えず、むしろ連携API等により攻撃面が広がる場合があります。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["a", "b", "c"],
+      "explanation": "LLM組み込みシステムでは、プロンプトインジェクション、機密情報漏えい、過剰な権限付与、ハルシネーションによる誤案内などのAI固有リスクと、従来のWeb・API脆弱性の双方に対処する必要があります。",
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド",
+        "section": "OWASP LLM Top 10と自治体AI利用時の留意点",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "国際サイバー脅威・AIセキュリティ動向 実務ガイド（研究06）",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html"
+        }
+      ]
+    },
+    {
+      "id": "gth-004",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["it_staff"],
+      "genre": "global-threats",
+      "difficulty": "applied",
+      "type": "single_choice",
+      "prompt": "国際的な脆弱性対応の優先順位付けにおいて、CISAのKEV（Known Exploited Vulnerabilities）カタログ等を参照する主な目的はどれか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "実際に悪用が確認されている脆弱性を把握し、限られた人員・予算の中で緊急パッチ適用の優先度を高めるため",
+          "rationale": "正解です。CVSSスコアだけでなく、実際の悪用実績を踏まえた優先順位付けが実務上極めて有効です。"
+        },
+        {
+          "id": "b",
+          "text": "KEVに掲載されていない脆弱性はすべて無視してよいと証明するため",
+          "rationale": "KEV未掲載でも高リスクな脆弱性は存在するため、自団体の露出状況とあわせて評価します。"
+        },
+        {
+          "id": "c",
+          "text": "自治体のネットワーク構成図を外部へ公開するため",
+          "rationale": "KEVは悪用確認済み脆弱性の情報源であり、構成図公開とは無関係です。"
+        },
+        {
+          "id": "d",
+          "text": "ソフトウェアのライセンス費用を算出するため",
+          "rationale": "費用算出のためのカタログではありません。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["a"],
+      "explanation": "多数の脆弱性が日々公表されるなか、CISA KEVのような悪用確認済みリストと自団体の外部公開資産（境界機器・公開Web等）を突き合わせることで、緊急対応すべきパッチを的確に絞り込めます。",
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド",
+        "section": "CISA・ENISAの一次情報と脆弱性優先順位付け",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "国際サイバー脅威・AIセキュリティ動向 実務ガイド（研究06）",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html"
+        }
+      ]
+    },
+    {
+      "id": "gth-005",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["manager", "it_staff"],
+      "genre": "global-threats",
+      "difficulty": "practical",
+      "type": "case_study",
+      "scenario": "自治体の印刷業務やアンケート集計を委託している外部事業者から「自社サーバーがランサムウェアに感染し、自治体から預かっていたデータに影響があるか調査中」との第一報が入った。",
+      "prompt": "サプライチェーン経由のインシデント発生時、自治体側の初動対応として最も適切なものはどれか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "委託業務で預けていたデータの項目・件数・接続経路の有無を直ちに確認し、委託先との定時連絡と庁内報告体制（CISO・個人情報保護窓口等）を立ち上げる",
+          "rationale": "正解です。自団体側の影響範囲（データ種別・接続経路・法定報告要否）の早期把握が初動の要です。"
+        },
+        {
+          "id": "b",
+          "text": "委託先企業内部の事故なので、最終報告書が数週間後に届くまで庁内への共有や確認は一切行わない",
+          "rationale": "自治体には住民や関係機関への説明責任・報告義務があり、初動の遅延は致命的です。"
+        },
+        {
+          "id": "c",
+          "text": "事実確認が終わる前に、委託先との連絡を絶って契約解除通知のみを一方的に送付する",
+          "rationale": "被害調査・影響範囲特定・二次被害防止のため、委託先との連携維持が必要です。"
+        },
+        {
+          "id": "d",
+          "text": "庁内ネットワークとは直接つながっていないため、個人情報漏えいの可能性はゼロと断定する",
+          "rationale": "ネットワーク未接続でも、受け渡し済みの預託データが漏えいしている可能性があります。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["a"],
+      "explanation": "サプライチェーン攻撃では委託先経由で自治体データが影響を受ける事例が増えています。平時から預託データ・接続経路・緊急連絡先を把握し、第一報時点で影響範囲確認と庁内・法定報告の判断体制を速やかに起動することが重要です。",
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド",
+        "section": "サプライチェーン攻撃と調達・委託先管理",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "国際サイバー脅威・AIセキュリティ動向 実務ガイド（研究06）",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html"
+        },
+        {
+          "label": "令和8年度 管理職向け情報セキュリティ研修",
+          "href": "../training/management/2026/R8_management_view.html"
+        }
+      ]
+    }
+  ]
+}

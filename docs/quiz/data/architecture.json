@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "genre": "architecture",
+  "updated_at": "2026-12-21",
+  "questions": [
+    {
+      "id": "arch-001",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general", "it_staff", "manager"],
+      "genre": "architecture",
+      "difficulty": "basic",
+      "type": "single_choice",
+      "prompt": "自治体の情報セキュリティ対策における「三層の対策」を構成する3つのセグメントの組み合わせとして、正しいものはどれか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "マイナンバー利用事務系・LGWAN接続系・インターネット接続系",
+          "rationale": "正解です。業務の重要度と外部接続リスクに応じて3層に分離しています。"
+        },
+        {
+          "id": "b",
+          "text": "住民基本台帳系・庁内Wi-Fi系・クラウド開発系",
+          "rationale": "これらは三層の対策の公式なセグメント区分ではありません。"
+        },
+        {
+          "id": "c",
+          "text": "公開Web系・内部監査系・バックアップ系",
+          "rationale": "機能別の分類であり、三層の対策の3セグメントではありません。"
+        },
+        {
+          "id": "d",
+          "text": "基幹系・事務系・個人端末（BYOD）系",
+          "rationale": "三層の対策の定義とは異なります。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["a"],
+      "explanation": "自治体の三層の対策は、特定個人情報を扱う「マイナンバー利用事務系」、自治体間の専用網につながる「LGWAN接続系」、外部メールやWeb閲覧を行う「インターネット接続系」の3つにネットワークを分離する考え方です。",
+      "source": {
+        "title": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
+        "section": "三層の対策の基本構造",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-002",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["it_staff", "manager"],
+      "genre": "architecture",
+      "difficulty": "applied",
+      "type": "true_false",
+      "prompt": "三層の対策における「α'モデル」や「β'モデル」を採用した場合、クラウドサービスへのアクセスを許容する代わりに、端末・認証・通信の監視や多要素認証などの追加対策を適切に講じる必要がある。",
+      "options": [
+        {
+          "id": "true",
+          "text": "○（正しい）",
+          "rationale": "正解です。利便性向上と引き換えに、ゼロトラスト的な認証強化・EDR・通信制御等の補完対策が不可欠です。"
+        },
+        {
+          "id": "false",
+          "text": "×（誤り）",
+          "rationale": "境界分離を緩和する構成では、同等の安全性を維持するための補完対策が必須となります。"
+        }
+      ],
+      "shuffle_options": false,
+      "correct_option_ids": ["true"],
+      "explanation": "α'モデルやβ／β'モデルでは、業務効率やクラウド活用を高める一方で、境界分離だけに頼らない多層防御（多要素認証、アクセス制御、EDR、ログ監視等）の設計と運用体制の整備が前提となります。",
+      "source": {
+        "title": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
+        "section": "α／α'／β／β'モデルの比較と補完対策",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-003",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["it_staff"],
+      "genre": "architecture",
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "prompt": "インターネット接続系からLGWAN接続系へファイルを持ち込む際（無害化処理）の考え方として、適切なものをすべて選べ。",
+      "options": [
+        {
+          "id": "a",
+          "text": "マクロや埋め込みスクリプトなどの能動的コンテンツを除去・無害化する仕組みを経由する",
+          "rationale": "正解です。悪性マクロや不正コードの持ち込みを防ぐための基本要件です。"
+        },
+        {
+          "id": "b",
+          "text": "無害化装置を通せば100%安全なので、送信元の確認やファイル内容の目視確認は不要である",
+          "rationale": "無害化にも限界（パスワード付きファイルや未知の形式、詐欺的文面等）があるため、運用確認と併用します。"
+        },
+        {
+          "id": "c",
+          "text": "許可されていないUSBメモリでの直接受け渡しなど、無害化経路を迂回する運用を禁止する",
+          "rationale": "正解です。迂回経路（シャドー運用）を許すと分離設計そのものが形骸化します。"
+        },
+        {
+          "id": "d",
+          "text": "持ち込みログは容量節約のため一切記録しない",
+          "rationale": "事故発生時の原因追跡・影響調査のため、適切なログ保全が必要です。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["a", "c"],
+      "explanation": "無害化処理はマルウェアや悪性マクロの侵入リスクを低減する重要な仕組みですが、万能ではありません。迂回経路の禁止、ログの記録、そして利用者の確認を組み合わせた多層的な運用が求められます。",
+      "source": {
+        "title": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
+        "section": "セグメント間のデータ受け渡しと無害化",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-004",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general", "it_staff"],
+      "genre": "architecture",
+      "difficulty": "basic",
+      "type": "single_choice",
+      "prompt": "自治体で取り扱う情報資産を重要度に応じて分類し、保護レベルを決める際の基本姿勢として、最も適切なものはどれか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "すべての情報を一律で公開情報として扱い、管理コストを下げる",
+          "rationale": "個人情報や機密情報が漏えいする重大なリスクがあります。"
+        },
+        {
+          "id": "b",
+          "text": "機密性・完全性・可用性の観点から区分を定め、特定個人情報など機密性の高い情報ほど厳格なアクセス制御を行う",
+          "rationale": "正解です。情報区分に応じたリスクベースの対策がセキュリティポリシーの基本です。"
+        },
+        {
+          "id": "c",
+          "text": "機密性の判断は各職員の個人の感覚に委ね、庁内基準は設けない",
+          "rationale": "組織統一の基準がないと、誤った取り扱いや外部サービスへの不適切なアップロードが発生します。"
+        },
+        {
+          "id": "d",
+          "text": "紙の書類はデジタルデータではないため、機密性区分の対象外とする",
+          "rationale": "紙媒体や記録媒体を含めた情報資産全体が保護対象です。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["b"],
+      "explanation": "自治体では情報の機密性区分（機密性3・2・1等）や完全性・可用性に基づき、保管場所・アクセス権限・持ち出し可否・外部クラウド利用の可否を定めます。紙媒体も同様に管理対象です。",
+      "source": {
+        "title": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
+        "section": "情報資産の機密性区分と保護要件",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-005",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["it_staff", "manager"],
+      "genre": "architecture",
+      "difficulty": "practical",
+      "type": "case_study",
+      "scenario": "基幹業務システムの標準化・ガバメントクラウド移行に伴い、職員端末からの接続経路と運用監視の見直しを検討している。原課からは「利便性向上のため、制限をすべて外してほしい」という要望が出ている。",
+      "prompt": "情報システム担当・管理職として検討すべきアーキテクチャ判断として、最も適切なものはどれか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "扱う情報の機密性区分・回線経路・認証強度・監視体制を整理し、クラウド責任共有モデルと自団体の運用能力に見合う構成を選択する",
+          "rationale": "正解です。技術構成だけでなく、自団体の運用監視体制と責任分界を含めて設計することが重要です。"
+        },
+        {
+          "id": "b",
+          "text": "クラウド事業者がすべてのセキュリティを担保するため、自治体側の設定や監視は不要と判断する",
+          "rationale": "クラウドでは利用者側にもアカウント管理・設定・データ保護等の責任（責任共有モデル）が残ります。"
+        },
+        {
+          "id": "c",
+          "text": "原課の要望どおり、認証やアクセス制御の制限を全面解除してから運用後に検討する",
+          "rationale": "事後対応では重大な設定不備や不正アクセスを招く危険があります。"
+        },
+        {
+          "id": "d",
+          "text": "他自治体の設定書をそのまま流用し、自団体のネットワーク構成や端末管理との差分確認を省略する",
+          "rationale": "回線構成・監視委託・端末環境は団体ごとに異なるため、差分確認は必須です。"
+        }
+      ],
+      "shuffle_options": true,
+      "correct_option_ids": ["a"],
+      "explanation": "ガバメントクラウドや新しいネットワークモデルへの移行では、責任共有モデルを踏まえ、認証・通信経路・監視・インシデント対応を自団体の体制で継続運用できるかを確認したうえで段階的に設計することが求められます。",
+      "source": {
+        "title": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
+        "section": "ガバメントクラウド・将来像と運用設計",
+        "checked_at": "2026-12-20"
+      },
+      "related_materials": [
+        {
+          "label": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ]
+    }
+  ]
+}

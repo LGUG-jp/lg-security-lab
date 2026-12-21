@@ -21,8 +21,8 @@ class PortalBuildTest(unittest.TestCase):
 
     def test_production_catalog_is_valid(self) -> None:
         counts = build.validate_catalog(self.catalog, build.DEFAULT_DOCS)
-        self.assertEqual(counts["items"], 14)
-        self.assertEqual(counts["published_items"], 14)
+        self.assertEqual(counts["items"], 15)
+        self.assertEqual(counts["published_items"], 15)
         self.assertGreaterEqual(counts["roadmap"], 1)
         self.assertGreaterEqual(counts["changelog"], 1)
 
@@ -229,6 +229,8 @@ class PortalBuildTest(unittest.TestCase):
         self.assertNotIn("整備計画中", index_html)
         self.assertIn('id="count-tool"', index_html)
         self.assertIn('data-type="tool"', index_html)
+        self.assertIn('id="count-quiz"', index_html)
+        self.assertIn('data-type="quiz"', index_html)
         self.assertIn('href="topics/ai-vulnerability/index.html"', index_html)
 
     def test_ai_vulnerability_hub_has_all_steps_and_valid_local_links(self) -> None:

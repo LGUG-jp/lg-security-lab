@@ -566,6 +566,7 @@ def build_portal(
             guide_count=str(by_type("guide")),
             tool_count=str(by_type("tool")),
             research_count=str(by_type("research")),
+            quiz_count=str(by_type("quiz")),
             theme_governance_count=str(by_theme("governance")),
             theme_architecture_count=str(by_theme("architecture")),
             theme_ai_vuln_count=str(by_theme("ai-vulnerability")),

@@ -1,0 +1,904 @@
+import {
+  filterQuestions,
+  buildSessionQuestions,
+  gradeQuestion,
+  gradeSession,
+  buildRetrySession,
+} from "./engine.js";
+import { createStorageAdapter } from "./storage.js";
+
+const storage = createStorageAdapter();
+
+const state = {
+  manifest: null,
+  allQuestions: [],
+  genreLabels: new Map(),
+  audienceLabels: new Map(),
+  difficultyLabels: new Map(),
+  typeLabels: new Map(),
+  history: storage.load(),
+  config: {
+    mode: "study",
+    audience: "all",
+    genres: new Set(),
+    difficulty: "all",
+    count: 10,
+    priority: "weak_first",
+  },
+  session: null,
+  currentIndex: 0,
+  answers: {},
+  studyChecked: {},
+  lastResult: null,
+  reviewFilter: "all",
+};
+
+const el = {
+  srStatus: document.getElementById("sr-status"),
+  bankVersionBadge: document.getElementById("bank-version-badge"),
+  loading: document.getElementById("app-loading"),
+  errorBox: document.getElementById("app-error"),
+  errorMessage: document.getElementById("app-error-message"),
+  retryLoadBtn: document.getElementById("retry-load-btn"),
+
+  viewSetup: document.getElementById("view-setup"),
+  setupHeading: document.getElementById("setup-heading"),
+  setupForm: document.getElementById("setup-form"),
+  audienceOptions: document.getElementById("audience-options"),
+  genreOptions: document.getElementById("genre-options"),
+  difficultyOptions: document.getElementById("difficulty-options"),
+  selectAllGenresBtn: document.getElementById("select-all-genres-btn"),
+  clearAllGenresBtn: document.getElementById("clear-all-genres-btn"),
+  poolStatusBar: document.getElementById("pool-status-bar"),
+  startQuizBtn: document.getElementById("start-quiz-btn"),
+
+  historyEnabledToggle: document.getElementById("history-enabled-toggle"),
+  storageUnavailableMsg: document.getElementById("storage-unavailable-msg"),
+  storageErrorMsg: document.getElementById("storage-error-msg"),
+  historySummary: document.getElementById("history-summary"),
+  clearHistoryBtn: document.getElementById("clear-history-btn"),
+
+  viewRunner: document.getElementById("view-runner"),
+  runnerModeBadge: document.getElementById("runner-mode-badge"),
+  runnerHeading: document.getElementById("runner-heading"),
+  runnerProgress: document.getElementById("runner-progress"),
+  abortQuizBtn: document.getElementById("abort-quiz-btn"),
+  runnerShortfallBanner: document.getElementById("runner-shortfall-banner"),
+  questionNavStrip: document.getElementById("question-nav-strip"),
+  questionTags: document.getElementById("question-tags"),
+  questionScenario: document.getElementById("question-scenario"),
+  questionPrompt: document.getElementById("question-prompt"),
+  questionInstruction: document.getElementById("question-instruction"),
+  optionsContainer: document.getElementById("options-container"),
+  prevQuestionBtn: document.getElementById("prev-question-btn"),
+  submitStudyBtn: document.getElementById("submit-study-btn"),
+  nextQuestionBtn: document.getElementById("next-question-btn"),
+  finishTestBtn: document.getElementById("finish-test-btn"),
+  studyFeedback: document.getElementById("study-feedback"),
+
+  viewResult: document.getElementById("view-result"),
+  resultHeading: document.getElementById("result-heading"),
+  resultMetaLine: document.getElementById("result-meta-line"),
+  resultAccuracy: document.getElementById("result-accuracy"),
+  resultFraction: document.getElementById("result-fraction"),
+  resultUnansweredNote: document.getElementById("result-unanswered-note"),
+  resultSaveWarning: document.getElementById("result-save-warning"),
+  retryWrongBtn: document.getElementById("retry-wrong-btn"),
+  printResultBtn: document.getElementById("print-result-btn"),
+  backToSetupBtn: document.getElementById("back-to-setup-btn"),
+  genreStatsBody: document.getElementById("genre-stats-body"),
+  filterReviewAll: document.getElementById("filter-review-all"),
+  filterReviewWrong: document.getElementById("filter-review-wrong"),
+  reviewList: document.getElementById("review-list"),
+
+  confirmDialog: document.getElementById("confirm-dialog"),
+  confirmDialogTitle: document.getElementById("confirm-dialog-title"),
+  confirmDialogMessage: document.getElementById("confirm-dialog-message"),
+  confirmDialogCancel: document.getElementById("confirm-dialog-cancel"),
+  confirmDialogOk: document.getElementById("confirm-dialog-ok"),
+};
+
+function announce(text) {
+  if (!el.srStatus) return;
+  el.srStatus.textContent = "";
+  window.requestAnimationFrame(() => {
+    el.srStatus.textContent = text;
+  });
+}
+
+function clearNode(node) {
+  while (node.firstChild) {
+    node.removeChild(node.firstChild);
+  }
+}
+
+function createEl(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function showConfirmDialog({ title, message, okLabel = "続行する", cancelLabel = "キャンセル" }) {
+  return new Promise((resolve) => {
+    el.confirmDialogTitle.textContent = title;
+    el.confirmDialogMessage.textContent = message;
+    el.confirmDialogOk.textContent = okLabel;
+    el.confirmDialogCancel.textContent = cancelLabel;
+
+    const cleanup = (result) => {
+      el.confirmDialogOk.removeEventListener("click", onOk);
+      el.confirmDialogCancel.removeEventListener("click", onCancel);
+      el.confirmDialog.removeEventListener("cancel", onCancel);
+      if (el.confirmDialog.open) el.confirmDialog.close();
+      resolve(result);
+    };
+    const onOk = () => cleanup(true);
+    const onCancel = (ev) => {
+      if (ev && ev.type === "cancel") ev.preventDefault();
+      cleanup(false);
+    };
+
+    el.confirmDialogOk.addEventListener("click", onOk);
+    el.confirmDialogCancel.addEventListener("click", onCancel);
+    el.confirmDialog.addEventListener("cancel", onCancel);
+    el.confirmDialog.showModal();
+  });
+}
+
+function switchView(viewName) {
+  el.viewSetup.hidden = viewName !== "setup";
+  el.viewRunner.hidden = viewName !== "runner";
+  el.viewResult.hidden = viewName !== "result";
+
+  const titles = {
+    setup: "出題条件の設定｜理解度テスト｜LG-Security-Lab",
+    runner: "受験中｜理解度テスト｜LG-Security-Lab",
+    result: "テスト結果｜理解度テスト｜LG-Security-Lab",
+  };
+  document.title = titles[viewName] || "理解度テスト｜LG-Security-Lab";
+
+  const focusTarget =
+    viewName === "setup"
+      ? el.setupHeading
+      : viewName === "runner"
+        ? el.runnerHeading
+        : el.resultHeading;
+  if (focusTarget) {
+    focusTarget.focus();
+  }
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) {
+    throw new Error(`${url} の取得に失敗しました (HTTP ${res.status})`);
+  }
+  return res.json();
+}
+
+async function loadBank() {
+  el.loading.hidden = false;
+  el.errorBox.hidden = true;
+  try {
+    const manifest = await fetchJson("data/manifest.json");
+    const genrePayloads = await Promise.all(
+      manifest.genres.map((g) => fetchJson(`data/${g.file}`))
+    );
+
+    state.manifest = manifest;
+    state.genreLabels = new Map(manifest.genres.map((g) => [g.id, g.label]));
+    state.audienceLabels = new Map(manifest.audiences.map((a) => [a.id, a.label]));
+    state.difficultyLabels = new Map(manifest.difficulties.map((d) => [d.id, d.label]));
+    state.typeLabels = new Map(manifest.question_types.map((t) => [t.id, t.label]));
+
+    const approved = [];
+    for (const payload of genrePayloads) {
+      for (const q of payload.questions || []) {
+        if (q && q.status === "approved") {
+          approved.push(q);
+        }
+      }
+    }
+    state.allQuestions = approved;
+    state.config.genres = new Set(manifest.genres.map((g) => g.id));
+
+    el.bankVersionBadge.textContent = `問題バンク v${manifest.bank_version}（全${approved.length}問）`;
+    el.loading.hidden = true;
+    const fileNotice = document.getElementById("file-protocol-notice");
+    if (fileNotice) fileNotice.hidden = true;
+
+    renderSetupControls();
+    renderHistoryPanel();
+    updatePoolStatus();
+    switchView("setup");
+    announce(`問題バンクを読み込みました。全${approved.length}問が利用可能です。`);
+  } catch (err) {
+    el.loading.hidden = true;
+    if (window.location.protocol === "file:") {
+      const fileNotice = document.getElementById("file-protocol-notice");
+      if (fileNotice) fileNotice.hidden = false;
+      return;
+    }
+    el.errorMessage.textContent =
+      err instanceof Error ? err.message : "問題データの読み込み中にエラーが発生しました。";
+    el.errorBox.hidden = false;
+  }
+}
+
+function renderRadioPills(container, name, items, selectedValue, onChange) {
+  clearNode(container);
+  for (const item of items) {
+    const id = `${name}-${item.id}`;
+    const label = createEl("label", "pill-choice");
+    label.setAttribute("for", id);
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.id = id;
+    input.name = name;
+    input.value = item.id;
+    input.checked = item.id === selectedValue;
+    input.addEventListener("change", () => {
+      if (input.checked) onChange(item.id);
+    });
+    label.appendChild(input);
+    label.appendChild(createEl("span", "", item.label));
+    container.appendChild(label);
+  }
+}
+
+function renderSetupControls() {
+  const audienceItems = [
+    { id: "all", label: "すべて" },
+    ...state.manifest.audiences.map((a) => ({ id: a.id, label: a.label })),
+  ];
+  renderRadioPills(el.audienceOptions, "audience", audienceItems, state.config.audience, (val) => {
+    state.config.audience = val;
+    renderGenreCheckboxes();
+    updatePoolStatus();
+  });
+
+  const difficultyItems = [
+    { id: "all", label: "すべて" },
+    ...state.manifest.difficulties.map((d) => ({ id: d.id, label: d.label })),
+  ];
+  renderRadioPills(el.difficultyOptions, "difficulty", difficultyItems, state.config.difficulty, (val) => {
+    state.config.difficulty = val;
+    renderGenreCheckboxes();
+    updatePoolStatus();
+  });
+
+  renderGenreCheckboxes();
+}
+
+function renderGenreCheckboxes() {
+  clearNode(el.genreOptions);
+  for (const g of state.manifest.genres) {
+    const matchingCount = filterQuestions(state.allQuestions, {
+      audience: state.config.audience,
+      genres: [g.id],
+      difficulty: state.config.difficulty,
+    }).length;
+
+    const id = `genre-${g.id}`;
+    const label = createEl("label", "genre-item");
+    label.setAttribute("for", id);
+
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.id = id;
+    input.name = "genres";
+    input.value = g.id;
+    input.checked = state.config.genres.has(g.id);
+    input.addEventListener("change", () => {
+      if (input.checked) state.config.genres.add(g.id);
+      else state.config.genres.delete(g.id);
+      updatePoolStatus();
+    });
+
+    const body = createEl("span", "genre-item-body");
+    const head = createEl("span", "genre-item-head");
+    head.appendChild(createEl("span", "", g.label));
+    head.appendChild(createEl("span", "genre-count-badge tabular", `${matchingCount}問`));
+    body.appendChild(head);
+    if (g.description) {
+      body.appendChild(createEl("span", "genre-desc", g.description));
+    }
+
+    label.appendChild(input);
+    label.appendChild(body);
+    el.genreOptions.appendChild(label);
+  }
+}
+
+function getCurrentMatchingPool() {
+  return filterQuestions(state.allQuestions, {
+    audience: state.config.audience,
+    genres: Array.from(state.config.genres),
+    difficulty: state.config.difficulty,
+  });
+}
+
+function updatePoolStatus() {
+  const pool = getCurrentMatchingPool();
+  const count = state.config.count;
+  el.poolStatusBar.classList.remove("is-warn", "is-error");
+
+  if (state.config.genres.size === 0) {
+    el.poolStatusBar.textContent = "ジャンルを1つ以上選択してください。";
+    el.poolStatusBar.classList.add("is-error");
+    el.startQuizBtn.disabled = true;
+    return;
+  }
+  if (pool.length === 0) {
+    el.poolStatusBar.textContent = "現在の条件に一致する問題がありません。対象者・難易度・ジャンルを広げてください。";
+    el.poolStatusBar.classList.add("is-error");
+    el.startQuizBtn.disabled = true;
+    return;
+  }
+  el.startQuizBtn.disabled = false;
+  if (pool.length < count) {
+    el.poolStatusBar.textContent = `条件に一致する問題は ${pool.length} 問です（希望 ${count} 問より少ないため、最大 ${pool.length} 問で出題します）。`;
+    el.poolStatusBar.classList.add("is-warn");
+  } else {
+    el.poolStatusBar.textContent = `条件に一致する問題：${pool.length} 問中 ${count} 問を出題します。`;
+  }
+}
+
+function renderHistoryPanel() {
+  state.history = storage.load();
+  const available = state.history.available;
+  el.historyEnabledToggle.checked = Boolean(state.history.enabled);
+  el.historyEnabledToggle.disabled = !available;
+  el.storageUnavailableMsg.hidden = available;
+
+  clearNode(el.historySummary);
+  const hasData = state.history.totals.sessions > 0;
+  el.clearHistoryBtn.hidden = !available || !hasData;
+
+  if (!hasData) {
+    el.historySummary.appendChild(
+      createEl(
+        "p",
+        "history-note",
+        state.history.enabled
+          ? "まだ受験履歴はありません。テストを完了するとここに記録されます。"
+          : "履歴保存はオフです。必要に応じて上のチェックで有効化できます。"
+      )
+    );
+    return;
+  }
+
+  const acc =
+    state.history.totals.answered > 0
+      ? Math.round((state.history.totals.correct / state.history.totals.answered) * 100)
+      : 0;
+
+  const kpiGrid = createEl("div", "history-kpi-grid");
+  const kpi1 = createEl("div", "history-kpi");
+  kpi1.appendChild(createEl("span", "history-kpi-label", "累計受験回数"));
+  kpi1.appendChild(createEl("span", "history-kpi-val tabular", `${state.history.totals.sessions}回`));
+
+  const kpi2 = createEl("div", "history-kpi");
+  kpi2.appendChild(createEl("span", "history-kpi-label", "累計正答率"));
+  kpi2.appendChild(createEl("span", "history-kpi-val tabular", `${acc}%`));
+
+  kpiGrid.appendChild(kpi1);
+  kpiGrid.appendChild(kpi2);
+  el.historySummary.appendChild(kpiGrid);
+
+  const genreList = createEl("ul", "history-genre-list");
+  for (const g of state.manifest.genres) {
+    const stats = state.history.byGenre[g.id];
+    if (!stats || stats.answered === 0) continue;
+    const gAcc = Math.round((stats.correct / stats.answered) * 100);
+    const li = document.createElement("li");
+    li.appendChild(createEl("span", "", g.label));
+    li.appendChild(createEl("span", "tabular", `${stats.correct}/${stats.answered} (${gAcc}%)`));
+    genreList.appendChild(li);
+  }
+  if (genreList.children.length > 0) {
+    el.historySummary.appendChild(genreList);
+  }
+}
+
+function startSession(sessionObj, { mode = state.config.mode } = {}) {
+  state.session = { ...sessionObj, mode };
+  state.currentIndex = 0;
+  state.answers = {};
+  state.studyChecked = {};
+  state.lastResult = null;
+
+  el.runnerModeBadge.textContent = state.session.mode === "study" ? "学習モード" : "テストモード";
+  if (sessionObj.shortfall) {
+    el.runnerShortfallBanner.textContent = `条件に一致する問題が ${sessionObj.actualCount} 問のため、指定（${sessionObj.requestedCount} 問）から調整して ${sessionObj.actualCount} 問を出題しています。`;
+    el.runnerShortfallBanner.hidden = false;
+  } else if (sessionObj.isRetry) {
+    el.runnerShortfallBanner.textContent = `誤答・未回答だった ${sessionObj.actualCount} 問のみを再出題しています。`;
+    el.runnerShortfallBanner.hidden = false;
+  } else {
+    el.runnerShortfallBanner.hidden = true;
+  }
+
+  switchView("runner");
+  renderCurrentQuestion();
+  announce(`テストを開始しました。全${sessionObj.actualCount}問です。`);
+}
+
+function renderQuestionNavStrip() {
+  if (!state.session || state.session.mode !== "test") {
+    el.questionNavStrip.hidden = true;
+    return;
+  }
+  el.questionNavStrip.hidden = false;
+  clearNode(el.questionNavStrip);
+
+  state.session.questions.forEach((q, idx) => {
+    const btn = createEl("button", "q-nav-btn tabular", String(idx + 1));
+    btn.type = "button";
+    const answered = Array.isArray(state.answers[q.id]) && state.answers[q.id].length > 0;
+    if (answered) btn.classList.add("is-answered");
+    if (idx === state.currentIndex) btn.setAttribute("aria-current", "step");
+    btn.setAttribute(
+      "aria-label",
+      `第${idx + 1}問（${answered ? "回答済み" : "未回答"}）`
+    );
+    btn.addEventListener("click", () => {
+      state.currentIndex = idx;
+      renderCurrentQuestion();
+    });
+    el.questionNavStrip.appendChild(btn);
+  });
+}
+
+function renderRelatedMaterials(materials) {
+  if (!Array.isArray(materials) || materials.length === 0) return null;
+  const wrap = createEl("div", "related-links");
+  for (const m of materials) {
+    const a = createEl("a", "related-link", `${m.label} ↗`);
+    a.href = m.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    wrap.appendChild(a);
+  }
+  return wrap;
+}
+
+function renderStudyFeedback(question, grade) {
+  el.studyFeedback.hidden = false;
+  el.studyFeedback.className = `feedback-panel ${grade.isCorrect ? "is-ok" : "is-ng"}`;
+  clearNode(el.studyFeedback);
+
+  const verdictText = grade.isCorrect ? "正解です" : "不正解です";
+  el.studyFeedback.appendChild(createEl("p", "feedback-verdict", verdictText));
+  el.studyFeedback.appendChild(createEl("p", "feedback-explanation", question.explanation));
+
+  const rationales = question.displayOptions.filter((o) => o.rationale);
+  if (rationales.length > 0) {
+    const ul = createEl("ul", "rationale-list");
+    for (const opt of rationales) {
+      const li = document.createElement("li");
+      const isCorrectOpt = question.correct_option_ids.includes(opt.id);
+      const prefix = isCorrectOpt ? "【正解】" : "【誤答】";
+      li.textContent = `${prefix}${opt.text} — ${opt.rationale}`;
+      ul.appendChild(li);
+    }
+    el.studyFeedback.appendChild(ul);
+  }
+
+  if (question.source) {
+    el.studyFeedback.appendChild(
+      createEl(
+        "p",
+        "source-meta",
+        `根拠資料：${question.source.title}（${question.source.section}／確認日 ${question.source.checked_at}）`
+      )
+    );
+  }
+
+  const relNode = renderRelatedMaterials(question.related_materials);
+  if (relNode) el.studyFeedback.appendChild(relNode);
+}
+
+function renderCurrentQuestion() {
+  const total = state.session.questions.length;
+  const idx = state.currentIndex;
+  const q = state.session.questions[idx];
+  const isStudy = state.session.mode === "study";
+  const isChecked = isStudy && Boolean(state.studyChecked[q.id]);
+  const isMulti = q.type === "multi_choice";
+  const currentSelected = new Set(state.answers[q.id] || []);
+
+  el.runnerHeading.textContent = `第 ${idx + 1} 問 / 全 ${total} 問`;
+  el.runnerProgress.max = total;
+  el.runnerProgress.value = idx + 1;
+
+  renderQuestionNavStrip();
+
+  clearNode(el.questionTags);
+  el.questionTags.appendChild(createEl("span", "meta-pill", state.genreLabels.get(q.genre) || q.genre));
+  el.questionTags.appendChild(createEl("span", "meta-pill", state.difficultyLabels.get(q.difficulty) || q.difficulty));
+  el.questionTags.appendChild(createEl("span", "meta-pill", state.typeLabels.get(q.type) || q.type));
+  const audText = q.audiences.map((a) => state.audienceLabels.get(a) || a).join("・");
+  el.questionTags.appendChild(createEl("span", "meta-pill", `対象：${audText}`));
+
+  if (q.scenario) {
+    clearNode(el.questionScenario);
+    el.questionScenario.appendChild(createEl("span", "scenario-label", "ケース設定"));
+    el.questionScenario.appendChild(createEl("span", "", q.scenario));
+    el.questionScenario.hidden = false;
+  } else {
+    el.questionScenario.hidden = true;
+  }
+
+  el.questionPrompt.textContent = q.prompt;
+  el.questionInstruction.textContent = isMulti
+    ? "該当するものをすべて選択してください（完全一致で正答）。"
+    : "最も適切なものを1つ選択してください。";
+
+  clearNode(el.optionsContainer);
+  for (const opt of q.displayOptions) {
+    const inputId = `opt-${q.id}-${opt.id}`;
+    const row = createEl("label", "option-row");
+    row.setAttribute("for", inputId);
+
+    if (isChecked) {
+      row.classList.add("is-locked");
+      if (q.correct_option_ids.includes(opt.id)) {
+        row.classList.add("is-correct-choice");
+      } else if (currentSelected.has(opt.id)) {
+        row.classList.add("is-wrong-choice");
+      }
+    }
+
+    const input = document.createElement("input");
+    input.type = isMulti ? "checkbox" : "radio";
+    input.name = `answer-${q.id}`;
+    input.id = inputId;
+    input.value = opt.id;
+    input.checked = currentSelected.has(opt.id);
+    input.disabled = isChecked;
+
+    input.addEventListener("change", () => {
+      if (isMulti) {
+        const nextSet = new Set(state.answers[q.id] || []);
+        if (input.checked) nextSet.add(opt.id);
+        else nextSet.delete(opt.id);
+        state.answers[q.id] = Array.from(nextSet);
+      } else {
+        state.answers[q.id] = [opt.id];
+      }
+      if (isStudy) {
+        el.submitStudyBtn.disabled = (state.answers[q.id] || []).length === 0;
+      } else {
+        renderQuestionNavStrip();
+      }
+    });
+
+    row.appendChild(input);
+    row.appendChild(createEl("span", "option-text", opt.text));
+    el.optionsContainer.appendChild(row);
+  }
+
+  if (isStudy) {
+    el.prevQuestionBtn.hidden = true;
+    el.finishTestBtn.hidden = true;
+    if (isChecked) {
+      el.submitStudyBtn.hidden = true;
+      el.nextQuestionBtn.hidden = false;
+      el.nextQuestionBtn.textContent = idx + 1 < total ? "次の問題 →" : "結果を見る →";
+      renderStudyFeedback(q, state.studyChecked[q.id]);
+    } else {
+      el.submitStudyBtn.hidden = false;
+      el.submitStudyBtn.disabled = currentSelected.size === 0;
+      el.nextQuestionBtn.hidden = true;
+      el.studyFeedback.hidden = true;
+    }
+  } else {
+    el.submitStudyBtn.hidden = true;
+    el.studyFeedback.hidden = true;
+    el.prevQuestionBtn.hidden = idx === 0;
+    const isLast = idx + 1 === total;
+    el.nextQuestionBtn.hidden = isLast;
+    el.nextQuestionBtn.textContent = "次の問題 →";
+    el.finishTestBtn.hidden = false;
+  }
+}
+
+function finalizeSession() {
+  const graded = gradeSession(state.session.questions, state.answers);
+  state.lastResult = graded;
+  state.reviewFilter = "all";
+
+  let saveFailed = false;
+  if (state.history.enabled) {
+    const rec = storage.recordSession(graded, {
+      mode: state.session.mode,
+      audience: state.config.audience,
+      bankVersion: state.manifest.bank_version,
+    });
+    state.history = { ...rec.state, available: storage.isAvailable() };
+    saveFailed = !rec.recorded;
+  }
+
+  renderResults({ saveFailed });
+  switchView("result");
+  const saveNote = saveFailed ? "なお、今回の学習履歴はブラウザに保存できませんでした。" : "";
+  announce(`採点が完了しました。${graded.total}問中${graded.correctCount}問正解、正答率${graded.accuracy}パーセントです。${saveNote}`);
+}
+
+function renderResults({ saveFailed = false } = {}) {
+  const res = state.lastResult;
+  const nowStr = new Date().toLocaleString("ja-JP", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const modeLabel = state.session && state.session.mode === "study" ? "学習モード" : "テストモード";
+  const audLabel =
+    state.config.audience === "all"
+      ? "全対象者"
+      : state.audienceLabels.get(state.config.audience) || state.config.audience;
+  el.resultMetaLine.textContent = `${modeLabel} ／ 対象：${audLabel} ／ 実施：${nowStr} ／ 問題バンク v${state.manifest.bank_version}`;
+  el.resultAccuracy.textContent = `${res.accuracy}%`;
+  el.resultFraction.textContent = `${res.correctCount} / ${res.total} 問正解`;
+
+  if (res.unansweredCount > 0) {
+    el.resultUnansweredNote.textContent = `未回答の問題が ${res.unansweredCount} 問含まれています（不正解として集計）。`;
+    el.resultUnansweredNote.hidden = false;
+  } else {
+    el.resultUnansweredNote.hidden = true;
+  }
+
+  if (saveFailed) {
+    el.resultSaveWarning.textContent = "今回の学習履歴は保存できませんでした（ブラウザの容量超過または保存制限の可能性があります）。結果の閲覧・印刷や再出題はそのまま利用できます。";
+    el.resultSaveWarning.hidden = false;
+  } else {
+    el.resultSaveWarning.textContent = "";
+    el.resultSaveWarning.hidden = true;
+  }
+
+  if (res.wrongQuestions.length > 0) {
+    el.retryWrongBtn.hidden = false;
+    el.retryWrongBtn.textContent = `誤答のみ再出題する（${res.wrongQuestions.length}問）`;
+  } else {
+    el.retryWrongBtn.hidden = true;
+  }
+
+  clearNode(el.genreStatsBody);
+  for (const [genreId, stats] of Object.entries(res.byGenre)) {
+    const tr = document.createElement("tr");
+    tr.appendChild(createEl("td", "", state.genreLabels.get(genreId) || genreId));
+    tr.appendChild(createEl("td", "num", String(stats.correct)));
+    tr.appendChild(createEl("td", "num", String(stats.total)));
+    tr.appendChild(createEl("td", "num", `${stats.accuracy}%`));
+    el.genreStatsBody.appendChild(tr);
+  }
+
+  renderReviewList();
+}
+
+function renderReviewList() {
+  clearNode(el.reviewList);
+  const items = state.lastResult.items.filter((item) =>
+    state.reviewFilter === "wrong" ? !item.isCorrect : true
+  );
+
+  el.filterReviewAll.setAttribute("aria-pressed", state.reviewFilter === "all" ? "true" : "false");
+  el.filterReviewWrong.setAttribute("aria-pressed", state.reviewFilter === "wrong" ? "true" : "false");
+
+  if (items.length === 0) {
+    el.reviewList.appendChild(createEl("p", "card", "該当する問題はありません（全問正解です）。"));
+    return;
+  }
+
+  items.forEach((item) => {
+    const q = item.question;
+    const origIdx = state.lastResult.items.indexOf(item) + 1;
+    const card = createEl("article", `card review-item ${item.isCorrect ? "is-ok" : "is-ng"}`);
+
+    const head = createEl("div", "review-item-head");
+    const statusClass = item.isCorrect ? "is-ok" : item.unanswered ? "is-unanswered" : "is-ng";
+    const statusText = item.isCorrect ? "正解" : item.unanswered ? "未回答（不正解）" : "不正解";
+    head.appendChild(createEl("strong", "tabular", `第 ${origIdx} 問（${state.genreLabels.get(q.genre) || q.genre}）`));
+    head.appendChild(createEl("span", `status-badge ${statusClass}`, statusText));
+    card.appendChild(head);
+
+    if (q.scenario) {
+      const sc = createEl("div", "scenario-box");
+      sc.appendChild(createEl("span", "scenario-label", "ケース設定"));
+      sc.appendChild(createEl("span", "", q.scenario));
+      card.appendChild(sc);
+    }
+
+    card.appendChild(createEl("p", "question-prompt", q.prompt));
+
+    const optMap = new Map(q.options.map((o) => [o.id, o.text]));
+    const userText =
+      item.selectedIds.length > 0
+        ? item.selectedIds.map((id) => optMap.get(id) || id).join(" ／ ")
+        : "（未回答）";
+    const correctText = item.correctIds.map((id) => optMap.get(id) || id).join(" ／ ");
+
+    const cmp = createEl("div", "review-answer-compare");
+    cmp.appendChild(createEl("div", "", `あなたの回答：${userText}`));
+    cmp.appendChild(createEl("div", "", `正解：${correctText}`));
+    card.appendChild(cmp);
+
+    card.appendChild(createEl("p", "feedback-explanation", q.explanation));
+
+    if (q.source) {
+      card.appendChild(
+        createEl(
+          "p",
+          "source-meta",
+          `根拠資料：${q.source.title}（${q.source.section}／確認日 ${q.source.checked_at}）`
+        )
+      );
+    }
+
+    const relNode = renderRelatedMaterials(q.related_materials);
+    if (relNode) card.appendChild(relNode);
+
+    el.reviewList.appendChild(card);
+  });
+}
+
+// Event Bindings
+el.setupForm.addEventListener("change", (ev) => {
+  const target = ev.target;
+  if (!(target instanceof HTMLInputElement)) return;
+  if (target.name === "mode") state.config.mode = target.value;
+  if (target.name === "count") {
+    state.config.count = Number(target.value) || 10;
+    updatePoolStatus();
+  }
+  if (target.name === "priority") state.config.priority = target.value;
+});
+
+el.selectAllGenresBtn.addEventListener("click", () => {
+  state.config.genres = new Set(state.manifest.genres.map((g) => g.id));
+  renderGenreCheckboxes();
+  updatePoolStatus();
+});
+
+el.clearAllGenresBtn.addEventListener("click", () => {
+  state.config.genres.clear();
+  renderGenreCheckboxes();
+  updatePoolStatus();
+});
+
+el.setupForm.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const pool = getCurrentMatchingPool();
+  if (pool.length === 0) return;
+  const sessionObj = buildSessionQuestions(pool, {
+    count: state.config.count,
+    priorityMode: state.config.priority,
+    history: state.history.enabled ? state.history : null,
+  });
+  startSession(sessionObj);
+});
+
+el.historyEnabledToggle.addEventListener("change", () => {
+  const res = storage.setEnabled(el.historyEnabledToggle.checked);
+  renderHistoryPanel();
+  if (!res.saved) {
+    el.storageErrorMsg.textContent = "学習履歴の設定を保存できませんでした（ブラウザの容量超過または保存制限の可能性があります）。テスト自体はそのまま利用できます。";
+    el.storageErrorMsg.hidden = false;
+  } else {
+    el.storageErrorMsg.textContent = "";
+    el.storageErrorMsg.hidden = true;
+  }
+});
+
+el.clearHistoryBtn.addEventListener("click", async () => {
+  const ok = await showConfirmDialog({
+    title: "学習履歴を削除しますか？",
+    message: "このブラウザに保存されている受験回数・正答率・問題別の履歴をすべて削除します。この操作は元に戻せません。",
+    okLabel: "履歴を削除する",
+  });
+  if (!ok) return;
+  storage.clear();
+  renderHistoryPanel();
+  announce("保存済みの学習履歴を削除しました。");
+});
+
+el.abortQuizBtn.addEventListener("click", async () => {
+  const ok = await showConfirmDialog({
+    title: "テストを中断して設定へ戻りますか？",
+    message: "現在の回答状況は保存されません。",
+    okLabel: "設定へ戻る",
+  });
+  if (!ok) return;
+  renderHistoryPanel();
+  updatePoolStatus();
+  switchView("setup");
+});
+
+el.submitStudyBtn.addEventListener("click", () => {
+  const q = state.session.questions[state.currentIndex];
+  const selected = state.answers[q.id] || [];
+  if (selected.length === 0) return;
+  const grade = gradeQuestion(q, selected);
+  state.studyChecked[q.id] = grade;
+  renderCurrentQuestion();
+  announce(grade.isCorrect ? "正解です。解説を確認できます。" : "不正解です。解説を確認できます。");
+});
+
+el.prevQuestionBtn.addEventListener("click", () => {
+  if (state.currentIndex > 0) {
+    state.currentIndex -= 1;
+    renderCurrentQuestion();
+  }
+});
+
+el.nextQuestionBtn.addEventListener("click", () => {
+  if (state.currentIndex + 1 < state.session.questions.length) {
+    state.currentIndex += 1;
+    renderCurrentQuestion();
+    el.runnerHeading.focus();
+  } else {
+    finalizeSession();
+  }
+});
+
+el.finishTestBtn.addEventListener("click", async () => {
+  const unansweredIdx = state.session.questions.findIndex(
+    (q) => !Array.isArray(state.answers[q.id]) || state.answers[q.id].length === 0
+  );
+  if (unansweredIdx !== -1) {
+    const unansweredCount = state.session.questions.filter(
+      (q) => !Array.isArray(state.answers[q.id]) || state.answers[q.id].length === 0
+    ).length;
+    const ok = await showConfirmDialog({
+      title: "未回答の問題があります",
+      message: `未回答の問題が ${unansweredCount} 問あります。このまま採点しますか？（キャンセルすると最初の未回答問題へ移動します）`,
+      okLabel: "このまま採点する",
+      cancelLabel: "未回答へ戻る",
+    });
+    if (!ok) {
+      state.currentIndex = unansweredIdx;
+      renderCurrentQuestion();
+      return;
+    }
+  }
+  finalizeSession();
+});
+
+el.retryWrongBtn.addEventListener("click", () => {
+  if (!state.lastResult || state.lastResult.wrongQuestions.length === 0) return;
+  const retrySession = buildRetrySession(state.lastResult.wrongQuestions);
+  startSession(retrySession, { mode: state.session ? state.session.mode : state.config.mode });
+});
+
+el.printResultBtn.addEventListener("click", () => {
+  window.print();
+});
+
+el.backToSetupBtn.addEventListener("click", () => {
+  renderHistoryPanel();
+  renderGenreCheckboxes();
+  updatePoolStatus();
+  switchView("setup");
+});
+
+el.filterReviewAll.addEventListener("click", () => {
+  state.reviewFilter = "all";
+  renderReviewList();
+});
+
+el.filterReviewWrong.addEventListener("click", () => {
+  state.reviewFilter = "wrong";
+  renderReviewList();
+});
+
+el.retryLoadBtn.addEventListener("click", () => {
+  loadBank();
+});
+
+// Boot (on normal file:// without CORS bypass, browser blocks module/fetch and file-guard.js shows guidance)
+loadBank();

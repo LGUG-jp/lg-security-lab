@@ -1,0 +1,210 @@
+/**
+ * LG-Security-Lab 理解度テスト コアエンジン（純粋関数・ES Modules）
+ */
+
+export function shuffleArray(items, rng = Math.random) {
+  const arr = Array.from(items);
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export function filterQuestions(questions, { audience = "all", genres = [], difficulty = "all" } = {}) {
+  const genreSet = new Set(genres);
+  if (genreSet.size === 0) return [];
+  return questions.filter((q) => {
+    if (!q || q.status !== "approved") return false;
+    if (!genreSet.has(q.genre)) return false;
+    if (audience !== "all" && !(Array.isArray(q.audiences) && q.audiences.includes(audience))) {
+      return false;
+    }
+    if (difficulty !== "all" && q.difficulty !== difficulty) {
+      return false;
+    }
+    return true;
+  });
+}
+
+export function getQuestionPriorityBucket(question, history) {
+  const entry = history && history.questions ? history.questions[question.id] : null;
+  if (!entry || entry.version !== question.version) {
+    return 0; // 未出題または問題改訂後の未出題
+  }
+  if (entry.lastCorrect === false) {
+    return 1; // 前回誤答
+  }
+  return 2; // 前回正答
+}
+
+export function prepareDisplayQuestion(question, rng = Math.random) {
+  const baseOptions = Array.isArray(question.options) ? question.options : [];
+  const displayOptions =
+    question.shuffle_options === false ? baseOptions.map((o) => ({ ...o })) : shuffleArray(baseOptions, rng).map((o) => ({ ...o }));
+  return {
+    ...question,
+    displayOptions,
+  };
+}
+
+export function buildSessionQuestions(
+  pool,
+  { count = 10, priorityMode = "weak_first", history = null, rng = Math.random } = {}
+) {
+  const uniqueMap = new Map();
+  for (const q of pool) {
+    if (q && q.status === "approved" && !uniqueMap.has(q.id)) {
+      uniqueMap.set(q.id, q);
+    }
+  }
+  const uniquePool = Array.from(uniqueMap.values());
+  const requestedCount = Math.max(1, Number(count) || 1);
+  if (uniquePool.length === 0) {
+    return {
+      questions: [],
+      requestedCount,
+      actualCount: 0,
+      poolCount: 0,
+      shortfall: true,
+    };
+  }
+
+  const actualCount = Math.min(requestedCount, uniquePool.length);
+
+  // 仕様: 複数ジャンル選択時はジャンル均等出題を優先し、各ジャンル内で「未出題（改訂後含む）→前回誤答→前回正答」の順に優先抽出する
+  const groups = new Map();
+  for (const q of uniquePool) {
+    if (!groups.has(q.genre)) groups.set(q.genre, []);
+    groups.get(q.genre).push(q);
+  }
+
+  const orderedByGenre = new Map();
+  for (const [genreId, list] of groups.entries()) {
+    if (priorityMode === "weak_first" && history) {
+      const b0 = [];
+      const b1 = [];
+      const b2 = [];
+      for (const q of list) {
+        const bucket = getQuestionPriorityBucket(q, history);
+        if (bucket === 0) b0.push(q);
+        else if (bucket === 1) b1.push(q);
+        else b2.push(q);
+      }
+      orderedByGenre.set(genreId, [
+        ...shuffleArray(b0, rng),
+        ...shuffleArray(b1, rng),
+        ...shuffleArray(b2, rng),
+      ]);
+    } else {
+      orderedByGenre.set(genreId, shuffleArray(list, rng));
+    }
+  }
+
+  // 複数ジャンルから偏りなくラウンドロビン抽出（各ラウンドでジャンル順をシャッフル）
+  const selected = [];
+  const genreKeys = Array.from(orderedByGenre.keys());
+  const cursors = new Map(genreKeys.map((g) => [g, 0]));
+
+  while (selected.length < actualCount) {
+    const activeGenres = genreKeys.filter((g) => cursors.get(g) < orderedByGenre.get(g).length);
+    if (activeGenres.length === 0) break;
+    const roundOrder = shuffleArray(activeGenres, rng);
+    for (const g of roundOrder) {
+      if (selected.length >= actualCount) break;
+      const idx = cursors.get(g);
+      selected.push(orderedByGenre.get(g)[idx]);
+      cursors.set(g, idx + 1);
+    }
+  }
+
+  const finalQuestions = shuffleArray(selected, rng).map((q) => prepareDisplayQuestion(q, rng));
+
+  return {
+    questions: finalQuestions,
+    requestedCount,
+    actualCount: finalQuestions.length,
+    poolCount: uniquePool.length,
+    shortfall: finalQuestions.length < requestedCount,
+  };
+}
+
+export function gradeQuestion(question, selectedOptionIds) {
+  const selectedSet = new Set(Array.isArray(selectedOptionIds) ? selectedOptionIds.filter(Boolean) : []);
+  const correctSet = new Set(Array.isArray(question.correct_option_ids) ? question.correct_option_ids : []);
+  const unanswered = selectedSet.size === 0;
+  const isCorrect =
+    !unanswered &&
+    selectedSet.size === correctSet.size &&
+    Array.from(correctSet).every((id) => selectedSet.has(id));
+
+  return {
+    questionId: question.id,
+    version: question.version,
+    genre: question.genre,
+    isCorrect,
+    unanswered,
+    selectedIds: Array.from(selectedSet),
+    correctIds: Array.from(correctSet),
+  };
+}
+
+export function gradeSession(sessionQuestions, answersById) {
+  const items = [];
+  const byGenre = {};
+  const wrongQuestions = [];
+  let correctCount = 0;
+  let unansweredCount = 0;
+
+  for (const q of sessionQuestions) {
+    const selected = answersById && answersById[q.id] ? answersById[q.id] : [];
+    const result = gradeQuestion(q, selected);
+    items.push({ question: q, ...result });
+
+    if (!byGenre[q.genre]) {
+      byGenre[q.genre] = { total: 0, correct: 0, accuracy: 0 };
+    }
+    byGenre[q.genre].total += 1;
+
+    if (result.isCorrect) {
+      correctCount += 1;
+      byGenre[q.genre].correct += 1;
+    } else {
+      wrongQuestions.push(q);
+      if (result.unanswered) {
+        unansweredCount += 1;
+      }
+    }
+  }
+
+  for (const stats of Object.values(byGenre)) {
+    stats.accuracy = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+  }
+
+  const total = sessionQuestions.length;
+  const incorrectCount = total - correctCount;
+  const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+  return {
+    total,
+    correctCount,
+    incorrectCount,
+    unansweredCount,
+    accuracy,
+    byGenre,
+    wrongQuestions,
+    items,
+  };
+}
+
+export function buildRetrySession(wrongQuestions, { rng = Math.random } = {}) {
+  const prepared = shuffleArray(wrongQuestions, rng).map((q) => prepareDisplayQuestion(q, rng));
+  return {
+    questions: prepared,
+    requestedCount: prepared.length,
+    actualCount: prepared.length,
+    poolCount: prepared.length,
+    shortfall: false,
+    isRetry: true,
+  };
+}
