@@ -1595,15 +1595,6 @@ dialog.detail-dialog::backdrop {
 }
 
 @media (max-width: 760px) {
-  .main-nav,
-  .github-link {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: inline-flex;
-  }
-
   .hero {
     padding: 28px 0 26px;
   }

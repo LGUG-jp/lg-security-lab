@@ -30,6 +30,9 @@ python3 -m unittest discover -s tools/portal -p "test_*.py" -v
 # ES Modules 単体テスト（HTTP 404・不正JSON・必須項目欠落からの復旧を含む）
 node --test tools/portal/test_portal_modules.mjs
 
+# 全6ページの共通ヘッダー描画整合性チェック（Headless Chromium / PC・モバイル）
+python3 tools/portal/check_header_consistency.py
+
 # ローカルでの動作確認（HTTP配信前提・外部通信なし）
 python3 -m http.server 8000 --directory docs
 ```

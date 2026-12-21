@@ -139,5 +139,42 @@ class PortalValidationTest(unittest.TestCase):
         self.assertIn('<header class="site-header">', quiz_html)
 
 
+    def test_shared_header_css_is_self_contained(self) -> None:
+        css = (build.DEFAULT_DOCS / "assets" / "portal-header.css").read_text(encoding="utf-8")
+        for token in (
+            "--header-font-sans:",
+            "font-family: var(--header-font-sans);",
+            "font-size: 15px;",
+            "line-height: 1.65;",
+            ".site-header button,\n.site-header a",
+            ".site-header .header-inner",
+            ".site-header .main-nav,\n  .site-header .github-link",
+            ".site-header .menu-toggle",
+        ):
+            self.assertIn(token, css, f"missing self-contained header rule: {token}")
+
+    def test_all_shared_header_pages_have_identical_nav_labels_and_base_font(self) -> None:
+        pages = (
+            build.DEFAULT_DOCS / "index.html",
+            build.DEFAULT_DOCS / "quiz" / "index.html",
+            build.DEFAULT_DOCS / "topics" / "ai-vulnerability" / "index.html",
+            build.DEFAULT_DOCS / "topics" / "architecture" / "index.html",
+            build.DEFAULT_DOCS / "topics" / "global-threats" / "index.html",
+            build.DEFAULT_DOCS / "topics" / "governance" / "index.html",
+        )
+        expected_labels = ["学ぶ", "調べる", "実務に使う", "研究・動向", "資料を探す"]
+        for page in pages:
+            html = page.read_text(encoding="utf-8")
+            m = re.search(r'<nav class="main-nav"[^>]*>(.*?)</nav>', html, re.S)
+            self.assertIsNotNone(m, f"missing .main-nav in {page}")
+            labels = [
+                re.sub(r"<[^>]+>", "", raw).strip()
+                for raw in re.findall(r'<(?:a|button)[^>]*class="nav-btn"[^>]*>(.*?)</(?:a|button)>', m.group(1), re.S)
+            ]
+            self.assertEqual(labels, expected_labels, f"nav labels mismatch in {page}")
+
+        quiz_css = (build.DEFAULT_DOCS / "quiz" / "quiz.css").read_text(encoding="utf-8")
+        self.assertIn('"BIZ UDPGothic"', quiz_css)
+
 if __name__ == "__main__":
     unittest.main()
