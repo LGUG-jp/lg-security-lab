@@ -45,6 +45,21 @@ export function validateCatalogPayload(raw) {
   return raw;
 }
 
+function formatFiscalYearLabel(year, fiscalYear) {
+  const num = Number(year);
+  if (Number.isInteger(num) && num >= 2019) {
+    return `令和${num - 2018}年度（${year}）`;
+  }
+  if (fiscalYear && /^R(\d+)$/i.test(fiscalYear.trim())) {
+    const rNum = Number(fiscalYear.trim().slice(1));
+    return year ? `令和${rNum}年度（${year}）` : `令和${rNum}年度`;
+  }
+  if (fiscalYear && year && !fiscalYear.includes(year)) {
+    return `${fiscalYear}（${year}）`;
+  }
+  return String(fiscalYear || year || "");
+}
+
 /**
  * Normalizes validated catalog.json into view-ready structures.
  */
@@ -56,41 +71,51 @@ export function normalizeCatalog(raw) {
   const themeLabelMap = Object.fromEntries((tax.themes || []).map((t) => [t.id, t.label]));
   const audienceLabelMap = Object.fromEntries((tax.audiences || []).map((a) => [a.id, a.label]));
 
+  const yearLabelMap = {};
   const items = raw.items
     .filter((item) => item.published)
-    .map((item) => ({
-      id: item.id,
-      purpose: item.purpose,
-      type: item.type,
-      typeLabel: typeLabelMap[item.type] || item.type,
-      title: item.title,
-      shortNote: item.short_note || themeLabelMap[item.theme] || "",
-      description: item.summary || "",
-      version: item.version || "",
-      updatedAt: item.updated_at || "",
-      referenceDate: item.meta && item.meta.notes
-        ? `${item.reference_date || item.updated_at || ""}（${item.meta.notes}）`
-        : (item.reference_date || item.updated_at || ""),
-      year: item.year || String(item.updated_at || "").slice(0, 4),
-      themes: [themeLabelMap[item.theme] || item.theme],
-      audiences: (item.audiences || []).map((id) => audienceLabelMap[id] || id),
-      formats: mapFormats(item.formats),
-      formatLabel: item.format_label || "",
-      shortcuts: item.shortcuts || "",
-      keywords: item.keywords || [],
-      featured: Boolean(item.featured),
-      cover: item.cover || null,
-      primaryAction: {
-        label: item.primary_action.label || "開く",
-        url: item.primary_action.href,
-      },
-      secondaryActions: (item.secondary_actions || []).map((a) => ({
-        label: a.label,
-        sub: a.sub || "",
-        url: a.href,
-        download: a.download || "",
-      })),
-    }));
+    .map((item) => {
+      const year = item.year || String(item.updated_at || "").slice(0, 4);
+      const fiscalYear = item.fiscal_year || "";
+      if (year && !yearLabelMap[year]) {
+        yearLabelMap[year] = formatFiscalYearLabel(year, fiscalYear);
+      }
+      return {
+        id: item.id,
+        purpose: item.purpose,
+        type: item.type,
+        typeLabel: typeLabelMap[item.type] || item.type,
+        title: item.title,
+        shortNote: item.short_note || themeLabelMap[item.theme] || "",
+        description: item.summary || "",
+        version: item.version || "",
+        updatedAt: item.updated_at || "",
+        referenceDate: item.meta && item.meta.notes
+          ? `${item.reference_date || item.updated_at || ""}（${item.meta.notes}）`
+          : (item.reference_date || item.updated_at || ""),
+        year,
+        fiscalYear,
+        themeId: item.theme,
+        themes: [themeLabelMap[item.theme] || item.theme],
+        audiences: (item.audiences || []).map((id) => audienceLabelMap[id] || id),
+        formats: mapFormats(item.formats),
+        formatLabel: item.format_label || "",
+        shortcuts: item.shortcuts || "",
+        keywords: item.keywords || [],
+        featured: Boolean(item.featured),
+        cover: item.cover || null,
+        primaryAction: {
+          label: item.primary_action.label || "開く",
+          url: item.primary_action.href,
+        },
+        secondaryActions: (item.secondary_actions || []).map((a) => ({
+          label: a.label,
+          sub: a.sub || "",
+          url: a.href,
+          download: a.download || "",
+        })),
+      };
+    });
 
   const updates = (raw.changelog || []).map((u) => ({
     date: u.date,
@@ -103,7 +128,8 @@ export function normalizeCatalog(raw) {
   return {
     items,
     updates,
-    maps: { typeLabelMap, purposeLabelMap, themeLabelMap, audienceLabelMap },
+    taxonomies: tax,
+    maps: { typeLabelMap, purposeLabelMap, themeLabelMap, audienceLabelMap, yearLabelMap },
   };
 }
 

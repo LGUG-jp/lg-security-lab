@@ -11,50 +11,7 @@
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <div class="brand-group">
-        <button type="button" class="brand-btn" id="brand-home-btn" aria-label="LG-Security-Lab トップページへ戻る">
-          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#38d9f5" d="M20 2L35 8V19C35 29 28 35 20 38C12 35 5 29 5 19V8L20 2Z"/><path fill="none" stroke="#0b1f3a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M13 20L18 25L28 14"/></svg></span><span>LG-Security-Lab</span>
-        </button>
-      </div>
-
-      <nav class="main-nav" aria-label="メインナビゲーション">
-        <button type="button" class="nav-btn" data-nav="learn">学ぶ</button>
-        <button type="button" class="nav-btn" data-nav="reference">調べる</button>
-        <button type="button" class="nav-btn" data-nav="practice">実務に使う</button>
-        <button type="button" class="nav-btn" data-nav="research">研究・動向</button>
-        <button type="button" class="nav-btn" data-nav="catalog">資料を探す</button>
-      </nav>
-
-      <div class="header-right">
-        <a class="github-link" href="https://github.com/LGUG-jp/lg-security-lab" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-          </svg>
-          GitHub
-        </a>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="メニューを開く">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"/>
-            <line x1="4" y1="12" x2="20" y2="12"/>
-            <line x1="4" y1="17" x2="20" y2="17"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-drawer" id="mobile-drawer">
-      <div class="mobile-nav-list">
-        <button type="button" class="nav-btn" data-nav="home">トップページ</button>
-        <button type="button" class="nav-btn" data-nav="learn">学ぶ（研修・理解度テスト）</button>
-        <button type="button" class="nav-btn" data-nav="reference">調べる（実務ガイド）</button>
-        <button type="button" class="nav-btn" data-nav="practice">実務に使う（Webツール）</button>
-        <button type="button" class="nav-btn" data-nav="research">研究・動向</button>
-        <button type="button" class="nav-btn" data-nav="catalog">資料を探す（全件カタログ）</button>
-      </div>
-    </div>
-  </header>
+  <header class="site-header" data-header-mode="home" data-root="./"></header>
 
   <main id="main" tabindex="-1">
     <noscript>
@@ -125,7 +82,7 @@
             <a class="hero-spotlight" href="topics/ai-vulnerability/index.html">
               <span class="hero-spotlight-text">
                 <span class="hero-spotlight-badge">特設ページ</span>
-                <strong>AI脆弱性診断 実践ハブ（全9点）</strong> — ガイド5本・Webツール3本・研修1本を、導入〜契約の5ステップと立場別ルートで案内
+                <strong id="hero-ai-hub-title">AI脆弱性診断 実践ハブ</strong> — <span id="hero-ai-hub-breakdown">ガイド・Webツール・研修</span>を、導入〜契約の5ステップと立場別ルートで案内
               </span>
               <span class="hero-spotlight-cta">特設ページを開く →</span>
             </a>
@@ -236,7 +193,7 @@
                   <h3>AI脆弱性診断（特設ハブ）</h3>
                   <span class="pill-sub tabular">—件</span>
                 </div>
-                <p>ガイド5本・Webツール3本・研修1本を、導入〜契約の5ステップと立場別ルートで順番に案内します。</p>
+                <p><span id="theme-ai-hub-breakdown">ガイド・Webツール・研修</span>を、導入〜契約の5ステップと立場別ルートで順番に案内します。</p>
                 <span class="theme-card-link">5ステップで進める →</span>
               </a>
               <a class="theme-card is-featured-hub" href="quiz/index.html" data-theme-label="eラーニング・理解度テスト">

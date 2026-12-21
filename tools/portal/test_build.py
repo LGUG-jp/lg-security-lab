@@ -89,27 +89,40 @@ class PortalValidationTest(unittest.TestCase):
             with self.assertRaises(build.ValidationError):
                 build.validate_portal_files(docs_dir)
 
-    def test_rejects_malformed_shared_header_markers(self) -> None:
+    def test_rejects_duplicated_manual_header_nav_markup(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             docs_dir = Path(tmp) / "docs"
             for rel in build.REQUIRED_PORTAL_ASSETS:
                 target = docs_dir / rel
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text("// ok\n", encoding="utf-8")
+                target.write_text(
+                    (build.DEFAULT_DOCS / rel).read_text(encoding="utf-8"),
+                    encoding="utf-8",
+                )
             (docs_dir / "index.html").write_text(
                 (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8"),
                 encoding="utf-8",
             )
             gov = docs_dir / "topics" / "governance" / "index.html"
             gov.parent.mkdir(parents=True, exist_ok=True)
-            gov.write_text("<html><body>no markers</body></html>", encoding="utf-8")
+            gov.write_text(
+                '<html><body data-topic-theme="governance">'
+                '<link rel="stylesheet" href="../../assets/portal-header.css">'
+                '<header class="site-header" data-root="../../"><nav class="main-nav"></nav></header>'
+                '<script src="../../assets/portal-header.js" defer></script>'
+                '<script type="module" src="../../assets/portal/topic-sync.js"></script>'
+                "</body></html>",
+                encoding="utf-8",
+            )
             with self.assertRaises(build.ValidationError):
-                build.validate_portal_files(docs_dir)
+                build.validate_portal_files(docs_dir, self.catalog)
 
     def test_ai_vulnerability_hub_has_all_steps_and_valid_local_links(self) -> None:
         hub_path = build.DEFAULT_DOCS / "topics" / "ai-vulnerability" / "index.html"
         hub_html = hub_path.read_text(encoding="utf-8")
         for expected in (
+            'data-topic-theme="ai-vulnerability"',
+            'src="../../assets/portal/topic-sync.js"',
             'id="role-routes"',
             'id="roadmap"',
             'id="step-1"',
@@ -127,17 +140,20 @@ class PortalValidationTest(unittest.TestCase):
             target = (hub_path.parent / href.split("#", 1)[0]).resolve()
             self.assertTrue(target.is_file(), f"broken link in AI hub: {href}")
 
-    def test_topic_and_quiz_pages_share_unified_header_assets(self) -> None:
-        for slug in ("ai-vulnerability", "architecture", "governance", "global-threats"):
-            html = (build.DEFAULT_DOCS / "topics" / slug / "index.html").read_text(encoding="utf-8")
-            self.assertIn('href="../../assets/portal-header.css"', html, slug)
-            self.assertIn('src="../../assets/portal-header.js"', html, slug)
-            self.assertIn('<header class="site-header">', html, slug)
-        quiz_html = (build.DEFAULT_DOCS / "quiz" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="../assets/portal-header.css"', quiz_html)
-        self.assertIn('src="../assets/portal-header.js"', quiz_html)
-        self.assertIn('<header class="site-header">', quiz_html)
-
+    def test_all_discovered_pages_use_single_source_header_and_topic_sync(self) -> None:
+        discovered = build.discover_shared_header_pages(build.DEFAULT_DOCS)
+        self.assertGreaterEqual(len(discovered), 6)
+        for page, rel_prefix in discovered:
+            html = page.read_text(encoding="utf-8")
+            asset_prefix = "" if rel_prefix == "./" else rel_prefix
+            self.assertIn(f'href="{asset_prefix}assets/portal-header.css"', html, str(page))
+            self.assertIn(f'src="{asset_prefix}assets/portal-header.js"', html, str(page))
+            self.assertIn('<header class="site-header"', html, str(page))
+            self.assertNotIn('<nav class="main-nav"', html, str(page))
+            if page.parent.parent == build.DEFAULT_DOCS / "topics":
+                slug = page.parent.name
+                self.assertIn(f'data-topic-theme="{slug}"', html, str(page))
+                self.assertIn('src="../../assets/portal/topic-sync.js"', html, str(page))
 
     def test_shared_header_css_is_self_contained(self) -> None:
         css = (build.DEFAULT_DOCS / "assets" / "portal-header.css").read_text(encoding="utf-8")
@@ -153,25 +169,21 @@ class PortalValidationTest(unittest.TestCase):
         ):
             self.assertIn(token, css, f"missing self-contained header rule: {token}")
 
-    def test_all_shared_header_pages_have_identical_nav_labels_and_base_font(self) -> None:
-        pages = (
-            build.DEFAULT_DOCS / "index.html",
-            build.DEFAULT_DOCS / "quiz" / "index.html",
-            build.DEFAULT_DOCS / "topics" / "ai-vulnerability" / "index.html",
-            build.DEFAULT_DOCS / "topics" / "architecture" / "index.html",
-            build.DEFAULT_DOCS / "topics" / "global-threats" / "index.html",
-            build.DEFAULT_DOCS / "topics" / "governance" / "index.html",
-        )
-        expected_labels = ["学ぶ", "調べる", "実務に使う", "研究・動向", "資料を探す"]
-        for page in pages:
-            html = page.read_text(encoding="utf-8")
-            m = re.search(r'<nav class="main-nav"[^>]*>(.*?)</nav>', html, re.S)
-            self.assertIsNotNone(m, f"missing .main-nav in {page}")
-            labels = [
-                re.sub(r"<[^>]+>", "", raw).strip()
-                for raw in re.findall(r'<(?:a|button)[^>]*class="nav-btn"[^>]*>(.*?)</(?:a|button)>', m.group(1), re.S)
-            ]
-            self.assertEqual(labels, expected_labels, f"nav labels mismatch in {page}")
+    def test_shared_header_js_single_source_defines_nav_labels_and_quiz_font(self) -> None:
+        header_js = (build.DEFAULT_DOCS / "assets" / "portal-header.js").read_text(encoding="utf-8")
+        for expected in (
+            'label: "学ぶ"',
+            'label: "調べる"',
+            'label: "実務に使う"',
+            'label: "研究・動向"',
+            'label: "資料を探す"',
+            'hash: "#catalog?purpose=learn"',
+            'hash: "#catalog?purpose=research"',
+            'hash: "#catalog?purpose=practice"',
+            'hash: "#catalog?purpose=trends"',
+            'hash: "#catalog"',
+        ):
+            self.assertIn(expected, header_js)
 
         quiz_css = (build.DEFAULT_DOCS / "quiz" / "quiz.css").read_text(encoding="utf-8")
         self.assertIn('"BIZ UDPGothic"', quiz_css)

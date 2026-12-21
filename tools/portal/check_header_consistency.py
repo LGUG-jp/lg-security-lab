@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import argparse
 import base64
+import functools
 import hashlib
+import http.server
 import json
 import os
 import shutil
@@ -19,6 +21,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.request
 from pathlib import Path
@@ -27,14 +30,21 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DOCS_DIR = REPO_ROOT / "docs"
 BASELINE_PAGE = "index.html"
-TARGET_PAGES = (
-    "index.html",
-    "quiz/index.html",
-    "topics/ai-vulnerability/index.html",
-    "topics/architecture/index.html",
-    "topics/global-threats/index.html",
-    "topics/governance/index.html",
-)
+
+
+def discover_target_pages(docs_dir: Path = DOCS_DIR) -> tuple[str, ...]:
+    """共通ヘッダーを採用する全ページを自動検出する。"""
+    pages: list[str] = []
+    if (docs_dir / "index.html").is_file():
+        pages.append("index.html")
+    if (docs_dir / "quiz" / "index.html").is_file():
+        pages.append("quiz/index.html")
+    topics_dir = docs_dir / "topics"
+    if topics_dir.is_dir():
+        for topic_html in sorted(topics_dir.glob("*/index.html")):
+            pages.append(topic_html.relative_to(docs_dir).as_posix())
+    return tuple(pages)
+
 
 VIEWPORTS = {
     "desktop": {"width": 1440, "height": 900},
@@ -45,11 +55,38 @@ NUMERIC_TOLERANCE_PX = 0.6
 
 
 def find_chromium() -> str | None:
-    for name in ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable"):
+    for name in ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable", "chrome", "msedge"):
         path = shutil.which(name)
         if path:
             return path
+    for candidate in (
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    ):
+        if Path(candidate).is_file():
+            return candidate
     return None
+
+
+class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format: str, *args: Any) -> None:
+        return
+
+
+class _QuietHTTPServer(http.server.ThreadingHTTPServer):
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        return
+
+
+def start_local_http_server(docs_dir: Path) -> tuple[http.server.ThreadingHTTPServer, int]:
+    handler = functools.partial(_QuietHandler, directory=str(docs_dir))
+    server = _QuietHTTPServer(("127.0.0.1", 0), handler)
+    port = int(server.server_address[1])
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, port
 
 
 def find_free_port() -> int:
@@ -221,14 +258,30 @@ INSPECT_JS = """
 """
 
 
-def measure_page(cdp: SimpleCDP, page_rel: str, width: int, height: int) -> dict[str, Any]:
+def measure_page(cdp: SimpleCDP, base_url: str, page_rel: str, width: int, height: int) -> dict[str, Any]:
     cdp.call(
         "Emulation.setDeviceMetricsOverride",
         {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 768},
     )
-    url = (DOCS_DIR / page_rel).resolve().as_uri()
+    url = f"{base_url}/{page_rel}"
     cdp.call("Page.navigate", {"url": url})
-    time.sleep(0.55)
+    deadline = time.time() + 5.0
+    while time.time() < deadline:
+        ready = cdp.call(
+            "Runtime.evaluate",
+            {
+                "expression": (
+                    "document.readyState === 'complete' "
+                    "&& Boolean(document.querySelector('.site-header .header-inner')) "
+                    "&& (!window.__LGPortal || window.__LGPortal.isInitialized())"
+                ),
+                "returnByValue": True,
+            },
+        )
+        if ready.get("result", {}).get("value") is True:
+            break
+        time.sleep(0.1)
+    time.sleep(0.15)
     res = cdp.call("Runtime.evaluate", {"expression": INSPECT_JS, "returnByValue": True})
     return res["result"]["value"]
 
@@ -268,85 +321,91 @@ def compare_dicts(
         diffs.append(f"{prefix}: {target!r} != baseline {base!r}")
 
 
-def run_audit(pages: tuple[str, ...] = TARGET_PAGES) -> list[str]:
+def run_audit(pages: tuple[str, ...] | None = None) -> tuple[list[str], tuple[str, ...]]:
+    target_pages = pages if pages is not None else discover_target_pages(DOCS_DIR)
     chromium = find_chromium()
     if not chromium:
         raise RuntimeError("Chromium binary not found in PATH")
 
+    server, http_port = start_local_http_server(DOCS_DIR)
+    base_url = f"http://127.0.0.1:{http_port}"
     port = find_free_port()
-    with tempfile.TemporaryDirectory(prefix="portal_header_audit_") as profile_dir:
-        proc = subprocess.Popen(
-            [
-                chromium,
-                "--headless=new",
-                "--no-sandbox",
-                "--disable-gpu",
-                "--disable-dev-shm-usage",
-                "--allow-file-access-from-files",
-                f"--remote-debugging-port={port}",
-                f"--user-data-dir={profile_dir}",
-                "about:blank",
-            ],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        try:
-            ws_url = None
-            deadline = time.time() + 10.0
-            while time.time() < deadline:
+    try:
+        with tempfile.TemporaryDirectory(prefix="portal_header_audit_", ignore_cleanup_errors=True) as profile_dir:
+            proc = subprocess.Popen(
+                [
+                    chromium,
+                    "--headless=new",
+                    "--no-sandbox",
+                    "--disable-gpu",
+                    "--disable-dev-shm-usage",
+                    f"--remote-debugging-port={port}",
+                    f"--user-data-dir={profile_dir}",
+                    "about:blank",
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            try:
+                ws_url = None
+                deadline = time.time() + 10.0
+                while time.time() < deadline:
+                    try:
+                        with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/list", timeout=1) as resp:
+                            targets = json.loads(resp.read().decode("utf-8"))
+                        page_targets = [t for t in targets if t.get("type") == "page" and t.get("webSocketDebuggerUrl")]
+                        if page_targets:
+                            ws_url = page_targets[0]["webSocketDebuggerUrl"]
+                            break
+                    except Exception:
+                        time.sleep(0.15)
+                if not ws_url:
+                    raise RuntimeError("Failed to connect to Headless Chromium CDP")
+
+                cdp = SimpleCDP(ws_url)
                 try:
-                    with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/list", timeout=1) as resp:
-                        targets = json.loads(resp.read().decode("utf-8"))
-                    page_targets = [t for t in targets if t.get("type") == "page" and t.get("webSocketDebuggerUrl")]
-                    if page_targets:
-                        ws_url = page_targets[0]["webSocketDebuggerUrl"]
-                        break
-                except Exception:
-                    time.sleep(0.15)
-            if not ws_url:
-                raise RuntimeError("Failed to connect to Headless Chromium CDP")
+                    cdp.call("Page.enable")
+                    cdp.call("Runtime.enable")
+                    failures: list[str] = []
 
-            cdp = SimpleCDP(ws_url)
-            try:
-                cdp.call("Page.enable")
-                cdp.call("Runtime.enable")
-                failures: list[str] = []
+                    for vp_name, vp in VIEWPORTS.items():
+                        measurements: dict[str, dict[str, Any]] = {}
+                        for page_rel in target_pages:
+                            measurements[page_rel] = measure_page(cdp, base_url, page_rel, vp["width"], vp["height"])
 
-                for vp_name, vp in VIEWPORTS.items():
-                    measurements: dict[str, dict[str, Any]] = {}
-                    for page_rel in pages:
-                        measurements[page_rel] = measure_page(cdp, page_rel, vp["width"], vp["height"])
+                        base = measurements[BASELINE_PAGE]
+                        if base["overflowX"]:
+                            failures.append(f"[{vp_name}] {BASELINE_PAGE}: horizontal overflow detected")
 
-                    base = measurements[BASELINE_PAGE]
-                    if base["overflowX"]:
-                        failures.append(f"[{vp_name}] {BASELINE_PAGE}: horizontal overflow detected")
-
-                    for page_rel in pages:
-                        if page_rel == BASELINE_PAGE:
-                            continue
-                        cur = measurements[page_rel]
-                        if cur["overflowX"]:
-                            failures.append(f"[{vp_name}] {page_rel}: horizontal overflow detected")
-                        page_diffs: list[str] = []
-                        compare_dicts("header", base, cur, page_diffs, ignore_keys={"overflowX"})
-                        for d in page_diffs:
-                            failures.append(f"[{vp_name}] {page_rel} -> {d}")
-                return failures
+                        for page_rel in target_pages:
+                            if page_rel == BASELINE_PAGE:
+                                continue
+                            cur = measurements[page_rel]
+                            if cur["overflowX"]:
+                                failures.append(f"[{vp_name}] {page_rel}: horizontal overflow detected")
+                            page_diffs: list[str] = []
+                            compare_dicts("header", base, cur, page_diffs, ignore_keys={"overflowX"})
+                            for d in page_diffs:
+                                failures.append(f"[{vp_name}] {page_rel} -> {d}")
+                    return failures, target_pages
+                finally:
+                    cdp.close()
             finally:
-                cdp.close()
-        finally:
-            proc.terminate()
-            try:
-                proc.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                proc.kill()
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="全ページ共通ヘッダーの描画整合性チェック")
     parser.parse_args()
     try:
-        failures = run_audit()
+        failures, checked_pages = run_audit()
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
@@ -358,8 +417,8 @@ def main() -> int:
         return 1
 
     print(
-        f"HEADER_CONSISTENCY_PASS: {len(TARGET_PAGES)} pages x {len(VIEWPORTS)} viewports "
-        f"(desktop 1440x900, mobile 390x844) matched docs/{BASELINE_PAGE} with 0 discrepancies."
+        f"HEADER_CONSISTENCY_PASS: {len(checked_pages)} pages x {len(VIEWPORTS)} viewports "
+        f"(desktop 1440x900, mobile 390x844) matched docs/{BASELINE_PAGE} over HTTP with 0 discrepancies."
     )
     return 0
 

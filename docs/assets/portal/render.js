@@ -31,6 +31,42 @@ export function updateNavHighlight(state) {
   });
 }
 
+export function populateFilterOptions(el, items, taxonomies, yearLabelMap) {
+  function replaceOptions(selectEl, entries) {
+    if (!selectEl) return;
+    const prev = selectEl.value;
+    selectEl.innerHTML = [
+      '<option value="all">すべて</option>',
+      ...entries.map((entry) => `<option value="${escapeHtml(entry.value)}">${escapeHtml(entry.label)}</option>`),
+    ].join("");
+    if ([...selectEl.options].some((o) => o.value === prev)) {
+      selectEl.value = prev;
+    }
+  }
+
+  const usedTypes = new Set(items.map((i) => i.type));
+  const typeEntries = (taxonomies.types || [])
+    .filter((t) => usedTypes.has(t.id))
+    .map((t) => ({ value: t.id, label: t.label }));
+  replaceOptions(el.filterType, typeEntries);
+
+  const usedAudiences = new Set(items.flatMap((i) => i.audiences));
+  const audienceEntries = (taxonomies.audiences || [])
+    .filter((a) => usedAudiences.has(a.label))
+    .map((a) => ({ value: a.label, label: a.label }));
+  replaceOptions(el.filterAudience, audienceEntries);
+
+  const usedThemes = new Set(items.flatMap((i) => i.themes));
+  const themeEntries = (taxonomies.themes || [])
+    .filter((t) => usedThemes.has(t.label))
+    .map((t) => ({ value: t.label, label: t.label }));
+  replaceOptions(el.filterTheme, themeEntries);
+
+  const years = [...new Set(items.map((i) => i.year).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+  const yearEntries = years.map((y) => ({ value: y, label: (yearLabelMap && yearLabelMap[y]) || y }));
+  replaceOptions(el.filterYear, yearEntries);
+}
+
 export function renderDynamicCounts(items, updates) {
   for (const btn of document.querySelectorAll("[data-jump-type]")) {
     const cnt = btn.querySelector(".purpose-count");
@@ -49,6 +85,24 @@ export function renderDynamicCounts(items, updates) {
     const badge = card.querySelector(".pill-sub");
     if (badge && label) badge.textContent = `${items.filter((x) => x.themes.includes(label)).length}件`;
   }
+
+  const aiItems = items.filter((x) => x.themeId === "ai-vulnerability" || x.themes.includes("AI脆弱性診断"));
+  const aiGuideCnt = aiItems.filter((x) => x.type === "guide").length;
+  const aiToolCnt = aiItems.filter((x) => x.type === "tool").length;
+  const aiTrainCnt = aiItems.filter((x) => x.type === "training").length;
+  const breakdownParts = [];
+  if (aiGuideCnt) breakdownParts.push(`ガイド${aiGuideCnt}本`);
+  if (aiToolCnt) breakdownParts.push(`Webツール${aiToolCnt}本`);
+  if (aiTrainCnt) breakdownParts.push(`研修${aiTrainCnt}本`);
+  const breakdownText = breakdownParts.join("・");
+
+  const aiHubTitleEl = document.getElementById("hero-ai-hub-title");
+  if (aiHubTitleEl) aiHubTitleEl.textContent = `AI脆弱性診断 実践ハブ（全${aiItems.length}点）`;
+  const aiHubBreakdownEl = document.getElementById("hero-ai-hub-breakdown");
+  if (aiHubBreakdownEl && breakdownText) aiHubBreakdownEl.textContent = breakdownText;
+  const themeAiBreakdownEl = document.getElementById("theme-ai-hub-breakdown");
+  if (themeAiBreakdownEl && breakdownText) themeAiBreakdownEl.textContent = breakdownText;
+
   const goAllBtn = document.getElementById("go-all-from-purpose");
   if (goAllBtn) goAllBtn.textContent = `すべての資料を見る（${items.length}件） →`;
 
@@ -119,15 +173,24 @@ export function renderUpdates(el, updates, showAllUpdates) {
   el.toggleUpdatesBtn.textContent = showAllUpdates ? "コンパクト表示に戻す" : `全件を展開（${updates.length}件）`;
 }
 
-export function renderActiveChips(el, state, purposeLabelMap) {
+export function renderActiveChips(el, state, maps) {
+  const purposeLabelMap = (maps && maps.purposeLabelMap) || {};
+  const typeLabelMap = (maps && maps.typeLabelMap) || {
+    training: "研修",
+    guide: "ガイド",
+    research: "研究",
+    tool: "Webツール",
+    quiz: "理解度テスト",
+  };
+  const yearLabelMap = (maps && maps.yearLabelMap) || {};
+
   const chips = [];
   if (state.query.trim()) chips.push({ key: "query", label: `キーワード: ${state.query.trim()}` });
   if (state.purpose !== "all") {
     chips.push({ key: "purpose", label: `目的: ${purposeLabelMap[state.purpose] || state.purpose}` });
   }
   if (state.type !== "all") {
-    const map = { training: "研修", guide: "ガイド", research: "研究", tool: "Webツール", quiz: "理解度テスト" };
-    chips.push({ key: "type", label: `種別: ${map[state.type] || state.type}` });
+    chips.push({ key: "type", label: `種別: ${typeLabelMap[state.type] || state.type}` });
   }
   if (state.audience !== "all") chips.push({ key: "audience", label: `対象者: ${state.audience}` });
   if (state.theme !== "all") chips.push({ key: "theme", label: `テーマ: ${state.theme}` });
@@ -135,7 +198,9 @@ export function renderActiveChips(el, state, purposeLabelMap) {
     const fmap = { html: "ブラウザ閲覧可", editable: "編集可能版あり", markdown: "Markdown原本あり" };
     chips.push({ key: "format", label: `形式: ${fmap[state.format]}` });
   }
-  if (state.year !== "all") chips.push({ key: "year", label: `年度: 令和8年度（${state.year}）` });
+  if (state.year !== "all") {
+    chips.push({ key: "year", label: `年度: ${yearLabelMap[state.year] || state.year}` });
+  }
 
   if (!chips.length) {
     el.activeChips.innerHTML = "";
@@ -149,7 +214,7 @@ export function renderActiveChips(el, state, purposeLabelMap) {
   `).join("");
 }
 
-export function renderCatalog(el, items, state, purposeLabelMap, onClearFilters) {
+export function renderCatalog(el, items, state, maps, onClearFilters) {
   el.catalogSearchInput.value = state.query;
   if (el.filterType) el.filterType.value = state.type;
   el.filterAudience.value = state.audience;
@@ -172,7 +237,7 @@ export function renderCatalog(el, items, state, purposeLabelMap, onClearFilters)
 
   const filtered = filterAndSortItems(items, state);
   el.resultCount.textContent = `${filtered.length}件のコンテンツ（全${items.length}件中）`;
-  renderActiveChips(el, state, purposeLabelMap);
+  renderActiveChips(el, state, maps);
 
   if (!filtered.length) {
     el.catalogResults.innerHTML = `

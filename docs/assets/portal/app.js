@@ -7,6 +7,7 @@
 import { DEFAULT_CATALOG_URL, fetchCatalog } from "./catalog.js";
 import { createHeroArt } from "./hero-art.js";
 import {
+  populateFilterOptions,
   renderCatalog,
   renderDetailModal,
   renderDynamicCounts,
@@ -19,7 +20,7 @@ import { applyHashToState, buildHash, createInitialState } from "./state.js";
 const state = createInitialState();
 let catalogItems = [];
 let updates = [];
-let purposeLabelMap = {};
+let catalogMaps = {};
 let eventsBound = false;
 let initialized = false;
 let toastTimer = null;
@@ -139,7 +140,7 @@ function render(push = false, restore = false) {
   el.viewCatalog.hidden = state.page !== "catalog";
   updateNavHighlight(state);
   if (state.page === "catalog") {
-    renderCatalog(el, catalogItems, state, purposeLabelMap, clearFilters);
+    renderCatalog(el, catalogItems, state, catalogMaps, clearFilters);
   }
   heroArt.sync();
   if (!restore) syncUrlHash(push);
@@ -293,7 +294,7 @@ function bindEventsOnce() {
 
   el.catalogSearchInput.addEventListener("input", (e) => {
     state.query = e.target.value;
-    renderCatalog(el, catalogItems, state, purposeLabelMap, clearFilters);
+    renderCatalog(el, catalogItems, state, catalogMaps, clearFilters);
     syncUrlHash();
   });
 
@@ -417,12 +418,13 @@ export async function loadAndBoot(fetchImpl = window.fetch.bind(window)) {
     const loaded = await fetchCatalog(DEFAULT_CATALOG_URL, fetchImpl);
     catalogItems = loaded.items;
     updates = loaded.updates;
-    purposeLabelMap = loaded.maps.purposeLabelMap;
+    catalogMaps = loaded.maps;
     initialized = true;
 
     if (el.fileNotice) el.fileNotice.hidden = true;
     if (el.loadError) el.loadError.hidden = true;
 
+    populateFilterOptions(el, catalogItems, loaded.taxonomies, catalogMaps.yearLabelMap);
     renderDynamicCounts(catalogItems, updates);
     renderHomeFeatured(el, catalogItems);
     renderUpdates(el, updates, state.showAllUpdates);

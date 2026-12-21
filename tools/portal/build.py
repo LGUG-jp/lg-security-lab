@@ -273,22 +273,6 @@ def validate_catalog(catalog: dict[str, Any], docs_dir: Path) -> dict[str, int]:
     }
 
 
-def render_inline_json(catalog: dict[str, Any]) -> str:
-    """<script type="application/json"> に安全に埋め込める有効なRFC 8259 JSON文字列を返す。"""
-    raw = json.dumps(catalog, ensure_ascii=False, separators=(",", ":"))
-    return (
-        raw.replace("<", "\\u003c")
-        .replace(">", "\\u003e")
-        .replace("&", "\\u0026")
-        .replace("\u2028", "\\u2028")
-        .replace("\u2029", "\\u2029")
-    )
-
-
-
-SHARED_HEADER_START = "<!-- SHARED_HEADER_START -->"
-SHARED_HEADER_END = "<!-- SHARED_HEADER_END -->"
-
 REQUIRED_PORTAL_ASSETS = (
     "assets/portal-header.css",
     "assets/portal-header.js",
@@ -299,15 +283,50 @@ REQUIRED_PORTAL_ASSETS = (
     "assets/portal/hero-art.js",
     "assets/portal/render.js",
     "assets/portal/state.js",
+    "assets/portal/topic-sync.js",
 )
 
 
-def validate_portal_files(docs_dir: Path) -> None:
+def discover_shared_header_pages(docs_dir: Path) -> list[tuple[Path, str]]:
+    """共通ヘッダーを採用する全ページ（相対ルート接頭辞付き）を自動検出する。"""
+    pages: list[tuple[Path, str]] = []
+    index_html = docs_dir / "index.html"
+    if index_html.is_file():
+        pages.append((index_html, "./"))
+    quiz_index = docs_dir / "quiz" / "index.html"
+    if quiz_index.is_file():
+        pages.append((quiz_index, "../"))
+    topics_dir = docs_dir / "topics"
+    if topics_dir.is_dir():
+        for topic_html in sorted(topics_dir.glob("*/index.html")):
+            pages.append((topic_html, "../../"))
+    return pages
+
+
+def validate_portal_files(docs_dir: Path, catalog: dict[str, Any] | None = None) -> None:
     """ビルド不要構成における docs/ 配下のHTML・JS・CSS整合性を検証する。"""
     for rel in REQUIRED_PORTAL_ASSETS:
         target = docs_dir / rel
         if not target.is_file():
             raise ValidationError(f"必須ポータルアセットが存在しません: {rel}")
+
+    header_js = (docs_dir / "assets" / "portal-header.js").read_text(encoding="utf-8")
+    for required_header_token in (
+        "#catalog?purpose=learn",
+        "#catalog?purpose=research",
+        "#catalog?purpose=practice",
+        "#catalog?purpose=trends",
+        "#catalog",
+        '"学ぶ"',
+        '"調べる"',
+        '"実務に使う"',
+        '"研究・動向"',
+        '"資料を探す"',
+    ):
+        if required_header_token not in header_js:
+            raise ValidationError(
+                f"docs/assets/portal-header.js に必須ナビ定義がありません: {required_header_token}"
+            )
 
     index_path = docs_dir / "index.html"
     if not index_path.is_file():
@@ -345,37 +364,37 @@ def validate_portal_files(docs_dir: Path) -> None:
         'id="count-purpose-practice"',
         'id="count-purpose-trends"',
         'id="filter-type"',
+        'id="hero-ai-hub-title"',
+        'id="hero-ai-hub-breakdown"',
     ):
         if required_fragment not in index_html:
             raise ValidationError(f"docs/index.html に必須要素がありません: {required_fragment}")
 
-    header_targets: list[tuple[Path, str]] = []
-    topics_dir = docs_dir / "topics"
-    if topics_dir.is_dir():
-        for topic_html in sorted(topics_dir.glob("*/index.html")):
-            header_targets.append((topic_html, "../../"))
-    quiz_index = docs_dir / "quiz" / "index.html"
-    if quiz_index.is_file():
-        header_targets.append((quiz_index, "../"))
+    known_theme_ids = {
+        t["id"] for t in (catalog or {}).get("taxonomies", {}).get("themes", []) if isinstance(t, dict) and "id" in t
+    }
 
-    for target_html, rel_prefix in header_targets:
+    for target_html, rel_prefix in discover_shared_header_pages(docs_dir):
         raw = target_html.read_text(encoding="utf-8")
-        start_cnt = raw.count(SHARED_HEADER_START)
-        end_cnt = raw.count(SHARED_HEADER_END)
-        if start_cnt != 1 or end_cnt != 1 or raw.index(SHARED_HEADER_START) > raw.index(SHARED_HEADER_END):
+        asset_prefix = "" if rel_prefix == "./" else rel_prefix
+        if f'href="{asset_prefix}assets/portal-header.css"' not in raw:
+            raise ValidationError(f"共通ヘッダーCSSの読み込みがありません: {target_html}")
+        if f'src="{asset_prefix}assets/portal-header.js"' not in raw:
+            raise ValidationError(f"共通ヘッダーJSの読み込みがありません: {target_html}")
+        if '<header class="site-header"' not in raw:
+            raise ValidationError(f"共通ヘッダープレースホルダがありません: {target_html}")
+        if '<nav class="main-nav"' in raw:
             raise ValidationError(
-                f"共通ヘッダーマーカーが不正です（start={start_cnt}, end={end_cnt}）: {target_html}"
+                f"重複した手書きヘッダーHTMLが残っています（portal-header.js で一元管理してください）: {target_html}"
             )
-        idx = f"{rel_prefix}index.html"
-        for nav_href in (
-            f'href="{idx}#catalog?purpose=learn"',
-            f'href="{idx}#catalog?purpose=research"',
-            f'href="{idx}#catalog?purpose=practice"',
-            f'href="{idx}#catalog?purpose=trends"',
-            f'href="{idx}#catalog"',
-        ):
-            if nav_href not in raw:
-                raise ValidationError(f"共通ヘッダーリンクが不整合です ({target_html}): {nav_href}")
+        if target_html.parent.parent == docs_dir / "topics":
+            slug = target_html.parent.name
+            if f'data-topic-theme="{slug}"' not in raw:
+                raise ValidationError(f"テーマページに data-topic-theme=\"{slug}\" がありません: {target_html}")
+            if 'src="../../assets/portal/topic-sync.js"' not in raw:
+                raise ValidationError(f"テーマページに topic-sync.js の読み込みがありません: {target_html}")
+            if known_theme_ids and slug not in known_theme_ids:
+                raise ValidationError(f"テーマページ {slug} が catalog.json の taxonomies.themes に未定義です")
 
 
 def validate_portal(
@@ -387,7 +406,7 @@ def validate_portal(
     catalog = load_catalog(catalog_path)
     counts = validate_catalog(catalog, docs_dir)
     if not validate_only:
-        validate_portal_files(docs_dir)
+        validate_portal_files(docs_dir, catalog)
     return {"counts": counts, "synced": True}
 
 

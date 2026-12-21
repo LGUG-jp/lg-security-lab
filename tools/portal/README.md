@@ -5,14 +5,15 @@ LG-Security-Lab ポータル（`docs/index.html`）は **ビルド不要** の�
 ## ポータルのファイル構成（`docs/` 直接管理）
 
 - `docs/data/catalog.json`: 公開資料・分類体系・学習コース・ロードマップ・更新履歴の単一正本
-- `docs/index.html`: ポータルトップ＋カタログ画面（件数は `catalog.json` から動的反映）
-- `docs/assets/portal-header.css` / `portal-header.js`: 全ページ共通ヘッダー
+- `docs/index.html`: ポータルトップ＋カタログ画面（件数・フィルタ選択肢は `catalog.json` から動的反映）
+- `docs/assets/portal-header.css` / `portal-header.js`: 全ページ共通ヘッダー（JS単一正本で各ページの `<header class="site-header">` へ動的描画）
 - `docs/assets/portal-home.css`: ポータル専用スタイルシート
 - `docs/assets/portal/`: 機能分割した ES Modules
   - `app.js`: エントリポイント・イベント一元登録（再試行時の重複登録防止）・エラー復旧
   - `catalog.js`: `fetch("data/catalog.json")` 読み込み・必須項目バリデーション・正規化
   - `state.js`: フィルタ状態・URLハッシュ同期・検索/ソート
-  - `render.js`: ホーム・カタログ・動的件数・チップ・詳細モーダル描画
+  - `render.js`: ホーム・カタログ・動的件数・フィルタ選択肢・チップ・詳細モーダル描画
+  - `topic-sync.js`: 各テーマ・特設ページ（`docs/topics/*/index.html`）の件数・資料一覧を `catalog.json` と自動同期
   - `hero-art.js`: ヒーロー背景Canvas制御（省電力・`prefers-reduced-motion`対応）
   - `file-guard.js`: `file://` 直開き時のローカルHTTPサーバー起動案内
 
