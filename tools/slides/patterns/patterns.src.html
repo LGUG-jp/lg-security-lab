@@ -1,0 +1,693 @@
+<script type="application/json" id="deck-meta">
+{
+  "title": "表現パターン集（実装見本）｜LG-Security-Lab 共通スライド基盤",
+  "brand": "LG-Security-Lab",
+  "pill": "Patterns v1.0",
+  "theme": "ai-vuln",
+  "allow_theme_switch": true,
+  "show_layout_labels": true,
+  "material_version": "v1.0",
+  "reference_date": "2026年12月21日",
+  "license_content": "CC BY 4.0（LG-Security-Lab）",
+  "license_code": "MIT License"
+}
+</script>
+
+<template id="deck-sources">
+  <p>このファイルは <code>tools/slides/patterns/patterns.src.html</code> を正本として <code>tools/slides/build.py</code> で生成した、実教材制作向けの実装見本（パターン集）です。</p>
+  <p>各スライドのHTML・固有CSS（<code>#deck-style</code>）・SVGはそのまま別教材の <code>*.src.html</code> へコピーして応用できます。デザイン原則は <code>tools/slides/DESIGN.md</code> を参照してください。</p>
+</template>
+
+<style id="deck-style">
+  /* Pattern 1: Anchor Pillar + Frameless 6 Principles */
+  .pat-pillar-grid {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 32px;
+    align-items: stretch;
+  }
+  .pat-anchor-pillar {
+    background: var(--theme-dark);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .pat-anchor-kicker {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--theme-accent-soft, #72def3);
+  }
+  .pat-anchor-pillar h3 {
+    margin: 10px 0 12px;
+    font-size: 32px;
+    line-height: 1.3;
+    color: #ffffff;
+  }
+  .pat-anchor-pillar p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .pat-frameless-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 28px;
+    align-content: center;
+  }
+  .pat-frameless-item {
+    border-top: 2px solid var(--border-strong, #cbd5e1);
+    padding-top: 12px;
+  }
+  .pat-frameless-num {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--theme-accent);
+    margin-bottom: 4px;
+  }
+  .pat-frameless-item h4 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .pat-frameless-item p {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.48;
+    color: var(--ink-muted);
+  }
+
+  /* Pattern 2: Open 2-Column Split Axis (≠) */
+  .pat-axis-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+  .pat-open-col {
+    border-top: 5px solid var(--theme-accent);
+    padding: 18px 8px 8px;
+  }
+  .pat-open-col.is-right {
+    border-top-color: var(--theme-dark);
+  }
+  .pat-open-col h3 {
+    margin: 0 0 14px;
+    font-size: 28px;
+    color: var(--ink);
+  }
+  .pat-open-list {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: 12px;
+    font-size: 22px;
+    line-height: 1.5;
+  }
+  .pat-axis-divider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .pat-axis-line {
+    width: 2px;
+    flex: 1;
+    background: var(--border-strong, #cbd5e1);
+  }
+  .pat-axis-badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 999px;
+    background: var(--theme-dark);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .pat-axis-badge strong {
+    font-size: 26px;
+  }
+  .pat-axis-badge span {
+    font-size: 13px;
+  }
+
+  /* Pattern 6: Action Timeline */
+  .pat-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    position: relative;
+  }
+  .pat-tl-item {
+    border-top: 4px solid var(--theme-accent);
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pat-tl-time {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--theme-dark);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .pat-tl-item h3 {
+    margin: 4px 0 0;
+    font-size: 23px;
+    color: var(--ink);
+  }
+  .pat-tl-item p {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .pat-tl-owner {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--theme-accent);
+  }
+
+  /* Pattern 7: Synced Explanation + Diagram with Steps */
+  .pat-sync-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    gap: 28px;
+    align-items: center;
+  }
+  .pat-step-notes {
+    display: grid;
+    gap: 14px;
+  }
+  .pat-step-note {
+    border-left: 5px solid var(--theme-accent);
+    padding: 10px 16px;
+    background: var(--surface, #ffffff);
+    border-radius: 0 10px 10px 0;
+  }
+  .pat-step-note h3 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .pat-step-note p {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.48;
+    color: var(--ink-muted);
+  }
+
+  .pat-svg-box {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pat-svg-box svg {
+    width: 100%;
+    height: auto;
+    max-height: 540px;
+    display: block;
+  }
+
+  /* Responsive fallback for Study (vertical scroll) mode on narrow screens */
+  @media screen and (max-width: 960px) {
+    [data-view="study"] .pat-pillar-grid,
+    [data-view="study"] .pat-frameless-list,
+    [data-view="study"] .pat-axis-grid,
+    [data-view="study"] .pat-timeline,
+    [data-view="study"] .pat-sync-grid {
+      grid-template-columns: 1fr;
+    }
+    [data-view="study"] .pat-axis-divider {
+      flex-direction: row;
+      padding: 6px 0;
+    }
+    [data-view="study"] .pat-axis-line {
+      width: auto;
+      height: 2px;
+    }
+    [data-view="study"] .pat-anchor-pillar h3 {
+      font-size: 1.35rem;
+    }
+    [data-view="study"] .pat-anchor-pillar p,
+    [data-view="study"] .pat-frameless-item p,
+    [data-view="study"] .pat-open-list,
+    [data-view="study"] .pat-tl-item p,
+    [data-view="study"] .pat-step-note p {
+      font-size: 0.98rem;
+    }
+    [data-view="study"] .pat-frameless-item h4,
+    [data-view="study"] .pat-open-col h3,
+    [data-view="study"] .pat-tl-item h3,
+    [data-view="study"] .pat-step-note h3 {
+      font-size: 1.12rem;
+    }
+  }
+</style>
+
+<!-- SLIDE 01: COVER -->
+<section class="slide layout-hero is-active" id="p01" data-title="表紙：表現パターン集（実装見本）" data-layout="Hero"
+  data-note="共通スライド基盤 v1.2.0 の実装見本（パターン集）です。カード羅列を避け、情報の構造に合った7つの表現パターンを収録しています。上部ツールバーからテーマ切替・縦スクロール切替・印刷を試せます。">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-eyebrow">LG-SECURITY-LAB 共通スライド基盤 v1.2.0</span>
+      <h1 class="hero-title">
+        表現パターン集
+        <span class="accent-line">実装見本カタログ（7型）</span>
+      </h1>
+      <p class="hero-sub">実教材で有効性を確認した「枠なしタイポグラフィ・分離軸・マトリクス・関所ゲート・サイクル・タイムライン・段階表示連動」を、そのまま応用できるHTML＋SVG見本として収録しています。</p>
+    </div>
+    <div class="pat-svg-box">
+      <svg viewBox="0 0 460 340" width="460" height="340" role="img" aria-labelledby="pat-hero-title">
+        <title id="pat-hero-title">7つの表現パターンの構成マップ</title>
+        <rect x="12" y="12" width="436" height="316" rx="18" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.24)" stroke-width="1.8"/>
+        <text x="230" y="48" text-anchor="middle" fill="#72def3" font-size="16" font-weight="800">情報構造に合わせて選ぶ 7 パターン</text>
+        <rect x="32" y="72" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
+        <text x="125" y="103" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P02 主役柱＋枠なし原則</text>
+        <rect x="242" y="72" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
+        <text x="335" y="103" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P03 左右対比・分離軸</text>
+        <rect x="32" y="140" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
+        <text x="125" y="171" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P04 2軸マトリクス</text>
+        <rect x="242" y="140" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
+        <text x="335" y="171" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P05 判断フロー・関所</text>
+        <rect x="32" y="208" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
+        <text x="125" y="239" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P06 階層図・サイクル図</text>
+        <rect x="242" y="208" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
+        <text x="335" y="239" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P07 タイムライン</text>
+        <rect x="32" y="274" width="396" height="40" rx="10" fill="rgba(56,217,245,0.2)" stroke="#72def3" stroke-width="1.4"/>
+        <text x="230" y="300" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">P08 説明×図解連動＋段階表示（data-step）</text>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <span><strong>正本</strong>tools/slides/patterns/patterns.src.html</span>
+    <span><strong>回帰検査</strong>check_visual_regression.py 対応</span>
+    <span><strong>ライセンス</strong>本文 CC BY 4.0 ／ コード MIT</span>
+  </div>
+</section>
+
+<!-- SLIDE 02: PATTERN 1 - ANCHOR PILLAR + FRAMELESS TYPOGRAPHY -->
+<section class="slide" id="p02" data-compose="center" data-title="パターン1：主役＋補足・枠なしタイポグラフィ" data-layout="Free"
+  data-note="6項目以上の原則や要点を均等カードで並べると枠線だらけになります。左に濃色の主役柱（アンカー）を置き、右は上線と番号だけの枠なしタイポグラフィで整理すると視線が迷いません。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 01｜主役＋補足・枠なしタイポグラフィ</div>
+    <h2 class="slide-title">6項目以上の原則は「濃色アンカー柱＋枠なし番号リスト」で整理する</h2>
+    <p class="slide-lead">枠付きカードを6枚並べる代わりに、左で核心を固定し、右を上線と番号だけで構造化します。</p>
+  </header>
+  <div class="slide-body">
+    <div class="pat-pillar-grid">
+      <div class="pat-anchor-pillar">
+        <div>
+          <span class="pat-anchor-kicker">CORE PRINCIPLE</span>
+          <h3>共通化するのは品質、表現は自由</h3>
+          <p>すべての情報をカードに押し込めず、内容の構造に合わせて余白・線・文字サイズで階層を作ります。</p>
+        </div>
+        <p><strong>適用目安：</strong>5〜6項目の原則・行動指針・チェック観点</p>
+      </div>
+      <ol class="pat-frameless-list">
+        <li class="pat-frameless-item">
+          <span class="pat-frameless-num">01</span>
+          <h4>結論型見出し</h4>
+          <p>見出しだけで1枚の要旨が伝わる1〜2行の文にする。</p>
+        </li>
+        <li class="pat-frameless-item">
+          <span class="pat-frameless-num">02</span>
+          <h4>入れ子カード回避</h4>
+          <p>外枠の中に小カードを重ねず、余白と細線で区切る。</p>
+        </li>
+        <li class="pat-frameless-item">
+          <span class="pat-frameless-num">03</span>
+          <h4>投影文字の下限</h4>
+          <p>1600×900基準で注記18px以上・本文22px以上を維持。</p>
+        </li>
+        <li class="pat-frameless-item">
+          <span class="pat-frameless-num">04</span>
+          <h4>色以外の識別</h4>
+          <p>色だけに頼らずラベル・記号・線種を併用する。</p>
+        </li>
+        <li class="pat-frameless-item">
+          <span class="pat-frameless-num">05</span>
+          <h4>3モード両立</h4>
+          <p>16:9投影・スマホ縦スクロール・A4印刷を単一原稿で出力。</p>
+        </li>
+        <li class="pat-frameless-item">
+          <span class="pat-frameless-num">06</span>
+          <h4>オフライン完結</h4>
+          <p>外部フォント・CDN・外部画像を一切使わず閉域動作。</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参照見本：AI脆弱性診断 v1.1 P02 相当（固有CSS <code>.pat-pillar-grid</code>）</span>
+    <span class="slide-num">2 / 8</span>
+  </footer>
+</section>
+
+<!-- SLIDE 03: PATTERN 2 - OPEN 2-COL + SPLIT AXIS -->
+<section class="slide" id="p03" data-compose="center" data-title="パターン2：左右対比・分離軸（≠）" data-layout="Comparison"
+  data-note="混同しやすい2つの概念や役割を切り分けたいときは、単なる2列カードではなく中央に「≠ 分離」軸を置いたオープン2カラムにすると対比が一目で伝わります。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 02｜左右対比・分離軸</div>
+    <h2 class="slide-title">混同しやすい2概念は、中央に「≠ 分離軸」を置いて明確に切り分ける</h2>
+    <p class="slide-lead">外枠ボックスを省いたオープン2カラム＋中央バッジで、違いの本質に視線を集めます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="pat-axis-grid">
+      <div class="pat-open-col">
+        <h3>自動判定・技術点検（ツール側）</h3>
+        <ul class="pat-open-list">
+          <li>既知パターン・設定不備を機械的に網羅抽出する</li>
+          <li>短時間・低コストで繰り返し実行できる</li>
+          <li>誤検知・過検知の最終見極めは担えない</li>
+          <li>組織の優先順位や業務影響の判断は範囲外</li>
+        </ul>
+      </div>
+      <div class="pat-axis-divider" aria-hidden="true">
+        <span class="pat-axis-line"></span>
+        <div class="pat-axis-badge">
+          <strong>≠</strong>
+          <span>分離</span>
+        </div>
+        <span class="pat-axis-line"></span>
+      </div>
+      <div class="pat-open-col is-right">
+        <h3>責任者判断・実施承認（自治体側）</h3>
+        <ul class="pat-open-list">
+          <li>業務影響・住民影響を踏まえて優先順位を決める</li>
+          <li>是正時期・暫定対策・残存リスク受容を承認する</li>
+          <li>外部送信や個人情報取扱いの規程適合を確認する</li>
+          <li>実施結果と承認記録を庁内証跡として保全する</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参照見本：AI脆弱性診断 v1.1 P10 相当（固有CSS <code>.pat-axis-grid</code>）</span>
+    <span class="slide-num">3 / 8</span>
+  </footer>
+</section>
+
+<!-- SLIDE 04: PATTERN 3 - 2-AXIS MATRIX SVG -->
+<section class="slide" id="p04" data-compose="focus" data-title="パターン3：2軸選択マトリクスSVG" data-layout="Comparison"
+  data-note="選択肢の使い分けを示すときは、表だけでなく2軸マトリクスSVGで4象限に配置すると意思決定の軸が直感的に伝わります。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 03｜マトリクス</div>
+    <h2 class="slide-title">選択肢の使い分けは「2軸4象限マトリクスSVG」で位置づけを示す</h2>
+    <p class="slide-lead">縦軸・横軸の基準を明示し、各象限に向いている施策と前提条件を短く配置します。</p>
+  </header>
+  <div class="slide-body">
+    <div class="pat-svg-box">
+      <svg viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-labelledby="pat-matrix-title">
+        <title id="pat-matrix-title">予算・体制と重要度の2軸による方式選択マトリクス</title>
+        <rect x="90" y="34" width="980" height="366" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="92" y="36" width="488" height="181" fill="#f0f9ff"/>
+        <rect x="580" y="36" width="488" height="181" fill="#ecfdf5"/>
+        <rect x="92" y="217" width="488" height="181" fill="#f8fafc"/>
+        <rect x="580" y="217" width="488" height="181" fill="#fffbeb"/>
+        <line x1="580" y1="34" x2="580" y2="400" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="90" y1="217" x2="1070" y2="217" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+
+        <text x="44" y="217" text-anchor="middle" transform="rotate(-90 44 217)" fill="#0b1f3a" font-size="20" font-weight="800">対象の重要度・公開影響（低 → 高）</text>
+        <text x="580" y="438" text-anchor="middle" fill="#0b1f3a" font-size="20" font-weight="800">庁内の専門体制・検証余力（限定的 → 確保可能）</text>
+
+        <text x="122" y="76" fill="#0369a1" font-size="22" font-weight="800">象限A：外部委託を主軸</text>
+        <text x="122" y="112" fill="#1e293b" font-size="18">・公開影響が大きく、庁内体制が限られる</text>
+        <text x="122" y="142" fill="#1e293b" font-size="18">・責任分界と再診断範囲を契約前に明文化</text>
+
+        <text x="610" y="76" fill="#047857" font-size="22" font-weight="800">象限B：外部委託＋内製の併用</text>
+        <text x="610" y="112" fill="#1e293b" font-size="18">・年次本診断は外部委託、改修時は内製点検</text>
+        <text x="610" y="142" fill="#1e293b" font-size="18">・重要システムの継続監視とコストを両立</text>
+
+        <text x="122" y="258" fill="#475569" font-size="22" font-weight="800">象限C：基本対策の徹底を優先</text>
+        <text x="122" y="294" fill="#1e293b" font-size="18">・パッチ適用・権限棚卸し・設定点検が先</text>
+        <text x="122" y="324" fill="#1e293b" font-size="18">・診断ありきにせず優先順位を再確認</text>
+
+        <text x="610" y="258" fill="#b45309" font-size="22" font-weight="800">象限D：条件付き内製・低コスト活用</text>
+        <text x="610" y="294" fill="#1e293b" font-size="18">・安全管理条件と人的精査を前提に試行</text>
+        <text x="610" y="324" fill="#1e293b" font-size="18">・TCO（人的工数含む）で継続性を評価</text>
+      </svg>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参照見本：AI脆弱性診断 v1.1 P11 相当（2軸4象限SVG）</span>
+    <span class="slide-num">4 / 8</span>
+  </footer>
+</section>
+
+<!-- SLIDE 05: PATTERN 4 - DECISION FLOW & GATE -->
+<section class="slide" id="p05" data-compose="focus" data-title="パターン4：判断フロー・関所ゲート" data-layout="Process"
+  data-note="実務手順を単なる直線ステップにせず、どこで止めて確認するか（関所ゲート）と差し戻し条件を図示すると、判断の抜け漏れを防げます。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 04｜判断フロー・関所ゲート</div>
+    <h2 class="slide-title">実務手順は「通過条件（関所ゲート）」と「差し戻し経路」を明示する</h2>
+    <p class="slide-lead">直線フローではなく、条件未達時に立ち止まる関所を視覚化します。</p>
+  </header>
+  <div class="slide-body">
+    <div class="pat-svg-box">
+      <svg viewBox="0 0 1160 430" width="1160" height="430" role="img" aria-labelledby="pat-gate-title">
+        <title id="pat-gate-title">3段階の関所ゲートと差し戻し経路を示す判断フロー</title>
+        <defs>
+          <marker id="pat-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M1 1 L9 5 L1 9 z" fill="#0f3460"/>
+          </marker>
+          <marker id="pat-arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M1 1 L9 5 L1 9 z" fill="#b45309"/>
+          </marker>
+        </defs>
+
+        <rect x="20" y="64" width="230" height="160" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="135" y="102" text-anchor="middle" fill="#1d4ed8" font-size="16" font-weight="800">GATE 1｜対象・基本対策</text>
+        <text x="135" y="138" text-anchor="middle" fill="#0b1f3a" font-size="20" font-weight="800">棚卸し・優先順位</text>
+        <text x="135" y="172" text-anchor="middle" fill="#475569" font-size="16">基本対策の未実施や</text>
+        <text x="135" y="196" text-anchor="middle" fill="#475569" font-size="16">範囲不明がないか</text>
+
+        <line x1="250" y1="144" x2="314" y2="144" stroke="#0f3460" stroke-width="2.5" marker-end="url(#pat-arr)"/>
+        <text x="282" y="130" text-anchor="middle" fill="#0f3460" font-size="15" font-weight="700">充足</text>
+
+        <rect x="320" y="64" width="230" height="160" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="435" y="102" text-anchor="middle" fill="#a16207" font-size="16" font-weight="800">GATE 2｜安全管理条件</text>
+        <text x="435" y="138" text-anchor="middle" fill="#0b1f3a" font-size="20" font-weight="800">規程・データ保護</text>
+        <text x="435" y="172" text-anchor="middle" fill="#475569" font-size="16">外部送信・権限・</text>
+        <text x="435" y="196" text-anchor="middle" fill="#475569" font-size="16">テスト環境分離を確認</text>
+
+        <line x1="550" y1="144" x2="614" y2="144" stroke="#0f3460" stroke-width="2.5" marker-end="url(#pat-arr)"/>
+        <text x="582" y="130" text-anchor="middle" fill="#0f3460" font-size="15" font-weight="700">充足</text>
+
+        <rect x="620" y="64" width="230" height="160" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text x="735" y="102" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="800">GATE 3｜責任分界・契約</text>
+        <text x="735" y="138" text-anchor="middle" fill="#0b1f3a" font-size="20" font-weight="800">契約前確認・承認</text>
+        <text x="735" y="172" text-anchor="middle" fill="#475569" font-size="16">緊急停止・再診断・</text>
+        <text x="735" y="196" text-anchor="middle" fill="#475569" font-size="16">責任者承認を記録</text>
+
+        <line x1="850" y1="144" x2="914" y2="144" stroke="#0f3460" stroke-width="2.5" marker-end="url(#pat-arr)"/>
+        <text x="882" y="130" text-anchor="middle" fill="#0f3460" font-size="15" font-weight="700">承認</text>
+
+        <rect x="920" y="64" width="220" height="160" rx="14" fill="#0b1f3a"/>
+        <text x="1030" y="108" text-anchor="middle" fill="#72def3" font-size="16" font-weight="800">GO｜実施フェーズ</text>
+        <text x="1030" y="146" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">診断実施・是正</text>
+        <text x="1030" y="182" text-anchor="middle" fill="#e2eef9" font-size="16">結果精査・再診断へ</text>
+
+        <path d="M 435 224 L 435 304 L 135 304 L 135 232" fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#pat-arr-warn)"/>
+        <path d="M 735 224 L 735 352 L 435 352 L 435 304" fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 4"/>
+        <rect x="240" y="284" width="440" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <text x="460" y="310" text-anchor="middle" fill="#92400e" font-size="17" font-weight="800">条件未達・確認待ち → 前工程へ差し戻して補完</text>
+      </svg>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参照見本：AI脆弱性診断 v1.1 P12〜P13 相当（関所ゲートSVG）</span>
+    <span class="slide-num">5 / 8</span>
+  </footer>
+</section>
+
+<!-- SLIDE 06: PATTERN 5 - LAYER & CYCLE DIAGRAM -->
+<section class="slide" id="p06" data-compose="focus" data-title="パターン5：階層・レイヤー図／サイクル図" data-layout="Split"
+  data-note="制度・体制などの階層構造と、継続改善のサイクルを並べて示すことで、静的な構造と動的な運用の両方を1枚で理解できます。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 05｜階層・レイヤー図／サイクル図</div>
+    <h2 class="slide-title">体制の階層（静的構造）と継続運用（循環）を対で可視化する</h2>
+    <p class="slide-lead">左で3層の役割階層を示し、右で「点検→是正→再評価」の循環ループを配置した見本です。</p>
+  </header>
+  <div class="slide-body">
+    <div class="pat-svg-box">
+      <svg viewBox="0 0 1160 440" width="1160" height="440" role="img" aria-labelledby="pat-layer-cycle-title">
+        <title id="pat-layer-cycle-title">3層ガバナンス構造と継続改善サイクルの対比図</title>
+        <defs>
+          <marker id="pat-cyc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M1 1 L9 5 L1 9 z" fill="#0369a1"/>
+          </marker>
+        </defs>
+
+        <text x="274" y="34" text-anchor="middle" fill="#0b1f3a" font-size="21" font-weight="800">A. 3層構造（役割・責任レイヤー）</text>
+        <rect x="36" y="60" width="476" height="96" rx="12" fill="#0b1f3a"/>
+        <text x="60" y="96" fill="#72def3" font-size="16" font-weight="800">LAYER 1｜意思決定層（首長・CISO）</text>
+        <text x="60" y="130" fill="#ffffff" font-size="17">方針決定・予算配分・残存リスクの最終承認</text>
+
+        <rect x="36" y="176" width="476" height="96" rx="12" fill="#1e3a8a"/>
+        <text x="60" y="212" fill="#bfdbfe" font-size="16" font-weight="800">LAYER 2｜推進・統括層（情報システム・CSIRT）</text>
+        <text x="60" y="246" fill="#ffffff" font-size="17">優先順位設計・委託調整・技術評価・再診断管理</text>
+
+        <rect x="36" y="292" width="476" height="96" rx="12" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>
+        <text x="60" y="328" fill="#0369a1" font-size="16" font-weight="800">LAYER 3｜現場・委託先層（所管課・保守事業者）</text>
+        <text x="60" y="362" fill="#0b1f3a" font-size="17">システム運用・ヒアリング回答・改修実施・証跡記録</text>
+
+        <text x="860" y="34" text-anchor="middle" fill="#0b1f3a" font-size="21" font-weight="800">B. 継続改善サイクル（動的運用）</text>
+        <circle cx="860" cy="228" r="144" fill="none" stroke="#bae6fd" stroke-width="18"/>
+
+        <rect x="760" y="62" width="200" height="66" rx="12" fill="#ffffff" stroke="#0369a1" stroke-width="2.2"/>
+        <text x="860" y="92" text-anchor="middle" fill="#0369a1" font-size="16" font-weight="800">1. 点検・診断</text>
+        <text x="860" y="114" text-anchor="middle" fill="#334155" font-size="15">対象抽出と結果精査</text>
+
+        <rect x="944" y="196" width="196" height="66" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+        <text x="1042" y="226" text-anchor="middle" fill="#0f766e" font-size="16" font-weight="800">2. 是正・暫定対策</text>
+        <text x="1042" y="248" text-anchor="middle" fill="#334155" font-size="15">優先度順に改修実施</text>
+
+        <rect x="760" y="326" width="200" height="66" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="2.2"/>
+        <text x="860" y="356" text-anchor="middle" fill="#b45309" font-size="16" font-weight="800">3. 再診断・承認</text>
+        <text x="860" y="378" text-anchor="middle" fill="#334155" font-size="15">解消確認と残存管理</text>
+
+        <rect x="580" y="196" width="196" height="66" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2.2"/>
+        <text x="678" y="226" text-anchor="middle" fill="#334155" font-size="16" font-weight="800">4. 規程・次期計画</text>
+        <text x="678" y="248" text-anchor="middle" fill="#334155" font-size="15">調達仕様・体制へ反映</text>
+
+        <path d="M 964 114 Q 1030 138 1038 188" fill="none" stroke="#0369a1" stroke-width="3" marker-end="url(#pat-cyc-arr)"/>
+        <path d="M 1038 268 Q 1020 330 966 352" fill="none" stroke="#0369a1" stroke-width="3" marker-end="url(#pat-cyc-arr)"/>
+        <path d="M 754 352 Q 690 330 682 268" fill="none" stroke="#0369a1" stroke-width="3" marker-end="url(#pat-cyc-arr)"/>
+        <path d="M 682 188 Q 696 134 754 114" fill="none" stroke="#0369a1" stroke-width="3" marker-end="url(#pat-cyc-arr)"/>
+      </svg>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参照見本：AI脆弱性診断 v1.1 P04・P21 相当（階層＋サイクルSVG）</span>
+    <span class="slide-num">6 / 8</span>
+  </footer>
+</section>
+
+<!-- SLIDE 07: PATTERN 6 - ACTION TIMELINE -->
+<section class="slide" id="p07" data-compose="center" data-title="パターン6：アクションタイムライン" data-layout="Process"
+  data-note="法施行や導入スケジュールなど、時期ごとの行動と担当を明確にしたい場合は水平タイムラインが有効です。スマホ縦スクロールでは自動で縦並びになります。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 06｜タイムライン</div>
+    <h2 class="slide-title">時系列の行動計画は「時期バッジ＋アクション＋担当」の4段構成で示す</h2>
+    <p class="slide-lead">いつ・誰が・何を決めるかを水平ラインに沿って並べ、実務の着手順を迷わせません。</p>
+  </header>
+  <div class="slide-body">
+    <ol class="pat-timeline">
+      <li class="pat-tl-item">
+        <span class="pat-tl-time">第1四半期</span>
+        <h3>現状棚卸し・方針決定</h3>
+        <p>対象システム一覧と基本対策の実施状況を整理し、優先対象と予算方針を確定する。</p>
+        <span class="pat-tl-owner">担当：情報システム課・CISO</span>
+      </li>
+      <li class="pat-tl-item">
+        <span class="pat-tl-time">第2四半期</span>
+        <h3>方式選定・契約前確認</h3>
+        <p>責任分界4レイヤーと契約前確認事項を仕様書へ反映し、候補を共通軸で比較する。</p>
+        <span class="pat-tl-owner">担当：情報システム課・調達担当</span>
+      </li>
+      <li class="pat-tl-item">
+        <span class="pat-tl-time">第3四半期</span>
+        <h3>診断実施・結果精査</h3>
+        <p>検出結果の誤検知・影響度を確認し、緊急改修・計画改修・暫定対策へ振り分ける。</p>
+        <span class="pat-tl-owner">担当：所管課・保守事業者</span>
+      </li>
+      <li class="pat-tl-item">
+        <span class="pat-tl-time">第4四半期</span>
+        <h3>再診断・次年度反映</h3>
+        <p>解消確認と残存リスク承認を記録し、次年度の調達要件・研修内容へ還元する。</p>
+        <span class="pat-tl-owner">担当：CISO・全庁推進体制</span>
+      </li>
+    </ol>
+  </div>
+  <footer class="slide-foot">
+    <span>参照見本：AI脆弱性診断 v1.1 P20 相当（固有CSS <code>.pat-timeline</code>）</span>
+    <span class="slide-num">7 / 8</span>
+  </footer>
+</section>
+
+<!-- SLIDE 08: PATTERN 7 - STEP-SYNCED EXPLANATION & DIAGRAM -->
+<section class="slide" id="p08" data-compose="center" data-title="パターン7：説明×図解連動＋段階表示" data-layout="Split"
+  data-note="data-step 属性を使うと、プレゼン投影では1つずつ順番に表示し、スマホ縦スクロールや印刷では自動的に全展開されます。右の図解と番号を揃えると視線移動がスムーズになります。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 07｜説明と図解の連動＋段階表示</div>
+    <h2 class="slide-title">複雑な仕組みは「左の段階説明（data-step）× 右の番号付き図解」で追う</h2>
+    <p class="slide-lead">投影時は「次へ」で1ステップずつ表示され、縦スクロール・印刷時は自動で全展開されます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="pat-sync-grid">
+      <div class="pat-step-notes">
+        <div class="pat-step-note" data-step="1">
+          <h3>① 入力整理（前提条件の固定）</h3>
+          <p>まず対象範囲・利用環境・禁止事項を揃え、前提のズレを防ぎます。</p>
+        </div>
+        <div class="pat-step-note" data-step="2">
+          <h3>② 構造検証（自動＋人的精査）</h3>
+          <p>ツール検出結果をそのまま採用せず、実環境への影響と再現性を人が確認します。</p>
+        </div>
+        <div class="pat-step-note" data-step="3">
+          <h3>③ 証跡化（承認と再発防止）</h3>
+          <p>決定事項・残存リスク・次期見直し時期を文書化し、担当交代に耐える運用へ繋ぎます。</p>
+        </div>
+      </div>
+      <div class="pat-svg-box">
+        <svg viewBox="0 0 560 400" width="560" height="400" role="img" aria-labelledby="pat-sync-title">
+          <title id="pat-sync-title">3ステップの説明と連動する番号付きプロセス図</title>
+          <defs>
+            <marker id="pat-sync-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M1 1 L9 5 L1 9 z" fill="#0369a1"/>
+            </marker>
+          </defs>
+          <rect x="30" y="24" width="500" height="92" rx="14" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>
+          <circle cx="80" cy="70" r="24" fill="#0369a1"/>
+          <text x="80" y="78" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">1</text>
+          <text x="124" y="64" fill="#0b1f3a" font-size="21" font-weight="800">入力整理（範囲・前提・制約）</text>
+          <text x="124" y="92" fill="#475569" font-size="17">ヒアリング票・対象台帳・規程確認</text>
+
+          <line x1="280" y1="116" x2="280" y2="148" stroke="#0369a1" stroke-width="3" marker-end="url(#pat-sync-arr)"/>
+
+          <rect x="30" y="154" width="500" height="92" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+          <circle cx="80" cy="200" r="24" fill="#0f766e"/>
+          <text x="80" y="208" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">2</text>
+          <text x="124" y="194" fill="#0b1f3a" font-size="21" font-weight="800">構造検証（機械検出＋人的精査）</text>
+          <text x="124" y="222" fill="#475569" font-size="17">誤検知除外・優先度判定・暫定策</text>
+
+          <line x1="280" y1="246" x2="280" y2="278" stroke="#0369a1" stroke-width="3" marker-end="url(#pat-sync-arr)"/>
+
+          <rect x="30" y="284" width="500" height="92" rx="14" fill="#0b1f3a"/>
+          <circle cx="80" cy="330" r="24" fill="#38d9f5"/>
+          <text x="80" y="338" text-anchor="middle" fill="#0b1f3a" font-size="22" font-weight="800">3</text>
+          <text x="124" y="324" fill="#ffffff" font-size="21" font-weight="800">証跡化（承認記録・継続運用）</text>
+          <text x="124" y="352" fill="#e2eef9" font-size="17">再診断完了・リスク受容記録・次期反映</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参照見本：<code>data-step="1..3"</code> と番号付きSVGの連動パターン</span>
+    <span class="slide-num">8 / 8</span>
+  </footer>
+</section>
