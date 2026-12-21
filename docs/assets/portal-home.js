@@ -426,7 +426,7 @@
                 </div>
               </div>
               <div class="list-actions">
-                <a class="btn btn-primary btn-sm" href="${escapeHtml(item.primaryAction.url)}" target="_blank" rel="noopener">${escapeHtml(item.primaryAction.label)}</a>
+                <a class="btn btn-primary btn-sm" href="${escapeHtml(item.primaryAction.url)}" target="_blank" rel="noopener">${escapeHtml(item.primaryAction.label)} <span aria-hidden="true">↗</span></a>
                 <button type="button" class="btn btn-outline btn-sm" data-open-detail="${escapeHtml(item.id)}">詳細・配布物</button>
               </div>
             </article>
@@ -450,7 +450,7 @@
                 <span>対象：${escapeHtml(item.audiences.join("・"))}</span>
               </div>
               <div class="list-actions">
-                <a class="btn btn-primary btn-sm" href="${escapeHtml(item.primaryAction.url)}" target="_blank" rel="noopener">${escapeHtml(item.primaryAction.label)}</a>
+                <a class="btn btn-primary btn-sm" href="${escapeHtml(item.primaryAction.url)}" target="_blank" rel="noopener">${escapeHtml(item.primaryAction.label)} <span aria-hidden="true">↗</span></a>
                 <button type="button" class="btn btn-outline btn-sm" data-open-detail="${escapeHtml(item.id)}">詳細・配布物</button>
               </div>
             </article>

@@ -346,6 +346,12 @@ class PortalBuildTest(unittest.TestCase):
                     continue
                 self.assertIn('target="_blank"', tag, f"{slug}: {tag}")
                 self.assertIn('rel="noopener"', tag, f"{slug}: {tag}")
+            for m in re.finditer(
+                r'<a\b[^>]*\bhref="\.\./\.\./(?:guides|research|tools|training)/[^"]+\.html(?:#[^"]*)?"[^>]*target="_blank"[^>]*>(.*?)</a>',
+                html,
+                flags=re.S,
+            ):
+                self.assertIn("↗", m.group(1), f"{slug}: missing ↗ in {m.group(0)}")
 
 if __name__ == "__main__":
     unittest.main()
