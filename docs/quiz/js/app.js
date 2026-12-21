@@ -54,6 +54,7 @@ const el = {
 
   historyEnabledToggle: document.getElementById("history-enabled-toggle"),
   storageUnavailableMsg: document.getElementById("storage-unavailable-msg"),
+  storageErrorMsg: document.getElementById("storage-error-msg"),
   historySummary: document.getElementById("history-summary"),
   clearHistoryBtn: document.getElementById("clear-history-btn"),
 
@@ -81,6 +82,7 @@ const el = {
   resultAccuracy: document.getElementById("result-accuracy"),
   resultFraction: document.getElementById("result-fraction"),
   resultUnansweredNote: document.getElementById("result-unanswered-note"),
+  resultSaveWarning: document.getElementById("result-save-warning"),
   retryWrongBtn: document.getElementById("retry-wrong-btn"),
   printResultBtn: document.getElementById("print-result-btn"),
   backToSetupBtn: document.getElementById("back-to-setup-btn"),
@@ -401,14 +403,14 @@ function renderHistoryPanel() {
   }
 }
 
-function startSession(sessionObj) {
-  state.session = sessionObj;
+function startSession(sessionObj, { mode = state.config.mode } = {}) {
+  state.session = { ...sessionObj, mode };
   state.currentIndex = 0;
   state.answers = {};
   state.studyChecked = {};
   state.lastResult = null;
 
-  el.runnerModeBadge.textContent = state.config.mode === "study" ? "学習モード" : "テストモード";
+  el.runnerModeBadge.textContent = state.session.mode === "study" ? "学習モード" : "テストモード";
   if (sessionObj.shortfall) {
     el.runnerShortfallBanner.textContent = `条件に一致する問題が ${sessionObj.actualCount} 問のため、指定（${sessionObj.requestedCount} 問）から調整して ${sessionObj.actualCount} 問を出題しています。`;
     el.runnerShortfallBanner.hidden = false;
@@ -425,7 +427,7 @@ function startSession(sessionObj) {
 }
 
 function renderQuestionNavStrip() {
-  if (state.config.mode !== "test") {
+  if (!state.session || state.session.mode !== "test") {
     el.questionNavStrip.hidden = true;
     return;
   }
@@ -503,7 +505,7 @@ function renderCurrentQuestion() {
   const total = state.session.questions.length;
   const idx = state.currentIndex;
   const q = state.session.questions[idx];
-  const isStudy = state.config.mode === "study";
+  const isStudy = state.session.mode === "study";
   const isChecked = isStudy && Boolean(state.studyChecked[q.id]);
   const isMulti = q.type === "multi_choice";
   const currentSelected = new Set(state.answers[q.id] || []);
@@ -609,21 +611,24 @@ function finalizeSession() {
   state.lastResult = graded;
   state.reviewFilter = "all";
 
+  let saveFailed = false;
   if (state.history.enabled) {
     const rec = storage.recordSession(graded, {
-      mode: state.config.mode,
+      mode: state.session.mode,
       audience: state.config.audience,
       bankVersion: state.manifest.bank_version,
     });
     state.history = { ...rec.state, available: storage.isAvailable() };
+    saveFailed = !rec.recorded;
   }
 
-  renderResults();
+  renderResults({ saveFailed });
   switchView("result");
-  announce(`採点が完了しました。${graded.total}問中${graded.correctCount}問正解、正答率${graded.accuracy}パーセントです。`);
+  const saveNote = saveFailed ? "なお、今回の学習履歴はブラウザに保存できませんでした。" : "";
+  announce(`採点が完了しました。${graded.total}問中${graded.correctCount}問正解、正答率${graded.accuracy}パーセントです。${saveNote}`);
 }
 
-function renderResults() {
+function renderResults({ saveFailed = false } = {}) {
   const res = state.lastResult;
   const nowStr = new Date().toLocaleString("ja-JP", {
     year: "numeric",
@@ -632,7 +637,7 @@ function renderResults() {
     hour: "2-digit",
     minute: "2-digit",
   });
-  const modeLabel = state.config.mode === "study" ? "学習モード" : "テストモード";
+  const modeLabel = state.session && state.session.mode === "study" ? "学習モード" : "テストモード";
   const audLabel =
     state.config.audience === "all"
       ? "全対象者"
@@ -646,6 +651,14 @@ function renderResults() {
     el.resultUnansweredNote.hidden = false;
   } else {
     el.resultUnansweredNote.hidden = true;
+  }
+
+  if (saveFailed) {
+    el.resultSaveWarning.textContent = "今回の学習履歴は保存できませんでした（ブラウザの容量超過または保存制限の可能性があります）。結果の閲覧・印刷や再出題はそのまま利用できます。";
+    el.resultSaveWarning.hidden = false;
+  } else {
+    el.resultSaveWarning.textContent = "";
+    el.resultSaveWarning.hidden = true;
   }
 
   if (res.wrongQuestions.length > 0) {
@@ -771,8 +784,15 @@ el.setupForm.addEventListener("submit", (ev) => {
 });
 
 el.historyEnabledToggle.addEventListener("change", () => {
-  storage.setEnabled(el.historyEnabledToggle.checked);
+  const res = storage.setEnabled(el.historyEnabledToggle.checked);
   renderHistoryPanel();
+  if (!res.saved) {
+    el.storageErrorMsg.textContent = "学習履歴の設定を保存できませんでした（ブラウザの容量超過または保存制限の可能性があります）。テスト自体はそのまま利用できます。";
+    el.storageErrorMsg.hidden = false;
+  } else {
+    el.storageErrorMsg.textContent = "";
+    el.storageErrorMsg.hidden = true;
+  }
 });
 
 el.clearHistoryBtn.addEventListener("click", async () => {
@@ -852,7 +872,7 @@ el.finishTestBtn.addEventListener("click", async () => {
 el.retryWrongBtn.addEventListener("click", () => {
   if (!state.lastResult || state.lastResult.wrongQuestions.length === 0) return;
   const retrySession = buildRetrySession(state.lastResult.wrongQuestions);
-  startSession(retrySession);
+  startSession(retrySession, { mode: state.session ? state.session.mode : state.config.mode });
 });
 
 el.printResultBtn.addEventListener("click", () => {

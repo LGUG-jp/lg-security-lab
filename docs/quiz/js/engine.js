@@ -72,7 +72,7 @@ export function buildSessionQuestions(
 
   const actualCount = Math.min(requestedCount, uniquePool.length);
 
-  // ジャンル別にグルーピングし、各ジャンル内で優先度順に並べる
+  // 仕様: 複数ジャンル選択時はジャンル均等出題を優先し、各ジャンル内で「未出題（改訂後含む）→前回誤答→前回正答」の順に優先抽出する
   const groups = new Map();
   for (const q of uniquePool) {
     if (!groups.has(q.genre)) groups.set(q.genre, []);

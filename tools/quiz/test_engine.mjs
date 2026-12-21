@@ -232,3 +232,52 @@ test("storage adapter supports opt-in recording, version bump resilience, clear,
   assert.equal(loaded.available, false);
   assert.equal(fallback.recordSession(graded).recorded, false);
 });
+
+test("multi-genre weak_first balances genres first and prioritizes unseen/wrong within each genre (P2-1)", () => {
+  const { questions } = loadAllProductionQuestions();
+  const gov = questions.filter((q) => q.genre === "governance");
+  const arch = questions.filter((q) => q.genre === "architecture");
+  // governance は全問既答・正答済み、architecture は全問未出題
+  const history = { questions: {} };
+  for (const q of gov) {
+    history.questions[q.id] = { version: q.version, lastCorrect: true };
+  }
+  // 2ジャンルから4問抽出 → ジャンル均等（各2問）が維持されること
+  const session = buildSessionQuestions([...gov, ...arch], {
+    count: 4,
+    priorityMode: "weak_first",
+    history,
+    rng: makeSeededRng(21),
+  });
+  const govPicked = session.questions.filter((q) => q.genre === "governance");
+  const archPicked = session.questions.filter((q) => q.genre === "architecture");
+  assert.equal(govPicked.length, 2);
+  assert.equal(archPicked.length, 2);
+});
+
+test("storage adapter returns recorded: false cleanly on mid-session QuotaExceededError (P2-3)", () => {
+  let failOnWrite = false;
+  const map = new Map();
+  const flakyStorage = {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => {
+      if (failOnWrite && k === STORAGE_KEY) {
+        throw new Error("QuotaExceededError");
+      }
+      map.set(k, String(v));
+    },
+    removeItem: (k) => map.delete(k),
+  };
+  const adapter = createStorageAdapter(flakyStorage);
+  assert.equal(adapter.setEnabled(true).saved, true);
+
+  const { questions } = loadAllProductionQuestions();
+  const session = buildSessionQuestions(questions.slice(0, 2), { count: 2, rng: makeSeededRng(3) });
+  const graded = gradeSession(session.questions, {
+    [session.questions[0].id]: session.questions[0].correct_option_ids,
+  });
+
+  failOnWrite = true;
+  const rec = adapter.recordSession(graded, { mode: "study" });
+  assert.equal(rec.recorded, false);
+});

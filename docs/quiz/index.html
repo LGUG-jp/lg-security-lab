@@ -140,7 +140,7 @@
                   <span>完全ランダム</span>
                 </label>
               </div>
-              <p class="field-hint">※有限の問題バンクから抽出するため、複数回受験すると同一問題が再出題される場合があります（1回のテスト内では重複しません）。</p>
+              <p class="field-hint">※複数ジャンル選択時はジャンル均等出題を優先し、各ジャンル内で未出題・誤答を優先します。有限の問題バンクから抽出するため、複数回受験すると同一問題が再出題される場合があります（1回のテスト内では重複しません）。</p>
             </fieldset>
 
             <div class="pool-status-bar" id="pool-status-bar" role="status" aria-live="polite"></div>
@@ -161,6 +161,7 @@
               </label>
               <p class="shared-pc-warn">※庁内共用PCや他者と共有する端末では<strong>オフ</strong>を推奨します。</p>
               <p class="storage-unavailable-msg" id="storage-unavailable-msg" hidden>このブラウザではローカル保存（localStorage）が制限されているため、履歴保存は無効です（テスト自体は通常通り利用できます）。</p>
+              <p class="storage-unavailable-msg" id="storage-error-msg" role="alert" hidden></p>
             </div>
 
             <div id="history-summary" class="history-summary"></div>
@@ -227,6 +228,7 @@
             </div>
           </div>
           <p class="result-subnote" id="result-unanswered-note" hidden></p>
+          <div class="alert-box alert-warn no-print" id="result-save-warning" role="alert" hidden></div>
           <div class="result-actions no-print">
             <button type="button" class="btn btn-primary" id="retry-wrong-btn" hidden>誤答のみ再出題する</button>
             <button type="button" class="btn btn-outline" id="print-result-btn">結果を印刷 / PDF保存</button>
