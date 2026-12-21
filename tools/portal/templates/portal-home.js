@@ -94,9 +94,7 @@
     dialogTags: document.getElementById("dialog-tags"),
     dialogTitle: document.getElementById("dialog-title"),
     dialogBody: document.getElementById("dialog-body"),
-    toast: document.getElementById("toast"),
-    menuToggle: document.getElementById("menu-toggle"),
-    mobileDrawer: document.getElementById("mobile-drawer")
+    toast: document.getElementById("toast")
   };
 
   let toastTimer = null;
@@ -331,8 +329,7 @@
   }
 
   function renderUpdates() {
-    const list = state.showAllUpdates ? UPDATES : UPDATES.slice(0, 5);
-    el.updatesTimeline.innerHTML = list.map((u, idx) => `
+    el.updatesTimeline.innerHTML = UPDATES.map((u, idx) => `
       <li class="timeline-item">
         <time class="timeline-date tabular" datetime="${escapeHtml(u.date)}">${escapeHtml(u.date)}</time>
         <div class="timeline-body">
@@ -341,7 +338,13 @@
         </div>
       </li>
     `).join("");
-    el.toggleUpdatesBtn.textContent = state.showAllUpdates ? "直近5件に戻す" : `すべて表示（${UPDATES.length}件）`;
+    const box = document.getElementById("updates-scroll-box");
+    if (box) {
+      box.classList.toggle("is-expanded", state.showAllUpdates);
+      if (!state.showAllUpdates) box.scrollTop = 0;
+    }
+    el.toggleUpdatesBtn.setAttribute("aria-expanded", String(state.showAllUpdates));
+    el.toggleUpdatesBtn.textContent = state.showAllUpdates ? "コンパクト表示に戻す" : `全件を展開（${UPDATES.length}件）`;
   }
 
   function renderActiveChips() {
@@ -704,8 +707,9 @@
   }
 
   function closeMobileDrawer() {
-    el.mobileDrawer.classList.remove("is-open");
-    el.menuToggle.setAttribute("aria-expanded", "false");
+    if (window.LGPortalHeader && typeof window.LGPortalHeader.close === "function") {
+      window.LGPortalHeader.close();
+    }
   }
 
   // Event bindings
@@ -877,10 +881,7 @@
     if (e.target === el.dialog) closeDetailModal();
   });
 
-  el.menuToggle.addEventListener("click", () => {
-    const open = el.mobileDrawer.classList.toggle("is-open");
-    el.menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
-  });
+  // Mobile menu toggle is handled by shared portal-header.js
 
   window.addEventListener("popstate", () => {
     const route = readUrlHash();

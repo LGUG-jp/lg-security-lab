@@ -5,22 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="三層の対策（α／α'／β／β'）、住基ネット・情報提供NW、機密性5区分、ガバメントクラウド・LGCS、次期セキュリティクラウドと将来像を整理した自治体ネットワークの実務資料です。">
   <title>自治体ネットワーク・アーキテクチャ｜LG-Security-Lab</title>
+  <link rel="stylesheet" href="../../assets/portal-header.css">
   <link rel="stylesheet" href="../../assets/portal.css">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
 
-  <header class="site-header site-header-static">
+  <!-- SHARED_HEADER_START -->
+  <header class="site-header">
     <div class="wrap header-inner">
       <div class="brand-group">
         <a class="brand-btn" href="../../index.html" aria-label="LG-Security-Lab トップページへ戻る">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 40 40">
-              <path fill="#38d9f5" d="M20 2L35 8V19C35 29 28 35 20 38C12 35 5 29 5 19V8L20 2Z"/>
-              <path fill="none" stroke="#0b1f3a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M13 20L18 25L28 14"/>
-            </svg>
-          </span>
-          <span>LG-Security-Lab</span>
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#38d9f5" d="M20 2L35 8V19C35 29 28 35 20 38C12 35 5 29 5 19V8L20 2Z"/><path fill="none" stroke="#0b1f3a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M13 20L18 25L28 14"/></svg></span><span>LG-Security-Lab</span>
         </a>
       </div>
 
@@ -39,9 +35,28 @@
           </svg>
           GitHub
         </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="メニューを開く">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-nav-list">
+        <a class="nav-btn" data-nav="home" href="../../index.html">トップページ</a>
+        <a class="nav-btn" data-nav="learn" href="../../index.html#catalog?type=training">学ぶ（研修・入門）</a>
+        <a class="nav-btn" data-nav="reference" href="../../index.html#catalog?type=guide">調べる（実務ガイド）</a>
+        <a class="nav-btn" data-nav="practice" href="../../index.html#catalog?type=tool">実務に使う（Webツール）</a>
+        <a class="nav-btn" data-nav="research" href="../../index.html#catalog?type=research">研究・動向</a>
+        <a class="nav-btn" data-nav="catalog" href="../../index.html#catalog">資料を探す（全件カタログ）</a>
       </div>
     </div>
   </header>
+  <!-- SHARED_HEADER_END -->
 
   <header class="hero topic-hero">
     <div class="wrap">
@@ -104,5 +119,6 @@
       </ul>
     </div>
   </footer>
+  <script src="../../assets/portal-header.js" defer></script>
 </body>
 </html>

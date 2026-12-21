@@ -1,0 +1,188 @@
+/* Shared Portal & Topic Header (Single Source of Truth)
+ * Built by tools/portal/build.py -> docs/assets/portal-header.css
+ */
+
+:root {
+  --header-h: 64px;
+  --max-w: 1200px;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  scrollbar-gutter: stable;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #081629;
+  border-bottom: 1px solid #24405a;
+}
+
+.site-header :where(a, button):focus-visible {
+  outline: 3px solid #63d7ed;
+  outline-offset: 2px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--header-h);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 6px 4px;
+  cursor: pointer;
+  color: #f1f7ff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.brand-btn:hover {
+  color: #92edff;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #bfcee1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.nav-btn:hover,
+.nav-btn[aria-current="page"] {
+  background: #193650;
+  color: #92edff;
+}
+
+.main-nav .nav-btn[data-nav="catalog"] {
+  color: #a2efff;
+  border: 1px solid #486e8a;
+  margin-left: 8px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.github-link,
+.menu-toggle {
+  color: #d8e6f7;
+  background: #10263f;
+  border: 1px solid #355472;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.github-link:hover,
+.menu-toggle:hover {
+  color: #ffffff;
+  background: #193650;
+  border-color: #63d7ed;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid #24405a;
+  background: #0d2137;
+  padding: 12px 20px 18px;
+}
+
+.mobile-drawer.is-open {
+  display: block;
+}
+
+.mobile-nav-list {
+  display: grid;
+  gap: 6px;
+}
+
+.mobile-nav-list .nav-btn {
+  text-align: left;
+  padding: 11px 12px;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .main-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media print {
+  .site-header {
+    display: none !important;
+  }
+}
