@@ -121,6 +121,7 @@
     if (type === "training") return "tag tag-training";
     if (type === "research") return "tag tag-research";
     if (type === "tool") return "tag tag-tool";
+    if (type === "quiz") return "tag tag-quiz";
     return "tag tag-guide";
   }
 
@@ -908,7 +909,7 @@
   }
   const goAllBtn = document.getElementById("go-all-from-purpose");
   if (goAllBtn) goAllBtn.textContent = "すべての資料を見る（" + CATALOG.length + "件） →";
-  for (const type of ["all", "training", "guide", "tool", "research"]) {
+  for (const type of ["all", "training", "guide", "tool", "research", "quiz"]) {
     const cEl = document.getElementById("count-" + type);
     if (cEl) cEl.textContent = CATALOG.filter((x) => type === "all" || x.type === type).length;
   }

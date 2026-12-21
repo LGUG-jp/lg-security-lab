@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "bank_version": "2026.12.1",
+  "updated_at": "2026-12-21",
+  "audiences": [
+    {
+      "id": "general",
+      "label": "一般職員",
+      "description": "全職員・会計年度任用職員向けの日常業務セキュリティ基礎"
+    },
+    {
+      "id": "it_staff",
+      "label": "情報システム担当",
+      "description": "ネットワーク設計・調達・脆弱性診断・運用実務"
+    },
+    {
+      "id": "manager",
+      "label": "管理職・CISO",
+      "description": "法制度対応・組織体制・事故時初動判断・予算と意思決定"
+    }
+  ],
+  "difficulties": [
+    { "id": "basic", "label": "基礎" },
+    { "id": "applied", "label": "応用" },
+    { "id": "practical", "label": "実務" }
+  ],
+  "question_types": [
+    { "id": "true_false", "label": "○×問題" },
+    { "id": "single_choice", "label": "四択問題" },
+    { "id": "multi_choice", "label": "複数選択" },
+    { "id": "case_study", "label": "ケーススタディ" }
+  ],
+  "genres": [
+    {
+      "id": "governance",
+      "label": "法制度・ガバナンス・日常運用",
+      "description": "地方自治法・施行規則改正、方針策定、ID・個人情報管理、初動報告",
+      "file": "governance.json"
+    },
+    {
+      "id": "architecture",
+      "label": "自治体ネットワーク・構成",
+      "description": "三層の対策（α／α'／β／β'）、住基ネット、機密性区分、ガバメントクラウド",
+      "file": "architecture.json"
+    },
+    {
+      "id": "ai-vulnerability",
+      "label": "AI脆弱性診断・調達実務",
+      "description": "導入ヒアリング、診断方式選定、低コスト・内製化、責任分界・契約確認",
+      "file": "ai-vulnerability.json"
+    },
+    {
+      "id": "global-threats",
+      "label": "国際脅威動向・AIセキュリティ",
+      "description": "ランサムウェア・サプライチェーン攻撃・生成AIリスクと自治体実務への還元",
+      "file": "global-threats.json"
+    }
+  ]
+}

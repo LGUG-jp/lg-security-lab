@@ -1077,6 +1077,61 @@
         "caption": "WEB TOOL",
         "image": "assets/thumbnails/tool-ai-vuln-lowcost.svg"
       }
+    },
+    {
+      "id": "quiz-security-basics",
+      "title": "自治体情報セキュリティ 理解度テスト（eラーニング共通基盤）",
+      "short_note": "4ジャンル・20問（初期版）・学習／テストモード切替・オフライン対応",
+      "summary": "一般職員・情報システム担当・管理職向けに、法制度・自治体ネットワーク・AI脆弱性診断・国際脅威動向の理解度を確認できる自己学習テスト。学習モード（1問ずつ解説）とテストモード（一括採点）、誤答のみ再出題、A4印刷、オプトイン学習履歴保存に対応。",
+      "purpose": "learn",
+      "management_category": "training",
+      "type": "quiz",
+      "audiences": [
+        "general",
+        "it_staff",
+        "manager"
+      ],
+      "theme": "governance",
+      "version": "v1.0",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-21",
+      "reference_date": "2026-12-21",
+      "published": true,
+      "featured": false,
+      "format_label": "静的Webアプリ（HTML / ES Modules / JSON問題バンク）",
+      "shortcuts": "学習モード（即時解説）／テストモード（一括採点・未回答確認）／誤答のみ再出題／A4印刷・PDF保存",
+      "meta": {
+        "offline": true,
+        "notes": "HTTP配信前提（GitHub Pages・庁内Webサーバー・ローカルHTTPサーバー）"
+      },
+      "formats": [
+        "html-view"
+      ],
+      "primary_action": {
+        "label": "理解度テストを開く",
+        "href": "quiz/index.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "利用手順・検証ガイド（README.md）",
+          "sub": "ローカルHTTP起動手順・問題バンク検証",
+          "href": "quiz/README.md"
+        }
+      ],
+      "keywords": [
+        "eラーニング",
+        "理解度テスト",
+        "クイズ",
+        "自己学習",
+        "一般職員",
+        "管理職",
+        "情報システム担当",
+        "誤答再出題"
+      ],
+      "related_issues": [
+        41
+      ]
     }
   ],
   "collections": [
@@ -1133,7 +1188,7 @@
       "id": "rm-elearning",
       "title": "eラーニング・理解度テスト共通基盤と問題バンク",
       "purpose": "learn",
-      "status": "planned",
+      "status": "in_progress",
       "issue": 41
     },
     {
@@ -1152,6 +1207,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "label": "理解度テスト",
+      "title": "eラーニング・理解度テスト共通基盤 v1.0（初期問題バンク20問）",
+      "summary": "対象者・複数ジャンル・難易度・出題数設定、学習／テストモード、4形式（○×・四択・複数選択・ケーススタディ）、誤答再出題、オプトイン履歴保存、A4印刷、問題バンク自動検証を備えた共通基盤を公開（#41）",
+      "item_id": "quiz-security-basics"
+    },
     {
       "date": "2026-12-21",
       "label": "ポータル再構成・特設ページ",
