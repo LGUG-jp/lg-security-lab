@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -12,9 +13,9 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DEFAULT_CATALOG = HERE / "catalog.json"
 DEFAULT_TEMPLATES = HERE / "templates"
 DEFAULT_DOCS = ROOT / "docs"
+DEFAULT_CATALOG = DEFAULT_DOCS / "data" / "catalog.json"
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
@@ -452,7 +453,7 @@ def render_shared_header(repo_url: str, *, prefix: str = "", interactive: bool =
         ])
         mobile_items = "\n".join([
             '        <button type="button" class="nav-btn" data-nav="home">トップページ</button>',
-            '        <button type="button" class="nav-btn" data-nav="learn">学ぶ（研修・入門）</button>',
+            '        <button type="button" class="nav-btn" data-nav="learn">学ぶ（研修・理解度テスト）</button>',
             '        <button type="button" class="nav-btn" data-nav="reference">調べる（実務ガイド）</button>',
             '        <button type="button" class="nav-btn" data-nav="practice">実務に使う（Webツール）</button>',
             '        <button type="button" class="nav-btn" data-nav="research">研究・動向</button>',
@@ -467,17 +468,17 @@ def render_shared_header(repo_url: str, *, prefix: str = "", interactive: bool =
         )
         nav_items = "\n".join([
             f'        <a class="nav-btn" data-nav="learn" href="{idx}#catalog?purpose=learn">学ぶ</a>',
-            f'        <a class="nav-btn" data-nav="reference" href="{idx}#catalog?type=guide">調べる</a>',
-            f'        <a class="nav-btn" data-nav="practice" href="{idx}#catalog?type=tool">実務に使う</a>',
-            f'        <a class="nav-btn" data-nav="research" href="{idx}#catalog?type=research">研究・動向</a>',
+            f'        <a class="nav-btn" data-nav="reference" href="{idx}#catalog?purpose=research">調べる</a>',
+            f'        <a class="nav-btn" data-nav="practice" href="{idx}#catalog?purpose=practice">実務に使う</a>',
+            f'        <a class="nav-btn" data-nav="research" href="{idx}#catalog?purpose=trends">研究・動向</a>',
             f'        <a class="nav-btn" data-nav="catalog" href="{idx}#catalog">資料を探す</a>',
         ])
         mobile_items = "\n".join([
             f'        <a class="nav-btn" data-nav="home" href="{idx}">トップページ</a>',
             f'        <a class="nav-btn" data-nav="learn" href="{idx}#catalog?purpose=learn">学ぶ（研修・理解度テスト）</a>',
-            f'        <a class="nav-btn" data-nav="reference" href="{idx}#catalog?type=guide">調べる（実務ガイド）</a>',
-            f'        <a class="nav-btn" data-nav="practice" href="{idx}#catalog?type=tool">実務に使う（Webツール）</a>',
-            f'        <a class="nav-btn" data-nav="research" href="{idx}#catalog?type=research">研究・動向</a>',
+            f'        <a class="nav-btn" data-nav="reference" href="{idx}#catalog?purpose=research">調べる（実務ガイド）</a>',
+            f'        <a class="nav-btn" data-nav="practice" href="{idx}#catalog?purpose=practice">実務に使う（Webツール）</a>',
+            f'        <a class="nav-btn" data-nav="research" href="{idx}#catalog?purpose=trends">研究・動向</a>',
             f'        <a class="nav-btn" data-nav="catalog" href="{idx}#catalog">資料を探す（全件カタログ）</a>',
         ])
 
@@ -541,19 +542,30 @@ def build_portal(
     written: list[str] = []
     in_sync = True
 
-    if sync_data:
+    data_target = docs_dir / "data" / "catalog.json"
+    if sync_data and catalog_path.resolve() != data_target.resolve():
         data_bytes = (
             json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
         ).encode("utf-8")
-        data_target = docs_dir / "data" / "catalog.json"
         if not _sync_file(data_target, data_bytes, check=check):
             in_sync = False
         written.append(str(data_target.relative_to(docs_dir)))
 
     index_tmpl = templates_dir / "index.html.tmpl"
     if index_tmpl.is_file():
+        asset_bytes: dict[str, bytes] = {}
+        asset_versions: dict[str, str] = {}
+        for asset_name in ("portal-header.css", "portal-header.js", "portal-home.css", "portal-home.js"):
+            asset_src = templates_dir / asset_name
+            if not asset_src.is_file():
+                raise ValueError(f"必須アセットの正本が見つかりません: {asset_src}")
+            raw_asset = asset_src.read_bytes()
+            asset_bytes[asset_name] = raw_asset
+            asset_versions[asset_name] = hashlib.sha256(raw_asset).hexdigest()[:8]
+
         tmpl = Template(index_tmpl.read_text(encoding="utf-8"))
         published_items = [i for i in catalog["items"] if i.get("published")]
+        by_purpose = lambda pu: sum(1 for i in published_items if i.get("purpose") == pu)
         by_type = lambda t: sum(1 for i in published_items if i.get("type") == t)
         by_theme = lambda th: sum(1 for i in published_items if i.get("theme") == th)
         repo_url = catalog["site"].get("repository_url", "https://github.com/LGUG-jp/lg-security-lab")
@@ -561,8 +573,15 @@ def build_portal(
             site_title=escape(catalog["site"]["title"]),
             updated_at=escape(catalog["site"]["updated_at"]),
             shared_header_html=render_shared_header(repo_url, prefix="", interactive=True),
+            portal_header_css_v=asset_versions["portal-header.css"],
+            portal_header_js_v=asset_versions["portal-header.js"],
+            portal_home_css_v=asset_versions["portal-home.css"],
+            portal_home_js_v=asset_versions["portal-home.js"],
             published_count=str(counts["published_items"]),
-            learn_count=str(sum(1 for i in published_items if i.get("purpose") == "learn")),
+            learn_count=str(by_purpose("learn")),
+            research_purpose_count=str(by_purpose("research")),
+            practice_count=str(by_purpose("practice")),
+            trends_count=str(by_purpose("trends")),
             training_count=str(by_type("training")),
             guide_count=str(by_type("guide")),
             tool_count=str(by_type("tool")),
@@ -574,7 +593,6 @@ def build_portal(
             theme_global_threats_count=str(by_theme("global-threats")),
             theme_elearning_count=str(by_theme("elearning")),
             changelog_count=str(counts["changelog"]),
-            inline_catalog_json=render_inline_json(catalog),
             noscript_catalog_html=render_noscript_catalog(catalog),
         )
         index_target = docs_dir / "index.html"
@@ -582,12 +600,9 @@ def build_portal(
             in_sync = False
         written.append("index.html")
 
-        for asset_name in ("portal-header.css", "portal-header.js", "portal-home.css", "portal-home.js"):
-            asset_src = templates_dir / asset_name
-            if not asset_src.is_file():
-                raise ValueError(f"必須アセットの正本が見つかりません: {asset_src}")
+        for asset_name, raw_asset in asset_bytes.items():
             asset_target = docs_dir / "assets" / asset_name
-            if not _sync_file(asset_target, asset_src.read_bytes(), check=check):
+            if not _sync_file(asset_target, raw_asset, check=check):
                 in_sync = False
             written.append(f"assets/{asset_name}")
 

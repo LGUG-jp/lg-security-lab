@@ -99,7 +99,7 @@ class PortalBuildTest(unittest.TestCase):
             (tmpl_dir / "index.html.tmpl").write_text(
                 "<!doctype html><title>${site_title}</title>"
                 "<p>${published_count}</p>"
-                '<script type="application/json">${inline_catalog_json}</script>'
+                '<script src="assets/portal-home.js?v=${portal_home_js_v}" defer></script>'
                 "<noscript>${noscript_catalog_html}</noscript>\n",
                 encoding="utf-8",
             )
@@ -227,10 +227,14 @@ class PortalBuildTest(unittest.TestCase):
         index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("${", index_html)
         self.assertNotIn("整備計画中", index_html)
-        self.assertIn('id="count-tool"', index_html)
-        self.assertIn('data-type="tool"', index_html)
-        self.assertIn('id="count-quiz"', index_html)
-        self.assertIn('data-type="quiz"', index_html)
+        self.assertNotIn('id="portal-catalog-data"', index_html)
+        self.assertIn('id="portal-file-protocol-notice"', index_html)
+        self.assertIn('id="count-purpose-all"', index_html)
+        self.assertIn('id="count-purpose-learn"', index_html)
+        self.assertIn('id="count-purpose-research"', index_html)
+        self.assertIn('id="count-purpose-practice"', index_html)
+        self.assertIn('id="count-purpose-trends"', index_html)
+        self.assertIn('id="filter-type"', index_html)
         self.assertIn('href="topics/ai-vulnerability/index.html"', index_html)
 
     def test_ai_vulnerability_hub_has_all_steps_and_valid_local_links(self) -> None:
@@ -280,7 +284,7 @@ class PortalBuildTest(unittest.TestCase):
             (tmpl_dir / "index.html.tmpl").write_text(
                 "pub=${published_count};tr=${training_count};gu=${guide_count};"
                 "tl=${tool_count};rs=${research_count};ai=${theme_ai_vuln_count};"
-                "<script>${inline_catalog_json}</script><noscript>${noscript_catalog_html}</noscript>\n",
+                "<script src=\"assets/portal-home.js?v=${portal_home_js_v}\"></script><noscript>${noscript_catalog_html}</noscript>\n",
                 encoding="utf-8",
             )
             (tmpl_dir / "portal-header.css").write_text(":root{--max-w:1200px;--header-h:64px;}\n", encoding="utf-8")
@@ -347,8 +351,8 @@ class PortalBuildTest(unittest.TestCase):
         self.assertNotIn("getElementById('menu-toggle')", portal_home_js)
 
         index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="assets/portal-header.css"', index_html)
-        self.assertIn('src="assets/portal-header.js"', index_html)
+        self.assertIn('href="assets/portal-header.css?v=', index_html)
+        self.assertIn('src="assets/portal-header.js?v=', index_html)
         self.assertIn('<span class="hero-line">自治体の情報セキュリティを、</span>', index_html)
         self.assertIn('<span class="hero-line">共に支える。</span>', index_html)
         self.assertIn('id="updates-scroll-box"', index_html)
@@ -365,9 +369,9 @@ class PortalBuildTest(unittest.TestCase):
             self.assertIn('id="mobile-drawer"', html, slug)
             for nav_href in (
                 'href="../../index.html#catalog?purpose=learn"',
-                'href="../../index.html#catalog?type=guide"',
-                'href="../../index.html#catalog?type=tool"',
-                'href="../../index.html#catalog?type=research"',
+                'href="../../index.html#catalog?purpose=research"',
+                'href="../../index.html#catalog?purpose=practice"',
+                'href="../../index.html#catalog?purpose=trends"',
                 'href="../../index.html#catalog"',
             ):
                 self.assertIn(nav_href, html, f"{slug}: missing {nav_href}")

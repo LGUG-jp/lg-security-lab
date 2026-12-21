@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="自治体職員による、自治体職員のための情報セキュリティ対策支援プロジェクト（LG-Security-Lab）。研修資料・自己点検・内部監査・実務支援ツール・実務ガイドを共同で整備・公開しています。">
   <title>${site_title}｜自治体職員のための情報セキュリティ対策支援</title>
-  <link rel="stylesheet" href="assets/portal-header.css">
-  <link rel="stylesheet" href="assets/portal-home.css">
+  <link rel="stylesheet" href="assets/portal-header.css?v=${portal_header_css_v}">
+  <link rel="stylesheet" href="assets/portal-home.css?v=${portal_home_css_v}">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -22,6 +22,24 @@ ${shared_header_html}
         ${noscript_catalog_html}
       </section>
     </noscript>
+
+    <section id="portal-file-protocol-notice" class="wrap portal-notice-wrap" hidden aria-labelledby="portal-file-notice-heading">
+      <div class="portal-notice portal-notice-warn">
+        <h1 id="portal-file-notice-heading">ローカルHTTPサーバーまたはWebサーバー経由で開いてください</h1>
+        <p>ポータルサイトは <code>docs/data/catalog.json</code> を単一正本として読み込む構成のため、<code>file://</code> で直接開くとブラウザのセキュリティ制約によりカタログデータを読み込めません。</p>
+        <p>手元で確認する場合は、リポジトリ直下でローカルHTTPサーバーを起動してアクセスしてください（外部通信は一切発生しません）。</p>
+        <pre><code>python3 -m http.server 8000 --directory docs</code></pre>
+        <p class="portal-notice-note">起動後に <code>http://localhost:8000/</code> を開いてください。なお、研修スライド（閲覧版・編集可能版）・実務ガイドHTML・AI脆弱性診断Webツールは単一HTMLとして直接開くこともできます。</p>
+      </div>
+    </section>
+
+    <section id="portal-load-error" class="wrap portal-notice-wrap" hidden aria-labelledby="portal-load-error-heading">
+      <div class="portal-notice portal-notice-error">
+        <h1 id="portal-load-error-heading">カタログデータの読み込みに失敗しました</h1>
+        <p id="portal-load-error-message">時間をおいて再読み込みしてください。</p>
+        <button type="button" class="btn btn-primary btn-sm" id="portal-retry-load-btn">再読み込み</button>
+      </div>
+    </section>
 
     <!-- VIEW 1: HOME (Compact 5-block architecture) -->
     <div id="view-home" class="view">
@@ -108,7 +126,7 @@ ${shared_header_html}
               <p class="purpose-desc">研修スライド・理解度テスト</p>
             </button>
 
-            <button type="button" class="purpose-card" data-jump-type="guide">
+            <button type="button" class="purpose-card" data-jump-purpose="research">
               <div class="purpose-top">
                 <span class="purpose-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -116,26 +134,26 @@ ${shared_header_html}
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
                   </svg>
                 </span>
-                <span class="purpose-count tabular">公開中 ${guide_count}件</span>
+                <span class="purpose-count tabular">公開中 ${research_purpose_count}件</span>
               </div>
               <span class="purpose-title">調べる</span>
               <p class="purpose-desc">法制度・技術・実務ガイド</p>
             </button>
 
-            <button type="button" class="purpose-card" data-jump-type="tool" id="purpose-practice-btn">
+            <button type="button" class="purpose-card" data-jump-purpose="practice" id="purpose-practice-btn">
               <div class="purpose-top">
                 <span class="purpose-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
                   </svg>
                 </span>
-                <span class="purpose-count tabular">公開中 ${tool_count}件</span>
+                <span class="purpose-count tabular">公開中 ${practice_count}件</span>
               </div>
               <span class="purpose-title">実務に使う</span>
               <p class="purpose-desc">オフライン完結の実務支援Webツール</p>
             </button>
 
-            <button type="button" class="purpose-card" data-jump-type="research">
+            <button type="button" class="purpose-card" data-jump-purpose="trends">
               <div class="purpose-top">
                 <span class="purpose-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -144,7 +162,7 @@ ${shared_header_html}
                     <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
                   </svg>
                 </span>
-                <span class="purpose-count tabular">公開中 ${research_count}件</span>
+                <span class="purpose-count tabular">公開中 ${trends_count}件</span>
               </div>
               <span class="purpose-title">研究・動向</span>
               <p class="purpose-desc">国際動向・研究・技術検証</p>
@@ -360,17 +378,28 @@ ${shared_header_html}
                 <input type="search" id="catalog-search-input" placeholder="タイトル・概要・テーマ・キーワードで絞り込み">
               </div>
 
-              <div class="type-tabs" role="group" aria-label="種別フィルタ">
-                <button type="button" class="type-tab" data-type="all" aria-pressed="true">すべて <span class="tab-count tabular" id="count-all">${published_count}</span></button>
-                <button type="button" class="type-tab" data-type="training" aria-pressed="false">研修 <span class="tab-count tabular" id="count-training">${training_count}</span></button>
-                <button type="button" class="type-tab" data-type="guide" aria-pressed="false">ガイド <span class="tab-count tabular" id="count-guide">${guide_count}</span></button>
-                <button type="button" class="type-tab" data-type="tool" aria-pressed="false">Webツール <span class="tab-count tabular" id="count-tool">${tool_count}</span></button>
-                <button type="button" class="type-tab" data-type="research" aria-pressed="false">研究 <span class="tab-count tabular" id="count-research">${research_count}</span></button>
-                <button type="button" class="type-tab" data-type="quiz" aria-pressed="false">理解度テスト <span class="tab-count tabular" id="count-quiz">${quiz_count}</span></button>
+              <div class="type-tabs" role="group" aria-label="目的フィルタ">
+                <button type="button" class="type-tab" data-purpose="all" aria-pressed="true">すべて <span class="tab-count tabular" id="count-purpose-all">${published_count}</span></button>
+                <button type="button" class="type-tab" data-purpose="learn" aria-pressed="false">学ぶ <span class="tab-count tabular" id="count-purpose-learn">${learn_count}</span></button>
+                <button type="button" class="type-tab" data-purpose="research" aria-pressed="false">調べる <span class="tab-count tabular" id="count-purpose-research">${research_purpose_count}</span></button>
+                <button type="button" class="type-tab" data-purpose="practice" aria-pressed="false">実務に使う <span class="tab-count tabular" id="count-purpose-practice">${practice_count}</span></button>
+                <button type="button" class="type-tab" data-purpose="trends" aria-pressed="false">研究・動向 <span class="tab-count tabular" id="count-purpose-trends">${trends_count}</span></button>
               </div>
             </div>
 
             <div class="filter-select-row">
+              <label class="select-wrap">
+                種別
+                <select id="filter-type">
+                  <option value="all">すべて</option>
+                  <option value="training">研修</option>
+                  <option value="quiz">理解度テスト</option>
+                  <option value="guide">ガイド</option>
+                  <option value="tool">Webツール</option>
+                  <option value="research">研究</option>
+                </select>
+              </label>
+
               <label class="select-wrap">
                 対象者
                 <select id="filter-audience">
@@ -498,8 +527,7 @@ ${shared_header_html}
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script id="portal-catalog-data" type="application/json">${inline_catalog_json}</script>
-  <script src="assets/portal-header.js" defer></script>
-  <script src="assets/portal-home.js" defer></script>
+  <script src="assets/portal-header.js?v=${portal_header_js_v}" defer></script>
+  <script src="assets/portal-home.js?v=${portal_home_js_v}" defer></script>
 </body>
 </html>

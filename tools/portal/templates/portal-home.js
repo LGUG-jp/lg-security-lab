@@ -1,6 +1,53 @@
 (function () {
-  const dataEl = document.getElementById("portal-catalog-data");
-  const RAW_CATALOG = dataEl ? JSON.parse(dataEl.textContent || "{}") : {};
+  const CATALOG_URL = "data/catalog.json";
+  const viewHomeNode = document.getElementById("view-home");
+  const viewCatalogNode = document.getElementById("view-catalog");
+  const fileNoticeNode = document.getElementById("portal-file-protocol-notice");
+  const loadErrorNode = document.getElementById("portal-load-error");
+  const loadErrorMsgNode = document.getElementById("portal-load-error-message");
+  const retryLoadBtn = document.getElementById("portal-retry-load-btn");
+
+  function showLoadFallback(err) {
+    if (viewHomeNode) viewHomeNode.hidden = true;
+    if (viewCatalogNode) viewCatalogNode.hidden = true;
+    if (window.location.protocol === "file:") {
+      if (fileNoticeNode) fileNoticeNode.hidden = false;
+      if (loadErrorNode) loadErrorNode.hidden = true;
+      return;
+    }
+    if (fileNoticeNode) fileNoticeNode.hidden = true;
+    if (loadErrorNode) loadErrorNode.hidden = false;
+    if (loadErrorMsgNode) {
+      loadErrorMsgNode.textContent = err && err.message
+        ? `カタログデータ（${CATALOG_URL}）の読み込みに失敗しました: ${err.message}`
+        : `カタログデータ（${CATALOG_URL}）の読み込みに失敗しました。`;
+    }
+  }
+
+  async function loadAndBoot() {
+    try {
+      const res = await fetch(CATALOG_URL, { cache: "no-cache" });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const rawCatalog = await res.json();
+      if (fileNoticeNode) fileNoticeNode.hidden = true;
+      if (loadErrorNode) loadErrorNode.hidden = true;
+      boot(rawCatalog);
+    } catch (err) {
+      showLoadFallback(err);
+    }
+  }
+
+  if (retryLoadBtn) {
+    retryLoadBtn.addEventListener("click", () => {
+      loadAndBoot();
+    });
+  }
+
+  loadAndBoot();
+
+  function boot(RAW_CATALOG) {
   const TAX = RAW_CATALOG.taxonomies || {};
   const typeLabelMap = Object.fromEntries((TAX.types || []).map((t) => [t.id, t.label]));
   const purposeLabelMap = Object.fromEntries((TAX.purposes || []).map((p) => [p.id, p.label]));
@@ -83,6 +130,7 @@
     heroSearchForm: document.getElementById("hero-search-form"),
     heroSearchInput: document.getElementById("hero-search-input"),
     catalogSearchInput: document.getElementById("catalog-search-input"),
+    filterType: document.getElementById("filter-type"),
     filterAudience: document.getElementById("filter-audience"),
     filterTheme: document.getElementById("filter-theme"),
     filterFormat: document.getElementById("filter-format"),
@@ -290,10 +338,10 @@
       let active = false;
       if (state.page === "home" && target === "home") active = true;
       if (state.page === "catalog") {
-        if (target === "learn" && (state.purpose === "learn" || state.type === "training" || state.type === "quiz")) active = true;
-        else if (target === "reference" && state.type === "guide") active = true;
-        else if (target === "practice" && state.type === "tool") active = true;
-        else if (target === "research" && state.type === "research") active = true;
+        if (target === "learn" && (state.purpose === "learn" || (state.purpose === "all" && (state.type === "training" || state.type === "quiz")))) active = true;
+        else if (target === "reference" && (state.purpose === "research" || (state.purpose === "all" && state.type === "guide"))) active = true;
+        else if (target === "practice" && (state.purpose === "practice" || (state.purpose === "all" && state.type === "tool"))) active = true;
+        else if (target === "research" && (state.purpose === "trends" || (state.purpose === "all" && state.type === "research"))) active = true;
         else if (target === "catalog" && state.type === "all" && state.purpose === "all") active = true;
       }
       if (active) btn.setAttribute("aria-current", "page");
@@ -387,6 +435,7 @@
 
   function renderCatalog() {
     el.catalogSearchInput.value = state.query;
+    if (el.filterType) el.filterType.value = state.type;
     el.filterAudience.value = state.audience;
     el.filterTheme.value = state.theme;
     el.filterFormat.value = state.format;
@@ -396,8 +445,10 @@
     el.filterYear.value = state.year;
     el.sortSelect.value = state.sort;
 
-    document.querySelectorAll(".type-tab").forEach((btn) => {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-type") === state.type ? "true" : "false");
+    document.querySelectorAll(".type-tab[data-purpose]").forEach((btn) => {
+      const pVal = btn.getAttribute("data-purpose");
+      const isPressed = pVal === state.purpose && !(state.purpose === "all" && state.type !== "all");
+      btn.setAttribute("aria-pressed", isPressed ? "true" : "false");
     });
 
     el.viewListBtn.setAttribute("aria-pressed", state.layout === "list" ? "true" : "false");
@@ -729,9 +780,7 @@
   document.getElementById("brand-home-btn").addEventListener("click", () => goToHome());
   document.getElementById("crumb-home-btn").addEventListener("click", () => goToHome());
   document.getElementById("go-all-from-purpose").addEventListener("click", () => goToCatalog({}));
-  document.getElementById("go-all-from-new").addEventListener("click", () => goToCatalog({ type: "training" }));
-  const practiceBtn = document.getElementById("purpose-practice-btn");
-  if (practiceBtn) practiceBtn.addEventListener("click", () => goToCatalog({ type: "tool" }));
+  document.getElementById("go-all-from-new").addEventListener("click", () => goToCatalog({ purpose: "learn", type: "training" }));
   const newcomerBtn = document.getElementById("audience-newcomer-btn");
   if (newcomerBtn) {
     newcomerBtn.addEventListener("click", () => {
@@ -745,9 +794,9 @@
       const nav = btn.getAttribute("data-nav");
       if (nav === "home") goToHome();
       else if (nav === "learn") goToCatalog({ purpose: "learn" });
-      else if (nav === "reference") goToCatalog({ type: "guide" });
-      else if (nav === "practice") goToCatalog({ type: "tool" });
-      else if (nav === "research") goToCatalog({ type: "research" });
+      else if (nav === "reference") goToCatalog({ purpose: "research" });
+      else if (nav === "practice") goToCatalog({ purpose: "practice" });
+      else if (nav === "research") goToCatalog({ purpose: "trends" });
       else if (nav === "catalog") goToCatalog({});
     });
   });
@@ -797,13 +846,20 @@
     syncUrlHash();
   });
 
-  document.querySelectorAll(".type-tab").forEach((btn) => {
+  document.querySelectorAll(".type-tab[data-purpose]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.purpose = "all";
-      state.type = btn.getAttribute("data-type");
+      state.purpose = btn.getAttribute("data-purpose");
+      state.type = "all";
       render();
     });
   });
+
+  if (el.filterType) {
+    el.filterType.addEventListener("change", (e) => {
+      state.type = e.target.value;
+      render();
+    });
+  }
 
   el.filterAudience.addEventListener("change", (e) => {
     state.audience = e.target.value;
@@ -903,7 +959,7 @@
 
   // Mobile menu toggle is handled by shared portal-header.js
 
-  window.addEventListener("popstate", () => {
+  function syncFromLocation() {
     const route = readUrlHash();
     render(false, true);
     if (route && route.scrollToId) {
@@ -912,17 +968,23 @@
       window.scrollTo({ top: 0, behavior: "auto" });
       applyHashSideEffects(route);
     }
-  });
+  }
+
+  window.addEventListener("popstate", syncFromLocation);
+  window.addEventListener("hashchange", syncFromLocation);
 
   // Init dynamic counts
   for (const btn of document.querySelectorAll("[data-jump-type]")) {
-    btn.querySelector(".purpose-count").textContent = "公開中 " + CATALOG.filter((x) => x.type === btn.dataset.jumpType).length + "件";
+    const cnt = btn.querySelector(".purpose-count");
+    if (cnt) cnt.textContent = "公開中 " + CATALOG.filter((x) => x.type === btn.dataset.jumpType).length + "件";
   }
   for (const btn of document.querySelectorAll("[data-jump-purpose]")) {
-    btn.querySelector(".purpose-count").textContent = "公開中 " + CATALOG.filter((x) => x.purpose === btn.dataset.jumpPurpose).length + "件";
+    const cnt = btn.querySelector(".purpose-count");
+    if (cnt) cnt.textContent = "公開中 " + CATALOG.filter((x) => x.purpose === btn.dataset.jumpPurpose).length + "件";
   }
   for (const btn of document.querySelectorAll("[data-jump-audience]")) {
-    btn.querySelector(".pill-sub").textContent = CATALOG.filter((x) => x.audiences.includes(btn.dataset.jumpAudience)).length + "件";
+    const sub = btn.querySelector(".pill-sub");
+    if (sub) sub.textContent = CATALOG.filter((x) => x.audiences.includes(btn.dataset.jumpAudience)).length + "件";
   }
   for (const card of document.querySelectorAll(".theme-card[data-theme-label], .theme-card[data-jump-theme]")) {
     const label = card.dataset.themeLabel || card.dataset.jumpTheme;
@@ -931,9 +993,9 @@
   }
   const goAllBtn = document.getElementById("go-all-from-purpose");
   if (goAllBtn) goAllBtn.textContent = "すべての資料を見る（" + CATALOG.length + "件） →";
-  for (const type of ["all", "training", "guide", "tool", "research", "quiz"]) {
-    const cEl = document.getElementById("count-" + type);
-    if (cEl) cEl.textContent = CATALOG.filter((x) => type === "all" || x.type === type).length;
+  for (const purpose of ["all", "learn", "research", "practice", "trends"]) {
+    const cEl = document.getElementById("count-purpose-" + purpose);
+    if (cEl) cEl.textContent = CATALOG.filter((x) => purpose === "all" || x.purpose === purpose).length;
   }
 
   renderHomeFeatured();
@@ -941,4 +1003,5 @@
   const initialRoute = readUrlHash();
   render(false, Boolean(initialRoute && (initialRoute.scrollToId || initialRoute.openItemId)));
   applyHashSideEffects(initialRoute);
+  }
 })();
