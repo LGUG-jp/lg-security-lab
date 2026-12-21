@@ -1,38 +1,39 @@
-# ポータルカタログ管理・静的生成ツール
+# ポータルカタログ・整合性検証ツール（ビルド不要構成）
 
-LG-Security-Lab ポータル（`docs/index.html` 等）の掲載情報を `catalog.json` で一元管理し、Python 3.10 以上の標準ライブラリのみで検証・静的生成するツールです。外部パッケージ・外部通信は不要です。
+LG-Security-Lab ポータル（`docs/index.html`）は **ビルド不要** の静的構成です。`docs/data/catalog.json`・`docs/index.html`・`docs/assets/portal/*.js`・`docs/assets/portal-*.css` を直接編集するだけで反映され、`tools/portal/` はスキーマ・リンク・HTML整合性の検証のみを行います（Python 3.10+ 標準ライブラリ・Node 18+ のみ、外部パッケージ・外部通信不要）。
 
-## ファイル構成
+## ポータルのファイル構成（`docs/` 直接管理）
 
-- `catalog.json`: 公開資料・分類体系・学習コース・ロードマップ・更新履歴の正本
-- `build.py`: スキーマ検証・リンク実在チェック・HTML/アセット静的生成スクリプト
-- `test_build.py`: `build.py` と `catalog.json` の自己テスト
-- `templates/`:
-  - `index.html.tmpl`: トップページ＋カタログのHTMLテンプレート（`<noscript>` 静的一覧・インラインJSON埋め込み対応）
-  - `portal-home.css`: ポータル専用スタイルシート（`docs/assets/portal-home.css` へ同期。既存の `docs/assets/portal.css` はトピックページ互換のため維持）
-  - `portal-home.js`: 検索・絞り込み・URL同期・ダイアログ・Canvas省電力制御スクリプト（`docs/assets/portal-home.js` へ同期）
+- `docs/data/catalog.json`: 公開資料・分類体系・学習コース・ロードマップ・更新履歴の単一正本
+- `docs/index.html`: ポータルトップ＋カタログ画面（件数・フィルタ選択肢は `catalog.json` から動的反映）
+- `docs/assets/portal-header.css` / `portal-header.js`: 全ページ共通ヘッダー（JS単一正本で各ページの `<header class="site-header">` へ動的描画）
+- `docs/assets/portal-home.css`: ポータル専用スタイルシート
+- `docs/assets/portal/`: 機能分割した ES Modules
+  - `app.js`: エントリポイント・イベント一元登録（再試行時の重複登録防止）・エラー復旧
+  - `catalog.js`: `fetch("data/catalog.json")` 読み込み・必須項目バリデーション・正規化
+  - `state.js`: フィルタ状態・URLハッシュ同期・検索/ソート
+  - `render.js`: ホーム・カタログ・動的件数・フィルタ選択肢・チップ・詳細モーダル描画
+  - `topic-sync.js`: 各テーマ・特設ページ（`docs/topics/*/index.html`）の件数・資料一覧を `catalog.json` と自動同期
+  - `hero-art.js`: ヒーロー背景Canvas制御（省電力・`prefers-reduced-motion`対応）
+  - `file-guard.js`: `file://` 直開き時のローカルHTTPサーバー起動案内
 
-## 使い方
+## 検証コマンド
 
 リポジトリ直下で実行します。
 
 ```sh
-# 自己テスト（実 catalog.json のリンク・スキーマ検証を含む）
-python3 tools/portal/test_build.py
+# カタログ・ポータルHTML・アセット・共通ヘッダーの整合性検証
+python3 tools/portal/build.py --check
 
-# catalog.json の検証のみ
-python3 tools/portal/build.py --validate-only
+# Python 自己テスト
+python3 -m unittest discover -s tools/portal -p "test_*.py" -v
 
-# 静的生成（docs/index.html, docs/assets/portal-home.{css,js}, docs/data/catalog.json）
-python3 tools/portal/build.py --sync-data
+# ES Modules 単体テスト（HTTP 404・不正JSON・必須項目欠落からの復旧を含む）
+node --test tools/portal/test_portal_modules.mjs
 
-# docs/ と生成結果の差分チェック（差分があると終了コード 1）
-python3 tools/portal/build.py --check --sync-data
+# 全6ページの共通ヘッダー描画整合性チェック（Headless Chromium / PC・モバイル）
+python3 tools/portal/check_header_consistency.py
+
+# ローカルでの動作確認（HTTP配信前提・外部通信なし）
+python3 -m http.server 8000 --directory docs
 ```
-
-## 主な検証項目
-
-- `schema_version`、必須フィールド、`id` の重複、`YYYY-MM-DD` 日付形式
-- `purpose` / `management_category` / `type` / `audiences` / `theme` / `formats` の未定義ID参照
-- `docs/` 相対パスの実在確認、上位ディレクトリ参照（`..`）や `http://`・`javascript:` の拒否
-- `collections[].item_ids` および `changelog[].item_id` / `changelog[].theme` の参照整合性

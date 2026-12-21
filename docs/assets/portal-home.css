@@ -1595,15 +1595,6 @@ dialog.detail-dialog::backdrop {
 }
 
 @media (max-width: 760px) {
-  .main-nav,
-  .github-link {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: inline-flex;
-  }
-
   .hero {
     padding: 28px 0 26px;
   }
@@ -2173,4 +2164,57 @@ a.theme-card:hover {
   .editorial-grid .featured-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* HTTP / file:// fallback & catalog load notices */
+.portal-notice-wrap {
+  padding: 36px 20px;
+}
+
+.portal-notice {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.portal-notice-warn {
+  border-left: 4px solid #b45309;
+  background: #fffbeb;
+}
+
+.portal-notice-error {
+  border-left: 4px solid #b91c1c;
+  background: #fef2f2;
+}
+
+.portal-notice h1 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.portal-notice p {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.portal-notice pre {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.88rem;
+  overflow-x: auto;
+}
+
+.portal-notice-note {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
 }

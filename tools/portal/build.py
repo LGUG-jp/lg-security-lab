@@ -1,20 +1,17 @@
-"""LG-Security-Lab ポータルカタログの検証および静的生成ツール（標準ライブラリのみ）。"""
+"""LG-Security-Lab ポータルカタログおよびHTML整合性の検証ツール（標準ライブラリのみ・ビルド不要構成）。"""
 from __future__ import annotations
 
 import argparse
 import json
 import re
 import sys
-from html import escape
 from pathlib import Path
-from string import Template
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DEFAULT_CATALOG = HERE / "catalog.json"
-DEFAULT_TEMPLATES = HERE / "templates"
 DEFAULT_DOCS = ROOT / "docs"
+DEFAULT_CATALOG = DEFAULT_DOCS / "data" / "catalog.json"
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
@@ -276,366 +273,148 @@ def validate_catalog(catalog: dict[str, Any], docs_dir: Path) -> dict[str, int]:
     }
 
 
-def render_inline_json(catalog: dict[str, Any]) -> str:
-    """<script type="application/json"> に安全に埋め込める有効なRFC 8259 JSON文字列を返す。"""
-    raw = json.dumps(catalog, ensure_ascii=False, separators=(",", ":"))
-    return (
-        raw.replace("<", "\\u003c")
-        .replace(">", "\\u003e")
-        .replace("&", "\\u0026")
-        .replace("\u2028", "\\u2028")
-        .replace("\u2029", "\\u2029")
-    )
+REQUIRED_PORTAL_ASSETS = (
+    "assets/portal-header.css",
+    "assets/portal-header.js",
+    "assets/portal-home.css",
+    "assets/portal/app.js",
+    "assets/portal/catalog.js",
+    "assets/portal/file-guard.js",
+    "assets/portal/hero-art.js",
+    "assets/portal/render.js",
+    "assets/portal/state.js",
+    "assets/portal/topic-sync.js",
+)
 
 
-LEGACY_ITEM_ANCHORS = {
-    "training-ai-vuln-2026": "training-ai-vuln",
-    "guide-01-ai-vuln-hearing": "guide-01",
-    "guide-02-ai-vuln-practical": "guide-02",
-    "guide-03-ai-vuln-low-cost": "guide-03",
-    "guide-04-ai-vuln-mic-13": "guide-04",
-    "guide-05-ai-vuln-ciso": "guide-05",
-    "research-06-global-threats": "guide-06",
-    "guide-07-architecture": "guide-07",
-    "guide-08-governance": "guide-08",
-}
+def discover_shared_header_pages(docs_dir: Path) -> list[tuple[Path, str]]:
+    """共通ヘッダーを採用する全ページ（相対ルート接頭辞付き）を自動検出する。"""
+    pages: list[tuple[Path, str]] = []
+    index_html = docs_dir / "index.html"
+    if index_html.is_file():
+        pages.append((index_html, "./"))
+    quiz_index = docs_dir / "quiz" / "index.html"
+    if quiz_index.is_file():
+        pages.append((quiz_index, "../"))
+    topics_dir = docs_dir / "topics"
+    if topics_dir.is_dir():
+        for topic_html in sorted(topics_dir.glob("*/index.html")):
+            pages.append((topic_html, "../../"))
+    return pages
 
 
-def _render_noscript_action(action: dict[str, Any]) -> str:
-    href = escape(action["href"], quote=True)
-    label = escape(action["label"])
-    dl = action.get("download")
-    if dl:
-        return f'<a href="{href}" download="{escape(dl, quote=True)}">{label}</a>'
-    return f'<a href="{href}">{label}</a>'
+def validate_portal_files(docs_dir: Path, catalog: dict[str, Any] | None = None) -> None:
+    """ビルド不要構成における docs/ 配下のHTML・JS・CSS整合性を検証する。"""
+    for rel in REQUIRED_PORTAL_ASSETS:
+        target = docs_dir / rel
+        if not target.is_file():
+            raise ValidationError(f"必須ポータルアセットが存在しません: {rel}")
+
+    header_js = (docs_dir / "assets" / "portal-header.js").read_text(encoding="utf-8")
+    for required_header_token in (
+        "#catalog?purpose=learn",
+        "#catalog?purpose=research",
+        "#catalog?purpose=practice",
+        "#catalog?purpose=trends",
+        "#catalog",
+        '"学ぶ"',
+        '"調べる"',
+        '"実務に使う"',
+        '"研究・動向"',
+        '"資料を探す"',
+    ):
+        if required_header_token not in header_js:
+            raise ValidationError(
+                f"docs/assets/portal-header.js に必須ナビ定義がありません: {required_header_token}"
+            )
+
+    index_path = docs_dir / "index.html"
+    if not index_path.is_file():
+        raise ValidationError("docs/index.html が存在しません")
+    index_html = index_path.read_text(encoding="utf-8")
+
+    if "${" in index_html:
+        raise ValidationError("docs/index.html に未展開のテンプレート変数が残っています")
+    if 'id="portal-catalog-data"' in index_html:
+        raise ValidationError("docs/index.html に廃止済みのインラインJSON埋め込みが残っています")
+    if index_html.count("</head>") != 1:
+        raise ValidationError(f"docs/index.html の </head> 数が不正です: {index_html.count('</head>')}")
+
+    ids = re.findall(r'\bid="([^"]+)"', index_html)
+    seen: set[str] = set()
+    dups: list[str] = []
+    for item_id in ids:
+        if item_id in seen:
+            dups.append(item_id)
+        seen.add(item_id)
+    if dups:
+        raise ValidationError(f"docs/index.html に重複IDがあります: {sorted(set(dups))}")
+
+    for required_fragment in (
+        'href="assets/portal-header.css"',
+        'href="assets/portal-home.css"',
+        'src="assets/portal-header.js"',
+        'src="assets/portal/file-guard.js"',
+        'type="module" src="assets/portal/app.js"',
+        'id="portal-file-protocol-notice"',
+        'id="portal-load-error"',
+        'id="count-purpose-all"',
+        'id="count-purpose-learn"',
+        'id="count-purpose-research"',
+        'id="count-purpose-practice"',
+        'id="count-purpose-trends"',
+        'id="filter-type"',
+        'id="hero-ai-hub-title"',
+        'id="hero-ai-hub-breakdown"',
+    ):
+        if required_fragment not in index_html:
+            raise ValidationError(f"docs/index.html に必須要素がありません: {required_fragment}")
+
+    known_theme_ids = {
+        t["id"] for t in (catalog or {}).get("taxonomies", {}).get("themes", []) if isinstance(t, dict) and "id" in t
+    }
+
+    for target_html, rel_prefix in discover_shared_header_pages(docs_dir):
+        raw = target_html.read_text(encoding="utf-8")
+        asset_prefix = "" if rel_prefix == "./" else rel_prefix
+        if f'href="{asset_prefix}assets/portal-header.css"' not in raw:
+            raise ValidationError(f"共通ヘッダーCSSの読み込みがありません: {target_html}")
+        if f'src="{asset_prefix}assets/portal-header.js"' not in raw:
+            raise ValidationError(f"共通ヘッダーJSの読み込みがありません: {target_html}")
+        if '<header class="site-header"' not in raw:
+            raise ValidationError(f"共通ヘッダープレースホルダがありません: {target_html}")
+        if '<nav class="main-nav"' in raw:
+            raise ValidationError(
+                f"重複した手書きヘッダーHTMLが残っています（portal-header.js で一元管理してください）: {target_html}"
+            )
+        if target_html.parent.parent == docs_dir / "topics":
+            slug = target_html.parent.name
+            if f'data-topic-theme="{slug}"' not in raw:
+                raise ValidationError(f"テーマページに data-topic-theme=\"{slug}\" がありません: {target_html}")
+            if 'src="../../assets/portal/topic-sync.js"' not in raw:
+                raise ValidationError(f"テーマページに topic-sync.js の読み込みがありません: {target_html}")
+            if known_theme_ids and slug not in known_theme_ids:
+                raise ValidationError(f"テーマページ {slug} が catalog.json の taxonomies.themes に未定義です")
 
 
-def _render_noscript_items(
-    items: list[dict[str, Any]],
-    type_labels: dict[str, str],
-    theme_labels: dict[str, str],
-) -> str:
-    rows: list[str] = []
-    for item in items:
-        anchor = LEGACY_ITEM_ANCHORS.get(item["id"])
-        id_attr = f' id="{escape(anchor, quote=True)}"' if anchor else ""
-        type_label = escape(type_labels[item["type"]])
-        theme_label = escape(theme_labels[item["theme"]])
-        version = escape(item["version"])
-        title = escape(item["title"])
-        summary = escape(item["summary"])
-        links = [_render_noscript_action(item["primary_action"])]
-        for sec in item.get("secondary_actions", []):
-            links.append(_render_noscript_action(sec))
-        links_html = " · ".join(links)
-        rows.append(
-            f"<li{id_attr}><strong>{title}</strong> "
-            f"({type_label} / {version} / {theme_label}) — {summary}<br>"
-            f"配布・閲覧：{links_html}</li>"
-        )
-    return '<ul class="noscript-catalog">\n  ' + "\n  ".join(rows) + "\n</ul>"
-
-
-def render_noscript_catalog(catalog: dict[str, Any]) -> str:
-    """JavaScript無効・閉域環境向けの静的HTMLカタログと旧アンカー互換セクションを生成する。"""
-    type_labels = {t["id"]: t["label"] for t in catalog["taxonomies"]["types"]}
-    theme_labels = {t["id"]: t["label"] for t in catalog["taxonomies"]["themes"]}
-    published = [item for item in catalog["items"] if item.get("published")]
-    trainings = [i for i in published if i["type"] == "training"]
-    guides_and_research = [i for i in published if i["type"] != "training"]
-
-    parts: list[str] = []
-    parts.append(
-        '<nav id="categories" aria-label="ページ内目次">'
-        '<a href="#training">セキュリティ研修</a> · '
-        '<a href="#guides">実務ガイド・研究</a> · '
-        '<a href="#topics">テーマ</a> · '
-        '<a href="#updates">更新情報</a> · '
-        '<a href="#howto">研修資料の使い方</a> · '
-        '<a href="#contribute">改善への参加・ライセンス</a>'
-        "</nav>"
-    )
-
-    if trainings:
-        parts.append(
-            '<section id="training"><h2>セキュリティ研修</h2>'
-            + _render_noscript_items(trainings, type_labels, theme_labels)
-            + "</section>"
-        )
-
-    if guides_and_research:
-        parts.append(
-            '<section id="guides"><h2>実務ガイド・研究</h2>'
-            + _render_noscript_items(guides_and_research, type_labels, theme_labels)
-            + "</section>"
-        )
-
-    themes = catalog["taxonomies"].get("themes", [])
-    if themes:
-        theme_rows = [
-            f'<li><a href="{escape(t["topic_href"], quote=True)}">{escape(t["label"])}</a></li>'
-            for t in themes
-        ]
-        parts.append(
-            '<section id="topics"><h2>テーマから探す</h2><ul>'
-            + "".join(theme_rows)
-            + "</ul></section>"
-        )
-
-    changelog = catalog.get("changelog", [])
-    if changelog:
-        log_rows = [
-            f'<li><time datetime="{escape(c["date"])}">{escape(c["date"])}</time> '
-            f'{escape(c.get("title") or c["summary"])} — {escape(c["summary"])}</li>'
-            for c in changelog
-        ]
-        parts.append(
-            '<section id="updates"><h2>更新情報</h2><ul>'
-            + "".join(log_rows)
-            + "</ul></section>"
-        )
-
-    parts.append(
-        '<section id="howto"><h2>研修資料の使い方</h2>'
-        "<ol>"
-        "<li><strong>閲覧用で確認する：</strong>閲覧用スライドHTMLをブラウザで開いて内容を確認します（オフライン対応）。</li>"
-        "<li><strong>自団体向けにカスタマイズする：</strong>編集可能版HTMLをダウンロードしてブラウザで開き、Eキーで簡易エディターを起動して団体名や通報窓口を調整します。</li>"
-        "<li><strong>配布用HTML・PDFを作成する：</strong>編集画面から配布用HTMLを出力するか、閲覧用HTMLから印刷（PDF保存）で配布資料を作成します。</li>"
-        "</ol></section>"
-    )
-
-    repo_url = escape(
-        catalog["site"].get("repository_url", "https://github.com/LGUG-jp/lg-security-lab"),
-        quote=True,
-    )
-    parts.append(
-        '<section id="contribute"><h2>改善への参加・ライセンス</h2>'
-        f'<p>Issue・PR での改善提案を歓迎します（<a href="{repo_url}/issues">Issue</a> / '
-        f'<a href="{repo_url}/blob/main/CONTRIBUTING.md">参加ガイド</a> / '
-        f'<a href="{repo_url}/blob/main/LICENSE">MIT License</a> / '
-        f'<a href="{repo_url}/blob/main/LICENSE-DOCS">CC BY 4.0</a> / '
-        f'<a href="{repo_url}/blob/main/.github/SECURITY.md">SECURITY.md</a>）。</p>'
-        "</section>"
-    )
-    return "\n".join(parts)
-
-
-
-SHARED_HEADER_START = "<!-- SHARED_HEADER_START -->"
-SHARED_HEADER_END = "<!-- SHARED_HEADER_END -->"
-
-
-def render_shared_header(repo_url: str, *, prefix: str = "", interactive: bool = True) -> str:
-    """ポータルトップ・全テーマページ共通のヘッダーHTMLを単一正本から生成する。"""
-    safe_repo = escape(repo_url, quote=True)
-    logo_svg = (
-        '<span class="brand-mark" aria-hidden="true">'
-        '<svg viewBox="0 0 40 40">'
-        '<path fill="#38d9f5" d="M20 2L35 8V19C35 29 28 35 20 38C12 35 5 29 5 19V8L20 2Z"/>'
-        '<path fill="none" stroke="#0b1f3a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M13 20L18 25L28 14"/>'
-        "</svg>"
-        "</span>"
-        "<span>LG-Security-Lab</span>"
-    )
-    if interactive:
-        brand_el = (
-            '        <button type="button" class="brand-btn" id="brand-home-btn" aria-label="LG-Security-Lab トップページへ戻る">\n'
-            f"          {logo_svg}\n"
-            "        </button>"
-        )
-        nav_items = "\n".join([
-            '        <button type="button" class="nav-btn" data-nav="learn">学ぶ</button>',
-            '        <button type="button" class="nav-btn" data-nav="reference">調べる</button>',
-            '        <button type="button" class="nav-btn" data-nav="practice">実務に使う</button>',
-            '        <button type="button" class="nav-btn" data-nav="research">研究・動向</button>',
-            '        <button type="button" class="nav-btn" data-nav="catalog">資料を探す</button>',
-        ])
-        mobile_items = "\n".join([
-            '        <button type="button" class="nav-btn" data-nav="home">トップページ</button>',
-            '        <button type="button" class="nav-btn" data-nav="learn">学ぶ（研修・入門）</button>',
-            '        <button type="button" class="nav-btn" data-nav="reference">調べる（実務ガイド）</button>',
-            '        <button type="button" class="nav-btn" data-nav="practice">実務に使う（Webツール）</button>',
-            '        <button type="button" class="nav-btn" data-nav="research">研究・動向</button>',
-            '        <button type="button" class="nav-btn" data-nav="catalog">資料を探す（全件カタログ）</button>',
-        ])
-    else:
-        idx = f"{prefix}index.html"
-        brand_el = (
-            f'        <a class="brand-btn" href="{idx}" aria-label="LG-Security-Lab トップページへ戻る">\n'
-            f"          {logo_svg}\n"
-            "        </a>"
-        )
-        nav_items = "\n".join([
-            f'        <a class="nav-btn" data-nav="learn" href="{idx}#catalog?purpose=learn">学ぶ</a>',
-            f'        <a class="nav-btn" data-nav="reference" href="{idx}#catalog?type=guide">調べる</a>',
-            f'        <a class="nav-btn" data-nav="practice" href="{idx}#catalog?type=tool">実務に使う</a>',
-            f'        <a class="nav-btn" data-nav="research" href="{idx}#catalog?type=research">研究・動向</a>',
-            f'        <a class="nav-btn" data-nav="catalog" href="{idx}#catalog">資料を探す</a>',
-        ])
-        mobile_items = "\n".join([
-            f'        <a class="nav-btn" data-nav="home" href="{idx}">トップページ</a>',
-            f'        <a class="nav-btn" data-nav="learn" href="{idx}#catalog?purpose=learn">学ぶ（研修・理解度テスト）</a>',
-            f'        <a class="nav-btn" data-nav="reference" href="{idx}#catalog?type=guide">調べる（実務ガイド）</a>',
-            f'        <a class="nav-btn" data-nav="practice" href="{idx}#catalog?type=tool">実務に使う（Webツール）</a>',
-            f'        <a class="nav-btn" data-nav="research" href="{idx}#catalog?type=research">研究・動向</a>',
-            f'        <a class="nav-btn" data-nav="catalog" href="{idx}#catalog">資料を探す（全件カタログ）</a>',
-        ])
-
-    return (
-        '  <header class="site-header">\n'
-        '    <div class="wrap header-inner">\n'
-        '      <div class="brand-group">\n'
-        f"{brand_el}\n"
-        "      </div>\n\n"
-        '      <nav class="main-nav" aria-label="メインナビゲーション">\n'
-        f"{nav_items}\n"
-        "      </nav>\n\n"
-        '      <div class="header-right">\n'
-        f'        <a class="github-link" href="{safe_repo}" target="_blank" rel="noopener">\n'
-        '          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n'
-        '            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>\n'
-        "          </svg>\n"
-        "          GitHub\n"
-        "        </a>\n"
-        '        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="メニューを開く">\n'
-        '          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">\n'
-        '            <line x1="4" y1="7" x2="20" y2="7"/>\n'
-        '            <line x1="4" y1="12" x2="20" y2="12"/>\n'
-        '            <line x1="4" y1="17" x2="20" y2="17"/>\n'
-        "          </svg>\n"
-        "        </button>\n"
-        "      </div>\n"
-        "    </div>\n\n"
-        '    <div class="mobile-drawer" id="mobile-drawer">\n'
-        '      <div class="mobile-nav-list">\n'
-        f"{mobile_items}\n"
-        "      </div>\n"
-        "    </div>\n"
-        "  </header>"
-    )
-
-
-def _sync_file(target: Path, content: bytes, check: bool) -> bool:
-    """ファイルを書き込み、または check=True 時に差分有無を返す（一致ならTrue）。"""
-    if check:
-        return target.is_file() and target.read_bytes() == content
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(content)
-    return True
-
-
-def build_portal(
+def validate_portal(
     catalog_path: Path,
-    templates_dir: Path,
     docs_dir: Path,
     *,
     validate_only: bool = False,
-    check: bool = False,
-    sync_data: bool = False,
 ) -> dict[str, Any]:
     catalog = load_catalog(catalog_path)
     counts = validate_catalog(catalog, docs_dir)
-    if validate_only:
-        return {"counts": counts, "synced": True, "written": []}
-
-    written: list[str] = []
-    in_sync = True
-
-    if sync_data:
-        data_bytes = (
-            json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
-        ).encode("utf-8")
-        data_target = docs_dir / "data" / "catalog.json"
-        if not _sync_file(data_target, data_bytes, check=check):
-            in_sync = False
-        written.append(str(data_target.relative_to(docs_dir)))
-
-    index_tmpl = templates_dir / "index.html.tmpl"
-    if index_tmpl.is_file():
-        tmpl = Template(index_tmpl.read_text(encoding="utf-8"))
-        published_items = [i for i in catalog["items"] if i.get("published")]
-        by_type = lambda t: sum(1 for i in published_items if i.get("type") == t)
-        by_theme = lambda th: sum(1 for i in published_items if i.get("theme") == th)
-        repo_url = catalog["site"].get("repository_url", "https://github.com/LGUG-jp/lg-security-lab")
-        rendered = tmpl.substitute(
-            site_title=escape(catalog["site"]["title"]),
-            updated_at=escape(catalog["site"]["updated_at"]),
-            shared_header_html=render_shared_header(repo_url, prefix="", interactive=True),
-            published_count=str(counts["published_items"]),
-            learn_count=str(sum(1 for i in published_items if i.get("purpose") == "learn")),
-            training_count=str(by_type("training")),
-            guide_count=str(by_type("guide")),
-            tool_count=str(by_type("tool")),
-            research_count=str(by_type("research")),
-            quiz_count=str(by_type("quiz")),
-            theme_governance_count=str(by_theme("governance")),
-            theme_architecture_count=str(by_theme("architecture")),
-            theme_ai_vuln_count=str(by_theme("ai-vulnerability")),
-            theme_global_threats_count=str(by_theme("global-threats")),
-            theme_elearning_count=str(by_theme("elearning")),
-            changelog_count=str(counts["changelog"]),
-            inline_catalog_json=render_inline_json(catalog),
-            noscript_catalog_html=render_noscript_catalog(catalog),
-        )
-        index_target = docs_dir / "index.html"
-        if not _sync_file(index_target, rendered.encode("utf-8"), check=check):
-            in_sync = False
-        written.append("index.html")
-
-        for asset_name in ("portal-header.css", "portal-header.js", "portal-home.css", "portal-home.js"):
-            asset_src = templates_dir / asset_name
-            if not asset_src.is_file():
-                raise ValueError(f"必須アセットの正本が見つかりません: {asset_src}")
-            asset_target = docs_dir / "assets" / asset_name
-            if not _sync_file(asset_target, asset_src.read_bytes(), check=check):
-                in_sync = False
-            written.append(f"assets/{asset_name}")
-
-        header_targets: list[tuple[Path, str]] = []
-        topics_dir = docs_dir / "topics"
-        if topics_dir.is_dir():
-            for topic_html in sorted(topics_dir.glob("*/index.html")):
-                header_targets.append((topic_html, "../../"))
-        quiz_index = docs_dir / "quiz" / "index.html"
-        if quiz_index.is_file():
-            header_targets.append((quiz_index, "../"))
-
-        if header_targets:
-            header_re = re.compile(
-                rf"[ \t]*{re.escape(SHARED_HEADER_START)}.*?{re.escape(SHARED_HEADER_END)}",
-                flags=re.S,
-            )
-            for target_html, rel_prefix in header_targets:
-                static_header = (
-                    f"  {SHARED_HEADER_START}\n"
-                    + render_shared_header(repo_url, prefix=rel_prefix, interactive=False)
-                    + f"\n  {SHARED_HEADER_END}"
-                )
-                raw = target_html.read_text(encoding="utf-8")
-                start_cnt = raw.count(SHARED_HEADER_START)
-                end_cnt = raw.count(SHARED_HEADER_END)
-                if start_cnt != 1 or end_cnt != 1:
-                    raise ValueError(
-                        f"共通ヘッダーマーカーが不正です（start={start_cnt}, end={end_cnt}）: {target_html}"
-                    )
-                if raw.index(SHARED_HEADER_START) > raw.index(SHARED_HEADER_END):
-                    raise ValueError(f"共通ヘッダーマーカーの順序が不正です: {target_html}")
-                updated, replaced = header_re.subn(lambda _: static_header, raw, count=1)
-                if replaced != 1:
-                    raise ValueError(f"共通ヘッダーの置換に失敗しました: {target_html}")
-                if not _sync_file(target_html, updated.encode("utf-8"), check=check):
-                    in_sync = False
-                written.append(str(target_html.relative_to(docs_dir)))
-
-    return {"counts": counts, "synced": in_sync, "written": written}
+    if not validate_only:
+        validate_portal_files(docs_dir, catalog)
+    return {"counts": counts, "synced": True}
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="LG-Security-Lab ポータルカタログ検証・静的生成ツール"
+        description="LG-Security-Lab ポータルカタログ・HTML整合性検証ツール（ビルド不要構成）"
     )
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG)
-    parser.add_argument("--templates", type=Path, default=DEFAULT_TEMPLATES)
     parser.add_argument("--docs", type=Path, default=DEFAULT_DOCS)
     parser.add_argument(
         "--validate-only",
@@ -645,12 +424,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="生成結果と既存 docs/ の一致を確認する（差分があれば終了コード1）",
-    )
-    parser.add_argument(
-        "--sync-data",
-        action="store_true",
-        help="docs/data/catalog.json にも整形済みJSONを出力・照合する",
+        help="catalog.json および docs/ 配下のポータルHTML・アセット整合性を検証する（互換オプション）",
     )
     return parser.parse_args(argv)
 
@@ -658,28 +432,21 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
-        result = build_portal(
+        result = validate_portal(
             args.catalog,
-            args.templates,
             args.docs,
             validate_only=args.validate_only,
-            check=args.check,
-            sync_data=args.sync_data,
         )
     except (ValidationError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
     counts = result["counts"]
-    summary = (
+    print(
         f"OK: items={counts['items']} (published={counts['published_items']}), "
         f"collections={counts['collections']}, roadmap={counts['roadmap']}, "
         f"changelog={counts['changelog']}"
     )
-    if args.check and not result["synced"]:
-        print(f"DIFF: 生成物と docs/ に差分があります ({summary})", file=sys.stderr)
-        return 1
-    print(summary)
     return 0
 
 

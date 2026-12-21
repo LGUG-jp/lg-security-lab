@@ -1,10 +1,11 @@
-/* Shared Portal & Topic Header (Single Source of Truth)
- * Built by tools/portal/build.py -> docs/assets/portal-header.css
+/* Shared Portal, Topic & Quiz Header (Single Source of Truth)
+ * Directly maintained in docs/assets/portal-header.css
  */
 
 :root {
   --header-h: 64px;
   --max-w: 1200px;
+  --header-font-sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
 }
 
 html {
@@ -18,6 +19,23 @@ html {
   z-index: 100;
   background: #081629;
   border-bottom: 1px solid #24405a;
+  color: #f1f7ff;
+  font-family: var(--header-font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.site-header *,
+.site-header *::before,
+.site-header *::after {
+  box-sizing: border-box;
+}
+
+.site-header button,
+.site-header a {
+  font-family: inherit;
+  line-height: inherit;
 }
 
 .site-header :where(a, button):focus-visible {
@@ -25,7 +43,11 @@ html {
   outline-offset: 2px;
 }
 
-.header-inner {
+.site-header .header-inner {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -33,13 +55,13 @@ html {
   min-height: var(--header-h);
 }
 
-.brand-group {
+.site-header .brand-group {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.brand-btn {
+.site-header .brand-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -55,11 +77,11 @@ html {
   white-space: nowrap;
 }
 
-.brand-btn:hover {
+.site-header .brand-btn:hover {
   color: #92edff;
 }
 
-.brand-mark {
+.site-header .brand-mark {
   width: 28px;
   height: 28px;
   display: grid;
@@ -67,18 +89,18 @@ html {
   flex: none;
 }
 
-.brand-mark svg {
+.site-header .brand-mark svg {
   width: 22px;
   height: 22px;
 }
 
-.main-nav {
+.site-header .main-nav {
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.nav-btn {
+.site-header .nav-btn {
   display: inline-flex;
   align-items: center;
   background: transparent;
@@ -94,26 +116,26 @@ html {
   white-space: nowrap;
 }
 
-.nav-btn:hover,
-.nav-btn[aria-current="page"] {
+.site-header .nav-btn:hover,
+.site-header .nav-btn[aria-current="page"] {
   background: #193650;
   color: #92edff;
 }
 
-.main-nav .nav-btn[data-nav="catalog"] {
+.site-header .main-nav .nav-btn[data-nav="catalog"] {
   color: #a2efff;
   border: 1px solid #486e8a;
   margin-left: 8px;
 }
 
-.header-right {
+.site-header .header-right {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.github-link,
-.menu-toggle {
+.site-header .github-link,
+.site-header .menu-toggle {
   color: #d8e6f7;
   background: #10263f;
   border: 1px solid #355472;
@@ -122,7 +144,7 @@ html {
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.github-link {
+.site-header .github-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -133,38 +155,41 @@ html {
   white-space: nowrap;
 }
 
-.github-link:hover,
-.menu-toggle:hover {
+.site-header .github-link:hover,
+.site-header .menu-toggle:hover {
   color: #ffffff;
   background: #193650;
   border-color: #63d7ed;
 }
 
-.menu-toggle {
+.site-header .menu-toggle {
   display: none;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
-.mobile-drawer {
+.site-header .mobile-drawer {
   display: none;
   border-top: 1px solid #24405a;
   background: #0d2137;
   padding: 12px 20px 18px;
 }
 
-.mobile-drawer.is-open {
+.site-header .mobile-drawer.is-open {
   display: block;
 }
 
-.mobile-nav-list {
+.site-header .mobile-nav-list {
   display: grid;
   gap: 6px;
 }
 
-.mobile-nav-list .nav-btn {
+.site-header .mobile-nav-list .nav-btn {
   text-align: left;
   padding: 11px 12px;
   font-size: 0.95rem;
@@ -172,12 +197,19 @@ html {
 }
 
 @media (max-width: 760px) {
-  .main-nav {
+  .site-header .main-nav,
+  .site-header .github-link {
     display: none;
   }
 
-  .menu-toggle {
+  .site-header .menu-toggle {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-header .header-inner {
+    padding: 0 16px;
   }
 }
 

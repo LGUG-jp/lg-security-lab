@@ -1,0 +1,41 @@
+name: Verify Portal & Quiz
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate portal catalog and files
+        run: python3 tools/portal/build.py --check
+
+      - name: Run portal Python unit tests
+        run: python3 -m unittest discover -s tools/portal -p "test_*.py" -v
+
+      - name: Run portal ES Modules unit tests
+        run: node --test tools/portal/test_portal_modules.mjs
+
+      - name: Validate quiz bank and run engine tests
+        run: |
+          python3 tools/quiz/validate.py
+          node --test tools/quiz/test_engine.mjs
