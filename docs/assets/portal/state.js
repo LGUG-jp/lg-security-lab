@@ -73,6 +73,9 @@ export function buildHash(state) {
 
 export function applyHashToState(hash, state) {
   const rawHash = hash || "";
+  if (rawHash === "#main") {
+    return { scrollToId: "main", openItemId: null, preserveState: true, focusTargetId: "main" };
+  }
   Object.assign(state, {
     page: "home",
     query: "",

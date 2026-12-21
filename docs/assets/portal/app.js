@@ -127,6 +127,9 @@ function applyHashSideEffects(route) {
       const fold = target.tagName === "DETAILS" ? target : target.querySelector("details");
       if (fold) fold.open = true;
       target.scrollIntoView({ behavior: "auto" });
+      if (route.focusTargetId === route.scrollToId && typeof target.focus === "function") {
+        target.focus({ preventScroll: true });
+      }
     }
   }
   if (route.openItemId) {
@@ -215,6 +218,10 @@ function fallbackCopy(text) {
 function syncFromLocation() {
   if (!initialized) return;
   const route = applyHashToState(window.location.hash, state);
+  if (route && route.preserveState) {
+    applyHashSideEffects(route);
+    return;
+  }
   render(false, true);
   if (route && route.scrollToId) {
     applyHashSideEffects(route);
@@ -227,6 +234,14 @@ function syncFromLocation() {
 function bindEventsOnce() {
   if (eventsBound) return;
   eventsBound = true;
+
+  document.querySelector('a.skip-link[href="#main"]')?.addEventListener("click", (e) => {
+    const main = document.getElementById("main");
+    if (!main) return;
+    e.preventDefault();
+    main.scrollIntoView({ behavior: "auto" });
+    main.focus({ preventScroll: true });
+  });
 
   document.getElementById("brand-home-btn")?.addEventListener("click", () => goToHome());
   document.getElementById("crumb-home-btn")?.addEventListener("click", () => goToHome());

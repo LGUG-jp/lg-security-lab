@@ -7,6 +7,18 @@
 import { fetchCatalog } from "./catalog.js";
 import { escapeHtml } from "./state.js";
 
+export const HUB_ANCHOR_ID_MAP = {
+  "guide-01-ai-vuln-hearing": "guide-01",
+  "guide-02-ai-vuln-practical": "guide-02",
+  "guide-03-ai-vuln-low-cost": "guide-03",
+  "guide-04-ai-vuln-mic-13": "guide-04",
+  "guide-05-ai-vuln-ciso": "guide-05",
+  "tool-ai-vuln-hearing": "tool-hearing",
+  "tool-ai-vuln-lowcost": "tool-lowcost",
+  "tool-ai-vuln-contract": "tool-contract",
+  "training-ai-vuln-2026": "training-ai-vuln",
+};
+
 export function resolveTopicHref(href, rootPrefix = "../../") {
   if (!href) return "#";
   if (/^https?:\/\//i.test(href) || href.startsWith("#")) return href;
@@ -55,7 +67,30 @@ function renderActionLinks(item, rootPrefix, buttonSizeClass = "") {
   return links.join("\n                ");
 }
 
-export function renderHubIndexRow(item, rootPrefix = "../../") {
+function collectExistingAnchorMap(listEl) {
+  const map = new Map();
+  if (!listEl || typeof listEl.querySelectorAll !== "function") return map;
+  for (const row of listEl.querySelectorAll("article[id]")) {
+    const id = row.getAttribute("id");
+    const link = row.querySelector("a[href]");
+    const href = link ? link.getAttribute("href") : "";
+    if (id && href) map.set(href, id);
+  }
+  return map;
+}
+
+export function resolveHubAnchorId(item, rootPrefix = "../../", existingAnchorMap = null) {
+  if (existingAnchorMap && item.primaryAction && item.primaryAction.url) {
+    const resolvedHref = resolveTopicHref(item.primaryAction.url, rootPrefix);
+    if (existingAnchorMap.has(resolvedHref)) {
+      return existingAnchorMap.get(resolvedHref);
+    }
+  }
+  return HUB_ANCHOR_ID_MAP[item.id] || item.id;
+}
+
+export function renderHubIndexRow(item, rootPrefix = "../../", anchorId = null) {
+  const rowId = anchorId || resolveHubAnchorId(item, rootPrefix);
   const typePill = item.type === "tool"
     ? '<span class="index-pill index-pill-tool">Webツール</span>'
     : item.type === "training"
@@ -66,7 +101,7 @@ export function renderHubIndexRow(item, rootPrefix = "../../") {
     : item.updatedAt;
 
   return `
-            <article class="index-row" data-item-id="${escapeHtml(item.id)}">
+            <article class="index-row" id="${escapeHtml(rowId)}" data-item-id="${escapeHtml(item.id)}">
               <div>
                 <div class="index-row-meta">
                   ${typePill}
@@ -110,6 +145,10 @@ export function renderTopicCard(item, rootPrefix = "../../") {
         </article>`;
 }
 
+export function renderEmptyTopicNotice() {
+  return '<p class="topic-empty-message">現在公開中の資料はありません。</p>';
+}
+
 export async function syncTopicPage(doc = document, fetchImpl = fetch) {
   const body = doc.body;
   if (!body) return false;
@@ -140,10 +179,17 @@ export async function syncTopicPage(doc = document, fetchImpl = fetch) {
         ? items
         : items.filter((item) => types.includes(item.type));
       const style = listEl.dataset.topicListStyle || "topic-card";
-      if (!filtered.length) continue;
+
+      if (!filtered.length) {
+        listEl.innerHTML = renderEmptyTopicNotice();
+        continue;
+      }
 
       if (style === "hub-index") {
-        listEl.innerHTML = filtered.map((item) => renderHubIndexRow(item, rootPrefix)).join("\n");
+        const existingAnchors = collectExistingAnchorMap(listEl);
+        listEl.innerHTML = filtered
+          .map((item) => renderHubIndexRow(item, rootPrefix, resolveHubAnchorId(item, rootPrefix, existingAnchors)))
+          .join("\n");
       } else {
         listEl.innerHTML = filtered.map((item) => renderTopicCard(item, rootPrefix)).join("\n");
       }
