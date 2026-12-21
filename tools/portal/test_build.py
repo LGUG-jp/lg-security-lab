@@ -312,5 +312,31 @@ class PortalBuildTest(unittest.TestCase):
             rendered = (docs_dir / "index.html").read_text(encoding="utf-8")
             self.assertIn("pub=5;tr=1;gu=2;tl=1;rs=1;ai=5;", rendered)
 
+    def test_topic_pages_share_unified_header_width_and_new_tab_content_links(self) -> None:
+        import re
+
+        portal_home_css = (build.DEFAULT_DOCS / "assets" / "portal-home.css").read_text(encoding="utf-8")
+        portal_css = (build.DEFAULT_DOCS / "assets" / "portal.css").read_text(encoding="utf-8")
+        self.assertIn("--max-w: 1200px;", portal_home_css)
+        self.assertIn("--max-w: 1200px;", portal_css)
+
+        index_html = (build.DEFAULT_DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<span class="hero-line">自治体の情報セキュリティを、</span>', index_html)
+        self.assertIn('<span class="hero-line">共に支える。</span>', index_html)
+
+        for slug in ("ai-vulnerability", "architecture", "governance", "global-threats"):
+            html = (build.DEFAULT_DOCS / "topics" / slug / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<header class="site-header site-header-static">', html, slug)
+            self.assertIn('href="../../index.html#catalog?type=training"', html, slug)
+            for m in re.finditer(
+                r'<a\b[^>]*\bhref="\.\./\.\./(?:guides|research|tools|training)/[^"]+\.html(?:#[^"]*)?"[^>]*>',
+                html,
+            ):
+                tag = m.group(0)
+                if "download" in tag:
+                    continue
+                self.assertIn('target="_blank"', tag, f"{slug}: {tag}")
+                self.assertIn('rel="noopener"', tag, f"{slug}: {tag}")
+
 if __name__ == "__main__":
     unittest.main()

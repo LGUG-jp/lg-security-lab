@@ -10,26 +10,38 @@
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
 
-  <nav class="site-nav" aria-label="サイトナビゲーション">
-    <div class="wrap site-nav-inner">
-      <a class="brand" href="../../index.html">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <path fill="#48d5c6" d="M20 2L35 8V19C35 29 28 35 20 38C12 35 5 29 5 19V8L20 2Z"/>
-          <path fill="none" stroke="#071d33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M13 20L18 25L28 14"/>
-        </svg>
-        <span>LG-Security-Lab</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="../../index.html#categories">コンテンツ</a></li>
-        <li><a href="../../index.html#training">研修</a></li>
-        <li><a href="../../index.html#guides">実務ガイド</a></li>
-        <li><a href="../../index.html#topics">テーマ</a></li>
-        <li><a href="../../index.html#howto">利用方法</a></li>
-        <li><a href="../../index.html#contribute">改善に参加する</a></li>
-        <li><a href="https://github.com/LGUG-jp/lg-security-lab">GitHub</a></li>
-      </ul>
+  <header class="site-header site-header-static">
+    <div class="wrap header-inner">
+      <div class="brand-group">
+        <a class="brand-btn" href="../../index.html" aria-label="LG-Security-Lab トップページへ戻る">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path fill="#38d9f5" d="M20 2L35 8V19C35 29 28 35 20 38C12 35 5 29 5 19V8L20 2Z"/>
+              <path fill="none" stroke="#0b1f3a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M13 20L18 25L28 14"/>
+            </svg>
+          </span>
+          <span>LG-Security-Lab</span>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-btn" data-nav="learn" href="../../index.html#catalog?type=training">学ぶ</a>
+        <a class="nav-btn" data-nav="reference" href="../../index.html#catalog?type=guide">調べる</a>
+        <a class="nav-btn" data-nav="practice" href="../../index.html#catalog?type=tool">実務に使う</a>
+        <a class="nav-btn" data-nav="research" href="../../index.html#catalog?type=research">研究・動向</a>
+        <a class="nav-btn" data-nav="catalog" href="../../index.html#catalog">資料を探す</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="github-link" href="https://github.com/LGUG-jp/lg-security-lab" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          GitHub
+        </a>
+      </div>
     </div>
-  </nav>
+  </header>
 
   <header class="hero topic-hero">
     <div class="wrap">
@@ -51,7 +63,7 @@
           <p>法令・指針・技術的助言の違い、8項目の対策、適用関係、庁内体制、施行に向けた準備と証跡を整理。</p>
           <p class="resource-meta">対象：全庁の管理職・情報システム・契約・監査・各所管課<br>情報基準日：<time datetime="2026-12-17">2026-12-17</time></p>
           <div class="card-footer action-group resource-actions">
-            <a class="btn btn-primary" href="../../guides/governance/08_local-government-cybersecurity-governance-guide.html" aria-label="地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイドをHTMLで読む">HTMLで読む</a>
+            <a class="btn btn-primary" href="../../guides/governance/08_local-government-cybersecurity-governance-guide.html" aria-label="地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイドをHTMLで読む" target="_blank" rel="noopener">HTMLで読む</a>
             <a class="btn btn-outline" href="../../guides/governance/08_local-government-cybersecurity-governance-guide.md" download="08_local-government-cybersecurity-governance-guide.md" aria-label="地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイドのMarkdownをダウンロード">Markdownを保存</a>
           </div>
         </article>
@@ -65,7 +77,7 @@
           <h3>令和8年度 自治体職員向け情報セキュリティ研修</h3>
           <p>全21枚（表紙＋本文01〜20）。全職員向けの研修資料です（編集可能版あり）。</p>
           <div class="card-footer action-group resource-actions">
-            <a class="btn btn-blue" href="../../training/general/2026/R8_security_common_view.html">閲覧用スライドを開く</a>
+            <a class="btn btn-blue" href="../../training/general/2026/R8_security_common_view.html" target="_blank" rel="noopener">閲覧用スライドを開く</a>
             <a class="btn btn-outline" href="../../training/general/2026/R8_security_common.html" download="R8_security_common.html">編集可能版を保存</a>
           </div>
         </article>
@@ -74,7 +86,7 @@
           <h3>令和8年度 管理職向け情報セキュリティ研修</h3>
           <p>全21枚（個人受講20〜30分）。組織体制・委託管理・初動判断を扱う管理職向け教材です（編集可能版あり）。</p>
           <div class="card-footer action-group resource-actions">
-            <a class="btn btn-blue" href="../../training/management/2026/R8_management_view.html">閲覧用スライドを開く</a>
+            <a class="btn btn-blue" href="../../training/management/2026/R8_management_view.html" target="_blank" rel="noopener">閲覧用スライドを開く</a>
             <a class="btn btn-outline" href="../../training/management/2026/R8_management.html" download="R8_management.html">編集可能版を保存</a>
           </div>
         </article>

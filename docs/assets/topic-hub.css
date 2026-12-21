@@ -1,47 +1,5 @@
 /* Shared styles for Theme Special Hub pages (layered on portal-home.css) */
 
-.hub-header-nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.hub-nav-link {
-  color: rgba(255, 255, 255, 0.88);
-  text-decoration: none;
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 7px 11px;
-  border-radius: var(--radius-sm);
-  transition: background 0.15s ease, color 0.15s ease;
-  white-space: nowrap;
-}
-
-.hub-nav-link:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-}
-
-.hub-nav-link[aria-current="page"] {
-  background: rgba(56, 217, 245, 0.18);
-  color: var(--accent-dark-fg);
-}
-
-.hub-brand-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 1.02rem;
-  letter-spacing: -0.01em;
-}
-
-.hub-brand-link:hover {
-  color: var(--accent-dark-fg);
-}
-
 /* Hub Hero */
 .hub-hero {
   background: linear-gradient(135deg, var(--brand-navy-deep) 0%, var(--brand-navy) 55%, var(--brand-navy-soft) 100%);
