@@ -2098,6 +2098,7 @@ a.theme-card:hover {
 .updates-scroll-box {
   max-height: 210px;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -2137,6 +2138,27 @@ a.theme-card:hover {
   .editorial-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  .updates-hint-scroll {
+    display: none;
+  }
+
+  .updates-scroll-box {
+    max-height: none;
+    overflow-y: visible;
+    overscroll-behavior-y: auto;
+    box-shadow: none;
+  }
+
+  .updates-scroll-box:not(.is-expanded) .timeline-item:nth-child(n + 4) {
+    display: none;
+  }
+
+  .updates-scroll-box:not(.is-expanded) .timeline-item:nth-child(3) {
+    border-bottom: 0;
   }
 }
 
