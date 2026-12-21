@@ -364,7 +364,7 @@ class PortalBuildTest(unittest.TestCase):
             self.assertIn('id="menu-toggle"', html, slug)
             self.assertIn('id="mobile-drawer"', html, slug)
             for nav_href in (
-                'href="../../index.html#catalog?type=training"',
+                'href="../../index.html#catalog?purpose=learn"',
                 'href="../../index.html#catalog?type=guide"',
                 'href="../../index.html#catalog?type=tool"',
                 'href="../../index.html#catalog?type=research"',
@@ -386,6 +386,14 @@ class PortalBuildTest(unittest.TestCase):
                 flags=re.S,
             ):
                 self.assertIn("↗", m.group(1), f"{slug}: missing ↗ in {m.group(0)}")
+
+        quiz_html = (build.DEFAULT_DOCS / "quiz" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../assets/portal-header.css"', quiz_html)
+        self.assertIn('src="../assets/portal-header.js"', quiz_html)
+        self.assertIn("<!-- SHARED_HEADER_START -->", quiz_html)
+        self.assertIn('<header class="site-header">', quiz_html)
+        self.assertIn('href="../index.html#catalog?purpose=learn"', quiz_html)
+
 
     def test_rejects_missing_required_template_asset(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -135,6 +135,12 @@
         "label": "国際脅威動向",
         "description": "ENISA・CISA・OWASP等の国際動向レポートと、再現可能な独立技術検証の共通手順。",
         "topic_href": "topics/global-threats/index.html"
+      },
+      {
+        "id": "elearning",
+        "label": "eラーニング・理解度テスト",
+        "description": "一般職員・情シス・管理職向けの自己学習・理解度テスト共通基盤（4分野横断・初期20問）。",
+        "topic_href": "quiz/index.html"
       }
     ],
     "formats": [
@@ -1091,7 +1097,7 @@
         "it_staff",
         "manager"
       ],
-      "theme": "governance",
+      "theme": "elearning",
       "version": "v1.0",
       "fiscal_year": "R8",
       "year": "2026",

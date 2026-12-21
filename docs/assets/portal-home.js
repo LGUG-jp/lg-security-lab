@@ -3,6 +3,7 @@
   const RAW_CATALOG = dataEl ? JSON.parse(dataEl.textContent || "{}") : {};
   const TAX = RAW_CATALOG.taxonomies || {};
   const typeLabelMap = Object.fromEntries((TAX.types || []).map((t) => [t.id, t.label]));
+  const purposeLabelMap = Object.fromEntries((TAX.purposes || []).map((p) => [p.id, p.label]));
   const themeLabelMap = Object.fromEntries((TAX.themes || []).map((t) => [t.id, t.label]));
   const audienceLabelMap = Object.fromEntries((TAX.audiences || []).map((a) => [a.id, a.label]));
 
@@ -18,6 +19,7 @@
     .filter((item) => item.published)
     .map((item) => ({
       id: item.id,
+      purpose: item.purpose,
       type: item.type,
       typeLabel: typeLabelMap[item.type] || item.type,
       title: item.title,
@@ -60,6 +62,7 @@
   const state = {
     page: "home",
     query: "",
+    purpose: "all",
     type: "all",
     audience: "all",
     theme: "all",
@@ -133,6 +136,7 @@
       }
       const params = new URLSearchParams();
       if (state.query) params.set("q", state.query);
+      if (state.purpose !== "all") params.set("purpose", state.purpose);
       if (state.type !== "all") params.set("type", state.type);
       if (state.audience !== "all") params.set("audience", state.audience);
       if (state.theme !== "all") params.set("theme", state.theme);
@@ -174,6 +178,7 @@
     Object.assign(state, {
       page: "home",
       query: "",
+      purpose: "all",
       type: "all",
       audience: "all",
       theme: "all",
@@ -209,6 +214,7 @@
     if (idx === -1) return { scrollToId: null, openItemId: null };
     const params = new URLSearchParams(hash.slice(idx + 1));
     state.query = params.get("q") || "";
+    state.purpose = params.get("purpose") || "all";
     state.type = params.get("type") || "all";
     state.audience = params.get("audience") || "all";
     state.theme = params.get("theme") || "all";
@@ -243,6 +249,7 @@
   function getFilteredItems() {
     const q = normalizeSearch(state.query).trim().split(/\s+/).filter(Boolean);
     const filtered = CATALOG.filter((item) => {
+      if (state.purpose !== "all" && item.purpose !== state.purpose) return false;
       if (state.type !== "all" && item.type !== state.type) return false;
       if (state.audience !== "all" && !item.audiences.includes(state.audience)) return false;
       if (state.theme !== "all" && !item.themes.includes(state.theme)) return false;
@@ -283,11 +290,11 @@
       let active = false;
       if (state.page === "home" && target === "home") active = true;
       if (state.page === "catalog") {
-        if (target === "learn" && state.type === "training") active = true;
+        if (target === "learn" && (state.purpose === "learn" || state.type === "training" || state.type === "quiz")) active = true;
         else if (target === "reference" && state.type === "guide") active = true;
         else if (target === "practice" && state.type === "tool") active = true;
         else if (target === "research" && state.type === "research") active = true;
-        else if (target === "catalog" && state.type === "all") active = true;
+        else if (target === "catalog" && state.type === "all" && state.purpose === "all") active = true;
       }
       if (active) btn.setAttribute("aria-current", "page");
       else btn.removeAttribute("aria-current");
@@ -351,9 +358,12 @@
   function renderActiveChips() {
     const chips = [];
     if (state.query.trim()) chips.push({ key: "query", label: `キーワード: ${state.query.trim()}` });
+    if (state.purpose !== "all") {
+      chips.push({ key: "purpose", label: `目的: ${purposeLabelMap[state.purpose] || state.purpose}` });
+    }
     if (state.type !== "all") {
-      const map = { training: "研修", guide: "ガイド", research: "研究", tool: "Webツール" };
-      chips.push({ key: "type", label: `種別: ${map[state.type]}` });
+      const map = { training: "研修", guide: "ガイド", research: "研究", tool: "Webツール", quiz: "理解度テスト" };
+      chips.push({ key: "type", label: `種別: ${map[state.type] || state.type}` });
     }
     if (state.audience !== "all") chips.push({ key: "audience", label: `対象者: ${state.audience}` });
     if (state.theme !== "all") chips.push({ key: "theme", label: `テーマ: ${state.theme}` });
@@ -664,6 +674,7 @@
   function goToCatalog(overrides, options = {}) {
     state.page = "catalog";
     state.query = overrides.query !== undefined ? overrides.query : "";
+    state.purpose = overrides.purpose !== undefined ? overrides.purpose : "all";
     state.type = overrides.type !== undefined ? overrides.type : "all";
     state.audience = overrides.audience !== undefined ? overrides.audience : "all";
     state.theme = overrides.theme !== undefined ? overrides.theme : "all";
@@ -699,6 +710,7 @@
 
   function clearFilters() {
     state.query = "";
+    state.purpose = "all";
     state.type = "all";
     state.audience = "all";
     state.theme = "all";
@@ -732,7 +744,7 @@
     btn.addEventListener("click", () => {
       const nav = btn.getAttribute("data-nav");
       if (nav === "home") goToHome();
-      else if (nav === "learn") goToCatalog({ type: "training" });
+      else if (nav === "learn") goToCatalog({ purpose: "learn" });
       else if (nav === "reference") goToCatalog({ type: "guide" });
       else if (nav === "practice") goToCatalog({ type: "tool" });
       else if (nav === "research") goToCatalog({ type: "research" });
@@ -743,6 +755,12 @@
   document.querySelectorAll("[data-jump-type]").forEach((btn) => {
     btn.addEventListener("click", () => {
       goToCatalog({ type: btn.getAttribute("data-jump-type") });
+    });
+  });
+
+  document.querySelectorAll("[data-jump-purpose]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      goToCatalog({ purpose: btn.getAttribute("data-jump-purpose") });
     });
   });
 
@@ -781,6 +799,7 @@
 
   document.querySelectorAll(".type-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
+      state.purpose = "all";
       state.type = btn.getAttribute("data-type");
       render();
     });
@@ -898,6 +917,9 @@
   // Init dynamic counts
   for (const btn of document.querySelectorAll("[data-jump-type]")) {
     btn.querySelector(".purpose-count").textContent = "公開中 " + CATALOG.filter((x) => x.type === btn.dataset.jumpType).length + "件";
+  }
+  for (const btn of document.querySelectorAll("[data-jump-purpose]")) {
+    btn.querySelector(".purpose-count").textContent = "公開中 " + CATALOG.filter((x) => x.purpose === btn.dataset.jumpPurpose).length + "件";
   }
   for (const btn of document.querySelectorAll("[data-jump-audience]")) {
     btn.querySelector(".pill-sub").textContent = CATALOG.filter((x) => x.audiences.includes(btn.dataset.jumpAudience)).length + "件";

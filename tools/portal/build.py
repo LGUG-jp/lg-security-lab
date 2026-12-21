@@ -466,7 +466,7 @@ def render_shared_header(repo_url: str, *, prefix: str = "", interactive: bool =
             "        </a>"
         )
         nav_items = "\n".join([
-            f'        <a class="nav-btn" data-nav="learn" href="{idx}#catalog?type=training">学ぶ</a>',
+            f'        <a class="nav-btn" data-nav="learn" href="{idx}#catalog?purpose=learn">学ぶ</a>',
             f'        <a class="nav-btn" data-nav="reference" href="{idx}#catalog?type=guide">調べる</a>',
             f'        <a class="nav-btn" data-nav="practice" href="{idx}#catalog?type=tool">実務に使う</a>',
             f'        <a class="nav-btn" data-nav="research" href="{idx}#catalog?type=research">研究・動向</a>',
@@ -474,7 +474,7 @@ def render_shared_header(repo_url: str, *, prefix: str = "", interactive: bool =
         ])
         mobile_items = "\n".join([
             f'        <a class="nav-btn" data-nav="home" href="{idx}">トップページ</a>',
-            f'        <a class="nav-btn" data-nav="learn" href="{idx}#catalog?type=training">学ぶ（研修・入門）</a>',
+            f'        <a class="nav-btn" data-nav="learn" href="{idx}#catalog?purpose=learn">学ぶ（研修・理解度テスト）</a>',
             f'        <a class="nav-btn" data-nav="reference" href="{idx}#catalog?type=guide">調べる（実務ガイド）</a>',
             f'        <a class="nav-btn" data-nav="practice" href="{idx}#catalog?type=tool">実務に使う（Webツール）</a>',
             f'        <a class="nav-btn" data-nav="research" href="{idx}#catalog?type=research">研究・動向</a>',
@@ -562,6 +562,7 @@ def build_portal(
             updated_at=escape(catalog["site"]["updated_at"]),
             shared_header_html=render_shared_header(repo_url, prefix="", interactive=True),
             published_count=str(counts["published_items"]),
+            learn_count=str(sum(1 for i in published_items if i.get("purpose") == "learn")),
             training_count=str(by_type("training")),
             guide_count=str(by_type("guide")),
             tool_count=str(by_type("tool")),
@@ -571,6 +572,7 @@ def build_portal(
             theme_architecture_count=str(by_theme("architecture")),
             theme_ai_vuln_count=str(by_theme("ai-vulnerability")),
             theme_global_threats_count=str(by_theme("global-threats")),
+            theme_elearning_count=str(by_theme("elearning")),
             changelog_count=str(counts["changelog"]),
             inline_catalog_json=render_inline_json(catalog),
             noscript_catalog_html=render_noscript_catalog(catalog),
@@ -589,33 +591,41 @@ def build_portal(
                 in_sync = False
             written.append(f"assets/{asset_name}")
 
+        header_targets: list[tuple[Path, str]] = []
         topics_dir = docs_dir / "topics"
         if topics_dir.is_dir():
-            static_header = (
-                f"  {SHARED_HEADER_START}\n"
-                + render_shared_header(repo_url, prefix="../../", interactive=False)
-                + f"\n  {SHARED_HEADER_END}"
-            )
+            for topic_html in sorted(topics_dir.glob("*/index.html")):
+                header_targets.append((topic_html, "../../"))
+        quiz_index = docs_dir / "quiz" / "index.html"
+        if quiz_index.is_file():
+            header_targets.append((quiz_index, "../"))
+
+        if header_targets:
             header_re = re.compile(
                 rf"[ \t]*{re.escape(SHARED_HEADER_START)}.*?{re.escape(SHARED_HEADER_END)}",
                 flags=re.S,
             )
-            for topic_html in sorted(topics_dir.glob("*/index.html")):
-                raw = topic_html.read_text(encoding="utf-8")
+            for target_html, rel_prefix in header_targets:
+                static_header = (
+                    f"  {SHARED_HEADER_START}\n"
+                    + render_shared_header(repo_url, prefix=rel_prefix, interactive=False)
+                    + f"\n  {SHARED_HEADER_END}"
+                )
+                raw = target_html.read_text(encoding="utf-8")
                 start_cnt = raw.count(SHARED_HEADER_START)
                 end_cnt = raw.count(SHARED_HEADER_END)
                 if start_cnt != 1 or end_cnt != 1:
                     raise ValueError(
-                        f"共通ヘッダーマーカーが不正です（start={start_cnt}, end={end_cnt}）: {topic_html}"
+                        f"共通ヘッダーマーカーが不正です（start={start_cnt}, end={end_cnt}）: {target_html}"
                     )
                 if raw.index(SHARED_HEADER_START) > raw.index(SHARED_HEADER_END):
-                    raise ValueError(f"共通ヘッダーマーカーの順序が不正です: {topic_html}")
+                    raise ValueError(f"共通ヘッダーマーカーの順序が不正です: {target_html}")
                 updated, replaced = header_re.subn(lambda _: static_header, raw, count=1)
                 if replaced != 1:
-                    raise ValueError(f"共通ヘッダーの置換に失敗しました: {topic_html}")
-                if not _sync_file(topic_html, updated.encode("utf-8"), check=check):
+                    raise ValueError(f"共通ヘッダーの置換に失敗しました: {target_html}")
+                if not _sync_file(target_html, updated.encode("utf-8"), check=check):
                     in_sync = False
-                written.append(str(topic_html.relative_to(docs_dir)))
+                written.append(str(target_html.relative_to(docs_dir)))
 
     return {"counts": counts, "synced": in_sync, "written": written}
 
