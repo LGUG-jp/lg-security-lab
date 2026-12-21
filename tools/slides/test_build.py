@@ -16,6 +16,8 @@ from tools.slides import build as slide_build
 ROOT = Path(__file__).resolve().parents[2]
 STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
 STARTER_OUT = ROOT / "tools/slides/starter/starter_view.html"
+PATTERNS_SRC = ROOT / "tools/slides/patterns/patterns.src.html"
+PATTERNS_OUT = ROOT / "tools/slides/patterns/patterns_view.html"
 PUB_V11_SRC = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html"
 PUB_V11_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html"
 PUB_V11_EDIT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.html"
@@ -53,6 +55,8 @@ class SlideBuilderTests(unittest.TestCase):
         )
         # Generated starter_view.html must match --check
         rc = slide_build.main(["--check", str(STARTER_SRC), "-o", str(STARTER_OUT)])
+        self.assertEqual(rc, 0)
+        rc = slide_build.main(["--check", str(PATTERNS_SRC), "-o", str(PATTERNS_OUT)])
         self.assertEqual(rc, 0)
 
     def test_check_fails_when_output_tampered(self) -> None:

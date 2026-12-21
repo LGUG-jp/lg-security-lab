@@ -11,6 +11,7 @@ tools/slides/
 ├── DESIGN.md                 # デザインガイド正本（v1.2）
 ├── README.md                 # 本ドキュメント（使い方・運用ルール）
 ├── build.py                  # 単体HTMLビルダー（Python標準ライブラリのみ / --check / --editable 対応）
+├── check_visual_regression.py # Headless Chromium による表示回帰チェッカー（はみ出し・段階表示・スマホ・印刷）
 ├── test_build.py             # ビルダー・検証ルールの自動テスト
 ├── templates/
 │   └── deck.html.tmpl        # 単体HTMLシェル（CSP・版情報・UI枠）
@@ -26,6 +27,9 @@ tools/slides/
 ├── scripts/
 │   ├── viewer.js             # 閲覧制御（モード判定・ステップ・キーボード・タッチ・印刷状態維持）
 │   └── editor.js             # 編集版制御（葉ノード限定編集・Undo/Redo・配布用HTML出力）
+├── patterns/
+│   ├── patterns.src.html     # 表現パターン集（実装見本7型・原稿）
+│   └── patterns_view.html    # 表現パターン集の生成物（テーマ切替・3モード確認可）
 └── starter/
     ├── deck.src.html         # 新規教材用スターター原稿
     └── starter_view.html     # スターター原稿からの生成物
@@ -40,6 +44,7 @@ tools/slides/
 ```sh
 # 閲覧版（*_view.html）
 python3 tools/slides/build.py tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
+python3 tools/slides/build.py tools/slides/patterns/patterns.src.html -o tools/slides/patterns/patterns_view.html
 python3 tools/slides/build.py docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html
 python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management_view.html
 python3 tools/slides/build.py docs/training/general/2026/R8_security_common.src.html -o docs/training/general/2026/R8_security_common_view.html
@@ -47,6 +52,7 @@ python3 tools/slides/build.py docs/training/general/2026/R8_security_common.src.
 # 編集版（*.html / --editable 指定で editor.css・editor.js を埋め込み）
 python3 tools/slides/build.py --editable docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management.html
 python3 tools/slides/build.py --editable docs/training/general/2026/R8_security_common.src.html -o docs/training/general/2026/R8_security_common.html
+python3 tools/slides/build.py --editable docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.html
 ```
 
 ### 2. 原稿と生成物の一致を検証する（`--check`）
@@ -70,10 +76,14 @@ python3 tools/slides/build.py --watch docs/training/topics/ai-vulnerability/2026
 
 - 原稿（`*.src.html`）および共通CSS/JS/テンプレートの変更を検知して自動再ビルドします（外部パッケージ不要、`Ctrl+C` で終了）。
 
-### 4. 自動テストを実行する
+### 4. 自動テスト・ブラウザ表示回帰検査を実行する
 
 ```sh
+# ビルド・検証ルールのユニットテスト
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/slides -p "test_*.py" -v
+
+# Headless Chromium による表示回帰チェック（はみ出し・段階表示・スマホ縦スクロール・印刷・外部通信0件）
+PYTHONDONTWRITEBYTECODE=1 python3 tools/slides/check_visual_regression.py tools/slides/patterns/patterns_view.html
 ```
 
 ## 原稿HTML（`*.src.html`）の書き方
