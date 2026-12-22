@@ -159,6 +159,20 @@ class QuizValidateTest(unittest.TestCase):
                 with self.assertRaises(validate.QuizValidationError):
                     validate.validate_bank(data_dir, docs_dir=docs_dir)
 
+    def test_rejects_boolean_count_and_reserved_filter_ids(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, docs_dir, manifest, _ = _make_sample_bank(Path(tmp))
+            for key in ("counts", "audiences", "difficulties"):
+                with self.subTest(key=key):
+                    invalid = copy.deepcopy(manifest)
+                    if key == "counts":
+                        invalid["genres"][0]["counts"]["general"]["basic"] = True
+                    else:
+                        invalid[key].append({"id": "all", "label": "全部"})
+                    (data_dir / "manifest.json").write_text(json.dumps(invalid), encoding="utf-8")
+                    with self.assertRaisesRegex(validate.QuizValidationError, "counts|予約語"):
+                        validate.validate_bank(data_dir, docs_dir=docs_dir, check_counts=key == "counts")
+
     def test_rejects_mismatched_counts_and_syncs_manifest(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             data_dir, docs_dir, manifest, _ = _make_sample_bank(Path(tmp))

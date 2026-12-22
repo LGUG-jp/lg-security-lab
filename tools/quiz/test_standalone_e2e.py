@@ -177,10 +177,12 @@ def generate_standalone_from_http(
                     document.getElementById('clear-all-genres-btn').click();
                     const gov = document.getElementById('genre-governance');
                     gov.click();
+                    document.getElementById('mode-test').click();
                     const count5 = document.getElementById('count-5');
                     count5.checked = true;
                     count5.dispatchEvent(new Event('change', { bubbles: true }));
                     document.getElementById('start-quiz-btn').click();
+                    document.getElementById('audience-general').click();
                     return true;
                 })()""",
                 await_promise=False,
@@ -195,14 +197,23 @@ def generate_standalone_from_http(
                 f"版付きURLで取得されていません: {after_single_genre_reqs[0]}"
             )
 
-            # 設定画面へ戻り、全ジャンルを選択してテストモード・10問で配布用単一HTMLを出力
-            eval_js(cdp, "document.getElementById('abort-quiz-btn').click(); true", await_promise=False)
-            eval_js(cdp, "document.getElementById('confirm-dialog-ok').click(); true", await_promise=False)
+            # 取得中の対象者変更は、開始済みの受験とその再出題には反映しない。
+            for retry in (False, True):
+                if retry:
+                    eval_js(cdp, "document.getElementById('retry-wrong-btn').click()")
+                eval_js(cdp, "document.getElementById('finish-test-btn').click()")
+                eval_js(cdp, "document.getElementById('confirm-dialog-ok').click()")
+                wait_until(cdp, "!document.getElementById('view-result').hidden")
+                meta = eval_js(cdp, "document.getElementById('result-meta-line').textContent")
+                assert "対象：全対象者" in meta, meta
+
+            eval_js(cdp, "document.getElementById('back-to-setup-btn').click()")
             wait_until(cdp, "!document.getElementById('view-setup').hidden")
 
             busy = eval_js(
                 cdp,
                 """(() => {
+                    document.getElementById('audience-all').click();
                     document.getElementById('select-all-genres-btn').click();
                     const modeTest = document.getElementById('mode-test');
                     modeTest.checked = true;

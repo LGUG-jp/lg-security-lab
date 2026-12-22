@@ -134,6 +134,8 @@ def validate_bank(
 
     audience_id_list = _validate_id_list(manifest.get("audiences"), "audiences")
     difficulty_id_list = _validate_id_list(manifest.get("difficulties"), "difficulties")
+    if "all" in audience_id_list or "all" in difficulty_id_list:
+        raise QuizValidationError("対象者・難易度のIDに集計用の予約語 all は使用できません")
     type_id_list = _validate_id_list(manifest.get("question_types"), "question_types")
     audience_ids = set(audience_id_list)
     difficulty_ids = set(difficulty_id_list)
@@ -322,7 +324,10 @@ def validate_bank(
         genre_counts[genre_id] = expected_counts
         if check_counts:
             actual_counts = g_entry.get("counts")
-            if actual_counts != expected_counts:
+            # Python では True == 1、False == 0 だが、ブラウザは真偽値を件数として扱わない。
+            if actual_counts != expected_counts or any(
+                type(value) is not int for row in actual_counts.values() for value in row.values()
+            ):
                 raise QuizValidationError(
                     f"{g_ctx}.counts が実問題数と一致しません（`python tools/quiz/validate.py --sync-counts` で同期してください）"
                 )

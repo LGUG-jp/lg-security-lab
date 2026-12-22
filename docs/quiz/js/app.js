@@ -207,17 +207,6 @@ async function fetchText(url) {
   return res.text();
 }
 
-function rebuildAllQuestionsFromCache() {
-  const merged = [];
-  if (state.manifest && Array.isArray(state.manifest.genres)) {
-    for (const g of state.manifest.genres) {
-      const list = state.loadedGenres.get(g.id);
-      if (list) merged.push(...list);
-    }
-  }
-  state.allQuestions = merged;
-}
-
 async function ensureGenresLoaded(genreIds) {
   if (isStandalone || !state.manifest) return state.allQuestions;
   const uniqueIds = Array.from(new Set(genreIds));
@@ -239,7 +228,6 @@ async function ensureGenresLoaded(genreIds) {
         const approved = (payload.questions || []).filter((q) => q && q.status === "approved");
         state.loadedGenres.set(genreId, approved);
         state.genreLoadPromises.delete(genreId);
-        rebuildAllQuestionsFromCache();
         return approved;
       })
       .catch((err) => {
@@ -336,8 +324,8 @@ async function loadBank() {
     }
 
     // 旧形式 manifest.json（counts 未定義）のフォールバック：全ジャンルを一括取得
-    await ensureGenresLoaded(manifest.genres.map((g) => g.id));
-    applyLoadedBank(manifest, state.allQuestions, { hasManifestCounts: false });
+    const questions = await ensureGenresLoaded(manifest.genres.map((g) => g.id));
+    applyLoadedBank(manifest, questions, { hasManifestCounts: false });
   } catch (err) {
     el.loading.hidden = true;
     if (!isStandalone && window.location.protocol === "file:") {
@@ -555,8 +543,8 @@ function renderHistoryPanel() {
   }
 }
 
-function startSession(sessionObj, { mode = state.config.mode } = {}) {
-  state.session = { ...sessionObj, mode };
+function startSession(sessionObj, { mode, audience } = state.config) {
+  state.session = { ...sessionObj, mode, audience };
   state.currentIndex = 0;
   state.answers = {};
   state.studyChecked = {};
@@ -783,7 +771,7 @@ function finalizeSession() {
   if (state.history?.enabled) {
     const rec = storage.recordSession(graded, {
       mode: state.session.mode,
-      audience: state.config.audience,
+      audience: state.session.audience,
       bankVersion: state.manifest.bank_version,
     });
     state.history = { ...rec.state, available: storage.isAvailable() };
@@ -806,10 +794,8 @@ function renderResults({ saveFailed = false } = {}) {
     minute: "2-digit",
   });
   const modeLabel = state.session && state.session.mode === "study" ? "学習モード" : "テストモード";
-  const audLabel =
-    state.config.audience === "all"
-      ? "全対象者"
-      : state.audienceLabels.get(state.config.audience) || state.config.audience;
+  const { audience } = state.session;
+  const audLabel = audience === "all" ? "全対象者" : state.audienceLabels.get(audience) || audience;
   el.resultMetaLine.textContent = `${modeLabel} ／ 対象：${audLabel} ／ 実施：${nowStr} ／ 問題バンク v${state.manifest.bank_version}`;
   el.resultAccuracy.textContent = `${res.accuracy}%`;
   el.resultFraction.textContent = `${res.correctCount} / ${res.total} 問正解`;
@@ -1065,7 +1051,7 @@ el.setupForm.addEventListener("submit", async (ev) => {
       priorityMode: priority,
       history: state.history?.enabled ? state.history : null,
     });
-    startSession(sessionObj, { mode });
+    startSession(sessionObj, { mode, audience });
   } catch (err) {
     const errText =
       err instanceof Error ? err.message : "問題データの読み込みに失敗しました。";
@@ -1175,7 +1161,7 @@ el.finishTestBtn.addEventListener("click", async () => {
 el.retryWrongBtn.addEventListener("click", () => {
   if (!state.lastResult || state.lastResult.wrongQuestions.length === 0) return;
   const retrySession = buildRetrySession(state.lastResult.wrongQuestions);
-  startSession(retrySession, { mode: state.session ? state.session.mode : state.config.mode });
+  startSession(retrySession, state.session);
 });
 
 el.printResultBtn.addEventListener("click", () => {
