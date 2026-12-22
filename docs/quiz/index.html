@@ -142,8 +142,11 @@
             <div class="pool-status-bar" id="pool-status-bar" role="status" aria-live="polite"></div>
 
             <div class="setup-submit-row">
+              <button type="button" class="btn btn-outline btn-lg" id="export-standalone-btn">配布用単一HTMLを出力</button>
               <button type="submit" class="btn btn-primary btn-lg" id="start-quiz-btn">テストを開始する</button>
             </div>
+            <p class="export-hint">※「配布用単一HTMLを出力」は現在の条件（上限50問）で、庁内共有フォルダ配布・<code>file://</code> 直開き対応の1ファイルHTMLを生成します（外部通信なし・履歴保存なし）。</p>
+            <p class="export-status-msg" id="export-status-msg" role="status" aria-live="polite" hidden></p>
           </form>
 
           <aside class="card history-card" aria-labelledby="history-heading">

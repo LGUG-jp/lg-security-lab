@@ -1,4 +1,5 @@
 :root {
+  --max-w: 1200px;
   --bg: #f4f7fb;
   --surface: #ffffff;
   --surface-alt: #f8fafc;
@@ -497,6 +498,95 @@ main {
 .setup-submit-row {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.export-hint {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.export-status-msg {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 600;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--ok-ink);
+}
+
+.export-status-msg.is-error {
+  background: var(--ng-bg);
+  border-color: var(--ng-border);
+  color: var(--ng-ink);
+}
+
+.standalone-kicker {
+  margin: 0 0 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+}
+
+.standalone-start-card {
+  max-width: 780px;
+}
+
+.standalone-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.standalone-meta-grid > div {
+  min-width: 0;
+}
+
+.standalone-meta-wide {
+  grid-column: 1 / -1;
+}
+
+.standalone-meta-grid dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin: 0 0 2px;
+}
+
+.standalone-meta-grid dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.related-material-text {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.related-offline-note {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
 }
 
 /* History Panel */
@@ -1050,6 +1140,7 @@ main {
 }
 
 .app-footer-inner {
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1099,7 +1190,8 @@ main {
 
   .two-col-fields,
   .radio-card-row,
-  .genre-grid {
+  .genre-grid,
+  .standalone-meta-grid {
     grid-template-columns: 1fr;
   }
 }

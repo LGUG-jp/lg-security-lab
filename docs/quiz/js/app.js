@@ -6,8 +6,21 @@ import {
   buildRetrySession,
 } from "./engine.js";
 import { createStorageAdapter } from "./storage.js";
+import {
+  MAX_EXPORT_QUESTIONS,
+  buildExportFilename,
+  selectQuestionsForExport,
+  buildStandaloneHtml,
+} from "./exporter.js";
 
-const storage = createStorageAdapter();
+const STANDALONE_PAYLOAD =
+  typeof window !== "undefined" && window.__LG_QUIZ_STANDALONE__
+    ? window.__LG_QUIZ_STANDALONE__
+    : null;
+const isStandalone = Boolean(STANDALONE_PAYLOAD);
+
+const storage = isStandalone ? null : createStorageAdapter();
+let exporting = false;
 
 const state = {
   manifest: null,
@@ -16,7 +29,7 @@ const state = {
   audienceLabels: new Map(),
   difficultyLabels: new Map(),
   typeLabels: new Map(),
-  history: storage.load(),
+  history: storage?.load(),
   config: {
     mode: "study",
     audience: "all",
@@ -51,6 +64,8 @@ const el = {
   clearAllGenresBtn: document.getElementById("clear-all-genres-btn"),
   poolStatusBar: document.getElementById("pool-status-bar"),
   startQuizBtn: document.getElementById("start-quiz-btn"),
+  exportStandaloneBtn: document.getElementById("export-standalone-btn"),
+  exportStatusMsg: document.getElementById("export-status-msg"),
 
   historyEnabledToggle: document.getElementById("history-enabled-toggle"),
   storageUnavailableMsg: document.getElementById("storage-unavailable-msg"),
@@ -178,20 +193,70 @@ async function fetchJson(url) {
   return res.json();
 }
 
+async function fetchText(url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) {
+    throw new Error(`${url} の取得に失敗しました (HTTP ${res.status})`);
+  }
+  return res.text();
+}
+
+function applyLoadedBank(manifest, approvedQuestions) {
+  state.manifest = manifest;
+  state.genreLabels = new Map(manifest.genres.map((g) => [g.id, g.label]));
+  state.audienceLabels = new Map(manifest.audiences.map((a) => [a.id, a.label]));
+  state.difficultyLabels = new Map(manifest.difficulties.map((d) => [d.id, d.label]));
+  state.typeLabels = new Map(manifest.question_types.map((t) => [t.id, t.label]));
+  state.allQuestions = approvedQuestions;
+
+  if (isStandalone && STANDALONE_PAYLOAD.config) {
+    const cfg = STANDALONE_PAYLOAD.config;
+    state.config.mode = cfg.mode === "test" ? "test" : "study";
+    state.config.audience = cfg.audience || "all";
+    state.config.difficulty = cfg.difficulty || "all";
+    state.config.genres = new Set(Array.isArray(cfg.genres) ? cfg.genres : manifest.genres.map((g) => g.id));
+    state.config.count = approvedQuestions.length;
+    state.config.priority = "random";
+  } else {
+    state.config.genres = new Set(manifest.genres.map((g) => g.id));
+  }
+
+  if (el.bankVersionBadge) {
+    el.bankVersionBadge.textContent = isStandalone
+      ? `問題バンク v${manifest.bank_version}（収録 ${approvedQuestions.length} 問）`
+      : `問題バンク v${manifest.bank_version}（全${approvedQuestions.length}問）`;
+  }
+  el.loading.hidden = true;
+  const fileNotice = document.getElementById("file-protocol-notice");
+  if (fileNotice) fileNotice.hidden = true;
+
+  if (!isStandalone) {
+    renderSetupControls();
+    renderHistoryPanel();
+  }
+  updatePoolStatus();
+  switchView("setup");
+  announce(`問題データを読み込みました。全${approvedQuestions.length}問が利用可能です。`);
+}
+
 async function loadBank() {
   el.loading.hidden = false;
   el.errorBox.hidden = true;
   try {
+    if (isStandalone) {
+      const manifest = STANDALONE_PAYLOAD.manifest;
+      const approved = (STANDALONE_PAYLOAD.questions || []).filter((q) => q && q.status === "approved");
+      if (!manifest || approved.length === 0) {
+        throw new Error("配布ファイルに有効な問題データが含まれていません。");
+      }
+      applyLoadedBank(manifest, approved);
+      return;
+    }
+
     const manifest = await fetchJson("data/manifest.json");
     const genrePayloads = await Promise.all(
       manifest.genres.map((g) => fetchJson(`data/${g.file}`))
     );
-
-    state.manifest = manifest;
-    state.genreLabels = new Map(manifest.genres.map((g) => [g.id, g.label]));
-    state.audienceLabels = new Map(manifest.audiences.map((a) => [a.id, a.label]));
-    state.difficultyLabels = new Map(manifest.difficulties.map((d) => [d.id, d.label]));
-    state.typeLabels = new Map(manifest.question_types.map((t) => [t.id, t.label]));
 
     const approved = [];
     for (const payload of genrePayloads) {
@@ -201,22 +266,10 @@ async function loadBank() {
         }
       }
     }
-    state.allQuestions = approved;
-    state.config.genres = new Set(manifest.genres.map((g) => g.id));
-
-    el.bankVersionBadge.textContent = `問題バンク v${manifest.bank_version}（全${approved.length}問）`;
-    el.loading.hidden = true;
-    const fileNotice = document.getElementById("file-protocol-notice");
-    if (fileNotice) fileNotice.hidden = true;
-
-    renderSetupControls();
-    renderHistoryPanel();
-    updatePoolStatus();
-    switchView("setup");
-    announce(`問題バンクを読み込みました。全${approved.length}問が利用可能です。`);
+    applyLoadedBank(manifest, approved);
   } catch (err) {
     el.loading.hidden = true;
-    if (window.location.protocol === "file:") {
+    if (!isStandalone && window.location.protocol === "file:") {
       const fileNotice = document.getElementById("file-protocol-notice");
       if (fileNotice) fileNotice.hidden = false;
       return;
@@ -321,32 +374,45 @@ function getCurrentMatchingPool() {
 }
 
 function updatePoolStatus() {
+  if (!el.poolStatusBar) return;
+  el.poolStatusBar.classList.remove("is-warn", "is-error");
+
+  if (isStandalone) {
+    const total = state.allQuestions.length;
+    el.poolStatusBar.textContent = `収録されている ${total} 問を出題します（開くたびに問題順・選択肢順をシャッフルします）。`;
+    if (el.startQuizBtn) el.startQuizBtn.disabled = total === 0;
+    return;
+  }
+
   const pool = getCurrentMatchingPool();
   const count = state.config.count;
-  el.poolStatusBar.classList.remove("is-warn", "is-error");
 
   if (state.config.genres.size === 0) {
     el.poolStatusBar.textContent = "ジャンルを1つ以上選択してください。";
     el.poolStatusBar.classList.add("is-error");
     el.startQuizBtn.disabled = true;
+    if (el.exportStandaloneBtn) el.exportStandaloneBtn.disabled = true;
     return;
   }
   if (pool.length === 0) {
     el.poolStatusBar.textContent = "現在の条件に一致する問題がありません。対象者・難易度・ジャンルを広げてください。";
     el.poolStatusBar.classList.add("is-error");
     el.startQuizBtn.disabled = true;
+    if (el.exportStandaloneBtn) el.exportStandaloneBtn.disabled = true;
     return;
   }
   el.startQuizBtn.disabled = false;
+  if (el.exportStandaloneBtn) el.exportStandaloneBtn.disabled = exporting;
   if (pool.length < count) {
-    el.poolStatusBar.textContent = `条件に一致する問題は ${pool.length} 問です（希望 ${count} 問より少ないため、最大 ${pool.length} 問で出題します）。`;
+    el.poolStatusBar.textContent = `条件に一致する問題は ${pool.length} 問です（希望 ${count} 問より少ないため、最大 ${pool.length} 問で出題・出力します）。`;
     el.poolStatusBar.classList.add("is-warn");
   } else {
-    el.poolStatusBar.textContent = `条件に一致する問題：${pool.length} 問中 ${count} 問を出題します。`;
+    el.poolStatusBar.textContent = `条件に一致する問題：${pool.length} 問中 ${count} 問を出題・出力します。`;
   }
 }
 
 function renderHistoryPanel() {
+  if (isStandalone || !el.historyEnabledToggle || !el.historySummary) return;
   state.history = storage.load();
   const available = state.history.available;
   el.historyEnabledToggle.checked = Boolean(state.history.enabled);
@@ -454,6 +520,22 @@ function renderQuestionNavStrip() {
 
 function renderRelatedMaterials(materials) {
   if (!Array.isArray(materials) || materials.length === 0) return null;
+  if (isStandalone) {
+    const container = createEl("div", "related-offline-wrap");
+    const wrap = createEl("div", "related-links");
+    for (const m of materials) {
+      wrap.appendChild(createEl("span", "related-material-text", `関連資料：${m.label}`));
+    }
+    container.appendChild(wrap);
+    container.appendChild(
+      createEl(
+        "p",
+        "related-offline-note",
+        "※オフライン配布版のため相対リンクを省略しています（詳細はLG-Security-Labポータルをご参照ください）。"
+      )
+    );
+    return container;
+  }
   const wrap = createEl("div", "related-links");
   for (const m of materials) {
     const a = createEl("a", "related-link", `${m.label} ↗`);
@@ -612,7 +694,7 @@ function finalizeSession() {
   state.reviewFilter = "all";
 
   let saveFailed = false;
-  if (state.history.enabled) {
+  if (state.history?.enabled) {
     const rec = storage.recordSession(graded, {
       mode: state.session.mode,
       audience: state.config.audience,
@@ -747,6 +829,84 @@ function renderReviewList() {
   });
 }
 
+async function handleExportStandalone() {
+  if (isStandalone || exporting || !el.exportStandaloneBtn) return;
+  const pool = getCurrentMatchingPool();
+  if (pool.length === 0) return;
+  const { mode, audience, difficulty, count } = state.config;
+  const genres = Array.from(state.config.genres);
+  exporting = true;
+
+  el.exportStandaloneBtn.disabled = true;
+  if (el.exportStatusMsg) {
+    el.exportStatusMsg.hidden = false;
+    el.exportStatusMsg.classList.remove("is-error");
+    el.exportStatusMsg.textContent = "配布用単一HTMLを生成しています…";
+  }
+
+  try {
+    const [cssText, engineCode, appCode] = await Promise.all([
+      fetchText("quiz.css"),
+      fetchText("js/engine.js"),
+      fetchText("js/app.js"),
+    ]);
+
+    const selection = selectQuestionsForExport(pool, {
+      count,
+      maxCount: MAX_EXPORT_QUESTIONS,
+    });
+    const now = new Date();
+    const html = buildStandaloneHtml({
+      manifest: state.manifest,
+      questions: selection.questions,
+      config: {
+        mode, audience, genres, difficulty,
+        requestedCount: selection.requestedCount,
+        poolCount: selection.poolCount,
+        shortfall: selection.shortfall,
+      },
+      cssText,
+      engineCode,
+      appCode,
+      exportedAt: now,
+    });
+
+    const filename = buildExportFilename(now);
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    const shortfallNote = selection.shortfall
+      ? `（条件一致 ${selection.actualCount} 問で出力）`
+      : "";
+    const msg = `配布用単一HTML「${filename}」（${selection.actualCount}問）を出力しました${shortfallNote}。`;
+    if (el.exportStatusMsg) {
+      el.exportStatusMsg.textContent = msg;
+      el.exportStatusMsg.classList.remove("is-error");
+      el.exportStatusMsg.hidden = false;
+    }
+    announce(msg);
+  } catch (err) {
+    const errText =
+      err instanceof Error ? err.message : "配布用単一HTMLの生成中にエラーが発生しました。";
+    if (el.exportStatusMsg) {
+      el.exportStatusMsg.textContent = `出力に失敗しました：${errText}`;
+      el.exportStatusMsg.classList.add("is-error");
+      el.exportStatusMsg.hidden = false;
+    }
+    announce(`配布用単一HTMLの出力に失敗しました。${errText}`);
+  } finally {
+    exporting = false;
+    updatePoolStatus();
+  }
+}
+
 // Event Bindings
 el.setupForm.addEventListener("change", (ev) => {
   const target = ev.target;
@@ -759,20 +919,39 @@ el.setupForm.addEventListener("change", (ev) => {
   if (target.name === "priority") state.config.priority = target.value;
 });
 
-el.selectAllGenresBtn.addEventListener("click", () => {
-  state.config.genres = new Set(state.manifest.genres.map((g) => g.id));
-  renderGenreCheckboxes();
-  updatePoolStatus();
-});
+if (el.selectAllGenresBtn) {
+  el.selectAllGenresBtn.addEventListener("click", () => {
+    state.config.genres = new Set(state.manifest.genres.map((g) => g.id));
+    renderGenreCheckboxes();
+    updatePoolStatus();
+  });
+}
 
-el.clearAllGenresBtn.addEventListener("click", () => {
-  state.config.genres.clear();
-  renderGenreCheckboxes();
-  updatePoolStatus();
-});
+if (el.clearAllGenresBtn) {
+  el.clearAllGenresBtn.addEventListener("click", () => {
+    state.config.genres.clear();
+    renderGenreCheckboxes();
+    updatePoolStatus();
+  });
+}
+
+if (el.exportStandaloneBtn && !isStandalone) {
+  el.exportStandaloneBtn.addEventListener("click", () => {
+    handleExportStandalone();
+  });
+}
 
 el.setupForm.addEventListener("submit", (ev) => {
   ev.preventDefault();
+  if (isStandalone) {
+    const sessionObj = buildSessionQuestions(state.allQuestions, {
+      count: state.allQuestions.length,
+      priorityMode: "random",
+      history: null,
+    });
+    startSession(sessionObj);
+    return;
+  }
   const pool = getCurrentMatchingPool();
   if (pool.length === 0) return;
   const sessionObj = buildSessionQuestions(pool, {
@@ -783,35 +962,39 @@ el.setupForm.addEventListener("submit", (ev) => {
   startSession(sessionObj);
 });
 
-el.historyEnabledToggle.addEventListener("change", () => {
-  const res = storage.setEnabled(el.historyEnabledToggle.checked);
-  renderHistoryPanel();
-  if (!res.saved) {
-    el.storageErrorMsg.textContent = "学習履歴の設定を保存できませんでした（ブラウザの容量超過または保存制限の可能性があります）。テスト自体はそのまま利用できます。";
-    el.storageErrorMsg.hidden = false;
-  } else {
-    el.storageErrorMsg.textContent = "";
-    el.storageErrorMsg.hidden = true;
-  }
-});
-
-el.clearHistoryBtn.addEventListener("click", async () => {
-  const ok = await showConfirmDialog({
-    title: "学習履歴を削除しますか？",
-    message: "このブラウザに保存されている受験回数・正答率・問題別の履歴をすべて削除します。この操作は元に戻せません。",
-    okLabel: "履歴を削除する",
+if (el.historyEnabledToggle) {
+  el.historyEnabledToggle.addEventListener("change", () => {
+    const res = storage.setEnabled(el.historyEnabledToggle.checked);
+    renderHistoryPanel();
+    if (!res.saved) {
+      el.storageErrorMsg.textContent = "学習履歴の設定を保存できませんでした（ブラウザの容量超過または保存制限の可能性があります）。テスト自体はそのまま利用できます。";
+      el.storageErrorMsg.hidden = false;
+    } else {
+      el.storageErrorMsg.textContent = "";
+      el.storageErrorMsg.hidden = true;
+    }
   });
-  if (!ok) return;
-  storage.clear();
-  renderHistoryPanel();
-  announce("保存済みの学習履歴を削除しました。");
-});
+}
+
+if (el.clearHistoryBtn) {
+  el.clearHistoryBtn.addEventListener("click", async () => {
+    const ok = await showConfirmDialog({
+      title: "学習履歴を削除しますか？",
+      message: "このブラウザに保存されている受験回数・正答率・問題別の履歴をすべて削除します。この操作は元に戻せません。",
+      okLabel: "履歴を削除する",
+    });
+    if (!ok) return;
+    storage.clear();
+    renderHistoryPanel();
+    announce("保存済みの学習履歴を削除しました。");
+  });
+}
 
 el.abortQuizBtn.addEventListener("click", async () => {
   const ok = await showConfirmDialog({
-    title: "テストを中断して設定へ戻りますか？",
+    title: isStandalone ? "テストを中断して開始画面へ戻りますか？" : "テストを中断して設定へ戻りますか？",
     message: "現在の回答状況は保存されません。",
-    okLabel: "設定へ戻る",
+    okLabel: isStandalone ? "開始画面へ戻る" : "設定へ戻る",
   });
   if (!ok) return;
   renderHistoryPanel();
@@ -880,8 +1063,10 @@ el.printResultBtn.addEventListener("click", () => {
 });
 
 el.backToSetupBtn.addEventListener("click", () => {
-  renderHistoryPanel();
-  renderGenreCheckboxes();
+  if (!isStandalone) {
+    renderHistoryPanel();
+    renderGenreCheckboxes();
+  }
   updatePoolStatus();
   switchView("setup");
 });
@@ -896,9 +1081,11 @@ el.filterReviewWrong.addEventListener("click", () => {
   renderReviewList();
 });
 
-el.retryLoadBtn.addEventListener("click", () => {
-  loadBank();
-});
+if (el.retryLoadBtn) {
+  el.retryLoadBtn.addEventListener("click", () => {
+    loadBank();
+  });
+}
 
 // Boot (on normal file:// without CORS bypass, browser blocks module/fetch and file-guard.js shows guidance)
 loadBank();

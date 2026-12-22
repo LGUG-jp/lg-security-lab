@@ -1,0 +1,150 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const QUIZ_DIR = path.resolve(__dirname, "../../docs/quiz");
+const DATA_DIR = path.join(QUIZ_DIR, "data");
+const JS_DIR = path.join(QUIZ_DIR, "js");
+
+const exporterUrl = pathToFileURL(path.join(JS_DIR, "exporter.js")).href;
+const {
+  MAX_EXPORT_QUESTIONS,
+  escapeJsonForInlineScript,
+  escapeCssForInlineStyle,
+  escapeJsForInlineScript,
+  stripEsmSyntax,
+  buildExportFilename,
+  selectQuestionsForExport,
+  buildStandaloneHtml,
+} = await import(exporterUrl);
+
+function loadProductionBank() {
+  const manifest = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "manifest.json"), "utf8"));
+  const questions = [];
+  for (const g of manifest.genres) {
+    const payload = JSON.parse(fs.readFileSync(path.join(DATA_DIR, g.file), "utf8"));
+    questions.push(...payload.questions);
+  }
+  return { manifest, questions };
+}
+
+function makeSeededRng(seed = 42) {
+  let s = seed >>> 0;
+  return () => {
+    s = (1664525 * s + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+test("selectQuestionsForExport enforces 50-question upper cap and reports shortfall accurately", () => {
+  const { questions } = loadProductionBank();
+
+  // 合成65問プールで60問指定 → 上限50問にキャップされること
+  const largePool = [];
+  for (let i = 0; i < 65; i += 1) {
+    const base = questions[i % questions.length];
+    largePool.push({ ...base, id: `synth-${i}` });
+  }
+  const cappedRes = selectQuestionsForExport(largePool, {
+    count: 60,
+    rng: makeSeededRng(11),
+  });
+  assert.equal(cappedRes.actualCount, MAX_EXPORT_QUESTIONS);
+  assert.equal(cappedRes.actualCount, 50);
+  assert.equal(cappedRes.capped, true);
+  assert.equal(cappedRes.shortfall, false);
+  assert.equal(new Set(cappedRes.questions.map((q) => q.id)).size, 50);
+  // displayOptions が含まれていない（配布先で毎回シャッフルされる）こと
+  assert.ok(cappedRes.questions.every((q) => !("displayOptions" in q)));
+
+  // 実問題バンク（20問）で50問指定 → 一致件数20問で出力し shortfall: true となること
+  const shortfallRes = selectQuestionsForExport(questions, {
+    count: 50,
+    rng: makeSeededRng(12),
+  });
+  assert.equal(shortfallRes.actualCount, questions.length);
+  assert.equal(shortfallRes.shortfall, true);
+  assert.equal(shortfallRes.capped, false);
+});
+
+test("escapeJsonForInlineScript neutralizes script-closing tags, HTML comments, and line separators", () => {
+  const dangerous = {
+    prompt: "</script><script>alert(1)</script><!-- comment -->\u2028\u2029&<>",
+  };
+  const escaped = escapeJsonForInlineScript(dangerous);
+  assert.ok(!escaped.includes("</script"));
+  assert.ok(!escaped.includes("<!--"));
+  assert.ok(!escaped.includes("-->"));
+  assert.ok(!escaped.includes("\u2028"));
+  assert.ok(!escaped.includes("\u2029"));
+  assert.deepEqual(JSON.parse(escaped), dangerous);
+});
+
+test("escapeCssForInlineStyle and escapeJsForInlineScript neutralize closing tags", () => {
+  assert.ok(!escapeCssForInlineStyle("body{content:'</STYLE>'}").toLowerCase().includes("</style"));
+  assert.ok(!escapeJsForInlineScript("const s = '</SCRIPT>';").toLowerCase().includes("</script"));
+});
+
+test("buildExportFilename formats local date as security-quiz-YYYYMMDD.html", () => {
+  const dt = new Date(2026, 11, 22, 10, 30, 0);
+  assert.equal(buildExportFilename(dt), "security-quiz-20261222.html");
+});
+
+test("buildStandaloneHtml bundles real quiz.css, engine.js, app.js cleanly with valid JS syntax and CSP", () => {
+  const { manifest, questions } = loadProductionBank();
+  const cssText = fs.readFileSync(path.join(QUIZ_DIR, "quiz.css"), "utf8");
+  const engineCode = fs.readFileSync(path.join(JS_DIR, "engine.js"), "utf8");
+  const appCode = fs.readFileSync(path.join(JS_DIR, "app.js"), "utf8");
+
+  const selection = selectQuestionsForExport(questions, {
+    count: 10,
+    rng: makeSeededRng(99),
+  });
+
+  const html = buildStandaloneHtml({
+    manifest,
+    questions: selection.questions,
+    config: {
+      mode: "test",
+      audience: "all",
+      genres: manifest.genres.map((g) => g.id),
+      difficulty: "all",
+      requestedCount: selection.requestedCount,
+      poolCount: selection.poolCount,
+      shortfall: selection.shortfall,
+    },
+    cssText,
+    engineCode,
+    appCode,
+    exportedAt: new Date(2026, 11, 22, 12, 0, 0),
+  });
+
+  // 外部スクリプト・外部スタイルシートを含まないこと
+  assert.ok(!/<script[^>]+src=/i.test(html));
+  assert.ok(!/<link[^>]+rel=["']stylesheet["']/i.test(html));
+  assert.ok(!html.includes("portal-header.js"));
+  assert.ok(!html.includes("portal-header.css"));
+  assert.ok(!html.includes('id="file-protocol-notice"'));
+  assert.ok(html.includes('http-equiv="Content-Security-Policy"'));
+  const license = fs.readFileSync(path.resolve(QUIZ_DIR, "../../LICENSE"), "utf8");
+  assert.ok(html.includes(license.trim().replace(/\r\n/g, "\n")));
+  assert.ok(html.includes("window.__LG_QUIZ_STANDALONE__ ="));
+  assert.ok(html.includes('value="test" checked'));
+
+  // バンドル済みJSに import/export が残らず、JS構文エラーがないこと
+  const bundled = `(function () {\n"use strict";\n${stripEsmSyntax(engineCode)}\n${stripEsmSyntax(appCode)}\n})();`;
+  assert.ok(!/^\s*import\s+/m.test(bundled));
+  assert.ok(!/^\s*export\s+/m.test(bundled));
+  assert.doesNotThrow(() => new Function(bundled));
+});
+
+test("buildStandaloneHtml rejects empty or >50 question sets", () => {
+  const { manifest, questions } = loadProductionBank();
+  assert.throws(() => buildStandaloneHtml({ manifest, questions: [] }));
+
+  const over50 = Array.from({ length: 51 }, (_, i) => ({ ...questions[0], id: `q-${i}` }));
+  assert.throws(() => buildStandaloneHtml({ manifest, questions: over50 }));
+});
