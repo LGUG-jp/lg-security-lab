@@ -20,40 +20,165 @@
     }
   ],
   "difficulties": [
-    { "id": "basic", "label": "基礎" },
-    { "id": "applied", "label": "応用" },
-    { "id": "practical", "label": "実務" }
+    {
+      "id": "basic",
+      "label": "基礎"
+    },
+    {
+      "id": "applied",
+      "label": "応用"
+    },
+    {
+      "id": "practical",
+      "label": "実務"
+    }
   ],
   "question_types": [
-    { "id": "true_false", "label": "○×問題" },
-    { "id": "single_choice", "label": "四択問題" },
-    { "id": "multi_choice", "label": "複数選択" },
-    { "id": "case_study", "label": "ケーススタディ" }
+    {
+      "id": "true_false",
+      "label": "○×問題"
+    },
+    {
+      "id": "single_choice",
+      "label": "四択問題"
+    },
+    {
+      "id": "multi_choice",
+      "label": "複数選択"
+    },
+    {
+      "id": "case_study",
+      "label": "ケーススタディ"
+    }
   ],
   "genres": [
     {
       "id": "governance",
       "label": "法制度・ガバナンス・日常運用",
       "description": "地方自治法・施行規則改正、方針策定、ID・個人情報管理、初動報告",
-      "file": "governance.json"
+      "file": "governance.json",
+      "counts": {
+        "all": {
+          "all": 5,
+          "basic": 2,
+          "applied": 2,
+          "practical": 1
+        },
+        "general": {
+          "all": 3,
+          "basic": 2,
+          "applied": 1,
+          "practical": 0
+        },
+        "it_staff": {
+          "all": 3,
+          "basic": 1,
+          "applied": 2,
+          "practical": 0
+        },
+        "manager": {
+          "all": 4,
+          "basic": 2,
+          "applied": 1,
+          "practical": 1
+        }
+      }
     },
     {
       "id": "architecture",
       "label": "自治体ネットワーク・構成",
       "description": "三層の対策（α／α'／β／β'）、住基ネット、機密性区分、ガバメントクラウド",
-      "file": "architecture.json"
+      "file": "architecture.json",
+      "counts": {
+        "all": {
+          "all": 5,
+          "basic": 2,
+          "applied": 2,
+          "practical": 1
+        },
+        "general": {
+          "all": 2,
+          "basic": 2,
+          "applied": 0,
+          "practical": 0
+        },
+        "it_staff": {
+          "all": 5,
+          "basic": 2,
+          "applied": 2,
+          "practical": 1
+        },
+        "manager": {
+          "all": 3,
+          "basic": 1,
+          "applied": 1,
+          "practical": 1
+        }
+      }
     },
     {
       "id": "ai-vulnerability",
       "label": "AI脆弱性診断・調達実務",
       "description": "導入ヒアリング、診断方式選定、低コスト・内製化、責任分界・契約確認",
-      "file": "ai-vulnerability.json"
+      "file": "ai-vulnerability.json",
+      "counts": {
+        "all": {
+          "all": 5,
+          "basic": 2,
+          "applied": 2,
+          "practical": 1
+        },
+        "general": {
+          "all": 1,
+          "basic": 1,
+          "applied": 0,
+          "practical": 0
+        },
+        "it_staff": {
+          "all": 5,
+          "basic": 2,
+          "applied": 2,
+          "practical": 1
+        },
+        "manager": {
+          "all": 4,
+          "basic": 2,
+          "applied": 1,
+          "practical": 1
+        }
+      }
     },
     {
       "id": "global-threats",
       "label": "国際脅威動向・AIセキュリティ",
       "description": "ランサムウェア・サプライチェーン攻撃・生成AIリスクと自治体実務への還元",
-      "file": "global-threats.json"
+      "file": "global-threats.json",
+      "counts": {
+        "all": {
+          "all": 5,
+          "basic": 2,
+          "applied": 2,
+          "practical": 1
+        },
+        "general": {
+          "all": 2,
+          "basic": 2,
+          "applied": 0,
+          "practical": 0
+        },
+        "it_staff": {
+          "all": 4,
+          "basic": 1,
+          "applied": 2,
+          "practical": 1
+        },
+        "manager": {
+          "all": 4,
+          "basic": 2,
+          "applied": 1,
+          "practical": 1
+        }
+      }
     }
   ]
 }

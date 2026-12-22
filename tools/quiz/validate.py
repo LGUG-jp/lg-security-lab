@@ -64,10 +64,11 @@ def _validate_related_href(href: Any, quiz_dir: Path, docs_dir: Path, ctx: str) 
         raise QuizValidationError(f"{ctx} の参照先ファイルが存在しません: {href}")
 
 
-def _validate_id_list(entries: Any, name: str) -> set[str]:
+def _validate_id_list(entries: Any, name: str) -> list[str]:
     if not isinstance(entries, list) or not entries:
         raise QuizValidationError(f"manifest.{name} は1件以上の配列である必要があります")
     seen: set[str] = set()
+    ordered: list[str] = []
     for idx, entry in enumerate(entries):
         ctx = f"manifest.{name}[{idx}]"
         if not isinstance(entry, dict):
@@ -78,8 +79,35 @@ def _validate_id_list(entries: Any, name: str) -> set[str]:
         if entry_id in seen:
             raise QuizValidationError(f"manifest.{name} の id が重複しています: {entry_id}")
         seen.add(entry_id)
+        ordered.append(entry_id)
         _require_str(entry, "label", ctx)
-    return seen
+    return ordered
+
+
+def compute_genre_counts(
+    questions: list[dict[str, Any]],
+    audience_ids: list[str],
+    difficulty_ids: list[str],
+) -> dict[str, dict[str, int]]:
+    """approved 問題の audience × difficulty 別件数マトリクスを生成する。"""
+    aud_keys = ["all", *audience_ids]
+    diff_keys = ["all", *difficulty_ids]
+    matrix: dict[str, dict[str, int]] = {
+        aud: {diff: 0 for diff in diff_keys} for aud in aud_keys
+    }
+    for q in questions:
+        if q.get("status") != "approved":
+            continue
+        diff = q.get("difficulty")
+        matrix["all"]["all"] += 1
+        if diff in matrix["all"]:
+            matrix["all"][diff] += 1
+        for aud in q.get("audiences", []):
+            if aud in matrix:
+                matrix[aud]["all"] += 1
+                if diff in matrix[aud]:
+                    matrix[aud][diff] += 1
+    return matrix
 
 
 def validate_bank(
@@ -88,6 +116,7 @@ def validate_bank(
     quiz_dir: Path | None = None,
     docs_dir: Path | None = None,
     require_approved_only: bool = True,
+    check_counts: bool = True,
 ) -> dict[str, Any]:
     """問題バンク全体（manifest.json および全ジャンルJSON）を検証し、集計結果を返す。"""
     resolved_quiz_dir = quiz_dir or data_dir.parent
@@ -103,9 +132,12 @@ def validate_bank(
     _require_str(manifest, "bank_version", "manifest")
     _validate_date(manifest.get("updated_at"), "manifest.updated_at")
 
-    audience_ids = _validate_id_list(manifest.get("audiences"), "audiences")
-    difficulty_ids = _validate_id_list(manifest.get("difficulties"), "difficulties")
-    type_ids = _validate_id_list(manifest.get("question_types"), "question_types")
+    audience_id_list = _validate_id_list(manifest.get("audiences"), "audiences")
+    difficulty_id_list = _validate_id_list(manifest.get("difficulties"), "difficulties")
+    type_id_list = _validate_id_list(manifest.get("question_types"), "question_types")
+    audience_ids = set(audience_id_list)
+    difficulty_ids = set(difficulty_id_list)
+    type_ids = set(type_id_list)
     if not type_ids.issubset(ALLOWED_TYPES):
         raise QuizValidationError(f"manifest.question_types に未対応の形式があります: {type_ids - ALLOWED_TYPES}")
 
@@ -118,6 +150,7 @@ def validate_bank(
     by_genre: dict[str, int] = {}
     by_type: dict[str, int] = {}
     by_difficulty: dict[str, int] = {}
+    genre_counts: dict[str, dict[str, dict[str, int]]] = {}
     total_questions = 0
     approved_questions = 0
 
@@ -285,6 +318,15 @@ def validate_bank(
             by_type[q_type] = by_type.get(q_type, 0) + 1
             by_difficulty[difficulty] = by_difficulty.get(difficulty, 0) + 1
 
+        expected_counts = compute_genre_counts(questions, audience_id_list, difficulty_id_list)
+        genre_counts[genre_id] = expected_counts
+        if check_counts:
+            actual_counts = g_entry.get("counts")
+            if actual_counts != expected_counts:
+                raise QuizValidationError(
+                    f"{g_ctx}.counts が実問題数と一致しません（`python tools/quiz/validate.py --sync-counts` で同期してください）"
+                )
+
     return {
         "genres": len(seen_genre_ids),
         "total_questions": total_questions,
@@ -292,7 +334,35 @@ def validate_bank(
         "by_genre": by_genre,
         "by_type": by_type,
         "by_difficulty": by_difficulty,
+        "genre_counts": genre_counts,
     }
+
+
+def sync_manifest_counts(
+    data_dir: Path,
+    *,
+    quiz_dir: Path | None = None,
+    docs_dir: Path | None = None,
+    require_approved_only: bool = True,
+) -> dict[str, Any]:
+    """全ジャンルJSONを検証したうえで manifest.json の counts を最新値に同期する。"""
+    summary = validate_bank(
+        data_dir,
+        quiz_dir=quiz_dir,
+        docs_dir=docs_dir,
+        require_approved_only=require_approved_only,
+        check_counts=False,
+    )
+    manifest_path = data_dir / "manifest.json"
+    manifest = _load_json(manifest_path)
+    for g_entry in manifest["genres"]:
+        g_entry["counts"] = summary["genre_counts"][g_entry["id"]]
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    return summary
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -304,8 +374,25 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="approved 以外のステータスを許容する（下書き検証用）",
     )
+    parser.add_argument(
+        "--sync-counts",
+        action="store_true",
+        help="manifest.json の各ジャンル counts を実問題データから自動同期する",
+    )
     args = parser.parse_args(argv)
     try:
+        if args.sync_counts:
+            summary = sync_manifest_counts(
+                args.data_dir,
+                quiz_dir=args.data_dir.parent,
+                docs_dir=args.docs_dir,
+                require_approved_only=not args.allow_non_approved,
+            )
+            print(
+                f"SYNCED: {summary['genres']} genres, {summary['total_questions']} questions "
+                f"(approved={summary['approved_questions']}, by_genre={summary['by_genre']})"
+            )
+            return 0
         summary = validate_bank(
             args.data_dir,
             quiz_dir=args.data_dir.parent,

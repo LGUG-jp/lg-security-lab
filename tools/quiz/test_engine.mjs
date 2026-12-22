@@ -21,6 +21,8 @@ const {
   gradeSession,
   buildRetrySession,
   getQuestionPriorityBucket,
+  getManifestGenreCount,
+  buildGenreJsonUrl,
 } = await importEsmFile("engine.js");
 
 const { createStorageAdapter, STORAGE_KEY } = await importEsmFile("storage.js");
@@ -280,4 +282,32 @@ test("storage adapter returns recorded: false cleanly on mid-session QuotaExceed
   failOnWrite = true;
   const rec = adapter.recordSession(graded, { mode: "study" });
   assert.equal(rec.recorded, false);
+});
+
+test("getManifestGenreCount matches filterQuestions across all combinations and handles missing counts", () => {
+  const { manifest, questions } = loadAllProductionQuestions();
+  const audiences = ["all", ...manifest.audiences.map((a) => a.id)];
+  const difficulties = ["all", ...manifest.difficulties.map((d) => d.id)];
+
+  for (const g of manifest.genres) {
+    for (const audience of audiences) {
+      for (const difficulty of difficulties) {
+        const expected = filterQuestions(questions, {
+          audience,
+          genres: [g.id],
+          difficulty,
+        }).length;
+        const actual = getManifestGenreCount(g, { audience, difficulty });
+        assert.equal(actual, expected, `${g.id} ${audience}x${difficulty}`);
+      }
+    }
+  }
+
+  assert.equal(getManifestGenreCount({ id: "legacy", file: "legacy.json" }, { audience: "all", difficulty: "all" }), null);
+});
+
+test("buildGenreJsonUrl appends version query when bankVersion is provided", () => {
+  assert.equal(buildGenreJsonUrl("governance.json", "2026.12.1"), "data/governance.json?v=2026.12.1");
+  assert.equal(buildGenreJsonUrl("governance.json", ""), "data/governance.json");
+  assert.equal(buildGenreJsonUrl("governance.json", null), "data/governance.json");
 });

@@ -4,6 +4,8 @@ import {
   gradeQuestion,
   gradeSession,
   buildRetrySession,
+  getManifestGenreCount,
+  buildGenreJsonUrl,
 } from "./engine.js";
 import { createStorageAdapter } from "./storage.js";
 import {
@@ -21,10 +23,14 @@ const isStandalone = Boolean(STANDALONE_PAYLOAD);
 
 const storage = isStandalone ? null : createStorageAdapter();
 let exporting = false;
+let starting = false;
 
 const state = {
   manifest: null,
   allQuestions: [],
+  loadedGenres: new Map(),
+  genreLoadPromises: new Map(),
+  hasManifestCounts: false,
   genreLabels: new Map(),
   audienceLabels: new Map(),
   difficultyLabels: new Map(),
@@ -185,8 +191,8 @@ function switchView(viewName) {
   window.scrollTo({ top: 0, behavior: "auto" });
 }
 
-async function fetchJson(url) {
-  const res = await fetch(url, { cache: "no-store" });
+async function fetchJson(url, { cache = "no-store" } = {}) {
+  const res = await fetch(url, { cache });
   if (!res.ok) {
     throw new Error(`${url} の取得に失敗しました (HTTP ${res.status})`);
   }
@@ -201,8 +207,67 @@ async function fetchText(url) {
   return res.text();
 }
 
-function applyLoadedBank(manifest, approvedQuestions) {
+function rebuildAllQuestionsFromCache() {
+  const merged = [];
+  if (state.manifest && Array.isArray(state.manifest.genres)) {
+    for (const g of state.manifest.genres) {
+      const list = state.loadedGenres.get(g.id);
+      if (list) merged.push(...list);
+    }
+  }
+  state.allQuestions = merged;
+}
+
+async function ensureGenresLoaded(genreIds) {
+  if (isStandalone || !state.manifest) return state.allQuestions;
+  const uniqueIds = Array.from(new Set(genreIds));
+  const genreById = new Map(state.manifest.genres.map((g) => [g.id, g]));
+
+  const tasks = uniqueIds.map((genreId) => {
+    if (state.loadedGenres.has(genreId)) {
+      return Promise.resolve(state.loadedGenres.get(genreId));
+    }
+    if (state.genreLoadPromises.has(genreId)) {
+      return state.genreLoadPromises.get(genreId);
+    }
+    const g = genreById.get(genreId);
+    if (!g) return Promise.resolve([]);
+
+    const url = buildGenreJsonUrl(g.file, state.manifest.bank_version);
+    const promise = fetchJson(url, { cache: "default" })
+      .then((payload) => {
+        const approved = (payload.questions || []).filter((q) => q && q.status === "approved");
+        state.loadedGenres.set(genreId, approved);
+        state.genreLoadPromises.delete(genreId);
+        rebuildAllQuestionsFromCache();
+        return approved;
+      })
+      .catch((err) => {
+        state.genreLoadPromises.delete(genreId);
+        throw err;
+      });
+    state.genreLoadPromises.set(genreId, promise);
+    return promise;
+  });
+
+  await Promise.all(tasks);
+  return uniqueIds.flatMap((id) => state.loadedGenres.get(id) || []);
+}
+
+function getTotalApprovedCount() {
+  if (isStandalone) return state.allQuestions.length;
+  if (state.hasManifestCounts && state.manifest) {
+    return state.manifest.genres.reduce((sum, g) => {
+      const c = getManifestGenreCount(g, { audience: "all", difficulty: "all" });
+      return sum + (c ?? 0);
+    }, 0);
+  }
+  return state.allQuestions.length;
+}
+
+function applyLoadedBank(manifest, approvedQuestions, { hasManifestCounts = false } = {}) {
   state.manifest = manifest;
+  state.hasManifestCounts = hasManifestCounts;
   state.genreLabels = new Map(manifest.genres.map((g) => [g.id, g.label]));
   state.audienceLabels = new Map(manifest.audiences.map((a) => [a.id, a.label]));
   state.difficultyLabels = new Map(manifest.difficulties.map((d) => [d.id, d.label]));
@@ -221,10 +286,11 @@ function applyLoadedBank(manifest, approvedQuestions) {
     state.config.genres = new Set(manifest.genres.map((g) => g.id));
   }
 
+  const totalCount = getTotalApprovedCount();
   if (el.bankVersionBadge) {
     el.bankVersionBadge.textContent = isStandalone
-      ? `問題バンク v${manifest.bank_version}（収録 ${approvedQuestions.length} 問）`
-      : `問題バンク v${manifest.bank_version}（全${approvedQuestions.length}問）`;
+      ? `問題バンク v${manifest.bank_version}（収録 ${totalCount} 問）`
+      : `問題バンク v${manifest.bank_version}（全${totalCount}問）`;
   }
   el.loading.hidden = true;
   const fileNotice = document.getElementById("file-protocol-notice");
@@ -236,7 +302,7 @@ function applyLoadedBank(manifest, approvedQuestions) {
   }
   updatePoolStatus();
   switchView("setup");
-  announce(`問題データを読み込みました。全${approvedQuestions.length}問が利用可能です。`);
+  announce(`問題データを読み込みました。全${totalCount}問が利用可能です。`);
 }
 
 async function loadBank() {
@@ -249,24 +315,29 @@ async function loadBank() {
       if (!manifest || approved.length === 0) {
         throw new Error("配布ファイルに有効な問題データが含まれていません。");
       }
-      applyLoadedBank(manifest, approved);
+      applyLoadedBank(manifest, approved, { hasManifestCounts: false });
       return;
     }
 
-    const manifest = await fetchJson("data/manifest.json");
-    const genrePayloads = await Promise.all(
-      manifest.genres.map((g) => fetchJson(`data/${g.file}`))
-    );
+    const manifest = await fetchJson("data/manifest.json", { cache: "no-store" });
+    state.loadedGenres.clear();
+    state.genreLoadPromises.clear();
+    state.manifest = manifest;
 
-    const approved = [];
-    for (const payload of genrePayloads) {
-      for (const q of payload.questions || []) {
-        if (q && q.status === "approved") {
-          approved.push(q);
-        }
-      }
+    const hasManifestCounts =
+      Array.isArray(manifest.genres) &&
+      manifest.genres.length > 0 &&
+      manifest.genres.every((g) => getManifestGenreCount(g, { audience: "all", difficulty: "all" }) !== null);
+
+    if (hasManifestCounts) {
+      // manifest.json の事前集計 counts を使って初期画面を即時表示（ジャンルJSONは開始・出力時に遅延取得）
+      applyLoadedBank(manifest, [], { hasManifestCounts: true });
+      return;
     }
-    applyLoadedBank(manifest, approved);
+
+    // 旧形式 manifest.json（counts 未定義）のフォールバック：全ジャンルを一括取得
+    await ensureGenresLoaded(manifest.genres.map((g) => g.id));
+    applyLoadedBank(manifest, state.allQuestions, { hasManifestCounts: false });
   } catch (err) {
     el.loading.hidden = true;
     if (!isStandalone && window.location.protocol === "file:") {
@@ -325,14 +396,26 @@ function renderSetupControls() {
   renderGenreCheckboxes();
 }
 
+function getGenreMatchingCount(genreEntry) {
+  if (isStandalone || state.loadedGenres.has(genreEntry.id)) {
+    const source = isStandalone ? state.allQuestions : state.loadedGenres.get(genreEntry.id) || [];
+    return filterQuestions(source, {
+      audience: state.config.audience,
+      genres: [genreEntry.id],
+      difficulty: state.config.difficulty,
+    }).length;
+  }
+  const fromManifest = getManifestGenreCount(genreEntry, {
+    audience: state.config.audience,
+    difficulty: state.config.difficulty,
+  });
+  return fromManifest ?? 0;
+}
+
 function renderGenreCheckboxes() {
   clearNode(el.genreOptions);
   for (const g of state.manifest.genres) {
-    const matchingCount = filterQuestions(state.allQuestions, {
-      audience: state.config.audience,
-      genres: [g.id],
-      difficulty: state.config.difficulty,
-    }).length;
+    const matchingCount = getGenreMatchingCount(g);
 
     const id = `genre-${g.id}`;
     const label = createEl("label", "genre-item");
@@ -365,12 +448,15 @@ function renderGenreCheckboxes() {
   }
 }
 
-function getCurrentMatchingPool() {
-  return filterQuestions(state.allQuestions, {
-    audience: state.config.audience,
-    genres: Array.from(state.config.genres),
-    difficulty: state.config.difficulty,
-  });
+function getCurrentMatchingCount() {
+  if (!state.manifest) return 0;
+  let total = 0;
+  for (const g of state.manifest.genres) {
+    if (state.config.genres.has(g.id)) {
+      total += getGenreMatchingCount(g);
+    }
+  }
+  return total;
 }
 
 function updatePoolStatus() {
@@ -384,7 +470,7 @@ function updatePoolStatus() {
     return;
   }
 
-  const pool = getCurrentMatchingPool();
+  const matchingCount = getCurrentMatchingCount();
   const count = state.config.count;
 
   if (state.config.genres.size === 0) {
@@ -394,20 +480,20 @@ function updatePoolStatus() {
     if (el.exportStandaloneBtn) el.exportStandaloneBtn.disabled = true;
     return;
   }
-  if (pool.length === 0) {
+  if (matchingCount === 0) {
     el.poolStatusBar.textContent = "現在の条件に一致する問題がありません。対象者・難易度・ジャンルを広げてください。";
     el.poolStatusBar.classList.add("is-error");
     el.startQuizBtn.disabled = true;
     if (el.exportStandaloneBtn) el.exportStandaloneBtn.disabled = true;
     return;
   }
-  el.startQuizBtn.disabled = false;
+  el.startQuizBtn.disabled = starting;
   if (el.exportStandaloneBtn) el.exportStandaloneBtn.disabled = exporting;
-  if (pool.length < count) {
-    el.poolStatusBar.textContent = `条件に一致する問題は ${pool.length} 問です（希望 ${count} 問より少ないため、最大 ${pool.length} 問で出題・出力します）。`;
+  if (matchingCount < count) {
+    el.poolStatusBar.textContent = `条件に一致する問題は ${matchingCount} 問です（希望 ${count} 問より少ないため、最大 ${matchingCount} 問で出題・出力します）。`;
     el.poolStatusBar.classList.add("is-warn");
   } else {
-    el.poolStatusBar.textContent = `条件に一致する問題：${pool.length} 問中 ${count} 問を出題・出力します。`;
+    el.poolStatusBar.textContent = `条件に一致する問題：${matchingCount} 問中 ${count} 問を出題・出力します。`;
   }
 }
 
@@ -831,8 +917,7 @@ function renderReviewList() {
 
 async function handleExportStandalone() {
   if (isStandalone || exporting || !el.exportStandaloneBtn) return;
-  const pool = getCurrentMatchingPool();
-  if (pool.length === 0) return;
+  if (getCurrentMatchingCount() === 0) return;
   const { mode, audience, difficulty, count } = state.config;
   const genres = Array.from(state.config.genres);
   exporting = true;
@@ -841,15 +926,21 @@ async function handleExportStandalone() {
   if (el.exportStatusMsg) {
     el.exportStatusMsg.hidden = false;
     el.exportStatusMsg.classList.remove("is-error");
-    el.exportStatusMsg.textContent = "配布用単一HTMLを生成しています…";
+    el.exportStatusMsg.textContent = "選択ジャンルの問題を取得し、配布用単一HTMLを生成しています…";
   }
 
   try {
-    const [cssText, engineCode, appCode] = await Promise.all([
+    const [loadedQuestions, cssText, engineCode, appCode] = await Promise.all([
+      ensureGenresLoaded(genres),
       fetchText("quiz.css"),
       fetchText("js/engine.js"),
       fetchText("js/app.js"),
     ]);
+
+    const pool = filterQuestions(loadedQuestions, { audience, genres, difficulty });
+    if (pool.length === 0) {
+      throw new Error("現在の条件に一致する問題がありません。");
+    }
 
     const selection = selectQuestionsForExport(pool, {
       count,
@@ -941,7 +1032,7 @@ if (el.exportStandaloneBtn && !isStandalone) {
   });
 }
 
-el.setupForm.addEventListener("submit", (ev) => {
+el.setupForm.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   if (isStandalone) {
     const sessionObj = buildSessionQuestions(state.allQuestions, {
@@ -952,14 +1043,43 @@ el.setupForm.addEventListener("submit", (ev) => {
     startSession(sessionObj);
     return;
   }
-  const pool = getCurrentMatchingPool();
-  if (pool.length === 0) return;
-  const sessionObj = buildSessionQuestions(pool, {
-    count: state.config.count,
-    priorityMode: state.config.priority,
-    history: state.history.enabled ? state.history : null,
-  });
-  startSession(sessionObj);
+  if (starting || getCurrentMatchingCount() === 0) return;
+  const { mode, audience, difficulty, count, priority } = state.config;
+  const genres = Array.from(state.config.genres);
+  starting = true;
+  el.startQuizBtn.disabled = true;
+  if (el.poolStatusBar) {
+    el.poolStatusBar.classList.remove("is-warn", "is-error");
+    el.poolStatusBar.textContent = "選択ジャンルの問題データを読み込んでいます…";
+  }
+
+  try {
+    const loadedQuestions = await ensureGenresLoaded(genres);
+    const pool = filterQuestions(loadedQuestions, { audience, genres, difficulty });
+    if (pool.length === 0) {
+      updatePoolStatus();
+      return;
+    }
+    const sessionObj = buildSessionQuestions(pool, {
+      count,
+      priorityMode: priority,
+      history: state.history?.enabled ? state.history : null,
+    });
+    startSession(sessionObj, { mode });
+  } catch (err) {
+    const errText =
+      err instanceof Error ? err.message : "問題データの読み込みに失敗しました。";
+    if (el.poolStatusBar) {
+      el.poolStatusBar.textContent = `問題の読み込みに失敗しました：${errText}`;
+      el.poolStatusBar.classList.add("is-error");
+    }
+    announce(`問題の読み込みに失敗しました。${errText}`);
+  } finally {
+    starting = false;
+    if (!el.viewSetup.hidden) {
+      el.startQuizBtn.disabled = getCurrentMatchingCount() === 0;
+    }
+  }
 });
 
 if (el.historyEnabledToggle) {

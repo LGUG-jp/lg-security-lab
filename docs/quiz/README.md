@@ -24,6 +24,7 @@ python3 -m http.server 8000
 - **4つの問題形式**：○×問題・四択問題・複数選択（完全一致採点）・ケーススタディ選択式（`shuffle_options: false` による固定順選択肢にも対応）
 - **結果・復習・印刷**：総合正答率・ジャンル別正答率表・解説と関連教材リンク・誤答のみ再出題・A4印刷／PDF保存対応
 - **学習履歴（オプトイン）**：`localStorage` への保存は既定オフ（共用PC注意喚起・履歴削除・ストレージ利用不可環境での自動フォールバック対応）
+- **問題バンクの遅延読み込み・版付きキャッシュ**：初期表示時は `manifest.json`（各ジャンルの件数サマリー `counts` を含む）のみ `cache: "no-store"` で取得し、テスト開始または配布用単一HTML出力時に選択ジャンルの JSON だけを `data/<file>?v=<bank_version>` で遅延取得・キャッシュする。問題バンクが大規模化しても初期表示が高速に保たれる。
 - **配布用単一HTML出力（上限50問）**：設定画面で指定した対象者・ジャンル・難易度・出題数（上限50問）・受験モードに基づき、ブラウザ上で `security-quiz-YYYYMMDD.html` をオンデマンド生成・ダウンロード可能。出力した単一HTMLは `file://` 直開き・外部通信なし・セッション完結（`localStorage` 不使用）で動作し、開くたびに問題順・選択肢順（固定順問題を除く）をシャッフルして出題する。関連教材はオフライン配布時のリンク切れを防ぐためテキスト表示に切り替わる。
 
 ## 利用上の注意（前提・限界）
@@ -36,8 +37,11 @@ python3 -m http.server 8000
 問題バンクは `docs/quiz/data/` を単一正本として管理します（`manifest.json` + ジャンル別JSON）。
 
 ```bash
-# スキーマ・重複ID・正答ID・関連リンク実在・approved状態の検証
+# スキーマ・重複ID・正答ID・関連リンク実在・approved状態・manifest件数サマリーの検証
 python3 tools/quiz/validate.py
+
+# 問題を追加・編集した際に manifest.json の各ジャンル件数サマリー（counts）を自動同期
+python3 tools/quiz/validate.py --sync-counts
 
 # Pythonユニットテスト（検証ロジック）
 python3 -m unittest discover -s tools/quiz -p "test_*.py" -v
