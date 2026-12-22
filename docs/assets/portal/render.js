@@ -130,24 +130,19 @@ export function renderHomeFeatured(el, items) {
         <span class="cover-decoration"></span>
         <span class="cover-role">${role}</span>
         <strong>${caption}</strong>
+        <span class="cover-caption">LG-Security-Lab</span>
       </div>`;
     return `
       <article class="featured-row">
-        <div class="featured-row-head">
-          ${coverHtml}
-          <div class="featured-row-info">
-            <div class="featured-meta">
-              <span class="featured-role">${role}</span>
-              <span aria-hidden="true">·</span>
-              <span class="tabular">${escapeHtml(item.version)}</span>
-            </div>
-            <h3>${escapeHtml(item.title)}</h3>
-            <p class="featured-note">${escapeHtml(item.shortNote)}</p>
-          </div>
+        ${coverHtml}
+        <div class="featured-info">
+          <div class="featured-kicker">${role} <span>・ ${escapeHtml(item.version)}</span></div>
+          <h3><a href="${escapeHtml(item.primaryAction.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h3>
+          <p>${escapeHtml(item.shortNote)}</p>
         </div>
         <div class="featured-actions">
-          <a class="btn btn-primary btn-sm" href="${escapeHtml(item.primaryAction.url)}" target="_blank" rel="noopener">${escapeHtml(item.primaryAction.label)} <span aria-hidden="true">↗</span></a>
-          <button type="button" class="btn-detail-link" data-open-detail="${escapeHtml(item.id)}">詳細・配布物</button>
+          <a class="btn btn-primary" href="${escapeHtml(item.primaryAction.url)}" target="_blank" rel="noopener">${escapeHtml(item.primaryAction.label || "開く")} <span aria-hidden="true">↗</span></a>
+          <button type="button" class="btn btn-ghost btn-sm" data-open-detail="${escapeHtml(item.id)}">詳細・配布物</button>
         </div>
       </article>
     `;

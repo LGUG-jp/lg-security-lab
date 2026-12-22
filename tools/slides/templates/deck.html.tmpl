@@ -33,12 +33,15 @@ ${inline_css}${deck_css_block}
       </div>
     </div>
 
+    <div class="toolbar-nav js-only" role="navigation" aria-label="スライド操作">
+      <button type="button" id="btn-prev" class="tb-btn" aria-label="前へ">← 前へ</button>
+      <span id="counter" class="tb-counter" aria-live="polite">1 / ${slide_count}</span>
+      <button type="button" id="btn-next" class="tb-btn" aria-label="次へ">次へ →</button>
+    </div>
+
     <div class="toolbar-controls js-only" id="toolbar-controls">
 ${theme_selector_html}
-      <div class="toolbar-group" role="navigation" aria-label="スライド操作">
-        <button type="button" id="btn-prev" class="tb-btn" aria-label="前へ">← 前へ</button>
-        <span id="counter" class="tb-counter" aria-live="polite">1 / ${slide_count}</span>
-        <button type="button" id="btn-next" class="tb-btn" aria-label="次へ">次へ →</button>
+      <div class="toolbar-group" role="group" aria-label="表示・補助操作">
         <span id="step-badge" class="tb-step-badge" hidden>Step 0/0</span>
         <button type="button" id="btn-reveal" class="tb-btn" aria-pressed="false">全展開</button>
         <button type="button" id="btn-toc" class="tb-btn">目次</button>
