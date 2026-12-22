@@ -275,9 +275,12 @@
     out.className = "no-js";
     out.setAttribute("data-view", "study");
     out.removeAttribute("data-reveal-all");
+    out.removeAttribute("data-print-format");
     out.removeAttribute("style");
     const outBody = out.querySelector("body");
     if (outBody) outBody.classList.remove("ed-writing");
+    const outPrintPageStyle = out.querySelector("#print-page-style");
+    if (outPrintPageStyle) outPrintPageStyle.textContent = "@page { size: 338.667mm 190.5mm; margin: 0; }";
 
     // 2. ステージのズーム・配置スタイルを除去
     const outStage = out.querySelector("#stage");
@@ -324,6 +327,8 @@
     if (outToc) outToc.replaceChildren();
     const outNotes = out.querySelector("#notes-drawer");
     if (outNotes) outNotes.setAttribute("hidden", "");
+    const outRmNotice = out.querySelector("#reduced-motion-notice");
+    if (outRmNotice) outRmNotice.setAttribute("hidden", "");
     const outNotesBody = out.querySelector("#notes-body");
     if (outNotesBody) outNotesBody.textContent = "";
     out.querySelectorAll("dialog[open]").forEach((d) => d.removeAttribute("open"));
@@ -345,7 +350,8 @@
     const outRevealBtn = out.querySelector("#btn-reveal");
     if (outRevealBtn) {
       outRevealBtn.setAttribute("aria-pressed", "false");
-      outRevealBtn.textContent = "全展開";
+      outRevealBtn.textContent = "段階表示：ON";
+      outRevealBtn.title = "図や文章を順番に表示する機能です";
     }
     const outNotesBtn = out.querySelector("#btn-notes");
     if (outNotesBtn) outNotesBtn.setAttribute("aria-pressed", "false");

@@ -552,6 +552,129 @@
     background: var(--sem-danger-bg);
   }
 
+  /* Reduced-Motion Once Notice */
+  .rm-notice {
+    position: fixed;
+    inset-block-start: 62px;
+    inset-inline-end: 16px;
+    max-inline-size: min(560px, calc(100vw - 32px));
+    z-index: 44;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: #102033;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-inline-start: 4px solid var(--theme-accent-bright);
+    box-shadow: 0 12px 30px rgba(10, 22, 38, 0.28);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .rm-notice[hidden] { display: none; }
+
+  .rm-notice-text {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .rm-notice-close {
+    min-block-size: 30px;
+    padding: 3px 10px;
+    flex-shrink: 0;
+  }
+
+  /* Print Format Selection Dialog */
+  .print-dialog-lead {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 14.5px;
+  }
+
+  .print-format-list {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .print-format-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border-subtle);
+    background: var(--surface-subtle);
+    cursor: pointer;
+    transition: border-color var(--t-fast), background var(--t-fast);
+  }
+
+  .print-format-option:hover {
+    border-color: var(--theme-accent);
+    background: var(--theme-soft);
+  }
+
+  .print-format-option:has(input:checked) {
+    border-color: var(--theme-primary);
+    background: var(--theme-soft);
+    box-shadow: 0 0 0 1px var(--theme-primary);
+  }
+
+  .print-format-option input[type="radio"] {
+    margin-block-start: 3px;
+    inline-size: 18px;
+    block-size: 18px;
+    accent-color: var(--theme-primary);
+    flex-shrink: 0;
+  }
+
+  .print-format-copy {
+    display: grid;
+    gap: 3px;
+  }
+
+  .print-format-copy strong {
+    font-size: 15.5px;
+    color: var(--ink-primary);
+  }
+
+  .print-format-copy span {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .print-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-block-start: 4px;
+  }
+
+  .print-btn-cancel {
+    background: var(--surface-muted);
+    color: var(--ink-primary);
+    border-color: var(--border-strong);
+  }
+
+  .print-btn-cancel:hover {
+    background: var(--border-subtle);
+  }
+
+  .print-btn-exec {
+    background: var(--theme-primary);
+    color: #ffffff;
+    border-color: var(--theme-primary);
+  }
+
+  .print-btn-exec:hover {
+    background: var(--theme-dark);
+  }
+
   /* Speaker Notes Drawer */
   .notes-drawer {
     position: fixed;
