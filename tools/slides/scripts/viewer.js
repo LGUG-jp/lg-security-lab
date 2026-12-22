@@ -56,15 +56,15 @@
     if (!btnReveal) return;
     if (prefersReduced()) {
       btnReveal.textContent = "段階表示：OFF（端末設定）";
-      btnReveal.setAttribute("aria-pressed", "true");
+      btnReveal.removeAttribute("aria-pressed");
       btnReveal.title = "端末の「動きを減らす」設定により段階表示が無効になっています（クリックで案内を表示）";
     } else if (revealAll) {
       btnReveal.textContent = "段階表示：OFF";
-      btnReveal.setAttribute("aria-pressed", "true");
+      btnReveal.setAttribute("aria-pressed", "false");
       btnReveal.title = "図や文章を順番に表示する機能です（クリックで段階表示に戻す）";
     } else {
       btnReveal.textContent = "段階表示：ON";
-      btnReveal.setAttribute("aria-pressed", "false");
+      btnReveal.setAttribute("aria-pressed", "true");
       btnReveal.title = "図や文章を順番に表示する機能です（クリックで一括表示に切替）";
     }
   }

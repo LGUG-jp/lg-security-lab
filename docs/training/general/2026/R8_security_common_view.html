@@ -3316,7 +3316,7 @@
 
       <div class="toolbar-group" role="group" aria-label="表示・補助操作">
         <span id="step-badge" class="tb-step-badge" hidden>Step 0/0</span>
-        <button type="button" id="btn-reveal" class="tb-btn" aria-pressed="false" title="図や文章を順番に表示する機能です">段階表示：ON</button>
+        <button type="button" id="btn-reveal" class="tb-btn" aria-pressed="true" title="図や文章を順番に表示する機能です">段階表示：ON</button>
         <button type="button" id="btn-toc" class="tb-btn">目次</button>
         <button type="button" id="btn-notes" class="tb-btn" aria-pressed="false">ノート</button>
         <button type="button" id="btn-fs" class="tb-btn">全画面</button>
@@ -4544,7 +4544,7 @@
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p class="print-dialog-lead">用途に合わせて出力形式を選んでください。印刷画面で「背景のグラフィック」を有効にすると色が正しく出力されます。</p>
+      <p class="print-dialog-lead">形式を選んで「印刷プレビューを開く」を押します。ブラウザの印刷画面で送信先に「PDF に保存」またはプリンターを選び、「背景のグラフィック」を有効にしてください。</p>
       <fieldset class="print-format-list">
         <legend class="sr-only">印刷・PDF保存形式</legend>
         <label class="print-format-option">
@@ -4641,15 +4641,15 @@
     if (!btnReveal) return;
     if (prefersReduced()) {
       btnReveal.textContent = "段階表示：OFF（端末設定）";
-      btnReveal.setAttribute("aria-pressed", "true");
+      btnReveal.removeAttribute("aria-pressed");
       btnReveal.title = "端末の「動きを減らす」設定により段階表示が無効になっています（クリックで案内を表示）";
     } else if (revealAll) {
       btnReveal.textContent = "段階表示：OFF";
-      btnReveal.setAttribute("aria-pressed", "true");
+      btnReveal.setAttribute("aria-pressed", "false");
       btnReveal.title = "図や文章を順番に表示する機能です（クリックで段階表示に戻す）";
     } else {
       btnReveal.textContent = "段階表示：ON";
-      btnReveal.setAttribute("aria-pressed", "false");
+      btnReveal.setAttribute("aria-pressed", "true");
       btnReveal.title = "図や文章を順番に表示する機能です（クリックで一括表示に切替）";
     }
   }

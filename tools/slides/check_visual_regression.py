@@ -20,7 +20,7 @@
        1600x900 ステージからはみ出していないか（overflowY / overflowX）
      - 本文領域の極端な余白（標準スライドで本文使用率が 20% 未満の場合は警告：参考指標）
      - 段階表示（[data-step]）を持つ全スライドの1段階目〜最終段階の遷移、全段階表示後の
-       次スライド遷移、および「全展開」ボタン（#btn-reveal）による表示結果
+       次スライド遷移、および「段階表示」ボタン（#btn-reveal）による表示結果
      - インラインSVG本体および内部グラフィック要素の描画サイズ（0x0 欠落がないか）
   2. 縦スクロール表示（PC手動切替およびスマホ 390x844）:
      - ツールバー切替で [data-view="study"] へ移行し、横はみ出しがなく、スライド表示へ復帰できるか
@@ -316,7 +316,7 @@ def _inspect_present_mode_js() -> str:
         const tocButtons = Array.from(document.querySelectorAll('#toc-list button'));
 
         function ensureRevealOff() {
-            if (btnReveal && btnReveal.getAttribute('aria-pressed') === 'true') {
+            if (btnReveal && btnReveal.getAttribute('aria-pressed') === 'false') {
                 btnReveal.click();
             }
         }
@@ -428,16 +428,16 @@ def _inspect_present_mode_js() -> str:
                 // Verify #btn-reveal actually reveals all steps
                 if (btnReveal) {
                     btnReveal.click();
-                    const revealPressed = btnReveal.getAttribute('aria-pressed') === 'true';
+                    const stepsOff = btnReveal.getAttribute('aria-pressed') === 'false';
                     const allVisibleAfterReveal = steps.every(el => el.classList.contains('is-visible'));
-                    if (!revealPressed || !allVisibleAfterReveal) {
-                        stepErrors.push(`${label}: 全展開ボタン（#btn-reveal）で全段階が表示されません`);
+                    if (!stepsOff || !allVisibleAfterReveal) {
+                        stepErrors.push(`${label}: 段階表示を OFF にしても全段階が表示されません`);
                     }
                 }
             }
 
             // Ensure all steps are revealed before measuring overflow / SVG / content / whitespace
-            if (steps.length > 0 && btnReveal && btnReveal.getAttribute('aria-pressed') !== 'true') {
+            if (steps.length > 0 && btnReveal && btnReveal.getAttribute('aria-pressed') === 'true') {
                 btnReveal.click();
             }
 

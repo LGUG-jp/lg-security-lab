@@ -349,7 +349,7 @@
     if (outControls) outControls.classList.remove("is-open");
     const outRevealBtn = out.querySelector("#btn-reveal");
     if (outRevealBtn) {
-      outRevealBtn.setAttribute("aria-pressed", "false");
+      outRevealBtn.setAttribute("aria-pressed", "true");
       outRevealBtn.textContent = "段階表示：ON";
       outRevealBtn.title = "図や文章を順番に表示する機能です";
     }
