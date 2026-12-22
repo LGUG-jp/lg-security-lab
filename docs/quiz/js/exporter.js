@@ -134,7 +134,14 @@ export function buildStandaloneHtml({
     audiences: manifest.audiences || [],
     difficulties: manifest.difficulties || [],
     question_types: manifest.question_types || [],
-    genres: (manifest.genres || []).filter((g) => genreIds.includes(g.id)),
+    genres: (manifest.genres || [])
+      .filter((g) => genreIds.includes(g.id))
+      .map((g) => ({
+        id: g.id,
+        label: g.label,
+        ...(g.description ? { description: g.description } : {}),
+        file: g.file,
+      })),
   };
 
   const payload = {

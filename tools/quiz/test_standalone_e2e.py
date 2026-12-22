@@ -70,17 +70,23 @@ def find_browser() -> str:
     raise FileNotFoundError("Headless Chrome / Chromium / Edge が見つかりません（CHROMIUM_BIN で指定可）")
 
 
-def start_static_server(directory: Path) -> tuple[http.server.ThreadingHTTPServer, int]:
-    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+def start_static_server(directory: Path) -> tuple[http.server.ThreadingHTTPServer, int, list[str]]:
+    requested_paths: list[str] = []
+
+    class RecordingHandler(http.server.SimpleHTTPRequestHandler):
+        def do_GET(self) -> None:
+            requested_paths.append(self.path)
+            super().do_GET()
+
         def log_message(self, format: str, *args: Any) -> None:
             pass
 
-    handler = functools.partial(QuietHandler, directory=str(directory))
+    handler = functools.partial(RecordingHandler, directory=str(directory))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    return server, port
+    return server, port, requested_paths
 
 
 def find_free_port() -> int:
@@ -133,7 +139,12 @@ def wait_until(cdp: SimpleCDP, predicate_js: str, timeout: float = 10.0) -> Any:
     raise TimeoutError(f"条件待機がタイムアウトしました: {predicate_js}")
 
 
-def generate_standalone_from_http(browser_bin: str, port: int, out_dir: Path) -> Path:
+def generate_standalone_from_http(
+    browser_bin: str,
+    port: int,
+    out_dir: Path,
+    requested_paths: list[str],
+) -> tuple[Path, dict[str, Any]]:
     user_dir = tempfile.mkdtemp(prefix="lg_quiz_http_")
     debug_port = find_free_port()
     proc = launch_browser(browser_bin, user_dir, debug_port)
@@ -153,10 +164,57 @@ def generate_standalone_from_http(browser_bin: str, port: int, out_dir: Path) ->
                 "document.getElementById('view-setup') && !document.getElementById('view-setup').hidden",
             )
 
-            # テストモード・10問を選択して「配布用単一HTMLを出力」ボタンをクリック
+            # 初期表示では manifest.json のみ取得し、ジャンルJSONを先読みしていないこと
+            initial_genre_reqs = [
+                p for p in requested_paths if "/quiz/data/" in p and "manifest.json" not in p
+            ]
+            assert not initial_genre_reqs, f"初期表示でジャンルJSONが先読みされました: {initial_genre_reqs}"
+
+            # 1ジャンル（governance）のみ選択してテスト開始 → governance.json?v=... だけ取得されること
+            eval_js(
+                cdp,
+                """(() => {
+                    document.getElementById('clear-all-genres-btn').click();
+                    const gov = document.getElementById('genre-governance');
+                    gov.click();
+                    document.getElementById('mode-test').click();
+                    const count5 = document.getElementById('count-5');
+                    count5.checked = true;
+                    count5.dispatchEvent(new Event('change', { bubbles: true }));
+                    document.getElementById('start-quiz-btn').click();
+                    document.getElementById('audience-general').click();
+                    return true;
+                })()""",
+                await_promise=False,
+            )
+            wait_until(cdp, "!document.getElementById('view-runner').hidden")
+
+            after_single_genre_reqs = [
+                p for p in requested_paths if "/quiz/data/" in p and "manifest.json" not in p
+            ]
+            assert len(after_single_genre_reqs) == 1, f"1ジャンル開始時の取得件数が不正: {after_single_genre_reqs}"
+            assert after_single_genre_reqs[0].startswith("/quiz/data/governance.json?v="), (
+                f"版付きURLで取得されていません: {after_single_genre_reqs[0]}"
+            )
+
+            # 取得中の対象者変更は、開始済みの受験とその再出題には反映しない。
+            for retry in (False, True):
+                if retry:
+                    eval_js(cdp, "document.getElementById('retry-wrong-btn').click()")
+                eval_js(cdp, "document.getElementById('finish-test-btn').click()")
+                eval_js(cdp, "document.getElementById('confirm-dialog-ok').click()")
+                wait_until(cdp, "!document.getElementById('view-result').hidden")
+                meta = eval_js(cdp, "document.getElementById('result-meta-line').textContent")
+                assert "対象：全対象者" in meta, meta
+
+            eval_js(cdp, "document.getElementById('back-to-setup-btn').click()")
+            wait_until(cdp, "!document.getElementById('view-setup').hidden")
+
             busy = eval_js(
                 cdp,
                 """(() => {
+                    document.getElementById('audience-all').click();
+                    document.getElementById('select-all-genres-btn').click();
                     const modeTest = document.getElementById('mode-test');
                     modeTest.checked = true;
                     modeTest.dispatchEvent(new Event('change', { bubbles: true }));
@@ -182,12 +240,23 @@ def generate_standalone_from_http(browser_bin: str, port: int, out_dir: Path) ->
                 timeout=15.0,
             )
 
+            # governance.json はキャッシュ再利用され、全4ジャンルが版付きURLで各1回だけ取得されること
+            all_genre_reqs = [
+                p for p in requested_paths if "/quiz/data/" in p and "manifest.json" not in p
+            ]
+            assert len(all_genre_reqs) == 4, f"キャッシュ再利用を含めたジャンル取得回数が不正: {all_genre_reqs}"
+            assert all("?v=" in p for p in all_genre_reqs), f"版付きURLでない取得が含まれます: {all_genre_reqs}"
+
             # ダウンロードファイルの生成を待機
             deadline = time.time() + 10.0
             while time.time() < deadline:
                 files = list(out_dir.glob("security-quiz-*.html"))
                 if files and files[0].stat().st_size > 1000:
-                    return files[0]
+                    return files[0], {
+                        "initial_genre_fetches": len(initial_genre_reqs),
+                        "single_genre_fetches": len(after_single_genre_reqs),
+                        "total_genre_fetches": len(all_genre_reqs),
+                    }
                 time.sleep(0.1)
             raise RuntimeError("配布用単一HTMLのダウンロードファイルが確認できませんでした")
         finally:
@@ -474,11 +543,12 @@ def verify_standalone_file_protocol(browser_bin: str, html_path: Path) -> dict[s
 
 def main() -> int:
     browser_bin = find_browser()
-    server, port = start_static_server(DOCS_DIR)
+    server, port, requested_paths = start_static_server(DOCS_DIR)
     out_dir = Path(tempfile.mkdtemp(prefix="lg_quiz_export_"))
     try:
-        html_path = generate_standalone_from_http(browser_bin, port, out_dir)
+        html_path, lazy_stats = generate_standalone_from_http(browser_bin, port, out_dir, requested_paths)
         summary = verify_standalone_file_protocol(browser_bin, html_path)
+        summary.update(lazy_stats)
         print("OK: standalone E2E passed:", json.dumps(summary, ensure_ascii=False))
         return 0
     finally:

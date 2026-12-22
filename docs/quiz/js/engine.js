@@ -208,3 +208,20 @@ export function buildRetrySession(wrongQuestions, { rng = Math.random } = {}) {
     isRetry: true,
   };
 }
+
+export function getManifestGenreCount(genreEntry, { audience = "all", difficulty = "all" } = {}) {
+  const counts = genreEntry && genreEntry.counts;
+  if (!counts || typeof counts !== "object") return null;
+  const byAud = counts[audience];
+  if (!byAud || typeof byAud !== "object") return null;
+  const val = byAud[difficulty];
+  return typeof val === "number" && Number.isInteger(val) && val >= 0 ? val : null;
+}
+
+export function buildGenreJsonUrl(file, bankVersion) {
+  const base = `data/${file}`;
+  if (typeof bankVersion === "string" && bankVersion.trim()) {
+    return `${base}?v=${encodeURIComponent(bankVersion.trim())}`;
+  }
+  return base;
+}

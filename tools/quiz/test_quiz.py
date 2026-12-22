@@ -35,7 +35,17 @@ def _make_sample_bank(tmp: Path) -> tuple[Path, Path, dict, dict]:
             {"id": "multi_choice", "label": "複数選択"},
             {"id": "case_study", "label": "ケース"},
         ],
-        "genres": [{"id": "governance", "label": "ガバナンス", "file": "governance.json"}],
+        "genres": [
+            {
+                "id": "governance",
+                "label": "ガバナンス",
+                "file": "governance.json",
+                "counts": {
+                    "all": {"all": 1, "basic": 1},
+                    "general": {"all": 1, "basic": 1},
+                },
+            }
+        ],
     }
     genre_data = {
         "schema_version": "1.0",
@@ -115,9 +125,11 @@ class QuizValidateTest(unittest.TestCase):
             (data_dir / "governance.json").write_text(json.dumps(broken, ensure_ascii=False), encoding="utf-8")
             with self.assertRaises(validate.QuizValidationError):
                 validate.validate_bank(data_dir, docs_dir=docs_dir, require_approved_only=True)
-            # allow_non_approved=True のときのみ通過
-            summary = validate.validate_bank(data_dir, docs_dir=docs_dir, require_approved_only=False)
+            # allow_non_approved=True のときのみ通過（counts も0件に同期）
+            summary = validate.sync_manifest_counts(data_dir, docs_dir=docs_dir, require_approved_only=False)
             self.assertEqual(summary["approved_questions"], 0)
+            summary2 = validate.validate_bank(data_dir, docs_dir=docs_dir, require_approved_only=False)
+            self.assertEqual(summary2["approved_questions"], 0)
 
     def test_rejects_invalid_option_or_answer_count_per_type(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -146,6 +158,33 @@ class QuizValidateTest(unittest.TestCase):
                 (data_dir / "governance.json").write_text(json.dumps(broken, ensure_ascii=False), encoding="utf-8")
                 with self.assertRaises(validate.QuizValidationError):
                     validate.validate_bank(data_dir, docs_dir=docs_dir)
+
+    def test_rejects_boolean_count_and_reserved_filter_ids(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, docs_dir, manifest, _ = _make_sample_bank(Path(tmp))
+            for key in ("counts", "audiences", "difficulties"):
+                with self.subTest(key=key):
+                    invalid = copy.deepcopy(manifest)
+                    if key == "counts":
+                        invalid["genres"][0]["counts"]["general"]["basic"] = True
+                    else:
+                        invalid[key].append({"id": "all", "label": "全部"})
+                    (data_dir / "manifest.json").write_text(json.dumps(invalid), encoding="utf-8")
+                    with self.assertRaisesRegex(validate.QuizValidationError, "counts|予約語"):
+                        validate.validate_bank(data_dir, docs_dir=docs_dir, check_counts=key == "counts")
+
+    def test_rejects_mismatched_counts_and_syncs_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, docs_dir, manifest, _ = _make_sample_bank(Path(tmp))
+            broken_manifest = copy.deepcopy(manifest)
+            broken_manifest["genres"][0]["counts"]["all"]["all"] = 99
+            (data_dir / "manifest.json").write_text(json.dumps(broken_manifest, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaises(validate.QuizValidationError):
+                validate.validate_bank(data_dir, docs_dir=docs_dir)
+
+            validate.sync_manifest_counts(data_dir, docs_dir=docs_dir)
+            summary = validate.validate_bank(data_dir, docs_dir=docs_dir)
+            self.assertEqual(summary["genre_counts"]["governance"]["all"]["all"], 1)
 
 
 if __name__ == "__main__":
