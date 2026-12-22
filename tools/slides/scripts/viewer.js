@@ -27,6 +27,11 @@
   const btnSources = document.getElementById("btn-sources");
   const tocDialog = document.getElementById("toc-dialog");
   const tocList = document.getElementById("toc-list");
+  const printDialog = document.getElementById("print-dialog");
+  const btnPrintExec = document.getElementById("btn-print-exec");
+  const printPageStyle = document.getElementById("print-page-style");
+  const rmNotice = document.getElementById("reduced-motion-notice");
+  const btnRmNoticeClose = document.getElementById("btn-rm-notice-close");
   const sourcesDialog = document.getElementById("sources-dialog");
   const notesDrawer = document.getElementById("notes-drawer");
   const notesTitle = document.getElementById("notes-title");
@@ -42,6 +47,52 @@
   let manualMode = null;
   let revealAll = false;
   let printSnapshot = null;
+  let rmNoticeDismissed = false;
+  let printFormat = "16-9";
+
+  const hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
+
+  function syncRevealButton() {
+    if (!btnReveal) return;
+    if (prefersReduced()) {
+      btnReveal.textContent = "段階表示：OFF（端末設定）";
+      btnReveal.removeAttribute("aria-pressed");
+      btnReveal.title = "端末の「動きを減らす」設定により段階表示が無効になっています（クリックで案内を表示）";
+    } else if (revealAll) {
+      btnReveal.textContent = "段階表示：OFF";
+      btnReveal.setAttribute("aria-pressed", "false");
+      btnReveal.title = "図や文章を順番に表示する機能です（クリックで段階表示に戻す）";
+    } else {
+      btnReveal.textContent = "段階表示：ON";
+      btnReveal.setAttribute("aria-pressed", "true");
+      btnReveal.title = "図や文章を順番に表示する機能です（クリックで一括表示に切替）";
+    }
+  }
+
+  function syncReducedMotionNotice() {
+    if (!rmNotice) return;
+    if (prefersReduced() && hasStepSlides && !rmNoticeDismissed) {
+      rmNotice.hidden = false;
+    } else {
+      rmNotice.hidden = true;
+    }
+    syncRevealButton();
+  }
+
+  function applyPrintFormat(fmt) {
+    printFormat = fmt === "a4" ? "a4" : "16-9";
+    root.dataset.printFormat = printFormat;
+    if (printPageStyle) {
+      printPageStyle.textContent = printFormat === "a4"
+        ? "@page { size: A4 landscape; margin: 0; }"
+        : "@page { size: 338.667mm 190.5mm; margin: 0; }";
+    }
+    if (printDialog) {
+      printDialog.querySelectorAll('input[name="print-format"]').forEach((inp) => {
+        inp.checked = inp.value === printFormat;
+      });
+    }
+  }
 
   function getMaxStep(slide) {
     let max = 0;
@@ -298,9 +349,17 @@
   btnPrev?.addEventListener("click", prevAction);
 
   btnReveal?.addEventListener("click", () => {
+    if (prefersReduced()) {
+      if (rmNotice) {
+        rmNoticeDismissed = false;
+        rmNotice.hidden = false;
+      }
+      syncRevealButton();
+      return;
+    }
     revealAll = !revealAll;
     root.dataset.revealAll = String(revealAll);
-    btnReveal.setAttribute("aria-pressed", String(revealAll));
+    syncRevealButton();
     renderSlide();
   });
 
@@ -336,16 +395,34 @@
     }
   });
 
+  btnRmNoticeClose?.addEventListener("click", () => {
+    rmNoticeDismissed = true;
+    if (rmNotice) rmNotice.hidden = true;
+  });
+
   btnPrint?.addEventListener("click", () => {
     closeMobileMenu();
-    window.print();
+    if (printDialog?.showModal) {
+      applyPrintFormat(printFormat);
+      printDialog.showModal();
+    } else {
+      applyPrintFormat(printFormat);
+      window.print();
+    }
+  });
+
+  btnPrintExec?.addEventListener("click", () => {
+    const chosen = printDialog?.querySelector('input[name="print-format"]:checked')?.value || "16-9";
+    applyPrintFormat(chosen);
+    printDialog?.close();
+    requestAnimationFrame(() => window.print());
   });
 
   document.querySelectorAll("[data-close-dialog]").forEach((b) => {
     b.addEventListener("click", () => b.closest("dialog")?.close());
   });
 
-  [tocDialog, sourcesDialog].filter(Boolean).forEach((d) => {
+  [tocDialog, printDialog, sourcesDialog].filter(Boolean).forEach((d) => {
     d.addEventListener("click", (e) => {
       if (e.target === d) d.close();
     });
@@ -353,7 +430,7 @@
 
   /* Keyboard navigation (respecting focused interactive controls & modifiers) */
   document.addEventListener("keydown", (e) => {
-    if (tocDialog?.open || sourcesDialog?.open) return;
+    if (tocDialog?.open || printDialog?.open || sourcesDialog?.open) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const target = e.target instanceof Element ? e.target : null;
     if (target?.closest("select, input, textarea, [contenteditable='true']")) return;
@@ -470,7 +547,10 @@
     new ResizeObserver(() => applyScale()).observe(viewport);
   }
 
-  reducedMotionMq.addEventListener?.("change", () => renderSlide());
+  reducedMotionMq.addEventListener?.("change", () => {
+    syncReducedMotionNotice();
+    renderSlide();
+  });
 
   window.addEventListener("resize", () => {
     if (!manualMode) {
@@ -484,6 +564,8 @@
     requestAnimationFrame(applyScale);
   });
 
+  applyPrintFormat("16-9");
   currentStep = getInitialStep(slides[0]);
   setMode(shouldAutoStudy() ? "study" : "present", false);
+  syncReducedMotionNotice();
 })();
