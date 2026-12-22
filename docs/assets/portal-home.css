@@ -727,6 +727,7 @@ button {
 .featured-info h3 {
   font-size: 1.07rem;
   line-height: 1.45;
+  text-wrap: wrap;
 }
 
 .featured-info h3 a {
