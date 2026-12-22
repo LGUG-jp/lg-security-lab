@@ -20,6 +20,9 @@ async function importEsmFile(filename, depMap = {}) {
 
 const { mod: catalogMod, url: catalogUrl } = await importEsmFile("catalog.js");
 const { mod: stateMod, url: stateUrl } = await importEsmFile("state.js");
+const { mod: renderMod } = await importEsmFile("render.js", {
+  "./state.js": stateUrl,
+});
 const { mod: topicSyncMod } = await importEsmFile("topic-sync.js", {
   "./catalog.js": catalogUrl,
   "./state.js": stateUrl,
@@ -380,4 +383,17 @@ test("syncTopicPage clears stale cards on valid 0-item fetch, but preserves fall
   assert.equal(okFail, false);
   assert.equal(docFail.countEl.textContent, "実務ガイド（2本）");
   assert.ok(docFail.listEl.innerHTML.includes("stale.html"));
+});
+
+test("renderHomeFeatured outputs grid-compatible featured-row markup matching portal-home.css", () => {
+  const { items } = catalogMod.normalizeCatalog(prodRaw);
+  const fakeEl = { homeFeaturedGrid: { innerHTML: "" } };
+  renderMod.renderHomeFeatured(fakeEl, items);
+  const html = fakeEl.homeFeaturedGrid.innerHTML;
+  assert.ok(html.includes('<article class="featured-row">'));
+  assert.ok(html.includes('<div class="featured-info">'));
+  assert.ok(html.includes('<div class="featured-kicker">'));
+  assert.ok(html.includes('class="btn btn-ghost btn-sm" data-open-detail='));
+  assert.ok(!html.includes("featured-row-head"), "featured-row-head wrapper collapses the 2-column grid");
+  assert.ok(!html.includes("btn-detail-link"), "undefined btn-detail-link class breaks button styling");
 });

@@ -68,7 +68,7 @@ def _normalize_file_path(url: str) -> Path | None:
     parsed = urlparse(url)
     if parsed.scheme != "file":
         return None
-    raw_path = unquote(parsed.path)
+    raw_path = urllib.request.url2pathname(parsed.path)
     if not raw_path:
         return None
     try:
@@ -522,6 +522,48 @@ def _inspect_present_mode_js() -> str:
 
         ensureRevealOff();
 
+        // P2-3: Toolbar Prev/Next button position stability across all steps & pages (#101)
+        const navStabilityErrors = [];
+        if (btnPrev && btnNext) {
+            goToIndex(0);
+            const initPrev = btnPrev.getBoundingClientRect();
+            const initNext = btnNext.getBoundingClientRect();
+            const clickX = initNext.left + initNext.width / 2;
+            const clickY = initNext.top + initNext.height / 2;
+            const rectDiff = (a, b) => Math.max(
+                Math.abs(a.left - b.left),
+                Math.abs(a.top - b.top),
+                Math.abs(a.width - b.width),
+                Math.abs(a.height - b.height),
+            );
+            let clicks = 0;
+            const maxClicks = Math.max(total * 12, 200);
+            while (!btnNext.disabled && clicks < maxClicks) {
+                const hit = document.elementFromPoint(clickX, clickY);
+                if (!hit || (hit !== btnNext && !btnNext.contains(hit))) {
+                    navStabilityErrors.push(
+                        `次へボタンの初期クリック座標(${Math.round(clickX)},${Math.round(clickY)})からボタンが外れました（click #${clicks + 1}）`
+                    );
+                    break;
+                }
+                btnNext.click();
+                clicks += 1;
+                const curPrev = btnPrev.getBoundingClientRect();
+                const curNext = btnNext.getBoundingClientRect();
+                const dPrev = rectDiff(initPrev, curPrev);
+                const dNext = rectDiff(initNext, curNext);
+                if (dPrev > 0.5 || dNext > 0.5) {
+                    navStabilityErrors.push(
+                        `前へ/次へボタンの位置またはサイズが変動しました（click #${clicks}, prevΔ=${dPrev.toFixed(2)}px, nextΔ=${dNext.toFixed(2)}px）`
+                    );
+                    break;
+                }
+            }
+            if (navStabilityErrors.length === 0 && (!slides[total - 1].classList.contains('is-active') || !btnNext.disabled)) {
+                navStabilityErrors.push('次へボタンの連続クリックで最終スライドまで到達できませんでした');
+            }
+        }
+
         // Toggle to study mode on desktop and back to present
         let studyToggleOk = false;
         let studyOverflowDesktop = false;
@@ -539,6 +581,7 @@ def _inspect_present_mode_js() -> str:
             isPresent,
             stepSlidesChecked,
             stepErrors,
+            navStabilityErrors,
             studyToggleOk,
             studyOverflowDesktop,
             slideReports,
@@ -574,6 +617,8 @@ def check_slide_deck(cdp: SimpleCDP, html_path: Path) -> dict[str, Any]:
         errors.append("PC幅（1280x720）で初期モードがプレゼン表示（data-view='present'）になっていません")
     for serr in pres["stepErrors"]:
         errors.append(serr)
+    for nerr in pres.get("navStabilityErrors", []):
+        errors.append(nerr)
     if not pres["studyToggleOk"]:
         errors.append("ツールバーのスライド／縦スクロール表示切替が往復できません")
     if pres["studyOverflowDesktop"]:

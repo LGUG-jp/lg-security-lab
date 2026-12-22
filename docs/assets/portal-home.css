@@ -2076,6 +2076,44 @@ a.theme-card:hover {
   font-size: 0.82rem;
 }
 
+@media (min-width: 1120px) {
+  .editorial-grid .featured-row {
+    grid-template-columns: 136px minmax(0, 1fr) auto;
+    gap: 10px 14px;
+    align-items: center;
+  }
+
+  .editorial-grid .featured-info h3 {
+    font-size: 0.88rem;
+    line-height: 1.38;
+  }
+
+  .editorial-grid .featured-info p {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .editorial-grid .featured-actions {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 4px;
+    padding-top: 0;
+  }
+
+  .editorial-grid .featured-actions .btn-primary {
+    min-width: 132px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .editorial-grid .featured-actions .btn-ghost {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+  }
+}
+
 .updates-section {
   padding-top: 12px;
   padding-bottom: 16px;
