@@ -376,8 +376,14 @@ def render_guide_html(
     )
     body = body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
     license_text = (root_dir / "LICENSE").read_text(encoding="utf-8").strip()
+    favicon_path = root_dir / "docs/favicon.svg"
+    if not favicon_path.is_file():
+        favicon_path = ROOT / "docs/favicon.svg"
+    favicon_b64 = base64.b64encode(
+        favicon_path.read_text(encoding="utf-8").encode("utf-8")
+    ).decode("ascii")
     return PAGE.substitute(
-        favicon=base64.b64encode((ROOT / "docs/favicon.svg").read_bytes()).decode("ascii"),
+        favicon=favicon_b64,
         title=escape("".join(t.content for t in tokens[1].children)),
         number=source.name[:2],
         source=source.name,
