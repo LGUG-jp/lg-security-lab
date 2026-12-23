@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1版）</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1.1版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
 body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
@@ -118,13 +119,43 @@ footer { margin-top: 3em; color: #435773 }
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1版）</h1>
+<h1>国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1.1版）</h1>
 <blockquote>
 <p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）<br />
 <strong>収録先</strong>：<code>docs/research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.md</code><br />
-<strong>版・情報基準日</strong>：第1版 ／ 2026年（令和8年）12月17日<br />
+<strong>版・情報基準日</strong>：第1.1版 ／ 2026年（令和8年）12月17日<br />
 <strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
 </blockquote>
+<blockquote>
+<p><strong>改訂記録</strong>　第1.1版（2026年12月23日）「生成AIの連携権限を確認する」を追加。情報基準日は変更なし。</p>
+</blockquote>
+<p><strong>生成AIの連携権限を確認する（実務提案）</strong></p>
+<p><strong>何が分かったか</strong>　海外で悪用が確認されたという情報だけでは、自庁への影響は決まりません。AIを使う業務でも、文章の下書きまでか、庁内文書の検索や外部への送信までできるかで、誤作動した場合の影響が変わります（第3・4章）。</p>
+<p><strong>自治体にどう関係するか</strong>　例えば住民からの問合せに対する回答案を作る場合、担当外の資料まで検索できる設定や、確認前に返信できる設定があると、誤った回答や情報の流出につながりかねません。</p>
+<p><strong>明日から何をすればよいか</strong>　生成AIを使う業務を一つ選び、主管課と情報システム担当が利用申請書と管理画面を照合します。未導入なら、次の項目を試行前の質問に使えます。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>確認結果</th>
+<th>次の対応</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>下書きだけで、外部サービスとの連携はない</td>
+<td>入力可能な情報の範囲と、返信前に原文を照合する担当者を手順書に記す</td>
+</tr>
+<tr>
+<td>文書検索や送信の機能がある</td>
+<td>業務に必要な参照先と実際の権限を比較し、送信前に誰が宛先と内容を承認するか確認する</td>
+</tr>
+<tr>
+<td>権限や操作記録の保存範囲が分からない</td>
+<td>提供事業者に設定と記録の確認方法を照会し、回答を得るまで該当機能の利用拡大を保留する</td>
+</tr>
+</tbody>
+</table></div>
+<p>現に悪用が報告された製品への対応は、第1章の照会例を使って対象製品・版と自庁の利用状況を確認します。侵害の疑いがあれば、回答を待たず庁内の緊急連絡手順に従います。</p>
 <h2 id="section-1">本資料の位置づけと読み方</h2>
 <p>本ガイドは、世界のサイバー脅威動向、AIによる攻撃・防御とAIエージェントの安全性、脆弱性悪用と優先順位付け、境界機器・認証・API・クラウド・OSSサプライチェーンの課題、および海外の主要な法制度・基準に関する公開一次情報を整理し、日本の地方公共団体の実務（初動対応・委託管理・調達・自己点検・研修）に還元することを目的とした初回研究レポートです（Issue #14・設計方針 <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/research-policy.md">planning/research-policy.md</a> に準拠）。</p>
 <p><a href="../../../guides/governance/08_local-government-cybersecurity-governance-guide.html">地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（08）</a> が「国内の法制度・ガバナンス」、<a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（07）</a> が「自治体固有のネットワーク・情報区分・技術構成」、<a href="../../../guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.html">AI脆弱性診断 実務ガイド群（01〜05）</a> が「公開ウェブシステム等への個別診断実務」を扱うのに対し、本資料は<strong>海外の脅威・技術研究・国際基準を日本の自治体実務へ橋渡しする役割</strong>を担います。</p>

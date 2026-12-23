@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>閉域環境セキュリティ実践研究ガイド（第1版）</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>閉域環境セキュリティ実践研究ガイド（第1.1版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
 body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
@@ -108,13 +109,20 @@ footer { margin-top: 3em; color: #435773 }
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>閉域環境セキュリティ実践研究ガイド（第1版）</h1>
+<h1>閉域環境セキュリティ実践研究ガイド（第1.1版）</h1>
 <blockquote>
 <p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）
 <strong>収録先</strong>：<code>docs/research/closed-network/2026/09_closed-network-security-practical-guide.md</code>
-<strong>版・情報基準日</strong>：第 1 版 ／ 2026年（令和8年）12月23日
+<strong>版・情報基準日</strong>：第1.1版 ／ 2026年（令和8年）12月23日
 <strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
 </blockquote>
+<blockquote>
+<p><strong>改訂記録</strong>　第1.1版（2026年12月23日）更新状況を確認する手順を冒頭に追加。</p>
+</blockquote>
+<p><strong>更新対象と適用済みの台数を照合する（実務提案）</strong></p>
+<p><strong>何が分かったか</strong>　閉域内でも、OSとアプリでは更新経路や自動更新の仕組みが異なります。OSの更新記録だけでは、端末に入っているアプリの更新状況は分かりません。</p>
+<p><strong>自治体にどう関係するか</strong>　例えば窓口端末で使うPDF閲覧ソフトが保守契約の対象外で、庁内の配布担当も決まっていなければ、更新が必要になっても対応が遅れます。</p>
+<p><strong>明日から何をすればよいか</strong>　主管課と情報システム担当で窓口業務を一つ選び、資産台帳にあるアプリの導入台数と、保守報告書で更新後の版を確認できた台数を照合します。差があれば未確認端末を特定し、担当者と再確認日を決めます。報告書に記載がなければ、第6章の照会例を使って保守事業者に確認します。</p>
 <h2 id="section-1">本資料の位置づけと読み方</h2>
 <p>本ガイドは、日本の地方公共団体が運用する閉域環境（物理隔離、LGWAN 経由、限定外部通信、ガバメントクラウド閉域接続）において、パッチ適用・ソフトウェア更新・脆弱性把握を実務として成立させるための前提整理と課題マップを示します（Issue #83・設計方針 <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/research-policy.md">planning/research-policy.md</a> に準拠）。</p>
 <p><a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（07）</a> が制度・三層分離・将来構想の全体像を扱い、<a href="../../../guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.html">AI 脆弱性診断 実務ガイド群（01〜05）</a> が外部公開システムの診断実務を扱うのに対し、本資料は <strong>外部からスキャンできない閉域内部の更新管理と脆弱性把握</strong> に焦点を当てます。</p>

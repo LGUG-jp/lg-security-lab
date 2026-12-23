@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -376,6 +377,7 @@ def render_guide_html(
     body = body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
     license_text = (root_dir / "LICENSE").read_text(encoding="utf-8").strip()
     return PAGE.substitute(
+        favicon=base64.b64encode((ROOT / "docs/favicon.svg").read_bytes()).decode("ascii"),
         title=escape("".join(t.content for t in tokens[1].children)),
         number=source.name[:2],
         source=source.name,

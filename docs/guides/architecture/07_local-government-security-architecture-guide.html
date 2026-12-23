@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1版）</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.1版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
 body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
@@ -130,13 +131,47 @@ footer { margin-top: 3em; color: #435773 }
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1版）</h1>
+<h1>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.1版）</h1>
 <blockquote>
 <p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）<br />
 <strong>収録先</strong>：<code>docs/guides/architecture/07_local-government-security-architecture-guide.md</code><br />
-<strong>版・情報基準日</strong>：第1版 ／ 2026年（令和8年）12月17日<br />
+<strong>版・情報基準日</strong>：第1.1版 ／ 2026年（令和8年）12月17日<br />
 <strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
 </blockquote>
+<blockquote>
+<p><strong>改訂記録</strong>　第1.1版（2026年12月23日）「一つの申請を受付から保存まで追う」を追加。情報基準日は変更なし。</p>
+</blockquote>
+<p><strong>一つの申請を受付から保存まで追う（実務提案）</strong></p>
+<p><strong>何が分かったか</strong>　ネットワークのモデル名だけでは、個々のデータが通る経路や障害時に調査できる範囲は分かりません。扱う情報、接続条件、運用の分担を組み合わせて判断します（第3〜6章）。</p>
+<p><strong>自治体にどう関係するか</strong>　例えば電子申請の添付書類が庁内で開けないとき、受付サービス、ファイルの受渡し、庁内の保存先の担当が違うと、どこまで届いたかの確認に時間がかかります。</p>
+<p><strong>明日から何をすればよいか</strong>　主管課が申請を一種類選び、情報システム担当と最新の構成図、操作手順書、保守契約を並べます。実際の住民情報を転記せず、次の例に沿って経路ごとに確認します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>区間（架空例）</th>
+<th>確認すること</th>
+<th>不明な場合の対応</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>申請者から受付サービスまで</td>
+<td>受付を確認できる記録と閲覧権限</td>
+<td>サービス担当に受付履歴の確認方法を聞く</td>
+</tr>
+<tr>
+<td>受付サービスから庁内まで</td>
+<td>ファイルの受渡し方法、検査の有無と失敗時の通知先</td>
+<td>ネットワーク担当と事業者に、双方が調査できる区間を示してもらう</td>
+</tr>
+<tr>
+<td>庁内での保存・利用</td>
+<td>保存先、アクセス権、障害時の代替受付</td>
+<td>主管課が承認済みの手順と照合し、差異を管理者へ報告する</td>
+</tr>
+</tbody>
+</table></div>
+<p>構成図に各区間の担当、確認できる記録、一次連絡先を追記します。担当が重なる区間や空白の区間は、次の保守定例会で最初に調査する担当と引継ぎ先を決めます。構成図と連絡先は庁内の指定場所で管理してください。</p>
 <h2 id="section-1">本資料の位置づけと読み方</h2>
 <p>本ガイドは、日本の地方公共団体に特有のネットワーク構成（三層の対策、マイナンバー利用事務系、LGWAN接続系、インターネット接続系）、情報資産の区分（自治体機密性5区分）、クラウド利用・基幹業務システム標準化（ガバメントクラウド・LGWAN-ASP）、およびゼロトラストや国・地方ネットワークの将来像を体系的に整理した実務リファレンスです。</p>
 <p><a href="../governance/08_local-government-cybersecurity-governance-guide.html">地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（08）</a> が「法制度・ガバナンスの枠組み」を、<a href="../ai-vulnerability/01_initial-hearing-and-adoption-guide.html">AI脆弱性診断 実務ガイド群（01〜05）</a> が「公開ウェブシステム等への個別診断実務」を扱うのに対し、本資料は<strong>自治体全体のネットワーク構造・情報区分・技術的対策・責任分界の全体像</strong>を橋渡しする役割を担います。</p>
