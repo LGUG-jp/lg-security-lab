@@ -150,6 +150,10 @@ class GuideBuildTest(unittest.TestCase):
                 'href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/data.json"',
                 html,
             )
+            bad = g1_dir / "07_bad_link.md"
+            bad.write_text("# テスト\n\n[外部](../../../../etc/passwd.json)\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                render_guide_html(bad, {bad.resolve()}, root)
 
     def test_discovers_all_guides(self):
         sources = discover_sources()

@@ -399,7 +399,7 @@
     },
     {
       "id": "research-09-closed-network",
-      "title": "閉域環境におけるセキュリティ対策 実務研究レポート",
+      "title": "閉域環境セキュリティ実践研究ガイド",
       "short_note": "閉域環境対策",
       "summary": "自治体の三層分離・LGWAN・ガバメントクラウド閉域環境を対象に、オフラインパッチ・資産管理・サードパーティ製ソフト（Chrome・Acrobat・7-Zip等）更新方式比較、医療・金融・海外（NCSC/NIST/CISA）比較、監視・IRまでを体系化。",
       "purpose": "trends",
@@ -467,7 +467,7 @@
     },
     {
       "id": "research-tv-01-offline-sbom",
-      "title": "閉域環境を模擬したオフラインSBOM・脆弱性突合の実証レポート",
+      "title": "独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証",
       "short_note": "オフラインSBOM検証",
       "summary": "完全オフライン（外部通信遮断）環境で Trivy と事前搬入 DB を用い、CycloneDX 1.5 SBOM と8件の既知脆弱性・非脆弱パターンの突合再現性（8/8）、DBサイズ（約155 MB）、鮮度ギャップによる誤判定リスクを独立検証。",
       "purpose": "trends",

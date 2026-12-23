@@ -47,7 +47,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 #### 実務ガイド・解説（Markdown原本）
 
-- [閉域環境におけるセキュリティ対策 実務研究レポート（第1版）](docs/research/closed-network/2026/09_closed-network-security-practical-guide.md)
+- [閉域環境セキュリティ実践研究ガイド（第1版）](docs/research/closed-network/2026/09_closed-network-security-practical-guide.md)
 - [地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.1版）](docs/guides/governance/08_local-government-cybersecurity-governance-guide.md)
 - [自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1版）](docs/guides/architecture/07_local-government-security-architecture-guide.md)
 - [国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1版）](docs/research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.md)
@@ -57,11 +57,11 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 - [総務省サービスリスト掲載13サービスの比較・選定ガイド（第2.2版）](docs/guides/ai-vulnerability/04_mic-13-services-comparison-guide.md)
 - [管理職・CISO向け AI脆弱性診断 概要資料（第2.2版）](docs/guides/ai-vulnerability/05_ciso-executive-overview.md)
 
-テーマ別一覧：[法制度・ガバナンス](https://lgug-jp.github.io/lg-security-lab/topics/governance/index.html) ／ [自治体ネットワーク](https://lgug-jp.github.io/lg-security-lab/topics/architecture/index.html) ／ [国際脅威・AIセキュリティ動向](https://lgug-jp.github.io/lg-security-lab/topics/global-threats/index.html) ／ [AI脆弱性診断](https://lgug-jp.github.io/lg-security-lab/topics/ai-vulnerability/index.html)。AI脆弱性診断のHTML版はテーマ別一覧の「HTMLで読む」から開けます。更新時は[再生成手順](tools/guides/README.md)に従ってください。
+テーマ別一覧：[法制度・ガバナンス](https://lgug-jp.github.io/lg-security-lab/topics/governance/index.html) ／ [自治体ネットワーク](https://lgug-jp.github.io/lg-security-lab/topics/architecture/index.html) ／ [国際脅威・AIセキュリティ動向](https://lgug-jp.github.io/lg-security-lab/topics/global-threats/index.html) ／ [AI脆弱性診断](https://lgug-jp.github.io/lg-security-lab/topics/ai-vulnerability/index.html)。各資料のHTML版はテーマ別一覧の「HTMLで読む」から開けます。更新時は[再生成手順](tools/guides/README.md)に従ってください。
 
 #### 研究・独立技術検証
 
-- [閉域環境を模擬したオフラインSBOM・脆弱性突合の実証レポート（第1版）](docs/research/technical-validation/01_offline-sbom-vuln-matching.md) ／ [再現キット（lab/closed-network-sbom-offline/README.md）](lab/closed-network-sbom-offline/README.md)
+- [独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証（第1版）](docs/research/technical-validation/01_offline-sbom-vuln-matching.md) ／ [再現キット（lab/closed-network-sbom-offline/README.md）](lab/closed-network-sbom-offline/README.md)
   完全オフライン（外部通信遮断）環境で Trivy と事前搬入 DB による CycloneDX SBOM 脆弱性突合の再現性・DB サイズ・鮮度ギャップを独立検証したレポートと再現手順です。
 - [独立技術検証の進め方（lab/methodology/README.md）](lab/methodology/README.md)
   架空・合成データと隔離環境で安全に技術検証を行うための計画・安全確認・評価・報告・公開基準の共通手順です。
