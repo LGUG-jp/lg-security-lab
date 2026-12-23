@@ -10,7 +10,7 @@
 
 **[LG-Security-Lab ポータルサイト](https://lgug-jp.github.io/lg-security-lab/)**
 
-GitHub の操作に慣れていない職員でも、ブラウザから研修資料の閲覧・編集可能版の取得、実務ガイドの分類別・テーマ別の一覧や原本の保存ができます。AI脆弱性診断のガイド5点はブラウザで閲覧・印刷・PDF保存ができます。法制度・自治体ネットワーク・国際脅威動向のガイド3点はGitHubで閲覧できます。
+GitHub の操作に慣れていない職員でも、ブラウザから研修資料の閲覧・編集可能版の取得、実務ガイドの分類別・テーマ別の一覧や原本の保存ができます。実務ガイド・研究レポート・独立技術検証はブラウザで閲覧・印刷・PDF保存（オフライン対応）ができ、Markdown原本も保存できます。
 
 ## 提供するコンテンツ
 
@@ -47,6 +47,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 #### 実務ガイド・解説（Markdown原本）
 
+- [閉域環境におけるセキュリティ対策 実務研究レポート（第1版）](docs/research/closed-network/2026/09_closed-network-security-practical-guide.md)
 - [地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.1版）](docs/guides/governance/08_local-government-cybersecurity-governance-guide.md)
 - [自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1版）](docs/guides/architecture/07_local-government-security-architecture-guide.md)
 - [国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1版）](docs/research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.md)
@@ -60,6 +61,8 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 #### 研究・独立技術検証
 
+- [閉域環境を模擬したオフラインSBOM・脆弱性突合の実証レポート（第1版）](docs/research/technical-validation/01_offline-sbom-vuln-matching.md) ／ [再現キット（lab/closed-network-sbom-offline/README.md）](lab/closed-network-sbom-offline/README.md)
+  完全オフライン（外部通信遮断）環境で Trivy と事前搬入 DB による CycloneDX SBOM 脆弱性突合の再現性・DB サイズ・鮮度ギャップを独立検証したレポートと再現手順です。
 - [独立技術検証の進め方（lab/methodology/README.md）](lab/methodology/README.md)
   架空・合成データと隔離環境で安全に技術検証を行うための計画・安全確認・評価・報告・公開基準の共通手順です。
 
@@ -148,10 +151,13 @@ lg-security-lab/
 │   │   ├── ai-vulnerability/
 │   │   ├── architecture/
 │   │   └── governance/
-│   ├── research/                   # 公開済み研究・動向レポート
-│   │   └── global-threats/2026/
+│   ├── research/                   # 公開済み研究・動向レポート・独立技術検証
+│   │   ├── closed-network/2026/
+│   │   ├── global-threats/2026/
+│   │   └── technical-validation/
 │   └── topics/                     # テーマ別の横断リンク集
 ├── lab/
+│   ├── closed-network-sbom-offline/ # オフラインSBOM検証 再現キット
 │   └── methodology/
 │       └── README.md               # 独立技術検証の共通手順・公開基準
 └── planning/

@@ -398,6 +398,140 @@
       ]
     },
     {
+      "id": "research-09-closed-network",
+      "title": "閉域環境におけるセキュリティ対策 実務研究レポート",
+      "short_note": "閉域環境対策",
+      "summary": "自治体の三層分離・LGWAN・ガバメントクラウド閉域環境を対象に、オフラインパッチ・資産管理・サードパーティ製ソフト（Chrome・Acrobat・7-Zip等）更新方式比較、医療・金融・海外（NCSC/NIST/CISA）比較、監視・IRまでを体系化。",
+      "purpose": "trends",
+      "management_category": "research",
+      "type": "research",
+      "audiences": [
+        "it_staff",
+        "manager",
+        "procurement"
+      ],
+      "theme": "architecture",
+      "version": "第1版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-23",
+      "reference_date": "2026-12-23",
+      "published": true,
+      "featured": false,
+      "format_label": "HTML閲覧・印刷対応 / Markdown（研究レポート）",
+      "meta": {
+        "guide_number": "09",
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "research/closed-network/2026/09_closed-network-security-practical-guide.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdownを保存",
+          "sub": "09_closed-network-security-practical-guide.md",
+          "href": "research/closed-network/2026/09_closed-network-security-practical-guide.md",
+          "download": "09_closed-network-security-practical-guide.md"
+        },
+        {
+          "label": "オフラインSBOM検証レポート",
+          "sub": "独立技術検証（01）",
+          "href": "research/technical-validation/01_offline-sbom-vuln-matching.html"
+        },
+        {
+          "label": "テーマページを見る",
+          "sub": "自治体ネットワークの関連資料",
+          "href": "topics/architecture/index.html"
+        }
+      ],
+      "keywords": [
+        "閉域環境",
+        "オフライン",
+        "パッチ管理",
+        "WSUS",
+        "LBO",
+        "資産管理",
+        "SBOM",
+        "ガバメントクラウド",
+        "NIST SP 800-82",
+        "CISA ZTMM"
+      ],
+      "related_issues": [
+        83
+      ]
+    },
+    {
+      "id": "research-tv-01-offline-sbom",
+      "title": "閉域環境を模擬したオフラインSBOM・脆弱性突合の実証レポート",
+      "short_note": "オフラインSBOM検証",
+      "summary": "完全オフライン（外部通信遮断）環境で Trivy と事前搬入 DB を用い、CycloneDX 1.5 SBOM と8件の既知脆弱性・非脆弱パターンの突合再現性（8/8）、DBサイズ（約155 MB）、鮮度ギャップによる誤判定リスクを独立検証。",
+      "purpose": "trends",
+      "management_category": "research",
+      "type": "research",
+      "audiences": [
+        "it_staff",
+        "manager",
+        "advisor"
+      ],
+      "theme": "architecture",
+      "version": "第1版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-23",
+      "reference_date": "2026-12-23",
+      "published": true,
+      "featured": false,
+      "format_label": "HTML閲覧・印刷対応 / Markdown（独立技術検証）",
+      "meta": {
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "research/technical-validation/01_offline-sbom-vuln-matching.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdownを保存",
+          "sub": "01_offline-sbom-vuln-matching.md",
+          "href": "research/technical-validation/01_offline-sbom-vuln-matching.md",
+          "download": "01_offline-sbom-vuln-matching.md"
+        },
+        {
+          "label": "再現キット（GitHub）",
+          "sub": "lab/closed-network-sbom-offline/README.md",
+          "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/closed-network-sbom-offline/README.md"
+        },
+        {
+          "label": "テーマページを見る",
+          "sub": "自治体ネットワークの関連資料",
+          "href": "topics/architecture/index.html"
+        }
+      ],
+      "keywords": [
+        "独立技術検証",
+        "SBOM",
+        "CycloneDX",
+        "Trivy",
+        "オフライン",
+        "脆弱性管理",
+        "CVE",
+        "閉域環境"
+      ],
+      "related_issues": [
+        83,
+        20
+      ]
+    },
+    {
       "id": "guide-08-governance",
       "title": "地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド",
       "short_note": "法制度・ガバナンス",
@@ -1213,6 +1347,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-23",
+      "label": "研究・技術検証",
+      "title": "閉域環境セキュリティ対策 実務研究レポート（09）とオフラインSBOM独立技術検証（01）を公開",
+      "summary": "自治体の閉域環境（三層分離・LGWAN・ガバメントクラウド）のパッチ・サードパーティ製ソフト更新・監視・他分野/海外比較をまとめた実務研究レポートと、Trivyによる完全オフラインSBOM脆弱性突合の独立技術検証レポート（HTML閲覧・印刷版・Markdown原本・再現キット）を公開（#83・#20）",
+      "item_id": "research-09-closed-network"
+    },
     {
       "date": "2026-12-21",
       "label": "理解度テスト",

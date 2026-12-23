@@ -32,6 +32,9 @@ class GuideBuildTest(unittest.TestCase):
         (root / "LICENSE").write_text("CC BY 4.0 Test License", encoding="utf-8")
         (root / "planning").mkdir(parents=True)
         (root / "planning" / "research-policy.md").write_text("# Policy\n", encoding="utf-8")
+        (root / "lab").mkdir(parents=True)
+        (root / "lab" / "sample.py").write_text("print('ok')\n", encoding="utf-8")
+        (root / "lab" / "data.json").write_text("{}\n", encoding="utf-8")
         return tmp, root
 
     def test_valid_inline_svg_embedded_and_reserialized_without_p_wrapper(self):
@@ -129,7 +132,7 @@ class GuideBuildTest(unittest.TestCase):
             g1 = g1_dir / "07_arch.md"
             g2 = g2_dir / "08_gov.md"
             g1.write_text(
-                "# アーキテクチャ\n\n[ガバナンス](../governance/08_gov.md) / [方針](../../../planning/research-policy.md)\n",
+                "# アーキテクチャ\n\n[ガバナンス](../governance/08_gov.md) / [方針](../../../planning/research-policy.md) / [スクリプト](../../../lab/sample.py) / [JSON](../../../lab/data.json)\n",
                 encoding="utf-8",
             )
             g2.write_text("# ガバナンス\n", encoding="utf-8")
@@ -139,11 +142,19 @@ class GuideBuildTest(unittest.TestCase):
                 'href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/research-policy.md"',
                 html,
             )
+            self.assertIn(
+                'href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/sample.py"',
+                html,
+            )
+            self.assertIn(
+                'href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/data.json"',
+                html,
+            )
 
-    def test_discovers_all_eight_guides(self):
+    def test_discovers_all_guides(self):
         sources = discover_sources()
         numbers = [s.name[:2] for s in sources]
-        self.assertEqual(numbers, ["01", "02", "03", "04", "05", "06", "07", "08"])
+        self.assertEqual(numbers, ["01", "01", "02", "03", "04", "05", "06", "07", "08", "09"])
 
 
 if __name__ == "__main__":
