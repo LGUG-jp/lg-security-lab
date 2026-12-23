@@ -7,7 +7,7 @@
 
 - [ground_truth.json](ground_truth.json)：実行前に確定した 8 ケース（`C01`〜`C08`）の正解表（`v1.0.0`）
 - [setup_fixtures.py](setup_fixtures.py)：8 ケースの合成データ（`cases/`）を初期化するスクリプト
-- [run_offline_validation.py](run_offline_validation.py)：完全オフラインオプションで CycloneDX SBOM 生成と脆弱性突合を条件 A・条件 B で実行するスクリプト
+- [run_offline_validation.py](run_offline_validation.py)：更新確認と利用統計送信を抑止する設定で CycloneDX SBOM 生成と脆弱性突合を条件 A・条件 B で実行するスクリプト
 
 ## 安全に再現する手順
 
@@ -25,9 +25,13 @@ sha256sum /tmp/trivy-db-bundle.tar.gz /tmp/trivy-offline-cache/db/trivy.db
 
 ### 2. DB 展開・合成データ初期化・オフライン実行（閉域側想定）
 
-持ち込んだ `trivy-db-bundle.tar.gz` のハッシュを照合して展開したうえで、外部通信を行わないオフラインモードで条件 A（`trivy fs` 一律実行）および条件 B（Debian ケースのみ一時コピーへ `/etc/debian_version` を付与し `trivy rootfs` 実行）を各 2 回実行します。
+実行前に検証環境側で外部通信を遮断し、遮断設定と通信ログを記録してください。遮断を確認できない場合は開始せず、想定外の通信があれば停止して記録を保全します。初回観測後に `--skip-version-check` と `--disable-telemetry` を追加しました（[Trivy 公式資料](https://trivy.dev/docs/latest/guide/advanced/telemetry/)、2026年12月23日確認）。変更後の再実測は未実施です。
+
+持ち込んだ `trivy-db-bundle.tar.gz` のハッシュを照合して展開したうえで、閉域側で条件 A（`trivy fs` 一律実行）および条件 B（Debian ケースのみ一時コピーへ `/etc/debian_version` を付与し `trivy rootfs` 実行）を各 2 回実行します。
 
 ```bash
+sha256sum /tmp/trivy-db-bundle.tar.gz
+# オンライン側で記録した値と別経路で照合し、不一致なら展開せず中止する
 mkdir -p /tmp/trivy-offline-cache
 tar -xzf /tmp/trivy-db-bundle.tar.gz -C /tmp/trivy-offline-cache
 
