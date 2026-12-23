@@ -401,7 +401,7 @@
       "id": "research-09-closed-network",
       "title": "閉域環境セキュリティ実践研究ガイド",
       "short_note": "閉域環境対策",
-      "summary": "自治体の三層分離・LGWAN・ガバメントクラウド閉域環境を対象に、オフラインパッチ・資産管理・サードパーティ製ソフト（Chrome・Acrobat・7-Zip等）更新方式比較、医療・金融・海外（NCSC/NIST/CISA）比較、監視・IRまでを体系化。",
+      "summary": "Windows の更新後、Chrome や Acrobat Reader、7-Zip の更新状況も確認できていますか。閉域での配布方法を比較し、保守報告書と台帳を照合する6項目の点検表と、保守事業者への照会例を紹介します。",
       "purpose": "trends",
       "management_category": "research",
       "type": "research",
@@ -469,7 +469,7 @@
       "id": "research-tv-01-offline-sbom",
       "title": "独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証",
       "short_note": "オフラインSBOM検証",
-      "summary": "完全オフライン（外部通信遮断）環境で Trivy と事前搬入 DB を用い、CycloneDX 1.5 SBOM と8件の既知脆弱性・非脆弱パターンの突合再現性（8/8）、DBサイズ（約155 MB）、鮮度ギャップによる誤判定リスクを独立検証。",
+      "summary": "脆弱性の検出が0件なら安心でしょうか。外部通信を遮断して合成データ8ケースを検証し、同じ対象でも条件によって検出数が0件と77件に分かれた例から、担当者が報告書で確認すべき点を示します。",
       "purpose": "trends",
       "management_category": "research",
       "type": "research",
@@ -1351,7 +1351,7 @@
       "date": "2026-12-23",
       "label": "研究・技術検証",
       "title": "閉域環境セキュリティ対策 実務研究レポート（09）とオフラインSBOM独立技術検証（01）を公開",
-      "summary": "自治体の閉域環境（三層分離・LGWAN・ガバメントクラウド）のパッチ・サードパーティ製ソフト更新・監視・他分野/海外比較をまとめた実務研究レポートと、Trivyによる完全オフラインSBOM脆弱性突合の独立技術検証レポート（HTML閲覧・印刷版・Markdown原本・再現キット）を公開（#83・#20）",
+      "summary": "閉域での更新状況を点検する研究ガイドと、SBOM による脆弱性の検出結果を読み解く独立技術検証報告を公開。点検表、保守事業者への照会例、合成データによる再現キットを収録（#83・#20）",
       "item_id": "research-09-closed-network"
     },
     {

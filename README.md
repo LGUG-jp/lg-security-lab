@@ -62,7 +62,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 #### 研究・独立技術検証
 
 - [独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証（第1版）](docs/research/technical-validation/01_offline-sbom-vuln-matching.md) ／ [再現キット（lab/closed-network-sbom-offline/README.md）](lab/closed-network-sbom-offline/README.md)
-  完全オフライン（外部通信遮断）環境で Trivy と事前搬入 DB による CycloneDX SBOM 脆弱性突合の再現性・DB サイズ・鮮度ギャップを独立検証したレポートと再現手順です。
+  外部通信を遮断した環境で Trivy と事前に持ち込んだ DB を使い、合成データ8ケースで各条件の判定と検出 ID 一覧が繰り返し一致することを確認しました。検出0件でも確認が必要な理由と、委託先への確認事項を紹介します。
 - [独立技術検証の進め方（lab/methodology/README.md）](lab/methodology/README.md)
   架空・合成データと隔離環境で安全に技術検証を行うための計画・安全確認・評価・報告・公開基準の共通手順です。
 

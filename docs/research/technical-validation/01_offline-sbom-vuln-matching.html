@@ -46,6 +46,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
 .diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
 footer { margin-top: 3em; color: #435773 }
 @media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
   .layout { display: block; padding: .7rem }
   nav { position: static; max-height: none }
   nav ul { max-height: 24vh; overflow: auto; padding: .3em }
@@ -92,7 +93,8 @@ footer { margin-top: 3em; color: #435773 }
 <li class="level-3"><a href="#section-4">ケース別詳細</a></li>
 <li class="level-3"><a href="#section-5">隔離環境での再実測（更新確認・利用統計送信停止の追加後）</a></li>
 <li class="level-2"><a href="#section-6">4. 実験から得られた解釈・限界と自治体での適用条件</a></li>
-<li class="level-2"><a href="#section-7">参考資料・権利表示</a></li>
+<li class="level-2"><a href="#section-7">5. 自治体で検証結果をどう使うか（独自提案）</a></li>
+<li class="level-2"><a href="#section-8">参考資料・権利表示</a></li>
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
@@ -338,9 +340,9 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>運用への反映</strong>：閉域で SBOM 突合を運用する際は、検出件数を見る前に「SBOM 内の OS 識別情報とコンポーネント数が期待どおり抽出されているか」を必ず人が確認するチェックゲートを入れる必要があります。</li>
 </ul>
 </li>
-<li><strong>DB の鮮度維持がそのまま検出力になる（<code>C05</code>）</strong>
+<li><strong>過去の「修正済み」判定を見直す（<code>C05</code>）</strong>
 <ul>
-<li>人の記憶や古い台帳で「修正済み」と考えていたバージョンにも新たな CVE が日々公表されます。オフライン環境では「週次・月次など定例で約 155 MB の DB を持ち込む運用手順」を事前に組んでおかなければ、自動突合の意味が薄れます。</li>
+<li>事前の正解表では非該当とした版に、初回・再実測ともに5件を検出しました。今回確認したのは事前の想定と検出結果の違いです。DB の新旧による検出件数の差は観測していません。閉域では DB の更新日時と持込日を記録し、重要な情報が公表された際にも影響を再確認できるようにします。</li>
 </ul>
 </li>
 <li><strong>本検証の限界と残る確認事項</strong>
@@ -351,7 +353,38 @@ footer { margin-top: 3em; color: #435773 }
 </ul>
 </li>
 </ol>
-<h2 id="section-7">参考資料・権利表示</h2>
+<h2 id="section-7">5. 自治体で検証結果をどう使うか（独自提案）</h2>
+<p><strong>何が分かったか。</strong> 同じ条件で結果が繰り返し一致しても、点検対象をすべて識別できたとは限りません。C03 では条件によって検出数が0件と77件に分かれ、C08 では独自の部品を識別できませんでした。</p>
+<p><strong>自治体にどう関係するか。</strong> 委託先の報告が「検出0件」だけでは、業務システムのどの部品まで確認できたかが分かりません。対象外の部品を見落とすと、必要な更新の判断が遅れます。</p>
+<p><strong>明日から何をすればよいか。</strong> 自庁で検査ツールを導入しなくても始められます。業務主管課と情報システム担当で、まず1システムの直近の保守報告書と契約仕様書を照合します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>報告書の状況</th>
+<th>保守事業者に確認すること</th>
+<th>回答後の対応</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>検出0件</td>
+<td>対象の OS・部品名・版、検査対象外、使用した DB の更新日は何か</td>
+<td>台帳と照合し、未確認分は担当者と回答期限を決める</td>
+</tr>
+<tr>
+<td>ソフトウェア部品表（SBOM）がない</td>
+<td>構成一覧、個別の影響調査結果、更新履歴で代替できるか</td>
+<td>根拠が不足する場合は定例会で報告方法を協議し、契約範囲外なら次期調達の候補にする</td>
+</tr>
+<tr>
+<td>多数の検出がある</td>
+<td>自庁で使う機能への影響、修正版の有無、適用までの代替策は何か</td>
+<td>業務への影響と緊急度から対応順を決め、延期分は再確認日を記録する</td>
+</tr>
+</tbody>
+</table></div>
+<p>緊急性が高い場合は定例会を待たず、庁内の連絡手順に従います。更新状況の棚卸しには<a href="../closed-network/2026/09_closed-network-security-practical-guide.html">閉域環境セキュリティ実践研究ガイドの第6章</a>の点検表と照会例を使えます。</p>
+<h2 id="section-8">参考資料・権利表示</h2>
 <p>確認日はすべて 2026年12月22日〜23日 です。</p>
 <ul>
 <li>Aqua Security「Trivy Connectivity and Network considerations（Air-Gapped Environment）」<code>https://trivy.dev/docs/latest/advanced/air-gap/</code>（該当箇所：OCI Databases / Offline mode、確認結果：オフライン実行オプションと DB 配置要件を確認）</li>
