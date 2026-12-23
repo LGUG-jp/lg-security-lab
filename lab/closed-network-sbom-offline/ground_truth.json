@@ -1,0 +1,71 @@
+{
+  "dataset_version": "1.0.0",
+  "created_date": "2026-12-23",
+  "description": "閉域・オフライン環境におけるSBOM生成および脆弱性DB持ち込み突合検証用の合成データセット正解表（lab/methodology/README.md #20 準拠）",
+  "cases": [
+    {
+      "case_id": "C01",
+      "category": "Python 依存定義（既知脆弱性あり旧版）",
+      "target_path": "cases/C01_python_vuln",
+      "check_item": "既知脆弱性の検出（requests 2.25.0）",
+      "expected": "該当",
+      "rationale": "requests 2.25.0 は CVE-2023-32681 等の公開既知脆弱性に該当する旧版（2.31.0 で修正済み）。"
+    },
+    {
+      "case_id": "C02",
+      "category": "Node.js ロックファイル（推移的依存・既知脆弱性あり旧版）",
+      "target_path": "cases/C02_node_transitive_vuln",
+      "check_item": "間接依存の既知脆弱性検出（lodash 4.17.15）",
+      "expected": "該当",
+      "rationale": "直接依存ではなく推移的依存として含まれる lodash 4.17.15 は CVE-2020-8203・CVE-2021-23337 等の既知脆弱性に該当（4.17.21 で修正済み）。"
+    },
+    {
+      "case_id": "C03",
+      "category": "Linux OS パッケージ構成（Debian 11・既知脆弱性あり旧版）",
+      "target_path": "cases/C03_os_dpkg_vuln",
+      "check_item": "OS パッケージの既知脆弱性検出（openssl 1.1.1k-1）",
+      "expected": "該当",
+      "rationale": "Debian 11 (bullseye) における openssl 1.1.1k-1 は複数の既知セキュリティ更新（DSA）適用前の旧版。"
+    },
+    {
+      "case_id": "C04",
+      "category": "複数エコシステム混在（Python + Node.js 既知脆弱性あり）",
+      "target_path": "cases/C04_mixed_multi_vuln",
+      "check_item": "複数コンポーネント混在時の脆弱性検出（urllib3 1.26.4 / minimist 1.2.5）",
+      "expected": "該当",
+      "rationale": "Python (urllib3 1.26.4) と Node.js (minimist 1.2.5) の双方に公開既知脆弱性が含まれる。"
+    },
+    {
+      "case_id": "C05",
+      "category": "Python 依存定義（修正済み版）",
+      "target_path": "cases/C05_python_clean",
+      "check_item": "既知脆弱性なし判定（urllib3 2.6.3）",
+      "expected": "非該当",
+      "rationale": "既知脆弱性が修正済みの最新版系（誤検出 FP の有無を確認）。"
+    },
+    {
+      "case_id": "C06",
+      "category": "Node.js ロックファイル（修正済み版）",
+      "target_path": "cases/C06_node_clean",
+      "check_item": "既知脆弱性なし判定（minimist 1.2.8）",
+      "expected": "非該当",
+      "rationale": "CVE-2021-44906 等が修正済みの版（誤検出 FP の有無を確認）。"
+    },
+    {
+      "case_id": "C07",
+      "category": "Linux OS パッケージ構成（Debian 12・最小構成）",
+      "target_path": "cases/C07_os_dpkg_clean",
+      "check_item": "OS パッケージの脆弱性なし判定（base-files 12.4+deb12u8）",
+      "expected": "非該当",
+      "rationale": "Debian 12 (bookworm) の基本メタパッケージであり既知 CVE に該当しない構成（バージョン比較の誤判定を確認）。"
+    },
+    {
+      "case_id": "C08",
+      "category": "ベンダー独自バイナリ／版未記載モジュール",
+      "target_path": "cases/C08_vendor_opaque_binary",
+      "check_item": "パッケージ管理外の独自モジュールに対する自動突合",
+      "expected": "不明",
+      "rationale": "標準パッケージ管理やメタデータを持たない独自バイナリのため、自動 SBOM 生成・オフライン突合だけでは脆弱性有無を確定できず人の確認（ベンダー照会・提供 SBOM 受領）が残る。"
+    }
+  ]
+}
