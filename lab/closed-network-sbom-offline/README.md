@@ -25,7 +25,7 @@ sha256sum /tmp/trivy-db-bundle.tar.gz /tmp/trivy-offline-cache/db/trivy.db
 
 ### 2. DB 展開・合成データ初期化・オフライン実行（閉域側想定）
 
-実行前に検証環境側で外部通信を遮断し、遮断設定と通信ログを記録してください。遮断を確認できない場合は開始せず、想定外の通信があれば停止して記録を保全します。初回観測後に `--skip-version-check` と `--disable-telemetry` を追加しました（[Trivy 公式資料](https://trivy.dev/docs/latest/guide/advanced/telemetry/)、2026年12月23日確認）。変更後の再実測は未実施です。
+実行前に検証環境側で外部通信を遮断し、遮断設定と通信ログを記録してください。遮断を確認できない場合は開始せず、想定外の通信があれば停止して記録を保全します。初回観測後に `--skip-version-check` と `--disable-telemetry` を追加し（[Trivy 公式資料](https://trivy.dev/docs/latest/guide/advanced/telemetry/)、2026年12月23日確認）、隔離環境（`unshare -rn` + `iptables`）で両条件各 2 回の再実測を完了しています（詳細は検証報告を参照）。
 
 持ち込んだ `trivy-db-bundle.tar.gz` のハッシュを照合して展開したうえで、閉域側で条件 A（`trivy fs` 一律実行）および条件 B（Debian ケースのみ一時コピーへ `/etc/debian_version` を付与し `trivy rootfs` 実行）を各 2 回実行します。
 
