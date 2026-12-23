@@ -72,6 +72,6 @@
   <text x="593" y="278" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">棚卸し・標準化して対象自体を減らす</text>
 
   <rect x="18" y="314" width="684" height="52" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
-  <text x="360" y="335" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">併用案のポイント：不要アプリを削減したうえで「高頻度＝LBO」「非自動更新・完全閉域＝一括配布」に役割分担</text>
-  <text x="360" y="354" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#78350f">どの方式を選んでも、資産管理台帳で全端末の実際のバージョンと適用失敗・未接続端末を継続監視することが必須</text>
+  <text x="360" y="335" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">併用案の考え方：高頻度更新アプリは限定外部通信の可否を検討し、許容できない場合は閉域内の一括配布を検討する</text>
+  <text x="360" y="354" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#78350f">自庁で確認すること：更新担当者が決まっていないアプリを資産台帳から洗い出し、実版の監視と不要ソフト削減を進める</text>
 </svg>

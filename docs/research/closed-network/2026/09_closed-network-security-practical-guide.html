@@ -311,7 +311,7 @@ footer { margin-top: 3em; color: #435773 }
   <text x="577" y="383" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">自動更新なしアプリは別経路が必要</text>
 
   <rect x="16" y="414" width="688" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="360" y="432" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">庁内には 3 類型が混在するのが実態：単一の方式に頼らず、セグメントとソフト特性で更新経路を使い分ける</text>
+  <text x="360" y="432" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">自庁で確認すること：庁内の各ネットワークが、3 類型のどの更新経路を利用しているか確認する</text>
   <text x="360" y="449" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">※実線＝閉域中継通信、短破線＝物理持込・無害化、長破線＝限定外部通信（LBO/プロキシ）</text>
 </svg></div><figcaption>閉域環境の3類型と更新プログラム・脆弱性情報の持ち込みルート比較図</figcaption></figure>
 <h3 id="section-4">2.1 国（GSS）と LGWAN の境界と実証で見えた課題</h3>
@@ -451,8 +451,8 @@ Microsoft Learn の「Windows Server で削除または非推奨となった機�
   <text x="593" y="278" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">棚卸し・標準化して対象自体を減らす</text>
 
   <rect x="18" y="314" width="684" height="52" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
-  <text x="360" y="335" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">併用案のポイント：不要アプリを削減したうえで「高頻度＝LBO」「非自動更新・完全閉域＝一括配布」に役割分担</text>
-  <text x="360" y="354" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#78350f">どの方式を選んでも、資産管理台帳で全端末の実際のバージョンと適用失敗・未接続端末を継続監視することが必須</text>
+  <text x="360" y="335" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">併用案の考え方：高頻度更新アプリは限定外部通信の可否を検討し、許容できない場合は閉域内の一括配布を検討する</text>
+  <text x="360" y="354" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#78350f">自庁で確認すること：更新担当者が決まっていないアプリを資産台帳から洗い出し、実版の監視と不要ソフト削減を進める</text>
 </svg></div><figcaption>サードパーティ製アプリの更新特性と配布方式の使い分け図</figcaption></figure>
 <h3 id="section-10">3.4 資産管理台帳・SBOM とオフライン脆弱性 DB 突合</h3>
 <p>閉域環境では「何がどのバージョンで動いているか」を把握できていなければ、外部で深刻な脆弱性が公表されても自庁への影響を特定できません。
@@ -531,8 +531,9 @@ Microsoft Learn の「Windows Server で削除または非推奨となった機�
   <text x="605" y="289" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">・パッチ適用 or 代替策・例外承認</text>
   <text x="605" y="305" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">・委託先への照会・定例確認</text>
 
-  <rect x="18" y="344" width="684" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="360" y="365" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#1e293b">※SBOM は万能ではなく、独自バイナリや対象外領域は抽出されない。資産管理台帳・保守報告書の照合と組み合わせて運用する</text>
+  <rect x="18" y="340" width="684" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="357" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">自庁で確認すること：保守事業者に構成情報（SBOM 等）の提供可否と脆弱性の確認体制を照会する</text>
+  <text x="360" y="374" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#475569">※独自バイナリや対象外領域は自動抽出されないため、資産管理台帳・保守報告書の照合と組み合わせて運用する</text>
 </svg></div><figcaption>閉域環境における SBOM（ソフトウェア部品表）の役割と自動突合の仕組み</figcaption></figure>
 <h2 id="section-11">4. 国内他分野（医療・金融）および海外アプローチの比較</h2>
 <p>閉域・隔離環境の維持管理は自治体固有の悩みではなく、国内の医療・金融分野や海外の重要インフラ・政府機関でも共通の課題としてガイドライン化されています。</p>

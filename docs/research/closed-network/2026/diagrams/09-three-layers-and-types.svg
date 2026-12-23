@@ -91,6 +91,6 @@
   <text x="577" y="383" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">自動更新なしアプリは別経路が必要</text>
 
   <rect x="16" y="414" width="688" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="360" y="432" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">庁内には 3 類型が混在するのが実態：単一の方式に頼らず、セグメントとソフト特性で更新経路を使い分ける</text>
+  <text x="360" y="432" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">自庁で確認すること：庁内の各ネットワークが、3 類型のどの更新経路を利用しているか確認する</text>
   <text x="360" y="449" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">※実線＝閉域中継通信、短破線＝物理持込・無害化、長破線＝限定外部通信（LBO/プロキシ）</text>
 </svg>

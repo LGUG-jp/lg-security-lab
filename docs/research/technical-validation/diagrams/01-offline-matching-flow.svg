@@ -28,7 +28,7 @@
   <rect x="26" y="106" width="166" height="68" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
   <text x="109" y="125" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0369a1">公開 DB を取得</text>
   <text x="109" y="143" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">--download-db-only</text>
-  <text x="109" y="160" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">所要：約 16〜32 秒</text>
+  <text x="109" y="160" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">所要：約 16 秒（初回実測）</text>
 
   <line x1="109" y1="174" x2="109" y2="196" stroke="#0369a1" stroke-width="1.8" marker-end="url(#a01a-blue)"/>
 
@@ -48,15 +48,16 @@
 
   <line x1="202" y1="240" x2="226" y2="240" stroke="#b45309" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#a01a-amber)"/>
 
-  <rect x="228" y="138" width="94" height="62" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
-  <text x="275" y="159" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">無害化検査</text>
-  <text x="275" y="177" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">媒体 / GW 経由</text>
-  <text x="275" y="191" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">必要に応じ分割</text>
+  <rect x="228" y="132" width="94" height="68" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+  <text x="275" y="151" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">持込検査</text>
+  <text x="275" y="168" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">原本非改変の検査</text>
+  <text x="275" y="182" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="9" fill="#b45309">※変換伴う無害化は</text>
+  <text x="275" y="194" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="9" fill="#b45309">ハッシュ変化に注意</text>
 
-  <rect x="228" y="214" width="94" height="64" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
-  <text x="275" y="234" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">SHA-256 照合</text>
-  <text x="275" y="252" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">別経路で値を確認</text>
-  <text x="275" y="267" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#b91c1c">不一致なら中止</text>
+  <rect x="228" y="212" width="94" height="66" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+  <text x="275" y="232" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">SHA-256 照合</text>
+  <text x="275" y="250" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">別経路で原本照合</text>
+  <text x="275" y="266" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#b91c1c">不一致なら中止</text>
 
   <line x1="322" y1="240" x2="344" y2="240" stroke="#b45309" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#a01a-amber)"/>
 
@@ -65,19 +66,20 @@
   <rect x="348" y="80" width="356" height="12" fill="#0f766e"/>
   <text x="526" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. 閉域側（外部通信遮断：unshare -rn ＋ iptables DROP）</text>
 
-  <rect x="360" y="104" width="154" height="72" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
-  <text x="437" y="123" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">Step 1：SBOM 生成</text>
-  <text x="437" y="141" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">条件 A：trivy fs</text>
-  <text x="437" y="156" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">条件 B：trivy rootfs</text>
-  <text x="437" y="170" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#5b21b6">→ CycloneDX JSON</text>
+  <rect x="360" y="102" width="160" height="84" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="440" y="119" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">Step 1：SBOM 生成</text>
+  <text x="440" y="135" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">条件 A：全ケースで fs</text>
+  <text x="440" y="149" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">条件 B：Debian のみ</text>
+  <text x="440" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">OS 情報補完＋rootfs</text>
+  <text x="440" y="178" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#5b21b6">→ CycloneDX JSON</text>
 
-  <line x1="514" y1="140" x2="534" y2="140" stroke="#6d28d9" stroke-width="2" marker-end="url(#a01a-purple)"/>
+  <line x1="520" y1="144" x2="538" y2="144" stroke="#6d28d9" stroke-width="2" marker-end="url(#a01a-purple)"/>
 
-  <rect x="540" y="104" width="152" height="72" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
-  <text x="616" y="123" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#5b21b6">Step 2：DB 突合</text>
-  <text x="616" y="141" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">trivy sbom --offline-scan</text>
-  <text x="616" y="156" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">更新確認・統計送信を停止</text>
-  <text x="616" y="170" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#0f766e">8 ケース計 3 秒未満</text>
+  <rect x="544" y="102" width="148" height="84" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+  <text x="618" y="122" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#5b21b6">Step 2：DB 突合</text>
+  <text x="618" y="141" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">trivy sbom --offline-scan</text>
+  <text x="618" y="157" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">更新確認・統計送信を停止</text>
+  <text x="618" y="174" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#0f766e">8 ケース計 3 秒未満</text>
 
   <rect x="360" y="196" width="154" height="72" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
   <text x="437" y="216" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">展開済みキャッシュ DB</text>
@@ -85,13 +87,14 @@
   <text x="437" y="249" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">＋ metadata.json</text>
   <text x="437" y="263" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#475569">2 世代保持で約 3.8 GB+</text>
 
-  <path d="M 514 232 L 616 232 L 616 182" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#a01a-teal)"/>
+  <path d="M 514 232 L 618 232 L 618 192" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#a01a-teal)"/>
 
   <rect x="360" y="282" width="332" height="66" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
   <text x="526" y="302" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">隔離再実測で確認した事実（両条件各 2 回）</text>
   <text x="526" y="320" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">・通信ログ（ip -s link / iptables / /proc/net/snmp）：0 件</text>
   <text x="526" y="338" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">・再現性：条件 A・B とも全 8 ケース判定＆CVE 一覧 SHA-256 一致</text>
 
-  <rect x="16" y="372" width="688" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="360" y="394" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#1e293b">※Java（JAR）を含む場合は trivy-java.db の追加持込が必要。実サーバ規模のメモリ消費・トリアージ人手は別途検証対象</text>
+  <rect x="16" y="370" width="688" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="387" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">自庁で確認すること：自庁のファイル持込容量制限と検査手順（原本非改変か変換ありか）を確認する</text>
+  <text x="360" y="403" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#475569">※Java（JAR）を含む場合は trivy-java.db の追加持込が必要。実サーバ規模のメモリ消費・トリアージ人手は別途検証対象</text>
 </svg>
