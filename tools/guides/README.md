@@ -6,6 +6,8 @@
 - `docs/research/global-threats/2026/`（`06`）
 - `docs/guides/architecture/`（`07`）
 - `docs/guides/governance/`（`08`）
+- `docs/research/closed-network/2026/`（`09`）
+- `docs/research/technical-validation/`（`01`〜）
 
 ## 初回と再生成
 

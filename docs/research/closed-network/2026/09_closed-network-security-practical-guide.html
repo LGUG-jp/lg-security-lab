@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>閉域環境セキュリティ実践研究ガイド（第1版）</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+footer { margin-top: 3em; color: #435773 }
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  header,nav,.skip,footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure { break-inside: avoid; page-break-inside: avoid }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 09</b>
+<a href="09_closed-network-security-practical-guide.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#section-1">本資料の位置づけと読み方</a></li>
+<li class="level-2"><a href="#section-2">1. 外部公開面・境界・閉域内部の 3 層整理</a></li>
+<li class="level-2"><a href="#section-3">2. 「閉域」の 3 類型と国・地方／ガバメントクラウドの実態</a></li>
+<li class="level-3"><a href="#section-4">2.1 国（GSS）と LGWAN の境界と実証で見えた課題</a></li>
+<li class="level-3"><a href="#section-5">2.2 ガバメントクラウドの閉域接続におけるアップデート構造</a></li>
+<li class="level-2"><a href="#section-6">3. 閉域アップデート管理の 4 大運用論点</a></li>
+<li class="level-3"><a href="#section-7">3.1 OS 更新の転換点（WSUS 非推奨化と閉域 Linux リポジトリ）</a></li>
+<li class="level-3"><a href="#section-8">3.2 サードパーティ製クライアントアプリと非 OS 領域の盲点</a></li>
+<li class="level-3"><a href="#section-9">3.3 LBO（限定外部通信）と資産管理ツール配布の効率性・リスク比較</a></li>
+<li class="level-3"><a href="#section-10">3.4 資産管理台帳・SBOM とオフライン脆弱性 DB 突合</a></li>
+<li class="level-2"><a href="#section-11">4. 国内他分野（医療・金融）および海外アプローチの比較</a></li>
+<li class="level-3"><a href="#section-12">4.1 国内・医療分野（厚生労働省）</a></li>
+<li class="level-3"><a href="#section-13">4.2 国内・金融分野（金融庁）</a></li>
+<li class="level-3"><a href="#section-14">4.3 海外アプローチ（英国 NCSC・米国 NIST・米国 CISA）と国内適用限界</a></li>
+<li class="level-2"><a href="#section-15">5. 第 2 部（独立技術検証）への橋渡しと第 2 弾以降の切り分け</a></li>
+<li class="level-2"><a href="#section-16">6. 自庁で最初に確認すること（独自提案）</a></li>
+<li class="level-3"><a href="#section-17">保守事業者への照会例</a></li>
+<li class="level-2"><a href="#section-18">参考資料・公開出典一覧</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>閉域環境セキュリティ実践研究ガイド（第1版）</h1>
+<blockquote>
+<p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）
+<strong>収録先</strong>：<code>docs/research/closed-network/2026/09_closed-network-security-practical-guide.md</code>
+<strong>版・情報基準日</strong>：第 1 版 ／ 2026年（令和8年）12月23日
+<strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
+</blockquote>
+<h2 id="section-1">本資料の位置づけと読み方</h2>
+<p>本ガイドは、日本の地方公共団体が運用する閉域環境（物理隔離、LGWAN 経由、限定外部通信、ガバメントクラウド閉域接続）において、パッチ適用・ソフトウェア更新・脆弱性把握を実務として成立させるための前提整理と課題マップを示します（Issue #83・設計方針 <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/research-policy.md">planning/research-policy.md</a> に準拠）。</p>
+<p><a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（07）</a> が制度・三層分離・将来構想の全体像を扱い、<a href="../../../guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.html">AI 脆弱性診断 実務ガイド群（01〜05）</a> が外部公開システムの診断実務を扱うのに対し、本資料は <strong>外部からスキャンできない閉域内部の更新管理と脆弱性把握</strong> に焦点を当てます。</p>
+<p>誤読を防ぐため、本資料では情報の性質を次の区分で扱います。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">区分</th>
+<th style="text-align:left">本資料での扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>国内公的指針・検証結果</strong></td>
+<td style="text-align:left">総務省・デジタル庁・経済産業省・厚生労働省・金融庁・J-LIS 等の公開一次資料に基づく記述。法的義務とガイドライン上の推奨を区別します。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ベンダー・OSS 公式仕様</strong></td>
+<td style="text-align:left">Microsoft・Aqua Security（Trivy）・OSV 等の公式技術文書に基づく仕様・ライフサイクル情報。変更予定（プレビュー等）はその旨を明記します。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>海外枠組み・パターン</strong></td>
+<td style="text-align:left">英国 NCSC・米国 NIST・米国 CISA の公開文書。<strong>日本の自治体に直接適用される法的義務ではない</strong>ため、国内制度・体制との前提差を併記します。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>独立技術検証</strong></td>
+<td style="text-align:left">本プロジェクトが隔離環境・合成データで実施した検証結果（<a href="../../technical-validation/01_offline-sbom-vuln-matching.html">技術検証報告 01</a>）。特定製品の推奨・順位付けは行いません。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>独自提案</strong></td>
+<td style="text-align:left">自治体実務向けの 3 類型整理・判断軸。自団体の規程・契約・ネットワーク構成に合わせて取捨選択します。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">1. 外部公開面・境界・閉域内部の 3 層整理</h2>
+<p>自治体システムの攻撃面と可視化手段は、ネットワークの位置によって役割が異なります。
+総務省は令和7年度補正予算（4.5億円）で、すべての地方公共団体が利用できる <strong>地方版アタックサーフェスマネジメント（ASM）システム</strong> を令和8年度に構築・実証し、令和9年度中に本格運用を開始する計画を示しています（総務省「地方公共団体におけるサイバーセキュリティ対策について」）。</p>
+<p>地方版 ASM は外部からアクセス可能な IT 資産を攻撃者目線でスキャンし、未把握資産や公開面の脆弱性・設定ミスを検出する仕組みです。
+一方、インターネットから直接到達できない閉域ネットワーク内のサーバ・端末・業務アプリは、外部スキャンの対象外になります。
+したがって、情報システム部門は対策を次の 3 層に分けて設計する必要があります（独自提案）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">層</th>
+<th style="text-align:left">対象となる資産</th>
+<th style="text-align:left">主な可視化・点検手段</th>
+<th style="text-align:left">本資料で扱う範囲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>外部公開面</strong></td>
+<td style="text-align:left">公開 Web サーバ、VPN・境界機器、外部公開 API</td>
+<td style="text-align:left">地方版 ASM、AI 脆弱性診断（ガイド 01〜05）</td>
+<td style="text-align:left">役割分担の前提のみ</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>境界・中継面</strong></td>
+<td style="text-align:left">LBO、クラウドプロキシ、LGWAN 接続点、無害化ゲートウェイ、保守用回線</td>
+<td style="text-align:left">通信経路制御、プロキシログ監視、無害化・持込検査</td>
+<td style="text-align:left">更新経路の判断軸・持込設計</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>内部閉域面</strong></td>
+<td style="text-align:left">マイナンバー系、LGWAN 接続系、スタンドアロン端末、閉域業務サーバ</td>
+<td style="text-align:left">資産管理台帳、SBOM、オフライン脆弱性 DB 突合、オフライン更新配布</td>
+<td style="text-align:left">主対象（Part 1・Part 2）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-3">2. 「閉域」の 3 類型と国・地方／ガバメントクラウドの実態</h2>
+<p>現場で「閉域」と呼ぶ環境は一様ではなく、更新プログラムや脆弱性情報を運ぶ経路によって運用制約が大きく変わります。
+本資料ではアップデート経路の観点から閉域を次の 3 類型に整理します（独自提案）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">類型</th>
+<th style="text-align:left">通信・更新経路の特徴</th>
+<th style="text-align:left">代表的な自治体環境</th>
+<th style="text-align:left">主な運用制約</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. 完全オフライン</strong></td>
+<td style="text-align:left">外部との論理接続を持たず、記録媒体や専用持込手順のみでデータを受け渡す</td>
+<td style="text-align:left">マイナンバー利用事務系の一部、スタンドアロン端末、施設設備系</td>
+<td style="text-align:left">媒体管理・無害化・手作業配布の工数が大きく、更新遅延が起きやすい</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. 閉域網中継</strong></td>
+<td style="text-align:left">LGWAN や専用閉域網、閉域内ミラーサーバを経由して更新や定義ファイルを配信する</td>
+<td style="text-align:left">LGWAN 接続系（第五次 LGWAN を含む）、庁内 WSUS・ローカルリポジトリ</td>
+<td style="text-align:left">中継基盤の保守・帯域・OS 更新仕様変更（WSUS 非推奨化等）の影響を受ける</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. 限定外部通信</strong></td>
+<td style="text-align:left">α&#x27; モデルのローカルブレイクアウト（LBO）やクラウドプロキシ、宛先 FQDN 許可で更新通信のみ通す</td>
+<td style="text-align:left">α&#x27; モデルの庁内端末、ガバメントクラウド運用管理補助環境</td>
+<td style="text-align:left">許可先 FQDN/CDN の維持管理と、外部接続面拡大に対する端末側防御（EDR 等）が必須</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-4">2.1 国（GSS）と LGWAN の境界と実証で見えた課題</h3>
+<p>総務省・デジタル庁の「国・地方ネットワークの将来像及び実現シナリオ検討会報告書」（2024年5月）および総務省・デジタル庁の「令和7年度 国・地方ネットワーク将来像検証事業」（2026年6月、総務省公開資料）では、国のガバメントソリューションサービス（GSS）と自治体の LGWAN を連携させる実証結果が報告されています。</p>
+<p>同検証事業では、名取市（GSS の G-Net 端末から LGWAN-ASP へアクセス）、鯖江市・高浜町（アプリ審査のボトルネックや障害切り分けの複雑化）、岩国市（県 WAN と GSS ネットワークの接続によるオンプレミス端末からの一元アクセス、DLP 検知精度への懸念）といった実務上の課題が記録されています。
+ネットワーク統合が進む過渡期であっても、当面は「完全オフライン」「LGWAN 中継」「限定外部通信」が庁内に混在する前提で更新運用を設計する必要があります。</p>
+<h3 id="section-5">2.2 ガバメントクラウドの閉域接続におけるアップデート構造</h3>
+<p>デジタル庁の「政府情報システムにおけるクラウドサービスの適切な利用に係る基本方針」（DS-310、2025年6月改定）および GCAS ガイド「別紙2 ガバメントクラウドポリシーへの準拠確認」（2026年12月）は、ゼロトラストの考え方に基づき <strong>インターネット経由での接続を基本</strong> と定めています。
+GCAS ガイド「<a href="https://guide.gcas.cloud.go.jp/general/overview/overview-explanation-chapter-03">ネットワークの全体像</a>」では国と地方の接続条件を分けています。自治体では、自団体の情報セキュリティポリシー、自治体向けガイドラインと移行手順書を確認し、接続先ごとに許容される経路を判断します。この原則だけで既存の専用線の廃止や端末からの外部通信許可を決めることはできません。</p>
+<p>一方、実運用では自治体の標準準拠システム等が専用線閉域で庁内と接続されるケースも多く存在します。
+デジタル庁の「令和6年度共同利用方式の推進及びマルチベンダーにおけるガバメントクラウドの適切な利用に向けた検証事業」（2026年3月公開）では、運用管理環境におけるセキュリティ検証として次の構成が確認されています。</p>
+<ul>
+<li>運用管理補助環境にインターネット接続可能な更新用サーバ（WSUS 等）を配置し、複数団体の環境へ Windows Update を一括配信する構成。</li>
+<li>運用管理環境に存在するインターネット接続可能な仮想マシン（EC2 等）の OS パッチ適用を AWS Patch Manager 等のマネージドサービスへ置き換える構成。</li>
+<li>セキュリティソフトの定義ファイル配布をスケジュール化し、各団体環境へ自動適用する構成。</li>
+</ul>
+<p>このように、業務環境側を閉域に保ちつつ運用管理補助環境側で外部接続してパッチや定義ファイルを中継配布する構造では、次章で述べる WSUS の非推奨化や、運用管理補助環境自体の堅牢化・責任分界が課題になります。</p>
+<h2 id="section-6">3. 閉域アップデート管理の 4 大運用論点</h2>
+<h3 id="section-7">3.1 OS 更新の転換点（WSUS 非推奨化と閉域 Linux リポジトリ）</h3>
+<p>Windows 環境では、庁内の閉域更新を支えてきた Windows Server Update Services（WSUS）が転換期に入っています。
+Microsoft Learn の「Windows Server で削除または非推奨となった機能」によれば、WSUS はすでに積極的な機能開発が終了（非推奨）しており、Windows Server 2025 には引き続き含まれライフサイクル期間中はサポートされるものの、<strong>Windows Server 2028（プレビュー）では WSUS サーバ役割の削除が予定</strong> されています（一般提供前に変更される可能性あり）。
+あわせて Windows Internal Database（WID）も将来のリリースで削除予定とされ、SQL Server の利用が推奨されています。
+なお、Microsoft は非接続（disconnected）サーバ向けの更新管理プレビューを Windows Server TAP（<code>https://aka.ms/WSTAP</code>）で案内しています。</p>
+<p>Linux 環境では、閉域内にローカルミラーやオフラインリポジトリ（APT / DNF 等）を構築して同期する運用が一般的ですが、ディストリビューションのサポート終了（EOSL）を過ぎた環境ではセキュリティ更新自体が提供されなくなります。
+総務省の「自治体情報セキュリティポリシーガイドライン概要」（令和8年3月改定）でも、USB メモリ等の可搬媒体利用に伴うリスク対処や DNS 設定悪用対策が追記されており、媒体持ち込みによるオフライン同期には手順統制が求められます。</p>
+<h3 id="section-8">3.2 サードパーティ製クライアントアプリと非 OS 領域の盲点</h3>
+<p>自治体端末では、OS や Office の更新経路は整備されていても、<strong>Adobe Acrobat Reader、Google Chrome、7-Zip</strong> などのサードパーティ製クライアントアプリや、OSS ライブラリ、ネットワーク機器・サーバ BMC のファームウェア更新が取り残されやすい構造があります。</p>
+<p>特にクライアントアプリは、製品ごとに更新機構と頻度が異なるため、単一の方式で一律に解決できません。</p>
+<ul>
+<li><strong>高頻度・ゼロデイ対応型（例：Google Chrome）</strong>: 週次〜隔週でセキュリティ修正が提供されます。オフライン配布では差分パッチではなくフル MSI（Enterprise Bundle 等）を毎回再配布する形になるため、人手による取得・無害化・配信では遅延と工数負荷が大きくなります。</li>
+<li><strong>中頻度・パッチ管理型（例：Adobe Acrobat Reader）</strong>: 32bit/64bit 版が分かれており、オフライン更新は <code>.msp</code> パッチ等のサイレント適用で対応できますが、取得・動作確認・適用失敗時のキャッシュ肥大等のリカバリ負荷が残ります。</li>
+<li><strong>自動更新機構なし・ユーティリティ型（例：7-Zip）</strong>: アプリ自体に自動更新機能がないため、<strong>LBO で外部通信を許可しても更新されません</strong>。資産管理ツールや GPO での一括配布、または OS 標準機能で代替して導入アプリ自体を減らす対策が必要です。</li>
+</ul>
+<h3 id="section-9">3.3 LBO（限定外部通信）と資産管理ツール配布の効率性・リスク比較</h3>
+<p>サードパーティ製アプリの更新方式を選ぶ際は、「境界を閉じることによるリスク低減」と「更新遅延による既知脆弱性残存リスク・運用工数」の双方を比較する必要があります（独自提案）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">更新方式</th>
+<th style="text-align:left">効率性・即時性</th>
+<th style="text-align:left">リスク・運用制約</th>
+<th style="text-align:left">適合する対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>資産管理ツール／GPO 等による閉域内一括配布</strong></td>
+<td style="text-align:left">取得・無害化・パッケージ作成・配信検証の人的負荷が高く、高頻度更新は遅れやすい</td>
+<td style="text-align:left">端末からの直接外部通信がなく境界リスクは最小。配布基盤と持込媒体の検証が前提</td>
+<td style="text-align:left">7-Zip 等の自動更新なしアプリ、完全オフラインセグメントの業務端末</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>LBO（限定外部通信・プロキシ／FQDN 許可）</strong></td>
+<td style="text-align:left">自動更新により人的工数を削減でき、ゼロデイ修正の反映が速い</td>
+<td style="text-align:left">外部接続面の拡大、更新先 CDN/FQDN の変更追従、EDR 等の端末防御強化が必要</td>
+<td style="text-align:left">Google Chrome 等の高頻度更新アプリ（α&#x27; 等の限定外部通信許容セグメント）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ハイブリッド＋棚卸し・標準化（併用案の例）</strong></td>
+<td style="text-align:left">不要アプリを削減したうえで、高頻度更新と非自動更新で経路を分け、総工数を抑える</td>
+<td style="text-align:left">経路区分の方針明文化と、資産管理台帳での全端末バージョン監視が必須</td>
+<td style="text-align:left">庁内端末全般（更新経路の役割分担＋対象ソフトウェアの削減）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-10">3.4 資産管理台帳・SBOM とオフライン脆弱性 DB 突合</h3>
+<p>閉域環境では「何がどのバージョンで動いているか」を把握できていなければ、外部で深刻な脆弱性が公表されても自庁への影響を特定できません。
+経済産業省の「ソフトウェア管理に向けた SBOM（Software Bill of Materials）の導入に関する手引 ver 2.0」（令和6年8月）は、SPDX・CycloneDX・SWID 等の形式や PURL/CPE による識別子、OSS ツール群を整理しています。
+また、米国 CISA が公表し経済産業省等でも紹介されている「SBOM 最小要素（Minimum Elements）」の改定動向では、SBOM 形式・版、生成コンテキスト（ビルド前・ビルド時・ビルド後）、生成ツール名・版、コンポーネントハッシュとアルゴリズム、作成者署名などが追加整理されています。</p>
+<p>脆弱性情報側では、IPA/JPCERT/CC の <strong>JVN iPedia</strong>、Google 等が運営する <strong>OSV（Open Source Vulnerabilities）</strong>、Trivy のオフライン用脆弱性 DB（<code>trivy.db</code>）といった公開データソースを閉域内へ持ち込み、SBOM や資産台帳と突合する運用が技術的な選択肢になります。
+このオフライン突合の成立条件と限界については、第 2 部の独立技術検証で実測しました（後述）。</p>
+<h2 id="section-11">4. 国内他分野（医療・金融）および海外アプローチの比較</h2>
+<p>閉域・隔離環境の維持管理は自治体固有の悩みではなく、国内の医療・金融分野や海外の重要インフラ・政府機関でも共通の課題としてガイドライン化されています。</p>
+<h3 id="section-12">4.1 国内・医療分野（厚生労働省）</h3>
+<p>厚生労働省「医療情報システムの安全管理に関するガイドライン 第6.0版（システム運用編）」は、閉域・内部ネットワークと外部接続の接点について、特に <strong>事業者によるリモートメンテナンス</strong> の統制を定めています（第 10 章・第 13 章）。
+具体的には、保守要員の専用アカウント利用、作業計画書とアクセスログの照合、やむを得ずファイルを医療機関側へ送信する際の送信側での無害化確認、および境界防御だけに依存しない内部脅威監視や EDR・多世代オフラインバックアップの併用を求めています。</p>
+<p>また、医療機器分野では「基本要件基準第12条第3項」（令和5年3月改正・令和6年4月完全適用）により、ネットワーク接続機器等に対してライフサイクル全体の脆弱性管理と <strong>SBOM（最小要素の明示）</strong> の提供・活用が制度化されています。
+※本基準は医療機器に対する規制であり、自治体システムへの法的義務ではありません。自治体が専用アプライアンスや委託先保守回線を管理する際、「保守経路のログ照合・無害化確認」と「調達時の SBOM 提供要件化」は参考となる視点です。</p>
+<h3 id="section-13">4.2 国内・金融分野（金融庁）</h3>
+<p>金融庁「金融分野におけるサイバーセキュリティに関するガイドライン」（令和6年10月）は、「情報資産管理（2.2.1）」と「ハードウェア・ソフトウェア等の脆弱性管理（2.2.3）」を一体で設計しています。
+基本対応事項として、外部委託している自組織資産やネットワーク機器・アプライアンス・仮想マシンを含む網羅的な台帳（サポート終了予定日・バージョン情報を含む）の整備、重要度と深刻度に応じた対応期限の設定、<strong>例外的にパッチ適用を見送る場合の経営陣等によるリスク承認</strong>、および共同利用型システムを含む重要サードパーティの脆弱性管理を求めています。</p>
+<p>閉域だから放置するのではなく、「台帳で影響範囲を特定し、適用できない場合は代替策とリスク受容を組織として承認する」ガバナンス構造は、自治体の CISO・情報システム部門の意思決定に参考になります。</p>
+<h3 id="section-14">4.3 海外アプローチ（英国 NCSC・米国 NIST・米国 CISA）と国内適用限界</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">枠組み（海外一次情報）</th>
+<th style="text-align:left">閉域・隔離環境への技術的示唆</th>
+<th style="text-align:left">日本の自治体へ適用する際の限界・前提差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>英国 NCSC「Pattern: Safely Importing Data」</strong></td>
+<td style="text-align:left">外部から隔離環境へデータ（パッチ・DB 等）を持ち込む際、<strong>変換（無害化）→ プロトコルブレーク → 単方向フロー制御（データダイオード等）→ 最終検証</strong> を直列配置し、低機密側と高機密側の <strong>管理系統を分離</strong> する設計パターンを提示。</td>
+<td style="text-align:left">専用ハードウェア（データダイオード等）や管理系統の完全分離は予算・人員制約の大きい小規模自治体では過剰になり得る。設計原理として、変換と検証を分離し低機密側の侵害が高機密側へ波及しない構造を応用する。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>米国 NIST SP 800-82 Rev. 3（OT セキュリティ）</strong></td>
+<td style="text-align:left">停止が難しい制御系・隔離環境を対象に、ネットワーク分離、構成管理、パッチ適用が困難な場合の補完的対策（アクセス制御・監視）を体系化。</td>
+<td style="text-align:left">工場・インフラ制御系（ICS/SCADA）が主対象であり、自治体の汎用事務系端末とは構成が異なる。施設設備系や停止制約の厳しい基幹系への参照に留める必要がある。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>米国 CISA「Zero Trust Maturity Model v2.0」</strong></td>
+<td style="text-align:left">連邦政府（OMB M-22-09）向けに、境界分離依存から 5 本柱（Identity / Devices / Networks / Applications / Data）へ Traditional → Initial → Advanced → Optimal と段階移行する成熟度モデルを提示。</td>
+<td style="text-align:left">米国連邦政府の法制度・予算・専任体制を前提としており、<strong>日本の自治体への法的義務ではない</strong>。総務省ガイドラインの三層分離・α&#x27;・β&#x27; の枠内で、段階的な可視化・端末管理強化の参照軸として使うのが現実的。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-15">5. 第 2 部（独立技術検証）への橋渡しと第 2 弾以降の切り分け</h2>
+<p>第 1 部の整理を踏まえ、第 2 部では閉域を想定した環境における <strong>SBOM 生成 → 脆弱性 DB のオフライン持ち込み → 自動突合</strong> の成立条件と処理時間・DB 容量を、合成データ（事前確定正解表 8 ケース）と公開 OSS（Trivy v0.77.0）を用いて独立検証しました。
+詳細な結果・再現手順・限界は <a href="../../technical-validation/01_offline-sbom-vuln-matching.html">独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証</a> を参照してください。</p>
+<p>なお、以下は第 1 弾の対象外とし、第 2 弾以降の個別研究・検証テーマとして切り分けます。</p>
+<ul>
+<li>WSUS 代替（Windows Server 2028 以降を見据えた Windows 閉域更新手順）の詳細検証</li>
+<li>ネットワーク機器・サーバ BMC ファームウェア更新の実運用チェック手順</li>
+<li>LBO 許可リスト設計の詳細・閉域環境での安全な AI 駆動開発</li>
+</ul>
+<h2 id="section-16">6. 自庁で最初に確認すること（独自提案）</h2>
+<p>まず、停止すると窓口業務に影響するシステムを一つ選びます。業務主管課と情報システム担当で直近の保守報告書を開き、更新対象の台数と適用済みの台数を照合します。委託先が管理する機器は、契約に沿って報告を求めます。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>確認すること</th>
+<th>確認先・資料</th>
+<th>未対応・不明の場合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>端末・サーバと導入ソフトの版を把握しているか</td>
+<td>資産台帳、導入一覧</td>
+<td>台帳との差とサポート期限を確認する</td>
+</tr>
+<tr>
+<td>OS 以外のアプリも更新対象か</td>
+<td>保守仕様書、配布設定</td>
+<td>製品ごとに更新担当と承認済みの配布経路を決める</td>
+</tr>
+<tr>
+<td>配布後の適用失敗や未接続端末を把握できるか</td>
+<td>適用ログ、端末の実際の版</td>
+<td>未確認端末を抽出し、再確認日を決める</td>
+</tr>
+<tr>
+<td>委託先から脆弱性の影響判定が届くか</td>
+<td>契約書、保守窓口</td>
+<td>通知先・回答期限・対象外の部品を照会する</td>
+</tr>
+<tr>
+<td>更新を延期した案件を追跡できるか</td>
+<td>変更記録、例外承認記録</td>
+<td>理由・代替策・承認者・再評価期限を記録する</td>
+</tr>
+<tr>
+<td>更新基盤の更改時期を把握しているか</td>
+<td>基盤更改計画</td>
+<td>WSUS 等の継続条件と移行費用を次期調達前に確認する</td>
+</tr>
+</tbody>
+</table></div>
+<p>各行を「対応済・一部対応・未対応・不明・対象外」で記録します。「対象外」には理由を、未解決の項目には担当者と期限を付けます。緊急の対応が必要な場合は定例会を待たず、庁内の連絡手順に従います。</p>
+<p><strong>記入例（架空）</strong>　窓口端末 20 台のうち 18 台で更新後の版を確認。残る 2 台は「不明」とし、主管課が翌開庁日に起動状況を確認し、情報システム担当が適用ログと照合する。更新できない場合は代替策と再確認日を決める。</p>
+<h3 id="section-17">保守事業者への照会例</h3>
+<blockquote>
+<p>対象システムの直近の更新について、OS・ミドルウェア・アプリ・OSS ごとに、管理対象と対象外、構成情報（SBOM 等）の提供可否、脆弱性情報の確認頻度と影響判定の連絡時期をお知らせください。あわせて、更新ファイルの持込方法、適用済み・未確認の内訳、延期分の代替策と次回予定を、契約上の連絡経路でご回答ください。</p>
+</blockquote>
+<p>次回の保守定例会では未解決分を確認します。契約上取得できない報告は、次期調達で報告項目・頻度・役割分担を仕様書に盛り込む候補にします。点検結果は庁内で管理し、公開 Issue には記載しません。</p>
+<h2 id="section-18">参考資料・公開出典一覧</h2>
+<p>確認日はすべて 2026年12月22日〜23日 です。</p>
+<ol>
+<li>総務省「自治体情報セキュリティポリシーガイドライン概要（令和8年3月改定）」<code>https://www.soumu.go.jp/main_content/001069408.pdf</code></li>
+<li>総務省「地方公共団体におけるサイバーセキュリティ対策について（地方版 ASM システム構築・実証事業）」<code>https://www.soumu.go.jp/main_content/001077596.pdf</code></li>
+<li>総務省・デジタル庁「令和7年度 国・地方ネットワーク将来像検証事業（令和8年6月、総務省公開資料）」<code>https://www.soumu.go.jp/main_content/001080815.pdf</code></li>
+<li>総務省・デジタル庁「国・地方ネットワークの将来像及び実現シナリオ検討会報告書（2024年5月）」<code>https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/9c407fc9-90b0-49b9-bb51-c0d2662fa509/4924f4be/20240531_councils_local-goverments-network_report_02.pdf</code></li>
+<li>地方公共団体情報システム機構（J-LIS）「LGWAN について／総合行政ネットワーク（LGWAN）の概要（2026年5月22日版）」<code>https://www.j-lis.go.jp/lgwan/about/cms_15039.html</code> ／ <code>https://www.j-lis.go.jp/file.jsp?%2Ffile%2Flgwangaiyou_20260522.pdf=</code></li>
+<li>デジタル庁「政府情報システムにおけるクラウドサービスの適切な利用に係る基本方針（2025年6月）」<code>https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/a612d406/20250619_resources_standard_guidelines_guideline_08.pdf</code></li>
+<li>デジタル庁 GCAS ガイド「別紙2 ガバメントクラウドポリシーへの準拠確認（2026年12月）」<code>https://guide.gcas.cloud.go.jp/general/overview/overview-explanation-chapter-06-appendix-02</code></li>
+<li>デジタル庁「令和6年度共同利用方式の推進及びマルチベンダーにおけるガバメントクラウドの適切な利用に向けた検証事業（2026年3月）」<code>https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/92d70acb-8407-4f60-8b45-363d9a2d358d/88ea1822/20260327_policies_local_governments_government-cloud-vendor-verification_03.pdf</code></li>
+<li>Microsoft Learn「Windows Server で削除または非推奨となった機能」<code>https://learn.microsoft.com/ja-jp/windows-server/get-started/removed-deprecated-features-windows-server</code></li>
+<li>経済産業省「ソフトウェア管理に向けた SBOM（Software Bill of Materials）の導入に関する手引 ver 2.0（令和6年8月）」<code>https://www.meti.go.jp/files/900016245.pdf</code>（公表ページ：<code>https://www.meti.go.jp/press/2024/08/20240829001/20240829001.html</code>）</li>
+<li>IPA / JPCERT/CC「JVN iPedia」<code>https://jvndb.jvn.jp/index.html</code></li>
+<li>OSV「Open Source Vulnerabilities」<code>https://osv.dev/</code></li>
+<li>Aqua Security「Trivy Connectivity and Network considerations（Air-Gapped Environment）」<code>https://trivy.dev/docs/latest/advanced/air-gap/</code></li>
+<li>厚生労働省「医療情報システムの安全管理に関するガイドライン 第6.0版（システム運用編）」<code>https://www.mhlw.go.jp/content/10808000/001582980.pdf</code></li>
+<li>厚生労働省「医療機器におけるサイバーセキュリティについて（基本要件基準第12条第3項・SBOM 関連）」<code>https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000179749_00009.html</code></li>
+<li>金融庁「金融分野におけるサイバーセキュリティに関するガイドライン（令和6年10月）」<code>https://www.fsa.go.jp/common/law/cybersecurity_guideline.pdf</code></li>
+<li>UK NCSC「Pattern: Safely Importing Data」<code>https://www.ncsc.gov.uk/guidance/pattern-safely-importing-data</code></li>
+<li>US NIST「SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security」<code>https://csrc.nist.gov/pubs/sp/800/82/r3/final</code></li>
+<li>US CISA「Zero Trust Maturity Model Version 2.0（2023年4月）」<code>https://www.cisa.gov/zero-trust-maturity-model</code></li>
+</ol>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>

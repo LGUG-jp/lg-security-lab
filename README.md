@@ -10,7 +10,7 @@
 
 **[LG-Security-Lab ポータルサイト](https://lgug-jp.github.io/lg-security-lab/)**
 
-GitHub の操作に慣れていない職員でも、ブラウザから研修資料の閲覧・編集可能版の取得、実務ガイドの分類別・テーマ別の一覧や原本の保存ができます。AI脆弱性診断のガイド5点はブラウザで閲覧・印刷・PDF保存ができます。法制度・自治体ネットワーク・国際脅威動向のガイド3点はGitHubで閲覧できます。
+GitHub の操作に慣れていない職員でも、ブラウザから研修資料の閲覧・編集可能版の取得、実務ガイドの分類別・テーマ別の一覧や原本の保存ができます。実務ガイド・研究レポート・独立技術検証はブラウザで閲覧・印刷・PDF保存（オフライン対応）ができ、Markdown原本も保存できます。
 
 ## 提供するコンテンツ
 
@@ -47,6 +47,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 #### 実務ガイド・解説（Markdown原本）
 
+- [閉域環境セキュリティ実践研究ガイド（第1版）](docs/research/closed-network/2026/09_closed-network-security-practical-guide.md)
 - [地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.1版）](docs/guides/governance/08_local-government-cybersecurity-governance-guide.md)
 - [自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1版）](docs/guides/architecture/07_local-government-security-architecture-guide.md)
 - [国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1版）](docs/research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.md)
@@ -56,10 +57,12 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 - [総務省サービスリスト掲載13サービスの比較・選定ガイド（第2.2版）](docs/guides/ai-vulnerability/04_mic-13-services-comparison-guide.md)
 - [管理職・CISO向け AI脆弱性診断 概要資料（第2.2版）](docs/guides/ai-vulnerability/05_ciso-executive-overview.md)
 
-テーマ別一覧：[法制度・ガバナンス](https://lgug-jp.github.io/lg-security-lab/topics/governance/index.html) ／ [自治体ネットワーク](https://lgug-jp.github.io/lg-security-lab/topics/architecture/index.html) ／ [国際脅威・AIセキュリティ動向](https://lgug-jp.github.io/lg-security-lab/topics/global-threats/index.html) ／ [AI脆弱性診断](https://lgug-jp.github.io/lg-security-lab/topics/ai-vulnerability/index.html)。AI脆弱性診断のHTML版はテーマ別一覧の「HTMLで読む」から開けます。更新時は[再生成手順](tools/guides/README.md)に従ってください。
+テーマ別一覧：[法制度・ガバナンス](https://lgug-jp.github.io/lg-security-lab/topics/governance/index.html) ／ [自治体ネットワーク](https://lgug-jp.github.io/lg-security-lab/topics/architecture/index.html) ／ [国際脅威・AIセキュリティ動向](https://lgug-jp.github.io/lg-security-lab/topics/global-threats/index.html) ／ [AI脆弱性診断](https://lgug-jp.github.io/lg-security-lab/topics/ai-vulnerability/index.html)。各資料のHTML版はテーマ別一覧の「HTMLで読む」から開けます。更新時は[再生成手順](tools/guides/README.md)に従ってください。
 
 #### 研究・独立技術検証
 
+- [独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証（第1版）](docs/research/technical-validation/01_offline-sbom-vuln-matching.md) ／ [再現キット（lab/closed-network-sbom-offline/README.md）](lab/closed-network-sbom-offline/README.md)
+  外部通信を遮断した環境で Trivy と事前に持ち込んだ DB を使い、合成データ8ケースで各条件の判定と検出 ID 一覧が繰り返し一致することを確認しました。検出0件でも確認が必要な理由と、委託先への確認事項を紹介します。
 - [独立技術検証の進め方（lab/methodology/README.md）](lab/methodology/README.md)
   架空・合成データと隔離環境で安全に技術検証を行うための計画・安全確認・評価・報告・公開基準の共通手順です。
 
@@ -148,10 +151,13 @@ lg-security-lab/
 │   │   ├── ai-vulnerability/
 │   │   ├── architecture/
 │   │   └── governance/
-│   ├── research/                   # 公開済み研究・動向レポート
-│   │   └── global-threats/2026/
+│   ├── research/                   # 公開済み研究・動向レポート・独立技術検証
+│   │   ├── closed-network/2026/
+│   │   ├── global-threats/2026/
+│   │   └── technical-validation/
 │   └── topics/                     # テーマ別の横断リンク集
 ├── lab/
+│   ├── closed-network-sbom-offline/ # オフラインSBOM検証 再現キット
 │   └── methodology/
 │       └── README.md               # 独立技術検証の共通手順・公開基準
 └── planning/

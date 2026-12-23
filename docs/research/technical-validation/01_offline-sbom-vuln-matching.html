@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+footer { margin-top: 3em; color: #435773 }
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  header,nav,.skip,footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure { break-inside: avoid; page-break-inside: avoid }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 01</b>
+<a href="01_offline-sbom-vuln-matching.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#section-1">1. オフライン脆弱性 DB 持ち込みの実測値（準備フェーズ）</a></li>
+<li class="level-2"><a href="#section-2">2. 検証手順・比較条件と計画との差</a></li>
+<li class="level-2"><a href="#section-3">3. 集計結果（正解表 v1.0.0 との照合）</a></li>
+<li class="level-3"><a href="#section-4">ケース別詳細</a></li>
+<li class="level-3"><a href="#section-5">隔離環境での再実測（更新確認・利用統計送信停止の追加後）</a></li>
+<li class="level-2"><a href="#section-6">4. 実験から得られた解釈・限界と自治体での適用条件</a></li>
+<li class="level-2"><a href="#section-7">5. 自治体で検証結果をどう使うか（独自提案）</a></li>
+<li class="level-2"><a href="#section-8">参考資料・権利表示</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証</h1>
+<ul>
+<li><strong>関連 Issue・報告版・観測日・基準日</strong>：Issue #83 ／ 第 1 版 ／ 観測日・基準日 2026年12月23日</li>
+<li><strong>変更履歴</strong>：2026年12月23日 初版作成（Part 1 ガイド 09 と同時公開）／ 同日 外部通信遮断環境（<code>unshare -rn</code> + <code>iptables</code>）での再実測結果を追記</li>
+<li><strong>業務上の問い</strong>：自治体の情報システム担当者が閉域の Linux / OSS 環境を点検する際、SBOM 生成と脆弱性 DB のオフライン持ち込みでどこまで自動検出でき、DB サイズ・持ち込み手順・人の確認工数はどの程度残るか。</li>
+<li><strong>判断の目安</strong>：標準パッケージ管理下の既知脆弱性（<code>C01</code>〜<code>C04</code>）に対する見逃し（FN）を 0 件に抑えつつ、1 回の持ち込み・突合にかかる準備・確認工数を自治体の定例運用（週次〜月次）で回せる範囲に収められるかを実務適用の目安とする。</li>
+<li><strong>対象と対象外</strong>：
+<ul>
+<li>対象：架空・合成の Linux / OSS 構成（Python・Node.js・Debian dpkg 構成・独自バイナリ）に対する CycloneDX 形式の SBOM 生成とオフライン脆弱性 DB 突合。特定製品の推奨・順位付けは行いません。</li>
+<li>対象外：実在自治体システム・実データ、Windows WSUS、NW 機器・BMC ファームウェア、動的攻撃・エクスプロイト検証。</li>
+</ul>
+</li>
+<li><strong>計画の承認・安全確認結果</strong>：
+<ul>
+<li>計画・事前確定正解表（<code>v1.0.0</code>・8 ケース）は実行前にプロジェクト責任者の承認を取得済み。</li>
+<li>隔離されたサンドボックス環境内で合成データのみを使用（実在システム・庁内網・実データ不使用）。非特権アカウントで対象ディレクトリと <code>/tmp/</code> 配下のみに読み書きを限定。</li>
+<li>準備時に公開 OSS と脆弱性 DB を取得。初回検証時はオプション（<code>--offline-scan --skip-db-update --skip-java-db-update</code>）を指定しプロキシ環境変数を消去したのみで通信有無は未確認だったが、続く再実測では <code>--skip-version-check --disable-telemetry</code> を追加し、Linux ネットワーク名前空間分離（<code>unshare -rn</code>）と <code>iptables</code> 全遮断下で通信パケット 0 件を確認済み（詳細は 3 節末尾を参照）。</li>
+<li>上限（予定 8 ケース × 2 条件 × 各 2 回、実行時間 5 分以内、費用 0 円）と即時停止手順（異常終了・想定外通信時は処理停止・記録保全・環境初期化）を事前確認済み。逸脱・停止事象は 0 件。</li>
+</ul>
+</li>
+<li><strong>環境・ツール版・データ版・正解表</strong>：
+<ul>
+<li>実行環境：Linux <code>6.12.117+</code>（x86_64）サンドボックス、Python <code>3.11.2</code></li>
+<li>検証用 OSS ツール：Trivy <code>v0.77.0</code>（Apache-2.0、初期候補として選定）</li>
+<li>脆弱性 DB：<code>mirror.gcr.io/aquasec/trivy-db:2</code>（<code>UpdatedAt: 2026-12-23T01:45:15Z</code>、取得日時 <code>2026-12-23T07:21:01Z</code>）</li>
+<li>合成データ・正解表：<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/closed-network-sbom-offline/ground_truth.json">ground_truth.json</a>（<code>dataset_version: 1.0.0</code>、予定 8 ケース <code>C01</code>〜<code>C08</code>）</li>
+</ul>
+</li>
+</ul>
+<h2 id="section-1">1. オフライン脆弱性 DB 持ち込みの実測値（準備フェーズ）</h2>
+<p>オンライン側を模擬して公開脆弱性 DB を取得し、閉域側へ持ち込むためのアーカイブサイズと展開サイズを計測しました。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">計測項目</th>
+<th style="text-align:left">実測値</th>
+<th style="text-align:left">閉域運用への示唆</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">DB ダウンロード時間（<code>--download-db-only</code>）</td>
+<td style="text-align:left">16 秒</td>
+<td style="text-align:left">オンライン側での日次・週次取得自体は短時間で完了</td>
+</tr>
+<tr>
+<td style="text-align:left">持ち込みアーカイブサイズ（<code>trivy-db-bundle.tar.gz</code>）</td>
+<td style="text-align:left"><strong>約 155 MB</strong>（147.48 MiB）</td>
+<td style="text-align:left">無害化ゲートウェイのファイルサイズ上限（例：100 MB 制限等）に抵触する可能性があり、事前確認や分割手順が必要</td>
+</tr>
+<tr>
+<td style="text-align:left">展開後の <code>trivy.db</code> 容量</td>
+<td style="text-align:left"><strong>1.9 GB</strong></td>
+<td style="text-align:left">閉域側検証機には世代保持・展開作業領域を含め複数世代と作業用の空き容量を見積もる（2 世代の DB 本体だけで約 3.8 GB）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>metadata.json</code> の要否</td>
+<td style="text-align:left">必須（153 bytes）</td>
+<td style="text-align:left"><code>trivy.db</code> 単体では動作せず、<code>metadata.json</code> とセットで持ち込みハッシュ検証する必要がある</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">2. 検証手順・比較条件と計画との差</h2>
+<p>再現手順とスクリプトは <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/closed-network-sbom-offline/README.md">lab/closed-network-sbom-offline/README.md</a> に収録しています（<code>setup_fixtures.py</code> で 8 ケースの合成データを初期化し、<code>run_offline_validation.py --condition both --runs 2</code> で条件 A・条件 B を閉域想定で各 2 回実行します）。</p>
+<ul>
+<li><strong>条件 A（当初計画：標準ディレクトリ指定・<code>trivy fs</code> 一律実行）</strong>：全 8 ケースに対して <code>trivy fs --format cyclonedx --offline-scan --skip-db-update --skip-java-db-update</code> で SBOM を生成し、生成した SBOM を <code>trivy sbom --format json --offline-scan --skip-db-update --skip-java-db-update</code> で突合（2 回実行）。</li>
+<li><strong>条件 B（計画との差・原因切り分けのため追加：OS 識別ファイル補完＋<code>trivy rootfs</code>）</strong>：条件 A で <code>C03</code> が見逃し（FN）になった原因を切り分けるため、Debian 系ケース（<code>C03</code>・<code>C07</code>）のみ一時コピーへ <code>/etc/debian_version</code>（<code>11.0</code> / <code>12.8</code>）を補完したうえで <code>trivy rootfs</code> で SBOM 生成・突合を実施（2 回実行）。</li>
+</ul>
+<p>初回の実行条件は上記のとおりです。レビュー後の再現手順では更新確認（<code>--skip-version-check</code>）と利用統計送信の停止（<code>--disable-telemetry</code>）を追加し、OS 層で外部通信を遮断した隔離環境で再実測しました（結果は 3 節末尾を参照）。</p>
+<h2 id="section-3">3. 集計結果（正解表 v1.0.0 との照合）</h2>
+<p>以下は事前正解表との<strong>ケース単位の一致</strong>を示す初回集計です。1 件以上の検出で陽性とするため、4/4 は個々の脆弱性や全構成部品を漏れなく検出した割合ではありません。網羅性は判定を付けたケースの割合です。条件 A の C07 は機械集計上 TN ですが、OS と対象パッケージの認識を確認できるまで実務上は「判定保留」とします。C05 も含め、この表から実運用の精度は推定できません。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">条件・試行</th>
+<th style="text-align:center">予定</th>
+<th style="text-align:center">TP</th>
+<th style="text-align:center">FP</th>
+<th style="text-align:center">FN</th>
+<th style="text-align:center">TN</th>
+<th style="text-align:left">未検証と理由</th>
+<th style="text-align:center">網羅性</th>
+<th style="text-align:center">検出率</th>
+<th style="text-align:center">適合率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">条件 A（試行 1・2 同一）</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">1※</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">2</td>
+<td style="text-align:left">1（<code>C08</code>: 独自バイナリで自動判定不可・人確認要）</td>
+<td style="text-align:center">7/8（87.5%）</td>
+<td style="text-align:center">3/4（75.0%）</td>
+<td style="text-align:center">3/4（75.0%）</td>
+</tr>
+<tr>
+<td style="text-align:left">条件 B（試行 1・2 同一）</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">1※</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">2</td>
+<td style="text-align:left">1（<code>C08</code>: 独自バイナリで自動判定不可・人確認要）</td>
+<td style="text-align:center">7/8（87.5%）</td>
+<td style="text-align:center">4/4（100%）</td>
+<td style="text-align:center">4/5（80.0%）</td>
+</tr>
+</tbody>
+</table></div>
+<p>※<code>C05</code>（<code>urllib3 2.6.3</code>）の扱い：実行前の正解表 <code>v1.0.0</code> では「非該当（修正済み版）」と定義していたため、集計規律（<code>#20</code>）に従い表上は <code>FP: 1</code> として計上しています。
+しかし検出内容を人が一次情報と照合した結果、2026年公表の既知脆弱性 5 件（<code>CVE-2026-44431</code>、<code>CVE-2026-44432</code>、<code>CVE-2026-97687</code>、<code>CVE-2026-97688</code>、<code>CVE-2026-97689</code>、修正版 <code>2.7.0</code> / <code>2.8.0</code>）が実際に存在しており、ツールの誤検出ではなく <strong>「修正済みのはず」という人の事前仮定が最新 DB に追いついていなかった</strong> ことが判明しました。</p>
+<h3 id="section-4">ケース別詳細</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">ケースID</th>
+<th style="text-align:center">期待結果</th>
+<th style="text-align:left">条件 A 検出数（判定）</th>
+<th style="text-align:left">条件 B 検出数（判定）</th>
+<th style="text-align:left">観測された事実</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>C01</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left">4 件（TP）</td>
+<td style="text-align:left">同左（TP）</td>
+<td style="text-align:left"><code>requests 2.25.0</code> の <code>CVE-2023-32681</code> 等を正確に検出</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C02</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left">6 件（TP）</td>
+<td style="text-align:left">同左（TP）</td>
+<td style="text-align:left">間接依存 <code>lodash 4.17.15</code> の <code>CVE-2020-8203</code> 等を正確に検出</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C03</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left"><strong>0 件（FN）</strong></td>
+<td style="text-align:left"><strong>77 件（TP）</strong></td>
+<td style="text-align:left">条件 A では OS 情報が <code>none</code>。条件 B では Debian 11.0（EOSL 警告付き）として 77 件を検出</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C04</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left">12 件（TP）</td>
+<td style="text-align:left">同左（TP）</td>
+<td style="text-align:left">Python + Node.js の混在構成から計 12 件を検出</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C05</code></td>
+<td style="text-align:center">非該当</td>
+<td style="text-align:left">5 件（FP※）</td>
+<td style="text-align:left">同左（FP※）</td>
+<td style="text-align:left">2026年公表の 5 件の CVE を検出。人の事前想定の陳腐化を確認</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C06</code></td>
+<td style="text-align:center">非該当</td>
+<td style="text-align:left">0 件（TN）</td>
+<td style="text-align:left">同左（TN）</td>
+<td style="text-align:left"><code>minimist 1.2.8</code> について当該 DB で検出なし</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C07</code></td>
+<td style="text-align:center">非該当</td>
+<td style="text-align:left">0 件（TN）</td>
+<td style="text-align:left">0 件（TN）</td>
+<td style="text-align:left">条件 B で Debian 12.8 として識別したうえで 0 件を確認</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C08</code></td>
+<td style="text-align:center">不明</td>
+<td style="text-align:left">0 件（未検証）</td>
+<td style="text-align:left">同左（未検証）</td>
+<td style="text-align:left">SBOM コンポーネント数 0・エラーなしで終了。自動突合の死角を確認</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>再現性</strong>：
+<ul>
+<li>条件 A：一致数 8 / 比較可能数 8（除外 0）。2 回実行で全 8 ケースの判定およびソート済み全検出 CVE リストの SHA-256 ハッシュが完全一致。</li>
+<li>条件 B：一致数 8 / 比較可能数 8（除外 0）。2 回実行で全 8 ケースの判定およびソート済み全検出 CVE リストの SHA-256 ハッシュが完全一致。</li>
+</ul>
+</li>
+<li><strong>経過時間・工数・費用</strong>：
+<ul>
+<li>処理の経過時間：1 ケースあたりのオフライン処理時間は SBOM 生成 0.06〜0.08 秒、脆弱性突合 0.06〜0.08 秒（8 ケース合計でも 2 秒未満）。</li>
+<li>人の確認工数（人分）：実運用における無害化持込・トリアージ人分は合成データ検証のため未計測（実サーバ規模での確認が必要）。本検証では異常原因の切り分け（<code>C03</code> の OS 認識状況の調査および <code>C05</code> の CVE 一次確認）が主な確認作業となった。</li>
+<li>費用：0 円（JPY、基準日 2026年12月23日、実費。OSS の Trivy および公開 DB を利用）。自治体実運用では閉域検証機・媒体管理・人件費が別途発生する。</li>
+</ul>
+</li>
+<li><strong>事業者の主張との違い・利害関係</strong>：
+<ul>
+<li>特定ベンダーの商用製品評価ではなく、公開 OSS ドキュメントのオフライン手順に基づく検証であり、利害関係はない。公式手順どおり <code>trivy.db</code> と <code>metadata.json</code> を揃えることでローカル DB で突合できることを確認した一方、部分採取ファイルでは OS 未識別と検出 0 件が同時に生じた事例（<code>C03</code>）がある点に実務上の注意が必要である。</li>
+</ul>
+</li>
+</ul>
+<h3 id="section-5">隔離環境での再実測（更新確認・利用統計送信停止の追加後）</h3>
+<p>レビュー後に <code>--skip-version-check --disable-telemetry</code> を追加した修正版スクリプト（<code>run_offline_validation.py --condition both --runs 2</code>）について、OS 層で外部通信を遮断したローカル隔離環境で合成データ（8 ケース）に限り両条件各 2 回の再実測を実施しました。</p>
+<ul>
+<li><strong>実行環境・ツール・DB 版</strong>：
+<ul>
+<li>実行環境：WSL2 Ubuntu 24.04（Linux <code>6.18.33.2-microsoft-standard-WSL2</code> x86_64、Python <code>3.12.3</code>）</li>
+<li>検証用 OSS ツール：Trivy <code>v0.77.0</code>（公式チェックサム照合済み）</li>
+<li>脆弱性 DB：<code>mirror.gcr.io/aquasec/trivy-db:2</code>（<code>UpdatedAt: 2026-12-23T07:13:21Z</code>、取得日時 <code>2026-12-23T11:14:50Z</code>、<code>trivy.db</code> SHA-256: <code>34790e6c4e28e87e38b9d14cfdc44afd2c5c0201ee31a402d95323b694085f55</code>、アーカイブ <code>154,710,995 bytes</code>・展開後 <code>trivy.db</code> <code>1,965,441,024 bytes</code>・<code>metadata.json</code> <code>152 bytes</code>）</li>
+</ul>
+</li>
+<li><strong>外部通信の遮断方法</strong>：
+<ul>
+<li><code>unshare -rn</code> で独立したネットワーク名前空間を作成（外部インターフェースなし、<code>lo</code> も <code>DOWN</code> 状態）し、名前空間内で <code>iptables -P INPUT/FORWARD/OUTPUT DROP</code> および <code>iptables -A OUTPUT -j DROP</code> を設定。あわせてスクリプト側でプロキシ環境変数を消去し、<code>--offline-scan --skip-version-check --disable-telemetry --skip-db-update --skip-java-db-update</code> を指定。</li>
+<li>別の <code>unshare -rn</code> 空間から <code>1.1.1.1:443</code> への TCP 接続を試行し、<code>OSError: [Errno 101] Network is unreachable</code> で遮断されることを確認。</li>
+</ul>
+</li>
+<li><strong>通信ログ（OS・FW カウンタ）の確認結果</strong>：
+<ul>
+<li>再実測の実行前後で <code>ip -s link</code>（<code>lo</code> の RX/TX パケット・バイト数）、<code>iptables -L -v -n</code>（INPUT/FORWARD/OUTPUT ポリシーおよび OUTPUT DROP ルールのパケット・バイト数）、<code>/proc/net/snmp</code>（IP <code>InReceives</code>/<code>OutRequests</code>/<code>OutTransmits</code>/<code>OutNoRoutes</code>、TCP <code>ActiveOpens</code>/<code>InSegs</code>/<code>OutSegs</code>、UDP <code>InDatagrams</code>/<code>OutDatagrams</code>）を取得し、いずれも <strong>0 件（増加 0）</strong> であることを確認。</li>
+</ul>
+</li>
+<li><strong>再現性と初回との差</strong>：
+<ul>
+<li>条件 A・条件 B ともに 2 回実行で全 8 ケースの判定およびソート済み全検出 CVE リストの SHA-256 が完全一致（一致数 8 / 比較可能数 8、除外 0）。</li>
+<li>初回との差：脆弱性 DB の版が <code>UpdatedAt: 2026-12-23T01:45:15Z</code> から <code>2026-12-23T07:13:21Z</code> に更新され、実行環境が WSL2 になったことで 1 ケースあたりの処理時間が SBOM 生成 <code>0.11〜0.61 秒</code>・脆弱性突合 <code>0.10〜0.23 秒</code> に延びた（8 ケース 1 周あたり 3 秒未満）ものの、<strong>全 8 ケースの検出件数（<code>C01</code>: 4、<code>C02</code>: 6、<code>C03</code>: 条件 A 0 / 条件 B 77、<code>C04</code>: 12、<code>C05</code>: 5、<code>C06</code>: 0、<code>C07</code>: 0、<code>C08</code>: 0）および判定区分（TP/FP/FN/TN/未検証）はいずれも初回と一致</strong>した。</li>
+</ul>
+</li>
+</ul>
+<h2 id="section-6">4. 実験から得られた解釈・限界と自治体での適用条件</h2>
+<ol>
+<li><strong>「エラーなし・検出 0 件」を安全と誤認するリスク（<code>C03</code>・<code>C08</code>）</strong>
+<ul>
+<li>C03 は条件 A にも <code>/etc/os-release</code> がありました。条件 B では <code>/etc/debian_version</code> の追加と <code>fs</code> から <code>rootfs</code> への変更を同時に行い、検出数が 0 件から 77 件になりました。どちらが寄与したかは未確定です。同じ DB でファイル追加のみ、実行方式変更のみの 2 条件を加えると切り分けられます。</li>
+<li>同様に、パッケージ管理外の独自バイナリ（<code>C08</code>）はコンポーネント数 0 のまま正常終了します。</li>
+<li><strong>運用への反映</strong>：閉域で SBOM 突合を運用する際は、検出件数を見る前に「SBOM 内の OS 識別情報とコンポーネント数が期待どおり抽出されているか」を必ず人が確認するチェックゲートを入れる必要があります。</li>
+</ul>
+</li>
+<li><strong>過去の「修正済み」判定を見直す（<code>C05</code>）</strong>
+<ul>
+<li>事前の正解表では非該当とした版に、初回・再実測ともに5件を検出しました。今回確認したのは事前の想定と検出結果の違いです。DB の新旧による検出件数の差は観測していません。閉域では DB の更新日時と持込日を記録し、重要な情報が公表された際にも影響を再確認できるようにします。</li>
+</ul>
+</li>
+<li><strong>本検証の限界と残る確認事項</strong>
+<ul>
+<li>本検証は軽量な合成ファイル構成（8 ケース）での計測であり、数千パッケージを含む実サーバ規模でのメモリ消費やトリアージ工数（重複・優先度判定・VEX 活用）は未検証です。</li>
+<li>Java（JAR ファイル群）を含む場合は追加で <code>trivy-java.db</code> の持ち込みが必要になります。</li>
+<li>Windows の MSI / クライアントアプリ（Adobe Reader・7-Zip 等）やネットワーク機器ファームウェアのオフライン突合は対象外であり、第 2 弾以降の課題です。</li>
+</ul>
+</li>
+</ol>
+<h2 id="section-7">5. 自治体で検証結果をどう使うか（独自提案）</h2>
+<p><strong>何が分かったか。</strong> 同じ条件で結果が繰り返し一致しても、点検対象をすべて識別できたとは限りません。C03 では条件によって検出数が0件と77件に分かれ、C08 では独自の部品を識別できませんでした。</p>
+<p><strong>自治体にどう関係するか。</strong> 委託先の報告が「検出0件」だけでは、業務システムのどの部品まで確認できたかが分かりません。対象外の部品を見落とすと、必要な更新の判断が遅れます。</p>
+<p><strong>明日から何をすればよいか。</strong> 自庁で検査ツールを導入しなくても始められます。業務主管課と情報システム担当で、まず1システムの直近の保守報告書と契約仕様書を照合します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>報告書の状況</th>
+<th>保守事業者に確認すること</th>
+<th>回答後の対応</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>検出0件</td>
+<td>対象の OS・部品名・版、検査対象外、使用した DB の更新日は何か</td>
+<td>台帳と照合し、未確認分は担当者と回答期限を決める</td>
+</tr>
+<tr>
+<td>ソフトウェア部品表（SBOM）がない</td>
+<td>構成一覧、個別の影響調査結果、更新履歴で代替できるか</td>
+<td>根拠が不足する場合は定例会で報告方法を協議し、契約範囲外なら次期調達の候補にする</td>
+</tr>
+<tr>
+<td>多数の検出がある</td>
+<td>自庁で使う機能への影響、修正版の有無、適用までの代替策は何か</td>
+<td>業務への影響と緊急度から対応順を決め、延期分は再確認日を記録する</td>
+</tr>
+</tbody>
+</table></div>
+<p>緊急性が高い場合は定例会を待たず、庁内の連絡手順に従います。更新状況の棚卸しには<a href="../closed-network/2026/09_closed-network-security-practical-guide.html">閉域環境セキュリティ実践研究ガイドの第6章</a>の点検表と照会例を使えます。</p>
+<h2 id="section-8">参考資料・権利表示</h2>
+<p>確認日はすべて 2026年12月22日〜23日 です。</p>
+<ul>
+<li>Aqua Security「Trivy Connectivity and Network considerations（Air-Gapped Environment）」<code>https://trivy.dev/docs/latest/advanced/air-gap/</code>（該当箇所：OCI Databases / Offline mode、確認結果：オフライン実行オプションと DB 配置要件を確認）</li>
+<li>経済産業省「ソフトウェア管理に向けた SBOM（Software Bill of Materials）の導入に関する手引 ver 2.0（令和6年8月）」<code>https://www.meti.go.jp/files/900016245.pdf</code>（公表ページ：<code>https://www.meti.go.jp/press/2024/08/20240829001/20240829001.html</code>、該当箇所：SBOM 形式・OSS ツール一覧、確認結果：CycloneDX 選定と識別子要件を確認）</li>
+<li>本検証報告の本文は <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> で公開します。検証に使用した OSS および脆弱性 DB の権利は各権利者に帰属します。</li>
+</ul>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>

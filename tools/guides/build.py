@@ -1,4 +1,4 @@
-"""公開済み正本（実務ガイド01〜08）からオフライン閲覧版HTMLを生成する。"""
+"""公開済み正本（実務ガイド・研究レポート・独立技術検証）からオフライン閲覧版HTMLを生成する。"""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +19,8 @@ GUIDE_DIRS = [
     ROOT / "docs/guides/architecture",
     ROOT / "docs/guides/governance",
     ROOT / "docs/research/global-threats/2026",
+    ROOT / "docs/research/closed-network/2026",
+    ROOT / "docs/research/technical-validation",
 ]
 PAGE = Template((HERE / "page.html").read_text(encoding="utf-8"))
 URL_RE = re.compile(r"https://[A-Za-z0-9.-]+/[A-Za-z0-9_./?=&%+#~-]*")
@@ -275,7 +277,7 @@ def create_markdown_renderer(source_set: set[Path], root_dir: Path) -> MarkdownI
             elif href.startswith("#"):
                 if not re.fullmatch(r"#[A-Za-z0-9_-]+", href):
                     raise ValueError(f"未許可のアンカーリンクがあります: {href}")
-            elif href.endswith(".md") and "://" not in href and not href.startswith("/"):
+            elif Path(href).suffix in {".md", ".json", ".py"} and "://" not in href and not href.startswith("/"):
                 resolved = (current_source.parent / href).resolve()
                 try:
                     rel_to_root = resolved.relative_to(root_dir.resolve())
@@ -286,7 +288,7 @@ def create_markdown_renderer(source_set: set[Path], root_dir: Path) -> MarkdownI
                 elif resolved.is_file():
                     token.attrSet("href", f"{REPO_BLOB_BASE}/{rel_to_root.as_posix()}")
                 else:
-                    raise ValueError(f"リンク先のMarkdownが見つかりません: {href}")
+                    raise ValueError(f"リンク先のファイルが見つかりません: {href}")
             else:
                 raise ValueError(f"未許可のリンク先があります: {href}")
         return md.renderer.renderToken(tokens, index, options, env)
