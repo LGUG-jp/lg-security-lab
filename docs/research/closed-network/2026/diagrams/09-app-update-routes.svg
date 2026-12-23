@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="t09b d09b">
+  <title id="t09b">サードパーティ製アプリの更新特性と配布方式の使い分け図</title>
+  <desc id="d09b">高頻度・ゼロデイ対応型（Chrome等）、中頻度・パッチ管理型（Acrobat Reader等）、自動更新なし型（7-Zip等）の3分類ごとに、LBO限定外部通信と資産管理ツール一括配布・不要アプリ削減の使い分けを示す図。</desc>
+  <defs>
+    <marker id="a09b-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="a09b-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="a09b-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="380" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">OS 以外のクライアントアプリ：更新特性と配布方式の使い分け（独自提案）</text>
+  <text x="360" y="47" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">製品ごとに更新頻度と自動更新機能の有無が異なるため、単一方式では取り残しが生じる</text>
+
+  <rect x="18" y="64" width="218" height="236" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <rect x="18" y="64" width="218" height="32" rx="8" fill="#0f766e"/>
+  <rect x="18" y="82" width="218" height="14" fill="#0f766e"/>
+  <text x="127" y="85" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">1. 高頻度・ゼロデイ対応型</text>
+
+  <text x="127" y="116" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">例：Google Chrome 等</text>
+  <text x="127" y="135" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">更新頻度：週次〜隔週</text>
+  <text x="127" y="152" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">手動配布は毎回フル MSI 再配布</text>
+  <text x="127" y="169" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#b45309">→ 手動では遅延・工数負荷が大</text>
+
+  <line x1="127" y1="180" x2="127" y2="202" stroke="#0f766e" stroke-width="2" marker-end="url(#a09b-teal)"/>
+
+  <rect x="30" y="208" width="194" height="80" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="127" y="227" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">LBO（限定外部通信）が有効</text>
+  <text x="127" y="245" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">α' 等で更新先のみ許可し自動更新</text>
+  <text x="127" y="262" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">前提：EDR 等の端末防御と</text>
+  <text x="127" y="278" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">許可先 FQDN の維持管理</text>
+
+  <rect x="251" y="64" width="218" height="236" rx="8" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+  <rect x="251" y="64" width="218" height="32" rx="8" fill="#0369a1"/>
+  <rect x="251" y="82" width="218" height="14" fill="#0369a1"/>
+  <text x="360" y="85" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">2. 中頻度・パッチ管理型</text>
+
+  <text x="360" y="116" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">例：Adobe Acrobat Reader 等</text>
+  <text x="360" y="135" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">32bit / 64bit 版が分かれる</text>
+  <text x="360" y="152" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">オフラインは .msp サイレント適用</text>
+  <text x="360" y="169" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#b45309">→ 適用失敗・キャッシュ肥大に注意</text>
+
+  <line x1="360" y1="180" x2="360" y2="202" stroke="#0369a1" stroke-width="2" marker-end="url(#a09b-blue)"/>
+
+  <rect x="263" y="208" width="194" height="80" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="360" y="227" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0369a1">資産管理配布 / 方針に応じ選定</text>
+  <text x="360" y="245" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">完全閉域は資産管理・GPO 配布</text>
+  <text x="360" y="262" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">配布後の適用ログと端末実版の</text>
+  <text x="360" y="278" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">突合・未接続端末の追跡が必須</text>
+
+  <rect x="484" y="64" width="218" height="236" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1.6"/>
+  <rect x="484" y="64" width="218" height="32" rx="8" fill="#b91c1c"/>
+  <rect x="484" y="82" width="218" height="14" fill="#b91c1c"/>
+  <text x="593" y="85" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">3. 自動更新機構なし型</text>
+
+  <text x="593" y="116" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">例：7-Zip 等のユーティリティ</text>
+  <text x="593" y="135" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">アプリ自体に自動更新機能がない</text>
+  <text x="593" y="152" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">LBO で外部通信を許可しても</text>
+  <text x="593" y="169" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">自動では更新されない</text>
+
+  <line x1="593" y1="180" x2="593" y2="202" stroke="#b91c1c" stroke-width="2" marker-end="url(#a09b-red)"/>
+
+  <rect x="496" y="208" width="194" height="80" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="593" y="227" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">一括配布 ＋ 導入ソフト削減</text>
+  <text x="593" y="245" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">資産管理ツール / GPO で一括配布</text>
+  <text x="593" y="262" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">OS 標準機能で代替できるものは</text>
+  <text x="593" y="278" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">棚卸し・標準化して対象自体を減らす</text>
+
+  <rect x="18" y="314" width="684" height="52" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="360" y="335" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">併用案の考え方：高頻度更新アプリは限定外部通信の可否を検討し、許容できない場合は閉域内の一括配布を検討する</text>
+  <text x="360" y="354" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#78350f">自庁で確認すること：更新担当者が決まっていないアプリを資産台帳から洗い出し、実版の監視と不要ソフト削減を進める</text>
+</svg>

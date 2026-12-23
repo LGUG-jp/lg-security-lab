@@ -29,6 +29,8 @@
 | 展開後の `trivy.db` 容量 | **1.9 GB** | 閉域側検証機には世代保持・展開作業領域を含め複数世代と作業用の空き容量を見積もる（2 世代の DB 本体だけで約 3.8 GB） |
 | `metadata.json` の要否 | 必須（153 bytes） | `trivy.db` 単体では動作せず、`metadata.json` とセットで持ち込みハッシュ検証する必要がある |
 
+![オフライン SBOM 生成と脆弱性 DB 持ち込み突合の検証フローと実測容量](./diagrams/01-offline-matching-flow.svg)
+
 ## 2. 検証手順・比較条件と計画との差
 
 再現手順とスクリプトは [lab/closed-network-sbom-offline/README.md](../../../lab/closed-network-sbom-offline/README.md) に収録しています（`setup_fixtures.py` で 8 ケースの合成データを初期化し、`run_offline_validation.py --condition both --runs 2` で条件 A・条件 B を閉域想定で各 2 回実行します）。
@@ -102,6 +104,8 @@
    - 本検証は軽量な合成ファイル構成（8 ケース）での計測であり、数千パッケージを含む実サーバ規模でのメモリ消費やトリアージ工数（重複・優先度判定・VEX 活用）は未検証です。
    - Java（JAR ファイル群）を含む場合は追加で `trivy-java.db` の持ち込みが必要になります。
    - Windows の MSI / クライアントアプリ（Adobe Reader・7-Zip 等）やネットワーク機器ファームウェアのオフライン突合は対象外であり、第 2 弾以降の課題です。
+
+![検出0件の死角（C03・C08・C05）と自治体担当者の確認ゲート](./diagrams/01-zero-detection-blindspot.svg)
 
 ## 5. 自治体で検証結果をどう使うか（独自提案）
 
