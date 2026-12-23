@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
 <title>独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
 body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
@@ -100,8 +101,14 @@ footer { margin-top: 3em; color: #435773 }
 <article>
 <h1>独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証</h1>
 <ul>
-<li><strong>関連 Issue・報告版・観測日・基準日</strong>：Issue #83 ／ 第 1 版 ／ 観測日・基準日 2026年12月23日</li>
-<li><strong>変更履歴</strong>：2026年12月23日 初版作成（Part 1 ガイド 09 と同時公開）／ 同日 外部通信遮断環境（<code>unshare -rn</code> + <code>iptables</code>）での再実測結果を追記</li>
+<li><strong>関連 Issue・報告版・観測日・基準日</strong>：Issue #83 ／ 第1.1版 ／ 観測日・基準日 2026年12月23日</li>
+<li><strong>変更履歴</strong>：2026年12月23日 初版作成（Part 1 ガイド 09 と同時公開）／ 同日 外部通信遮断環境（<code>unshare -rn</code> + <code>iptables</code>）での再実測結果を追記 ／ 第1.1版（同日）実務上の要点を冒頭に移動。</li>
+</ul>
+<p><strong>検出0件の報告で確認すること（実務提案）</strong></p>
+<p><strong>何が分かったか</strong>　同じ条件で結果が繰り返し一致しても、点検対象をすべて識別できたとは限りません。合成データの検証では、同じ構成（C03）でも条件によって検出数が0件と77件に分かれ、別の構成（C08）では独自の部品を識別できませんでした。</p>
+<p><strong>自治体にどう関係するか</strong>　委託先の報告が「検出0件」だけでは、業務システムのどの部品まで確認できたかが分かりません。対象外の部品を見落とすと、必要な更新の判断が遅れます。</p>
+<p><strong>明日から何をすればよいか</strong>　自庁で検査ツールを導入しなくても始められます。業務主管課と情報システム担当で、まず1システムの直近の保守報告書と契約仕様書を照合します。検査対象と対象外の部品が分からない場合は、第5章の表を使って保守事業者に確認します。</p>
+<ul>
 <li><strong>業務上の問い</strong>：自治体の情報システム担当者が閉域の Linux / OSS 環境を点検する際、SBOM 生成と脆弱性 DB のオフライン持ち込みでどこまで自動検出でき、DB サイズ・持ち込み手順・人の確認工数はどの程度残るか。</li>
 <li><strong>判断の目安</strong>：標準パッケージ管理下の既知脆弱性（<code>C01</code>〜<code>C04</code>）に対する見逃し（FN）を 0 件に抑えつつ、1 回の持ち込み・突合にかかる準備・確認工数を自治体の定例運用（週次〜月次）で回せる範囲に収められるかを実務適用の目安とする。</li>
 <li><strong>対象と対象外</strong>：
@@ -534,9 +541,7 @@ footer { margin-top: 3em; color: #435773 }
   <text x="360" y="395" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#1e293b">※C03 はファイル追加と実行方式変更を同時に行ったため、どちらが寄与したかは未確定（2 条件の切り分けは後続課題）</text>
 </svg></div><figcaption>検出0件の死角（C03・C08・C05）と自治体担当者の確認ゲート</figcaption></figure>
 <h2 id="section-7">5. 自治体で検証結果をどう使うか（独自提案）</h2>
-<p><strong>何が分かったか。</strong> 同じ条件で結果が繰り返し一致しても、点検対象をすべて識別できたとは限りません。C03 では条件によって検出数が0件と77件に分かれ、C08 では独自の部品を識別できませんでした。</p>
-<p><strong>自治体にどう関係するか。</strong> 委託先の報告が「検出0件」だけでは、業務システムのどの部品まで確認できたかが分かりません。対象外の部品を見落とすと、必要な更新の判断が遅れます。</p>
-<p><strong>明日から何をすればよいか。</strong> 自庁で検査ツールを導入しなくても始められます。業務主管課と情報システム担当で、まず1システムの直近の保守報告書と契約仕様書を照合します。</p>
+<p>保守報告書の内容に応じて、次の表から確認事項を選びます。</p>
 <div class="scroll"><table>
 <thead>
 <tr>

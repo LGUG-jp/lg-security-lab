@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.1版）</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.2版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
 body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
@@ -121,14 +122,44 @@ footer { margin-top: 3em; color: #435773 }
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.1版）</h1>
+<h1>地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.2版）</h1>
 <blockquote>
 <p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）<br />
 <strong>収録先</strong>：<code>docs/guides/governance/08_local-government-cybersecurity-governance-guide.md</code><br />
-<strong>版・情報基準日</strong>：第1.1版 ／ 2026年（令和8年）12月17日<br />
+<strong>版・情報基準日</strong>：第1.2版 ／ 2026年（令和8年）12月17日<br />
 <strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）
 <strong>改訂履歴</strong>：第1.1版（2026年12月17日）― 適用除外・経過措置と既存の義務、個人情報保護法の適用関係、財政措置・準備工程を補足。第1版は <a href="https://github.com/LGUG-jp/lg-security-lab/blob/01711c5517e08bc7c1ad51baba43e63e16b2c453/docs/guides/governance/08_local-government-cybersecurity-governance-guide.md">初回収録時の版</a> を参照。</p>
 </blockquote>
+<blockquote>
+<p><strong>改訂記録</strong>　第1.2版（2026年12月23日）「決裁された方針と公表内容を照合する」を追加。情報基準日は変更なし。</p>
+</blockquote>
+<p><strong>決裁された方針と公表内容を照合する（実務提案）</strong></p>
+<p><strong>何が分かったか</strong>　地方自治法第244条の6に基づく方針の策定・公表と必要な措置の実施は、施行規則第16条の3の施行準備と分けて確認します。将来の対策に向けた準備中でも、既に施行された義務の確認は必要です（第2・3章）。</p>
+<p><strong>自治体にどう関係するか</strong>　市のウェブサイトに方針が一つ掲載されていても、それだけでは議会や各執行機関がどの方針を定めたか判断できません。共通の文書を使う場合も、機関ごとの意思決定と適用範囲を確認します（第5章）。</p>
+<p><strong>明日から何をすればよいか</strong>　情報政策担当が議会事務局や各執行機関の担当と、まず一機関分の決裁・議決等の記録、現行の方針、公表先を照合します。次の表は確認方法の例で、法定の様式ではありません。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>確認結果</th>
+<th>次の対応</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>決定した方針と公表版が一致</td>
+<td>根拠文書、公表先、確認日を記録し、方針に沿った措置を研修記録や点検記録で確認する</td>
+</tr>
+<tr>
+<td>改定後も旧版を掲載、または公表先が不明</td>
+<td>当該機関と広報担当に公表状況を確認し、必要な更新と再確認の担当を決める</td>
+</tr>
+<tr>
+<td>決定記録や対象機関が不明</td>
+<td>当該機関と法務担当に速やかに確認し、未確認の理由と回答期限を記録する</td>
+</tr>
+</tbody>
+</table></div>
+<p>公開範囲は基本方針、対策基準、実施手順を区別して判断します。確認のために集めた内部資料をそのまま公開しないでください。施行準備は別表にし、第3章の8項目ごとに現行の対応、根拠資料、不足分、担当、期限を記入します。</p>
 <h2 id="section-1">本資料の位置づけと読み方</h2>
 <p>本ガイドは、地方自治法の一部を改正する法律（令和6年法律第65号）および地方自治法施行規則の一部を改正する省令（令和8年総務省令第80号、令和9年7月1日施行予定）を中心に、地方公共団体におけるサイバーセキュリティ対策の法制度全体像と実務対応を整理したリファレンスです。</p>
 <p>AI脆弱性診断や個別の技術対策（<a href="../ai-vulnerability/01_initial-hearing-and-adoption-guide.html">AI脆弱性診断 実務ガイド群</a> 等）は、この法制度全体の中で求められる対策の一部に位置づけられます。本資料では、情報システム部門・セキュリティ担当者はもとより、総務・契約・監査・各所管課の職員や管理職が、<strong>現行制度と将来施行予定の制度</strong>、および以下の3つの性質を混同せずに実務計画を立てられるよう整理しています。</p>
