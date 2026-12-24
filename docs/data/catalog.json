@@ -377,11 +377,6 @@
           "label": "利用手順（README_JA.txt）",
           "sub": "操作・印刷方法",
           "href": "training/topics/ai-vulnerability/2026/README_JA.txt"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "AI脆弱性診断の関連資料一覧",
-          "href": "topics/ai-vulnerability/index.html"
         }
       ],
       "keywords": [
@@ -442,11 +437,6 @@
           "label": "オフラインSBOM検証レポート",
           "sub": "独立技術検証（01）",
           "href": "research/technical-validation/01_offline-sbom-vuln-matching.html"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "自治体ネットワークの関連資料",
-          "href": "topics/architecture/index.html"
         }
       ],
       "keywords": [
@@ -509,11 +499,6 @@
           "label": "再現キット（GitHub）",
           "sub": "lab/closed-network-sbom-offline/README.md",
           "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/closed-network-sbom-offline/README.md"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "自治体ネットワークの関連資料",
-          "href": "topics/architecture/index.html"
         }
       ],
       "keywords": [
@@ -572,11 +557,6 @@
           "sub": "08_local-government-cybersecurity-governance-guide.md",
           "href": "guides/governance/08_local-government-cybersecurity-governance-guide.md",
           "download": "08_local-government-cybersecurity-governance-guide.md"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "法制度・ガバナンスの関連資料",
-          "href": "topics/governance/index.html"
         }
       ],
       "keywords": [
@@ -633,11 +613,6 @@
           "sub": "07_local-government-security-architecture-guide.md",
           "href": "guides/architecture/07_local-government-security-architecture-guide.md",
           "download": "07_local-government-security-architecture-guide.md"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "自治体ネットワークの関連資料",
-          "href": "topics/architecture/index.html"
         }
       ],
       "keywords": [
@@ -694,11 +669,6 @@
           "sub": "06_global-cyber-threat-and-ai-security-trends.md",
           "href": "research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.md",
           "download": "06_global-cyber-threat-and-ai-security-trends.md"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "国際脅威・AIセキュリティ動向",
-          "href": "topics/global-threats/index.html"
         },
         {
           "label": "独立技術検証の進め方（GitHub）",
@@ -761,11 +731,6 @@
           "sub": "01_initial-hearing-and-adoption-guide.md",
           "href": "guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.md",
           "download": "01_initial-hearing-and-adoption-guide.md"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "AI脆弱性診断の関連資料",
-          "href": "topics/ai-vulnerability/index.html"
         }
       ],
       "keywords": [
@@ -819,11 +784,6 @@
           "sub": "02_ai-vulnerability-assessment-practical-guide.md",
           "href": "guides/ai-vulnerability/02_ai-vulnerability-assessment-practical-guide.md",
           "download": "02_ai-vulnerability-assessment-practical-guide.md"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "AI脆弱性診断の関連資料",
-          "href": "topics/ai-vulnerability/index.html"
         }
       ],
       "keywords": [
@@ -876,11 +836,6 @@
           "sub": "03_low-cost-and-inhouse-ai-guide.md",
           "href": "guides/ai-vulnerability/03_low-cost-and-inhouse-ai-guide.md",
           "download": "03_low-cost-and-inhouse-ai-guide.md"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "AI脆弱性診断の関連資料",
-          "href": "topics/ai-vulnerability/index.html"
         }
       ],
       "keywords": [
@@ -936,11 +891,6 @@
           "sub": "04_mic-13-services-comparison-guide.md",
           "href": "guides/ai-vulnerability/04_mic-13-services-comparison-guide.md",
           "download": "04_mic-13-services-comparison-guide.md"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "AI脆弱性診断の関連資料",
-          "href": "topics/ai-vulnerability/index.html"
         }
       ],
       "keywords": [
@@ -994,11 +944,6 @@
           "sub": "05_ciso-executive-overview.md",
           "href": "guides/ai-vulnerability/05_ciso-executive-overview.md",
           "download": "05_ciso-executive-overview.md"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "AI脆弱性診断の関連資料",
-          "href": "topics/ai-vulnerability/index.html"
         }
       ],
       "keywords": [
@@ -1053,11 +998,6 @@
           "label": "導入・判断ステップガイドを読む",
           "sub": "01_initial-hearing-and-adoption-guide.html",
           "href": "guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.html"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "AI脆弱性診断の関連資料",
-          "href": "topics/ai-vulnerability/index.html"
         }
       ],
       "keywords": [
@@ -1119,11 +1059,6 @@
           "label": "13サービス比較・選定ガイドを読む",
           "sub": "04_mic-13-services-comparison-guide.html",
           "href": "guides/ai-vulnerability/04_mic-13-services-comparison-guide.html"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "AI脆弱性診断の関連資料",
-          "href": "topics/ai-vulnerability/index.html"
         }
       ],
       "keywords": [
@@ -1188,11 +1123,6 @@
           "label": "低コスト・内製活用ガイドを読む",
           "sub": "03_low-cost-and-inhouse-ai-guide.html",
           "href": "guides/ai-vulnerability/03_low-cost-and-inhouse-ai-guide.html"
-        },
-        {
-          "label": "テーマページを見る",
-          "sub": "AI脆弱性診断の関連資料",
-          "href": "topics/ai-vulnerability/index.html"
         }
       ],
       "keywords": [
