@@ -39,3 +39,6 @@ jobs:
         run: |
           python3 tools/quiz/validate.py
           node --test tools/quiz/test_engine.mjs
+
+      - name: Run lab reporting unit tests
+        run: python3 -m unittest discover -s lab/closed-network-sbom-offline -p "test_*.py" -v

@@ -43,7 +43,7 @@ def run_with_rss(cmd: list[str], env: dict[str, str]) -> dict:
         stdout = out.read().decode(errors="replace")
         stderr = err.read().decode(errors="replace")
     elapsed = round(time.perf_counter() - t0, 3)
-    rc = os.waitstatus_to_exitcode(status)
+    rc = proc.returncode
     return {
         "returncode": rc,
         "stdout": stdout,
@@ -329,8 +329,8 @@ def main() -> int:
     env = clean_offline_env()
     scales = [int(x.strip()) for x in args.scales.split(",") if x.strip()]
 
-    if args.runs < 1 or not scales:
-        parser.error("Provide at least one run and one scale.")
+    if args.runs < 1 or not scales or any(s < 1 for s in scales):
+        parser.error("Provide at least one run and positive scale values.")
 
     summary = {
         "c03_isolation": run_c03_isolation(args.trivy_bin, args.cache_dir, args.runs, env),
