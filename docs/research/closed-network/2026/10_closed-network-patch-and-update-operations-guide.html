@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>閉域環境のパッチ・更新運用 実践ガイド（第1版）</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+footer { margin-top: 3em; color: #435773 }
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  header,nav,.skip,footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure { break-inside: avoid; page-break-inside: avoid }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 10</b>
+<a href="10_closed-network-patch-and-update-operations-guide.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#section-1">1. 本ガイドの位置づけと前提</a></li>
+<li class="level-2"><a href="#section-2">2. WSUS 非推奨化を踏まえた Windows 閉域更新の実践設計</a></li>
+<li class="level-3"><a href="#section-3">2.1 WSUS 非推奨化の正確な意味とタイムライン</a></li>
+<li class="level-3"><a href="#section-4">2.2 閉域 3 類型別の Windows 更新方式比較</a></li>
+<li class="level-3"><a href="#section-5">2.3 切断ネットワーク WSUS と LBO 許可エンドポイントの実務要点</a></li>
+<li class="level-4"><a href="#section-6">切断ネットワーク WSUS の運用チェックポイント</a></li>
+<li class="level-4"><a href="#section-7">限定外部通信（LBO）で Windows Update を許可する場合の主要エンドポイント</a></li>
+<li class="level-2"><a href="#section-8">3. LBO 許可リスト設計とサードパーティ製クライアントソフト更新</a></li>
+<li class="level-3"><a href="#section-9">3.1 代表 3 製品の更新特性と企業向け配布方式</a></li>
+<li class="level-3"><a href="#section-10">3.2 LBO 許可リスト vs 資産管理ツール一括配布の判断基準</a></li>
+<li class="level-3"><a href="#section-11">3.3 LBO 許可リスト設計の実務チェックリスト（Chrome 例）</a></li>
+<li class="level-2"><a href="#section-12">4. NW 機器・サーバ BMC ファームウェア更新の実運用チェック手順</a></li>
+<li class="level-3"><a href="#section-13">4.1 閉域 NW・BMC 更新の 5 ステップ標準手順</a></li>
+<li class="level-3"><a href="#section-14">4.2 保守委託先との責任分界チェック表</a></li>
+<li class="level-2"><a href="#section-15">5. 明日から始める更新運用チェックリスト（独自提案）</a></li>
+<li class="level-2"><a href="#section-16">参考資料・権利表示</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>閉域環境のパッチ・更新運用 実践ガイド（第1版）</h1>
+<ul>
+<li><strong>版数</strong>：第 1 版</li>
+<li><strong>公開日</strong>：2026年12月24日</li>
+<li><strong>情報基準日</strong>：2026年12月24日</li>
+<li><strong>対象読者</strong>：自治体の情報システム担当、インフラ運用担当、保守委託管理担当、管理職・CISO</li>
+<li><strong>関連資料</strong>：<a href="./09_closed-network-security-practical-guide.html">閉域環境セキュリティ実践研究ガイド（ガイド 09）</a> ／ <a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（ガイド 07）</a> ／ <a href="../../technical-validation/01_offline-sbom-vuln-matching.html">独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証</a></li>
+</ul>
+<blockquote>
+<p>本ガイドは、LGUG（Local Government Underground）の有志による自主的な研究資料です。特定の自治体や行政機関による公式見解ではありません。記載した設定・URL・手順は情報基準日時点の公開一次情報に基づいており、実運用にあたっては所属自治体の情報セキュリティポリシーおよび各製品ベンダーの最新公式ドキュメントを確認してください。</p>
+</blockquote>
+<h2 id="section-1">1. 本ガイドの位置づけと前提</h2>
+<p><a href="./09_closed-network-security-practical-guide.html">ガイド 09（閉域環境セキュリティ実践研究ガイド）</a> では、自治体の閉域環境におけるセキュリティ課題を「完全オフライン」「閉域網中継」「限定外部通信（LBO 等）」の 3 類型で俯瞰しました。</p>
+<p>本ガイドは、そのうち現場の運用負荷と更新漏れリスクが最も集中する <strong>パッチ・ソフトウェア・ファームウェアの更新運用</strong> に焦点を絞った詳細手順編です。自治体の情報システム担当者が直面する次の 3 領域について、公開一次情報に基づく現実的な設計手順と確認観点を整理します。</p>
+<ol>
+<li><strong>Windows OS の閉域更新</strong>：WSUS（Windows Server Update Services）の非推奨化を踏まえた代替・共存設計。</li>
+<li><strong>サードパーティ製クライアントソフトの更新</strong>：Google Chrome・Adobe Acrobat Reader・7-Zip を代表例とした、LBO（ローカルブレイクアウト）許可リスト設計と資産管理ツール一括配布の使い分け。</li>
+<li><strong>ネットワーク機器・サーバ BMC ファームウェアの更新</strong>：閉域環境での脆弱性把握、署名検証、ロールバック手順、保守委託先との責任分界。</li>
+</ol>
+<h2 id="section-2">2. WSUS 非推奨化を踏まえた Windows 閉域更新の実践設計</h2>
+<h3 id="section-3">2.1 WSUS 非推奨化の正確な意味とタイムライン</h3>
+<p>Microsoft は 2024 年 9 月に <strong>WSUS（Windows Server Update Services）の非推奨化（deprecation）</strong> を公式発表しました。非推奨化は「今すぐ使えなくなる」という意味ではありません。公式ブログの記載では、WSUS は Windows Server 2025 にも役割として残っており、既存機能のサポートは継続される一方、<strong>新機能の開発・投資は終了</strong>しています。</p>
+<p>したがって、自治体の情報システム担当者は「直ちに WSUS を撤去する」のではなく、次の 2 段階で対応を計画するのが現実的です。</p>
+<ul>
+<li><strong>短期（現行 OS サポート期間中）</strong>：完全オフライン環境や現行ドメイン環境では、切断ネットワーク構成の WSUS を保守しつつ、依存範囲（クライアント OS・サーバ OS・管理台帳）を棚卸しする。</li>
+<li><strong>中長期（次期端末・サーバ更改時）</strong>：限定外部通信（α&#x27; モデルの LBO 等）が可能なセグメントから段階的にクラウド管理（Intune / Windows Autopatch / Azure Update Manager 等）またはオンプレミス資産管理ツール経由の配布へ移行する。</li>
+</ul>
+<h3 id="section-4">2.2 閉域 3 類型別の Windows 更新方式比較</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">閉域類型</th>
+<th style="text-align:left">主な更新方式</th>
+<th style="text-align:left">持ち込み・通信要件</th>
+<th style="text-align:left">長所</th>
+<th style="text-align:left">注意点・限界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>完全オフライン</strong>（マイナンバー系・スタンドアロン等）</td>
+<td style="text-align:left">切断ネットワーク構成の WSUS（Export / Import）</td>
+<td style="text-align:left">インターネット側の WSUS サーバから <code>wsusutil.exe export</code> でメタデータと <code>WsusContent</code> フォルダを抽出し、無害化・媒体経由で閉域側 WSUS へ <code>wsusutil.exe import</code></td>
+<td style="text-align:left">既存 GPO で端末群を一括管理できる。複数台の適用状況を集計可能</td>
+<td style="text-align:left">切断側 WSUS は自律管理（レプリカ不可）が必要。メタデータは差分不可で毎回全体エクスポートとなり、媒体容量・無害化所要時間が大きい</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>完全オフライン</strong>（少台数・個別サーバ）</td>
+<td style="text-align:left">Microsoft Update Catalog からの手動取得（<code>.msu</code> / <code>.cab</code>）＋スクリプト適用</td>
+<td style="text-align:left">外部端末で累積更新プログラムを取得し、ハッシュ照合・無害化後に <code>wusa.exe</code> や <code>DISM</code> で適用</td>
+<td style="text-align:left">WSUS サーバの構築・保守が不要。台数が少ない閉域サーバでは最も簡素</td>
+<td style="text-align:left">適用漏れの把握を台帳管理に依存する。前提更新（SSU 等）の抜けに注意が必要</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>閉域網中継</strong>（LGWAN 接続系・庁内中継）</td>
+<td style="text-align:left">庁内資産管理ツール（配布サーバ）または ConfigMgr（MECM）経由の配信</td>
+<td style="text-align:left">中継セグメント／DMZ 側で更新ファイルを取得・検査し、庁内配布サーバ経由で展開</td>
+<td style="text-align:left">OS とサードパーティ製ソフトを同一基盤で配布・インベントリ集計できる</td>
+<td style="text-align:left">資産管理製品の保守費用とパッケージ検証工数が必要</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>限定外部通信</strong>（α&#x27; モデルの LBO 等）</td>
+<td style="text-align:left">Windows Update / Windows Autopatch / Azure Update Manager への限定通信</td>
+<td style="text-align:left">プロキシまたは FW で Microsoft 公式エンドポイントのみを許可（2.3 節参照）</td>
+<td style="text-align:left">媒体持ち込み・WSUS 運用負荷を大幅に削減できる。緊急パッチの適用遅延が短い</td>
+<td style="text-align:left">エンドポイント変更への追従、帯域集中（配信の最適化設計）、TLS インスペクション除外設定の保守が必要</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5">2.3 切断ネットワーク WSUS と LBO 許可エンドポイントの実務要点</h3>
+<h4 id="section-6">切断ネットワーク WSUS の運用チェックポイント</h4>
+<p>Microsoft Learn の公式手順（Set Up a Disconnected Network）では、インターネット接続側のエクスポート WSUS と閉域側のインポート WSUS の間で次の 3 段階を踏みます。</p>
+<ol>
+<li><strong>オプション一致の確認</strong>：エクスポート側とインポート側で、対象製品・分類・言語の設定を揃える。</li>
+<li><strong>更新ファイル本体のコピー</strong>：<code>WsusContent</code> フォルダ配下のバイナリを複製する（ファイル本体は差分コピーが可能）。</li>
+<li><strong>メタデータの移行</strong>：<code>wsusutil.exe export</code> でデータベース全体のメタデータを出力し、閉域側で <code>wsusutil.exe import</code> を実行する（メタデータは部分移行できないため毎回全体出力となる）。</li>
+</ol>
+<p>無害化ゲートウェイのファイルサイズ上限（例：100 MB や 1 GB 制限）がある自治体では、累積更新プログラムや <code>WsusContent</code> の分割搬入・ハッシュ検証手順を事前に手順書化しておく必要があります。</p>
+<h4 id="section-7">限定外部通信（LBO）で Windows Update を許可する場合の主要エンドポイント</h4>
+<p>Microsoft Learn の「Manage connection endpoints for Windows 11 Enterprise」および「Allowlist for Microsoft Edge endpoints」では、OS・定義ファイル・Edge の更新通信に用いられるエンドポイントが公開されています。LBO 設計では、業務端末から一般インターネットへの通信を遮断したまま、次のような更新系エンドポイントに絞って許可リストを構成します。</p>
+<ul>
+<li><strong>Windows Update / 配信系</strong>：<code>*.windowsupdate.com</code>、<code>*.dl.delivery.mp.microsoft.com</code>、<code>*.prod.do.dsp.mp.microsoft.com</code>、<code>*.api.cdp.microsoft.com</code>、<code>adl.windows.com</code>、<code>tsfe.trafficshaping.dsp.mp.microsoft.com</code></li>
+<li><strong>定義ファイル更新系</strong>：<code>definitionupdates.microsoft.com</code></li>
+<li><strong>Microsoft Edge 更新系</strong>：<code>msedge.api.cdp.microsoft.com</code></li>
+</ul>
+<p>エンドポイントは Microsoft の仕様変更により追加・変更されるため、プロキシ／FW の許可リストには <strong>四半期ごとの公式ドキュメント照合日</strong> と <strong>更新失敗アラートの監視</strong> を組み込みます。また、一斉ダウンロードによる回線逼迫を防ぐため、グループポリシーで配信の最適化（Delivery Optimization）の LAN ピア共有や帯域上限を設定します。</p>
+<h2 id="section-8">3. LBO 許可リスト設計とサードパーティ製クライアントソフト更新</h2>
+<p>自治体環境では、Windows OS や Microsoft Office は WSUS や資産管理ツールで一定水準の更新ができていても、<strong>Web ブラウザ・PDF ビューア・圧縮解凍ソフトなどのサードパーティ製クライアントソフト</strong>が旧版のまま放置されやすい傾向があります。</p>
+<p>ここでは自治体端末での導入率が高く、更新特性が対照的な 3 製品（Google Chrome・Adobe Acrobat Reader・7-Zip）を取り上げ、<strong>LBO による自動更新</strong>と<strong>資産管理ツールによる一括配布</strong>の使い分けを整理します。</p>
+<h3 id="section-9">3.1 代表 3 製品の更新特性と企業向け配布方式</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">ソフトウェア</th>
+<th style="text-align:left">更新頻度（目安）</th>
+<th style="text-align:left">自動更新の仕組み</th>
+<th style="text-align:left">企業向けオフライン配布手段</th>
+<th style="text-align:left">自治体閉域環境での運用上の勘所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Google Chrome</strong></td>
+<td style="text-align:left">フル更新は約 2 週間ごと、セキュリティ更新は毎週（Chrome Enterprise 公式）</td>
+<td style="text-align:left">Google Update（Updater）によるバックグラウンド自動更新。GPO（ADMX）で制御可能</td>
+<td style="text-align:left">Chrome Enterprise MSI バンドル（オフラインインストーラー）＋ ADMX テンプレート</td>
+<td style="text-align:left">ゼロデイ修正が極めて頻繁。手作業パッケージ配布だけでは追従が難しく、LBO 許可＋再起動強制通知（GPO）との相性が高い</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Adobe Acrobat Reader</strong></td>
+<td style="text-align:left">四半期ごとの定例更新＋臨時の定例外セキュリティパッチ</td>
+<td style="text-align:left">既定で自動更新有効。Customization Wizard・レジストリ・GPO で無効化／制御可能</td>
+<td style="text-align:left">ベース MSI ＋累積 MSP パッチ、Customization Wizard（<code>.mst</code> 変換ファイル）、AIP（Administrative Installation Point）</td>
+<td style="text-align:left">四半期更新は最新 MSI への累積、定例外パッチは直近四半期更新への累積となるため適用順序に制約がある。誤った順序で AIP へ適用するとエラーになるため、配布元ベース版の管理が必須</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>7-Zip</strong></td>
+<td style="text-align:left">不定期（脆弱性修正を含むリリース）</td>
+<td style="text-align:left"><strong>内蔵の自動更新機能なし</strong></td>
+<td style="text-align:left">公式 MSI インストーラー（<code>msiexec /i ... /qn</code>）または EXE（<code>/S</code>）によるサイレントインストール</td>
+<td style="text-align:left">LBO で通信先を開けても自動更新されない。資産管理ツールによるバージョン棚卸しと一括配布（または不要端末からのアンインストール）が必須</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-10">3.2 LBO 許可リスト vs 資産管理ツール一括配布の判断基準</h3>
+<p>「すべてのソフトを LBO にする」ことも「すべてを資産管理ツールで手動配布する」ことも、効率性とリスクのバランスを崩します。次の 4 軸で対象ソフトごとに方式を選び分けます。</p>
+<ol>
+<li><strong>自動更新機能の有無</strong>：内蔵アップデーターを持たないソフト（7-Zip 等）は LBO では更新できないため、資産管理ツール一括配布（または OS 標準機能での代替による削減）一択となる。</li>
+<li><strong>更新頻度とゼロデイ露出度</strong>：毎週レベルでセキュリティ修正が出る Web ブラウザ（Chrome / Edge）は、手作業パッケージ配布では適用遅延が生じやすい。LBO が許容されるセグメント（α&#x27; 等）では、許可 FQDN を絞った自動更新を優先する。</li>
+<li><strong>更新ファイルサイズと適用順序制約</strong>：Adobe Acrobat Reader のように累積パッチが数百 MB（例：900 MB 超のベース／MSP）に及ぶ製品は、庁内帯域や適用順序（四半期更新 vs 定例外パッチ）の制御が必要となる。完全閉域では AIP または資産管理ツールでの段階展開が安定する。</li>
+<li><strong>業務アプリとの互換性要件</strong>：特定の Web システムや PDF 帳票連携でバージョン固定が必要な場合、LBO 自動更新をそのまま有効にすると業務停止リスクがある。GPO でバージョン固定（例：Chrome のロールアウト制御やターゲットバージョン設定）を併用するか、テスト端末群で検証後に資産管理ツールで展開する。</li>
+</ol>
+<h3 id="section-11">3.3 LBO 許可リスト設計の実務チェックリスト（Chrome 例）</h3>
+<p>Google Chrome Enterprise の公式ヘルプ（Manage Chrome updates / Set up a hostname allowlist）では、更新確認・ダウンロードに用いる URL として <code>https://www.google.com/dl/*</code>、<code>https://dl.google.com/*</code>、<code>https://google.com/dl/*</code>（拡張機能更新を含む場合は <code>clients2.googleusercontent.com/crx/blobs/*</code> 等）が案内されています。同時に、<strong>ホスト名とパスは将来変更される可能性がある</strong>旨も明記されています。</p>
+<p>LBO 許可リストを安全に運用するため、プロキシ／FW 設計では以下を徹底します。</p>
+<ul>
+<li><strong>用途の分離</strong>：更新専用プロキシルールを一般 Web 閲覧ルールと分離し、通信ログにホスト名・バイト数・端末 IP を記録する。</li>
+<li><strong>TLS インスペクションの事前検証</strong>：Google 公式ドキュメントで TLS インスペクション除外が推奨されるホスト名や証明書ピンニング対象を確認し、更新失敗を防ぐ。</li>
+<li><strong>GPO による再起動誘導</strong>：ブラウザはバックグラウンドで更新されても、職員がブラウザを閉じない限り旧版プロセスが動き続ける。GPO で「一定時間経過後の再起動推奨通知／自動再起動時間帯」を設定する。</li>
+<li><strong>不要ソフトの棚卸し（削減が最大の対策）</strong>：更新コストを下げる最も確実な方法は、対象ソフトの種類を減らすことである。Windows 11 標準の ZIP/7z 展開機能やブラウザ標準 PDF 表示で足りる端末から、不要なサードパーティ製ソフトを整理する。</li>
+</ul>
+<h2 id="section-12">4. NW 機器・サーバ BMC ファームウェア更新の実運用チェック手順</h2>
+<p>スイッチ・ルータ・ファイアウォール・VPN 装置などのネットワーク機器や、物理サーバの BMC（Baseboard Management Controller：iLO / iDRAC / IPMI 等）は、OS 上の資産管理エージェントが入らないため、閉域環境で最も更新が滞りやすい領域です。</p>
+<p>米国 NIST SP 800-193（Platform Firmware Resiliency Guidelines）は、プラットフォームファームウェアのレジリエンスを <strong>保護（Protection：更新の真正性・完全性検証）</strong>、<strong>検知（Detection：改ざん・異常の検知）</strong>、<strong>復旧（Recovery：安全な状態への復元）</strong> の 3 原則で整理しています。自治体の閉域運用では、この 3 原則を次の実運用チェック手順へ落とし込みます。</p>
+<h3 id="section-13">4.1 閉域 NW・BMC 更新の 5 ステップ標準手順</h3>
+<ol>
+<li><strong>資産・版数台帳の維持（事前準備）</strong>
+<ul>
+<li>機器名、設置セグメント（管理 VLAN を含む）、型番、現行ファームウェア版、EOSL（サポート終了日）、保守契約範囲を台帳化する。</li>
+<li>BMC の管理インターフェースは業務 LAN から分離した専用管理セグメントへ収容し、アクセス元を管理端末に限定する。</li>
+</ul>
+</li>
+<li><strong>脆弱性情報の収集と影響判定（定期・臨時）</strong>
+<ul>
+<li>JPCERT/CC の JVN・VRDA フィード、IPA の注意喚起、各機器ベンダーのセキュリティアドバイザリをインターネット側端末で定期確認する。</li>
+<li>「閉域だから外部から直接狙われない」と一律に除外せず、<strong>境界機器・プロキシ・管理 VLAN 経由の横展開リスク</strong>を踏まえて緊急度（緊急適用／次期メンテナンス適用／代替策で受容）を判定する。</li>
+</ul>
+</li>
+<li><strong>更新ファイルの取得・真正性検証・無害化搬入</strong>
+<ul>
+<li>必ずベンダー公式ポータルから取得し、公開されている <strong>SHA-256 ハッシュ値およびデジタル署名</strong> をインターネット側と閉域側の双方で照合する。</li>
+<li>リリースノートで「中間バージョン経由の段階アップデート要件」や「設定フォーマット変更」の有無を確認する。</li>
+</ul>
+</li>
+<li><strong>事前バックアップ・ロールバック計画・検証適用</strong>
+<ul>
+<li>適用前に機器のランニングコンフィグ／スタートアップコンフィグおよび BMC 設定を外部保存し、旧版ファームウェアのイメージも手元に保持する。</li>
+<li>冗長構成（Active / Standby）の場合は待機系から適用して切替確認を行う。単独機器や BMC の場合は、現地コンソール接続（シリアル／KVM）で復旧できる要員・時間帯を確保したメンテナンス窓で実施する。</li>
+</ul>
+</li>
+<li><strong>適用後確認と台帳・監査証跡の更新</strong>
+<ul>
+<li>更新後の版数表示、起動ログ、主要通信・監視アラートの正常性を確認し、台帳のファームウェア版・適用日・作業者・検証結果を記録する。</li>
+</ul>
+</li>
+</ol>
+<h3 id="section-14">4.2 保守委託先との責任分界チェック表</h3>
+<p>自治体では NW 機器やサーバの保守を外部事業者へ委託しているケースが多いため、更新漏れを防ぐには契約仕様書・定例会での確認項目を明確にしておく必要があります。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">確認項目</th>
+<th style="text-align:left">委託先へ確認すべき内容</th>
+<th style="text-align:left">自治体側の判断・記録事項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>脆弱性情報の通知責務</strong></td>
+<td style="text-align:left">契約対象機器（BMC を含む）の重大脆弱性公表時、何営業日以内に自治体へ影響有無を通知するか</td>
+<td style="text-align:left">通知対象に「閉域セグメント内機器」と「BMC」が含まれているか契約書で確認する</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ファームウェア適用の費用範囲</strong></td>
+<td style="text-align:left">セキュリティ修正目的のファームウェア適用は定額保守に含まれるか、都度見積（有償作業）か</td>
+<td style="text-align:left">有償の場合の予算措置・決裁ルートを事前に整理する</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>搬入媒体と真正性確認</strong></td>
+<td style="text-align:left">作業員が持ち込む更新ファイルのハッシュ照合・ウイルス検査・持ち込み記録をどの手順で行うか</td>
+<td style="text-align:left">庁内の媒体持ち込み規程と整合させ、作業報告書にハッシュ確認結果を残させる</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>失敗時の切り戻し手順</strong></td>
+<td style="text-align:left">適用失敗・起動不能時のロールバック手順、代替機手配時間（SLA）、現地対応要否は何か</td>
+<td style="text-align:left">業務停止許容時間（RTO）内に収まるメンテナンス窓を設定する</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-15">5. 明日から始める更新運用チェックリスト（独自提案）</h2>
+<p>すべての領域を一度に刷新する必要はありません。まずは庁内の 1 セグメント（例：LGWAN 接続系の業務端末群、または基幹系仮想基盤）を選び、次の 5 点を確認することから始められます。</p>
+<ol>
+<li><strong>WSUS 棚卸し</strong>：庁内 WSUS の稼働 OS 版・サポート期限・管理対象台数を一覧化し、次期更改時の移行先方針（切断 WSUS 継続／資産管理ツール統合／LBO 併用）をメモに起こす。</li>
+<li><strong>サードパーティ製ソフトの 3 製品確認</strong>：代表的な業務端末 1 台で Chrome・Acrobat Reader・7-Zip の現行バージョンと更新経路を確認し、自動更新不能または放置されているソフトを特定する。</li>
+<li><strong>不要ソフトの削減検討</strong>：全端末へ一律導入しているソフトのうち、OS 標準機能で代替できるものを次期マスターイメージ更新時の削除候補へ挙げる。</li>
+<li><strong>LBO 許可リストの棚卸し</strong>（α&#x27; 等を導入済みの場合）：許可 FQDN の根拠ドキュメント・最終確認日・ログ監視有無を点検する。</li>
+<li><strong>NW・BMC 台帳の照合</strong>：直近 1 年間にファームウェアを更新していない主要 NW 機器・サーバ BMC を抽出し、次回の保守定例会で委託先へ脆弱性確認と更新計画を照会する。</li>
+</ol>
+<h2 id="section-16">参考資料・権利表示</h2>
+<p>確認日はすべて 2026年12月24日 です。</p>
+<ul>
+<li>Microsoft Windows IT Pro Blog「Windows Server Update Services (WSUS) deprecation」<code>https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-server-update-services-wsus-deprecation/4250436</code>（該当箇所：WSUS 非推奨化の方針・Windows Server 2025 でのサポート継続、確認結果：新規開発終了と既存機能サポート継続を確認）</li>
+<li>Microsoft Learn「Set Up a Disconnected Network (Import and Export the Updates)」<code>https://learn.microsoft.com/ja-jp/security-updates/windowsupdateservices/21743274</code>（該当箇所：切断ネットワーク WSUS の 3 段階移行手順、確認結果：自律管理要件とメタデータ全体エクスポート要件を確認）</li>
+<li>Microsoft Learn「Manage connection endpoints for Windows 11 Enterprise」<code>https://learn.microsoft.com/en-us/windows/privacy/manage-windows-11-endpoints</code>（該当箇所：Windows Update / 定義ファイル更新エンドポイント一覧、確認結果：LBO 設計時の主要許可対象ホスト名を確認）</li>
+<li>Microsoft Learn「Allowlist for Microsoft Edge endpoints」<code>https://learn.microsoft.com/en-us/deployedge/microsoft-edge-security-endpoints</code>（該当箇所：Edge 更新用エンドポイント、確認結果：ブラウザ更新・拡張機能等の通信先分類を確認）</li>
+<li>Google Chrome Enterprise ヘルプ「Manage Chrome updates (Windows)」<code>https://support.google.com/chrome/a/answer/6350036?hl=en</code>（日本語版：<code>https://support.google.com/chrome/a/answer/6350036?hl=ja</code>、該当箇所：GPO 設定および Chrome 更新用 URL 一覧、確認結果：更新 URL の動的変更可能性と管理手順を確認）</li>
+<li>Google Chrome Enterprise ヘルプ「Chrome の更新を管理する（Chrome Enterprise Core）」<code>https://support.google.com/chrome/a/answer/9838774?hl=ja</code>（該当箇所：更新頻度・バージョン固定・再起動通知、確認結果：フル更新約 2 週間・セキュリティ更新毎週のサイクルと再起動制御を確認）</li>
+<li>Google Chrome Enterprise ヘルプ「Set up a hostname allowlist」<code>https://support.google.com/chrome/a/answer/6334001?hl=en</code>（該当箇所：プロキシ許可リスト・TLS インスペクション除外、確認結果：TLS インスペクション除外対象と許可ホスト設計の注意点を確認）</li>
+<li>Adobe Help Center「アップデートの管理と環境設定（Acrobat）」<code>https://helpx.adobe.com/jp/acrobat/kb/cq05121335.html</code>（該当箇所：アップデートモード・60 日以内展開推奨・Customization Wizard、確認結果：自動更新制御と企業展開の前提を確認）</li>
+<li>Adobe Help Center「Adobe Customization Wizard の概要」<code>https://helpx.adobe.com/jp/acrobat/kb/customization-wizard-jp.html</code>（該当箇所：<code>.msi</code> / <code>.mst</code> パッケージ作成手順、確認結果：組織内サイレント展開パッケージの生成手順を確認）</li>
+<li>Adobe Enterprise Toolkit「Administrative Installation Points (AIP)」<code>https://www.adobe.com/devnet-docs/acrobatetk/tools/DesktopDeployment/aip.html</code>（該当箇所：四半期累積更新と定例外パッチの適用順序制約、確認結果：AIP 適用順序エラーの原因と再構築手順を確認）</li>
+<li>7-Zip 公式「Frequently Asked Questions (FAQ)」<code>https://www.7-zip.org/faq.html</code>（該当箇所：サイレントインストールオプション、確認結果：MSI <code>/q</code>・EXE <code>/S</code> による一括配布手順を確認）</li>
+<li>NIST「Special Publication 800-193: Platform Firmware Resiliency Guidelines」<code>https://csrc.nist.gov/pubs/sp/800/193/final</code>（該当箇所：Protection / Detection / Recovery 原則、確認結果：プラットフォームファームウェアの真正性検証と復旧要件を確認）</li>
+<li>IPA「脆弱性対処に向けた製品開発者向けガイド」<code>https://www.ipa.go.jp/security/guide/vuln/ug65p90000019bum-att/000085024.pdf</code>（該当箇所：アップデート機能および頒布・適用の運用維持、確認結果：機器・製品の更新体制確認観点を確認）</li>
+<li>JPCERT/CC「脆弱性対策情報（JVN・VRDA フィード）」<code>https://www.jpcert.or.jp/vh/top.html</code>（該当箇所：脆弱性情報の公開経路、確認結果：国内公的情報源としての活用方法を確認）</li>
+<li>本ガイドの本文は <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> で公開します。各引用資料および製品名の権利はそれぞれの権利者に帰属します。</li>
+</ul>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>

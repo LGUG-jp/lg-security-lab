@@ -158,7 +158,7 @@ class GuideBuildTest(unittest.TestCase):
     def test_discovers_all_guides(self):
         sources = discover_sources()
         numbers = [s.name[:2] for s in sources]
-        self.assertEqual(numbers, ["01", "01", "02", "03", "04", "05", "06", "07", "08", "09"])
+        self.assertEqual(numbers, ["01", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10"])
 
 
 if __name__ == "__main__":

@@ -92,9 +92,12 @@ footer { margin-top: 3em; color: #435773 }
 <li class="level-2"><a href="#section-3">3. 集計結果（正解表 v1.0.0 との照合）</a></li>
 <li class="level-3"><a href="#section-4">ケース別詳細</a></li>
 <li class="level-3"><a href="#section-5">隔離環境での再実測（更新確認・利用統計送信停止の追加後）</a></li>
-<li class="level-2"><a href="#section-6">4. 実験から得られた解釈・限界と自治体での適用条件</a></li>
-<li class="level-2"><a href="#section-7">5. 自治体で検証結果をどう使うか（独自提案）</a></li>
-<li class="level-2"><a href="#section-8">参考資料・権利表示</a></li>
+<li class="level-3"><a href="#section-6">第 1.1 版 追記実測：C03 要因切り分け（2×2 条件）と実サーバ規模ベンチマーク</a></li>
+<li class="level-4"><a href="#section-7">(1) C03 の 2×2 要因切り分け結果</a></li>
+<li class="level-4"><a href="#section-8">(2) 実サーバ規模（合成 500〜3,000 パッケージ）ベンチマーク結果</a></li>
+<li class="level-2"><a href="#section-9">4. 実験から得られた解釈・限界と自治体での適用条件</a></li>
+<li class="level-2"><a href="#section-10">5. 自治体で検証結果をどう使うか（独自提案）</a></li>
+<li class="level-2"><a href="#section-11">参考資料・権利表示</a></li>
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
@@ -331,11 +334,109 @@ footer { margin-top: 3em; color: #435773 }
 </ul>
 </li>
 </ul>
-<h2 id="section-6">4. 実験から得られた解釈・限界と自治体での適用条件</h2>
+<h3 id="section-6">第 1.1 版 追記実測：<code>C03</code> 要因切り分け（2×2 条件）と実サーバ規模ベンチマーク</h3>
+<p>第 1 版で未確定とした <code>C03</code> の検出差の要因切り分けと、実サーバ規模（500〜3,000 パッケージ）での計算資源・出力規模の検証を、追加再現スクリプト（<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/closed-network-sbom-offline/run_phase2_benchmark.py">run_phase2_benchmark.py</a>）により同一 DB・オフライン実行オプション（<code>--offline-scan --skip-version-check --disable-telemetry --skip-db-update --skip-java-db-update</code>、プロキシ環境変数消去）で各 2 回実測しました。</p>
+<ul>
+<li><strong>実行環境・DB 版</strong>：Linux x86_64、Python 3、Trivy <code>v0.77.0</code>、<code>mirror.gcr.io/aquasec/trivy-db:2</code>（<code>UpdatedAt: 2026-12-24T01:36:47Z</code>、<code>trivy.db</code> SHA-256: <code>6f7c21ec17068d1f04506986703eeb587a69ac57ec8087ff25b0d96346694a43</code>、アーカイブ <code>148.51 MiB</code>）</li>
+</ul>
+<h4 id="section-7">(1) <code>C03</code> の 2×2 要因切り分け結果</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">条件</th>
+<th style="text-align:left">コマンド</th>
+<th style="text-align:center"><code>/etc/debian_version</code></th>
+<th style="text-align:left">認識された OS</th>
+<th style="text-align:right">検出 CVE 数</th>
+<th style="text-align:center">2 回実行再現性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>A</code>（基準）</td>
+<td style="text-align:left"><code>trivy fs</code></td>
+<td style="text-align:center">なし（<code>/etc/os-release</code> のみ）</td>
+<td style="text-align:left"><code>none</code></td>
+<td style="text-align:right">0 件</td>
+<td style="text-align:center">一致（2/2）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>A'</code>（ファイル追加のみ）</td>
+<td style="text-align:left"><code>trivy fs</code></td>
+<td style="text-align:center"><strong>あり（<code>11.0</code>）</strong></td>
+<td style="text-align:left"><code>debian 11.0</code></td>
+<td style="text-align:right"><strong>77 件</strong></td>
+<td style="text-align:center">一致（2/2）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>B'</code>（コマンド変更のみ）</td>
+<td style="text-align:left"><code>trivy rootfs</code></td>
+<td style="text-align:center">なし（<code>/etc/os-release</code> のみ）</td>
+<td style="text-align:left"><code>none</code></td>
+<td style="text-align:right">0 件</td>
+<td style="text-align:center">一致（2/2）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>B</code>（両方変更）</td>
+<td style="text-align:left"><code>trivy rootfs</code></td>
+<td style="text-align:center"><strong>あり（<code>11.0</code>）</strong></td>
+<td style="text-align:left"><code>debian 11.0</code></td>
+<td style="text-align:right"><strong>77 件</strong></td>
+<td style="text-align:center">一致（2/2）</td>
+</tr>
+</tbody>
+</table></div>
+<p>この結果から、Debian 系 <code>C03</code> の検出差（0 件 vs 77 件）を決定した要因は <code>fs</code> と <code>rootfs</code> のコマンド差ではなく、<strong><code>/etc/debian_version</code> の有無</strong> であることが確定しました。また、大規模検証の過程で <code>trivy rootfs</code> はプロジェクト配下の言語ロックファイル（<code>requirements.txt</code>・<code>package-lock.json</code>）を抽出対象外とする（<code>Number of language-specific files num=0</code>）一方、<code>trivy fs</code> は <code>/etc/debian_version</code> が揃っていれば OS パッケージと言語ロックファイルの双方を 1 回で抽出できることも確認しました。</p>
+<h4 id="section-8">(2) 実サーバ規模（合成 500〜3,000 パッケージ）ベンチマーク結果</h4>
+<p>Debian 12（<code>dpkg/status</code> 80%）＋ Python（<code>requirements.txt</code> 10%）＋ Node.js（<code>package-lock.json</code> 10%）の合成構成（既知脆弱性アンカー 6 部品＋合成ダミー部品）に対し、<code>trivy fs</code> による SBOM 生成と <code>trivy sbom</code> によるオフライン突合を各規模 2 回計測しました（最大 RSS は <code>os.wait4</code> によるプロセス単位実測値）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">合成パッケージ規模</th>
+<th style="text-align:right">SBOM 部品数</th>
+<th style="text-align:right">SBOM 容量</th>
+<th style="text-align:right">突合 JSON 容量</th>
+<th style="text-align:left">SBOM 生成時間（最大 RSS）</th>
+<th style="text-align:left">脆弱性突合時間（最大 RSS）</th>
+<th style="text-align:left">検出 CVE 数（2 回再現性）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>500</strong>（OS 400 / Py 50 / Node 50）</td>
+<td style="text-align:right">503</td>
+<td style="text-align:right">544.2 KiB</td>
+<td style="text-align:right">1,034.9 KiB</td>
+<td style="text-align:left">0.100〜0.101 秒（110.9〜111.9 MiB）</td>
+<td style="text-align:left">0.128〜0.134 秒（133.2〜133.4 MiB）</td>
+<td style="text-align:left">147 件（完全一致）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1,500</strong>（OS 1,200 / Py 150 / Node 150）</td>
+<td style="text-align:right">1,503</td>
+<td style="text-align:right">1,628.7 KiB</td>
+<td style="text-align:right">1,602.2 KiB</td>
+<td style="text-align:left">0.154〜0.163 秒（123.4〜125.7 MiB）</td>
+<td style="text-align:left">0.188〜0.193 秒（144.2〜144.4 MiB）</td>
+<td style="text-align:left">147 件（完全一致）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3,000</strong>（OS 2,400 / Py 300 / Node 300）</td>
+<td style="text-align:right">3,003</td>
+<td style="text-align:right">3,255.5 KiB</td>
+<td style="text-align:right">2,453.2 KiB</td>
+<td style="text-align:left">0.195〜0.219 秒（140.2〜142.8 MiB）</td>
+<td style="text-align:left">0.278〜0.279 秒（161.8 MiB）</td>
+<td style="text-align:left">147 件（完全一致）</td>
+</tr>
+</tbody>
+</table></div>
+<p>3,000 パッケージ規模でもオフライン SBOM 生成と突合の合計処理時間は <strong>0.5 秒未満</strong>、最大メモリ使用量は <strong>約 162 MiB</strong> に収まりました。閉域運用でのボトルネックは検証機の CPU・メモリ性能ではなく、約 155 MB の DB 持ち込み運用と、検出された CVE を業務影響・修正版有無で仕分けるトリアージ工数（人の確認）にあることが数値で裏付けられました。</p>
+<h2 id="section-9">4. 実験から得られた解釈・限界と自治体での適用条件</h2>
 <ol>
 <li><strong>「エラーなし・検出 0 件」を安全と誤認するリスク（<code>C03</code>・<code>C08</code>）</strong>
 <ul>
-<li>C03 は条件 A にも <code>/etc/os-release</code> がありました。条件 B では <code>/etc/debian_version</code> の追加と <code>fs</code> から <code>rootfs</code> への変更を同時に行い、検出数が 0 件から 77 件になりました。どちらが寄与したかは未確定です。同じ DB でファイル追加のみ、実行方式変更のみの 2 条件を加えると切り分けられます。</li>
+<li>第 1.1 版の 2×2 切り分け実測により、Debian 系 <code>C03</code> の検出差（0 件 vs 77 件）の決定的要因は <code>/etc/debian_version</code> の有無であることが確定しました（<code>/etc/os-release</code> だけでは OS 未識別となり 0 件終了）。あわせて、<code>trivy rootfs</code> は言語ロックファイルを抽出しないのに対し、<code>trivy fs</code> は <code>/etc/debian_version</code> が揃っていれば OS と言語ロックファイルの双方を 1 回で抽出できます。</li>
 <li>同様に、パッケージ管理外の独自バイナリ（<code>C08</code>）はコンポーネント数 0 のまま正常終了します。</li>
 <li><strong>運用への反映</strong>：閉域で SBOM 突合を運用する際は、検出件数を見る前に「SBOM 内の OS 識別情報とコンポーネント数が期待どおり抽出されているか」を必ず人が確認するチェックゲートを入れる必要があります。</li>
 </ul>
@@ -347,13 +448,13 @@ footer { margin-top: 3em; color: #435773 }
 </li>
 <li><strong>本検証の限界と残る確認事項</strong>
 <ul>
-<li>本検証は軽量な合成ファイル構成（8 ケース）での計測であり、数千パッケージを含む実サーバ規模でのメモリ消費やトリアージ工数（重複・優先度判定・VEX 活用）は未検証です。</li>
+<li>第 1.1 版で 3,000 パッケージ規模の合成構成における処理時間（0.5 秒未満）と最大 RSS（約 162 MiB）は実測済みですが、実運用でのトリアージ人手工数（重複排除・到達可能性確認・VEX 活用）は対象システムの構成に依存するため、各団体の試行で確認が必要です。</li>
 <li>Java（JAR ファイル群）を含む場合は追加で <code>trivy-java.db</code> の持ち込みが必要になります。</li>
-<li>Windows の MSI / クライアントアプリ（Adobe Reader・7-Zip 等）やネットワーク機器ファームウェアのオフライン突合は対象外であり、第 2 弾以降の課題です。</li>
+<li>Windows の MSI / クライアントアプリ（Chrome・Adobe Acrobat Reader・7-Zip 等）やネットワーク機器・サーバ BMC ファームウェアの更新運用手順は、<a href="../closed-network/2026/10_closed-network-patch-and-update-operations-guide.html">閉域環境のパッチ・更新運用 実践ガイド（ガイド 10）</a> で整理しています。</li>
 </ul>
 </li>
 </ol>
-<h2 id="section-7">5. 自治体で検証結果をどう使うか（独自提案）</h2>
+<h2 id="section-10">5. 自治体で検証結果をどう使うか（独自提案）</h2>
 <p><strong>何が分かったか。</strong> 同じ条件で結果が繰り返し一致しても、点検対象をすべて識別できたとは限りません。C03 では条件によって検出数が0件と77件に分かれ、C08 では独自の部品を識別できませんでした。</p>
 <p><strong>自治体にどう関係するか。</strong> 委託先の報告が「検出0件」だけでは、業務システムのどの部品まで確認できたかが分かりません。対象外の部品を見落とすと、必要な更新の判断が遅れます。</p>
 <p><strong>明日から何をすればよいか。</strong> 自庁で検査ツールを導入しなくても始められます。業務主管課と情報システム担当で、まず1システムの直近の保守報告書と契約仕様書を照合します。</p>
@@ -384,7 +485,7 @@ footer { margin-top: 3em; color: #435773 }
 </tbody>
 </table></div>
 <p>緊急性が高い場合は定例会を待たず、庁内の連絡手順に従います。更新状況の棚卸しには<a href="../closed-network/2026/09_closed-network-security-practical-guide.html">閉域環境セキュリティ実践研究ガイドの第6章</a>の点検表と照会例を使えます。</p>
-<h2 id="section-8">参考資料・権利表示</h2>
+<h2 id="section-11">参考資料・権利表示</h2>
 <p>確認日はすべて 2026年12月22日〜23日 です。</p>
 <ul>
 <li>Aqua Security「Trivy Connectivity and Network considerations（Air-Gapped Environment）」<code>https://trivy.dev/docs/latest/advanced/air-gap/</code>（該当箇所：OCI Databases / Offline mode、確認結果：オフライン実行オプションと DB 配置要件を確認）</li>
