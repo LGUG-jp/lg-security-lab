@@ -44,7 +44,17 @@ export function computeTopicCounts(items, themeId) {
   return { items: matched, counts: byType };
 }
 
-function renderActionLinks(item, rootPrefix, buttonSizeClass = "") {
+function isSelfTopicHref(href, currentThemeId) {
+  if (!href || !currentThemeId) return false;
+  const normalized = href.replace(/^\.?\//, "").split(/[?#]/)[0];
+  return (
+    normalized === `topics/${currentThemeId}/index.html` ||
+    normalized === `topics/${currentThemeId}/` ||
+    normalized === `topics/${currentThemeId}`
+  );
+}
+
+function renderActionLinks(item, rootPrefix, buttonSizeClass = "", currentThemeId = "") {
   const size = buttonSizeClass ? ` ${buttonSizeClass}` : "";
   const primaryHref = resolveTopicHref(item.primaryAction.url, rootPrefix);
   const primaryClass = item.type === "training" && !buttonSizeClass ? "btn btn-blue" : `btn btn-primary${size}`;
@@ -53,6 +63,7 @@ function renderActionLinks(item, rootPrefix, buttonSizeClass = "") {
   ];
 
   for (const act of item.secondaryActions || []) {
+    if (isSelfTopicHref(act.url, currentThemeId)) continue;
     const href = resolveTopicHref(act.url, rootPrefix);
     if (act.download) {
       links.push(
@@ -89,7 +100,7 @@ export function resolveHubAnchorId(item, rootPrefix = "../../", existingAnchorMa
   return HUB_ANCHOR_ID_MAP[item.id] || item.id;
 }
 
-export function renderHubIndexRow(item, rootPrefix = "../../", anchorId = null) {
+export function renderHubIndexRow(item, rootPrefix = "../../", anchorId = null, currentThemeId = "") {
   const rowId = anchorId || resolveHubAnchorId(item, rootPrefix);
   const typePill = item.type === "tool"
     ? '<span class="index-pill index-pill-tool">Webツール</span>'
@@ -112,12 +123,12 @@ export function renderHubIndexRow(item, rootPrefix = "../../", anchorId = null) 
                 <p>${escapeHtml(item.description)}</p>
               </div>
               <div class="index-row-actions">
-                ${renderActionLinks(item, rootPrefix, "btn-sm")}
+                ${renderActionLinks(item, rootPrefix, "btn-sm", currentThemeId)}
               </div>
             </article>`;
 }
 
-export function renderTopicCard(item, rootPrefix = "../../") {
+export function renderTopicCard(item, rootPrefix = "../../", currentThemeId = "") {
   const metaLines = [];
   if (item.audiences && item.audiences.length) {
     metaLines.push(`対象：${escapeHtml(item.audiences.join("・"))}`);
@@ -140,7 +151,7 @@ export function renderTopicCard(item, rootPrefix = "../../") {
           <p>${escapeHtml(item.description)}</p>
           ${metaHtml}
           <div class="card-footer action-group resource-actions">
-            ${renderActionLinks(item, rootPrefix)}
+            ${renderActionLinks(item, rootPrefix, "", currentThemeId)}
           </div>
         </article>`;
 }
@@ -188,10 +199,10 @@ export async function syncTopicPage(doc = document, fetchImpl = fetch) {
       if (style === "hub-index") {
         const existingAnchors = collectExistingAnchorMap(listEl);
         listEl.innerHTML = filtered
-          .map((item) => renderHubIndexRow(item, rootPrefix, resolveHubAnchorId(item, rootPrefix, existingAnchors)))
+          .map((item) => renderHubIndexRow(item, rootPrefix, resolveHubAnchorId(item, rootPrefix, existingAnchors), themeId))
           .join("\n");
       } else {
-        listEl.innerHTML = filtered.map((item) => renderTopicCard(item, rootPrefix)).join("\n");
+        listEl.innerHTML = filtered.map((item) => renderTopicCard(item, rootPrefix, themeId)).join("\n");
       }
     }
     return true;

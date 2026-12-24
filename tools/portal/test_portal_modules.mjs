@@ -331,6 +331,14 @@ test("topic-sync computes per-theme counts and preserves AI hub anchor IDs (#gui
   assert.ok(topicSyncMod.renderHubIndexRow(toolItem, "../../").includes('id="tool-hearing"'));
   assert.ok(topicSyncMod.renderHubIndexRow(trainingItem, "../../").includes('id="training-ai-vuln"'));
 
+  // テーマページ自身への「テーマページを見る」リンクは除外し、他のアクションは維持する
+  const { items: prodItems } = catalogMod.normalizeCatalog(prodRaw);
+  const prodTraining = prodItems.find((i) => i.id === "training-ai-vuln-2026");
+  const hubTrainingRow = topicSyncMod.renderHubIndexRow(prodTraining, "../../", "training-ai-vuln", "ai-vulnerability");
+  assert.ok(!hubTrainingRow.includes("topics/ai-vulnerability/index.html"), "self topic link should be omitted on the same topic page");
+  assert.ok(hubTrainingRow.includes("編集可能版HTMLをダウンロード"));
+  assert.ok(hubTrainingRow.includes("利用手順（README_JA.txt）"));
+
   const gov = topicSyncMod.computeTopicCounts(items, "governance");
   assert.equal(gov.counts.total, 2);
   const cardHtml = topicSyncMod.renderTopicCard(gov.items[0], "../../");
