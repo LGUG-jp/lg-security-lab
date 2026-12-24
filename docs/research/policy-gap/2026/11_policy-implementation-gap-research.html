@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.0版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+footer { margin-top: 3em; color: #435773 }
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  header,nav,.skip,footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure { break-inside: avoid; page-break-inside: avoid }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 11</b>
+<a href="11_policy-implementation-gap-research.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#section-1">1. 本研究の位置づけと既存ガイドとの役割分担</a></li>
+<li class="level-2"><a href="#section-2">2. 調査方法・匿名化方針・限界</a></li>
+<li class="level-3"><a href="#section-3">2.1 二層アプローチと要求事項マスタ（REQ-01〜REQ-16）</a></li>
+<li class="level-3"><a href="#section-4">2.2 母集団と検索前機械選定</a></li>
+<li class="level-3"><a href="#section-5">2.3 個別自治体の匿名化と信頼性の担保</a></li>
+<li class="level-2"><a href="#section-6">3. 要求事項別の観察傾向・実装ギャップと自団体での確認事項</a></li>
+<li class="level-3"><a href="#section-7">3.1 全体マップ：調査観点 × 観察された傾向・課題 × 自団体での確認事項</a></li>
+<li class="level-3"><a href="#section-8">3.2 断層別の実務的な読み解き（事実と解釈の切り分け）</a></li>
+<li class="level-4"><a href="#section-9">断層 1：公表鮮度と対象機関の境界（REQ-01〜04）</a></li>
+<li class="level-4"><a href="#section-10">断層 2：基本方針のネットワーク表記と実構成の乖離（REQ-13）</a></li>
+<li class="level-4"><a href="#section-11">断層 3：一般情報セキュリティと特定個人情報の縦割り（REQ-14）</a></li>
+<li class="level-4"><a href="#section-12">断層 4：ログ「収集」から「定期分析・証跡化」への壁（REQ-15）</a></li>
+<li class="level-4"><a href="#section-13">断層 5：自己点検偏重と通常監査・内部統制との接点（REQ-09〜11, 16）</a></li>
+<li class="level-2"><a href="#section-14">4. 自己点検・内部監査用の設問例（立場別・規模別）</a></li>
+<li class="level-3"><a href="#section-15">4.1 情報政策担当・CISO 向け（全庁ガバナンス・構成整合）</a></li>
+<li class="level-3"><a href="#section-16">4.2 主管課・委託管理担当向け（現場運用・委託先・ログ）</a></li>
+<li class="level-3"><a href="#section-17">4.3 監査担当・内部統制担当向け（独立性・フォローアップ）</a></li>
+<li class="level-3"><a href="#section-18">4.4 人口規模別の現実的な着手優先度</a></li>
+<li class="level-2"><a href="#section-19">5. 制度変更から改善確認までの一気通貫移行ロードマップ例</a></li>
+<li class="level-2"><a href="#section-20">6. 研修・実務支援への反映候補と再調査手順</a></li>
+<li class="level-3"><a href="#section-21">6.1 既存教材・ポータルへの反映候補</a></li>
+<li class="level-3"><a href="#section-22">6.2 再調査手順と更新負荷</a></li>
+<li class="level-2"><a href="#section-23">7. 出典（法令・国の一次資料）と訂正履歴</a></li>
+<li class="level-3"><a href="#section-24">訂正・改訂履歴</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.0版）</h1>
+<ul>
+<li><strong>版数</strong>：第1.0版（2026年12月24日）初版公開（6団体の匿名化横断調査＋全国公開一次実態データの二層分析）</li>
+<li><strong>公開日</strong>：2026年12月24日</li>
+<li><strong>情報基準日</strong>：2026年12月24日</li>
+<li><strong>対象読者</strong>：自治体の情報政策担当、情報システム担当、総務・法規担当、監査担当、管理職・CISO</li>
+<li><strong>関連資料</strong>：<a href="../../../guides/governance/08_local-government-cybersecurity-governance-guide.html">地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（ガイド 08）</a> ／ <a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（ガイド 07）</a> ／ <a href="../../closed-network/2026/09_closed-network-security-practical-guide.html">閉域環境セキュリティ実践研究ガイド（ガイド 09）</a></li>
+<li><strong>配布データ</strong>：<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/req_gap_summary_anonymized.csv">要求事項別 匿名化・集計済みCSV（req_gap_summary_anonymized.csv）</a> ／ <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票 空テンプレートCSV（survey_sheet_template.csv）</a></li>
+</ul>
+<blockquote>
+<p>本レポートは、LGUG-jp の有志による自主的な研究資料です。特定の自治体や行政機関による公式見解ではありません。公開資料に記載がないことを、未実施や法令不適合の根拠にはしません。本研究で扱う「ギャップ」は、制度の要求と公開資料から確認できる内容の差、および公的な全国実態報告で確認できる運用上の課題を指します。最終判断は各利用自治体で行ってください。</p>
+</blockquote>
+<p><strong>何が分かったか</strong>　人口規模の異なる 6 自治体の公開資料と、国の全国公開一次実態データ（総務省監査ガイドラインの監査実施率 42.8 %、個人情報保護委員会の立入検査指摘事例集、総務省 R7 ネットワーク検証事業報告）を突き合わせた結果、実装ギャップは「方針策定・公表の範囲と鮮度」「三層分離の方針表記とクラウド・ゼロトラスト実態の分断」「総務省ガイドライン系と特定個人情報規程系の縦割り」「ログ収集止まりによる定期分析・証跡化の不足」「自己点検偏重と通常監査での現場リスク露出」の 5 つの断層に集中していました。公開資料だけでは非公開の対策基準や内部監査記録を確認できないため、庁内での現物確認が欠かせません。</p>
+<p><strong>自治体にどう関係するか</strong>　2026 年 4 月 1 日に地方自治法第 244 条の 6（方針の策定・公表等）が施行され、2027 年 7 月 1 日には地方自治法施行規則第 16 条の 3（重大インシデントの総務大臣報告等）の施行が控えています。情報政策担当、主管課、議会事務局、監査担当の間で「どの機関・システムがどの規程に従うか」「委託先やログ分析を誰が確認するか」が噛み合っていないと、方針を公表していても実地監査やインシデント初動で対応が止まります。</p>
+<p><strong>明日から何をすればよいか</strong>　情報政策担当は第 3 章の「自団体での確認事項」と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票空テンプレート CSV</a>を使い、自団体の公表ページ、最新決裁文書、特定個人情報保護評価書（PIA）の「監査」欄、直近の通常監査報告書の 4 点を 30 分で照合します。確認できなかった項目は、第 4 章の設問例を用いて主管課・監査担当へ照会し、第 5 章のロードマップに沿って 2027 年 7 月施行に向けた改定・訓練計画へ組み込みます。</p>
+<p><strong>作成できる成果物</strong>　自団体の要求事項別ギャップ確認表（CSV テンプレート記入版）、監査・自己点検用の庁内照会設問シート、制度変更から改善確認までの移行工程表（第 4 章・第 5 章）。</p>
+<h2 id="section-1">1. 本研究の位置づけと既存ガイドとの役割分担</h2>
+<p>本研究は、制度や技術そのものを解説する資料ではなく、<strong>国の制度要求と自治体現場の実装の間でどこに断層が生じやすいかを特定し、庁内確認と改善の起点を示すこと</strong>を目的とします。既存の 3 ガイドとは役割を明確に分け、重複する制度・技術解説は各ガイドへ委ねます。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">既存資料</th>
+<th style="text-align:left">既存資料で扱う範囲（本レポートでは繰り返さない）</th>
+<th style="text-align:left">本レポートで扱う範囲（差分）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><a href="../../../guides/governance/08_local-government-cybersecurity-governance-guide.html">ガイド 08（法制度・ガバナンス）</a></td>
+<td style="text-align:left">改正地方自治法・施行規則・総務大臣指針 8 項目の条文整理、経過措置、財政措置</td>
+<td style="text-align:left">方針策定・公表から点検・監査・見直しまでの実装ギャップ分析、庁内確認事項、一気通貫の移行工程例</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">ガイド 07（自治体ネットワーク）</a></td>
+<td style="text-align:left">三層の対策（α／α&#x27;／β／β&#x27;）、LGWAN、ガバメントクラウド、ゼロトラストの概念・構成解説</td>
+<td style="text-align:left">基本方針上のネットワーク表記と、調達・DX 計画・教育ネットワーク等の実運用との間に生じる分断の実態と点検観点</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="../../closed-network/2026/09_closed-network-security-practical-guide.html">ガイド 09（閉域環境対策）</a></td>
+<td style="text-align:left">閉域環境でのパッチ管理、資産管理、オフライン SBOM 等の技術運用</td>
+<td style="text-align:left">方針・規程・委託管理・通常監査を含むガバナンス面での履行確認と、特定個人情報規程・ログ分析との接続</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">2. 調査方法・匿名化方針・限界</h2>
+<h3 id="section-3">2.1 二層アプローチと要求事項マスタ（<code>REQ-01</code>〜<code>REQ-16</code>）</h3>
+<p>自治体の情報セキュリティ対策基準・実施手順・監査報告書は非公表であることが多く、公開資料だけでは実態の全体像を測れません。そこで本研究では、次の二層を組み合わせて分析しました。</p>
+<ol>
+<li><strong>抽出 6 自治体の公開資料調査</strong>：地方自治法、総務大臣指針（総行サ第 1 号）、総務省情報セキュリティポリシーに関するガイドライン（R8.3.27 改定）、同監査に関するガイドライン（R8.3.27 改定）、個人情報保護委員会（PPC）特定個人情報取扱ガイドラインから抽出した 16 の要求事項（<code>REQ-01</code>〜<code>REQ-16</code>）を同一基準で照合しました。</li>
+<li><strong>全国公開一次実態データとの突合</strong>：非公表になりやすい運用・監査・ログ分析・ゼロトラスト移行の領域は、総務省監査ガイドラインに掲載された全国監査実施率（2025 年 12 月 DX 調査ベース）、PPC 立入検査指摘事例集、総務省 R7 年度ネットワーク検証事業報告と照合し、構造的な課題を抽出しました。</li>
+</ol>
+<h3 id="section-4">2.2 母集団と検索前機械選定</h3>
+<p>抽出バイアスを避けるため、公開資料を検索する前に公的人口統計を用いて対象 6 団体を機械的に固定しました。</p>
+<ul>
+<li><strong>母集団</strong>：総務省『住民基本台帳に基づく人口、人口動態及び世帯数（令和 8 年 1 月 1 日現在・令和 8 年 7 月 29 日公表）』から政令指定都市 20 市および特別区 23 区を除外した 1,698 市町村。</li>
+<li><strong>人口規模 3 区分</strong>：小規模（3 万人未満：998 団体）、中規模（3 万〜10 万人未満：466 団体）、大規模（10 万人以上・政令市除外：234 団体）。</li>
+<li><strong>抽出方法</strong>：各区分を人口順に並べ、中央値（50 % 順位）と上位 25 % 順位の計 2 団体ずつ（合計 6 団体）を選定しました。まず規模の異なる 2 団体（大規模 1・小規模 1）で調査票を試行し、判定の揺れを吸収する 5 点（議会本体と議会事務局の分離記録、PIA「監査」欄の確認、外部向け統一窓口 PoC の確認、部局間アーキテクチャ分岐の記録、地方自治法第 199 条等の通常監査でのセキュリティ言及確認）を調査票へ反映したうえで、残る 4 団体を調査しました。</li>
+<li><strong>判定区分</strong>：規程と運用を分離し、「確認できた／一部確認／公開資料では不明／対象外・判断保留」の 4 段階で記録しました。境界項目（法改正対応方針の未更新有無や自治体サイト上の PIA 公開形態）については、別の検索条件で独立再検証を行いました。</li>
+</ul>
+<h3 id="section-5">2.3 個別自治体の匿名化と信頼性の担保</h3>
+<p>本レポートは、<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/research-policy.md">研究方針</a>の「個別自治体の扱いと公開・内部検証の分離」に基づき、公開版と内部検証版を分離しています。公開版では自治体名、頭文字、都道府県、実人口、自治体資料の URL、固有の資料名称、および再特定につながる数値・事例の組み合わせを一切掲載せず、本文も自治体別比較表ではなく「調査観点 × 観察された傾向・課題 × 自団体での確認事項」の構成に統一しました。</p>
+<p>この方針により、<strong>第三者が公開レポートから個別自治体の URL へ直接たどって追試できない制約</strong>が生じます。この限界を明示したうえで、本レポートでは次の 5 点によって信頼性を担保しています。</p>
+<ol>
+<li>調査方法、母集団・選定基準、判定基準（<code>REQ-01</code>〜<code>REQ-16</code>）の公開。</li>
+<li>どの自治体でも同じ観点で自団体確認・追試ができる<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票空テンプレート CSV</a>および<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/req_gap_summary_anonymized.csv">匿名化・集計済み CSV</a>の公開。</li>
+<li>一次資料（法令・国の資料 15 件、自治体公開資料 26 件）と判定根拠を、公開リポジトリ・PR・Issue とは分離した非公開の管理場所（専用 NotebookLM 等）に保存。</li>
+<li>境界項目に対する独立再検証の実施。</li>
+<li>調査の限界（6 団体という標本サイズから全国実施率や規模による因果関係を推計しないこと、基準日 2026 年 12 月 24 日時点の公開状況に限ること）および訂正履歴の明記。</li>
+</ol>
+<h2 id="section-6">3. 要求事項別の観察傾向・実装ギャップと自団体での確認事項</h2>
+<p>6 団体の匿名化調査（<code>REQ-01</code>〜<code>REQ-16</code>）と国の全国一次実態データを突き合わせると、制度変更から現場の改善確認までの流れの中で、次の 5 つの断層にギャップが集中していました。各要求事項の集計件数は<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/req_gap_summary_anonymized.csv">匿名化・集計済み CSV</a>に収録しています。</p>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390" role="img" aria-labelledby="t11a d11a">
+  <title id="t11a">制度変更から改善確認までの一気通貫フローと実装ギャップの5つの断層</title>
+  <desc id="d11a">1.制度変更把握、2.方針策定・適用範囲確認、3.規程・体制・委託接続、4.運用・ログ分析、5.自己点検・監査・改善確認の5段階と、各段階で生じやすい実装ギャップを示すフロー図。</desc>
+  <defs>
+    <marker id="a11-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f3460"/>
+    </marker>
+    <marker id="a11-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="390" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="bold" fill="#0b1f3a">制度変更から改善確認までの流れと、実装ギャップが生じやすい5つの断層</text>
+  <text x="360" y="47" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">上段：庁内で進める標準工程（PDCA） ／ 下段：公開資料・全国実態調査で観察された主な断層（確認ポイント）</text>
+  <rect x="16" y="68" width="124" height="92" rx="8" fill="#ffffff" stroke="#0f3460" stroke-width="1.6"/>
+  <rect x="16" y="68" width="124" height="26" rx="8" fill="#0f3460"/>
+  <rect x="16" y="82" width="124" height="12" fill="#0f3460"/>
+  <text x="78" y="85" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">1. 方針策定・公表</text>
+  <text x="78" y="112" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">法令・指針の把握</text>
+  <text x="78" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">全機関の合意形成</text>
+  <text x="78" y="144" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">基本方針の公表</text>
+
+  <line x1="140" y1="114" x2="154" y2="114" stroke="#0f3460" stroke-width="2" marker-end="url(#a11-navy)"/>
+  <rect x="157" y="68" width="124" height="92" rx="8" fill="#ffffff" stroke="#0f3460" stroke-width="1.6"/>
+  <rect x="157" y="68" width="124" height="26" rx="8" fill="#0f3460"/>
+  <rect x="157" y="82" width="124" height="12" fill="#0f3460"/>
+  <text x="219" y="85" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">2. NW・構成整合</text>
+  <text x="219" y="112" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">三層分離とクラウド</text>
+  <text x="219" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">β&#x27;・ZT移行計画</text>
+  <text x="219" y="144" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">教育NW等との整合</text>
+
+  <line x1="281" y1="114" x2="295" y2="114" stroke="#0f3460" stroke-width="2" marker-end="url(#a11-navy)"/>
+  <rect x="298" y="68" width="124" height="92" rx="8" fill="#ffffff" stroke="#0f3460" stroke-width="1.6"/>
+  <rect x="298" y="68" width="124" height="26" rx="8" fill="#0f3460"/>
+  <rect x="298" y="82" width="124" height="12" fill="#0f3460"/>
+  <text x="360" y="85" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">3. 規程・体制接続</text>
+  <text x="360" y="112" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">総務省GL×PPC GL</text>
+  <text x="360" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">CSIRT・PoC窓口</text>
+  <text x="360" y="144" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">委託・再委託監督</text>
+
+  <line x1="422" y1="114" x2="436" y2="114" stroke="#0f3460" stroke-width="2" marker-end="url(#a11-navy)"/>
+  <rect x="439" y="68" width="124" height="92" rx="8" fill="#ffffff" stroke="#0f3460" stroke-width="1.6"/>
+  <rect x="439" y="68" width="124" height="26" rx="8" fill="#0f3460"/>
+  <rect x="439" y="82" width="124" height="12" fill="#0f3460"/>
+  <text x="501" y="85" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">4. 運用・ログ分析</text>
+  <text x="501" y="112" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">研修・受講フォロー</text>
+  <text x="501" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">ログ収集と定期分析</text>
+  <text x="501" y="144" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">点検・分析の証跡化</text>
+
+  <line x1="563" y1="114" x2="577" y2="114" stroke="#0f3460" stroke-width="2" marker-end="url(#a11-navy)"/>
+  <rect x="580" y="68" width="124" height="92" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <rect x="580" y="68" width="124" height="26" rx="8" fill="#0f766e"/>
+  <rect x="580" y="82" width="124" height="12" fill="#0f766e"/>
+  <text x="642" y="85" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">5. 監査・改善見直し</text>
+  <text x="642" y="112" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">自己点検＋内部監査</text>
+  <text x="642" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">通常監査との連携</text>
+  <text x="642" y="144" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">是正確認→方針改定</text>
+  <line x1="78" y1="160" x2="78" y2="196" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a11-amber)"/>
+  <line x1="219" y1="160" x2="219" y2="196" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a11-amber)"/>
+  <line x1="360" y1="160" x2="360" y2="196" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a11-amber)"/>
+  <line x1="501" y1="160" x2="501" y2="196" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a11-amber)"/>
+  <line x1="642" y1="160" x2="642" y2="196" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a11-amber)"/>
+  <rect x="16" y="200" width="124" height="122" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="78" y="218" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#92400e">断層 1：範囲・鮮度</text>
+  <text x="78" y="238" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">議会本体と事務局の</text>
+  <text x="78" y="253" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">表記揺れ・決定主体</text>
+  <text x="78" y="268" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">や改定日の欠落、</text>
+  <text x="78" y="283" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">改正後未更新の残存</text>
+
+  <rect x="157" y="200" width="124" height="122" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="219" y="218" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#92400e">断層 2：方針と実構成</text>
+  <text x="219" y="238" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">方針は三層分離αの</text>
+  <text x="219" y="253" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">まま、教育NW・調達</text>
+  <text x="219" y="268" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">側でクラウド・ZTが</text>
+  <text x="219" y="283" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">先行し表記が分断</text>
+
+  <rect x="298" y="200" width="124" height="122" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="360" y="218" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#92400e">断層 3：規程の縦割り</text>
+  <text x="360" y="238" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">一般セキュリティと</text>
+  <text x="360" y="253" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">特定個人情報規程が</text>
+  <text x="360" y="268" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">所掌分離・片方向</text>
+  <text x="360" y="283" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">参照になりやすい</text>
+
+  <rect x="439" y="200" width="124" height="122" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="501" y="218" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#92400e">断層 4：収集止まり</text>
+  <text x="501" y="238" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">ログ取得や監視導入</text>
+  <text x="501" y="253" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">は進むが、定期分析</text>
+  <text x="501" y="268" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">の頻度・委託先ログ</text>
+  <text x="501" y="283" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">点検の証跡が見えぬ</text>
+
+  <rect x="580" y="200" width="124" height="122" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="642" y="218" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#92400e">断層 5：自己点検偏重</text>
+  <text x="642" y="238" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">内部・外部監査が</text>
+  <text x="642" y="253" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">手薄で、委託先や</text>
+  <text x="642" y="268" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">現場物理管理の不備</text>
+  <text x="642" y="283" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">が通常監査で露出</text>
+  <path d="M 642 322 L 642 356 L 78 356 L 78 328" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#a11-navy)"/>
+  <rect x="210" y="344" width="300" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="360" y="360" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#0f766e">改善措置の確認結果を次期の方針・対策基準改定へ還流</text>
+</svg></div><figcaption>制度変更から改善確認までの一気通貫フローと実装ギャップの5つの断層</figcaption></figure>
+<h3 id="section-7">3.1 全体マップ：調査観点 × 観察された傾向・課題 × 自団体での確認事項</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">調査観点（REQ）</th>
+<th style="text-align:left">観察された傾向・課題（6団体匿名化調査＋全国実態）</th>
+<th style="text-align:left">自団体での確認事項（明日の点検ポイント）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>方針策定・公表・鮮度</strong>（<code>REQ-01</code>, <code>02</code>, <code>12</code>）</td>
+<td style="text-align:left">6 団体中 5 団体で 2026 年 3 月〜4 月時点の更新を確認できた一方、法改正前の旧版のまま公開ページが更新されていない事例や、基本方針 PDF 本文に制定日・改定履歴・決定機関が記載されていない事例があった。</td>
+<td style="text-align:left">公表ページに掲載された基本方針の版と、庁内の最新決裁文書の日付・決定機関が一致しているか。改定履歴を残す運用になっているか。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>適用範囲（議会・行政委・教育委・公営企業）</strong>（<code>REQ-01</code>, <code>03</code>）</td>
+<td style="text-align:left">全機関による共同策定を明記した事例がある一方、適用範囲が「議会」本体ではなく「議会事務局」にとどまる事例、議員や会計年度任用職員の個別列挙がない事例、教育用ネットワークや図書システムを対象外と明記する事例が混在した。</td>
+<td style="text-align:left">議会（本体・事務局）、教育委員会、各行政委員会、公営企業、会計年度任用職員のすべてについて、自団体方針または別規程の適用関係が漏れなく説明できるか。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>非公表区分の整合</strong>（<code>REQ-04</code>）</td>
+<td style="text-align:left">全 6 団体で対策基準または実施手順を非公表とする趣旨は確認できたが、案内ページと基本方針本文の間で非公表対象の範囲表記がずれている事例があった。</td>
+<td style="text-align:left">情報公開条例上の非公表根拠、対策基準・実施手順の庁内閲覧範囲、委託先へ開示する際の秘密保持条件が案内ページと規程で一致しているか。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>推進体制・代替本部・PoC 窓口</strong>（<code>REQ-05</code>〜<code>07</code>）</td>
+<td style="text-align:left">小規模自治体を中心に既存の DX 推進本部を情報セキュリティ協議の場として代替活用する工夫が見られた。一方、外部からのインシデント連絡を受け付ける統一窓口（PoC）を公開ページとして整備していたのは 6 団体中 1 団体にとどまった。</td>
+<td style="text-align:left">情報セキュリティ委員会（または代替本部）の直近 1 年の開催記録があるか。対外統一窓口（PoC）と、2027 年 7 月施行の省令第 16 条の 3 を見据えた総務省等への報告経路が決まっているか。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>研修・委託先・指定管理者管理</strong>（<code>REQ-08</code>）</td>
+<td style="text-align:left">幹部会議で正規職員・会計年度任用職員の研修未受講フォローを行う運用事例がある一方、通常監査で指定管理施設の端末無施錠保管、再委託の契約書写し未徴取（予算書のみで承認）、法改正前の旧要綱残置が指摘された事例もあった。</td>
+<td style="text-align:left">研修の未受講者フォロー記録が残っているか。委託先・指定管理者の再委託承認手続き、端末の施錠管理、適用規程の法改正追随を契約履行確認で点検しているか。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>三層分離×ゼロトラスト／クラウド化</strong>（<code>REQ-13</code>）</td>
+<td style="text-align:left">基本方針を抽象化して調達側で α モデルから β&#x27; モデル・ゼロトラスト移行を進める型と、基本方針は三層分離（α 相当）または 2 区分表記のまま、教育ネットワークや校務系・ガバメントクラウド・テレワークだけが先行してクラウド化する型に分かれた。総務省 R7 検証報告でも、ID・IT 資産管理の分断や DLP 検知精度・専門人材不足が現場課題として挙げられている。</td>
+<td style="text-align:left">基本方針・対策基準に書かれたネットワーク構成と、現在の実構成（ガバメントクラウド、教育ネットワーク、SaaS、テレワーク）の差分を棚卸ししているか。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>総務省 GL × PPC 特定個人情報 GL</strong>（<code>REQ-14</code>）</td>
+<td style="text-align:left">DX 推進本部の設置要綱でマイナンバー系を所掌から明示的に除外している事例や、特定個人情報基本方針に旧条例・旧ポリシーへの参照が残存する事例があった。PPC 立入検査事例集でも、一般セキュリティ基準へ「特定個人情報」の語を足しただけで段階別ルールが欠落する事例や、漏えい報告（1 名から報告対象）を誤解する事例が指摘されている。</td>
+<td style="text-align:left">一般情報セキュリティ規程と特定個人情報取扱規程の間で、所掌部署・安全管理措置の対応関係・漏えい報告基準に矛盾や空白がないか。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ログ収集と定期分析・証跡化</strong>（<code>REQ-15</code>）</td>
+<td style="text-align:left">自治体情報セキュリティクラウドの導入や抽象的な監視規定は確認できたが、PPC 立入検査項目を意識して定期的なログ分析サービスの利用と実施頻度まで計画化していたのは 6 団体中 1 団体にとどまった。PPC 立入検査事例集でも「ログを取得しているが分析していない」「現場任せ」「委託先ログ未確認」が典型指摘となっている。</td>
+<td style="text-align:left">基幹系・中間サーバ・セキュリティクラウド・委託先システムのログについて、「誰が・どの頻度で・何を基準に分析し、結果の証跡をどこへ残すか」が手順化されているか。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>自己点検・情報セキュリティ監査・通常監査連携</strong>（<code>REQ-09</code>〜<code>11</code>, <code>16</code>）</td>
+<td style="text-align:left">PIA 評価書の「監査」欄を確認できた 4 団体中 3 団体が「自己点検のみ ○（内部監査・外部監査は空欄）」であり、全国統計（総務省監査 GL：市区町村の監査実施率 42.8 %、都道府県 93.6 %）と合致した。一方で地方自治法第 199 条の通常監査や第 150 条の内部統制評価報告では、指定管理者の物理管理不備、公有デジタルカメラの記録媒体（SD カード）管理リスク、委託先へのデータ引渡し漏れなど、現場のリスクが具体的に露出していた。</td>
+<td style="text-align:left">自己点検の回答回収だけで終わらず、独立した内部監査または外部監査の実施計画と是正フォロー台帳があるか。監査委員事務局や内部統制担当と現場確認の観点を共有しているか。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-8">3.2 断層別の実務的な読み解き（事実と解釈の切り分け）</h3>
+<h4 id="section-9">断層 1：公表鮮度と対象機関の境界（<code>REQ-01</code>〜<code>04</code>）</h4>
+<p>公開資料から確認できた事実として、法施行日（2026 年 4 月 1 日）に合わせて全機関の共同策定や既存本部決定へ踏み切った自治体がある一方、公表ページの更新が数年止まったままの自治体や、「議会事務局」と「議会本体」の記載が分かれる自治体が存在します。ここで解釈上の注意として、公表ページが旧版であっても庁内では改定済みの可能性があり、直ちに未対応とは断定できません。ただし、住民・委託先・他機関が参照する公表版と庁内版が食い違っていれば、契約仕様書の引用や監査時の根拠確認で混乱が生じるため、<strong>公表ページと決裁文書の同期確認</strong>が最初の実務タスクになります。</p>
+<h4 id="section-10">断層 2：基本方針のネットワーク表記と実構成の乖離（<code>REQ-13</code>）</h4>
+<p>6 団体の調査では、首長部局の基本方針に三層分離（α 相当）の記述が残ったまま、教育委員会のネットワークでゼロトラスト・フルクラウド化が先行したり、DX 計画でガバメントクラウドや生成 AI・テレワークを推進したりする構図が観察されました。総務省 R7 ネットワーク検証事業報告が整理するゼロトラスト最小構成 4 要素（アイデンティティ、デバイス、検証、テレメトリ）の観点では、方針の文章を書き換えること以上に、<strong>分断された ID 管理と IT 資産台帳をどの部局が横断管理するか</strong>が実装上のボトルネックになります。基本方針は抽象度を高めて改定頻度を下げ、具体的なモデル（α／α&#x27;／β／β&#x27;）やクラウド利用条件は対策基準とネットワーク構成図で整合させる設計が現実的です。</p>
+<h4 id="section-11">断層 3：一般情報セキュリティと特定個人情報の縦割り（<code>REQ-14</code>）</h4>
+<p>情報政策部門が所管する情報セキュリティポリシーと、総務・住民系部門が所管する特定個人情報取扱規程は、根拠法と所管省庁（総務省 vs. 個人情報保護委員会）が異なるため、庁内でも別系統で管理されがちです。今回の調査でも、DX 推進本部の所掌からマイナンバー系を明示的に除外する規程や、特定個人情報基本方針側に旧条例・旧ポリシーの参照が残る事例が確認されました。PPC 立入検査事例集が示す「規程」「運用」「証跡」の 3 類型（特に 1 名でも報告対象となる漏えい報告基準の誤認や、委託契約の必須記載事項漏れ）を防ぐには、<strong>両規程の突合表を 1 枚作り、改定時に双方の担当課が同時確認する仕組み</strong>が必要です。</p>
+<h4 id="section-12">断層 4：ログ「収集」から「定期分析・証跡化」への壁（<code>REQ-15</code>）</h4>
+<p>公開資料上、自治体情報セキュリティクラウドの接続やシステム監視の規定は広く見られますが、「定期的なログ分析を誰がどの頻度で実施するか」まで確認できたのは 1 団体にとどまりました。PPC 立入検査事例集でも、ログを保存しているだけで分析していない事例や、分析をシステム管理者の裁量に委ねている事例、委託先による保守アクセスのログを自治体側が点検していない事例が繰り返し指摘されています。ツール導入だけで要件を満たしたと誤認せず、<strong>分析の頻度、確認する異常パターン（大量照会・時間外アクセス・権限変更等）、および確認済み証跡の保管先</strong>を対策基準・実施手順へ落とす必要があります。</p>
+<h4 id="section-13">断層 5：自己点検偏重と通常監査・内部統制との接点（<code>REQ-09</code>〜<code>11</code>, <code>16</code>）</h4>
+<p>総務省監査ガイドラインが示す市区町村の監査実施率 42.8 %（745 団体）は、今回の PIA 評価書確認結果（確認できた 4 団体中 3 団体が自己点検のみ ○）とも整合しています。注目すべきは、情報セキュリティ監査の報告書が非公開である一方、地方自治法第 199 条の定期監査・財政援助団体等監査や第 150 条の内部統制評価報告の中で、指定管理施設の端末施錠不備、公有カメラの SD カード管理、再委託承認の形骸化、委託先へのデータ引渡し漏れといった<strong>実務に直結するリスクが実際に検出されている</strong>点です。専門の情報セキュリティ監査をいきなり大規模に立ち上げられない中・小規模自治体であっても、既存の監査委員監査や内部統制点検のチェック項目へ「端末施錠・記録媒体・再委託契約書・規程の法改正追随」を数項目組み込むだけで、実効性を大きく引き上げられます。</p>
+<h2 id="section-14">4. 自己点検・内部監査用の設問例（立場別・規模別）</h2>
+<p>公開資料では確認できない庁内運用の実態を把握するため、情報政策担当・主管課・監査担当が明日から使える確認設問を整理しました。すべて「はい／いいえ」ではなく、<strong>提示を求める証跡（現物）</strong>とセットで確認します。</p>
+<h3 id="section-15">4.1 情報政策担当・CISO 向け（全庁ガバナンス・構成整合）</h3>
+<ol>
+<li><strong>方針と公表版の同期</strong>：現在ホームページに公表している基本方針と、庁内で最後に決裁された基本方針の日付・版・決定機関は一致しているか（証跡：決裁文書と公表ページ画面）。</li>
+<li><strong>全機関の網羅性</strong>：議会（本体および事務局）、教育委員会、各行政委員会、公営企業について、自団体方針の適用または別規程の策定状況を一欄で示せるか（証跡：機関別適用一覧・共同策定合意書）。</li>
+<li><strong>方針と実構成の差分</strong>：教育ネットワーク、ガバメントクラウド、SaaS、テレワークなど、基本方針の三層分離表記と異なる通信経路を持つシステムを一覧化できているか（証跡：最新ネットワーク構成図・クラウド利用台帳）。</li>
+<li><strong>総務省 GL と PPC GL の接続</strong>：情報セキュリティ対策基準の改定時に、特定個人情報取扱規程（漏えい報告基準、委託契約必須条項、ログ分析規定）との整合確認を行っているか（証跡：規程突合表・改定審査記録）。</li>
+<li><strong>対外窓口と 2027 年 7 月施行準備</strong>：外部からのインシデント連絡先（PoC）を公表または関係者へ周知しているか。地方自治法施行規則第 16 条の 3（2027 年 7 月 1 日施行）の重大インシデント報告基準と庁内初動手順の突合に着手しているか（証跡：初動連絡網・訓練記録）。</li>
+</ol>
+<h3 id="section-16">4.2 主管課・委託管理担当向け（現場運用・委託先・ログ）</h3>
+<ol start="6">
+<li><strong>研修未受講者の追跡</strong>：正規職員だけでなく、会計年度任用職員や異動・新規採用職員を含めた受講率と、未受講者へのフォロー完了記録があるか（証跡：所属別受講管理表）。</li>
+<li><strong>再委託承認と契約履行</strong>：委託先・指定管理者が業務を再委託する際、予算書や口頭報告ではなく再委託契約書の写しと安全管理措置の確認書を徴取しているか（証跡：再委託承認決裁・契約書写し）。</li>
+<li><strong>物理管理と記録媒体</strong>：庁外施設・指定管理施設・出先機関において、個人情報を含む端末（PC・タブレット）の時間外施錠保管、およびデジタルカメラ等の記録媒体・書類の保管台帳が機能しているか（証跡：実地確認チェックシート・備品台帳）。</li>
+<li><strong>ログの定期分析と委託先アクセス</strong>：基幹系やクラウドのログを「保存している」だけでなく、定めた頻度で分析し、委託先の保守アクセスを含めて異常の有無を確認した記録を残しているか（証跡：定期ログ分析報告書・確認印）。</li>
+</ol>
+<h3 id="section-17">4.3 監査担当・内部統制担当向け（独立性・フォローアップ）</h3>
+<ol start="10">
+<li><strong>自己点検からの独立性</strong>：自己点検（主管課の自己申告）とは別に、情報システム担当以外または外部の目による監査（または通常監査での実地サンプリング）が年次計画に組み込まれているか（証跡：年間監査計画・予算）。</li>
+<li><strong>指摘事項の是正完了確認</strong>：前回の自己点検・内部監査・通常監査で挙がった指摘事項について、担当課・改善期限・改善後の現物確認結果が追跡台帳で閉じられているか（証跡：改善措置報告書・フォローアップ記録）。</li>
+</ol>
+<h3 id="section-18">4.4 人口規模別の現実的な着手優先度</h3>
+<ul>
+<li><strong>小規模自治体（3 万人未満）</strong>：独立した新委員会を設けず既存の DX 推進本部等で代替しつつ、まずは「公表版と決裁版の同期」「外部向け PoC 窓口の公開」「通常監査（自治法第 199 条）のチェック項目へ端末施錠・再委託・記録媒体の 3 点を追加」「都道府県セキュリティクラウドや共同調達によるログ分析支援の活用」から着手する。</li>
+<li><strong>中規模自治体（3 万〜10 万人未満）</strong>：自己点検偏重から脱却するため、内部統制評価や定期監査と連携した実地サンプリングを導入し、「特定個人情報取扱規程との突合」「定期ログ分析の頻度明文化」「ガバメントクラウド・校務クラウドと基本方針の差分整理」を進める。</li>
+<li><strong>大規模自治体（10 万人以上）</strong>：全機関共同策定・外部監査予算の確保が進みやすい一方、部局間の構成分岐（教育 NW・指定管理施設・個別 SaaS）が複雑化しやすい。部局横断の IT 資産・ID 棚卸し、指定管理施設を含む現場実地監査、および審査会・監査指摘の次期ポリシー改定への還流を仕組み化する。</li>
+</ul>
+<h2 id="section-19">5. 制度変更から改善確認までの一気通貫移行ロードマップ例</h2>
+<p>2026 年 4 月 1 日に施行済みの義務（地方自治法第 244 条の 6）の定着と、2027 年 7 月 1 日施行の地方自治法施行規則第 16 条の 3（重大インシデントの総務大臣報告等）の準備を一体で回す、中規模自治体を想定した 1 年間の標準工程例を示します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">時期（目安）</th>
+<th style="text-align:left">工程</th>
+<th style="text-align:left">主担当／関係課</th>
+<th style="text-align:left">実施内容（やること）</th>
+<th style="text-align:left">残すべき証跡（アウトプット）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Step 1</strong>（1 か月目）</td>
+<td style="text-align:left">制度変更の把握とギャップ棚卸し</td>
+<td style="text-align:left">情報政策課／総務法規課</td>
+<td style="text-align:left">最新の総務大臣指針・省令第 16 条の 3・PPC ガイドラインを確認し、<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票空テンプレート CSV</a>で自団体の現行規程・公表ページ・PIA 監査欄を照合する。</td>
+<td style="text-align:left">ギャップ棚卸し一覧（<code>REQ-01</code>〜<code>REQ-16</code>）、機関別適用確認表</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Step 2</strong>（2〜3 か月目）</td>
+<td style="text-align:left">担当決定と全機関合意</td>
+<td style="text-align:left">CISO（副市長等）／DX 推進本部・各機関事務局</td>
+<td style="text-align:left">議会事務局・教育委員会・行政委員会・公営企業へ適用範囲と共同策定（または別規程整合）の役割分担を確認し、改定責任者とスケジュールを本部決定する。</td>
+<td style="text-align:left">本部会議議事録、機関別責任者一覧</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Step 3</strong>（4〜6 か月目）</td>
+<td style="text-align:left">規程改定と公表版同期</td>
+<td style="text-align:left">情報政策課／個人情報保護担当課</td>
+<td style="text-align:left">基本方針の最新化（改定履歴・決定機関明記）と公表ページ同期を行う。非公開の対策基準・実施手順へ、実ネットワーク構成（クラウド・教育 NW 等）、特定個人情報規程との接続、定期ログ分析の頻度、2027 年 7 月施行の報告基準・PoC 窓口を反映する。</td>
+<td style="text-align:left">改定決裁文書、更新済み公表ページ、規程突合表、改定版対策基準</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Step 4</strong>（7〜9 か月目）</td>
+<td style="text-align:left">運用定着・研修・ログ分析・訓練</td>
+<td style="text-align:left">全所属／情報政策課／委託管理担当</td>
+<td style="text-align:left">正規・会計年度任用職員の研修実施と未受講者フォローを行う。定期ログ分析を初動運用し、委託先・指定管理者の再委託契約書・施錠管理を実地確認する。2027 年 7 月施行を見据えたインシデント初動・報告机上訓練を実施する。</td>
+<td style="text-align:left">研修受講管理表、定期ログ分析報告書、委託先履行確認票、机上訓練記録</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Step 5</strong>（10〜12 か月目）</td>
+<td style="text-align:left">自己点検・監査・改善確認・次期見直し</td>
+<td style="text-align:left">情報政策課／監査委員事務局（または外部監査人）</td>
+<td style="text-align:left">全庁自己点検に加え、独立した内部監査（または通常監査との連携実地確認）を実施する。指摘事項ごとに担当課と改善期限を設定し、改善完了の現物確認を行ったうえで、次年度の対策基準・予算要求へ反映する。</td>
+<td style="text-align:left">自己点検集計表、監査報告書、是正措置完了確認台帳、次年度改定計画</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-20">6. 研修・実務支援への反映候補と再調査手順</h2>
+<h3 id="section-21">6.1 既存教材・ポータルへの反映候補</h3>
+<ul>
+<li><strong>管理職・一般職員研修（<code>training/</code>）</strong>：指定管理施設や出先機関での端末施錠・記録媒体管理、再委託承認時の契約書確認、会計年度任用職員を含む研修受講フォローの具体事例（匿名化済み）をケーススタディへ追加する候補。</li>
+<li><strong>自己点検・内部監査キット（ロードマップ予定）</strong>：第 4 章の 11 設問と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票空テンプレート CSV</a>を、オフライン Web ツールまたはチェックシート様式の初期要件として引き継ぐ。</li>
+<li><strong>調達動向調査（Issue #85）への連携</strong>：本研究で対象外とした「セキュリティ監査委託料」「セキュリティクラウド利用料」「β&#x27;・ゼロトラスト移行調達」の費用・仕様傾向は、Issue #85 側の定量分析へ引き継ぐ。</li>
+</ul>
+<h3 id="section-22">6.2 再調査手順と更新負荷</h3>
+<ul>
+<li><strong>再調査の推奨タイミング</strong>：2027 年 7 月 1 日（地方自治法施行規則第 16 条の 3 施行）の前後、および総務省ガイドラインの次期改定時。</li>
+<li><strong>更新負荷の目安</strong>：共通検索クエリと NotebookLM による照合を用いた場合、<strong>1 自治体あたりの調査・照合所要時間は約 15〜20 分</strong>（6 団体で計約 2 時間、独立再検証と集計・匿名化確認を含め半日〜1 日程度）です。</li>
+</ul>
+<h2 id="section-23">7. 出典（法令・国の一次資料）と訂正履歴</h2>
+<p>本レポートの制度要件および全国実態データの出典は以下のとおりです（いずれも情報基準日 <code>2026-12-24</code> 時点で確認）。抽出 6 自治体の個別資料名・URL は<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/research-policy.md">研究方針</a>に基づき非公開の内部検証記録へ分離しています。</p>
+<ul>
+<li><a href="https://laws.e-gov.go.jp/law/322AC0000000067">地方自治法（e-Gov 法令検索）</a>（第 150 条、第 199 条、第 244 条の 5、第 244 条の 6）</li>
+<li><a href="https://laws.e-gov.go.jp/law/322M40000008029">地方自治法施行規則（e-Gov 法令検索）</a>（第 16 条の 3：2027 年 7 月 1 日施行）</li>
+<li><a href="https://www.soumu.go.jp/denshijiti/index_00004.html">総務省「自治体のサイバーセキュリティ対策」ポータル</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/001081615.pdf">総務大臣指針（総行サ第 1 号・令和 8 年 4 月 1 日）</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/000983159.pdf">総務省通知「改正地方自治法の公布及び施行について」（総行行第 280 号・令和 6 年 7 月 2 日）</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/001080538.pdf">総務省通知「地方自治法施行規則の一部を改正する省令の公布等について」（総行サ第 42 号・令和 8 年 6 月 26 日）</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/001064404.pdf">総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和 8 年 3 月 27 日改定）</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/001064405.pdf">総務省「地方公共団体における情報セキュリティ監査に関するガイドライン」（令和 8 年 3 月 27 日改定）</a>（全国監査実施率：都道府県 93.6 %・44 団体、市区町村 42.8 %・745 団体）</li>
+<li><a href="https://www.soumu.go.jp/main_content/001080815.pdf">総務省「令和 7 年度 国・地方ネットワークの将来像の実現に向けた検証事業」（令和 8 年 6 月）</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/001047919.pdf">総務省「地方公共団体において求められるサイバーセキュリティについて」（三層対策とゼロトラスト）</a></li>
+<li><a href="https://www.ppc.go.jp/legal/policy/my_number_guideline_gyosei">個人情報保護委員会「特定個人情報の適正な取扱いに関するガイドライン（行政機関等編）」（令和 7 年 6 月改正）</a></li>
+<li><a href="https://www.ppc.go.jp/files/pdf/mynumber_point.pdf">個人情報保護委員会「行政機関等による特定個人情報の適正な取扱いのためのポイント（立入検査指摘事例集）」</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/001083789.xlsx">総務省「住民基本台帳に基づく人口、人口動態及び世帯数（令和 8 年 1 月 1 日現在・令和 8 年 7 月 29 日公表）」</a>（母集団 1,698 団体の抽出根拠）</li>
+</ul>
+<h3 id="section-24">訂正・改訂履歴</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">版数</th>
+<th style="text-align:left">日付</th>
+<th style="text-align:left">変更内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">第 1.0 版</td>
+<td style="text-align:left">2026-12-24</td>
+<td style="text-align:left">初版作成（6 団体匿名化横断調査および全国公開一次実態データの二層分析、匿名化集計 CSV・調査票空テンプレート CSV・一気通貫フロー図を収録）</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>
