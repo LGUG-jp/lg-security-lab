@@ -331,13 +331,14 @@ test("topic-sync computes per-theme counts and preserves AI hub anchor IDs (#gui
   assert.ok(topicSyncMod.renderHubIndexRow(toolItem, "../../").includes('id="tool-hearing"'));
   assert.ok(topicSyncMod.renderHubIndexRow(trainingItem, "../../").includes('id="training-ai-vuln"'));
 
-  // テーマページ自身への「テーマページを見る」リンクは除外し、他のアクションは維持する
+  // 複数の配布物を持つ研修スライドは2ボタン（主操作＋詳細・配布物モーダル）に集約し、テーマページ自身のリンクは含めない
   const { items: prodItems } = catalogMod.normalizeCatalog(prodRaw);
   const prodTraining = prodItems.find((i) => i.id === "training-ai-vuln-2026");
   const hubTrainingRow = topicSyncMod.renderHubIndexRow(prodTraining, "../../", "training-ai-vuln", "ai-vulnerability");
   assert.ok(!hubTrainingRow.includes("topics/ai-vulnerability/index.html"), "self topic link should be omitted on the same topic page");
-  assert.ok(hubTrainingRow.includes("編集可能版HTMLをダウンロード"));
-  assert.ok(hubTrainingRow.includes("利用手順（README_JA.txt）"));
+  assert.ok(hubTrainingRow.includes('data-open-detail="training-ai-vuln-2026"'), "multi-action hub row should open detail modal");
+  assert.ok(hubTrainingRow.includes("詳細・配布物"));
+  assert.ok(!prodRaw.items.some((i) => (i.secondary_actions || []).some((a) => a.label === "テーマページを見る")), "catalog.json should not include redundant topic page buttons");
 
   const gov = topicSyncMod.computeTopicCounts(items, "governance");
   assert.equal(gov.counts.total, 2);
