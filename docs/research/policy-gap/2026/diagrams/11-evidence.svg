@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" width="720" height="304" role="img" aria-labelledby="evidence-title evidence-desc">
+<title id="evidence-title">2種類の資料から、庁内で確かめる問いを作る</title>
+<desc id="evidence-desc">6団体の公開資料と国の統計・事例は別々に読み、共通の確認事項を整理する。</desc>
+<rect x="0" y="0" width="720" height="304" rx="10" fill="#ffffff"/>
+<text x="360" y="34" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#12375b">2種類の資料から、庁内で確かめる問いを作る</text>
+<rect x="18" y="56" width="332" height="103" rx="10" fill="#edf5fc"/>
+<text x="184" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18" font-weight="700" fill="#145a91">6団体の公開資料</text>
+<text x="184" y="113" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">方針・規程・評価書を読む</text>
+<text x="184" y="140" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">例　評価書の監査欄に何があるか</text>
+<path d="M184 159 L184 190" stroke="#12375b" stroke-width="2"/>
+<polygon points="179,181 184,190 189,181" fill="#12375b"/>
+<rect x="370" y="56" width="332" height="103" rx="10" fill="#e6f6f2"/>
+<text x="536" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18" font-weight="700" fill="#08675f">国の統計・事例集</text>
+<text x="536" y="113" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">全国の動向や指摘事例を読む</text>
+<text x="536" y="140" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">例　どんな監査上の課題があるか</text>
+<path d="M536 159 L536 190" stroke="#12375b" stroke-width="2"/>
+<polygon points="531,181 536,190 541,181" fill="#12375b"/>
+<rect x="18" y="191" width="684" height="66" rx="10" fill="#12375b"/>
+<text x="360" y="217" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="white">自団体で確認すること</text>
+<text x="360" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="400" fill="white">全庁の監査計画・実施報告・改善記録はどこにあるか</text>
+<text x="360" y="286" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#94400c">対象と調査方法が異なるため、評価書の記載と全国の監査実施率は直接比較できません。</text>
+</svg>

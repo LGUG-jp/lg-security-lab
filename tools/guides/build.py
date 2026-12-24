@@ -21,6 +21,7 @@ GUIDE_DIRS = [
     ROOT / "docs/guides/governance",
     ROOT / "docs/research/global-threats/2026",
     ROOT / "docs/research/closed-network/2026",
+    ROOT / "docs/research/policy-gap/2026",
     ROOT / "docs/research/technical-validation",
 ]
 PAGE = Template((HERE / "page.html").read_text(encoding="utf-8"))
@@ -278,7 +279,7 @@ def create_markdown_renderer(source_set: set[Path], root_dir: Path) -> MarkdownI
             elif href.startswith("#"):
                 if not re.fullmatch(r"#[A-Za-z0-9_-]+", href):
                     raise ValueError(f"未許可のアンカーリンクがあります: {href}")
-            elif Path(href).suffix in {".md", ".json", ".py"} and "://" not in href and not href.startswith("/"):
+            elif Path(href).suffix in {".md", ".json", ".py", ".csv"} and "://" not in href and not href.startswith("/"):
                 resolved = (current_source.parent / href).resolve()
                 try:
                     rel_to_root = resolved.relative_to(root_dir.resolve())

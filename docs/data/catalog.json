@@ -4,7 +4,7 @@
     "title": "LG-Security-Lab",
     "subtitle": "自治体職員のための情報セキュリティ対策支援ポータル",
     "repository_url": "https://github.com/LGUG-jp/lg-security-lab",
-    "updated_at": "2026-12-21"
+    "updated_at": "2026-12-24"
   },
   "taxonomies": {
     "purposes": [
@@ -390,6 +390,83 @@
       "related_issues": [
         16,
         67
+      ]
+    },
+    {
+      "id": "research-11-policy-gap",
+      "title": "自治体セキュリティ制度・政策の実装ギャップ研究レポート",
+      "short_note": "制度・政策の実装ギャップ",
+      "summary": "方針公表の次に庁内で何を確認しますか。6団体の匿名化調査と全国一次実態データから5つの断層を整理し、最初の30分5項目チェック・庁内照会文例・優先度A/B/C仕分け・移行工程例を示します。",
+      "purpose": "trends",
+      "management_category": "research",
+      "type": "research",
+      "audiences": [
+        "it_staff",
+        "manager",
+        "procurement"
+      ],
+      "theme": "governance",
+      "version": "第1.3版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-24",
+      "reference_date": "2026-12-24",
+      "published": true,
+      "featured": false,
+      "format_label": "HTML閲覧・印刷対応 / Markdown / CSV（研究レポート）",
+      "meta": {
+        "guide_number": "11",
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "research/policy-gap/2026/11_policy-implementation-gap-research.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdownを保存",
+          "sub": "11_policy-implementation-gap-research.md",
+          "href": "research/policy-gap/2026/11_policy-implementation-gap-research.md",
+          "download": "11_policy-implementation-gap-research.md"
+        },
+        {
+          "label": "調査票 空テンプレートCSV",
+          "sub": "自団体のギャップ確認用（survey_sheet_template.csv）",
+          "href": "research/policy-gap/2026/data/survey_sheet_template.csv",
+          "download": "survey_sheet_template.csv"
+        },
+        {
+          "label": "匿名化・集計済みCSV",
+          "sub": "REQ-01〜REQ-16集計（req_gap_summary_anonymized.csv）",
+          "href": "research/policy-gap/2026/data/req_gap_summary_anonymized.csv",
+          "download": "req_gap_summary_anonymized.csv"
+        },
+        {
+          "label": "法制度・ガバナンス実務ガイド（08）",
+          "sub": "改正地方自治法・施行規則の解説",
+          "href": "guides/governance/08_local-government-cybersecurity-governance-guide.html"
+        }
+      ],
+      "keywords": [
+        "実装ギャップ",
+        "地方自治法",
+        "施行規則",
+        "情報セキュリティポリシー",
+        "三層分離",
+        "ゼロトラスト",
+        "特定個人情報",
+        "ログ分析",
+        "自己点検",
+        "内部監査"
+      ],
+      "related_issues": [
+        86,
+        12,
+        8
       ]
     },
     {
@@ -1343,6 +1420,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-24",
+      "label": "研究・技術検証",
+      "title": "自治体セキュリティ制度・政策の実装ギャップ研究レポート（11）を公開、個別自治体匿名化方針を整備",
+      "summary": "6団体の匿名化調査と全国一次実態データ（監査実施率42.8%・PPC立入検査事例集・R7検証報告）を突き合わせた研究レポート（HTML/Markdown）、匿名化集計CSV・空テンプレートCSVを公開し、共通研究方針へ公開版と内部検証版の分離原則を追記（#86・#8）",
+      "item_id": "research-11-policy-gap"
+    },
     {
       "date": "2026-12-24",
       "label": "研究・技術検証",
