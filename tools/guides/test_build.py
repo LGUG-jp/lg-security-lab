@@ -160,6 +160,25 @@ class GuideBuildTest(unittest.TestCase):
         numbers = [s.name[:2] for s in sources]
         self.assertEqual(numbers, ["01", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10"])
 
+    def test_favicon_embedding_normalizes_crlf_and_prefers_root_dir(self):
+        import base64
+
+        tmp, root = self._make_temp_repo()
+        with tmp:
+            g_dir = root / "docs" / "guides" / "sample"
+            g_dir.mkdir(parents=True)
+            g = g_dir / "01_sample.md"
+            g.write_text("# サンプル\n\n## 本文\n\nテスト\n", encoding="utf-8")
+            fav = root / "docs" / "favicon.svg"
+            svg_lf = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8">\n<rect width="8" height="8"/>\n</svg>\n'
+            fav.write_bytes(svg_lf.encode("utf-8"))
+            html_lf = render_guide_html(g, {g.resolve()}, root)
+            fav.write_bytes(svg_lf.replace("\n", "\r\n").encode("utf-8"))
+            html_crlf = render_guide_html(g, {g.resolve()}, root)
+            self.assertEqual(html_lf, html_crlf)
+            expected_b64 = base64.b64encode(svg_lf.encode("utf-8")).decode("ascii")
+            self.assertIn(f'href="data:image/svg+xml;base64,{expected_b64}"', html_crlf)
+
 
 if __name__ == "__main__":
     unittest.main()

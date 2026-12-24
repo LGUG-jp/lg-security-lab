@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
 <title>独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
 body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
@@ -92,7 +93,7 @@ footer { margin-top: 3em; color: #435773 }
 <li class="level-2"><a href="#section-3">3. 集計結果（正解表 v1.0.0 との照合）</a></li>
 <li class="level-3"><a href="#section-4">ケース別詳細</a></li>
 <li class="level-3"><a href="#section-5">隔離環境での再実測（更新確認・利用統計送信停止の追加後）</a></li>
-<li class="level-3"><a href="#section-6">第 1.1 版 追記実測：C03 要因切り分け（2×2 条件）と実サーバ規模ベンチマーク</a></li>
+<li class="level-3"><a href="#section-6">第 1.2 版 追記実測：C03 要因切り分け（2×2 条件）と実サーバ規模ベンチマーク</a></li>
 <li class="level-4"><a href="#section-7">(1) C03 の 2×2 要因切り分け結果</a></li>
 <li class="level-4"><a href="#section-8">(2) 実サーバ規模（合成 500〜3,000 パッケージ）ベンチマーク結果</a></li>
 <li class="level-2"><a href="#section-9">4. 実験から得られた解釈・限界と自治体での適用条件</a></li>
@@ -103,8 +104,14 @@ footer { margin-top: 3em; color: #435773 }
 <article>
 <h1>独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証</h1>
 <ul>
-<li><strong>関連 Issue・報告版・観測日・基準日</strong>：Issue #83 ／ 第 1 版 ／ 観測日・基準日 2026年12月23日</li>
-<li><strong>変更履歴</strong>：2026年12月23日 初版作成（Part 1 ガイド 09 と同時公開）／ 同日 外部通信遮断環境（<code>unshare -rn</code> + <code>iptables</code>）での再実測結果を追記</li>
+<li><strong>関連 Issue・報告版・観測日・基準日</strong>：Issue #83・#113 ／ 第1.2版 ／ 観測日・基準日 2026年12月24日</li>
+<li><strong>変更履歴</strong>：2026年12月23日 初版作成（Part 1 ガイド 09 と同時公開）／ 同日 外部通信遮断環境（<code>unshare -rn</code> + <code>iptables</code>）での再実測結果を追記 ／ 第1.1版（同日）実務上の要点を冒頭に移動 ／ 第1.2版（2026年12月24日）<code>C03</code> 2×2 要因切り分けおよび実サーバ規模（500〜3,000 パッケージ）ベンチマークを追記。</li>
+</ul>
+<p><strong>検出0件の報告で確認すること（実務提案）</strong></p>
+<p><strong>何が分かったか</strong>　同じ条件で結果が繰り返し一致しても、点検対象をすべて識別できたとは限りません。合成データの検証では、同じ構成（C03）でも条件によって検出数が0件と77件に分かれ、別の構成（C08）では独自の部品を識別できませんでした。</p>
+<p><strong>自治体にどう関係するか</strong>　委託先の報告が「検出0件」だけでは、業務システムのどの部品まで確認できたかが分かりません。対象外の部品を見落とすと、必要な更新の判断が遅れます。</p>
+<p><strong>明日から何をすればよいか</strong>　自庁で検査ツールを導入しなくても始められます。業務主管課と情報システム担当で、まず1システムの直近の保守報告書と契約仕様書を照合します。検査対象と対象外の部品が分からない場合は、第5章の表を使って保守事業者に確認します。</p>
+<ul>
 <li><strong>業務上の問い</strong>：自治体の情報システム担当者が閉域の Linux / OSS 環境を点検する際、SBOM 生成と脆弱性 DB のオフライン持ち込みでどこまで自動検出でき、DB サイズ・持ち込み手順・人の確認工数はどの程度残るか。</li>
 <li><strong>判断の目安</strong>：標準パッケージ管理下の既知脆弱性（<code>C01</code>〜<code>C04</code>）に対する見逃し（FN）を 0 件に抑えつつ、1 回の持ち込み・突合にかかる準備・確認工数を自治体の定例運用（週次〜月次）で回せる範囲に収められるかを実務適用の目安とする。</li>
 <li><strong>対象と対象外</strong>：
@@ -163,6 +170,106 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-labelledby="t01a d01a">
+  <title id="t01a">オフライン SBOM 生成と脆弱性 DB 持ち込み突合の検証フローと実測容量</title>
+  <desc id="d01a">オンライン側での脆弱性DB取得・アーカイブ化（約155MB）、エアギャップ境界でのSHA-256照合と展開（1.9GB）、閉域隔離環境（unshare -rnとiptables DROP、通信0件）でのSBOM生成と自動突合の流れを示す図。</desc>
+  <defs>
+    <marker id="a01a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="a01a-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="a01a-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="a01a-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#6d28d9"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="420" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">オフライン SBOM 生成・脆弱性 DB 持ち込み突合の全体フローと実測容量</text>
+  <text x="360" y="47" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">検証ツール：Trivy v0.77.0 ／ 対象：合成データ 8 ケース（C01〜C08）</text>
+
+  <rect x="16" y="64" width="186" height="296" rx="8" fill="#eff6ff" stroke="#0369a1" stroke-width="1.6"/>
+  <rect x="16" y="64" width="186" height="28" rx="8" fill="#0369a1"/>
+  <rect x="16" y="80" width="186" height="12" fill="#0369a1"/>
+  <text x="109" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. オンライン側（準備）</text>
+
+  <rect x="26" y="106" width="166" height="68" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="109" y="125" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0369a1">公開 DB を取得</text>
+  <text x="109" y="143" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">--download-db-only</text>
+  <text x="109" y="160" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">所要：約 16 秒（初回実測）</text>
+
+  <line x1="109" y1="174" x2="109" y2="196" stroke="#0369a1" stroke-width="1.8" marker-end="url(#a01a-blue)"/>
+
+  <rect x="26" y="202" width="166" height="84" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="109" y="221" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">セットで圧縮・記録</text>
+  <text x="109" y="239" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">trivy.db（展開後 1.9 GB）</text>
+  <text x="109" y="256" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#b45309">＋ metadata.json（必須）</text>
+  <text x="109" y="274" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#0369a1">→ .tar.gz：約 155 MB</text>
+
+  <rect x="26" y="298" width="166" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="109" y="317" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">持込前の注意点</text>
+  <text x="109" y="335" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#78350f">無害化 GW の 100 MB 制限等</text>
+
+  <rect x="218" y="64" width="114" height="296" rx="8" fill="#fff7ed" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="275" y="87" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">2. 持込境界</text>
+  <text x="275" y="104" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#b45309">（エアギャップ）</text>
+
+  <line x1="202" y1="240" x2="226" y2="240" stroke="#b45309" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#a01a-amber)"/>
+
+  <rect x="228" y="132" width="94" height="68" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+  <text x="275" y="151" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">持込検査</text>
+  <text x="275" y="168" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">原本非改変の検査</text>
+  <text x="275" y="182" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="9" fill="#b45309">※変換伴う無害化は</text>
+  <text x="275" y="194" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="9" fill="#b45309">ハッシュ変化に注意</text>
+
+  <rect x="228" y="212" width="94" height="66" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+  <text x="275" y="232" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">SHA-256 照合</text>
+  <text x="275" y="250" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">別経路で原本照合</text>
+  <text x="275" y="266" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#b91c1c">不一致なら中止</text>
+
+  <line x1="322" y1="240" x2="344" y2="240" stroke="#b45309" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#a01a-amber)"/>
+
+  <rect x="348" y="64" width="356" height="296" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+  <rect x="348" y="64" width="356" height="28" rx="8" fill="#0f766e"/>
+  <rect x="348" y="80" width="356" height="12" fill="#0f766e"/>
+  <text x="526" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. 閉域側（外部通信遮断：unshare -rn ＋ iptables DROP）</text>
+
+  <rect x="360" y="102" width="160" height="84" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="440" y="119" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">Step 1：SBOM 生成</text>
+  <text x="440" y="135" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">条件 A：全ケースで fs</text>
+  <text x="440" y="149" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">条件 B：Debian のみ</text>
+  <text x="440" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">OS 情報補完＋rootfs</text>
+  <text x="440" y="178" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#5b21b6">→ CycloneDX JSON</text>
+
+  <line x1="520" y1="144" x2="538" y2="144" stroke="#6d28d9" stroke-width="2" marker-end="url(#a01a-purple)"/>
+
+  <rect x="544" y="102" width="148" height="84" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+  <text x="618" y="122" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#5b21b6">Step 2：DB 突合</text>
+  <text x="618" y="141" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">trivy sbom --offline-scan</text>
+  <text x="618" y="157" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">更新確認・統計送信を停止</text>
+  <text x="618" y="174" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#0f766e">8 ケース計 3 秒未満</text>
+
+  <rect x="360" y="196" width="154" height="72" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="437" y="216" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">展開済みキャッシュ DB</text>
+  <text x="437" y="234" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">trivy.db（1.9 GB）</text>
+  <text x="437" y="249" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">＋ metadata.json</text>
+  <text x="437" y="263" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#475569">2 世代保持で約 3.8 GB+</text>
+
+  <path d="M 514 232 L 618 232 L 618 192" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#a01a-teal)"/>
+
+  <rect x="360" y="282" width="332" height="66" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+  <text x="526" y="302" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">隔離再実測で確認した事実（両条件各 2 回）</text>
+  <text x="526" y="320" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">・通信ログ（ip -s link / iptables / /proc/net/snmp）：0 件</text>
+  <text x="526" y="338" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#1e293b">・再現性：条件 A・B とも全 8 ケース判定＆CVE 一覧 SHA-256 一致</text>
+
+  <rect x="16" y="370" width="688" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="387" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">自庁で確認すること：自庁のファイル持込容量制限と検査手順（原本非改変か変換ありか）を確認する</text>
+  <text x="360" y="403" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#475569">※Java（JAR）を含む場合は trivy-java.db の追加持込が必要。実サーバ規模のメモリ消費・トリアージ人手は別途検証対象</text>
+</svg></div><figcaption>オフライン SBOM 生成と脆弱性 DB 持ち込み突合の検証フローと実測容量</figcaption></figure>
 <h2 id="section-2">2. 検証手順・比較条件と計画との差</h2>
 <p>再現手順とスクリプトは <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/closed-network-sbom-offline/README.md">lab/closed-network-sbom-offline/README.md</a> に収録しています（<code>setup_fixtures.py</code> で 8 ケースの合成データを初期化し、<code>run_offline_validation.py --condition both --runs 2</code> で条件 A・条件 B を閉域想定で各 2 回実行します）。</p>
 <ul>
@@ -334,7 +441,7 @@ footer { margin-top: 3em; color: #435773 }
 </ul>
 </li>
 </ul>
-<h3 id="section-6">第 1.1 版 追記実測：<code>C03</code> 要因切り分け（2×2 条件）と実サーバ規模ベンチマーク</h3>
+<h3 id="section-6">第 1.2 版 追記実測：<code>C03</code> 要因切り分け（2×2 条件）と実サーバ規模ベンチマーク</h3>
 <p>第 1 版で未確定とした <code>C03</code> の検出差の要因切り分けと、実サーバ規模（500〜3,000 パッケージ）での計算資源・出力規模の検証を、追加再現スクリプト（<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/closed-network-sbom-offline/run_phase2_benchmark.py">run_phase2_benchmark.py</a>）により同一 DB・オフライン実行オプション（<code>--offline-scan --skip-version-check --disable-telemetry --skip-db-update --skip-java-db-update</code>、プロキシ環境変数消去）で各 2 回実測しました。</p>
 <ul>
 <li><strong>実行環境・DB 版</strong>：Linux x86_64、Python 3、Trivy <code>v0.77.0</code>、<code>mirror.gcr.io/aquasec/trivy-db:2</code>（<code>UpdatedAt: 2026-12-24T01:36:47Z</code>、<code>trivy.db</code> SHA-256: <code>6f7c21ec17068d1f04506986703eeb587a69ac57ec8087ff25b0d96346694a43</code>、アーカイブ <code>148.51 MiB</code>）</li>
@@ -436,7 +543,7 @@ footer { margin-top: 3em; color: #435773 }
 <ol>
 <li><strong>「エラーなし・検出 0 件」を安全と誤認するリスク（<code>C03</code>・<code>C08</code>）</strong>
 <ul>
-<li>第 1.1 版の 2×2 切り分け実測により、Debian 系 <code>C03</code> の検出差（0 件 vs 77 件）の決定的要因は <code>/etc/debian_version</code> の有無であることが確定しました（<code>/etc/os-release</code> だけでは OS 未識別となり 0 件終了）。あわせて、<code>trivy rootfs</code> は言語ロックファイルを抽出しないのに対し、<code>trivy fs</code> は <code>/etc/debian_version</code> が揃っていれば OS と言語ロックファイルの双方を 1 回で抽出できます。</li>
+<li>第 1.2 版の 2×2 切り分け実測により、Debian 系 <code>C03</code> の検出差（0 件 vs 77 件）の決定的要因は <code>/etc/debian_version</code> の有無であることが確定しました（<code>/etc/os-release</code> だけでは OS 未識別となり 0 件終了）。あわせて、<code>trivy rootfs</code> は言語ロックファイルを抽出しないのに対し、<code>trivy fs</code> は <code>/etc/debian_version</code> が揃っていれば OS と言語ロックファイルの双方を 1 回で抽出できます。</li>
 <li>同様に、パッケージ管理外の独自バイナリ（<code>C08</code>）はコンポーネント数 0 のまま正常終了します。</li>
 <li><strong>運用への反映</strong>：閉域で SBOM 突合を運用する際は、検出件数を見る前に「SBOM 内の OS 識別情報とコンポーネント数が期待どおり抽出されているか」を必ず人が確認するチェックゲートを入れる必要があります。</li>
 </ul>
@@ -448,16 +555,94 @@ footer { margin-top: 3em; color: #435773 }
 </li>
 <li><strong>本検証の限界と残る確認事項</strong>
 <ul>
-<li>第 1.1 版で 3,000 パッケージ規模の合成構成における処理時間（0.5 秒未満）と最大 RSS（約 162 MiB）は実測済みですが、実運用でのトリアージ人手工数（重複排除・到達可能性確認・VEX 活用）は対象システムの構成に依存するため、各団体の試行で確認が必要です。</li>
+<li>第 1.2 版で 3,000 パッケージ規模の合成構成における処理時間（0.5 秒未満）と最大 RSS（約 162 MiB）は実測済みですが、実運用でのトリアージ人手工数（重複排除・到達可能性確認・VEX 活用）は対象システムの構成に依存するため、各団体の試行で確認が必要です。</li>
 <li>Java（JAR ファイル群）を含む場合は追加で <code>trivy-java.db</code> の持ち込みが必要になります。</li>
 <li>Windows の MSI / クライアントアプリ（Chrome・Adobe Acrobat Reader・7-Zip 等）やネットワーク機器・サーバ BMC ファームウェアの更新運用手順は、<a href="../closed-network/2026/10_closed-network-patch-and-update-operations-guide.html">閉域環境のパッチ・更新運用 実践ガイド（ガイド 10）</a> で整理しています。</li>
 </ul>
 </li>
 </ol>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-labelledby="t01b d01b">
+  <title id="t01b">検出0件の死角（C03・C08・C05）と自治体担当者の確認ゲート</title>
+  <desc id="d01b">検証で観測されたC03の0件と77件の差、C08の独自バイナリ部品数0での正常終了、C05の過去想定と最新DBの差の3事例と、それらを見落とさないための確認ゲートおよび保守事業者照会の流れを示す図。</desc>
+  <defs>
+    <marker id="a01b-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="a01b-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="420" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">「エラーなし・検出 0 件」を安全と誤認しないための確認ゲート</text>
+  <text x="360" y="47" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">合成データ 8 ケースの検証で見えた 3 つの落とし穴と、報告書受領時に確認すべき順序</text>
+
+  <rect x="18" y="64" width="218" height="140" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <rect x="18" y="64" width="218" height="28" rx="8" fill="#b91c1c"/>
+  <rect x="18" y="80" width="218" height="12" fill="#b91c1c"/>
+  <text x="127" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">事例 1：C03（OS 未識別）</text>
+  <text x="127" y="112" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">条件 A：0 件 → 条件 B：77 件</text>
+  <text x="127" y="133" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">条件 A では OS 情報が none</text>
+  <text x="127" y="151" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">条件 B で Debian 11.0 認識</text>
+  <text x="127" y="170" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#7f1d1d">エラーなしで終了しても</text>
+  <text x="127" y="187" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#7f1d1d">対象を識別できていない恐れ</text>
+
+  <rect x="251" y="64" width="218" height="140" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <rect x="251" y="64" width="218" height="28" rx="8" fill="#b91c1c"/>
+  <rect x="251" y="80" width="218" height="12" fill="#b91c1c"/>
+  <text x="360" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">事例 2：C08（独自バイナリ）</text>
+  <text x="360" y="112" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">部品数 0・検出 0 件で正常終了</text>
+  <text x="360" y="133" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">パッケージ管理外の独自実行</text>
+  <text x="360" y="151" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">ファイルは自動抽出されない</text>
+  <text x="360" y="170" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#7f1d1d">自動突合の死角になるため</text>
+  <text x="360" y="187" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#7f1d1d">「対象外」として人確認が必要</text>
+
+  <rect x="484" y="64" width="218" height="140" rx="8" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="484" y="64" width="218" height="28" rx="8" fill="#d97706"/>
+  <rect x="484" y="80" width="218" height="12" fill="#d97706"/>
+  <text x="593" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">事例 3：C05（想定の陳腐化）</text>
+  <text x="593" y="112" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">「修正済み」想定から 5 件検出</text>
+  <text x="593" y="133" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">事前正解表では非該当とした</text>
+  <text x="593" y="151" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">版に 2026 年公表の CVE が存在</text>
+  <text x="593" y="170" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#78350f">過去の「安全」判断を固定せず</text>
+  <text x="593" y="187" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#78350f">DB 更新日と持込日を記録・再確認</text>
+
+  <line x1="127" y1="204" x2="127" y2="230" stroke="#b91c1c" stroke-width="2" marker-end="url(#a01b-red)"/>
+  <line x1="360" y1="204" x2="360" y2="230" stroke="#b91c1c" stroke-width="2" marker-end="url(#a01b-red)"/>
+  <line x1="593" y1="204" x2="593" y2="230" stroke="#b91c1c" stroke-width="2" marker-end="url(#a01b-red)"/>
+
+  <rect x="18" y="236" width="684" height="126" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+  <rect x="18" y="236" width="684" height="28" rx="8" fill="#0f766e"/>
+  <rect x="18" y="252" width="684" height="12" fill="#0f766e"/>
+  <text x="360" y="255" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">実務で必ず通す「人の確認ゲート」（検出件数を見る前に確認する順序）</text>
+
+  <rect x="30" y="274" width="198" height="76" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="129" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">Gate 1：認識の確認</text>
+  <text x="129" y="313" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">OS・部品名・版が</text>
+  <text x="129" y="329" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">期待どおり抽出されたか</text>
+  <text x="129" y="344" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#475569">（未確認なら判定保留）</text>
+
+  <line x1="228" y1="312" x2="256" y2="312" stroke="#0f766e" stroke-width="2" marker-end="url(#a01b-teal)"/>
+
+  <rect x="262" y="274" width="198" height="76" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="361" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">Gate 2：範囲と DB の確認</text>
+  <text x="361" y="313" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">検査対象外の部品と</text>
+  <text x="361" y="329" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">使用 DB の更新日を確認</text>
+  <text x="361" y="344" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#475569">（台帳・契約仕様と照合）</text>
+
+  <line x1="460" y1="312" x2="488" y2="312" stroke="#0f766e" stroke-width="2" marker-end="url(#a01b-teal)"/>
+
+  <rect x="494" y="274" width="196" height="76" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="592" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">Gate 3：対応と照会</text>
+  <text x="592" y="313" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">業務影響と緊急度で優先順位</text>
+  <text x="592" y="329" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">延期分は代替策・再確認日</text>
+  <text x="592" y="344" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#475569">（保守事業者へ照会・定例確認）</text>
+
+  <rect x="18" y="374" width="684" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="395" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#1e293b">※C03 はファイル追加と実行方式変更を同時に行ったため、どちらが寄与したかは未確定（2 条件の切り分けは後続課題）</text>
+</svg></div><figcaption>検出0件の死角（C03・C08・C05）と自治体担当者の確認ゲート</figcaption></figure>
 <h2 id="section-10">5. 自治体で検証結果をどう使うか（独自提案）</h2>
-<p><strong>何が分かったか。</strong> 同じ条件で結果が繰り返し一致しても、点検対象をすべて識別できたとは限りません。C03 では条件によって検出数が0件と77件に分かれ、C08 では独自の部品を識別できませんでした。</p>
-<p><strong>自治体にどう関係するか。</strong> 委託先の報告が「検出0件」だけでは、業務システムのどの部品まで確認できたかが分かりません。対象外の部品を見落とすと、必要な更新の判断が遅れます。</p>
-<p><strong>明日から何をすればよいか。</strong> 自庁で検査ツールを導入しなくても始められます。業務主管課と情報システム担当で、まず1システムの直近の保守報告書と契約仕様書を照合します。</p>
+<p>保守報告書の内容に応じて、次の表から確認事項を選びます。</p>
 <div class="scroll"><table>
 <thead>
 <tr>

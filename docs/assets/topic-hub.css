@@ -478,10 +478,10 @@
 
 .index-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: 16px 24px;
   align-items: center;
-  padding: 14px 18px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -536,9 +536,15 @@
 
 .index-row-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
   gap: 8px;
-  justify-content: flex-end;
+}
+
+.index-row-actions .btn {
+  width: 100%;
+  justify-content: center;
+  white-space: nowrap;
 }
 
 .hub-return-bar {
@@ -583,6 +589,22 @@
 
   .step-pair-three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .index-row {
+    grid-template-columns: 1fr;
+  }
+
+  .index-row-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .index-row-actions .btn {
+    width: auto;
   }
 }
 

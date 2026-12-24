@@ -44,7 +44,21 @@ export function computeTopicCounts(items, themeId) {
   return { items: matched, counts: byType };
 }
 
-function renderActionLinks(item, rootPrefix, buttonSizeClass = "") {
+function isSelfTopicHref(href, currentThemeId) {
+  if (!href || !currentThemeId) return false;
+  const normalized = href.replace(/^\.?\//, "").split(/[?#]/)[0];
+  return (
+    normalized === `topics/${currentThemeId}/index.html` ||
+    normalized === `topics/${currentThemeId}/` ||
+    normalized === `topics/${currentThemeId}`
+  );
+}
+
+function getVisibleSecondaryActions(item, currentThemeId = "") {
+  return (item.secondaryActions || []).filter((act) => !isSelfTopicHref(act.url, currentThemeId));
+}
+
+function renderActionLinks(item, rootPrefix, buttonSizeClass = "", currentThemeId = "", useModalForMulti = false) {
   const size = buttonSizeClass ? ` ${buttonSizeClass}` : "";
   const primaryHref = resolveTopicHref(item.primaryAction.url, rootPrefix);
   const primaryClass = item.type === "training" && !buttonSizeClass ? "btn btn-blue" : `btn btn-primary${size}`;
@@ -52,7 +66,15 @@ function renderActionLinks(item, rootPrefix, buttonSizeClass = "") {
     `<a class="${primaryClass}" href="${escapeHtml(primaryHref)}" target="_blank" rel="noopener">${escapeHtml(item.primaryAction.label)} <span aria-hidden="true">↗</span></a>`,
   ];
 
-  for (const act of item.secondaryActions || []) {
+  const visibleSecondary = getVisibleSecondaryActions(item, currentThemeId);
+  if (useModalForMulti && visibleSecondary.length >= 2) {
+    links.push(
+      `<button type="button" class="btn btn-outline${size}" data-open-detail="${escapeHtml(item.id)}">詳細・配布物</button>`
+    );
+    return links.join("\n                ");
+  }
+
+  for (const act of visibleSecondary) {
     const href = resolveTopicHref(act.url, rootPrefix);
     if (act.download) {
       links.push(
@@ -89,7 +111,7 @@ export function resolveHubAnchorId(item, rootPrefix = "../../", existingAnchorMa
   return HUB_ANCHOR_ID_MAP[item.id] || item.id;
 }
 
-export function renderHubIndexRow(item, rootPrefix = "../../", anchorId = null) {
+export function renderHubIndexRow(item, rootPrefix = "../../", anchorId = null, currentThemeId = "") {
   const rowId = anchorId || resolveHubAnchorId(item, rootPrefix);
   const typePill = item.type === "tool"
     ? '<span class="index-pill index-pill-tool">Webツール</span>'
@@ -112,12 +134,12 @@ export function renderHubIndexRow(item, rootPrefix = "../../", anchorId = null) 
                 <p>${escapeHtml(item.description)}</p>
               </div>
               <div class="index-row-actions">
-                ${renderActionLinks(item, rootPrefix, "btn-sm")}
+                ${renderActionLinks(item, rootPrefix, "btn-sm", currentThemeId, true)}
               </div>
             </article>`;
 }
 
-export function renderTopicCard(item, rootPrefix = "../../") {
+export function renderTopicCard(item, rootPrefix = "../../", currentThemeId = "") {
   const metaLines = [];
   if (item.audiences && item.audiences.length) {
     metaLines.push(`対象：${escapeHtml(item.audiences.join("・"))}`);
@@ -140,13 +162,113 @@ export function renderTopicCard(item, rootPrefix = "../../") {
           <p>${escapeHtml(item.description)}</p>
           ${metaHtml}
           <div class="card-footer action-group resource-actions">
-            ${renderActionLinks(item, rootPrefix)}
+            ${renderActionLinks(item, rootPrefix, "", currentThemeId)}
           </div>
         </article>`;
 }
 
 export function renderEmptyTopicNotice() {
   return '<p class="topic-empty-message">現在公開中の資料はありません。</p>';
+}
+
+function tagClassForType(type) {
+  if (type === "training") return "tag tag-training";
+  if (type === "tool") return "tag tag-tool";
+  if (type === "quiz") return "tag tag-quiz";
+  if (type === "research") return "tag tag-research";
+  return "tag tag-guide";
+}
+
+function ensureTopicDetailDialog(doc) {
+  let dialog = doc.getElementById && doc.getElementById("detail-dialog");
+  if (dialog) return dialog;
+  if (typeof doc.createElement !== "function" || !doc.body) return null;
+
+  dialog = doc.createElement("dialog");
+  dialog.id = "detail-dialog";
+  dialog.className = "detail-dialog";
+  dialog.setAttribute("aria-labelledby", "dialog-title");
+  dialog.innerHTML = `
+    <div class="dialog-head">
+      <div>
+        <div class="meta-tags" id="dialog-tags" style="margin-bottom:6px;"></div>
+        <h2 id="dialog-title" style="font-size:1.1rem;"></h2>
+      </div>
+      <button type="button" class="dialog-close" id="dialog-close-btn" aria-label="詳細を閉じる">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+  `;
+  doc.body.appendChild(dialog);
+
+  const closeBtn = dialog.querySelector("#dialog-close-btn");
+  if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  return dialog;
+}
+
+export function openTopicDetailModal(doc, item, rootPrefix = "../../", currentThemeId = "") {
+  const dialog = ensureTopicDetailDialog(doc);
+  if (!dialog) return false;
+
+  const tagsEl = dialog.querySelector("#dialog-tags");
+  const titleEl = dialog.querySelector("#dialog-title");
+  const bodyEl = dialog.querySelector("#dialog-body");
+  if (!tagsEl || !titleEl || !bodyEl) return false;
+
+  tagsEl.innerHTML = `
+    <span class="${tagClassForType(item.type)}">${escapeHtml(item.typeLabel || "")}</span>
+    <span class="tag tag-neutral">${escapeHtml(item.version || "")}</span>
+    <span class="tag tag-neutral">${escapeHtml(item.formatLabel || "")}</span>
+  `;
+  titleEl.textContent = item.title || "";
+
+  const shortcutsHtml = item.shortcuts
+    ? `<div style="font-size:0.82rem;color:var(--ink-muted);background:var(--section-bg);padding:10px 12px;border-radius:var(--radius-sm);"><strong>操作キー：</strong>${escapeHtml(item.shortcuts)}</div>`
+    : "";
+
+  const primaryHref = resolveTopicHref(item.primaryAction.url, rootPrefix);
+  const visibleSecondary = getVisibleSecondaryActions(item, currentThemeId);
+
+  bodyEl.innerHTML = `
+    <p style="margin:0;font-size:0.9rem;color:var(--ink);">${escapeHtml(item.description || "")}</p>
+    <dl class="dialog-meta-grid">
+      <div><dt>対象者</dt><dd>${escapeHtml((item.audiences || []).join(" / "))}</dd></div>
+      <div><dt>テーマ</dt><dd>${escapeHtml((item.themes || []).join(" / "))}</dd></div>
+      <div><dt>情報基準日</dt><dd class="tabular">${escapeHtml(item.referenceDate || "")}</dd></div>
+      <div><dt>最終改訂日</dt><dd class="tabular">${escapeHtml(item.updatedAt || "")}</dd></div>
+    </dl>
+    ${shortcutsHtml}
+    <div class="dialog-links">
+      <a class="dialog-link-row is-primary" href="${escapeHtml(primaryHref)}" target="_blank" rel="noopener">
+        <span>${escapeHtml(item.primaryAction.label)}</span>
+        <span class="dialog-link-sub">公開ページを開く ↗</span>
+      </a>
+      ${visibleSecondary.map((act) => {
+        const href = resolveTopicHref(act.url, rootPrefix);
+        const isDownload = Boolean(act.download);
+        const linkAttrs = isDownload
+          ? `download="${escapeHtml(act.download)}"`
+          : 'target="_blank" rel="noopener"';
+        const indicator = isDownload ? " ↓" : " ↗";
+        return `
+        <a class="dialog-link-row" href="${escapeHtml(href)}" ${linkAttrs}>
+          <span>${escapeHtml(act.label)}</span>
+          <span class="dialog-link-sub">${escapeHtml(act.sub || "")}${indicator}</span>
+        </a>`;
+      }).join("")}
+    </div>
+  `;
+
+  if (typeof dialog.showModal === "function") {
+    dialog.showModal();
+  }
+  return true;
 }
 
 export async function syncTopicPage(doc = document, fetchImpl = fetch) {
@@ -161,6 +283,7 @@ export async function syncTopicPage(doc = document, fetchImpl = fetch) {
   try {
     const loaded = await fetchCatalog(catalogUrl, fetchImpl);
     const { items, counts } = computeTopicCounts(loaded.items, themeId);
+    const itemById = new Map(items.map((item) => [item.id, item]));
 
     for (const el of doc.querySelectorAll("[data-topic-count]")) {
       const key = el.dataset.topicCount;
@@ -188,11 +311,23 @@ export async function syncTopicPage(doc = document, fetchImpl = fetch) {
       if (style === "hub-index") {
         const existingAnchors = collectExistingAnchorMap(listEl);
         listEl.innerHTML = filtered
-          .map((item) => renderHubIndexRow(item, rootPrefix, resolveHubAnchorId(item, rootPrefix, existingAnchors)))
+          .map((item) => renderHubIndexRow(item, rootPrefix, resolveHubAnchorId(item, rootPrefix, existingAnchors), themeId))
           .join("\n");
       } else {
-        listEl.innerHTML = filtered.map((item) => renderTopicCard(item, rootPrefix)).join("\n");
+        listEl.innerHTML = filtered.map((item) => renderTopicCard(item, rootPrefix, themeId)).join("\n");
       }
+    }
+
+    if (typeof doc.addEventListener === "function" && !body.dataset.topicDetailBound) {
+      body.dataset.topicDetailBound = "true";
+      doc.addEventListener("click", (e) => {
+        const btn = e.target && typeof e.target.closest === "function"
+          ? e.target.closest("[data-open-detail]")
+          : null;
+        if (!btn) return;
+        const item = itemById.get(btn.dataset.openDetail);
+        if (item) openTopicDetailModal(doc, item, rootPrefix, themeId);
+      });
     }
     return true;
   } catch (_) {

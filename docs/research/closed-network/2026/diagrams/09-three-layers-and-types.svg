@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img" aria-labelledby="t09a d09a">
+  <title id="t09a">閉域環境の3類型と更新プログラム・脆弱性情報の持ち込みルート比較図</title>
+  <desc id="d09a">外部公開面から見えない閉域内部に対し、1.完全オフライン（媒体持込・無害化）、2.閉域網中継（LGWAN・中継サーバ）、3.限定外部通信（LBO・許可FQDN）の3類型で更新経路と運用制約が異なることを示す図。</desc>
+  <defs>
+    <marker id="a09-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="a09-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="a09-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="470" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="bold" fill="#0b1f3a">閉域の 3 類型と更新プログラム・脆弱性情報の持ち込みルート（独自提案）</text>
+  <text x="360" y="47" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" fill="#475569">外部公開面（地方版 ASM 等）からは閉域内部をスキャンできないため、類型に応じた更新・把握の仕組みが必要</text>
+
+  <text x="98" y="72" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#475569">外部（インターネット側）</text>
+  <text x="330" y="72" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">境界・持ち込みルート</text>
+  <text x="580" y="72" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f3460">内部閉域面（自治体環境）</text>
+
+  <rect x="16" y="82" width="164" height="318" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="16" y="82" width="164" height="28" rx="8" fill="#475569"/>
+  <rect x="16" y="98" width="164" height="12" fill="#475569"/>
+  <text x="98" y="101" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">更新元・公開情報</text>
+
+  <rect x="26" y="122" width="144" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="98" y="143" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">OS・アプリ更新</text>
+  <text x="98" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">Windows / Linux / 3rd</text>
+
+  <rect x="26" y="194" width="144" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="98" y="215" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">公開脆弱性 DB</text>
+  <text x="98" y="234" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">JVN / OSV / trivy.db</text>
+
+  <rect x="26" y="266" width="144" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="98" y="287" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">定義ファイル等</text>
+  <text x="98" y="306" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">ウイルス対策 / FW</text>
+
+  <rect x="26" y="338" width="144" height="50" rx="6" fill="#fff7ed" stroke="#d97706" stroke-width="1.2"/>
+  <text x="98" y="358" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#92400e">外部公開面のみ可視</text>
+  <text x="98" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#78350f">地方版 ASM・外部診断</text>
+
+  <rect x="210" y="82" width="494" height="98" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <rect x="210" y="82" width="16" height="98" rx="4" fill="#b91c1c"/>
+  <text x="238" y="102" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#991b1b">類型 1：完全オフライン（物理隔離・論理接続なし）</text>
+
+  <line x1="180" y1="138" x2="230" y2="138" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#a09-red)"/>
+  <rect x="236" y="112" width="194" height="58" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="333" y="131" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">媒体持込・無害化・照合</text>
+  <text x="333" y="148" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">記録媒体 / 無害化 GW / ハッシュ検証</text>
+  <text x="333" y="163" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#b91c1c">※手作業の工数大・更新遅延に注意</text>
+
+  <line x1="430" y1="138" x2="454" y2="138" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#a09-red)"/>
+  <rect x="460" y="112" width="234" height="58" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="577" y="131" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">マイナンバー系・スタンドアロン</text>
+  <text x="577" y="148" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">施設設備系・完全隔離サーバ</text>
+  <text x="577" y="163" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">境界リスク最小／オフライン突合で把握</text>
+
+  <rect x="210" y="192" width="494" height="98" rx="8" fill="#eff6ff" stroke="#0369a1" stroke-width="1.5"/>
+  <rect x="210" y="192" width="16" height="98" rx="4" fill="#0369a1"/>
+  <text x="238" y="212" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#0369a1">類型 2：閉域網中継（LGWAN・中継サーバ経由）</text>
+
+  <line x1="180" y1="248" x2="230" y2="248" stroke="#0369a1" stroke-width="2" marker-end="url(#a09-blue)"/>
+  <rect x="236" y="222" width="194" height="58" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="333" y="241" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0369a1">中継サーバ・運用管理補助環境</text>
+  <text x="333" y="258" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">WSUS / ローカルミラー / 資産管理</text>
+  <text x="333" y="273" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#0369a1">※WSUS 非推奨化・中継点防御が課題</text>
+
+  <line x1="430" y1="248" x2="454" y2="248" stroke="#0369a1" stroke-width="2" marker-end="url(#a09-blue)"/>
+  <rect x="460" y="222" width="234" height="58" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="577" y="241" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">LGWAN 接続系・閉域業務サーバ</text>
+  <text x="577" y="258" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">ガバメントクラウド閉域接続環境</text>
+  <text x="577" y="273" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">一括配信と責任分界の設計が鍵</text>
+
+  <rect x="210" y="302" width="494" height="98" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="210" y="302" width="16" height="98" rx="4" fill="#0f766e"/>
+  <text x="238" y="322" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="bold" fill="#0f766e">類型 3：限定外部通信（LBO・許可 FQDN のみ通す）</text>
+
+  <line x1="180" y1="358" x2="230" y2="358" stroke="#0f766e" stroke-width="2" stroke-dasharray="6,2" marker-end="url(#a09-teal)"/>
+  <rect x="236" y="332" width="194" height="58" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="333" y="351" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0f766e">LBO・クラウドプロキシ制御</text>
+  <text x="333" y="368" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">更新先 FQDN / CDN のみ限定許可</text>
+  <text x="333" y="383" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#0f766e">※許可先追従と端末側 EDR が必須</text>
+
+  <line x1="430" y1="358" x2="454" y2="358" stroke="#0f766e" stroke-width="2" stroke-dasharray="6,2" marker-end="url(#a09-teal)"/>
+  <rect x="460" y="332" width="234" height="58" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="577" y="351" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#134e4a">α' モデル庁内端末 等</text>
+  <text x="577" y="368" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">高頻度更新アプリ（Chrome 等）に有効</text>
+  <text x="577" y="383" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">自動更新なしアプリは別経路が必要</text>
+
+  <rect x="16" y="414" width="688" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360" y="432" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">自庁で確認すること：庁内の各ネットワークが、3 類型のどの更新経路を利用しているか確認する</text>
+  <text x="360" y="449" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">※実線＝閉域中継通信、短破線＝物理持込・無害化、長破線＝限定外部通信（LBO/プロキシ）</text>
+</svg>
