@@ -829,11 +829,11 @@ button {
 
 .timeline-item {
   display: grid;
-  grid-template-columns: 6.4rem minmax(0, 1fr);
-  gap: 12px;
-  padding: 13px 0;
+  grid-template-columns: 6.2rem minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
   border-bottom: 1px solid var(--border);
-  align-items: baseline;
+  align-items: start;
 }
 
 .timeline-date {
@@ -2150,12 +2150,6 @@ a.theme-card:hover {
 
 .updates-scroll-box .timeline {
   border-top: 0;
-}
-
-.updates-scroll-box .timeline-item {
-  grid-template-columns: 6.2rem minmax(0, 1fr);
-  gap: 10px;
-  padding: 9px 0;
 }
 
 .updates-scroll-box .timeline-item:last-child {
