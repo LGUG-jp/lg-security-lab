@@ -393,6 +393,71 @@
       ]
     },
     {
+      "id": "research-10-closed-network-patching",
+      "title": "閉域環境のパッチ・更新運用 実践ガイド",
+      "short_note": "閉域パッチ・更新運用",
+      "summary": "WSUS非推奨化を踏まえたWindows閉域更新（切断WSUS・カタログ手動適用・LBO許可エンドポイント）、Chrome・Acrobat Reader・7-ZipのLBO vs 資産管理一括配布比較、NW機器・サーバBMCファームウェア更新の5ステップと委託先責任分界チェック表を整理。",
+      "purpose": "trends",
+      "management_category": "research",
+      "type": "research",
+      "audiences": [
+        "it_staff",
+        "manager",
+        "procurement"
+      ],
+      "theme": "architecture",
+      "version": "第1版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-24",
+      "reference_date": "2026-12-24",
+      "published": true,
+      "featured": false,
+      "format_label": "HTML閲覧・印刷対応 / Markdown（研究レポート）",
+      "meta": {
+        "guide_number": "10",
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdownを保存",
+          "sub": "10_closed-network-patch-and-update-operations-guide.md",
+          "href": "research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.md",
+          "download": "10_closed-network-patch-and-update-operations-guide.md"
+        },
+        {
+          "label": "閉域環境セキュリティ実践研究ガイド（09）",
+          "sub": "全体課題マップ・他分野/海外比較",
+          "href": "research/closed-network/2026/09_closed-network-security-practical-guide.html"
+        }
+      ],
+      "keywords": [
+        "閉域環境",
+        "パッチ管理",
+        "WSUS",
+        "LBO",
+        "許可リスト",
+        "Chrome",
+        "Acrobat Reader",
+        "7-Zip",
+        "ファームウェア",
+        "BMC",
+        "NIST SP 800-193"
+      ],
+      "related_issues": [
+        113,
+        83
+      ]
+    },
+    {
       "id": "research-09-closed-network",
       "title": "閉域環境セキュリティ実践研究ガイド",
       "short_note": "閉域環境対策",
@@ -459,7 +524,7 @@
       "id": "research-tv-01-offline-sbom",
       "title": "独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証",
       "short_note": "オフラインSBOM検証",
-      "summary": "脆弱性の検出が0件なら安心でしょうか。外部通信を遮断して合成データ8ケースを検証し、同じ対象でも条件によって検出数が0件と77件に分かれた例から、担当者が報告書で確認すべき点を示します。",
+      "summary": "完全オフライン環境で Trivy と事前搬入 DB を用い、CycloneDX 1.5 SBOM と8件の突合再現性（8/8）、DBサイズ（約155 MB）、C03の2×2要因切り分け（/etc/debian_version有無）、3,000パッケージ規模の処理時間（0.5秒未満）・最大RSS（約162 MiB）を独立検証。",
       "purpose": "trends",
       "management_category": "research",
       "type": "research",
@@ -469,11 +534,11 @@
         "advisor"
       ],
       "theme": "architecture",
-      "version": "第1.1版",
+      "version": "第1.2版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-23",
-      "reference_date": "2026-12-23",
+      "updated_at": "2026-12-24",
+      "reference_date": "2026-12-24",
       "published": true,
       "featured": false,
       "format_label": "HTML閲覧・印刷対応 / Markdown（独立技術検証）",
@@ -513,6 +578,7 @@
       ],
       "related_issues": [
         83,
+        113,
         20
       ]
     },
@@ -1277,6 +1343,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-24",
+      "label": "研究・技術検証",
+      "title": "閉域環境のパッチ・更新運用 実践ガイド（10）を公開、オフラインSBOM検証（01）を第1.2版へ改訂",
+      "summary": "WSUS非推奨化を踏まえたWindows閉域更新、Chrome・Acrobat Reader・7-ZipのLBO vs 資産管理配布、NW・BMCファームウェア更新手順をまとめたガイド10（HTML/Markdown）を公開し、独立技術検証01へC03要因切り分けと3,000パッケージ規模ベンチマークを追記（#113）",
+      "item_id": "research-10-closed-network-patching"
+    },
     {
       "date": "2026-12-23",
       "label": "研究・技術検証",
