@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.0版）</title>
+<title>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.1版）</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
@@ -94,43 +94,51 @@ footer { margin-top: 3em; color: #435773 }
 <li class="level-3"><a href="#section-4">2.2 母集団と検索前機械選定</a></li>
 <li class="level-3"><a href="#section-5">2.3 個別自治体の匿名化と信頼性の担保</a></li>
 <li class="level-2"><a href="#section-6">3. 要求事項別の観察傾向・実装ギャップと自団体での確認事項</a></li>
-<li class="level-3"><a href="#section-7">3.1 全体マップ：調査観点 × 観察された傾向・課題 × 自団体での確認事項</a></li>
-<li class="level-3"><a href="#section-8">3.2 断層別の実務的な読み解き（事実と解釈の切り分け）</a></li>
-<li class="level-4"><a href="#section-9">断層 1：公表鮮度と対象機関の境界（REQ-01〜04）</a></li>
-<li class="level-4"><a href="#section-10">断層 2：基本方針のネットワーク表記と実構成の乖離（REQ-13）</a></li>
-<li class="level-4"><a href="#section-11">断層 3：一般情報セキュリティと特定個人情報の縦割り（REQ-14）</a></li>
-<li class="level-4"><a href="#section-12">断層 4：ログ「収集」から「定期分析・証跡化」への壁（REQ-15）</a></li>
-<li class="level-4"><a href="#section-13">断層 5：自己点検偏重と通常監査・内部統制との接点（REQ-09〜11, 16）</a></li>
-<li class="level-2"><a href="#section-14">4. 自己点検・内部監査用の設問例（立場別・規模別）</a></li>
-<li class="level-3"><a href="#section-15">4.1 情報政策担当・CISO 向け（全庁ガバナンス・構成整合）</a></li>
-<li class="level-3"><a href="#section-16">4.2 主管課・委託管理担当向け（現場運用・委託先・ログ）</a></li>
-<li class="level-3"><a href="#section-17">4.3 監査担当・内部統制担当向け（独立性・フォローアップ）</a></li>
-<li class="level-3"><a href="#section-18">4.4 人口規模別の現実的な着手優先度</a></li>
-<li class="level-2"><a href="#section-19">5. 制度変更から改善確認までの一気通貫移行ロードマップ例</a></li>
-<li class="level-2"><a href="#section-20">6. 研修・実務支援への反映候補と再調査手順</a></li>
-<li class="level-3"><a href="#section-21">6.1 既存教材・ポータルへの反映候補</a></li>
-<li class="level-3"><a href="#section-22">6.2 再調査手順と更新負荷</a></li>
-<li class="level-2"><a href="#section-23">7. 出典（法令・国の一次資料）と訂正履歴</a></li>
-<li class="level-3"><a href="#section-24">訂正・改訂履歴</a></li>
+<li class="level-3"><a href="#section-7">3.1 最初の 30 分クイックチェック（核心 5 項目と資料の探し方）</a></li>
+<li class="level-3"><a href="#section-8">3.2 全体マップ：調査観点 × 観察された傾向・課題 × 自団体での確認事項</a></li>
+<li class="level-3"><a href="#section-9">3.3 架空自治体での記入例（調査票テンプレートの使い方）</a></li>
+<li class="level-3"><a href="#section-10">3.4 断層別の実務的な読み解き（事実と解釈の切り分け）</a></li>
+<li class="level-4"><a href="#section-11">断層 1：公表鮮度と対象機関の境界（REQ-01〜04）</a></li>
+<li class="level-4"><a href="#section-12">断層 2：基本方針のネットワーク表記と実構成の乖離（REQ-13）</a></li>
+<li class="level-4"><a href="#section-13">断層 3：一般情報セキュリティと特定個人情報の縦割り（REQ-14）</a></li>
+<li class="level-4"><a href="#section-14">断層 4：ログ「収集」から「定期分析・証跡化」への壁（REQ-15）</a></li>
+<li class="level-4"><a href="#section-15">断層 5：自己点検偏重と通常監査・内部統制との接点（REQ-09〜11, 16）</a></li>
+<li class="level-2"><a href="#section-16">4. 自己点検・内部監査用の設問例、庁内照会文例、優先度仕分け</a></li>
+<li class="level-3"><a href="#section-17">4.1 立場別の確認設問 11 問（現物証跡セット）</a></li>
+<li class="level-4"><a href="#section-18">情報政策担当・CISO 向け（全庁ガバナンス・構成整合）</a></li>
+<li class="level-4"><a href="#section-19">主管課・委託管理担当向け（現場運用・委託先・ログ）</a></li>
+<li class="level-4"><a href="#section-20">監査担当・内部統制担当向け（独立性・フォローアップ）</a></li>
+<li class="level-3"><a href="#section-21">4.2 そのまま使える庁内照会文例（主管課向け／独立機関向け）</a></li>
+<li class="level-4"><a href="#section-22">文例 1：主管課・委託管理担当向け（委託先・指定管理者の履行確認）</a></li>
+<li class="level-4"><a href="#section-23">文例 2：独立機関（議会事務局・教育委員会・監査委員事務局）向け（適用範囲・監査連携）</a></li>
+<li class="level-3"><a href="#section-24">4.3 NG・不明時の優先度仕分け基準（優先度 A／B／C）</a></li>
+<li class="level-2"><a href="#section-25">5. 制度変更から改善確認までの移行ロードマップ例</a></li>
+<li class="level-3"><a href="#section-26">5.1 ひとり情シス・兼務自治体向け ミニマム着手計画（最初の 1 週間〜1 か月）</a></li>
+<li class="level-3"><a href="#section-27">5.2 標準 12 か月・一気通貫ロードマップ例（予算サイクル連動）</a></li>
+<li class="level-2"><a href="#section-28">6. 研修・実務支援への反映候補と再調査手順</a></li>
+<li class="level-3"><a href="#section-29">6.1 既存教材・ポータルへの反映候補</a></li>
+<li class="level-3"><a href="#section-30">6.2 再調査手順と更新負荷</a></li>
+<li class="level-2"><a href="#section-31">7. 出典（法令・国の一次資料）と訂正履歴</a></li>
+<li class="level-3"><a href="#section-32">訂正・改訂履歴</a></li>
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.0版）</h1>
+<h1>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.1版）</h1>
 <ul>
-<li><strong>版数</strong>：第1.0版（2026年12月24日）初版公開（6団体の匿名化横断調査＋全国公開一次実態データの二層分析）</li>
+<li><strong>版数</strong>：第1.1版（2026年12月24日）独立ファクトチェックおよび自治体職員目線レビューを反映（施行規則第16条の3の記述修正、最初の30分5項目クイックチェック、架空記入例、庁内照会文例2種、優先度A/B/C仕分け表、ひとり情シス向けミニマム計画を追加）</li>
 <li><strong>公開日</strong>：2026年12月24日</li>
 <li><strong>情報基準日</strong>：2026年12月24日</li>
 <li><strong>対象読者</strong>：自治体の情報政策担当、情報システム担当、総務・法規担当、監査担当、管理職・CISO</li>
 <li><strong>関連資料</strong>：<a href="../../../guides/governance/08_local-government-cybersecurity-governance-guide.html">地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（ガイド 08）</a> ／ <a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（ガイド 07）</a> ／ <a href="../../closed-network/2026/09_closed-network-security-practical-guide.html">閉域環境セキュリティ実践研究ガイド（ガイド 09）</a></li>
-<li><strong>配布データ</strong>：<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/req_gap_summary_anonymized.csv">要求事項別 匿名化・集計済みCSV（req_gap_summary_anonymized.csv）</a> ／ <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票 空テンプレートCSV（survey_sheet_template.csv）</a></li>
+<li><strong>配布データ</strong>：<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/req_gap_summary_anonymized.csv">要求事項別 匿名化・集計済みCSV（req_gap_summary_anonymized.csv）</a> ／ <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票 テンプレートCSV（架空記入例つき・survey_sheet_template.csv）</a></li>
 </ul>
 <blockquote>
 <p>本レポートは、LGUG-jp の有志による自主的な研究資料です。特定の自治体や行政機関による公式見解ではありません。公開資料に記載がないことを、未実施や法令不適合の根拠にはしません。本研究で扱う「ギャップ」は、制度の要求と公開資料から確認できる内容の差、および公的な全国実態報告で確認できる運用上の課題を指します。最終判断は各利用自治体で行ってください。</p>
 </blockquote>
-<p><strong>何が分かったか</strong>　人口規模の異なる 6 自治体の公開資料と、国の全国公開一次実態データ（総務省監査ガイドラインの監査実施率 42.8 %、個人情報保護委員会の立入検査指摘事例集、総務省 R7 ネットワーク検証事業報告）を突き合わせた結果、実装ギャップは「方針策定・公表の範囲と鮮度」「三層分離の方針表記とクラウド・ゼロトラスト実態の分断」「総務省ガイドライン系と特定個人情報規程系の縦割り」「ログ収集止まりによる定期分析・証跡化の不足」「自己点検偏重と通常監査での現場リスク露出」の 5 つの断層に集中していました。公開資料だけでは非公開の対策基準や内部監査記録を確認できないため、庁内での現物確認が欠かせません。</p>
-<p><strong>自治体にどう関係するか</strong>　2026 年 4 月 1 日に地方自治法第 244 条の 6（方針の策定・公表等）が施行され、2027 年 7 月 1 日には地方自治法施行規則第 16 条の 3（重大インシデントの総務大臣報告等）の施行が控えています。情報政策担当、主管課、議会事務局、監査担当の間で「どの機関・システムがどの規程に従うか」「委託先やログ分析を誰が確認するか」が噛み合っていないと、方針を公表していても実地監査やインシデント初動で対応が止まります。</p>
-<p><strong>明日から何をすればよいか</strong>　情報政策担当は第 3 章の「自団体での確認事項」と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票空テンプレート CSV</a>を使い、自団体の公表ページ、最新決裁文書、特定個人情報保護評価書（PIA）の「監査」欄、直近の通常監査報告書の 4 点を 30 分で照合します。確認できなかった項目は、第 4 章の設問例を用いて主管課・監査担当へ照会し、第 5 章のロードマップに沿って 2027 年 7 月施行に向けた改定・訓練計画へ組み込みます。</p>
-<p><strong>作成できる成果物</strong>　自団体の要求事項別ギャップ確認表（CSV テンプレート記入版）、監査・自己点検用の庁内照会設問シート、制度変更から改善確認までの移行工程表（第 4 章・第 5 章）。</p>
+<p><strong>何が分かったか</strong>　人口規模の異なる 6 自治体の公開資料と、国の全国公開一次実態データ（総務省『自治体 DX・情報化推進概要』令和 7 年 12 月発表・監査ガイドライン引用の市区町村監査実施率 42.8 %、個人情報保護委員会の立入検査指摘事例集・令和 8 年 5 月改訂、総務省 R7 ネットワーク検証事業報告）を突き合わせた結果、実装ギャップは「方針策定・公表の範囲と鮮度」「三層分離の方針表記とクラウド・ゼロトラスト実態の分断」「総務省ガイドライン系と特定個人情報規程系の縦割り」「ログ収集止まりによる定期分析・証跡化の不足」「自己点検偏重と通常監査での現場リスク露出」の 5 つの断層に集中していました。公開資料だけでは非公開の対策基準や内部監査記録を確認できないため、庁内での現物確認が欠かせません。</p>
+<p><strong>自治体にどう関係するか</strong>　2026 年 4 月 1 日に地方自治法第 244 条の 6（サイバーセキュリティ確保方針の策定・公表等）が施行済みであり、2027 年 7 月 1 日には地方自治法施行規則第 16 条の 3（地方自治法第 244 条の 5 第 2 項に基づくサイバーセキュリティ確保のための必要な措置 8 項目、およびサプライチェーン・リスク対策や脆弱性診断に関する規定）が施行されます。情報政策担当、主管課、議会事務局、教育委員会、監査担当の間で「どの機関・システムがどの規程に従うか」「委託先やログ分析を誰が確認するか」が噛み合っていないと、方針を公表していても実地監査やインシデント初動で対応が止まります。</p>
+<p><strong>明日から何をすればよいか</strong>　情報政策担当（総務兼務を含む）は、まず 16 項目すべてを一度に調べようとせず、第 3.1 節の <strong>「最初の 30 分クイックチェック（核心 5 項目）」</strong> だけを手元の資料（公表ページ、最新決裁文書、特定個人情報保護評価書 PIA の「監査」欄、直近の通常監査報告書）で確認します。見つからない項目や他機関・主管課にまたがる項目は、第 4.2 節の<strong>コピペ用庁内照会文例</strong>で関係部署へ照会し、第 4.3 節の<strong>優先度 A／B／C 仕分け表</strong>で「1 か月以内に動くもの」と「秋当初予算要求・2027 年 7 月施行に向けて計画するもの」へ切り分けます。</p>
+<p><strong>作成できる成果物</strong>　自団体の要求事項別ギャップ確認表（<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">架空記入例つき CSV テンプレート</a>）、他部署へ送る庁内照会メール（第 4.2 節）、優先度 A／B／C 仕分け済み確認シート（第 4.3 節）、最初の 1 週間〜12 か月の移行工程表（第 5 章）。</p>
 <h2 id="section-1">1. 本研究の位置づけと既存ガイドとの役割分担</h2>
 <p>本研究は、制度や技術そのものを解説する資料ではなく、<strong>国の制度要求と自治体現場の実装の間でどこに断層が生じやすいかを特定し、庁内確認と改善の起点を示すこと</strong>を目的とします。既存の 3 ガイドとは役割を明確に分け、重複する制度・技術解説は各ガイドへ委ねます。</p>
 <div class="scroll"><table>
@@ -144,8 +152,8 @@ footer { margin-top: 3em; color: #435773 }
 <tbody>
 <tr>
 <td style="text-align:left"><a href="../../../guides/governance/08_local-government-cybersecurity-governance-guide.html">ガイド 08（法制度・ガバナンス）</a></td>
-<td style="text-align:left">改正地方自治法・施行規則・総務大臣指針 8 項目の条文整理、経過措置、財政措置</td>
-<td style="text-align:left">方針策定・公表から点検・監査・見直しまでの実装ギャップ分析、庁内確認事項、一気通貫の移行工程例</td>
+<td style="text-align:left">改正地方自治法・施行規則第 16 条の 3 の 8 項目・総務大臣指針の条文整理、経過措置、財政措置</td>
+<td style="text-align:left">方針策定・公表から点検・監査・見直しまでの実装ギャップ分析、庁内照会文例、優先度仕分け、一気通貫の移行工程例</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">ガイド 07（自治体ネットワーク）</a></td>
@@ -163,14 +171,14 @@ footer { margin-top: 3em; color: #435773 }
 <h3 id="section-3">2.1 二層アプローチと要求事項マスタ（<code>REQ-01</code>〜<code>REQ-16</code>）</h3>
 <p>自治体の情報セキュリティ対策基準・実施手順・監査報告書は非公表であることが多く、公開資料だけでは実態の全体像を測れません。そこで本研究では、次の二層を組み合わせて分析しました。</p>
 <ol>
-<li><strong>抽出 6 自治体の公開資料調査</strong>：地方自治法、総務大臣指針（総行サ第 1 号）、総務省情報セキュリティポリシーに関するガイドライン（R8.3.27 改定）、同監査に関するガイドライン（R8.3.27 改定）、個人情報保護委員会（PPC）特定個人情報取扱ガイドラインから抽出した 16 の要求事項（<code>REQ-01</code>〜<code>REQ-16</code>）を同一基準で照合しました。</li>
-<li><strong>全国公開一次実態データとの突合</strong>：非公表になりやすい運用・監査・ログ分析・ゼロトラスト移行の領域は、総務省監査ガイドラインに掲載された全国監査実施率（2025 年 12 月 DX 調査ベース）、PPC 立入検査指摘事例集、総務省 R7 年度ネットワーク検証事業報告と照合し、構造的な課題を抽出しました。</li>
+<li><strong>抽出 6 自治体の公開資料調査</strong>：地方自治法、地方自治法施行規則第 16 条の 3（2027 年 7 月 1 日施行の 8 項目措置・既存システムおよび業務委託の経過措置を含む）、総務大臣指針（総行サ第 1 号）、総務省情報セキュリティポリシーに関するガイドライン（R8.3.27 改定）、同監査に関するガイドライン（R8.3.27 改定）、個人情報保護委員会（PPC）特定個人情報取扱ガイドライン（R7.6 改正）から抽出した 16 の要求事項（<code>REQ-01</code>〜<code>REQ-16</code>）を同一基準で照合しました。</li>
+<li><strong>全国公開一次実態データとの突合</strong>：非公表になりやすい運用・監査・ログ分析・ゼロトラスト移行の領域は、総務省『自治体 DX・情報化推進概要』（令和 7 年 12 月発表・監査ガイドライン引用）の全国監査実施率、PPC 立入検査指摘事例集（令和 8 年 5 月改訂）、総務省 R7 年度ネットワーク検証事業報告（令和 8 年 6 月）と照合し、構造的な課題を抽出しました。</li>
 </ol>
 <h3 id="section-4">2.2 母集団と検索前機械選定</h3>
 <p>抽出バイアスを避けるため、公開資料を検索する前に公的人口統計を用いて対象 6 団体を機械的に固定しました。</p>
 <ul>
-<li><strong>母集団</strong>：総務省『住民基本台帳に基づく人口、人口動態及び世帯数（令和 8 年 1 月 1 日現在・令和 8 年 7 月 29 日公表）』から政令指定都市 20 市および特別区 23 区を除外した 1,698 市町村。</li>
-<li><strong>人口規模 3 区分</strong>：小規模（3 万人未満：998 団体）、中規模（3 万〜10 万人未満：466 団体）、大規模（10 万人以上・政令市除外：234 団体）。</li>
+<li><strong>母集団</strong>：総務省『住民基本台帳に基づく人口、人口動態及び世帯数（令和 8 年 1 月 1 日現在・令和 8 年 7 月 29 日公表）』から政令指定都市 20 市および特別区 23 区を除外した 1,698 市町村（1,741 − 20 − 23 = 1,698）。</li>
+<li><strong>人口規模 3 区分</strong>：小規模（3 万人未満：998 団体）、中規模（3 万〜10 万人未満：466 団体）、大規模（10 万人以上・政令市除外：234 団体）。合計 998 + 466 + 234 = 1,698 団体。</li>
 <li><strong>抽出方法</strong>：各区分を人口順に並べ、中央値（50 % 順位）と上位 25 % 順位の計 2 団体ずつ（合計 6 団体）を選定しました。まず規模の異なる 2 団体（大規模 1・小規模 1）で調査票を試行し、判定の揺れを吸収する 5 点（議会本体と議会事務局の分離記録、PIA「監査」欄の確認、外部向け統一窓口 PoC の確認、部局間アーキテクチャ分岐の記録、地方自治法第 199 条等の通常監査でのセキュリティ言及確認）を調査票へ反映したうえで、残る 4 団体を調査しました。</li>
 <li><strong>判定区分</strong>：規程と運用を分離し、「確認できた／一部確認／公開資料では不明／対象外・判断保留」の 4 段階で記録しました。境界項目（法改正対応方針の未更新有無や自治体サイト上の PIA 公開形態）については、別の検索条件で独立再検証を行いました。</li>
 </ul>
@@ -179,9 +187,9 @@ footer { margin-top: 3em; color: #435773 }
 <p>この方針により、<strong>第三者が公開レポートから個別自治体の URL へ直接たどって追試できない制約</strong>が生じます。この限界を明示したうえで、本レポートでは次の 5 点によって信頼性を担保しています。</p>
 <ol>
 <li>調査方法、母集団・選定基準、判定基準（<code>REQ-01</code>〜<code>REQ-16</code>）の公開。</li>
-<li>どの自治体でも同じ観点で自団体確認・追試ができる<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票空テンプレート CSV</a>および<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/req_gap_summary_anonymized.csv">匿名化・集計済み CSV</a>の公開。</li>
+<li>どの自治体でも同じ観点で自団体確認・追試ができる<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票テンプレート CSV（架空記入例つき）</a>および<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/req_gap_summary_anonymized.csv">匿名化・集計済み CSV</a>の公開。</li>
 <li>一次資料（法令・国の資料 15 件、自治体公開資料 26 件）と判定根拠を、公開リポジトリ・PR・Issue とは分離した非公開の管理場所（専用 NotebookLM 等）に保存。</li>
-<li>境界項目に対する独立再検証の実施。</li>
+<li>境界項目に対する独立再検証、および法令・数値・自治体職員目線による独立レビューの実施。</li>
 <li>調査の限界（6 団体という標本サイズから全国実施率や規模による因果関係を推計しないこと、基準日 2026 年 12 月 24 日時点の公開状況に限ること）および訂正履歴の明記。</li>
 </ol>
 <h2 id="section-6">3. 要求事項別の観察傾向・実装ギャップと自団体での確認事項</h2>
@@ -287,7 +295,43 @@ footer { margin-top: 3em; color: #435773 }
   <rect x="210" y="344" width="300" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
   <text x="360" y="360" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#0f766e">改善措置の確認結果を次期の方針・対策基準改定へ還流</text>
 </svg></div><figcaption>制度変更から改善確認までの一気通貫フローと実装ギャップの5つの断層</figcaption></figure>
-<h3 id="section-7">3.1 全体マップ：調査観点 × 観察された傾向・課題 × 自団体での確認事項</h3>
+<h3 id="section-7">3.1 最初の 30 分クイックチェック（核心 5 項目と資料の探し方）</h3>
+<p>初回から 16 項目すべてを調べようとすると、資料探しだけで止まりやすくなります。まず次の <strong>4 点の資料</strong> を手元に集め、事故・監査指摘リスクが高い <strong>核心 5 項目</strong> だけを 30 分で仮判定します。手元に見つからない場合は「未整備」と決めつけず、「公開資料／手元では不明」と記録して第 4.2 節の照会へ回します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">手元に集める資料（4点）</th>
+<th style="text-align:left">具体的な探し方（見つからないときの代替ルート）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1. 自団体の基本方針公表ページ</td>
+<td style="text-align:left">公式サイト内検索で「情報セキュリティ基本方針」または「サイバーセキュリティ」を検索。</td>
+</tr>
+<tr>
+<td style="text-align:left">2. 基本方針の最新決裁文書</td>
+<td style="text-align:left">文書管理システムで「情報セキュリティ」「基本方針」を検索。正本が分からない場合は直近のシステム更新仕様書や総務・法規担当へ確認。</td>
+</tr>
+<tr>
+<td style="text-align:left">3. 特定個人情報保護評価書（PIA）</td>
+<td style="text-align:left">公式サイトの「マイナンバー」「特定個人情報保護評価」ページ、または PPC のマイナンバー保護評価 Web で自団体を検索。<strong>基礎項目評価書では「II しきい値判断結果」後の「監査」欄（様式によりセクション 9）、重点項目評価書では「III 特定個人情報ファイルの取扱プロセスにおけるリスク対策」内の「監査」欄（III 8 等）</strong>を開く。</td>
+</tr>
+<tr>
+<td style="text-align:left">4. 直近の通常監査報告書</td>
+<td style="text-align:left">公式サイトの「監査結果の公表」ページ、または監査委員事務局・総務課の共有フォルダにある直近年度の定期監査・財政援助団体等監査報告書を確認。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最初の 30 分で仮判定する核心 5 項目</strong></p>
+<ol>
+<li><strong>公表版と決裁版は一致しているか</strong>（<code>REQ-01</code>）：公表ページの版・日付が 2026 年 4 月施行後の最新決裁文書と一致しているか。</li>
+<li><strong>議会・教育委員会・公営企業の適用漏れはないか</strong>（<code>REQ-03</code>）：基本方針の適用範囲が「議会事務局」止まりになっていないか、教育用ネットワークが対象外のまま別規程も確認できていない状態になっていないか。</li>
+<li><strong>PIA の「監査」欄で内部・外部監査が空欄になっていないか</strong>（<code>REQ-10</code>）：「自己点検」だけに ○ が付いていないか。</li>
+<li><strong>委託先・指定管理者の再委託や物理管理を点検できているか</strong>（<code>REQ-08</code>）：通常監査や契約履行確認で、再委託契約書の写しや端末の施錠管理を確認した記録があるか。</li>
+<li><strong>ログの定期分析頻度と担当者が決まっているか</strong>（<code>REQ-15</code>）：セキュリティクラウドや基幹系ログを「保存している」だけでなく、分析する担当と頻度が手順書に書かれているか。</li>
+</ol>
+<h3 id="section-8">3.2 全体マップ：調査観点 × 観察された傾向・課題 × 自団体での確認事項</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -299,7 +343,7 @@ footer { margin-top: 3em; color: #435773 }
 <tbody>
 <tr>
 <td style="text-align:left"><strong>方針策定・公表・鮮度</strong>（<code>REQ-01</code>, <code>02</code>, <code>12</code>）</td>
-<td style="text-align:left">6 団体中 5 団体で 2026 年 3 月〜4 月時点の更新を確認できた一方、法改正前の旧版のまま公開ページが更新されていない事例や、基本方針 PDF 本文に制定日・改定履歴・決定機関が記載されていない事例があった。</td>
+<td style="text-align:left">公表ページ上で 2026 年 3 月〜4 月時点の更新を確認できたのは 6 団体中 5 団体だったが、うち 1 団体は適用範囲の表記揺れ・改定日欠落等で規程判定は一部確認となった（CSV <code>REQ-01</code>：<code>reg=4, partial=2</code>）。また、継続的な見直し履歴まで確認できたのは 2 団体（CSV <code>REQ-12</code>：<code>op=2, partial=2, unknown=2</code>）にとどまり、法改正前の旧版が残存する事例もあった。</td>
 <td style="text-align:left">公表ページに掲載された基本方針の版と、庁内の最新決裁文書の日付・決定機関が一致しているか。改定履歴を残す運用になっているか。</td>
 </tr>
 <tr>
@@ -315,7 +359,7 @@ footer { margin-top: 3em; color: #435773 }
 <tr>
 <td style="text-align:left"><strong>推進体制・代替本部・PoC 窓口</strong>（<code>REQ-05</code>〜<code>07</code>）</td>
 <td style="text-align:left">小規模自治体を中心に既存の DX 推進本部を情報セキュリティ協議の場として代替活用する工夫が見られた。一方、外部からのインシデント連絡を受け付ける統一窓口（PoC）を公開ページとして整備していたのは 6 団体中 1 団体にとどまった。</td>
-<td style="text-align:left">情報セキュリティ委員会（または代替本部）の直近 1 年の開催記録があるか。対外統一窓口（PoC）と、2027 年 7 月施行の省令第 16 条の 3 を見据えた総務省等への報告経路が決まっているか。</td>
+<td style="text-align:left">情報セキュリティ委員会（または代替本部）の直近 1 年の開催記録があるか。対外統一窓口（PoC）と庁内初動連絡網が整備・訓練されているか。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>研修・委託先・指定管理者管理</strong>（<code>REQ-08</code>）</td>
@@ -329,7 +373,7 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 <tr>
 <td style="text-align:left"><strong>総務省 GL × PPC 特定個人情報 GL</strong>（<code>REQ-14</code>）</td>
-<td style="text-align:left">DX 推進本部の設置要綱でマイナンバー系を所掌から明示的に除外している事例や、特定個人情報基本方針に旧条例・旧ポリシーへの参照が残存する事例があった。PPC 立入検査事例集でも、一般セキュリティ基準へ「特定個人情報」の語を足しただけで段階別ルールが欠落する事例や、漏えい報告（1 名から報告対象）を誤解する事例が指摘されている。</td>
+<td style="text-align:left">DX 推進本部の設置要綱でマイナンバー系を所掌から明示的に除外している事例や、特定個人情報基本方針に旧条例・旧ポリシーへの参照が残存する事例があった。PPC 立入検査事例集（令和 8 年 5 月改訂）でも、一般セキュリティ基準へ「特定個人情報」の語を足しただけで段階別ルールが欠落する事例や、漏えい報告（1 名であっても報告対象）を誤解する事例が指摘されている。</td>
 <td style="text-align:left">一般情報セキュリティ規程と特定個人情報取扱規程の間で、所掌部署・安全管理措置の対応関係・漏えい報告基準に矛盾や空白がないか。</td>
 </tr>
 <tr>
@@ -339,52 +383,164 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 <tr>
 <td style="text-align:left"><strong>自己点検・情報セキュリティ監査・通常監査連携</strong>（<code>REQ-09</code>〜<code>11</code>, <code>16</code>）</td>
-<td style="text-align:left">PIA 評価書の「監査」欄を確認できた 4 団体中 3 団体が「自己点検のみ ○（内部監査・外部監査は空欄）」であり、全国統計（総務省監査 GL：市区町村の監査実施率 42.8 %、都道府県 93.6 %）と合致した。一方で地方自治法第 199 条の通常監査や第 150 条の内部統制評価報告では、指定管理者の物理管理不備、公有デジタルカメラの記録媒体（SD カード）管理リスク、委託先へのデータ引渡し漏れなど、現場のリスクが具体的に露出していた。</td>
+<td style="text-align:left">PIA 評価書の「監査」欄を確認できた 4 団体（CSV <code>REQ-09</code> の <code>op=4</code> と同一集合）のうち 3 団体が「自己点検のみ ○（内部監査・外部監査は空欄）」であり、全国統計（市区町村の監査実施率 42.8 %、都道府県 93.6 %）と合致した。一方で地方自治法第 199 条の通常監査や第 150 条の内部統制評価報告では、指定管理者の物理管理不備、公有デジタルカメラの記録媒体（SD カード）管理リスク、委託先へのデータ引渡し漏れなど、現場のリスクが具体的に露出していた。</td>
 <td style="text-align:left">自己点検の回答回収だけで終わらず、独立した内部監査または外部監査の実施計画と是正フォロー台帳があるか。監査委員事務局や内部統制担当と現場確認の観点を共有しているか。</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-8">3.2 断層別の実務的な読み解き（事実と解釈の切り分け）</h3>
-<h4 id="section-9">断層 1：公表鮮度と対象機関の境界（<code>REQ-01</code>〜<code>04</code>）</h4>
-<p>公開資料から確認できた事実として、法施行日（2026 年 4 月 1 日）に合わせて全機関の共同策定や既存本部決定へ踏み切った自治体がある一方、公表ページの更新が数年止まったままの自治体や、「議会事務局」と「議会本体」の記載が分かれる自治体が存在します。ここで解釈上の注意として、公表ページが旧版であっても庁内では改定済みの可能性があり、直ちに未対応とは断定できません。ただし、住民・委託先・他機関が参照する公表版と庁内版が食い違っていれば、契約仕様書の引用や監査時の根拠確認で混乱が生じるため、<strong>公表ページと決裁文書の同期確認</strong>が最初の実務タスクになります。</p>
-<h4 id="section-10">断層 2：基本方針のネットワーク表記と実構成の乖離（<code>REQ-13</code>）</h4>
-<p>6 団体の調査では、首長部局の基本方針に三層分離（α 相当）の記述が残ったまま、教育委員会のネットワークでゼロトラスト・フルクラウド化が先行したり、DX 計画でガバメントクラウドや生成 AI・テレワークを推進したりする構図が観察されました。総務省 R7 ネットワーク検証事業報告が整理するゼロトラスト最小構成 4 要素（アイデンティティ、デバイス、検証、テレメトリ）の観点では、方針の文章を書き換えること以上に、<strong>分断された ID 管理と IT 資産台帳をどの部局が横断管理するか</strong>が実装上のボトルネックになります。基本方針は抽象度を高めて改定頻度を下げ、具体的なモデル（α／α&#x27;／β／β&#x27;）やクラウド利用条件は対策基準とネットワーク構成図で整合させる設計が現実的です。</p>
-<h4 id="section-11">断層 3：一般情報セキュリティと特定個人情報の縦割り（<code>REQ-14</code>）</h4>
-<p>情報政策部門が所管する情報セキュリティポリシーと、総務・住民系部門が所管する特定個人情報取扱規程は、根拠法と所管省庁（総務省 vs. 個人情報保護委員会）が異なるため、庁内でも別系統で管理されがちです。今回の調査でも、DX 推進本部の所掌からマイナンバー系を明示的に除外する規程や、特定個人情報基本方針側に旧条例・旧ポリシーの参照が残る事例が確認されました。PPC 立入検査事例集が示す「規程」「運用」「証跡」の 3 類型（特に 1 名でも報告対象となる漏えい報告基準の誤認や、委託契約の必須記載事項漏れ）を防ぐには、<strong>両規程の突合表を 1 枚作り、改定時に双方の担当課が同時確認する仕組み</strong>が必要です。</p>
-<h4 id="section-12">断層 4：ログ「収集」から「定期分析・証跡化」への壁（<code>REQ-15</code>）</h4>
+<h3 id="section-9">3.3 架空自治体での記入例（調査票テンプレートの使い方）</h3>
+<p><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票テンプレート CSV</a>を自団体で記入する際の粒度イメージとして、架空の中規模市（人口 4 万人・情報システム担当 2 名兼務）の記入例を 3 行示します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">対象機関</th>
+<th style="text-align:left">REQ</th>
+<th style="text-align:left">規程判定</th>
+<th style="text-align:left">運用判定</th>
+<th style="text-align:left">優先度</th>
+<th style="text-align:left">照会先・期限</th>
+<th style="text-align:left">観察された要点と自団体での次アクション</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">全庁（議会含む）</td>
+<td style="text-align:left"><code>REQ-01</code></td>
+<td style="text-align:left">一部確認</td>
+<td style="text-align:left">公開資料では不明</td>
+<td style="text-align:left"><strong>A（即対応）</strong></td>
+<td style="text-align:left">総務課・議会事務局（2週間以内）</td>
+<td style="text-align:left">公表ページは 2026 年 4 月更新だが、議会本体の適用根拠が明記されていない。最新決裁文書の合意範囲を確認し公表文言を同期する。</td>
+</tr>
+<tr>
+<td style="text-align:left">主管課・委託先</td>
+<td style="text-align:left"><code>REQ-08</code></td>
+<td style="text-align:left">確認できた</td>
+<td style="text-align:left">一部確認</td>
+<td style="text-align:left"><strong>A（即対応）</strong></td>
+<td style="text-align:left">施設所管課（2週間以内）</td>
+<td style="text-align:left">指定管理基本協定書にポリシー遵守はあるが、再委託承認を予算書のみで処理していた。再委託契約書写しの徴取と時間外施錠保管の実地確認手順を整える。</td>
+</tr>
+<tr>
+<td style="text-align:left">全庁</td>
+<td style="text-align:left"><code>REQ-10</code></td>
+<td style="text-align:left">確認できた</td>
+<td style="text-align:left">一部確認</td>
+<td style="text-align:left"><strong>B（次期改定・予算）</strong></td>
+<td style="text-align:left">監査委員事務局・財政課（秋予算要求前）</td>
+<td style="text-align:left">PIA 基礎項目評価書の監査欄で自己点検のみ ○、内部・外部監査が空欄。通常監査への実地確認項目追加または外部監査予算の要求を検討する。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-10">3.4 断層別の実務的な読み解き（事実と解釈の切り分け）</h3>
+<h4 id="section-11">断層 1：公表鮮度と対象機関の境界（<code>REQ-01</code>〜<code>04</code>）</h4>
+<p>公開資料から確認できた事実として、法施行日（2026 年 4 月 1 日）に合わせて全機関の共同策定や既存本部決定へ踏み切った自治体がある一方、公表ページの更新が数年止まったままの自治体や、「議会事務局」と「議会本体」の記載が分かれる自治体が存在します。公表ページが旧版であっても庁内では改定済みの可能性があり、直ちに未対応とは断定できません。ただし、住民・委託先・他機関が参照する公表版と庁内版が食い違っていれば、契約仕様書の引用や監査時の根拠確認で混乱が生じるため、<strong>公表ページと決裁文書の同期確認</strong>が最初の実務タスクになります。</p>
+<h4 id="section-12">断層 2：基本方針のネットワーク表記と実構成の乖離（<code>REQ-13</code>）</h4>
+<p>6 団体の調査では、首長部局の基本方針に三層分離（α 相当）の記述が残ったまま、教育委員会のネットワークでゼロトラスト・フルクラウド化が先行したり、DX 計画でガバメントクラウドや生成 AI・テレワークを推進したりする構図が観察されました。総務省 R7 ネットワーク検証事業報告（令和 8 年 6 月）が整理するゼロトラスト最小構成 4 要素は、<strong>Identity（ID・認証管理）</strong>、<strong>Device（端末管理）</strong>、<strong>Validation（検証・有効性評価）</strong>、<strong>Telemetry（ログ・事跡管理）</strong>です。方針の文章を書き換えること以上に、<strong>分断された ID 管理と IT 資産台帳をどの部局が横断管理するか</strong>が実装上のボトルネックになります。基本方針は抽象度を高めて改定頻度を下げ、具体的なモデル（α／α&#x27;／β／β&#x27;）やクラウド利用条件は対策基準とネットワーク構成図で整合させる設計が現実的です。</p>
+<h4 id="section-13">断層 3：一般情報セキュリティと特定個人情報の縦割り（<code>REQ-14</code>）</h4>
+<p>情報政策部門が所管する情報セキュリティポリシーと、総務・住民系部門が所管する特定個人情報取扱規程は、根拠法と所管省庁（総務省 vs. 個人情報保護委員会）が異なるため、庁内でも別系統で管理されがちです。今回の調査でも、DX 推進本部の所掌からマイナンバー系を明示的に除外する規程や、特定個人情報基本方針側に旧条例・旧ポリシーの参照が残る事例が確認されました。本研究では PPC 立入検査指摘事例集（令和 8 年 5 月改訂）の指摘を「規程・運用・証跡」の 3 観点で整理しましたが、特に 1 名であっても報告対象となる漏えい報告基準の誤認や委託契約の必須記載事項漏れを防ぐには、<strong>両規程の突合表を 1 枚作り、改定時に双方の担当課が同時確認する仕組み</strong>が必要です。</p>
+<h4 id="section-14">断層 4：ログ「収集」から「定期分析・証跡化」への壁（<code>REQ-15</code>）</h4>
 <p>公開資料上、自治体情報セキュリティクラウドの接続やシステム監視の規定は広く見られますが、「定期的なログ分析を誰がどの頻度で実施するか」まで確認できたのは 1 団体にとどまりました。PPC 立入検査事例集でも、ログを保存しているだけで分析していない事例や、分析をシステム管理者の裁量に委ねている事例、委託先による保守アクセスのログを自治体側が点検していない事例が繰り返し指摘されています。ツール導入だけで要件を満たしたと誤認せず、<strong>分析の頻度、確認する異常パターン（大量照会・時間外アクセス・権限変更等）、および確認済み証跡の保管先</strong>を対策基準・実施手順へ落とす必要があります。</p>
-<h4 id="section-13">断層 5：自己点検偏重と通常監査・内部統制との接点（<code>REQ-09</code>〜<code>11</code>, <code>16</code>）</h4>
-<p>総務省監査ガイドラインが示す市区町村の監査実施率 42.8 %（745 団体）は、今回の PIA 評価書確認結果（確認できた 4 団体中 3 団体が自己点検のみ ○）とも整合しています。注目すべきは、情報セキュリティ監査の報告書が非公開である一方、地方自治法第 199 条の定期監査・財政援助団体等監査や第 150 条の内部統制評価報告の中で、指定管理施設の端末施錠不備、公有カメラの SD カード管理、再委託承認の形骸化、委託先へのデータ引渡し漏れといった<strong>実務に直結するリスクが実際に検出されている</strong>点です。専門の情報セキュリティ監査をいきなり大規模に立ち上げられない中・小規模自治体であっても、既存の監査委員監査や内部統制点検のチェック項目へ「端末施錠・記録媒体・再委託契約書・規程の法改正追随」を数項目組み込むだけで、実効性を大きく引き上げられます。</p>
-<h2 id="section-14">4. 自己点検・内部監査用の設問例（立場別・規模別）</h2>
-<p>公開資料では確認できない庁内運用の実態を把握するため、情報政策担当・主管課・監査担当が明日から使える確認設問を整理しました。すべて「はい／いいえ」ではなく、<strong>提示を求める証跡（現物）</strong>とセットで確認します。</p>
-<h3 id="section-15">4.1 情報政策担当・CISO 向け（全庁ガバナンス・構成整合）</h3>
+<h4 id="section-15">断層 5：自己点検偏重と通常監査・内部統制との接点（<code>REQ-09</code>〜<code>11</code>, <code>16</code>）</h4>
+<p>総務省『自治体 DX・情報化推進概要』（令和 7 年 12 月発表・監査ガイドライン引用）が示す市区町村の監査実施率 42.8 %（745 団体）は、今回の PIA 評価書確認結果（確認できた 4 団体中 3 団体が自己点検のみ ○）とも整合しています。情報セキュリティ監査の報告書が非公開である一方、地方自治法第 199 条の定期監査・財政援助団体等監査や第 150 条の内部統制評価報告の中で、指定管理施設の端末施錠不備、公有カメラの SD カード管理、再委託承認の形骸化、委託先へのデータ引渡し漏れといった<strong>実務に直結するリスクが実際に検出されている</strong>点は見逃せません。専門の情報セキュリティ監査をいきなり大規模に立ち上げられない中・小規模自治体であっても、既存の監査委員監査や内部統制点検のチェック項目へ「端末施錠・記録媒体・再委託契約書・規程の法改正追随」を数項目組み込むだけで、実効性を大きく引き上げられます。</p>
+<h2 id="section-16">4. 自己点検・内部監査用の設問例、庁内照会文例、優先度仕分け</h2>
+<h3 id="section-17">4.1 立場別の確認設問 11 問（現物証跡セット）</h3>
+<p>公開資料では確認できない庁内運用の実態を把握するため、情報政策担当・主管課・監査担当が使う確認設問を整理しました。すべて「はい／いいえ」ではなく、<strong>提示を求める証跡（現物）</strong>とセットで確認します。</p>
+<h4 id="section-18">情報政策担当・CISO 向け（全庁ガバナンス・構成整合）</h4>
 <ol>
 <li><strong>方針と公表版の同期</strong>：現在ホームページに公表している基本方針と、庁内で最後に決裁された基本方針の日付・版・決定機関は一致しているか（証跡：決裁文書と公表ページ画面）。</li>
 <li><strong>全機関の網羅性</strong>：議会（本体および事務局）、教育委員会、各行政委員会、公営企業について、自団体方針の適用または別規程の策定状況を一欄で示せるか（証跡：機関別適用一覧・共同策定合意書）。</li>
 <li><strong>方針と実構成の差分</strong>：教育ネットワーク、ガバメントクラウド、SaaS、テレワークなど、基本方針の三層分離表記と異なる通信経路を持つシステムを一覧化できているか（証跡：最新ネットワーク構成図・クラウド利用台帳）。</li>
 <li><strong>総務省 GL と PPC GL の接続</strong>：情報セキュリティ対策基準の改定時に、特定個人情報取扱規程（漏えい報告基準、委託契約必須条項、ログ分析規定）との整合確認を行っているか（証跡：規程突合表・改定審査記録）。</li>
-<li><strong>対外窓口と 2027 年 7 月施行準備</strong>：外部からのインシデント連絡先（PoC）を公表または関係者へ周知しているか。地方自治法施行規則第 16 条の 3（2027 年 7 月 1 日施行）の重大インシデント報告基準と庁内初動手順の突合に着手しているか（証跡：初動連絡網・訓練記録）。</li>
+<li><strong>対外窓口と 2027 年 7 月施行準備</strong>：外部からのインシデント連絡先（PoC）を公表または関係者へ周知しているか。地方自治法施行規則第 16 条の 3（2027 年 7 月 1 日施行の 8 項目措置・サプライチェーン対策・脆弱性診断、および既存システム・委託の経過措置）への対応計画に着手しているか（証跡：初動連絡網・対応計画）。</li>
 </ol>
-<h3 id="section-16">4.2 主管課・委託管理担当向け（現場運用・委託先・ログ）</h3>
+<h4 id="section-19">主管課・委託管理担当向け（現場運用・委託先・ログ）</h4>
 <ol start="6">
 <li><strong>研修未受講者の追跡</strong>：正規職員だけでなく、会計年度任用職員や異動・新規採用職員を含めた受講率と、未受講者へのフォロー完了記録があるか（証跡：所属別受講管理表）。</li>
 <li><strong>再委託承認と契約履行</strong>：委託先・指定管理者が業務を再委託する際、予算書や口頭報告ではなく再委託契約書の写しと安全管理措置の確認書を徴取しているか（証跡：再委託承認決裁・契約書写し）。</li>
 <li><strong>物理管理と記録媒体</strong>：庁外施設・指定管理施設・出先機関において、個人情報を含む端末（PC・タブレット）の時間外施錠保管、およびデジタルカメラ等の記録媒体・書類の保管台帳が機能しているか（証跡：実地確認チェックシート・備品台帳）。</li>
 <li><strong>ログの定期分析と委託先アクセス</strong>：基幹系やクラウドのログを「保存している」だけでなく、定めた頻度で分析し、委託先の保守アクセスを含めて異常の有無を確認した記録を残しているか（証跡：定期ログ分析報告書・確認印）。</li>
 </ol>
-<h3 id="section-17">4.3 監査担当・内部統制担当向け（独立性・フォローアップ）</h3>
+<h4 id="section-20">監査担当・内部統制担当向け（独立性・フォローアップ）</h4>
 <ol start="10">
 <li><strong>自己点検からの独立性</strong>：自己点検（主管課の自己申告）とは別に、情報システム担当以外または外部の目による監査（または通常監査での実地サンプリング）が年次計画に組み込まれているか（証跡：年間監査計画・予算）。</li>
 <li><strong>指摘事項の是正完了確認</strong>：前回の自己点検・内部監査・通常監査で挙がった指摘事項について、担当課・改善期限・改善後の現物確認結果が追跡台帳で閉じられているか（証跡：改善措置報告書・フォローアップ記録）。</li>
 </ol>
-<h3 id="section-18">4.4 人口規模別の現実的な着手優先度</h3>
+<h3 id="section-21">4.2 そのまま使える庁内照会文例（主管課向け／独立機関向け）</h3>
+<p>他部署や独立機関へ確認する際、ゼロから作文する手間を減らすための照会文例です。該当設問だけを 2〜3 点に絞って送ります。</p>
+<h4 id="section-22">文例 1：主管課・委託管理担当向け（委託先・指定管理者の履行確認）</h4>
+<pre><code class="language-text">件名：【ご協力依頼】改正地方自治法対応に伴う委託先・指定管理者のセキュリティ確認（〇月〇日回答期限）
+
+〇〇課 ご担当者様
+
+お疲れ様です。情報政策課の〇〇です。
+令和8年4月施行の改正地方自治法（第244条の6）および令和9年7月施行の施行規則（第16条の3：8項目措置）に向け、全庁の運用状況の棚卸しを行っております。
+
+貴課所管の委託業務・指定管理業務のうち、個人情報を扱う主なものについて、以下の3点の現状をご教示いただけますでしょうか。現時点で未整備・確認中の項目は「確認中」とご回答いただいて差し支えありません。
+
+1. 再委託がある場合、承認時に再委託契約書の写しを受領・保管しているか
+2. 施設・現場で使用するPC・タブレット・記録媒体の時間外施錠保管を確認しているか
+3. 委託先・指定管理者が参照する規程類が、令和5年以降の個人情報保護法改正等に対応しているか
+
+【回答期限】〇月〇日（〇）
+【回答方法】本メールへの返信（箇条書きで構いません）
+</code></pre>
+<h4 id="section-23">文例 2：独立機関（議会事務局・教育委員会・監査委員事務局）向け（適用範囲・監査連携）</h4>
+<pre><code class="language-text">件名：【情報共有・ご確認依頼】改正地方自治法に伴うサイバーセキュリティ方針の適用整理について
+
+〇〇事務局 ご担当者様
+
+いつも大変お世話になっております。総務部情報政策課の〇〇です。
+令和8年4月施行の改正地方自治法（第244条の6）では、議会および各執行機関を含めてサイバーセキュリティ確保方針の策定・公表が位置づけられており、令和9年7月施行の施行規則（第16条の3）に向けて庁内全体の整理を進めております。
+
+つきましては、貴機関における現在の位置づけを全庁一覧へ正確に反映するため、以下の2点をご確認いただけますでしょうか。
+
+1. 市の基本方針を共同適用しているか、または貴機関独自の規程・方針を定めているか（教育用ネットワーク等の別系統がある場合はその範囲）
+2. 今後の改定・点検（または通常監査での確認項目連携）について、連絡窓口となるご担当者名
+
+お手数をおかけしますが、〇月〇日（〇）までにご返信いただけますと幸いです。
+</code></pre>
+<h3 id="section-24">4.3 NG・不明時の優先度仕分け基準（優先度 A／B／C）</h3>
+<p>確認結果が「未対応」「一部不足」「不明」だった項目をすべて並列に並べると、幹部や財政課への説明が通りにくくなります。次の 3 段階で機械的に仕分けます。なお、<strong>「不明」のまま放置せず、2 週間程度の照会期限を切って暫定的に優先度 A または B へ割り振る</strong>ことが実務上の要点です。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">優先度</th>
+<th style="text-align:left">判定基準</th>
+<th style="text-align:left">典型的な該当項目</th>
+<th style="text-align:left">着手タイミング</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>優先度 A（即対応）</strong></td>
+<td style="text-align:left">2026 年 4 月施行済みの義務（法第 244 条の 6 等）に直結する、または個人情報漏えい・物理紛失リスクが高く、<strong>追加予算なし（運用・通知・確認）</strong>で潰せるもの</td>
+<td style="text-align:left">公表ページと決裁版の同期、議会・教育委との適用範囲確認、指定管理施設の施錠保管・再委託契約書確認、PoC 窓口公開、漏えい報告基準（1 名〜）の周知</td>
+<td style="text-align:left"><strong>1 か月以内</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>優先度 B（次期改定・予算）</strong></td>
+<td style="text-align:left">2027 年 7 月施行の施行規則第 16 条の 3（8 項目措置・サプライチェーン対策・脆弱性診断）への本格対応、または<strong>規程改正・委託仕様変更・外部監査・ツール予算</strong>を伴うもの</td>
+<td style="text-align:left">外部監査・定期ログ分析サービスの予算要求、対策基準と特定個人情報取扱規程の統合改定、ネットワーク構成（β&#x27;・クラウド等）と方針の整合、委託標準仕様書の改訂</td>
+<td style="text-align:left"><strong>次期当初予算要求（秋）〜2027 年 6 月</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>優先度 C（次回定期点検送り）</strong></td>
+<td style="text-align:left">証跡の所在確認のみが残っているもの、既存システム・業務委託の経過措置対象で次期更改時に合わせて対応できるもの</td>
+<td style="text-align:left">旧版アーカイブの整理、次期システム更改時の認証・ログ仕様見直し</td>
+<td style="text-align:left"><strong>次年度の定期自己点検・更改時</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-25">5. 制度変更から改善確認までの移行ロードマップ例</h2>
+<h3 id="section-26">5.1 ひとり情シス・兼務自治体向け ミニマム着手計画（最初の 1 週間〜1 か月）</h3>
+<p>専任担当者がいない小・中規模自治体では、いきなり 12 か月の大掛かりな計画を動かすのは現実的ではありません。まずは日常業務の合間に次のミニマム計画で「全体像の把握と優先度 A の着手」までを終わらせます。</p>
 <ul>
-<li><strong>小規模自治体（3 万人未満）</strong>：独立した新委員会を設けず既存の DX 推進本部等で代替しつつ、まずは「公表版と決裁版の同期」「外部向け PoC 窓口の公開」「通常監査（自治法第 199 条）のチェック項目へ端末施錠・再委託・記録媒体の 3 点を追加」「都道府県セキュリティクラウドや共同調達によるログ分析支援の活用」から着手する。</li>
-<li><strong>中規模自治体（3 万〜10 万人未満）</strong>：自己点検偏重から脱却するため、内部統制評価や定期監査と連携した実地サンプリングを導入し、「特定個人情報取扱規程との突合」「定期ログ分析の頻度明文化」「ガバメントクラウド・校務クラウドと基本方針の差分整理」を進める。</li>
-<li><strong>大規模自治体（10 万人以上）</strong>：全機関共同策定・外部監査予算の確保が進みやすい一方、部局間の構成分岐（教育 NW・指定管理施設・個別 SaaS）が複雑化しやすい。部局横断の IT 資産・ID 棚卸し、指定管理施設を含む現場実地監査、および審査会・監査指摘の次期ポリシー改定への還流を仕組み化する。</li>
+<li><strong>最初の 1 週間（合計 2〜3 時間）</strong>：第 3.1 節の 4 点の資料を集め、核心 5 項目を仮判定する。確認できない項目について、第 4.2 節の照会文例で主管課・議会事務局・教育委員会・監査委員事務局へメールを送る。</li>
+<li><strong>最初の 1 か月（定例業務の合間）</strong>：照会回答を<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票テンプレート CSV</a>へ転記し、第 4.3 節の基準で優先度 A／B／C を仕分ける。優先度 A（予算不要）から着手しつつ、<strong>A4・1 枚で CISO（副市町村長・総務課長等）へ「予算不要ですぐ直すもの」と「秋の当初予算要求に載せるもの」を報告</strong>する。</li>
 </ul>
-<h2 id="section-19">5. 制度変更から改善確認までの一気通貫移行ロードマップ例</h2>
-<p>2026 年 4 月 1 日に施行済みの義務（地方自治法第 244 条の 6）の定着と、2027 年 7 月 1 日施行の地方自治法施行規則第 16 条の 3（重大インシデントの総務大臣報告等）の準備を一体で回す、中規模自治体を想定した 1 年間の標準工程例を示します。</p>
+<h3 id="section-27">5.2 標準 12 か月・一気通貫ロードマップ例（予算サイクル連動）</h3>
+<p>2026 年 4 月施行済みの義務定着と、2027 年 7 月 1 日施行の地方自治法施行規則第 16 条の 3（8 項目措置）を一体で回す、中規模自治体を想定した 1 年間の標準工程例です。予算を伴う監査委託・ログ分析・システム改修は、<strong>前年度秋（9〜11 月頃）の当初予算要求</strong>に間に合わせる点が重要です。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -400,28 +556,28 @@ footer { margin-top: 3em; color: #435773 }
 <td style="text-align:left"><strong>Step 1</strong>（1 か月目）</td>
 <td style="text-align:left">制度変更の把握とギャップ棚卸し</td>
 <td style="text-align:left">情報政策課／総務法規課</td>
-<td style="text-align:left">最新の総務大臣指針・省令第 16 条の 3・PPC ガイドラインを確認し、<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票空テンプレート CSV</a>で自団体の現行規程・公表ページ・PIA 監査欄を照合する。</td>
-<td style="text-align:left">ギャップ棚卸し一覧（<code>REQ-01</code>〜<code>REQ-16</code>）、機関別適用確認表</td>
+<td style="text-align:left">総務大臣指針・省令第 16 条の 3（8 項目措置）・PPC ガイドラインを確認し、核心 5 項目から始めて<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票テンプレート CSV</a>で自団体の現行規程・公表ページ・PIA 監査欄を照合する。</td>
+<td style="text-align:left">ギャップ棚卸し一覧（<code>REQ-01</code>〜<code>REQ-16</code>）、優先度 A/B/C 仕分け表</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Step 2</strong>（2〜3 か月目）</td>
-<td style="text-align:left">担当決定と全機関合意</td>
-<td style="text-align:left">CISO（副市長等）／DX 推進本部・各機関事務局</td>
-<td style="text-align:left">議会事務局・教育委員会・行政委員会・公営企業へ適用範囲と共同策定（または別規程整合）の役割分担を確認し、改定責任者とスケジュールを本部決定する。</td>
-<td style="text-align:left">本部会議議事録、機関別責任者一覧</td>
+<td style="text-align:left">担当決定・全機関合意・予算要求準備</td>
+<td style="text-align:left">CISO（副市長等）／DX 推進本部・各機関事務局・財政課</td>
+<td style="text-align:left">議会事務局・教育委員会・行政委員会・公営企業へ適用範囲と役割分担を確認し、優先度 B のうち予算を伴う項目（外部監査・ログ分析・脆弱性診断等）を<strong>秋の当初予算要求</strong>へ織り込む。</td>
+<td style="text-align:left">本部会議議事録、機関別責任者一覧、予算要求資料</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Step 3</strong>（4〜6 か月目）</td>
 <td style="text-align:left">規程改定と公表版同期</td>
 <td style="text-align:left">情報政策課／個人情報保護担当課</td>
-<td style="text-align:left">基本方針の最新化（改定履歴・決定機関明記）と公表ページ同期を行う。非公開の対策基準・実施手順へ、実ネットワーク構成（クラウド・教育 NW 等）、特定個人情報規程との接続、定期ログ分析の頻度、2027 年 7 月施行の報告基準・PoC 窓口を反映する。</td>
+<td style="text-align:left">基本方針の最新化（改定履歴・決定機関明記）と公表ページ同期を行う。非公開の対策基準・実施手順へ、実ネットワーク構成（クラウド・教育 NW 等）、特定個人情報規程との接続、定期ログ分析の頻度、PoC 窓口・委託標準仕様を反映する。</td>
 <td style="text-align:left">改定決裁文書、更新済み公表ページ、規程突合表、改定版対策基準</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Step 4</strong>（7〜9 か月目）</td>
-<td style="text-align:left">運用定着・研修・ログ分析・訓練</td>
+<td style="text-align:left">運用定着・研修・ログ分析・委託確認</td>
 <td style="text-align:left">全所属／情報政策課／委託管理担当</td>
-<td style="text-align:left">正規・会計年度任用職員の研修実施と未受講者フォローを行う。定期ログ分析を初動運用し、委託先・指定管理者の再委託契約書・施錠管理を実地確認する。2027 年 7 月施行を見据えたインシデント初動・報告机上訓練を実施する。</td>
+<td style="text-align:left">正規・会計年度任用職員の研修実施と未受講者フォローを行う。定期ログ分析を運用開始し、委託先・指定管理者の再委託契約書・施錠管理を実地確認する。インシデント初動・連絡机上訓練を実施する。</td>
 <td style="text-align:left">研修受講管理表、定期ログ分析報告書、委託先履行確認票、机上訓練記録</td>
 </tr>
 <tr>
@@ -433,36 +589,36 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-20">6. 研修・実務支援への反映候補と再調査手順</h2>
-<h3 id="section-21">6.1 既存教材・ポータルへの反映候補</h3>
+<h2 id="section-28">6. 研修・実務支援への反映候補と再調査手順</h2>
+<h3 id="section-29">6.1 既存教材・ポータルへの反映候補</h3>
 <ul>
 <li><strong>管理職・一般職員研修（<code>training/</code>）</strong>：指定管理施設や出先機関での端末施錠・記録媒体管理、再委託承認時の契約書確認、会計年度任用職員を含む研修受講フォローの具体事例（匿名化済み）をケーススタディへ追加する候補。</li>
-<li><strong>自己点検・内部監査キット（ロードマップ予定）</strong>：第 4 章の 11 設問と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票空テンプレート CSV</a>を、オフライン Web ツールまたはチェックシート様式の初期要件として引き継ぐ。</li>
+<li><strong>自己点検・内部監査キット（ロードマップ予定）</strong>：第 4 章の 11 設問・優先度仕分け基準・照会文例と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票テンプレート CSV</a>を、オフライン Web ツールまたはチェックシート様式の初期要件として引き継ぐ。</li>
 <li><strong>調達動向調査（Issue #85）への連携</strong>：本研究で対象外とした「セキュリティ監査委託料」「セキュリティクラウド利用料」「β&#x27;・ゼロトラスト移行調達」の費用・仕様傾向は、Issue #85 側の定量分析へ引き継ぐ。</li>
 </ul>
-<h3 id="section-22">6.2 再調査手順と更新負荷</h3>
+<h3 id="section-30">6.2 再調査手順と更新負荷</h3>
 <ul>
 <li><strong>再調査の推奨タイミング</strong>：2027 年 7 月 1 日（地方自治法施行規則第 16 条の 3 施行）の前後、および総務省ガイドラインの次期改定時。</li>
 <li><strong>更新負荷の目安</strong>：共通検索クエリと NotebookLM による照合を用いた場合、<strong>1 自治体あたりの調査・照合所要時間は約 15〜20 分</strong>（6 団体で計約 2 時間、独立再検証と集計・匿名化確認を含め半日〜1 日程度）です。</li>
 </ul>
-<h2 id="section-23">7. 出典（法令・国の一次資料）と訂正履歴</h2>
+<h2 id="section-31">7. 出典（法令・国の一次資料）と訂正履歴</h2>
 <p>本レポートの制度要件および全国実態データの出典は以下のとおりです（いずれも情報基準日 <code>2026-12-24</code> 時点で確認）。抽出 6 自治体の個別資料名・URL は<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/research-policy.md">研究方針</a>に基づき非公開の内部検証記録へ分離しています。</p>
 <ul>
 <li><a href="https://laws.e-gov.go.jp/law/322AC0000000067">地方自治法（e-Gov 法令検索）</a>（第 150 条、第 199 条、第 244 条の 5、第 244 条の 6）</li>
-<li><a href="https://laws.e-gov.go.jp/law/322M40000008029">地方自治法施行規則（e-Gov 法令検索）</a>（第 16 条の 3：2027 年 7 月 1 日施行）</li>
+<li><a href="https://laws.e-gov.go.jp/law/322M40000008029">地方自治法施行規則（e-Gov 法令検索）</a>（第 16 条の 3：サイバーセキュリティ確保のための必要な措置 8 項目・2027 年 7 月 1 日施行）</li>
 <li><a href="https://www.soumu.go.jp/denshijiti/index_00004.html">総務省「自治体のサイバーセキュリティ対策」ポータル</a></li>
 <li><a href="https://www.soumu.go.jp/main_content/001081615.pdf">総務大臣指針（総行サ第 1 号・令和 8 年 4 月 1 日）</a></li>
 <li><a href="https://www.soumu.go.jp/main_content/000983159.pdf">総務省通知「改正地方自治法の公布及び施行について」（総行行第 280 号・令和 6 年 7 月 2 日）</a></li>
 <li><a href="https://www.soumu.go.jp/main_content/001080538.pdf">総務省通知「地方自治法施行規則の一部を改正する省令の公布等について」（総行サ第 42 号・令和 8 年 6 月 26 日）</a></li>
 <li><a href="https://www.soumu.go.jp/main_content/001064404.pdf">総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和 8 年 3 月 27 日改定）</a></li>
-<li><a href="https://www.soumu.go.jp/main_content/001064405.pdf">総務省「地方公共団体における情報セキュリティ監査に関するガイドライン」（令和 8 年 3 月 27 日改定）</a>（全国監査実施率：都道府県 93.6 %・44 団体、市区町村 42.8 %・745 団体）</li>
-<li><a href="https://www.soumu.go.jp/main_content/001080815.pdf">総務省「令和 7 年度 国・地方ネットワークの将来像の実現に向けた検証事業」（令和 8 年 6 月）</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/001064405.pdf">総務省「地方公共団体における情報セキュリティ監査に関するガイドライン」（令和 8 年 3 月 27 日改定）</a>（『自治体 DX・情報化推進概要』令和 7 年 12 月発表引用：都道府県 93.6 %・44 団体、市区町村 42.8 %・745 団体）</li>
+<li><a href="https://www.soumu.go.jp/main_content/001080815.pdf">総務省「令和 7 年度 国・地方ネットワークの将来像の実現に向けた検証事業」（令和 8 年 6 月）</a>（ゼロトラスト最小構成 4 要素：Identity・Device・Validation・Telemetry）</li>
 <li><a href="https://www.soumu.go.jp/main_content/001047919.pdf">総務省「地方公共団体において求められるサイバーセキュリティについて」（三層対策とゼロトラスト）</a></li>
 <li><a href="https://www.ppc.go.jp/legal/policy/my_number_guideline_gyosei">個人情報保護委員会「特定個人情報の適正な取扱いに関するガイドライン（行政機関等編）」（令和 7 年 6 月改正）</a></li>
-<li><a href="https://www.ppc.go.jp/files/pdf/mynumber_point.pdf">個人情報保護委員会「行政機関等による特定個人情報の適正な取扱いのためのポイント（立入検査指摘事例集）」</a></li>
+<li><a href="https://www.ppc.go.jp/files/pdf/mynumber_point.pdf">個人情報保護委員会「行政機関等による特定個人情報の適正な取扱いのためのポイント（立入検査指摘事例集）」（令和 8 年 5 月改訂）</a></li>
 <li><a href="https://www.soumu.go.jp/main_content/001083789.xlsx">総務省「住民基本台帳に基づく人口、人口動態及び世帯数（令和 8 年 1 月 1 日現在・令和 8 年 7 月 29 日公表）」</a>（母集団 1,698 団体の抽出根拠）</li>
 </ul>
-<h3 id="section-24">訂正・改訂履歴</h3>
+<h3 id="section-32">訂正・改訂履歴</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -475,7 +631,12 @@ footer { margin-top: 3em; color: #435773 }
 <tr>
 <td style="text-align:left">第 1.0 版</td>
 <td style="text-align:left">2026-12-24</td>
-<td style="text-align:left">初版作成（6 団体匿名化横断調査および全国公開一次実態データの二層分析、匿名化集計 CSV・調査票空テンプレート CSV・一気通貫フロー図を収録）</td>
+<td style="text-align:left">初版作成（6 団体匿名化横断調査および全国公開一次実態データの二層分析、匿名化集計 CSV・調査票テンプレート CSV・一気通貫フロー図を収録）</td>
+</tr>
+<tr>
+<td style="text-align:left">第 1.1 版</td>
+<td style="text-align:left">2026-12-24</td>
+<td style="text-align:left">独立ファクトチェックおよび自治体職員目線レビューを反映（地方自治法施行規則第 16 条の 3 の内容説明を 8 項目措置へ修正、更新件数 5 団体と CSV 集計の内訳明記、最初の 30 分 5 項目クイックチェック・資料の探し方、架空記入例 3 行、庁内照会文例 2 種、優先度 A/B/C 仕分け基準、ひとり情シス向けミニマム着手計画・当初予算要求マイルストーンを追加）</td>
 </tr>
 </tbody>
 </table></div>

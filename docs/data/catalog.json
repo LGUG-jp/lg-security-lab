@@ -396,7 +396,7 @@
       "id": "research-11-policy-gap",
       "title": "自治体セキュリティ制度・政策の実装ギャップ研究レポート",
       "short_note": "制度・政策の実装ギャップ",
-      "summary": "方針公表の次に庁内で何を確認しますか。6団体の匿名化調査と全国一次実態データから5つの断層を整理し、立場別の監査設問と2027年7月施行を見据えた移行工程例を示します。",
+      "summary": "方針公表の次に庁内で何を確認しますか。6団体の匿名化調査と全国一次実態データから5つの断層を整理し、最初の30分5項目チェック・庁内照会文例・優先度A/B/C仕分け・移行工程例を示します。",
       "purpose": "trends",
       "management_category": "research",
       "type": "research",
@@ -406,7 +406,7 @@
         "procurement"
       ],
       "theme": "governance",
-      "version": "第1.0版",
+      "version": "第1.1版",
       "fiscal_year": "R8",
       "year": "2026",
       "updated_at": "2026-12-24",
