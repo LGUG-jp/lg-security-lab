@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="wsus10-title wsus10-desc">
+<title id="wsus10-title">切断 WSUS で移すものは 2 種類</title>
+<desc id="wsus10-desc">接続側で更新ファイルをコピーし、メタデータを別に出力。承認済みの経路で検査・照合後、閉域側で本体を配置し、メタデータを取り込む。</desc>
+<defs><marker id="wsus10-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="718" height="338" rx="8" stroke="#cbd5e1" fill="#f8fafc"/>
+<text x="360" y="33" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="19" font-weight="700" fill="#0b1f3a">切断 WSUS で移すものは 2 種類</text>
+<text x="132" y="70" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0b1f3a">接続側 WSUS</text>
+<text x="360" y="70" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0b1f3a">持込時の確認</text>
+<text x="588" y="70" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0b1f3a">閉域側 WSUS</text>
+<rect x="275" y="88" width="170" height="165" rx="8" stroke="#0f766e" fill="#ecfdf5"/>
+<text x="360" y="120" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0f766e">承認済みの経路</text>
+<text x="360" y="154" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0f766e">媒体・容量の確認</text>
+<text x="360" y="188" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0f766e">署名や照合値の確認</text>
+<text x="360" y="222" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0f766e">作業記録を残す</text>
+<rect x="24" y="88" width="216" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="132" y="117" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0369a1">① 更新ファイル本体</text>
+<text x="132" y="142" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">WsusContent をコピー</text>
+<rect x="480" y="88" width="216" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="588" y="117" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0369a1">指定の保存先へ配置</text>
+<text x="588" y="142" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">更新ファイルの有無を確認</text>
+<path d="M242 124 L272 124" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<path d="M447 124 L477 124" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<rect x="24" y="180" width="216" height="73" rx="8" stroke="#0f766e" fill="#ffffff"/>
+<text x="132" y="209" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0f766e">② メタデータ</text>
+<text x="132" y="234" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">wsusutil.exe export</text>
+<rect x="480" y="180" width="216" height="73" rx="8" stroke="#0f766e" fill="#ffffff"/>
+<text x="588" y="209" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0f766e">メタデータを取り込む</text>
+<text x="588" y="234" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">wsusutil.exe import</text>
+<path d="M242 216 L272 216" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<path d="M447 216 L477 216" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<text x="360" y="288" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#9f3412">不一致や容量超過があれば中止し、管理者に確認する</text>
+<text x="360" y="317" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">両方がそろったら、代表端末で適用後の版を確認してから展開する</text>
+</svg>

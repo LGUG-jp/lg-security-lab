@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="bench01-title bench01-desc">
+<title id="bench01-title">合成データの規模と処理時間（各 2 回の最大値）</title>
+<desc id="bench01-desc">500、1500、3000パッケージの順に生成は101、163、219ミリ秒、突合は134、193、279ミリ秒。人の作業は計測外。</desc>
+<rect x="1" y="1" width="718" height="338" rx="8" stroke="#cbd5e1" fill="#f8fafc"/>
+<text x="360" y="33" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="19" font-weight="700" fill="#0b1f3a">合成データの規模と処理時間（各 2 回の最大値）</text>
+<text x="360" y="59" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="400" fill="#0b1f3a">単位はミリ秒。各工程の棒は 0 から始まり、同じ目盛りで比較できます。</text>
+<text x="80" y="107" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">500 パッケージ</text>
+<text x="170" y="95" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0369a1">生成</text>
+<rect x="201" y="80" width="146" height="17" rx="2" stroke="#0369a1" fill="#0369a1"/>
+<text x="371" y="94" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">101</text>
+<text x="170" y="120" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0f766e">突合</text>
+<rect x="201" y="105" width="194" height="17" rx="2" stroke="#0f766e" fill="#0f766e"/>
+<text x="419" y="119" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">134</text>
+<text x="80" y="168" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">1,500 パッケージ</text>
+<text x="170" y="156" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0369a1">生成</text>
+<rect x="201" y="141" width="236" height="17" rx="2" stroke="#0369a1" fill="#0369a1"/>
+<text x="461" y="155" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">163</text>
+<text x="170" y="181" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0f766e">突合</text>
+<rect x="201" y="166" width="280" height="17" rx="2" stroke="#0f766e" fill="#0f766e"/>
+<text x="505" y="180" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">193</text>
+<text x="80" y="229" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">3,000 パッケージ</text>
+<text x="170" y="217" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0369a1">生成</text>
+<rect x="201" y="202" width="318" height="17" rx="2" stroke="#0369a1" fill="#0369a1"/>
+<text x="543" y="216" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">219</text>
+<text x="170" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0f766e">突合</text>
+<rect x="201" y="227" width="405" height="17" rx="2" stroke="#0f766e" fill="#0f766e"/>
+<text x="630" y="241" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">279</text>
+<text x="360" y="287" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">いずれも検出は 147 行。実機の処理時間を予測する値ではありません。</text>
+<text x="360" y="315" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0f766e">自庁では DB 搬入・結果確認の作業時間と、回答待ちの時間も別に記録します。</text>
+</svg>

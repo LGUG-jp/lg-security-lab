@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>閉域環境のパッチ・更新運用 実践ガイド（第1版）</title>
+<title>閉域環境のパッチ・更新運用 実践ガイド（第1.1版）</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
@@ -107,17 +107,21 @@ footer { margin-top: 3em; color: #435773 }
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>閉域環境のパッチ・更新運用 実践ガイド（第1版）</h1>
+<h1>閉域環境のパッチ・更新運用 実践ガイド（第1.1版）</h1>
 <ul>
-<li><strong>版数</strong>：第 1 版</li>
+<li><strong>版数</strong>：第1.1版（2026年12月24日）更新手順と判断例を補足し、製品別の適用条件を修正。</li>
 <li><strong>公開日</strong>：2026年12月24日</li>
 <li><strong>情報基準日</strong>：2026年12月24日</li>
 <li><strong>対象読者</strong>：自治体の情報システム担当、インフラ運用担当、保守委託管理担当、管理職・CISO</li>
 <li><strong>関連資料</strong>：<a href="./09_closed-network-security-practical-guide.html">閉域環境セキュリティ実践研究ガイド（ガイド 09）</a> ／ <a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（ガイド 07）</a> ／ <a href="../../technical-validation/01_offline-sbom-vuln-matching.html">独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証</a></li>
 </ul>
 <blockquote>
-<p>本ガイドは、LGUG（Local Government Underground）の有志による自主的な研究資料です。特定の自治体や行政機関による公式見解ではありません。記載した設定・URL・手順は情報基準日時点の公開一次情報に基づいており、実運用にあたっては所属自治体の情報セキュリティポリシーおよび各製品ベンダーの最新公式ドキュメントを確認してください。</p>
+<p>本ガイドは、LGUG-jpの有志による自主的な研究資料です。特定の自治体や行政機関による公式見解ではありません。記載した設定・URL・手順は情報基準日時点の公開一次情報に基づいており、実運用にあたっては所属自治体の情報セキュリティポリシーおよび各製品ベンダーの最新公式ドキュメントを確認してください。</p>
 </blockquote>
+<p><strong>何が分かったか</strong>　更新の配布が成功しても、端末で新しい版が動いているとは限りません。OS、業務アプリ、機器のファームウェアで、担当者と適用を確認する記録が異なります。</p>
+<p><strong>自治体にどう関係するか</strong>　窓口端末の保守契約にアプリ更新が含まれず、サーバの遠隔管理機能（BMC）も機器の保守報告から漏れていると、更新が必要なときに誰も対応を始められません。</p>
+<p><strong>明日から何をすればよいか</strong>　主管課と情報システム担当で一つの業務を選び、台帳、直近の保守報告、契約仕様書を照合します。適用を確認できない対象は、第4.2節と第5章を使って確認先と期限を決めます。緊急の注意喚起や侵害の疑いがある場合は定例会を待たず、庁内の連絡手順に従います。</p>
+<p><strong>作成できる成果物</strong>　更新管理表と保守事業者への照会文。第5章に記入例があります。</p>
 <h2 id="section-1">1. 本ガイドの位置づけと前提</h2>
 <p><a href="./09_closed-network-security-practical-guide.html">ガイド 09（閉域環境セキュリティ実践研究ガイド）</a> では、自治体の閉域環境におけるセキュリティ課題を「完全オフライン」「閉域網中継」「限定外部通信（LBO 等）」の 3 類型で俯瞰しました。</p>
 <p>本ガイドは、そのうち現場の運用負荷と更新漏れリスクが最も集中する <strong>パッチ・ソフトウェア・ファームウェアの更新運用</strong> に焦点を絞った詳細手順編です。自治体の情報システム担当者が直面する次の 3 領域について、公開一次情報に基づく現実的な設計手順と確認観点を整理します。</p>
@@ -129,10 +133,10 @@ footer { margin-top: 3em; color: #435773 }
 <h2 id="section-2">2. WSUS 非推奨化を踏まえた Windows 閉域更新の実践設計</h2>
 <h3 id="section-3">2.1 WSUS 非推奨化の正確な意味とタイムライン</h3>
 <p>Microsoft は 2024 年 9 月に <strong>WSUS（Windows Server Update Services）の非推奨化（deprecation）</strong> を公式発表しました。非推奨化は「今すぐ使えなくなる」という意味ではありません。公式ブログの記載では、WSUS は Windows Server 2025 にも役割として残っており、既存機能のサポートは継続される一方、<strong>新機能の開発・投資は終了</strong>しています。</p>
-<p>したがって、自治体の情報システム担当者は「直ちに WSUS を撤去する」のではなく、次の 2 段階で対応を計画するのが現実的です。</p>
+<p>以下は自治体向けの計画例です。更改時には移行先のサーバ OS で WSUS の役割が利用できるか、サポート期限と併せて確認します。</p>
 <ul>
 <li><strong>短期（現行 OS サポート期間中）</strong>：完全オフライン環境や現行ドメイン環境では、切断ネットワーク構成の WSUS を保守しつつ、依存範囲（クライアント OS・サーバ OS・管理台帳）を棚卸しする。</li>
-<li><strong>中長期（次期端末・サーバ更改時）</strong>：限定外部通信（α&#x27; モデルの LBO 等）が可能なセグメントから段階的にクラウド管理（Intune / Windows Autopatch / Azure Update Manager 等）またはオンプレミス資産管理ツール経由の配布へ移行する。</li>
+<li><strong>中長期（次期端末・サーバ更改時）</strong>：限定外部通信（α&#x27; モデルの LBO 等）が可能なセグメントから段階的にクラウド管理（Intune / Windows Autopatch / Azure Update Manager 等）またはオンプレミス資産管理ツール経由の配布への移行可否を検討する。</li>
 </ul>
 <h3 id="section-4">2.2 閉域 3 類型別の Windows 更新方式比較</h3>
 <div class="scroll"><table>
@@ -147,16 +151,16 @@ footer { margin-top: 3em; color: #435773 }
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>完全オフライン</strong>（マイナンバー系・スタンドアロン等）</td>
-<td style="text-align:left">切断ネットワーク構成の WSUS（Export / Import）</td>
-<td style="text-align:left">インターネット側の WSUS サーバから <code>wsusutil.exe export</code> でメタデータと <code>WsusContent</code> フォルダを抽出し、無害化・媒体経由で閉域側 WSUS へ <code>wsusutil.exe import</code></td>
-<td style="text-align:left">既存 GPO で端末群を一括管理できる。複数台の適用状況を集計可能</td>
-<td style="text-align:left">切断側 WSUS は自律管理（レプリカ不可）が必要。メタデータは差分不可で毎回全体エクスポートとなり、媒体容量・無害化所要時間が大きい</td>
+<td style="text-align:left"><strong>完全オフライン</strong>（外部接続のない端末群）</td>
+<td style="text-align:left">切断 WSUS</td>
+<td style="text-align:left">更新ファイル本体は別途コピーし、メタデータだけを <code>wsusutil.exe export</code> と <code>import</code> で移行する</td>
+<td style="text-align:left">端末群の適用状況を集計可能</td>
+<td style="text-align:left">本体とメタデータの両方を用意し、構成に応じて同期・承認方法を確認する</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>完全オフライン</strong>（少台数・個別サーバ）</td>
 <td style="text-align:left">Microsoft Update Catalog からの手動取得（<code>.msu</code> / <code>.cab</code>）＋スクリプト適用</td>
-<td style="text-align:left">外部端末で累積更新プログラムを取得し、ハッシュ照合・無害化後に <code>wusa.exe</code> や <code>DISM</code> で適用</td>
+<td style="text-align:left">外部端末で累積更新プログラムを取得し、承認された持込検査と署名・ハッシュの確認後に <code>wusa.exe</code> や <code>DISM</code> で適用</td>
 <td style="text-align:left">WSUS サーバの構築・保守が不要。台数が少ない閉域サーバでは最も簡素</td>
 <td style="text-align:left">適用漏れの把握を台帳管理に依存する。前提更新（SSU 等）の抜けに注意が必要</td>
 </tr>
@@ -180,22 +184,55 @@ footer { margin-top: 3em; color: #435773 }
 <h4 id="section-6">切断ネットワーク WSUS の運用チェックポイント</h4>
 <p>Microsoft Learn の公式手順（Set Up a Disconnected Network）では、インターネット接続側のエクスポート WSUS と閉域側のインポート WSUS の間で次の 3 段階を踏みます。</p>
 <ol>
-<li><strong>オプション一致の確認</strong>：エクスポート側とインポート側で、対象製品・分類・言語の設定を揃える。</li>
+<li><strong>オプションの確認</strong>：高速インストールファイルと更新言語の設定に互換性があるか確認し、必要な製品・分類の更新が取得済みか点検する。</li>
 <li><strong>更新ファイル本体のコピー</strong>：<code>WsusContent</code> フォルダ配下のバイナリを複製する（ファイル本体は差分コピーが可能）。</li>
 <li><strong>メタデータの移行</strong>：<code>wsusutil.exe export</code> でデータベース全体のメタデータを出力し、閉域側で <code>wsusutil.exe import</code> を実行する（メタデータは部分移行できないため毎回全体出力となる）。</li>
 </ol>
-<p>無害化ゲートウェイのファイルサイズ上限（例：100 MB や 1 GB 制限）がある自治体では、累積更新プログラムや <code>WsusContent</code> の分割搬入・ハッシュ検証手順を事前に手順書化しておく必要があります。</p>
+<p>搬入前に容量上限と許可形式を確認します。原本を変換する処理で署名やハッシュが変わる場合や容量超過時は、搬入を止めて管理者と承認済みの代替手順を確認します。搬入後も提供元の署名や信頼できる経路で取得した照合値を確認し、不一致なら配布しません。</p>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="wsus10-title wsus10-desc">
+<title id="wsus10-title">切断 WSUS で移すものは 2 種類</title>
+<desc id="wsus10-desc">接続側で更新ファイルをコピーし、メタデータを別に出力。承認済みの経路で検査・照合後、閉域側で本体を配置し、メタデータを取り込む。</desc>
+<defs><marker id="wsus10-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="718" height="338" rx="8" stroke="#cbd5e1" fill="#f8fafc"/>
+<text x="360" y="33" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="19" font-weight="700" fill="#0b1f3a">切断 WSUS で移すものは 2 種類</text>
+<text x="132" y="70" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0b1f3a">接続側 WSUS</text>
+<text x="360" y="70" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0b1f3a">持込時の確認</text>
+<text x="588" y="70" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0b1f3a">閉域側 WSUS</text>
+<rect x="275" y="88" width="170" height="165" rx="8" stroke="#0f766e" fill="#ecfdf5"/>
+<text x="360" y="120" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0f766e">承認済みの経路</text>
+<text x="360" y="154" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0f766e">媒体・容量の確認</text>
+<text x="360" y="188" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0f766e">署名や照合値の確認</text>
+<text x="360" y="222" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0f766e">作業記録を残す</text>
+<rect x="24" y="88" width="216" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="132" y="117" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0369a1">① 更新ファイル本体</text>
+<text x="132" y="142" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">WsusContent をコピー</text>
+<rect x="480" y="88" width="216" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="588" y="117" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0369a1">指定の保存先へ配置</text>
+<text x="588" y="142" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">更新ファイルの有無を確認</text>
+<path d="M242 124 L272 124" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<path d="M447 124 L477 124" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<rect x="24" y="180" width="216" height="73" rx="8" stroke="#0f766e" fill="#ffffff"/>
+<text x="132" y="209" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0f766e">② メタデータ</text>
+<text x="132" y="234" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">wsusutil.exe export</text>
+<rect x="480" y="180" width="216" height="73" rx="8" stroke="#0f766e" fill="#ffffff"/>
+<text x="588" y="209" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0f766e">メタデータを取り込む</text>
+<text x="588" y="234" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">wsusutil.exe import</text>
+<path d="M242 216 L272 216" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<path d="M447 216 L477 216" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<text x="360" y="288" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#9f3412">不一致や容量超過があれば中止し、管理者に確認する</text>
+<text x="360" y="317" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">両方がそろったら、代表端末で適用後の版を確認してから展開する</text>
+</svg></div><figcaption>切断 WSUS で移すものは 2 種類</figcaption></figure>
 <h4 id="section-7">限定外部通信（LBO）で Windows Update を許可する場合の主要エンドポイント</h4>
-<p>Microsoft Learn の「Manage connection endpoints for Windows 11 Enterprise」および「Allowlist for Microsoft Edge endpoints」では、OS・定義ファイル・Edge の更新通信に用いられるエンドポイントが公開されています。LBO 設計では、業務端末から一般インターネットへの通信を遮断したまま、次のような更新系エンドポイントに絞って許可リストを構成します。</p>
+<p>以下は公式資料を参照するための例です。許可リストとしてそのまま転記せず、対象の OS・製品・利用機能ごとに通信先、ポート、用途を確認します。管理サービスの通信要件は別途確認してください。</p>
 <ul>
 <li><strong>Windows Update / 配信系</strong>：<code>*.windowsupdate.com</code>、<code>*.dl.delivery.mp.microsoft.com</code>、<code>*.prod.do.dsp.mp.microsoft.com</code>、<code>*.api.cdp.microsoft.com</code>、<code>adl.windows.com</code>、<code>tsfe.trafficshaping.dsp.mp.microsoft.com</code></li>
 <li><strong>定義ファイル更新系</strong>：<code>definitionupdates.microsoft.com</code></li>
-<li><strong>Microsoft Edge 更新系</strong>：<code>msedge.api.cdp.microsoft.com</code></li>
+<li><strong>Microsoft Edge 更新系</strong>：更新確認用の <code>msedge.api.cdp.microsoft.com</code> に加え、更新本体の配信先が必要。公式一覧のダウンロード先も確認する。</li>
 </ul>
-<p>エンドポイントは Microsoft の仕様変更により追加・変更されるため、プロキシ／FW の許可リストには <strong>四半期ごとの公式ドキュメント照合日</strong> と <strong>更新失敗アラートの監視</strong> を組み込みます。また、一斉ダウンロードによる回線逼迫を防ぐため、グループポリシーで配信の最適化（Delivery Optimization）の LAN ピア共有や帯域上限を設定します。</p>
+<p><strong>運用例</strong>　申請時に対象端末、用途、根拠資料、承認者、再確認日を記録します。代表端末で更新の確認からダウンロード、適用後の版までを確認し、失敗時は通信ログと公式一覧を照合します。許可範囲を一律に広げず、必要な変更だけを再申請します。定期点検の間隔（例：四半期ごと）は自団体で決めます。</p>
 <h2 id="section-8">3. LBO 許可リスト設計とサードパーティ製クライアントソフト更新</h2>
 <p>自治体環境では、Windows OS や Microsoft Office は WSUS や資産管理ツールで一定水準の更新ができていても、<strong>Web ブラウザ・PDF ビューア・圧縮解凍ソフトなどのサードパーティ製クライアントソフト</strong>が旧版のまま放置されやすい傾向があります。</p>
-<p>ここでは自治体端末での導入率が高く、更新特性が対照的な 3 製品（Google Chrome・Adobe Acrobat Reader・7-Zip）を取り上げ、<strong>LBO による自動更新</strong>と<strong>資産管理ツールによる一括配布</strong>の使い分けを整理します。</p>
+<p>ここでは更新特性が対照的な 3 製品（Google Chrome・Adobe Acrobat Reader・7-Zip）を取り上げ、<strong>LBO による自動更新</strong>と<strong>資産管理ツールによる一括配布</strong>の使い分けを整理します。</p>
 <h3 id="section-9">3.1 代表 3 製品の更新特性と企業向け配布方式</h3>
 <div class="scroll"><table>
 <thead>
@@ -210,33 +247,33 @@ footer { margin-top: 3em; color: #435773 }
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Google Chrome</strong></td>
-<td style="text-align:left">フル更新は約 2 週間ごと、セキュリティ更新は毎週（Chrome Enterprise 公式）</td>
-<td style="text-align:left">Google Update（Updater）によるバックグラウンド自動更新。GPO（ADMX）で制御可能</td>
-<td style="text-align:left">Chrome Enterprise MSI バンドル（オフラインインストーラー）＋ ADMX テンプレート</td>
-<td style="text-align:left">ゼロデイ修正が極めて頻繁。手作業パッケージ配布だけでは追従が難しく、LBO 許可＋再起動強制通知（GPO）との相性が高い</td>
+<td style="text-align:left">通常の Stable は約2週間ごとのリリース。延長安定版などは別の周期</td>
+<td style="text-align:left">Google Updater のポリシーを確認</td>
+<td style="text-align:left">企業向け MSI と管理用テンプレート</td>
+<td style="text-align:left">自動更新が認められる場合も、再起動後の版を確認する</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Adobe Acrobat Reader</strong></td>
-<td style="text-align:left">四半期ごとの定例更新＋臨時の定例外セキュリティパッチ</td>
-<td style="text-align:left">既定で自動更新有効。Customization Wizard・レジストリ・GPO で無効化／制御可能</td>
-<td style="text-align:left">ベース MSI ＋累積 MSP パッチ、Customization Wizard（<code>.mst</code> 変換ファイル）、AIP（Administrative Installation Point）</td>
-<td style="text-align:left">四半期更新は最新 MSI への累積、定例外パッチは直近四半期更新への累積となるため適用順序に制約がある。誤った順序で AIP へ適用するとエラーになるため、配布元ベース版の管理が必須</td>
+<td style="text-align:left">更新日程はトラック別。Continuous は同じ月に複数回の定例更新もある</td>
+<td style="text-align:left">自動更新の設定と管理ポリシーを確認</td>
+<td style="text-align:left">対象版に対応する MSI・MSP 等</td>
+<td style="text-align:left">更新履歴で対象版を確認し、管理用インストールポイント（AIP）を使う場合は適用順序と再構築の要否を確認する</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>7-Zip</strong></td>
 <td style="text-align:left">不定期（脆弱性修正を含むリリース）</td>
 <td style="text-align:left"><strong>内蔵の自動更新機能なし</strong></td>
 <td style="text-align:left">公式 MSI インストーラー（<code>msiexec /i ... /qn</code>）または EXE（<code>/S</code>）によるサイレントインストール</td>
-<td style="text-align:left">LBO で通信先を開けても自動更新されない。資産管理ツールによるバージョン棚卸しと一括配布（または不要端末からのアンインストール）が必須</td>
+<td style="text-align:left">LBO で通信先を開けても自動更新されない。導入先を棚卸しし、配布担当と更新手段を決める</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="section-10">3.2 LBO 許可リスト vs 資産管理ツール一括配布の判断基準</h3>
 <p>「すべてのソフトを LBO にする」ことも「すべてを資産管理ツールで手動配布する」ことも、効率性とリスクのバランスを崩します。次の 4 軸で対象ソフトごとに方式を選び分けます。</p>
 <ol>
-<li><strong>自動更新機能の有無</strong>：内蔵アップデーターを持たないソフト（7-Zip 等）は LBO では更新できないため、資産管理ツール一括配布（または OS 標準機能での代替による削減）一択となる。</li>
-<li><strong>更新頻度とゼロデイ露出度</strong>：毎週レベルでセキュリティ修正が出る Web ブラウザ（Chrome / Edge）は、手作業パッケージ配布では適用遅延が生じやすい。LBO が許容されるセグメント（α&#x27; 等）では、許可 FQDN を絞った自動更新を優先する。</li>
-<li><strong>更新ファイルサイズと適用順序制約</strong>：Adobe Acrobat Reader のように累積パッチが数百 MB（例：900 MB 超のベース／MSP）に及ぶ製品は、庁内帯域や適用順序（四半期更新 vs 定例外パッチ）の制御が必要となる。完全閉域では AIP または資産管理ツールでの段階展開が安定する。</li>
+<li><strong>自動更新機能の有無</strong>：外部通信の許可だけで更新されない製品は、管理ツールや保守事業者による配布、不要端末からの削除を検討する。</li>
+<li><strong>更新頻度とゼロデイ露出度</strong>：更新頻度の高い Web ブラウザ（Chrome / Edge）は、手作業パッケージ配布では適用遅延が生じやすい。LBO が許容されるセグメント（α&#x27; 等）では、許可 FQDN を絞った自動更新を優先する。</li>
+<li><strong>容量と適用順序</strong>：配布物のサイズ、必要な前提版、業務端末の空き容量を確認し、少数の端末から段階的に展開する。</li>
 <li><strong>業務アプリとの互換性要件</strong>：特定の Web システムや PDF 帳票連携でバージョン固定が必要な場合、LBO 自動更新をそのまま有効にすると業務停止リスクがある。GPO でバージョン固定（例：Chrome のロールアウト制御やターゲットバージョン設定）を併用するか、テスト端末群で検証後に資産管理ツールで展開する。</li>
 </ol>
 <h3 id="section-11">3.3 LBO 許可リスト設計の実務チェックリスト（Chrome 例）</h3>
@@ -265,16 +302,16 @@ footer { margin-top: 3em; color: #435773 }
 <li>「閉域だから外部から直接狙われない」と一律に除外せず、<strong>境界機器・プロキシ・管理 VLAN 経由の横展開リスク</strong>を踏まえて緊急度（緊急適用／次期メンテナンス適用／代替策で受容）を判定する。</li>
 </ul>
 </li>
-<li><strong>更新ファイルの取得・真正性検証・無害化搬入</strong>
+<li><strong>更新ファイルの取得・真正性の確認と搬入</strong>
 <ul>
-<li>必ずベンダー公式ポータルから取得し、公開されている <strong>SHA-256 ハッシュ値およびデジタル署名</strong> をインターネット側と閉域側の双方で照合する。</li>
+<li>ベンダー公式の配布元から取得し、機種ごとの署名検証や公式のハッシュ照合手順に従う。真正性が確認できない場合は適用を保留し、保守窓口へ照会する。</li>
 <li>リリースノートで「中間バージョン経由の段階アップデート要件」や「設定フォーマット変更」の有無を確認する。</li>
 </ul>
 </li>
 <li><strong>事前バックアップ・ロールバック計画・検証適用</strong>
 <ul>
-<li>適用前に機器のランニングコンフィグ／スタートアップコンフィグおよび BMC 設定を外部保存し、旧版ファームウェアのイメージも手元に保持する。</li>
-<li>冗長構成（Active / Standby）の場合は待機系から適用して切替確認を行う。単独機器や BMC の場合は、現地コンソール接続（シリアル／KVM）で復旧できる要員・時間帯を確保したメンテナンス窓で実施する。</li>
+<li>構成と設定を承認済みの保管先にバックアップし、対象機種で旧版へ戻せるかを事前に確認する。戻せない場合は代替機やベンダー復旧の手配、切替の判断期限を決める。</li>
+<li>冗長構成の適用順は機種ごとの手順とバージョン混在可否を確認して決める。単独機器や BMC は管理接続を失った場合の現地対応者と復旧経路を確保する。</li>
 </ul>
 </li>
 <li><strong>適用後確認と台帳・監査証跡の更新</strong>
@@ -283,6 +320,32 @@ footer { margin-top: 3em; color: #435773 }
 </ul>
 </li>
 </ol>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="fw10-title fw10-desc">
+<title id="fw10-title">機器更新の判断と復旧の分担（例）</title>
+<desc id="fw10-desc">作業前に復旧経路と判断期限を確認する。更新後は版と動作を照合し、異常時は事前に決めた復旧手順へ移る。</desc>
+<defs><marker id="fw10-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="718" height="338" rx="8" stroke="#cbd5e1" fill="#f8fafc"/>
+<text x="360" y="33" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="19" font-weight="700" fill="#0b1f3a">機器更新の判断と復旧の分担（例）</text>
+<rect x="25" y="54" width="325" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="187" y="82" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0369a1">作業前｜復旧できるか</text>
+<text x="187" y="108" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">旧版への復帰可否・代替機・連絡先</text>
+<path d="M353 90 L401 90" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="405" y="54" width="290" height="73" rx="8" stroke="#9f3412" fill="#fff7ed"/>
+<text x="550" y="82" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#9f3412">不明 → 作業を保留</text>
+<text x="550" y="108" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">保守事業者と復旧方法を合意</text>
+<path d="M187 128 L187 146" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="25" y="148" width="325" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="187" y="176" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0369a1">復旧準備後に適用｜業務は正常か</text>
+<text x="187" y="202" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">版・通信・監視・業務動作を照合</text>
+<path d="M353 184 L401 184" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="405" y="148" width="290" height="73" rx="8" stroke="#9f3412" fill="#fff7ed"/>
+<text x="550" y="176" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#9f3412">異常 → 展開を止める</text>
+<text x="550" y="202" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">判断期限までに復旧手順へ移る</text>
+<path d="M187 222 L187 240" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="25" y="242" width="670" height="77" rx="8" stroke="#0f766e" fill="#ecfdf5"/>
+<text x="360" y="272" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0f766e">正常 → 主管課が業務を確認し、運用担当が台帳を更新</text>
+<text x="360" y="299" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">対象機器・適用版・作業日・確認者・保守報告書の保管先を残す</text>
+</svg></div><figcaption>機器更新の判断と復旧の分担（例）</figcaption></figure>
 <h3 id="section-14">4.2 保守委託先との責任分界チェック表</h3>
 <p>自治体では NW 機器やサーバの保守を外部事業者へ委託しているケースが多いため、更新漏れを防ぐには契約仕様書・定例会での確認項目を明確にしておく必要があります。</p>
 <div class="scroll"><table>
@@ -312,7 +375,7 @@ footer { margin-top: 3em; color: #435773 }
 <tr>
 <td style="text-align:left"><strong>失敗時の切り戻し手順</strong></td>
 <td style="text-align:left">適用失敗・起動不能時のロールバック手順、代替機手配時間（SLA）、現地対応要否は何か</td>
-<td style="text-align:left">業務停止許容時間（RTO）内に収まるメンテナンス窓を設定する</td>
+<td style="text-align:left">目標復旧時間（RTO）と計画停止の許容時間を分け、切り戻しを含む作業枠を決める</td>
 </tr>
 </tbody>
 </table></div>
@@ -323,13 +386,41 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>サードパーティ製ソフトの 3 製品確認</strong>：代表的な業務端末 1 台で Chrome・Acrobat Reader・7-Zip の現行バージョンと更新経路を確認し、自動更新不能または放置されているソフトを特定する。</li>
 <li><strong>不要ソフトの削減検討</strong>：全端末へ一律導入しているソフトのうち、OS 標準機能で代替できるものを次期マスターイメージ更新時の削除候補へ挙げる。</li>
 <li><strong>LBO 許可リストの棚卸し</strong>（α&#x27; 等を導入済みの場合）：許可 FQDN の根拠ドキュメント・最終確認日・ログ監視有無を点検する。</li>
-<li><strong>NW・BMC 台帳の照合</strong>：直近 1 年間にファームウェアを更新していない主要 NW 機器・サーバ BMC を抽出し、次回の保守定例会で委託先へ脆弱性確認と更新計画を照会する。</li>
+<li><strong>NW・BMC 台帳の照合</strong>：更新日の古い機器に加え、版やサポート期限が不明な機器も抽出します。重大な注意喚起は最終更新日にかかわらず影響を確認します。</li>
 </ol>
+<p><strong>更新管理表の記入例（架空）</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>対象</th>
+<th>確認できたこと</th>
+<th>次の対応と期限</th>
+<th>完了の根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>窓口端末の PDF 閲覧ソフト</td>
+<td>20台に配布、18台で適用を確認</td>
+<td>主管課が翌開庁日に残る2台の起動状況を確認</td>
+<td>情報システム担当が端末の版と台帳を照合</td>
+</tr>
+<tr>
+<td>業務サーバの BMC</td>
+<td>保守報告書に版の記載なし</td>
+<td>契約担当が本日照会し、翌開庁日に回答予定日を確認</td>
+<td>保守対象、現行版、影響判定と対応記録を確認</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>照会文例</strong>　「対象機器の BMC は保守契約に含まれますか。現行版と更新要否の根拠、作業費用、停止見込み、更新に失敗した場合の復旧方法をお知らせください。未確認の項目には回答予定日を添えてください。」</p>
 <h2 id="section-16">参考資料・権利表示</h2>
 <p>確認日はすべて 2026年12月24日 です。</p>
 <ul>
+<li>Google「Fresher features, faster fixes」<code>https://developer.chrome.com/blog/chrome-two-week-start</code>（通常版の更新周期）</li>
+<li>Adobe「Acrobat Enterprise Release Notes」<code>https://www.adobe.com/devnet-docs/acrobatetk/tools/ReleaseNotesDC/index.html</code>（Continuous の2026年11月・12月の更新実績）</li>
 <li>Microsoft Windows IT Pro Blog「Windows Server Update Services (WSUS) deprecation」<code>https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-server-update-services-wsus-deprecation/4250436</code>（該当箇所：WSUS 非推奨化の方針・Windows Server 2025 でのサポート継続、確認結果：新規開発終了と既存機能サポート継続を確認）</li>
-<li>Microsoft Learn「Set Up a Disconnected Network (Import and Export the Updates)」<code>https://learn.microsoft.com/ja-jp/security-updates/windowsupdateservices/21743274</code>（該当箇所：切断ネットワーク WSUS の 3 段階移行手順、確認結果：自律管理要件とメタデータ全体エクスポート要件を確認）</li>
+<li>Microsoft Learn「Set Up a Disconnected Network (Import and Export the Updates)」<code>https://learn.microsoft.com/ja-jp/security-updates/windowsupdateservices/21743274</code>（該当箇所：切断ネットワーク WSUS の 3 段階移行手順、確認結果：更新ファイルのコピーとメタデータ移行の区別を確認）</li>
 <li>Microsoft Learn「Manage connection endpoints for Windows 11 Enterprise」<code>https://learn.microsoft.com/en-us/windows/privacy/manage-windows-11-endpoints</code>（該当箇所：Windows Update / 定義ファイル更新エンドポイント一覧、確認結果：LBO 設計時の主要許可対象ホスト名を確認）</li>
 <li>Microsoft Learn「Allowlist for Microsoft Edge endpoints」<code>https://learn.microsoft.com/en-us/deployedge/microsoft-edge-security-endpoints</code>（該当箇所：Edge 更新用エンドポイント、確認結果：ブラウザ更新・拡張機能等の通信先分類を確認）</li>
 <li>Google Chrome Enterprise ヘルプ「Manage Chrome updates (Windows)」<code>https://support.google.com/chrome/a/answer/6350036?hl=en</code>（日本語版：<code>https://support.google.com/chrome/a/answer/6350036?hl=ja</code>、該当箇所：GPO 設定および Chrome 更新用 URL 一覧、確認結果：更新 URL の動的変更可能性と管理手順を確認）</li>

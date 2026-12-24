@@ -104,13 +104,14 @@ footer { margin-top: 3em; color: #435773 }
 <article>
 <h1>独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証</h1>
 <ul>
-<li><strong>関連 Issue・報告版・観測日・基準日</strong>：Issue #83・#113 ／ 第1.2版 ／ 観測日・基準日 2026年12月24日</li>
-<li><strong>変更履歴</strong>：2026年12月23日 初版作成（Part 1 ガイド 09 と同時公開）／ 同日 外部通信遮断環境（<code>unshare -rn</code> + <code>iptables</code>）での再実測結果を追記 ／ 第1.1版（同日）実務上の要点を冒頭に移動 ／ 第1.2版（2026年12月24日）<code>C03</code> 2×2 要因切り分けおよび実サーバ規模（500〜3,000 パッケージ）ベンチマークを追記。</li>
+<li><strong>関連 Issue・報告版・観測日・基準日</strong>：Issue #83・#113 ／ 第1.3版 ／ 観測日・基準日 2026年12月24日</li>
+<li><strong>変更履歴</strong>：2026年12月23日 初版作成（Part 1 ガイド 09 と同時公開）／ 同日 外部通信遮断環境（<code>unshare -rn</code> + <code>iptables</code>）での再実測結果を追記 ／ 第1.1版（同日）実務上の要点を冒頭に移動 ／ 第1.2版（2026年12月24日）<code>C03</code> 2×2 要因切り分けおよび実サーバ規模（500〜3,000 パッケージ）ベンチマークを追記。 ／ 第1.3版（同日）集計単位、運用上の限界、再現性の判定条件を明記。既報の実測値は変更していません。</li>
 </ul>
 <p><strong>検出0件の報告で確認すること（実務提案）</strong></p>
-<p><strong>何が分かったか</strong>　同じ条件で結果が繰り返し一致しても、点検対象をすべて識別できたとは限りません。合成データの検証では、同じ構成（C03）でも条件によって検出数が0件と77件に分かれ、別の構成（C08）では独自の部品を識別できませんでした。</p>
+<p><strong>何が分かったか</strong>　合成データ C03 では、どちらの実行方式でも OS 識別用ファイルの有無で検出が77件と0件に分かれました。C08 では独自部品を識別できませんでした。結果が繰り返し一致しても、検査範囲の確認は必要です。</p>
 <p><strong>自治体にどう関係するか</strong>　委託先の報告が「検出0件」だけでは、業務システムのどの部品まで確認できたかが分かりません。対象外の部品を見落とすと、必要な更新の判断が遅れます。</p>
 <p><strong>明日から何をすればよいか</strong>　自庁で検査ツールを導入しなくても始められます。業務主管課と情報システム担当で、まず1システムの直近の保守報告書と契約仕様書を照合します。検査対象と対象外の部品が分からない場合は、第5章の表を使って保守事業者に確認します。</p>
+<p><strong>作成できる成果物</strong>　検査範囲と未確認事項の照会記録。記入例（架空）　窓口システム／OS の識別結果が未記載／主管課が保守事業者に対象版と検査対象外の一覧を照会／回答まで判定保留。</p>
 <ul>
 <li><strong>業務上の問い</strong>：自治体の情報システム担当者が閉域の Linux / OSS 環境を点検する際、SBOM 生成と脆弱性 DB のオフライン持ち込みでどこまで自動検出でき、DB サイズ・持ち込み手順・人の確認工数はどの程度残るか。</li>
 <li><strong>判断の目安</strong>：標準パッケージ管理下の既知脆弱性（<code>C01</code>〜<code>C04</code>）に対する見逃し（FN）を 0 件に抑えつつ、1 回の持ち込み・突合にかかる準備・確認工数を自治体の定例運用（週次〜月次）で回せる範囲に収められるかを実務適用の目安とする。</li>
@@ -443,6 +444,7 @@ footer { margin-top: 3em; color: #435773 }
 </ul>
 <h3 id="section-6">第 1.2 版 追記実測：<code>C03</code> 要因切り分け（2×2 条件）と実サーバ規模ベンチマーク</h3>
 <p>第 1 版で未確定とした <code>C03</code> の検出差の要因切り分けと、実サーバ規模（500〜3,000 パッケージ）での計算資源・出力規模の検証を、追加再現スクリプト（<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/closed-network-sbom-offline/run_phase2_benchmark.py">run_phase2_benchmark.py</a>）により同一 DB・オフライン実行オプション（<code>--offline-scan --skip-version-check --disable-telemetry --skip-db-update --skip-java-db-update</code>、プロキシ環境変数消去）で各 2 回実測しました。</p>
+<p>追加実測は第1版の通信遮断確認とは別の試行です。追加分の通信カウンターは本報告に掲載していません。以下の2表の「検出行数」は部品名・版・脆弱性 ID の組を重複排除せず数えます。第1版の一意な ID 数とは集計方法が異なります。一致とは、同一条件でこの一覧のハッシュと件数、切り分けでは OS 表示、規模別では部品数が一致したことです。検出の正しさや所要時間の一致を表しません。</p>
 <ul>
 <li><strong>実行環境・DB 版</strong>：Linux x86_64、Python 3、Trivy <code>v0.77.0</code>、<code>mirror.gcr.io/aquasec/trivy-db:2</code>（<code>UpdatedAt: 2026-12-24T01:36:47Z</code>、<code>trivy.db</code> SHA-256: <code>6f7c21ec17068d1f04506986703eeb587a69ac57ec8087ff25b0d96346694a43</code>、アーカイブ <code>148.51 MiB</code>）</li>
 </ul>
@@ -454,7 +456,7 @@ footer { margin-top: 3em; color: #435773 }
 <th style="text-align:left">コマンド</th>
 <th style="text-align:center"><code>/etc/debian_version</code></th>
 <th style="text-align:left">認識された OS</th>
-<th style="text-align:right">検出 CVE 数</th>
+<th style="text-align:right">検出行数</th>
 <th style="text-align:center">2 回実行再現性</th>
 </tr>
 </thead>
@@ -493,7 +495,7 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
-<p>この結果から、Debian 系 <code>C03</code> の検出差（0 件 vs 77 件）を決定した要因は <code>fs</code> と <code>rootfs</code> のコマンド差ではなく、<strong><code>/etc/debian_version</code> の有無</strong> であることが確定しました。また、大規模検証の過程で <code>trivy rootfs</code> はプロジェクト配下の言語ロックファイル（<code>requirements.txt</code>・<code>package-lock.json</code>）を抽出対象外とする（<code>Number of language-specific files num=0</code>）一方、<code>trivy fs</code> は <code>/etc/debian_version</code> が揃っていれば OS パッケージと言語ロックファイルの双方を 1 回で抽出できることも確認しました。</p>
+<p>今回の Trivy 版・DB・合成構成では、両コマンドとも <code>/etc/os-release</code> のみでは OS 未識別、<code>/etc/debian_version</code> を加えると Debian 11.0 と認識しました。他の OS や構成への一般化はできません。実機の識別情報が不明な場合は、推測で補わず保守事業者に確認します。</p>
 <h4 id="section-8">(2) 実サーバ規模（合成 500〜3,000 パッケージ）ベンチマーク結果</h4>
 <p>Debian 12（<code>dpkg/status</code> 80%）＋ Python（<code>requirements.txt</code> 10%）＋ Node.js（<code>package-lock.json</code> 10%）の合成構成（既知脆弱性アンカー 6 部品＋合成ダミー部品）に対し、<code>trivy fs</code> による SBOM 生成と <code>trivy sbom</code> によるオフライン突合を各規模 2 回計測しました（最大 RSS は <code>os.wait4</code> によるプロセス単位実測値）。</p>
 <div class="scroll"><table>
@@ -505,7 +507,7 @@ footer { margin-top: 3em; color: #435773 }
 <th style="text-align:right">突合 JSON 容量</th>
 <th style="text-align:left">SBOM 生成時間（最大 RSS）</th>
 <th style="text-align:left">脆弱性突合時間（最大 RSS）</th>
-<th style="text-align:left">検出 CVE 数（2 回再現性）</th>
+<th style="text-align:left">検出行数（2 回再現性）</th>
 </tr>
 </thead>
 <tbody>
@@ -538,12 +540,43 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
-<p>3,000 パッケージ規模でもオフライン SBOM 生成と突合の合計処理時間は <strong>0.5 秒未満</strong>、最大メモリ使用量は <strong>約 162 MiB</strong> に収まりました。閉域運用でのボトルネックは検証機の CPU・メモリ性能ではなく、約 155 MB の DB 持ち込み運用と、検出された CVE を業務影響・修正版有無で仕分けるトリアージ工数（人の確認）にあることが数値で裏付けられました。</p>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="bench01-title bench01-desc">
+<title id="bench01-title">合成データの規模と処理時間（各 2 回の最大値）</title>
+<desc id="bench01-desc">500、1500、3000パッケージの順に生成は101、163、219ミリ秒、突合は134、193、279ミリ秒。人の作業は計測外。</desc>
+<rect x="1" y="1" width="718" height="338" rx="8" stroke="#cbd5e1" fill="#f8fafc"/>
+<text x="360" y="33" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="19" font-weight="700" fill="#0b1f3a">合成データの規模と処理時間（各 2 回の最大値）</text>
+<text x="360" y="59" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="400" fill="#0b1f3a">単位はミリ秒。各工程の棒は 0 から始まり、同じ目盛りで比較できます。</text>
+<text x="80" y="107" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">500 パッケージ</text>
+<text x="170" y="95" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0369a1">生成</text>
+<rect x="201" y="80" width="146" height="17" rx="2" stroke="#0369a1" fill="#0369a1"/>
+<text x="371" y="94" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">101</text>
+<text x="170" y="120" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0f766e">突合</text>
+<rect x="201" y="105" width="194" height="17" rx="2" stroke="#0f766e" fill="#0f766e"/>
+<text x="419" y="119" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">134</text>
+<text x="80" y="168" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">1,500 パッケージ</text>
+<text x="170" y="156" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0369a1">生成</text>
+<rect x="201" y="141" width="236" height="17" rx="2" stroke="#0369a1" fill="#0369a1"/>
+<text x="461" y="155" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">163</text>
+<text x="170" y="181" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0f766e">突合</text>
+<rect x="201" y="166" width="280" height="17" rx="2" stroke="#0f766e" fill="#0f766e"/>
+<text x="505" y="180" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">193</text>
+<text x="80" y="229" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">3,000 パッケージ</text>
+<text x="170" y="217" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0369a1">生成</text>
+<rect x="201" y="202" width="318" height="17" rx="2" stroke="#0369a1" fill="#0369a1"/>
+<text x="543" y="216" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">219</text>
+<text x="170" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="700" fill="#0f766e">突合</text>
+<rect x="201" y="227" width="405" height="17" rx="2" stroke="#0f766e" fill="#0f766e"/>
+<text x="630" y="241" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">279</text>
+<text x="360" y="287" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0b1f3a">いずれも検出は 147 行。実機の処理時間を予測する値ではありません。</text>
+<text x="360" y="315" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0f766e">自庁では DB 搬入・結果確認の作業時間と、回答待ちの時間も別に記録します。</text>
+</svg></div><figcaption>合成データの規模と処理時間（各 2 回の最大値）</figcaption></figure>
+<p>合成3,000パッケージで、生成と突合の実行時間の合計は各回0.5秒未満、プロセス単位の最大 RSS は約162 MiB でした。端末全体の必要メモリや実運用の処理能力を示す値ではありません。規模を増やしても検出行数は147件で一定です。DB 搬入や人による仕分け時間は計測しておらず、業務全体で何に最も時間がかかるかは未確認です。</p>
+<p><strong>試行時の記録例（独自提案）</strong>　担当者は、搬入承認の待ち時間、搬入作業の人分、機械処理の経過時間、結果の確認に要した人分、委託先の回答待ち件数を別々に記録します。次の定例会で作業負荷と待ち時間を分けて比較し、改善箇所を決めます。</p>
 <h2 id="section-9">4. 実験から得られた解釈・限界と自治体での適用条件</h2>
 <ol>
 <li><strong>「エラーなし・検出 0 件」を安全と誤認するリスク（<code>C03</code>・<code>C08</code>）</strong>
 <ul>
-<li>第 1.2 版の 2×2 切り分け実測により、Debian 系 <code>C03</code> の検出差（0 件 vs 77 件）の決定的要因は <code>/etc/debian_version</code> の有無であることが確定しました（<code>/etc/os-release</code> だけでは OS 未識別となり 0 件終了）。あわせて、<code>trivy rootfs</code> は言語ロックファイルを抽出しないのに対し、<code>trivy fs</code> は <code>/etc/debian_version</code> が揃っていれば OS と言語ロックファイルの双方を 1 回で抽出できます。</li>
+<li>C03 の追加試行では OS の識別に必要な情報が欠けた条件で0件でした。実行方式の名称だけで対象範囲を判断せず、OS と言語別の部品が期待どおり出力されたかを台帳と照合します。</li>
 <li>同様に、パッケージ管理外の独自バイナリ（<code>C08</code>）はコンポーネント数 0 のまま正常終了します。</li>
 <li><strong>運用への反映</strong>：閉域で SBOM 突合を運用する際は、検出件数を見る前に「SBOM 内の OS 識別情報とコンポーネント数が期待どおり抽出されているか」を必ず人が確認するチェックゲートを入れる必要があります。</li>
 </ul>
@@ -639,7 +672,7 @@ footer { margin-top: 3em; color: #435773 }
   <text x="592" y="344" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#475569">（保守事業者へ照会・定例確認）</text>
 
   <rect x="18" y="374" width="684" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="360" y="395" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#1e293b">※C03 はファイル追加と実行方式変更を同時に行ったため、どちらが寄与したかは未確定（2 条件の切り分けは後続課題）</text>
+  <text x="360" y="395" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#1e293b">※追加検証の C03 では両方式とも /etc/debian_version なしで 0 件、追加後は 77 件</text>
 </svg></div><figcaption>検出0件の死角（C03・C08・C05）と自治体担当者の確認ゲート</figcaption></figure>
 <h2 id="section-10">5. 自治体で検証結果をどう使うか（独自提案）</h2>
 <p>保守報告書の内容に応じて、次の表から確認事項を選びます。</p>
