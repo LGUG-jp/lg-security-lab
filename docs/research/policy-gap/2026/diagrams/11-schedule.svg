@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 413" width="720" height="413" role="img" aria-labelledby="schedule-title schedule-desc">
+<title id="schedule-title">当初予算要求後から令和9年7月までの進め方</title>
+<desc id="schedule-desc">年末の棚卸し、年度末の予算相談、新年度の運用、6月の確認、施行後の改善を順に進める。</desc>
+<rect x="0" y="0" width="720" height="413" rx="10" fill="#ffffff"/>
+<text x="360" y="34" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#12375b">当初予算要求後から令和9年7月までの進め方</text>
+<rect x="195" y="54" width="510" height="52" rx="10" fill="#edf5fc"/>
+<text x="90" y="86" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#145a91">令和8年12月〜翌1月</text>
+<path d="M180 89 L180 132" stroke="#12375b" stroke-width="2"/>
+<polygon points="175,123 180,132 185,123" fill="#12375b"/>
+<circle cx="180" cy="80" r="7" fill="#145a91"/>
+<text x="210" y="86" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#145a91">対象の整理</text>
+<text x="354" y="86" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">適用条項・不足・担当・期限を一覧にする</text>
+<rect x="195" y="116" width="510" height="52" rx="10" fill="#edf5fc"/>
+<text x="90" y="148" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#145a91">令和9年2〜3月</text>
+<path d="M180 151 L180 194" stroke="#12375b" stroke-width="2"/>
+<polygon points="175,185 180,194 185,185" fill="#12375b"/>
+<circle cx="180" cy="142" r="7" fill="#145a91"/>
+<text x="210" y="148" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#145a91">規程案と予算相談</text>
+<text x="354" y="148" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">既存契約と予算で対応できる範囲を確認</text>
+<rect x="195" y="178" width="510" height="52" rx="10" fill="#edf5fc"/>
+<text x="90" y="210" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#145a91">4〜5月</text>
+<path d="M180 213 L180 256" stroke="#12375b" stroke-width="2"/>
+<polygon points="175,247 180,256 185,247" fill="#12375b"/>
+<circle cx="180" cy="204" r="7" fill="#145a91"/>
+<text x="210" y="210" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#145a91">運用・研修開始</text>
+<text x="354" y="210" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">異動時に引き継ぎ、補正予算や代替策を協議</text>
+<rect x="195" y="240" width="510" height="52" rx="10" fill="#fff3df"/>
+<text x="90" y="272" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#94400c">6月</text>
+<path d="M180 275 L180 318" stroke="#12375b" stroke-width="2"/>
+<polygon points="175,309 180,318 185,309" fill="#12375b"/>
+<circle cx="180" cy="266" r="7" fill="#94400c"/>
+<text x="210" y="272" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#94400c">施行前の確認</text>
+<text x="354" y="272" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">責任者が根拠を確認し、未完了事項を協議</text>
+<rect x="195" y="302" width="510" height="52" rx="10" fill="#e6f6f2"/>
+<text x="90" y="334" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#08675f">7月以降</text>
+<circle cx="180" cy="328" r="7" fill="#08675f"/>
+<text x="210" y="334" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#08675f">施行後の改善</text>
+<text x="354" y="334" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">記録を点検し、改善の完了まで追う</text>
+<text x="360" y="390" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#94400c">緊急の不備は、工程を待たずに対応します。</text>
+</svg>

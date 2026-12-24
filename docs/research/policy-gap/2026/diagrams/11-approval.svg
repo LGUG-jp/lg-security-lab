@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" aria-labelledby="approval-title approval-desc">
+<title id="approval-title">再委託の承認をどう確認するか（架空例）</title>
+<desc id="approval-desc">協定の条件と実際の承認記録を照合し、不明な点は所管課へ確認する。</desc>
+<rect x="0" y="0" width="720" height="290" rx="10" fill="#ffffff"/>
+<text x="360" y="34" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#12375b">再委託の承認をどう確認するか（架空例）</text>
+<rect x="15" y="58" width="215" height="121" rx="10" fill="#edf5fc"/>
+<text x="122" y="89" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="700" fill="#145a91">1　協定を読む</text>
+<text x="122" y="126" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">再委託には</text>
+<text x="122" y="151" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">事前承認が必要</text>
+<path d="M230 119 L251 119" stroke="#12375b" stroke-width="2"/>
+<polygon points="242,114 251,119 242,124" fill="#12375b"/>
+<rect x="252" y="58" width="215" height="121" rx="10" fill="#fff3df"/>
+<text x="359" y="89" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="700" fill="#94400c">2　実施記録を探す</text>
+<text x="359" y="126" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">承認した日付を</text>
+<text x="359" y="151" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">手元で確認できない</text>
+<path d="M467 119 L488 119" stroke="#12375b" stroke-width="2"/>
+<polygon points="479,114 488,119 479,124" fill="#12375b"/>
+<rect x="489" y="58" width="215" height="121" rx="10" fill="#e6f6f2"/>
+<text x="596" y="89" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="700" fill="#08675f">3　所管課へ照会する</text>
+<text x="596" y="126" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">承認記録の所在と</text>
+<text x="596" y="151" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">作業開始日を確認</text>
+<rect x="15" y="201" width="690" height="72" rx="10" fill="#12375b"/>
+<text x="360" y="229" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18" font-weight="700" fill="white">規程は「確認できた」　／　運用は「一部確認」</text>
+<text x="360" y="255" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="white">記録が手元にない段階で、未承認とは判断しません。</text>
+</svg>

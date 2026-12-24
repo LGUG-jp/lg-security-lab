@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.2版）</title>
+<title>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.3版）</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
@@ -124,9 +124,9 @@ footer { margin-top: 3em; color: #435773 }
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.2版）</h1>
+<h1>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.3版）</h1>
 <ul>
-<li><strong>版数</strong>：第1.2版（2026年12月24日）</li>
+<li><strong>版数</strong>：第1.3版（2026年12月24日）</li>
 <li><strong>公開日</strong>：2026年12月24日</li>
 <li><strong>情報基準日</strong>：2026年12月24日</li>
 <li><strong>対象読者</strong>：自治体の情報政策担当、情報システム担当、総務・法規担当、監査担当、管理職・CISO</li>
@@ -175,6 +175,28 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>抽出 6 自治体の公開資料調査</strong>：地方自治法、地方自治法施行規則第 16 条の 3（2027 年 7 月 1 日施行の 8 項目措置・既存システムおよび業務委託の経過措置を含む）、総務大臣指針（総行サ第 1 号）、総務省情報セキュリティポリシーに関するガイドライン（R8.3.27 改定）、同監査に関するガイドライン（R8.3.27 改定）、個人情報保護委員会（PPC）特定個人情報取扱ガイドライン（R7.6 改正）から抽出した 16 の要求事項（<code>REQ-01</code>〜<code>REQ-16</code>）を同一基準で照合しました。</li>
 <li><strong>全国公開一次実態データとの突合</strong>：非公表になりやすい運用・監査・ログ分析・ゼロトラスト移行の領域は、総務省『自治体 DX・情報化推進概要』（令和 7 年 12 月発表・監査ガイドライン引用）の全国監査実施率、PPC 立入検査指摘事例集（令和 8 年 5 月改訂）、総務省 R7 年度ネットワーク検証事業報告（令和 8 年 6 月）と照合し、構造的な課題を抽出しました。</li>
 </ol>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" width="720" height="304" role="img" aria-labelledby="evidence-title evidence-desc">
+<title id="evidence-title">2種類の資料から、庁内で確かめる問いを作る</title>
+<desc id="evidence-desc">6団体の公開資料と国の統計・事例は別々に読み、共通の確認事項を整理する。</desc>
+<rect x="0" y="0" width="720" height="304" rx="10" fill="#ffffff"/>
+<text x="360" y="34" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#12375b">2種類の資料から、庁内で確かめる問いを作る</text>
+<rect x="18" y="56" width="332" height="103" rx="10" fill="#edf5fc"/>
+<text x="184" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18" font-weight="700" fill="#145a91">6団体の公開資料</text>
+<text x="184" y="113" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">方針・規程・評価書を読む</text>
+<text x="184" y="140" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">例　評価書の監査欄に何があるか</text>
+<path d="M184 159 L184 190" stroke="#12375b" stroke-width="2"/>
+<polygon points="179,181 184,190 189,181" fill="#12375b"/>
+<rect x="370" y="56" width="332" height="103" rx="10" fill="#e6f6f2"/>
+<text x="536" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18" font-weight="700" fill="#08675f">国の統計・事例集</text>
+<text x="536" y="113" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">全国の動向や指摘事例を読む</text>
+<text x="536" y="140" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">例　どんな監査上の課題があるか</text>
+<path d="M536 159 L536 190" stroke="#12375b" stroke-width="2"/>
+<polygon points="531,181 536,190 541,181" fill="#12375b"/>
+<rect x="18" y="191" width="684" height="66" rx="10" fill="#12375b"/>
+<text x="360" y="217" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="white">自団体で確認すること</text>
+<text x="360" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="400" fill="white">全庁の監査計画・実施報告・改善記録はどこにあるか</text>
+<text x="360" y="286" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#94400c">対象と調査方法が異なるため、評価書の記載と全国の監査実施率は直接比較できません。</text>
+</svg></div><figcaption>6団体の公開資料と国の統計・事例は別々に読み、共通の確認事項を整理する。</figcaption></figure>
 <h3 id="section-4">2.2 母集団と検索前機械選定</h3>
 <p>抽出バイアスを避けるため、公開資料を検索する前に公的人口統計を用いて対象 6 団体を機械的に固定しました。</p>
 <ul>
@@ -434,6 +456,31 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" aria-labelledby="approval-title approval-desc">
+<title id="approval-title">再委託の承認をどう確認するか（架空例）</title>
+<desc id="approval-desc">協定の条件と実際の承認記録を照合し、不明な点は所管課へ確認する。</desc>
+<rect x="0" y="0" width="720" height="290" rx="10" fill="#ffffff"/>
+<text x="360" y="34" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#12375b">再委託の承認をどう確認するか（架空例）</text>
+<rect x="15" y="58" width="215" height="121" rx="10" fill="#edf5fc"/>
+<text x="122" y="89" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="700" fill="#145a91">1　協定を読む</text>
+<text x="122" y="126" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">再委託には</text>
+<text x="122" y="151" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">事前承認が必要</text>
+<path d="M230 119 L251 119" stroke="#12375b" stroke-width="2"/>
+<polygon points="242,114 251,119 242,124" fill="#12375b"/>
+<rect x="252" y="58" width="215" height="121" rx="10" fill="#fff3df"/>
+<text x="359" y="89" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="700" fill="#94400c">2　実施記録を探す</text>
+<text x="359" y="126" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">承認した日付を</text>
+<text x="359" y="151" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">手元で確認できない</text>
+<path d="M467 119 L488 119" stroke="#12375b" stroke-width="2"/>
+<polygon points="479,114 488,119 479,124" fill="#12375b"/>
+<rect x="489" y="58" width="215" height="121" rx="10" fill="#e6f6f2"/>
+<text x="596" y="89" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="700" fill="#08675f">3　所管課へ照会する</text>
+<text x="596" y="126" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">承認記録の所在と</text>
+<text x="596" y="151" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="#12375b">作業開始日を確認</text>
+<rect x="15" y="201" width="690" height="72" rx="10" fill="#12375b"/>
+<text x="360" y="229" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18" font-weight="700" fill="white">規程は「確認できた」　／　運用は「一部確認」</text>
+<text x="360" y="255" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="400" fill="white">記録が手元にない段階で、未承認とは判断しません。</text>
+</svg></div><figcaption>協定の条件と実際の承認記録を照合し、不明な点は所管課へ確認する。</figcaption></figure>
 <h3 id="section-10">3.4 断層別の実務的な読み解き（事実と解釈の切り分け）</h3>
 <h4 id="section-11">断層 1：公表鮮度と対象機関の境界（<code>REQ-01</code>〜<code>04</code>）</h4>
 <p>公開資料では、方針の決定時点や議会への適用範囲の示し方に差がありました。公表版だけでは庁内の改定状況を断定できません。決裁文書と公表版を照合し、議会本体と事務局を区別して確認します。</p>
@@ -505,6 +552,51 @@ footer { margin-top: 3em; color: #435773 }
 <h3 id="section-24">4.3 NG・不明時の優先度仕分け基準（優先度 A／B／C）</h3>
 <p><strong>先に法令の適用範囲と期限を確認します。</strong> <a href="https://www.soumu.go.jp/main_content/001080538.pdf">総務省通知（総行サ第42号）第3「経過措置」</a>によると、令和9年7月1日の施行時に現に存在する情報システム等と実施中の業務委託について、従前の例によるのは新規則第16条の3第1項の<strong>第5号（技術的対策）と第7号（業務委託・外部サービスの利用）</strong>です。第1〜4号、第6号、第8号にはこの経過措置はありません。既存の義務も継続します。対象か不明なら判断を保留し、法規担当と確認してください。</p>
 <p>以下は庁内で着手順を決めるための例です。予算の有無で法令上の期限は変わりません。</p>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 435" width="720" height="435" role="img" aria-labelledby="priority-title priority-desc">
+<title id="priority-title">優先度の決め方　｜　上から順に確認</title>
+<desc id="priority-desc">緊急時は直ちに対応し、適用不明は照会する。次回点検まで待てるかでBとCを分ける。</desc>
+<rect x="0" y="0" width="720" height="435" rx="10" fill="#ffffff"/>
+<text x="360" y="34" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#12375b">優先度の決め方　｜　上から順に確認</text>
+<rect x="16" y="55" width="328" height="70" rx="10" fill="#edf5fc"/>
+<text x="180" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#12375b">施行済みの義務に不足があるか</text>
+<text x="180" y="106" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#12375b">または漏えいなどの危険が高いか</text>
+<path d="M344 90 L424 90" stroke="#12375b" stroke-width="2"/>
+<polygon points="415,85 424,90 415,95" fill="#12375b"/>
+<text x="384" y="80" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="400" fill="#12375b">はい</text>
+<rect x="425" y="55" width="279" height="70" rx="10" fill="#fff3df"/>
+<text x="564" y="83" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="700" fill="#94400c">A　直ちに対応</text>
+<text x="564" y="106" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">暫定対策と予算相談を並行</text>
+<path d="M180 125 L180 155" stroke="#12375b" stroke-width="2"/>
+<polygon points="175,146 180,155 185,146" fill="#12375b"/>
+<text x="218" y="145" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="400" fill="#12375b">いいえ</text>
+<rect x="16" y="156" width="328" height="70" rx="10" fill="#edf5fc"/>
+<text x="180" y="184" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#12375b">適用範囲と期限を</text>
+<text x="180" y="207" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#12375b">確認できたか</text>
+<path d="M344 191 L424 191" stroke="#12375b" stroke-width="2"/>
+<polygon points="415,186 424,191 415,196" fill="#12375b"/>
+<text x="384" y="181" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="400" fill="#12375b">いいえ</text>
+<rect x="425" y="156" width="279" height="70" rx="10" fill="#edf5fc"/>
+<text x="564" y="184" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="700" fill="#145a91">判断保留　法規担当に照会</text>
+<text x="564" y="207" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">回答期限を決めて再判定</text>
+<path d="M180 226 L180 256" stroke="#12375b" stroke-width="2"/>
+<polygon points="175,247 180,256 185,247" fill="#12375b"/>
+<text x="218" y="246" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="400" fill="#12375b">はい</text>
+<rect x="16" y="257" width="328" height="70" rx="10" fill="#edf5fc"/>
+<text x="180" y="285" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#12375b">次回点検まで待っても</text>
+<text x="180" y="308" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#12375b">期限と安全を守れるか</text>
+<path d="M344 292 L424 292" stroke="#12375b" stroke-width="2"/>
+<polygon points="415,287 424,292 415,297" fill="#12375b"/>
+<text x="384" y="282" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="400" fill="#12375b">はい</text>
+<rect x="425" y="257" width="279" height="70" rx="10" fill="#e6f6f2"/>
+<text x="564" y="285" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="700" fill="#08675f">C　次回点検で対応</text>
+<text x="564" y="308" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">点検日と担当者を記録</text>
+<path d="M180 327 L180 357" stroke="#12375b" stroke-width="2"/>
+<polygon points="175,348 180,357 185,348" fill="#12375b"/>
+<text x="218" y="347" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="400" fill="#12375b">いいえ</text>
+<rect x="16" y="359" width="688" height="59" rx="10" fill="#12375b"/>
+<text x="360" y="383" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="700" fill="white">B　改定・予算の準備に着手</text>
+<text x="360" y="406" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="white">適用期限から逆算し、担当と完了日を決める</text>
+</svg></div><figcaption>緊急時は直ちに対応し、適用不明は照会する。次回点検まで待てるかでBとCを分ける。</figcaption></figure>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -543,6 +635,46 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>最初の 1 か月（定例業務の合間）</strong>：照会回答を<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票テンプレート CSV</a>へ転記し、第 4.3 節の基準で優先度 A／B／C を仕分ける。優先度 A の対応状況、費用が必要な項目と期限を A4 一枚にまとめ、CISO と財政担当に相談します。</li>
 </ul>
 <h3 id="section-27">5.2 当初予算要求を終えた団体向けの短期工程例</h3>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 413" width="720" height="413" role="img" aria-labelledby="schedule-title schedule-desc">
+<title id="schedule-title">当初予算要求後から令和9年7月までの進め方</title>
+<desc id="schedule-desc">年末の棚卸し、年度末の予算相談、新年度の運用、6月の確認、施行後の改善を順に進める。</desc>
+<rect x="0" y="0" width="720" height="413" rx="10" fill="#ffffff"/>
+<text x="360" y="34" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#12375b">当初予算要求後から令和9年7月までの進め方</text>
+<rect x="195" y="54" width="510" height="52" rx="10" fill="#edf5fc"/>
+<text x="90" y="86" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#145a91">令和8年12月〜翌1月</text>
+<path d="M180 89 L180 132" stroke="#12375b" stroke-width="2"/>
+<polygon points="175,123 180,132 185,123" fill="#12375b"/>
+<circle cx="180" cy="80" r="7" fill="#145a91"/>
+<text x="210" y="86" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#145a91">対象の整理</text>
+<text x="354" y="86" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">適用条項・不足・担当・期限を一覧にする</text>
+<rect x="195" y="116" width="510" height="52" rx="10" fill="#edf5fc"/>
+<text x="90" y="148" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#145a91">令和9年2〜3月</text>
+<path d="M180 151 L180 194" stroke="#12375b" stroke-width="2"/>
+<polygon points="175,185 180,194 185,185" fill="#12375b"/>
+<circle cx="180" cy="142" r="7" fill="#145a91"/>
+<text x="210" y="148" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#145a91">規程案と予算相談</text>
+<text x="354" y="148" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">既存契約と予算で対応できる範囲を確認</text>
+<rect x="195" y="178" width="510" height="52" rx="10" fill="#edf5fc"/>
+<text x="90" y="210" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#145a91">4〜5月</text>
+<path d="M180 213 L180 256" stroke="#12375b" stroke-width="2"/>
+<polygon points="175,247 180,256 185,247" fill="#12375b"/>
+<circle cx="180" cy="204" r="7" fill="#145a91"/>
+<text x="210" y="210" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#145a91">運用・研修開始</text>
+<text x="354" y="210" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">異動時に引き継ぎ、補正予算や代替策を協議</text>
+<rect x="195" y="240" width="510" height="52" rx="10" fill="#fff3df"/>
+<text x="90" y="272" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#94400c">6月</text>
+<path d="M180 275 L180 318" stroke="#12375b" stroke-width="2"/>
+<polygon points="175,309 180,318 185,309" fill="#12375b"/>
+<circle cx="180" cy="266" r="7" fill="#94400c"/>
+<text x="210" y="272" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#94400c">施行前の確認</text>
+<text x="354" y="272" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">責任者が根拠を確認し、未完了事項を協議</text>
+<rect x="195" y="302" width="510" height="52" rx="10" fill="#e6f6f2"/>
+<text x="90" y="334" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#08675f">7月以降</text>
+<circle cx="180" cy="328" r="7" fill="#08675f"/>
+<text x="210" y="334" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#08675f">施行後の改善</text>
+<text x="354" y="334" text-anchor="start" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400" fill="#12375b">記録を点検し、改善の完了まで追う</text>
+<text x="360" y="390" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#94400c">緊急の不備は、工程を待たずに対応します。</text>
+</svg></div><figcaption>年末の棚卸し、年度末の予算相談、新年度の運用、6月の確認、施行後の改善を順に進める。</figcaption></figure>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -676,6 +808,11 @@ footer { margin-top: 3em; color: #435773 }
 <td style="text-align:left">第 1.2 版</td>
 <td style="text-align:left">2026-12-24</td>
 <td style="text-align:left">抽出情報・事例を一般化。経過措置の範囲、短期工程、PIA の読み方、照会文、判定区分を修正し、共通の研究方針に統一。</td>
+</tr>
+<tr>
+<td style="text-align:left">第 1.3 版</td>
+<td style="text-align:left">2026-12-24</td>
+<td style="text-align:left">第2〜5章に調査資料の関係、再委託の確認例、優先度判定、短期工程の図解を追加。</td>
 </tr>
 </tbody>
 </table></div>
