@@ -18,14 +18,14 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 #### セキュリティ研修（一般職員向け）
 
-- **令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）｜表紙＋本文01〜20**
+- **令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2・全21枚）｜表紙＋本文01〜20**
   所要時間の目安は個人受講で25〜35分、実演・自己点検込みで約45分です。
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common_view.html)（研修投影・閲覧用）
   - [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common.html)（ツールバーの「編集」ボタンで簡易エディターを起動し、自団体向けにカスタマイズ可能）
   - [利用手順（README_JA.txt）](docs/training/general/2026/README_JA.txt)
   - [出典・確認状況](docs/training/general/2026/SOURCES.md) ／ [変更履歴](docs/training/general/2026/CHANGELOG.md)
 
-#### セキュリティ研修　管理職向け・標準版 v1.0
+#### セキュリティ研修　管理職向け・標準版 v1.1
 
 - **令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版・全21枚）**
   部長級・課長級等が単独で受講できます。所要時間の目安は個人受講で20〜30分、事例検討などの演習込みで約45分です。編集可能版では、事故時の報告先や役割分担を自団体の手順に合わせて変更できます。
@@ -35,8 +35,8 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 #### セキュリティ研修　テーマ別（AI脆弱性診断・公開版 v1.1）
 
 - **自治体のためのAI脆弱性診断 実践研修スライド（公開版 v1.1・全25枚：本編23枚＋用語解説付録2枚）**
-  自治体支援アドバイザー・情報システム担当・管理職向けに、AI脆弱性診断の仕組み、優先順位付け、契約・TCO、A市ケーススタディ演習、専門用語解説までをまとめた標準教材です（完全オフライン動作・編集機能なし）。
-  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html)
+  自治体支援アドバイザー・情報システム担当・管理職向けに、AI脆弱性診断の仕組み、優先順位付け、契約・TCO、A市ケーススタディ演習、専門用語解説までをまとめた標準教材です（完全オフライン動作）。編集可能版では団体名や連絡先等を自団体向けに調整できます。
+  - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training.html)
   - [利用手順](docs/training/topics/ai-vulnerability/2026/README_JA.txt) ／ [出典・確認状況](docs/training/topics/ai-vulnerability/2026/SOURCES.md) ／ [変更履歴](docs/training/topics/ai-vulnerability/2026/CHANGELOG.md)
 
 #### eラーニング・理解度テスト（共通基盤 v1.0）
