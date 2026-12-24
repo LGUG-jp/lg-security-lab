@@ -189,6 +189,39 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>メタデータの移行</strong>：<code>wsusutil.exe export</code> でデータベース全体のメタデータを出力し、閉域側で <code>wsusutil.exe import</code> を実行する（メタデータは部分移行できないため毎回全体出力となる）。</li>
 </ol>
 <p>搬入前に容量上限と許可形式を確認します。原本を変換する処理で署名やハッシュが変わる場合や容量超過時は、搬入を止めて管理者と承認済みの代替手順を確認します。搬入後も提供元の署名や信頼できる経路で取得した照合値を確認し、不一致なら配布しません。</p>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="wsus10-title wsus10-desc">
+<title id="wsus10-title">切断 WSUS で移すものは 2 種類</title>
+<desc id="wsus10-desc">接続側で更新ファイルをコピーし、メタデータを別に出力。承認済みの経路で検査・照合後、閉域側で本体を配置し、メタデータを取り込む。</desc>
+<defs><marker id="wsus10-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="718" height="338" rx="8" stroke="#cbd5e1" fill="#f8fafc"/>
+<text x="360" y="33" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="19" font-weight="700" fill="#0b1f3a">切断 WSUS で移すものは 2 種類</text>
+<text x="132" y="70" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0b1f3a">接続側 WSUS</text>
+<text x="360" y="70" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0b1f3a">持込時の確認</text>
+<text x="588" y="70" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0b1f3a">閉域側 WSUS</text>
+<rect x="275" y="88" width="170" height="165" rx="8" stroke="#0f766e" fill="#ecfdf5"/>
+<text x="360" y="120" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="700" fill="#0f766e">承認済みの経路</text>
+<text x="360" y="154" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0f766e">媒体・容量の確認</text>
+<text x="360" y="188" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0f766e">署名や照合値の確認</text>
+<text x="360" y="222" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0f766e">作業記録を残す</text>
+<rect x="24" y="88" width="216" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="132" y="117" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0369a1">① 更新ファイル本体</text>
+<text x="132" y="142" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">WsusContent をコピー</text>
+<rect x="480" y="88" width="216" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="588" y="117" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0369a1">指定の保存先へ配置</text>
+<text x="588" y="142" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">更新ファイルの有無を確認</text>
+<path d="M242 124 L272 124" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<path d="M447 124 L477 124" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<rect x="24" y="180" width="216" height="73" rx="8" stroke="#0f766e" fill="#ffffff"/>
+<text x="132" y="209" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0f766e">② メタデータ</text>
+<text x="132" y="234" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">wsusutil.exe export</text>
+<rect x="480" y="180" width="216" height="73" rx="8" stroke="#0f766e" fill="#ffffff"/>
+<text x="588" y="209" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="700" fill="#0f766e">メタデータを取り込む</text>
+<text x="588" y="234" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">wsusutil.exe import</text>
+<path d="M242 216 L272 216" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<path d="M447 216 L477 216" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#wsus10-tip)"/>
+<text x="360" y="288" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#9f3412">不一致や容量超過があれば中止し、管理者に確認する</text>
+<text x="360" y="317" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">両方がそろったら、代表端末で適用後の版を確認してから展開する</text>
+</svg></div><figcaption>切断 WSUS で移すものは 2 種類</figcaption></figure>
 <h4 id="section-7">限定外部通信（LBO）で Windows Update を許可する場合の主要エンドポイント</h4>
 <p>以下は公式資料を参照するための例です。許可リストとしてそのまま転記せず、対象の OS・製品・利用機能ごとに通信先、ポート、用途を確認します。管理サービスの通信要件は別途確認してください。</p>
 <ul>
@@ -287,6 +320,32 @@ footer { margin-top: 3em; color: #435773 }
 </ul>
 </li>
 </ol>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="fw10-title fw10-desc">
+<title id="fw10-title">機器更新の判断と復旧の分担（例）</title>
+<desc id="fw10-desc">作業前に復旧経路と判断期限を確認する。更新後は版と動作を照合し、異常時は事前に決めた復旧手順へ移る。</desc>
+<defs><marker id="fw10-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="718" height="338" rx="8" stroke="#cbd5e1" fill="#f8fafc"/>
+<text x="360" y="33" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="19" font-weight="700" fill="#0b1f3a">機器更新の判断と復旧の分担（例）</text>
+<rect x="25" y="54" width="325" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="187" y="82" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0369a1">作業前｜復旧できるか</text>
+<text x="187" y="108" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">旧版への復帰可否・代替機・連絡先</text>
+<path d="M353 90 L401 90" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="405" y="54" width="290" height="73" rx="8" stroke="#9f3412" fill="#fff7ed"/>
+<text x="550" y="82" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#9f3412">不明 → 作業を保留</text>
+<text x="550" y="108" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">保守事業者と復旧方法を合意</text>
+<path d="M187 128 L187 146" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="25" y="148" width="325" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="187" y="176" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0369a1">復旧準備後に適用｜業務は正常か</text>
+<text x="187" y="202" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">版・通信・監視・業務動作を照合</text>
+<path d="M353 184 L401 184" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="405" y="148" width="290" height="73" rx="8" stroke="#9f3412" fill="#fff7ed"/>
+<text x="550" y="176" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#9f3412">異常 → 展開を止める</text>
+<text x="550" y="202" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">判断期限までに復旧手順へ移る</text>
+<path d="M187 222 L187 240" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="25" y="242" width="670" height="77" rx="8" stroke="#0f766e" fill="#ecfdf5"/>
+<text x="360" y="272" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0f766e">正常 → 主管課が業務を確認し、運用担当が台帳を更新</text>
+<text x="360" y="299" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">対象機器・適用版・作業日・確認者・保守報告書の保管先を残す</text>
+</svg></div><figcaption>機器更新の判断と復旧の分担（例）</figcaption></figure>
 <h3 id="section-14">4.2 保守委託先との責任分界チェック表</h3>
 <p>自治体では NW 機器やサーバの保守を外部事業者へ委託しているケースが多いため、更新漏れを防ぐには契約仕様書・定例会での確認項目を明確にしておく必要があります。</p>
 <div class="scroll"><table>

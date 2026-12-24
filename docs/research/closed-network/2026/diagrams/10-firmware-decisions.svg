@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="fw10-title fw10-desc">
+<title id="fw10-title">機器更新の判断と復旧の分担（例）</title>
+<desc id="fw10-desc">作業前に復旧経路と判断期限を確認する。更新後は版と動作を照合し、異常時は事前に決めた復旧手順へ移る。</desc>
+<defs><marker id="fw10-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="718" height="338" rx="8" stroke="#cbd5e1" fill="#f8fafc"/>
+<text x="360" y="33" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="19" font-weight="700" fill="#0b1f3a">機器更新の判断と復旧の分担（例）</text>
+<rect x="25" y="54" width="325" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="187" y="82" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0369a1">作業前｜復旧できるか</text>
+<text x="187" y="108" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">旧版への復帰可否・代替機・連絡先</text>
+<path d="M353 90 L401 90" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="405" y="54" width="290" height="73" rx="8" stroke="#9f3412" fill="#fff7ed"/>
+<text x="550" y="82" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#9f3412">不明 → 作業を保留</text>
+<text x="550" y="108" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">保守事業者と復旧方法を合意</text>
+<path d="M187 128 L187 146" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="25" y="148" width="325" height="73" rx="8" stroke="#0369a1" fill="#ffffff"/>
+<text x="187" y="176" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0369a1">復旧準備後に適用｜業務は正常か</text>
+<text x="187" y="202" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">版・通信・監視・業務動作を照合</text>
+<path d="M353 184 L401 184" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="405" y="148" width="290" height="73" rx="8" stroke="#9f3412" fill="#fff7ed"/>
+<text x="550" y="176" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#9f3412">異常 → 展開を止める</text>
+<text x="550" y="202" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">判断期限までに復旧手順へ移る</text>
+<path d="M187 222 L187 240" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fw10-tip)"/>
+<rect x="25" y="242" width="670" height="77" rx="8" stroke="#0f766e" fill="#ecfdf5"/>
+<text x="360" y="272" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="16" font-weight="700" fill="#0f766e">正常 → 主管課が業務を確認し、運用担当が台帳を更新</text>
+<text x="360" y="299" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="14" font-weight="400" fill="#0b1f3a">対象機器・適用版・作業日・確認者・保守報告書の保管先を残す</text>
+</svg>
