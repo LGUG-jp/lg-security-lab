@@ -76,5 +76,5 @@
   <text x="592" y="344" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#475569">（保守事業者へ照会・定例確認）</text>
 
   <rect x="18" y="374" width="684" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="360" y="395" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#1e293b">※C03 はファイル追加と実行方式変更を同時に行ったため、どちらが寄与したかは未確定（2 条件の切り分けは後続課題）</text>
+  <text x="360" y="395" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#1e293b">※追加検証の C03 では両方式とも /etc/debian_version なしで 0 件、追加後は 77 件</text>
 </svg>

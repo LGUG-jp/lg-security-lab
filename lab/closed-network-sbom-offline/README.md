@@ -46,7 +46,7 @@ python3 lab/closed-network-sbom-offline/run_offline_validation.py \
 `trivy` が `PATH` 上にない場合は `--trivy-bin /path/to/trivy` で明示指定してください（未指定時は `PATH` 上の `trivy`、見つからない場合は `~/.local/bin/trivy` を参照します）。
 検証結果の詳細は [独立技術検証報告 01](../../docs/research/technical-validation/01_offline-sbom-vuln-matching.md) を参照してください。
 
-## 第 1.1 版 追加検証（`C03` 2×2 切り分け・実サーバ規模ベンチマーク）
+## 第 1.2 版 追加検証（`C03` 2×2 切り分け・実サーバ規模ベンチマーク）
 
 `run_phase2_benchmark.py` は、`C03` の 2×2 要因切り分け（`fs` vs `rootfs` × `/etc/debian_version` 有無）および 500 / 1,500 / 3,000 パッケージの合成 Debian 12 + Python + Node サーバ構成に対する処理時間・プロセス単位最大 RSS メモリ（`os.wait4`）・再現性を計測します。
 
@@ -57,3 +57,5 @@ python3 lab/closed-network-sbom-offline/run_phase2_benchmark.py \
   --runs 2 \
   --scales 500,1500,3000
 ```
+
+第1.3版では、いずれかの処理が失敗した場合は失敗として記録し、再現性は判定保留（`null`）とします。1回のみの場合も判定保留です。2回以上の成功結果が一致した場合だけ `true` とします。件数は重複を含む検出行数です。実行時は前節と同じ通信遮断と確認手順を適用してください。

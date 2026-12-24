@@ -33,20 +33,15 @@ def clean_offline_env() -> dict[str, str]:
 def run_with_rss(cmd: list[str], env: dict[str, str]) -> dict:
     """Measure wall time and exact per-process peak RSS (MiB) via os.wait4."""
     t0 = time.perf_counter()
-    proc = subprocess.Popen(
-        cmd,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        env=env,
-    )
-    assert proc.stdout is not None and proc.stderr is not None
-    # Drain pipes before wait4 to avoid deadlock on large output
-    stdout = proc.stdout.read()
-    stderr = proc.stderr.read()
-    proc.stdout.close()
-    proc.stderr.close()
-    _, status, rusage = os.wait4(proc.pid, 0)
+    # Avoid blocking on stderr while reading stdout. Keep wait4 for per-child RSS.
+    with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+        proc = subprocess.Popen(cmd, stdout=out, stderr=err, env=env)
+        _, status, rusage = os.wait4(proc.pid, 0)
+        proc.returncode = os.waitstatus_to_exitcode(status)
+        out.seek(0)
+        err.seek(0)
+        stdout = out.read().decode(errors="replace")
+        stderr = err.read().decode(errors="replace")
     elapsed = round(time.perf_counter() - t0, 3)
     rc = os.waitstatus_to_exitcode(status)
     return {
@@ -78,6 +73,12 @@ def extract_sbom_meta(sbom_json_path: Path) -> tuple[int, str]:
             os_name = f"{c.get('name', '')} {c.get('version', '')}".strip()
             break
     return len(comps), os_name
+
+
+def reproducibility(records: list[dict], field: str) -> bool | None:
+    if len(records) < 2 or any(r["rc_sbom"] != 0 or r["rc_vuln"] != 0 for r in records):
+        return None
+    return len({(r["vuln_count"], r["vuln_sha256"], r[field]) for r in records}) == 1
 
 
 def run_c03_isolation(trivy_bin: str, cache_dir: str, runs: int, env: dict[str, str]) -> dict:
@@ -134,7 +135,10 @@ def run_c03_isolation(trivy_bin: str, cache_dir: str, runs: int, env: dict[str, 
                     "--output", str(vuln_path),
                     str(sbom_path),
                 ]
-                r_vuln = run_with_rss(vuln_cmd, env)
+                r_vuln = (
+                    run_with_rss(vuln_cmd, env) if r_sbom["returncode"] == 0
+                    else {"returncode": None, "elapsed_sec": None, "peak_rss_mib": None}
+                )
 
                 comp_count, os_info = extract_sbom_meta(sbom_path) if r_sbom["returncode"] == 0 else (0, "error")
                 vuln_count, vuln_hash = extract_vuln_summary(vuln_path) if r_vuln["returncode"] == 0 else (-1, "error")
@@ -153,7 +157,7 @@ def run_c03_isolation(trivy_bin: str, cache_dir: str, runs: int, env: dict[str, 
                     "vuln_sec": r_vuln["elapsed_sec"],
                 })
 
-        reproducible = len({(r["vuln_count"], r["vuln_sha256"], r["os_detected"]) for r in run_records}) == 1
+        reproducible = reproducibility(run_records, "os_detected")
         results[label] = {
             "subcmd": subcmd,
             "debian_version_added": add_debver,
@@ -278,7 +282,10 @@ def run_scale_benchmark(
                     "--output", str(vuln_path),
                     str(sbom_path),
                 ]
-                r_vuln = run_with_rss(vuln_cmd, env)
+                r_vuln = (
+                    run_with_rss(vuln_cmd, env) if r_sbom["returncode"] == 0
+                    else {"returncode": None, "elapsed_sec": None, "peak_rss_mib": None}
+                )
 
                 comp_count, os_info = extract_sbom_meta(sbom_path) if r_sbom["returncode"] == 0 else (0, "error")
                 vuln_count, vuln_hash = extract_vuln_summary(vuln_path) if r_vuln["returncode"] == 0 else (-1, "error")
@@ -302,7 +309,7 @@ def run_scale_benchmark(
                     "vuln_peak_rss_mib": r_vuln["peak_rss_mib"],
                 })
 
-        reproducible = len({(r["vuln_count"], r["vuln_sha256"], r["sbom_components"]) for r in run_records}) == 1
+        reproducible = reproducibility(run_records, "sbom_components")
         results[str(scale)] = {
             "reproducible": reproducible,
             "runs": run_records,
@@ -322,6 +329,9 @@ def main() -> int:
     env = clean_offline_env()
     scales = [int(x.strip()) for x in args.scales.split(",") if x.strip()]
 
+    if args.runs < 1 or not scales:
+        parser.error("Provide at least one run and one scale.")
+
     summary = {
         "c03_isolation": run_c03_isolation(args.trivy_bin, args.cache_dir, args.runs, env),
         "scale_benchmark": run_scale_benchmark(args.trivy_bin, args.cache_dir, scales, args.runs, env),
@@ -330,7 +340,11 @@ def main() -> int:
     if args.output:
         Path(args.output).write_text(text + "\n", encoding="utf-8", newline="\n")
     print(text)
-    return 0
+    failed = any(
+        r["rc_sbom"] != 0 or r["rc_vuln"] != 0
+        for group in summary.values() for case in group.values() for r in case["runs"]
+    )
+    return int(failed)
 
 
 if __name__ == "__main__":
