@@ -96,23 +96,25 @@ footer { margin-top: 3em; color: #435773 }
 <li class="level-2"><a href="#section-6">2. ローカル LLM（閉域・オンプレ）と商用クラウド AI の使い分け設計</a></li>
 <li class="level-3"><a href="#section-7">2.1 機密性区分に応じた入力可否と AI 環境の選定軸</a></li>
 <li class="level-3"><a href="#section-8">2.2 契約・データ統制・持ち出し防止ルール</a></li>
-<li class="level-2"><a href="#section-9">3. AI 生成コード・成果物のセキュリティ検証とレビュー体制</a></li>
-<li class="level-3"><a href="#section-10">3.1 「指示ファイル」だけでは守れない：技術的強制と権限設計</a></li>
-<li class="level-3"><a href="#section-11">3.2 AI 生成コード特有の脆弱性とサプライチェーン対策</a></li>
-<li class="level-3"><a href="#section-12">3.3 人間によるレビュー責任分界</a></li>
-<li class="level-2"><a href="#section-13">4. 職員による内製アプリの管理と野良アプリ対策</a></li>
-<li class="level-3"><a href="#section-14">4.1 試作から業務利用へ移る境界の判定</a></li>
-<li class="level-3"><a href="#section-15">4.2 庁内ルールと 4 者の役割分担</a></li>
-<li class="level-3"><a href="#section-16">4.3 利用開始から保守・異動引き継ぎ・廃止までの最小運用</a></li>
-<li class="level-3"><a href="#section-17">4.4 既存の野良アプリへの対応（相談しやすい棚卸しと 4 分類是正）</a></li>
-<li class="level-2"><a href="#section-18">5. 自治体規模別の導入パターンと委託開発への落とし込み</a></li>
-<li class="level-3"><a href="#section-19">5.1 自治体規模別の現実的な導入パターン（独自提案）</a></li>
-<li class="level-3"><a href="#section-20">5.2 委託開発における仕様書・契約・検収への落とし込み</a></li>
-<li class="level-2"><a href="#section-21">6. 勉強会との連携・未確認事項・公開出典一覧</a></li>
-<li class="level-3"><a href="#section-22">6.1 GitHub × AI 勉強会との役割分担</a></li>
-<li class="level-3"><a href="#section-23">6.2 未確認事項・今後の検証計画（Phase 2）</a></li>
-<li class="level-3"><a href="#section-24">6.3 参考資料・公開出典一覧（確認日：2026 年 12 月 25 日）</a></li>
-<li class="level-2"><a href="#section-25">ライセンス・免責事項</a></li>
+<li class="level-4"><a href="#section-9">実践イメージ：インターネット側で試作し、LGWAN 側へ安全に持ち込む 5 ステップ（独自提案）</a></li>
+<li class="level-2"><a href="#section-10">3. AI 生成コード・成果物のセキュリティ検証とレビュー体制</a></li>
+<li class="level-3"><a href="#section-11">3.1 「指示ファイル」だけでは守れない：技術的強制と権限設計</a></li>
+<li class="level-3"><a href="#section-12">3.2 AI 生成コード特有の脆弱性とサプライチェーン対策</a></li>
+<li class="level-3"><a href="#section-13">3.3 人間によるレビュー責任分界</a></li>
+<li class="level-2"><a href="#section-14">4. 職員による内製アプリの管理と野良アプリ対策</a></li>
+<li class="level-3"><a href="#section-15">4.1 試作から業務利用へ移る境界の判定</a></li>
+<li class="level-3"><a href="#section-16">4.2 庁内ルールと 4 者の役割分担</a></li>
+<li class="level-3"><a href="#section-17">4.3 利用開始から保守・異動引き継ぎ・廃止までの最小運用</a></li>
+<li class="level-3"><a href="#section-18">4.4 既存の野良アプリへの対応（相談しやすい棚卸しと 4 分類是正）</a></li>
+<li class="level-2"><a href="#section-19">5. 自治体規模別の導入パターンと委託開発への落とし込み</a></li>
+<li class="level-3"><a href="#section-20">5.1 自治体規模別の現実的な導入パターン（独自提案）</a></li>
+<li class="level-4"><a href="#section-21">小規模自治体向けの「最初の 30 日」アクション例（独自提案）</a></li>
+<li class="level-3"><a href="#section-22">5.2 委託開発における仕様書・契約・検収への落とし込み</a></li>
+<li class="level-2"><a href="#section-23">6. 勉強会との連携・未確認事項・公開出典一覧</a></li>
+<li class="level-3"><a href="#section-24">6.1 GitHub × AI 勉強会との役割分担</a></li>
+<li class="level-3"><a href="#section-25">6.2 未確認事項・今後の検証計画（Phase 2）</a></li>
+<li class="level-3"><a href="#section-26">6.3 参考資料・公開出典一覧（確認日：2026 年 12 月 25 日）</a></li>
+<li class="level-2"><a href="#section-27">ライセンス・免責事項</a></li>
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
@@ -216,7 +218,7 @@ footer { margin-top: 3em; color: #435773 }
 <td style="text-align:left">AI 開発ツール自体も DS-920 の対象と明記。3 層技術統制（権限ルール・サンドボックス・フック）と <code>managed-settings.json</code> による管理強制、バイブコーディング成果物のリリース前 3 必須差し止め基準、SBOM/CBOM（CRYPTREC 照合）、発注者環境／受託者環境の 2 形態別委託条項、タスク・PR 単位の AI 利用ログ、5 種のチェックリスト（開始前・リリース前・インシデント・AI 可読・低リスク PoC 簡易承認）。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>ガバメント AI 源内「源内基準」および AI エージェント利用環境の導入</strong>（デジタル庁、2026 年 10 月公表・12 月更新）</td>
+<td style="text-align:left"><strong>ガバメント AI 源内「源内基準」および AI エージェント利用環境の導入</strong>（デジタル庁、2026 年 10 月公表・第 1 版）</td>
 <td style="text-align:left">政府共通基盤向け基準（参考）</td>
 <td style="text-align:left">機密性 2 までの運用、エージェントチャット（通信先許可リスト）と開発向け「源内工房」（GET 可・POST/PUT 送信ブロック、PreToolUse Hook、ロール利用で API キー非保持、ガードレール検知）の 2 層設計、本番ゼロタッチ運用・ログ不可変性。</td>
 </tr>
@@ -356,7 +358,7 @@ footer { margin-top: 3em; color: #435773 }
 <td style="text-align:left"><strong>2. 法人契約・ISMAP 登録等クラウド AI</strong>（閉域接続 / LBO / ガバメントクラウド含む）</td>
 <td style="text-align:left"><strong>機密性 1〜2</strong>（3C・3B は厳格条件付きだが、開発時は架空データ化が原則）</td>
 <td style="text-align:left">庁内内製アプリの設計・実装・テスト、リファクタリング、レビュー補助</td>
-<td style="text-align:left">個別契約または法人規約で <strong>入力データの学習オプトアウト</strong> と <strong>無断監査不可</strong>、保存期間・削除手順、処理リージョンを確認する。組織管理アカウント・SSO/MFA・監査ログを有効化する。</td>
+<td style="text-align:left">個別契約または法人規約で <strong>入力データの学習オプトアウト</strong> と <strong>提供事業者による入力内容の人手閲覧（ヒューマンレビュー）の禁止・制限</strong>、保存期間・削除手順、処理リージョンを確認する。組織管理アカウント・SSO/MFA・監査ログを有効化する。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>3. 閉域オンプレ・ローカル LLM</strong>（庁内 GPU サーバ / LGWAN 閉域基盤）</td>
@@ -398,9 +400,18 @@ footer { margin-top: 3em; color: #435773 }
 </ul>
 </li>
 </ol>
+<h4 id="section-9">実践イメージ：インターネット側で試作し、LGWAN 側へ安全に持ち込む 5 ステップ（独自提案）</h4>
+<p>2 端末運用や仮想分離環境を採用する自治体で、インターネット接続系の承認済みクラウド AI を使って作ったツールを LGWAN 接続系で使う場合、次の流れを標準手順にすると現場が迷いません。</p>
+<ol>
+<li><strong>架空データの用意（インターネット側）</strong>：LGWAN 側の実業務 CSV は持ち出さず、列名とダミー値だけを手作りした架空 CSV（3〜5 行）を用意する。</li>
+<li><strong>オフライン完結で試作（インターネット側）</strong>：承認済みクラウド AI に「外部 CDN・外部通信を一切使わない単一 HTML ファイル（または標準ライブラリのみの Python スクリプト）」として作成させる。</li>
+<li><strong>持ち込み前チェック（インターネット側）</strong>：コード内にパスワード・URL・外部通信（<code>fetch</code> / <code>https://</code> 等）・不要なファイル削除処理がないかを確認する（可能であればシークレットスキャンを実施）。</li>
+<li><strong>正規の無害化経路で搬入（境界）</strong>：USB メモリ直挿しを避け、庁内規程のファイル無害化システムまたは承認済みファイル交換経路を通して LGWAN 側へ搬入する（テキスト形式のコード・HTML は無害化通過後に差分を確認）。</li>
+<li><strong>実データ検算と台帳登録（LGWAN 側）</strong>：LGWAN 側の共有フォルダへ配置し、既存の Excel 手順や基幹システム出力と結果を全件突合して検算したうえで、Stage 2 以上なら所属長承認・台帳登録を行う。</li>
+</ol>
 <hr />
-<h2 id="section-9">3. AI 生成コード・成果物のセキュリティ検証とレビュー体制</h2>
-<h3 id="section-10">3.1 「指示ファイル」だけでは守れない：技術的強制と権限設計</h3>
+<h2 id="section-10">3. AI 生成コード・成果物のセキュリティ検証とレビュー体制</h2>
+<h3 id="section-11">3.1 「指示ファイル」だけでは守れない：技術的強制と権限設計</h3>
 <p>IPA「AI セキュリティ短信（2026 年 9 月号）」やデジタル庁「源内基準」は、<strong>プロンプトや設定ファイル（<code>AGENTS.md</code> / <code>CLAUDE.md</code> 等）に書いた禁止事項は統制ではなく、ツール呼び出し層・権限・サンドボックスで技術的に強制すべき</strong> であることを明確にしています。</p>
 <p>自治体で AI コーディングエージェントを使う場合は、次の 3 層で行動を制御します（独自提案）。</p>
 <div class="scroll"><table>
@@ -429,7 +440,7 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-11">3.2 AI 生成コード特有の脆弱性とサプライチェーン対策</h3>
+<h3 id="section-12">3.2 AI 生成コード特有の脆弱性とサプライチェーン対策</h3>
 <p>AI が生成するコードには、従来の手書きコード以上に次の欠陥が紛れ込みやすい傾向があります。レビュー基準（付属様式 <code>03</code>）と機械検査を組み合わせて潰します。</p>
 <ul>
 <li><strong>依存関係・サプライチェーンリスク</strong>：存在しないパッケージ名の生成（スロップスクワッティング／架空パッケージの悪用）、古い脆弱バージョンの指定、意図しない外部 CDN 参照（閉域・LGWAN 環境で動作不能または外部通信発生）。依存関係はロックファイルで固定し、閉域環境への持ち込み時は <a href="../../technical-validation/01_offline-sbom-vuln-matching.html">技術検証 01（オフライン SBOM・脆弱性突合）</a> の手順を応用して検査します。</li>
@@ -437,7 +448,7 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>バイブコーディング成果物の公開事故</strong>：対話的指示で作成した Web アプリ・ツールでは、DS-930（2.4 節 B.5）が <strong>① 認証・認可の実装、② テナント・部署間のデータ分離、③ 意図しない外部公開経路の不存在</strong> の 3 点をリリース前の必須差し止め基準として明示しています。1 つでも欠ける場合は公開を差し止めます。</li>
 <li><strong>ライセンス・著作権リスク</strong>：第三者のライセンス条件（GPL 等のコピーレフト条件を含む）が不明なコード片の混入、権利関係が未確認の素材利用。</li>
 </ul>
-<h3 id="section-12">3.3 人間によるレビュー責任分界</h3>
+<h3 id="section-13">3.3 人間によるレビュー責任分界</h3>
 <p>デジタル庁 DS-930（1.4.1 節）および総務省指針の共通原則は、<strong>「作業は AI が担っても、最終判断と説明責任は常に人間が負う」</strong> です。生成されたコード全行を非エンジニア職員が逐一精読するのは現実的ではないため、リスク段階に応じて人間の確認範囲を設計します（独自提案）。</p>
 <ul>
 <li><strong>低リスク（個人用の集計補助・架空試作）</strong>：入力データと出力結果の検算（境界値・件数・合計値の手動照合）、外部通信なしの確認。</li>
@@ -445,10 +456,10 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>高リスク（庁内横断・個人情報取扱い・外部公開・既存システム連携）</strong>：情報政策部門または専門人材（CAIO 補佐官・外部監査人等）によるコード・設定・権限・依存関係の独立レビュー、および公開系では脆弱性診断（ガイド 01〜05 参照）を実施します。<strong>「なぜこの設定・依存関係が必要かを担当者が説明できること」</strong> を受入条件とします。</li>
 </ul>
 <hr />
-<h2 id="section-13">4. 職員による内製アプリの管理と野良アプリ対策</h2>
+<h2 id="section-14">4. 職員による内製アプリの管理と野良アプリ対策</h2>
 <p>現場の職員が AI を使って便利な業務ツールを試作できること自体は、人員不足に悩む自治体にとって大きな価値があります。問題は、<strong>試作がいつの間にか業務の前提になり、組織が存在や責任者を把握できない「野良アプリ」へ変質すること</strong> です。</p>
 <p>一律禁止ではなく、<strong>「試作は自由に、業務利用に移る境界だけ明確にする」</strong> 設計が、小規模自治体でも継続できる現実解です（独自提案）。</p>
-<h3 id="section-14">4.1 試作から業務利用へ移る境界の判定</h3>
+<h3 id="section-15">4.1 試作から業務利用へ移る境界の判定</h3>
 <p>相談・届出・承認・審査が必要になる境界は、「使う人数」だけでは決められません。<strong>個人利用であっても、高リスク条件に 1 つでも該当すれば事前相談・審査が必要</strong> です。</p>
 <figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="t12b d12b">
   <title id="t12b">職員内製アプリの試作から業務利用への境界判定・相談・承認フロー</title>
@@ -588,7 +599,7 @@ footer { margin-top: 3em; color: #435773 }
 <li>庁内共有ファイルサーバやデータベースに対して一括更新・削除を行う強い権限で動くツール。</li>
 <li>出力結果が補助金算定、税・料金計算、許認可判断など住民の権利義務・金銭に直接影響し、誤処理の見落としが重大事故になるツール。</li>
 </ol>
-<h3 id="section-15">4.2 庁内ルールと 4 者の役割分担</h3>
+<h3 id="section-16">4.2 庁内ルールと 4 者の役割分担</h3>
 <p>野良アプリ化を防ぐ最大のポイントは、<strong>「作った職員個人の善意や記憶」に保守と責任を押し付けないこと</strong> です。作成者・業務主管課・管理職・情報政策部門の 4 者で役割を明確に分けます。</p>
 <figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t12c d12c">
   <title id="t12c">内製アプリのライフサイクルと庁内4者の役割分担図</title>
@@ -744,14 +755,14 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>管理職（所属長等）</strong>：所属内利用の承認、管理責任者の確定、不具合・誤集計時の即時利用停止判断、<strong>異動時に引き継ぎ先がない場合の廃止判断</strong>。</li>
 <li><strong>情報政策部門（CAIO / CISO 側）</strong>：既存システムや庁内標準ツールとの重複確認、承認済 AI・安全な試作環境の案内、全庁台帳の一元管理、Stage 3 以上の技術審査、年次棚卸しの推進。</li>
 </ul>
-<h3 id="section-16">4.3 利用開始から保守・異動引き継ぎ・廃止までの最小運用</h3>
+<h3 id="section-17">4.3 利用開始から保守・異動引き継ぎ・廃止までの最小運用</h3>
 <p>小規模自治体でも形骸化させないため、管理台帳は <strong>最小 12 項目</strong> に絞ります（付属様式 <code>04</code> 参照）。特に次の 3 つの運用ルールが効きます。</p>
 <ol>
 <li><strong>ソースコードと手順の「個人 PC 外」保管</strong>：作成者のローカル PC や個人アカウントのみに置かず、庁内共有フォルダまたは庁内 Git リポジトリにソース・操作手順・既知の制限を置きます。</li>
 <li><strong>障害・誤処理時の「すぐ止めて代替手段へ戻す」ルール</strong>：集計ミスや異常動作が見つかったら、作成者が直すのを待たず、主管課管理職の判断で利用を止め、元の手作業等へ切り替えます。</li>
 <li><strong>異動・退職時の「引き継ぎ不能なら廃止」原則</strong>：毎年 2〜3 月の異動期に台帳を確認し、後任の管理責任者と代替担当者が決まらない内製アプリは、業務利用を継続せず計画的に廃止します。廃止時はデータ退避・消去、共有停止、API キー・アカウント失効を確認票で記録します。</li>
 </ol>
-<h3 id="section-17">4.4 既存の野良アプリへの対応（相談しやすい棚卸しと 4 分類是正）</h3>
+<h3 id="section-18">4.4 既存の野良アプリへの対応（相談しやすい棚卸しと 4 分類是正）</h3>
 <p>すでに庁内に存在する野良アプリ（過去の Excel マクロ、Access ツール、自作スクリプト、試作 Web アプリ等）を一気に摘発しようとすると、現場が隠蔽して逆効果になります。付属様式 <code>05</code> の手順に沿って、次の進め方を推奨します（独自提案）。</p>
 <ol>
 <li><strong>「改善意欲の否定ではなく、業務停止と事故から職員を守るための棚卸し」</strong> であることを事前周知し、初回申告に対する不利益扱いをしない方針を明確にします。</li>
@@ -765,8 +776,8 @@ footer { margin-top: 3em; color: #435773 }
 </li>
 </ol>
 <hr />
-<h2 id="section-18">5. 自治体規模別の導入パターンと委託開発への落とし込み</h2>
-<h3 id="section-19">5.1 自治体規模別の現実的な導入パターン（独自提案）</h3>
+<h2 id="section-19">5. 自治体規模別の導入パターンと委託開発への落とし込み</h2>
+<h3 id="section-20">5.1 自治体規模別の現実的な導入パターン（独自提案）</h3>
 <p>すべての自治体が初年度から閉域 GPU サーバや専用 AI 基盤を構築する必要はありません。規模と体制に応じて段階的に広げます。</p>
 <div class="scroll"><table>
 <thead>
@@ -798,7 +809,13 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-20">5.2 委託開発における仕様書・契約・検収への落とし込み</h3>
+<h4 id="section-21">小規模自治体向けの「最初の 30 日」アクション例（独自提案）</h4>
+<ul>
+<li><strong>1 週目（相談窓口と境界の周知）</strong>：情報政策担当が様式 <code>02</code>（判断フロー）を 1 枚に整え、「試作は止めないが、課内共有・実データ利用の前に相談してほしい」旨と窓口を庁内掲示板で周知する。</li>
+<li><strong>2〜3 週目（既存ツールの穏やかな棚卸し）</strong>：様式 <code>05</code> の周知文例を使い、各課で使われている既存マクロ・自作ツールを非懲罰前提で 1 枚アンケート収集する。</li>
+<li><strong>4 週目（台帳の立ち上げとひな形素案化）</strong>：集まったツールを様式 <code>04</code>（CSV 台帳・12 項目）へ初期登録し、様式 <code>01</code>（ガイドラインひな形）を自庁の情報セキュリティ実施手順の別紙案として課内決裁へ乗せる。</li>
+</ul>
+<h3 id="section-22">5.2 委託開発における仕様書・契約・検収への落とし込み</h3>
 <p>受託事業者が AI 駆動開発を活用すること自体は、品質向上（テスト自動化・早期脆弱性確認）や工数適正化につながる一方、無統制な利用は情報漏えいや権利侵害の原因になります。デジタル庁 DS-920（第 2.0 版）の契約チェックシートおよび DS-930 本体（1.4.2〜1.4.3・1.5.1 節）を踏まえ、委託開発では <strong>(a) 発注者環境での開発</strong> と <strong>(b) 受託者環境での開発</strong> を区別したうえで、次の項目を調達仕様書・契約書へ明記します（既契約案件で途中導入する場合は書面合意・覚書を先行。条項案は付属様式 <code>01</code> 第 6 章・第 12 条に収録）。</p>
 <ol>
 <li><strong>事前申請・承認と変更届出</strong>：受託者が AI 開発ツールを利用する場合、ツール名、提供形態、学習オプトアウト条件、データ処理・保存場所、入力する情報区分、検証方法を事前に申請し、発注者の承認を得る（承認前に発注者提供の実情報で試行させない。ツール・外部連携・規約変更時は再届出）。</li>
@@ -808,20 +825,20 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>契約終了時の措置</strong>：利用したアカウント・API キーの失効、受託者環境・AI サービス上の入力履歴・<strong>AI メモリ機能（自動記憶）</strong>・RAG 派生データ（埋め込みベクトル・索引含む）の削除と完了報告を求める。</li>
 </ol>
 <hr />
-<h2 id="section-21">6. 勉強会との連携・未確認事項・公開出典一覧</h2>
-<h3 id="section-22">6.1 GitHub × AI 勉強会との役割分担</h3>
+<h2 id="section-23">6. 勉強会との連携・未確認事項・公開出典一覧</h2>
+<h3 id="section-24">6.1 GitHub × AI 勉強会との役割分担</h3>
 <p>本ガイドおよび付属様式セットは、<a href="https://github.com/LGUG-jp/github-ai-workshop">LGUG-jp/github-ai-workshop</a> の教材・演習の原本として管理します。</p>
 <ul>
 <li><strong>本編全 6 回（workshop #28）</strong>：AI に渡す情報の境界、権限設定、レビュー受入判断、リポジトリへの手順・ルール記録など、安全な開発習慣の実習と本ガイド第 2〜3 章・様式 <code>03</code> を対応付けます。</li>
 <li><strong>自治体実践編（workshop #30）</strong>：試作した業務アプリを課内共有フォルダで使う前に何を確認し誰に相談するかを架空事例で検討する演習に、本ガイド第 4 章および様式 <code>02</code>・<code>04</code> をそのまま参照版として活用します。</li>
 </ul>
-<h3 id="section-23">6.2 未確認事項・今後の検証計画（Phase 2）</h3>
+<h3 id="section-25">6.2 未確認事項・今後の検証計画（Phase 2）</h3>
 <p>本第 1.0 版の時点で未確認または後続フェーズへ切り分けた事項は次のとおりです。</p>
 <ol>
 <li><strong>閉域環境での独立技術検証（Phase 2）</strong>：隔離環境・架空データを用いたローカル LLM 推論性能・コスト比較、シークレットスキャン／SAST／SBOM 検査の再現キット（<code>lab/</code>）は、研究方針 #20 に従い後続 Issue で検証します。</li>
-<li><strong>個人情報保護法改正（2026 年 7 月公布動向）の政令・ガイドライン確定版</strong>：施行に向けた政令・規則・個人情報保護委員会ガイドラインの確定内容が公表され次第、第 2 章および様式 <code>01</code> を更新します。</li>
+<li><strong>改正個人情報保護法（令和 8 年 7 月 17 日公布・令和 8 年法律第 56 号）の政令・規則・ガイドライン確定版</strong>：罰則強化の一部は 2027 年 1 月 17 日先行施行、全面施行は公布から 2 年以内（2028 年 7 月 17 日まで）の予定であり、施行に向けた政令・委員会規則・ガイドラインの確定内容が公表され次第、第 2 章および様式 <code>01</code> を更新します。</li>
 </ol>
-<h3 id="section-24">6.3 参考資料・公開出典一覧（確認日：2026 年 12 月 25 日）</h3>
+<h3 id="section-26">6.3 参考資料・公開出典一覧（確認日：2026 年 12 月 25 日）</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -851,9 +868,9 @@ footer { margin-top: 3em; color: #435773 }
 <td style="text-align:left"><a href="https://www.digital.go.jp/news/decb64eb-f26e-41cb-8d37-f3dd173108b8">https://www.digital.go.jp/news/decb64eb-f26e-41cb-8d37-f3dd173108b8</a></td>
 </tr>
 <tr>
-<td style="text-align:left">ガバメント AI 源内 ガバナンス・セキュリティ・セーフティに関する基準（「源内基準」）</td>
+<td style="text-align:left">ガバメント AI 源内 ガバナンス・セキュリティ・セーフティに関する基準（「源内基準」第 1 版）</td>
 <td style="text-align:left">デジタル庁</td>
-<td style="text-align:left">2026 年 10 月 20 日（12 月 8 日更新）</td>
+<td style="text-align:left">2026 年 10 月 20 日</td>
 <td style="text-align:left"><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/b033337d-dad1-4493-9316-d929597e4667/9bbaf559/20261020_policies_genai_guideline_02.pdf">https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/b033337d-dad1-4493-9316-d929597e4667/9bbaf559/20261020_policies_genai_guideline_02.pdf</a></td>
 </tr>
 <tr>
@@ -925,7 +942,7 @@ footer { margin-top: 3em; color: #435773 }
 </tbody>
 </table></div>
 <hr />
-<h2 id="section-25">ライセンス・免責事項</h2>
+<h2 id="section-27">ライセンス・免責事項</h2>
 <p>本ガイドおよび付属様式の本文は <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International（CC BY 4.0）</a> で公開しています。自治体内の規程整備・研修・内部検討に自由に改変して利用できます。</p>
 <p>本ガイドは情報提供および実務検討の支援を目的としており、法的助言や特定製品・サービスの推奨を行うものではありません。具体的な規程改定、契約条項の確定、情報資産区分の判定、業務利用の可否判断は、各地方公共団体の条例・規程・体制に基づき責任者が行ってください。</p>
 </article>
