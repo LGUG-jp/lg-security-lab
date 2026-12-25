@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t12c d12c">
+  <title id="t12c">内製アプリのライフサイクルと庁内4者の役割分担図</title>
+  <desc id="d12c">内製アプリの企画・試作、利用前検査・登録、運用・保守・障害対応、異動引き継ぎ、廃止の各工程において、作成者、業務主管課、管理職、情報政策部門が担う役割分担を示す図。</desc>
+  <defs>
+    <marker id="a12c-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="380" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="bold" fill="#0b1f3a">内製アプリのライフサイクルと庁内 4 者の役割分担（独自提案）</text>
+  <text x="380" y="47" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">作成者個人の善意や記憶に依存せず、「主管課が業務責任、情報政策部門が技術・規程支援」で役割を分ける</text>
+
+  <rect x="130" y="64" width="110" height="32" rx="6" fill="#0f766e"/>
+  <text x="185" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">1. 試作・相談</text>
+  <line x1="240" y1="80" x2="252" y2="80" stroke="#0f766e" stroke-width="1.6" marker-end="url(#a12c-teal)"/>
+
+  <rect x="256" y="64" width="110" height="32" rx="6" fill="#0369a1"/>
+  <text x="311" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">2. 検査・登録</text>
+  <line x1="366" y1="80" x2="378" y2="80" stroke="#0f766e" stroke-width="1.6" marker-end="url(#a12c-teal)"/>
+
+  <rect x="382" y="64" width="110" height="32" rx="6" fill="#0f3460"/>
+  <text x="437" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">3. 運用・保守</text>
+  <line x1="492" y1="80" x2="504" y2="80" stroke="#0f766e" stroke-width="1.6" marker-end="url(#a12c-teal)"/>
+
+  <rect x="508" y="64" width="110" height="32" rx="6" fill="#b45309"/>
+  <text x="563" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">4. 異動引継</text>
+  <line x1="618" y1="80" x2="630" y2="80" stroke="#0f766e" stroke-width="1.6" marker-end="url(#a12c-teal)"/>
+
+  <rect x="634" y="64" width="106" height="32" rx="6" fill="#475569"/>
+  <text x="687" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">5. 廃止・整理</text>
+
+  <rect x="20" y="108" width="102" height="72" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="71" y="138" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">作成者</text>
+  <text x="71" y="156" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">（開発職員）</text>
+
+  <rect x="130" y="108" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="185" y="130" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">架空データで試作</text>
+  <text x="185" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">利用AI・範囲整理</text>
+  <text x="185" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">判断フロー確認</text>
+
+  <rect x="256" y="108" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="311" y="130" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">ソース・手順保管</text>
+  <text x="311" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">業務前チェック実施</text>
+  <text x="311" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">台帳の初期記入</text>
+
+  <rect x="382" y="108" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="437" y="130" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">改修履歴の記録</text>
+  <text x="437" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">不具合時の報告</text>
+  <text x="437" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">用途変更の再届出</text>
+
+  <rect x="508" y="108" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="563" y="130" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">操作・改修手順伝達</text>
+  <text x="563" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">権限・保管先移管</text>
+  <text x="563" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">引継確認票の作成</text>
+
+  <rect x="634" y="108" width="106" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="687" y="130" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">配布物・鍵の撤去</text>
+  <text x="687" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">データ退避・消去</text>
+  <text x="687" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">廃止確認票の提出</text>
+
+  <rect x="20" y="190" width="102" height="72" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="71" y="220" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#065f46">業務主管課</text>
+  <text x="71" y="238" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">（利用部署）</text>
+
+  <rect x="130" y="190" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="185" y="212" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">業務要件の確認</text>
+  <text x="185" y="228" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">代替手段（手作業等）</text>
+  <text x="185" y="244" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">の確認</text>
+
+  <rect x="256" y="190" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="311" y="212" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">業務結果の検算</text>
+  <text x="311" y="228" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">代替担当者の指定</text>
+  <text x="311" y="244" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">課内利用ルール周知</text>
+
+  <rect x="382" y="190" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="437" y="212" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">出力結果の確認</text>
+  <text x="437" y="228" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">年1回の棚卸し回答</text>
+  <text x="437" y="244" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">障害時の業務切替</text>
+
+  <rect x="508" y="190" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="563" y="212" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">後任担当者の受入</text>
+  <text x="563" y="228" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">継続可否の協議</text>
+  <text x="563" y="244" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">台帳の担当者更新</text>
+
+  <rect x="634" y="190" width="106" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="687" y="212" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">利用者への終了通知</text>
+  <text x="687" y="228" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">業務記録の保存確認</text>
+  <text x="687" y="244" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">代替業務への移行</text>
+
+  <rect x="20" y="272" width="102" height="72" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="71" y="302" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#78350f">管理職</text>
+  <text x="71" y="320" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">（所属長等）</text>
+
+  <rect x="130" y="272" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="185" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">試作活動の把握</text>
+  <text x="185" y="310" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">情報政策部門への</text>
+  <text x="185" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">相談を促す</text>
+
+  <rect x="256" y="272" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="311" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">所属内利用の承認</text>
+  <text x="311" y="310" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">管理責任者の確定</text>
+  <text x="311" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">業務リスクの受容</text>
+
+  <rect x="382" y="272" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="437" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">利用停止の即時判断</text>
+  <text x="437" y="310" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">インシデント報告</text>
+  <text x="437" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">保守工数の調整</text>
+
+  <rect x="508" y="272" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="563" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">異動時の存続・廃止</text>
+  <text x="563" y="310" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">を最終決定</text>
+  <text x="563" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">引継完了の確認</text>
+
+  <rect x="634" y="272" width="106" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="687" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">廃止承認</text>
+  <text x="687" y="310" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">データ消去・権限</text>
+  <text x="687" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">剥奪の最終確認</text>
+
+  <rect x="20" y="354" width="102" height="72" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+  <text x="71" y="384" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">情報政策部門</text>
+  <text x="71" y="402" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">（CAIO/CISO）</text>
+
+  <rect x="130" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="185" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">既存システム重複確認</text>
+  <text x="185" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">承認済AI・環境案内</text>
+  <text x="185" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">安全な試作枠の提供</text>
+
+  <rect x="256" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="311" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">全庁台帳の一元管理</text>
+  <text x="311" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">Stage3以上の審査</text>
+  <text x="311" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">脆弱性・権限確認</text>
+
+  <rect x="382" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="437" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">年次棚卸しの実施</text>
+  <text x="437" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">重大障害時の支援</text>
+  <text x="437" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">横展開・標準化検討</text>
+
+  <rect x="508" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="563" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">異動期のリマインド</text>
+  <text x="563" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">担当者不在アプリの</text>
+  <text x="563" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">棚卸し・是正調整</text>
+
+  <rect x="634" y="354" width="106" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="687" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">台帳の廃止反映</text>
+  <text x="687" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">サーバ・アカウント</text>
+  <text x="687" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">削除の最終確認</text>
+</svg>

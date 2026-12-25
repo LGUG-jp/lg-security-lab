@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t12a d12a">
+  <title id="t12a">機密性区分と開発環境別のAI使い分け・持ち出し防止境界図</title>
+  <desc id="d12a">自治体機密性区分1、2、3C・3B、3Aに応じて、インターネット系商用AI、閉域接続・ISMAP登録クラウドAI、閉域オンプレ・ローカルLLMの適用範囲と持ち出し防止の境界を示す図。</desc>
+  <defs>
+    <marker id="a12a-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f3460"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="380" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="bold" fill="#0b1f3a">機密性区分と開発環境別の AI 使い分け・持ち出し防止境界（独自提案）</text>
+  <text x="380" y="47" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">原則：判断できない情報は入力しない／AIエージェントが読めるフォルダ・ファイルは「入力し得る情報」として統制する</text>
+
+  <rect x="20" y="64" width="150" height="32" rx="6" fill="#0b1f3a"/>
+  <text x="95" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">扱う情報の機密区分</text>
+
+  <rect x="180" y="64" width="180" height="32" rx="6" fill="#475569"/>
+  <text x="270" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">約款型クラウドAI（規約同意のみ）</text>
+
+  <rect x="370" y="64" width="180" height="32" rx="6" fill="#0369a1"/>
+  <text x="460" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">法人契約・ISMAP等クラウドAI</text>
+
+  <rect x="560" y="64" width="180" height="32" rx="6" fill="#0f766e"/>
+  <text x="650" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">閉域オンプレ・ローカルLLM</text>
+
+  <rect x="20" y="106" width="150" height="66" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="95" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">機密性 1（公開前提）</text>
+  <text x="95" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">OSSコード・公開統計・架空データ</text>
+  <text x="95" y="161" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">学習・試作プロトタイプ</text>
+
+  <rect x="180" y="106" width="180" height="66" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="270" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#065f46">可（条件付き）</text>
+  <text x="270" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">庁内利用許可・学習設定確認</text>
+  <text x="270" y="161" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">実データ・認証情報を含めない</text>
+
+  <rect x="370" y="106" width="180" height="66" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="460" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#065f46">可（推奨）</text>
+  <text x="460" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">組織アカウント管理・ログ取得</text>
+  <text x="460" y="161" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">学習オプトアウトを契約で担保</text>
+
+  <rect x="560" y="106" width="180" height="66" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="650" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#065f46">可（閉域完結）</text>
+  <text x="650" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">外部送信ゼロ・モデル管理必須</text>
+  <text x="650" y="161" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">GPU整備・保守コストに留意</text>
+
+  <rect x="20" y="182" width="150" height="66" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="95" y="204" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#78350f">機密性 2（非公開）</text>
+  <text x="95" y="222" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">非公開ソース・庁内業務仕様</text>
+  <text x="95" y="237" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">未公開の運用手順・設定案</text>
+
+  <rect x="180" y="182" width="180" height="66" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="270" y="204" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">原則不可</text>
+  <text x="270" y="222" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">総務省ポリシーGL・DS-920で</text>
+  <text x="270" y="237" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">約款型クラウドへの入力を制限</text>
+
+  <rect x="370" y="182" width="180" height="66" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="460" y="204" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">条件付き可</text>
+  <text x="460" y="222" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">非学習・無断監査不可・国内等</text>
+  <text x="460" y="237" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">認証情報(.env等)の読取遮断</text>
+
+  <rect x="560" y="182" width="180" height="66" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="650" y="204" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#065f46">可（閉域完結）</text>
+  <text x="650" y="222" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">LGWAN系・庁内閉域で完結</text>
+  <text x="650" y="237" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">アクセス制御・ログ管理を適用</text>
+
+  <rect x="20" y="258" width="150" height="66" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="95" y="280" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#9a3412">機密性 3C・3B</text>
+  <text x="95" y="298" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">住民個人情報・業務実データ</text>
+  <text x="95" y="313" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">※開発時はダミー化が原則</text>
+
+  <rect x="180" y="258" width="180" height="66" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="270" y="280" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">不可</text>
+  <text x="270" y="298" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">個人情報保護法・ポリシー違反</text>
+  <text x="270" y="313" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">リスクが高く入力禁止</text>
+
+  <rect x="370" y="258" width="180" height="66" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="460" y="280" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">厳格条件のみ（開発は原則非入力）</text>
+  <text x="460" y="298" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">ISMAP・閉域接続・暗号化・承認</text>
+  <text x="460" y="313" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">開発作業では架空データへ置換</text>
+
+  <rect x="560" y="258" width="180" height="66" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="650" y="280" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">厳格条件のみ（開発は原則非入力）</text>
+  <text x="650" y="298" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">閉域内でも本番実データの投入は</text>
+  <text x="650" y="313" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">避け、権限分離・監査ログを必須化</text>
+
+  <rect x="20" y="334" width="150" height="54" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.4"/>
+  <text x="95" y="356" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">機密性 3A・特定個人情報</text>
+  <text x="95" y="374" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">マイナンバー・秘密文書・認証鍵</text>
+
+  <rect x="180" y="334" width="560" height="54" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="6,3"/>
+  <text x="460" y="356" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">AI 駆動開発での入力は原則禁止（ローカル LLM を含め実データ・認証鍵を投入しない）</text>
+  <text x="460" y="374" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">構造・スキーマのみ抽象化した架空データで開発し、秘密情報はシークレットスキャンと権限設定で技術的に遮断する</text>
+
+  <rect x="20" y="398" width="720" height="30" rx="6" fill="#e2e8f0"/>
+  <text x="380" y="417" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">持ち出し防止の3層： ①架空データ原則（業務運用） ＋ ②権限・サンドボックス・.env読取拒否（技術統制） ＋ ③シークレットスキャン（機械検査）</text>
+</svg>

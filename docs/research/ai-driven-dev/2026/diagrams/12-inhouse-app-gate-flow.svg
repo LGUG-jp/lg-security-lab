@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="t12b d12b">
+  <title id="t12b">職員内製アプリの試作から業務利用への境界判定・相談・承認フロー</title>
+  <desc id="d12b">試作・学習から個人利用、所属内利用、庁内利用、住民向け提供へ進む際に、人数だけでなく機密性・外部通信・実行権限・誤処理影響・継続性と代替性の5軸でリスクを評価し、相談・届出・承認・審査へ分岐するフロー図。</desc>
+  <defs>
+    <marker id="a12b-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f3460"/>
+    </marker>
+    <marker id="a12b-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="a12b-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="470" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="380" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="bold" fill="#0b1f3a">試作から業務利用への境界判定・相談・承認フロー（独自提案）</text>
+  <text x="380" y="47" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">「使う人数」だけでなく、機密性・外部通信・実行権限・誤処理影響・継続性と代替性の 5 軸で早期に相談・審査へ分岐する</text>
+
+  <rect x="24" y="68" width="150" height="72" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="99" y="92" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">Stage 0：学習・試作</text>
+  <text x="99" y="110" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">架空データのみ／業務未使用</text>
+  <text x="99" y="126" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#0369a1">手続：不要（ルール遵守のみ）</text>
+
+  <line x1="174" y1="104" x2="212" y2="104" stroke="#0f3460" stroke-width="1.8" marker-end="url(#a12b-navy)"/>
+
+  <rect x="218" y="64" width="230" height="80" rx="8" fill="#ffffff" stroke="#0f3460" stroke-width="1.8"/>
+  <text x="333" y="80" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">ゲート 1：高リスク要件の該当確認</text>
+  <text x="333" y="95" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">①個人情報・機密性2以上を扱う</text>
+  <text x="333" y="109" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">②外部通信・API連携／③強い実行権限</text>
+  <text x="333" y="123" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">④誤処理が金銭・処分・住民権利に影響</text>
+  <text x="333" y="137" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">⑤担当者不在で停止・代替手段なし</text>
+
+  <line x1="448" y1="104" x2="500" y2="104" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#a12b-red)"/>
+  <text x="474" y="96" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#b91c1c">1つでも該当</text>
+
+  <rect x="506" y="64" width="230" height="80" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="621" y="86" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">個人利用でも事前相談・審査必須</text>
+  <text x="621" y="104" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">例：個人PCの自動化マクロで住民データ</text>
+  <text x="621" y="119" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">集計・外部API送信・庁内ファイル一括更新</text>
+  <text x="621" y="134" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#991b1b">→ 情報政策部門へ事前相談・Stage 2以上扱い</text>
+
+  <line x1="333" y1="144" x2="333" y2="180" stroke="#0f3460" stroke-width="1.8" marker-end="url(#a12b-navy)"/>
+  <text x="382" y="166" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#0f3460">該当なし（低リスク）</text>
+
+  <rect x="24" y="186" width="170" height="122" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="109" y="208" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#065f46">Stage 1：個人業務利用</text>
+  <text x="109" y="226" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">本人の手元効率化のみ</text>
+  <text x="109" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">出力は毎回本人が検算</text>
+  <text x="109" y="258" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">外部送信なし・権限最小</text>
+  <rect x="34" y="272" width="150" height="26" rx="4" fill="#d1fae5"/>
+  <text x="109" y="289" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#065f46">所属長へ共有・簡易記録</text>
+
+  <line x1="194" y1="247" x2="220" y2="247" stroke="#0f3460" stroke-width="1.8" marker-end="url(#a12b-navy)"/>
+
+  <rect x="226" y="186" width="170" height="122" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="311" y="208" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">Stage 2：所属内利用</text>
+  <text x="311" y="226" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">共有フォルダ配布・複数人利用</text>
+  <text x="311" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">定例業務への組み込み</text>
+  <text x="311" y="258" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">※ここから野良化リスク急増</text>
+  <rect x="236" y="272" width="150" height="26" rx="4" fill="#fde68a"/>
+  <text x="311" y="289" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#78350f">届出＋台帳登録＋事前点検</text>
+
+  <line x1="396" y1="247" x2="422" y2="247" stroke="#b45309" stroke-width="1.8" marker-end="url(#a12b-amber)"/>
+
+  <rect x="428" y="186" width="150" height="122" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="503" y="208" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#9a3412">Stage 3：庁内横断利用</text>
+  <text x="503" y="226" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">複数課・全庁展開</text>
+  <text x="503" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">サーバ配置・既存連携</text>
+  <text x="503" y="258" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">代替担当・保守体制必須</text>
+  <rect x="438" y="272" width="130" height="26" rx="4" fill="#fed7aa"/>
+  <text x="503" y="289" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#9a3412">情報政策審査＋承認</text>
+
+  <line x1="578" y1="247" x2="604" y2="247" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#a12b-red)"/>
+
+  <rect x="610" y="186" width="126" height="122" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="673" y="208" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Stage 4：住民向け</text>
+  <text x="673" y="226" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">外部公開・電子申請</text>
+  <text x="673" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">インターネット公開</text>
+  <text x="673" y="258" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">脆弱性診断・規約</text>
+  <rect x="618" y="272" width="110" height="26" rx="4" fill="#fecaca"/>
+  <text x="673" y="289" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#7f1d1d">厳格審査・診断必須</text>
+
+  <rect x="24" y="328" width="712" height="124" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="40" y="352" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">再確認・一時停止・相談が必要なトリガー（運用開始後も適用）</text>
+  <text x="40" y="374" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・配布先の拡大（個人→課内、課内→他課・住民）または扱う情報区分の引き上げ（公開情報→個人情報）</text>
+  <text x="40" y="394" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・外部通信・API・MCP連携の追加、既存基幹システムや庁内共有ツールとの重複判明</text>
+  <text x="40" y="414" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・集計ミス・異常動作・情報漏えい疑いの検知（直ちに利用停止し、主管課管理職と情報政策部門へ連絡）</text>
+  <text x="40" y="434" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">・作成者の異動・退職（引き継ぎ先が決まらない場合は業務利用を継続せず、廃止または既存手段へ戻す）</text>
+</svg>

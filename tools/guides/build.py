@@ -22,6 +22,7 @@ GUIDE_DIRS = [
     ROOT / "docs/research/global-threats/2026",
     ROOT / "docs/research/closed-network/2026",
     ROOT / "docs/research/policy-gap/2026",
+    ROOT / "docs/research/ai-driven-dev/2026",
     ROOT / "docs/research/technical-validation",
 ]
 PAGE = Template((HERE / "page.html").read_text(encoding="utf-8"))

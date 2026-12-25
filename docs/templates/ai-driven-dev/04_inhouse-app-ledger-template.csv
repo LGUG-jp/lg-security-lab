@@ -1,0 +1,3 @@
+app_id,app_name,status,stage,owner_dept,owner_role_name,backup_person,confidentiality_level,external_comm,storage_location,fallback_procedure,next_review_date
+APP-2026-001,公共施設予約集計CSVフォーマット点検ツール,運用中,Stage 2（所属内）,総務部 企画課,企画課長 架空 花子,企画課 主事 例示 次郎,機密性2,なし,\\file-server\kikaku\tools\facility-csv-checker\,従来のExcelフィルタ手順で目視確認,2027-04
+APP-2026-002,議会答弁書 誤字・書式チェック補助スクリプト,条件付き運用,Stage 2（所属内）,政策推進課,政策推進課長 標本 誠,政策推進課 主任 試行 咲,機密性2,なし（庁内閉域ローカルLLMのみ）,\\file-server\seisaku\tools\qa-format-check\,担当者2名による目視校正,2027-04
