@@ -4,7 +4,7 @@
     "title": "LG-Security-Lab",
     "subtitle": "自治体職員のための情報セキュリティ対策支援ポータル",
     "repository_url": "https://github.com/LGUG-jp/lg-security-lab",
-    "updated_at": "2026-12-24"
+    "updated_at": "2026-12-25"
   },
   "taxonomies": {
     "purposes": [
@@ -1345,6 +1345,161 @@
       "related_issues": [
         41
       ]
+    },
+    {
+      "id": "research-12-safe-ai-driven-dev",
+      "title": "自治体における安全な AI 駆動開発の実践研究ガイド",
+      "short_note": "安全なAI駆動開発・内製アプリ管理",
+      "summary": "生成AIやAIコーディングエージェントによる内製開発と野良アプリ対策をどう設計しますか。デジタル庁DS-930/DS-920/源内基準・総務省ガイドブック・IPA指針と先行自治体事例を整理し、境界設計・開発ルール・委託仕様条項まで示します。",
+      "purpose": "trends",
+      "management_category": "research",
+      "type": "research",
+      "audiences": [
+        "it_staff",
+        "manager",
+        "procurement"
+      ],
+      "theme": "governance",
+      "version": "第1.0版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-25",
+      "reference_date": "2026-12-25",
+      "published": true,
+      "featured": false,
+      "format_label": "HTML閲覧・印刷対応 / Markdown（研究レポート）",
+      "meta": {
+        "guide_number": "12",
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdownを保存",
+          "sub": "12_safe-ai-driven-development-guide.md",
+          "href": "research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.md",
+          "download": "12_safe-ai-driven-development-guide.md"
+        },
+        {
+          "label": "開発ガイドラインひな形（01）",
+          "sub": "自治体向けルール・委託開発仕様条項案",
+          "href": "templates/ai-driven-dev/01_ai-driven-development-guideline-template.md",
+          "download": "01_ai-driven-development-guideline-template.md"
+        },
+        {
+          "label": "業務利用前チェックリスト（02）",
+          "sub": "Stage判定・5軸リスク・架空記入例",
+          "href": "templates/ai-driven-dev/02_development-and-usage-triage-checklist.md",
+          "download": "02_development-and-usage-triage-checklist.md"
+        },
+        {
+          "label": "内製アプリ管理台帳 CSV（04）",
+          "sub": "最小12項目・架空記入例2件入り",
+          "href": "templates/ai-driven-dev/04_inhouse-app-ledger-template.csv",
+          "download": "04_inhouse-app-ledger-template.csv"
+        }
+      ],
+      "keywords": [
+        "AI駆動開発",
+        "生成AI",
+        "AIコーディングエージェント",
+        "ローカルLLM",
+        "内製アプリ",
+        "野良アプリ",
+        "DS-930",
+        "DS-920",
+        "源内基準",
+        "委託開発"
+      ],
+      "related_issues": [
+        118
+      ]
+    },
+    {
+      "id": "templates-ai-driven-dev",
+      "title": "自治体向け 安全な AI 駆動開発・内製アプリ管理 様式セット",
+      "short_note": "ガイドラインひな形・チェック・台帳CSV",
+      "summary": "自庁の規程や規模に合わせて書き換えて使えるAI駆動開発ガイドラインひな形（委託仕様条項案つき）、業務利用前チェックリスト、AI生成コードレビュー基準、管理台帳CSV、野良アプリ棚卸し手順を収録しています。",
+      "purpose": "practice",
+      "management_category": "templates",
+      "type": "checklist",
+      "audiences": [
+        "it_staff",
+        "manager",
+        "procurement",
+        "general"
+      ],
+      "theme": "governance",
+      "version": "第1.0版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-25",
+      "reference_date": "2026-12-25",
+      "published": true,
+      "featured": false,
+      "format_label": "Markdown / CSV（様式・ひな形セット全6点）",
+      "meta": {
+        "offline": true
+      },
+      "formats": [
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "様式セット一覧を見る",
+        "href": "templates/ai-driven-dev/README.md"
+      },
+      "secondary_actions": [
+        {
+          "label": "ガイドラインひな形（01）",
+          "sub": "01_ai-driven-development-guideline-template.md",
+          "href": "templates/ai-driven-dev/01_ai-driven-development-guideline-template.md",
+          "download": "01_ai-driven-development-guideline-template.md"
+        },
+        {
+          "label": "判断フロー・利用前チェック（02）",
+          "sub": "02_development-and-usage-triage-checklist.md",
+          "href": "templates/ai-driven-dev/02_development-and-usage-triage-checklist.md",
+          "download": "02_development-and-usage-triage-checklist.md"
+        },
+        {
+          "label": "コードセキュリティレビュー基準（03）",
+          "sub": "03_ai-generated-code-security-review-criteria.md",
+          "href": "templates/ai-driven-dev/03_ai-generated-code-security-review-criteria.md",
+          "download": "03_ai-generated-code-security-review-criteria.md"
+        },
+        {
+          "label": "管理台帳 CSV（04）",
+          "sub": "04_inhouse-app-ledger-template.csv",
+          "href": "templates/ai-driven-dev/04_inhouse-app-ledger-template.csv",
+          "download": "04_inhouse-app-ledger-template.csv"
+        },
+        {
+          "label": "野良アプリ棚卸し・是正手順（05）",
+          "sub": "05_shadow-app-inventory-and-remediation-guide.md",
+          "href": "templates/ai-driven-dev/05_shadow-app-inventory-and-remediation-guide.md",
+          "download": "05_shadow-app-inventory-and-remediation-guide.md"
+        }
+      ],
+      "keywords": [
+        "ガイドラインひな形",
+        "AI駆動開発",
+        "内製アプリ",
+        "管理台帳",
+        "野良アプリ",
+        "チェックリスト",
+        "セキュリティレビュー",
+        "委託仕様書"
+      ],
+      "related_issues": [
+        118
+      ]
     }
   ],
   "collections": [
@@ -1420,6 +1575,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-25",
+      "label": "研究・様式",
+      "title": "自治体における安全な AI 駆動開発の実践研究ガイド（12）と開発ガイドライン・最小運用様式セットを公開",
+      "summary": "デジタル庁DS-930/DS-920/源内基準・総務省ガイドブック第4版・IPAハンドブックと先行自治体事例を整理したガイド12（HTML/Markdown・SVG図解3点）および、そのまま改変利用できる開発ガイドラインひな形・利用前チェック・レビュー基準・管理台帳CSV・野良アプリ棚卸し手順を公開（#118）",
+      "item_id": "research-12-safe-ai-driven-dev"
+    },
     {
       "date": "2026-12-24",
       "label": "研究・技術検証",

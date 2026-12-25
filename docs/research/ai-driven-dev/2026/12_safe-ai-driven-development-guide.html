@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>自治体における安全な AI 駆動開発の実践研究ガイド（第1.0版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+footer { margin-top: 3em; color: #435773 }
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  header,nav,.skip,footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure { break-inside: avoid; page-break-inside: avoid }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 12</b>
+<a href="12_safe-ai-driven-development-guide.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#section-1">本資料の位置づけと読み方</a></li>
+<li class="level-2"><a href="#section-2">1. 自治体における AI 駆動開発の全体像と既存指針との接続</a></li>
+<li class="level-3"><a href="#section-3">1.1 対話型 AI 利用と「AI 駆動開発」の違い</a></li>
+<li class="level-3"><a href="#section-4">1.2 国の主要指針・基準との関係（2026 年 12 月時点）</a></li>
+<li class="level-3"><a href="#section-5">1.3 先行自治体の実証から見える可能性と現実的課題</a></li>
+<li class="level-2"><a href="#section-6">2. ローカル LLM（閉域・オンプレ）と商用クラウド AI の使い分け設計</a></li>
+<li class="level-3"><a href="#section-7">2.1 機密性区分に応じた入力可否と AI 環境の選定軸</a></li>
+<li class="level-3"><a href="#section-8">2.2 契約・データ統制・持ち出し防止ルール</a></li>
+<li class="level-2"><a href="#section-9">3. AI 生成コード・成果物のセキュリティ検証とレビュー体制</a></li>
+<li class="level-3"><a href="#section-10">3.1 「指示ファイル」だけでは守れない：技術的強制と権限設計</a></li>
+<li class="level-3"><a href="#section-11">3.2 AI 生成コード特有の脆弱性とサプライチェーン対策</a></li>
+<li class="level-3"><a href="#section-12">3.3 人間によるレビュー責任分界</a></li>
+<li class="level-2"><a href="#section-13">4. 職員による内製アプリの管理と野良アプリ対策</a></li>
+<li class="level-3"><a href="#section-14">4.1 試作から業務利用へ移る境界の判定</a></li>
+<li class="level-3"><a href="#section-15">4.2 庁内ルールと 4 者の役割分担</a></li>
+<li class="level-3"><a href="#section-16">4.3 利用開始から保守・異動引き継ぎ・廃止までの最小運用</a></li>
+<li class="level-3"><a href="#section-17">4.4 既存の野良アプリへの対応（相談しやすい棚卸しと 4 分類是正）</a></li>
+<li class="level-2"><a href="#section-18">5. 自治体規模別の導入パターンと委託開発への落とし込み</a></li>
+<li class="level-3"><a href="#section-19">5.1 自治体規模別の現実的な導入パターン（独自提案）</a></li>
+<li class="level-3"><a href="#section-20">5.2 委託開発における仕様書・契約・検収への落とし込み</a></li>
+<li class="level-2"><a href="#section-21">6. 勉強会との連携・未確認事項・公開出典一覧</a></li>
+<li class="level-3"><a href="#section-22">6.1 GitHub × AI 勉強会との役割分担</a></li>
+<li class="level-3"><a href="#section-23">6.2 未確認事項・今後の検証計画（Phase 2）</a></li>
+<li class="level-3"><a href="#section-24">6.3 参考資料・公開出典一覧（確認日：2026 年 12 月 25 日）</a></li>
+<li class="level-2"><a href="#section-25">ライセンス・免責事項</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>自治体における安全な AI 駆動開発の実践研究ガイド（第1.0版）</h1>
+<blockquote>
+<p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）
+<strong>収録先</strong>：<code>docs/research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.md</code>
+<strong>版・情報基準日</strong>：第1.0版 ／ 2026年（令和8年）12月25日
+<strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
+</blockquote>
+<blockquote>
+<p><strong>改訂記録</strong>　第1.0版（2026年12月25日）新規公開（Issue #118 Phase 1：閉域・クラウド併用設計、AI 生成コード検証、内製アプリ管理・野良アプリ対策、開発ルール・ガイドラインひな形および最小運用様式セットを整備）。</p>
+</blockquote>
+<p><strong>試作の入口を閉じず、業務利用の境界と技術統制を先に決める（実務提案）</strong></p>
+<p><strong>何が分かったか</strong>　生成 AI の業務利用は文章要約や照会から、AI コーディングエージェント（自律的にファイル操作やコマンド実行を行う開発支援ツール）を用いたアプリ試作・改修・委託開発へ広がっています。国の一次資料では、約款型クラウドへの機密性 2 以上の入力制限（総務省指針・デジタル庁 DS-920 第 2.0 版）、作業は AI が担い判断と責任は人間が負う原則（デジタル庁 DS-930 プレスリリース）、プロンプトの指示だけでなくツール呼び出し層・権限分離・サンドボックスで制御する原則（デジタル庁「源内基準」、IPA 手引書・AI セキュリティ短信）が共通して示されています。一方、先行する自治体の実証でも、試作ツールを日常業務へ移す前の検証・運用体制・保守引き継ぎが課題として挙げられています。</p>
+<p><strong>自治体にどう関係するか</strong>　開発を一律に禁止すると管理外の「シャドー AI・野良アプリ」が増え、逆に無制限に放置すると、個人情報や認証情報の流出、誤集計、作成者の異動に伴う運用停止を招きます。地方自治法第 244 条の 6（令和 8 年 4 月施行済）および同施行規則第 16 条の 3（令和 9 年 7 月施行予定）が求める情報資産管理・サプライチェーン対策・委託先管理とも直結します。</p>
+<p><strong>明日から何をすればよいか</strong>　情報政策部門と業務主管課の担当者は、まず本ガイドと付属様式セット（<code>docs/templates/ai-driven-dev/</code>）から「開発・業務利用可否の判断フロー」と「内製アプリ管理台帳（最小項目）」を取り出し、自庁で承認済みの AI 環境と既存の情報セキュリティポリシーの区分を突き合わせます。そのうえで、すでに課内で使われている自作ツール・マクロ・試作アプリの「相談しやすい棚卸し」を小さく始め、試作から業務利用へ移る際の相談先と責任者を 1 枚にまとめます。</p>
+<p><strong>本ガイドと付属様式で作成できる成果物</strong></p>
+<ul>
+<li><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/01_ai-driven-development-guideline-template.md">自治体向け AI 駆動開発・内製アプリ利用ガイドライン（ひな形）</a>（庁内ルール＋委託開発向け仕様書条項案）</li>
+<li><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/02_development-and-usage-triage-checklist.md">開発・業務利用可否の判断フロー ＆ 業務利用前チェックリスト</a>（架空記入例つき）</li>
+<li><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/03_ai-generated-code-security-review-criteria.md">AI 生成コード セキュリティレビュー基準</a>（リスク段階別チェック項目）</li>
+<li><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/04_inhouse-app-ledger-and-lifecycle.md">内製アプリ管理台帳（最小項目）＆ 異動・廃止時確認票</a>（<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/04_inhouse-app-ledger-template.csv">CSV テンプレート</a>）</li>
+<li><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/05_shadow-app-inventory-and-remediation-guide.md">既存野良アプリの棚卸し・是正手順</a>（周知文例・4 分類判断基準つき）</li>
+</ul>
+<hr />
+<h2 id="section-1">本資料の位置づけと読み方</h2>
+<p>本ガイドは、日本の地方公共団体が <strong>閉域環境（物理隔離・LGWAN 接続系・ガバメントクラウド閉域接続）と商用クラウド AI サービスを安全に併用しながら AI 駆動開発を進めるための実践指針</strong> と、<strong>職員による内製アプリの管理・野良アプリ対策</strong> を整理した研究ガイドです（Issue #118・<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/research-policy.md">研究方針</a> に準拠）。</p>
+<p>既存ガイドとの役割分担は次のとおりです。三層分離やネットワークモデルの基礎は <a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（07）</a>、改正地方自治法と施行規則 8 項目の全体像は <a href="../../../guides/governance/08_local-government-cybersecurity-governance-guide.html">地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（08）</a>、閉域での SBOM・オフライン脆弱性突合やパッチ運用は <a href="../../closed-network/2026/09_closed-network-security-practical-guide.html">閉域環境セキュリティ実践研究ガイド（09）</a> および <a href="../../closed-network/2026/10_closed-network-patch-and-update-operations-guide.html">閉域環境のパッチ・更新運用 実践ガイド（10）</a> を参照してください。本ガイドはこれらを前提とし、<strong>AI 駆動開発と内製アプリ運用に固有の設計・ルール・様式</strong> に焦点を当てます。</p>
+<p>誤読を防ぐため、本ガイドでは情報の性質を次の区分で明示します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">区分</th>
+<th style="text-align:left">本ガイドでの扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>法令上の義務</strong></td>
+<td style="text-align:left">地方自治法・同施行規則、個人情報保護法、AI 推進法等の法令に基づく義務・規制。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>国のガイドライン・推奨</strong></td>
+<td style="text-align:left">総務省・デジタル庁・経済産業省・IPA・個人情報保護委員会等の公開一次資料に基づく指針・技術的助言。政府機関向け指針（DS-920・DS-930・源内基準）は自治体への直接の法的義務ではなく、参考資料として位置付けます。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>国際技術参照</strong></td>
+<td style="text-align:left">NIST SP 800-218A、OWASP Top 10 for LLM Applications 2025 等の国際的な技術指針。国内制度との前提差を区別して参照します。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>先行事例・実証</strong></td>
+<td style="text-align:left">公開プレスリリース等で確認できた自治体・事業者の実証動向。個別団体の優劣評価は行わず、共通の工夫と残課題を抽出します。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>独自提案</strong></td>
+<td style="text-align:left">本プロジェクトが整理した自治体向けの判断軸、フロー、ガイドラインひな形、最小運用様式。各団体の規程・規模に合わせて改変して使います。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="section-2">1. 自治体における AI 駆動開発の全体像と既存指針との接続</h2>
+<h3 id="section-3">1.1 対話型 AI 利用と「AI 駆動開発」の違い</h3>
+<p>総務省「自治体における AI 活用・導入ガイドブック（第 4 版）」（2025 年 12 月公表）には、自治体がそのまま参考にできる「生成 AI システム利用ガイドライン（ひな形）」が別添として収められています。しかし、同ひな形は主に職員が文章作成・要約・翻訳等でチャット型生成 AI を使う場面を想定しています。</p>
+<p>これに対し、<strong>AI 駆動開発</strong>（AI コーディングエージェント等を用いて要件整理、設計、コード生成、テスト、改修、ドキュメント作成を進める開発手法）では、チャット利用にはない次のリスクと論点が加わります。</p>
+<ol>
+<li><strong>エージェントが参照・実行できる範囲の拡大</strong>：チャット画面へ手動で貼り付けた文章だけでなく、エージェントがアクセス権を持つフォルダ内の設定ファイル（<code>.env</code> 等）、業務データ、Git 履歴が送信対象になり得ます。</li>
+<li><strong>自律的なコマンド実行と外部通信</strong>：ファイル書き換え、パッケージ導入（<code>npm</code> / <code>pip</code> 等）、外部 API や MCP（Model Context Protocol）サーバへの接続が連続実行される場合、プロンプト上の注意書きだけでは誤動作や間接プロンプトインジェクションを止められません。</li>
+<li><strong>成果物が「業務システム・ツール」として定着する問題</strong>：文章の下書きと異なり、生成されたスクリプトや Web アプリは共有フォルダや庁内サーバに置かれ、作成者の異動後も誰も中身を把握できない「野良アプリ」として業務に残り続けます。</li>
+<li><strong>委託開発における品質・責任分界</strong>：受託事業者が AI コーディングエージェントを用いて納品物を作成する場合、機密情報の持ち出し防止、契約不適合責任、著作権・OSS ライセンス、検証根拠の扱いを調達仕様書と契約で明確にする必要があります。</li>
+</ol>
+<h3 id="section-4">1.2 国の主要指針・基準との関係（2026 年 12 月時点）</h3>
+<p>2025 年から 2026 年にかけて、国・公的機関から生成 AI および AI エージェント・AI 駆動開発に関する一次資料が相次いで整備されました。自治体がルールを設計する際は、次の位置付けを区別して参照します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">文書名（策定元・公表時期）</th>
+<th style="text-align:left">対象・位置付け</th>
+<th style="text-align:left">自治体の AI 駆動開発で参照すべき核心ポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>地方公共団体における情報セキュリティポリシーに関するガイドライン</strong>（総務省、令和 7 年 3 月版・令和 8 年 3 月改定）</td>
+<td style="text-align:left">自治体向け技術的助言</td>
+<td style="text-align:left">自治体機密性 5 区分（1 / 2 / 3C / 3B / 3A）、約款型クラウドでの機密性 2 以上禁止、ISMAP 登録サービス要件、三層分離・β&#x27; モデル・クラウド特則（第 4 編）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>自治体における AI 活用・導入ガイドブック＜導入手順編＞ 第 4 版</strong>（総務省、2025 年 12 月）</td>
+<td style="text-align:left">自治体向け参考指針・ひな形</td>
+<td style="text-align:left">CAIO（AI 統括責任者）および CAIO 補佐官（共同設置・都道府県派遣含む）の体制、個人情報保護法の提供元基準、生成 AI システム利用ガイドライン（ひな形）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>行政の進化と革新のための生成 AI の調達・利活用に係るガイドライン（DS-920 第 2.0 版）</strong>（デジタル庁、2026 年 6 月決定・9 月施行）</td>
+<td style="text-align:left">国の府省庁向け（自治体は参考）</td>
+<td style="text-align:left">契約形態 3 類型（約款のみ／個別契約／個別開発）、調達・契約チェックシート、高度な自律タスクを行う AI エージェント作成時の制限または CAIO 報告ルール。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>AI 駆動開発実践ガイドブック（DS-930）</strong>（デジタル庁、2026 年 12 月公表）</td>
+<td style="text-align:left">政府情報システム開発向け参考文書（Informative）</td>
+<td style="text-align:left">「作業の多くは AI に担わせ、判断と責任は人間が負う」原則、4 つの基本方針（安全性優先・人間中心・品質志向・継続改善）、独立した検証、SBOM/CBOM 確認、エージェント権限の技術的制限、調達仕様書・契約の考え方。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ガバメント AI 源内「源内基準」および AI エージェント利用環境の導入</strong>（デジタル庁、2026 年 10 月公表・12 月更新）</td>
+<td style="text-align:left">政府共通基盤向け基準（参考）</td>
+<td style="text-align:left">機密性 2 までの運用、エージェントチャット（通信先許可リスト）と開発向け「源内工房」（GET 可・POST/PUT 送信ブロック、PreToolUse Hook、ロール利用で API キー非保持、ガードレール検知）の 2 層設計、本番ゼロタッチ運用・ログ不可変性。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>AI 事業者ガイドライン（第 1.2 版）</strong>（総務省・経済産業省、2026 年 3 月）</td>
+<td style="text-align:left">民間・行政共通指針</td>
+<td style="text-align:left">AI 開発者・AI 提供者・AI 利用者の 3 主体と共通 10 指針、AI エージェントの定義。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>生成 AI および AI エージェントを安全に活用するための手引書</strong>（IPA、2026 年 7 月）および <strong>AI セキュリティ短信</strong>（IPA、2026 年 9 月等）</td>
+<td style="text-align:left">組織向けセキュリティ指針</td>
+<td style="text-align:left">技術要件（T-1〜T-10）・運用対策（O-1〜O-5）・人的統制（H-1〜H-2）の体系、プロンプト層でなくツール呼び出し層での認可強制、動的マスキングの検知限界、ハードリミットによるコスト暴走（EDoS）防止。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5">1.3 先行自治体の実証から見える可能性と現実的課題</h3>
+<p>2026 年後半には、自治体現場でも AI コーディングエージェント（Claude Code 等）を用いた検証が公表されています。たとえば、庁内の複数部門から選抜した職員で Excel 集計・照合・定型業務の内製化と安全条件を検証する取組（2026 年 8 月公表の自治体リリース）や、インターネットと LGWAN の双方から利用できる仮想環境で全国 12 自治体がオフライン議事録アプリの試作、停止していた職員自作ツールの復旧・マニュアル整備、AI 利用ログの高リスク抽出などを検証した実証事業（2026 年 12 月公表）が報告されています。</p>
+<p>これらの先行実証で注目すべき点は、<strong>「試作のスピードが劇的に上がる一方で、業務環境での検証、日常業務への導入判断、保守・運用ルールの整備が別途必要である」</strong> と公表資料自体が明記していることです。動く試作品を作れることと、住民サービスや定例業務で安全に使い続けられることは別問題であり、このギャップを埋めるルール設計が本ガイドの主題です。</p>
+<hr />
+<h2 id="section-6">2. ローカル LLM（閉域・オンプレ）と商用クラウド AI の使い分け設計</h2>
+<p>自治体では「すべて閉域のローカル LLM にする」か「すべてクラウド AI にする」かの二者択一ではなく、<strong>扱う情報の機密性区分、ネットワーク構成（α&#x27; / LBO / ガバメントクラウド）、運用コスト</strong> に応じて併用する設計が現実的です（独自提案）。</p>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t12a d12a">
+  <title id="t12a">機密性区分と開発環境別のAI使い分け・持ち出し防止境界図</title>
+  <desc id="d12a">自治体機密性区分1、2、3C・3B、3Aに応じて、インターネット系商用AI、閉域接続・ISMAP登録クラウドAI、閉域オンプレ・ローカルLLMの適用範囲と持ち出し防止の境界を示す図。</desc>
+  <defs>
+    <marker id="a12a-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f3460"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="380" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="bold" fill="#0b1f3a">機密性区分と開発環境別の AI 使い分け・持ち出し防止境界（独自提案）</text>
+  <text x="380" y="47" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">原則：判断できない情報は入力しない／AIエージェントが読めるフォルダ・ファイルは「入力し得る情報」として統制する</text>
+
+  <rect x="20" y="64" width="150" height="32" rx="6" fill="#0b1f3a"/>
+  <text x="95" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">扱う情報の機密区分</text>
+
+  <rect x="180" y="64" width="180" height="32" rx="6" fill="#475569"/>
+  <text x="270" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">約款型クラウドAI（規約同意のみ）</text>
+
+  <rect x="370" y="64" width="180" height="32" rx="6" fill="#0369a1"/>
+  <text x="460" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">法人契約・ISMAP等クラウドAI</text>
+
+  <rect x="560" y="64" width="180" height="32" rx="6" fill="#0f766e"/>
+  <text x="650" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">閉域オンプレ・ローカルLLM</text>
+
+  <rect x="20" y="106" width="150" height="66" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="95" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">機密性 1（公開前提）</text>
+  <text x="95" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">OSSコード・公開統計・架空データ</text>
+  <text x="95" y="161" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">学習・試作プロトタイプ</text>
+
+  <rect x="180" y="106" width="180" height="66" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="270" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#065f46">可（条件付き）</text>
+  <text x="270" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">庁内利用許可・学習設定確認</text>
+  <text x="270" y="161" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">実データ・認証情報を含めない</text>
+
+  <rect x="370" y="106" width="180" height="66" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="460" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#065f46">可（推奨）</text>
+  <text x="460" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">組織アカウント管理・ログ取得</text>
+  <text x="460" y="161" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">学習オプトアウトを契約で担保</text>
+
+  <rect x="560" y="106" width="180" height="66" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="650" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#065f46">可（閉域完結）</text>
+  <text x="650" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">外部送信ゼロ・モデル管理必須</text>
+  <text x="650" y="161" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">GPU整備・保守コストに留意</text>
+
+  <rect x="20" y="182" width="150" height="66" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="95" y="204" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#78350f">機密性 2（非公開）</text>
+  <text x="95" y="222" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">非公開ソース・庁内業務仕様</text>
+  <text x="95" y="237" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">未公開の運用手順・設定案</text>
+
+  <rect x="180" y="182" width="180" height="66" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="270" y="204" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">原則不可</text>
+  <text x="270" y="222" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">総務省ポリシーGL・DS-920で</text>
+  <text x="270" y="237" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">約款型クラウドへの入力を制限</text>
+
+  <rect x="370" y="182" width="180" height="66" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="460" y="204" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">条件付き可</text>
+  <text x="460" y="222" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">非学習・無断監査不可・国内等</text>
+  <text x="460" y="237" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">認証情報(.env等)の読取遮断</text>
+
+  <rect x="560" y="182" width="180" height="66" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="650" y="204" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#065f46">可（閉域完結）</text>
+  <text x="650" y="222" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">LGWAN系・庁内閉域で完結</text>
+  <text x="650" y="237" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">アクセス制御・ログ管理を適用</text>
+
+  <rect x="20" y="258" width="150" height="66" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="95" y="280" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#9a3412">機密性 3C・3B</text>
+  <text x="95" y="298" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">住民個人情報・業務実データ</text>
+  <text x="95" y="313" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">※開発時はダミー化が原則</text>
+
+  <rect x="180" y="258" width="180" height="66" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="270" y="280" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">不可</text>
+  <text x="270" y="298" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">個人情報保護法・ポリシー違反</text>
+  <text x="270" y="313" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">リスクが高く入力禁止</text>
+
+  <rect x="370" y="258" width="180" height="66" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="460" y="280" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">厳格条件のみ（開発は原則非入力）</text>
+  <text x="460" y="298" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">ISMAP・閉域接続・暗号化・承認</text>
+  <text x="460" y="313" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">開発作業では架空データへ置換</text>
+
+  <rect x="560" y="258" width="180" height="66" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="650" y="280" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">厳格条件のみ（開発は原則非入力）</text>
+  <text x="650" y="298" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">閉域内でも本番実データの投入は</text>
+  <text x="650" y="313" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">避け、権限分離・監査ログを必須化</text>
+
+  <rect x="20" y="334" width="150" height="54" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.4"/>
+  <text x="95" y="356" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">機密性 3A・特定個人情報</text>
+  <text x="95" y="374" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">マイナンバー・秘密文書・認証鍵</text>
+
+  <rect x="180" y="334" width="560" height="54" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="6,3"/>
+  <text x="460" y="356" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">AI 駆動開発での入力は原則禁止（ローカル LLM を含め実データ・認証鍵を投入しない）</text>
+  <text x="460" y="374" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">構造・スキーマのみ抽象化した架空データで開発し、秘密情報はシークレットスキャンと権限設定で技術的に遮断する</text>
+
+  <rect x="20" y="398" width="720" height="30" rx="6" fill="#e2e8f0"/>
+  <text x="380" y="417" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">持ち出し防止の3層： ①架空データ原則（業務運用） ＋ ②権限・サンドボックス・.env読取拒否（技術統制） ＋ ③シークレットスキャン（機械検査）</text>
+</svg></div><figcaption>機密性区分と開発環境別のAI使い分け・持ち出し防止境界図</figcaption></figure>
+<h3 id="section-7">2.1 機密性区分に応じた入力可否と AI 環境の選定軸</h3>
+<p>総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和 7 年 3 月版・令和 8 年 3 月改定）およびデジタル庁 DS-920（第 2.0 版）の整理を踏まえると、自治体での AI 開発環境は次の 3 系統に整理できます。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">開発 AI 環境の類型</th>
+<th style="text-align:left">適する機密性区分</th>
+<th style="text-align:left">典型的な用途（開発作業）</th>
+<th style="text-align:left">導入・運用上の前提条件と制約</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. 約款型クラウド AI</strong>（個人契約・定型約款同意のみ）</td>
+<td style="text-align:left"><strong>機密性 1 のみ</strong>（原則、機密性 2 以上は不可）</td>
+<td style="text-align:left">公開情報・OSS コードの調査、架空データのみを用いた学習・試作</td>
+<td style="text-align:left">庁内の利用許可取得が前提。個人情報・非公開ソースコード・庁内ネットワーク構成は入力しない。国外サーバ設置時は現地法令の適用リスクに留意する。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. 法人契約・ISMAP 登録等クラウド AI</strong>（閉域接続 / LBO / ガバメントクラウド含む）</td>
+<td style="text-align:left"><strong>機密性 1〜2</strong>（3C・3B は厳格条件付きだが、開発時は架空データ化が原則）</td>
+<td style="text-align:left">庁内内製アプリの設計・実装・テスト、リファクタリング、レビュー補助</td>
+<td style="text-align:left">個別契約または法人規約で <strong>入力データの学習オプトアウト</strong> と <strong>無断監査不可</strong>、保存期間・削除手順、処理リージョンを確認する。組織管理アカウント・SSO/MFA・監査ログを有効化する。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. 閉域オンプレ・ローカル LLM</strong>（庁内 GPU サーバ / LGWAN 閉域基盤）</td>
+<td style="text-align:left"><strong>機密性 1〜2</strong>（外部送信不可要件がある場合。3A・特定個人情報は原則非入力）</td>
+<td style="text-align:left">外部通信を一切許可できない庁内システム仕様の解析、閉域内スクリプト保守</td>
+<td style="text-align:left">外部へのデータ送信はゼロにできるが、GPU 調達・電力・モデル更新・精度差（大型商用モデル比）の負担が生じる。閉域内でも権限分離とログ管理は必須。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>開発作業における重要原則（独自提案）</strong></p>
+<ul>
+<li><strong>本番の住民個人情報・特定個人情報は、ローカル LLM を含め開発時の AI 入力に使わない</strong>：システム開発や不具合再現で必要なのは「データの構造・型・境界条件」であり、実在する住民の氏名やマイナンバーではありません。スキーマだけを抽出した <strong>架空・合成データ</strong> で開発・テストを行うことで、クラウド AI 併用時の漏えいリスクを根本から減らせます。</li>
+<li><strong>区分が判断できない情報は入力しない</strong>：機密区分が曖昧な庁内文書やログは、管理責任者または情報政策部門の確認が取れるまで AI に入力しません。</li>
+<li><strong>個人情報保護法の「提供元基準」に留意する</strong>：総務省ガイドブック第 4 版が解説するとおり、単独では個人を特定できない断片であっても、自治体側で他の情報と容易に照合できる場合は個人情報として扱う必要があります。見た目の黒塗りではなく、元データが残らない削除・置換（ダミー化）を行います。</li>
+</ul>
+<h3 id="section-8">2.2 契約・データ統制・持ち出し防止ルール</h3>
+<p>法人契約のクラウド AI やコーディングエージェントを導入する際は、デジタル庁 DS-920（第 2.0 版）の契約チェックシート、源内基準、IPA 手引書を踏まえ、次の統制を契約と技術の両面で組み込みます。</p>
+<ol>
+<li><strong>契約・規約の確認事項（導入前および年 1 回・規約改定時の再確認）</strong>
+<ul>
+<li>入力プロンプト・ソースコード・出力結果がモデルの再学習に使われないこと（オプトアウトまたは ZDR：ゼロデータリテンション）。</li>
+<li>提供事業者が自治体の許可なく入力内容を人手で閲覧・監査しないこと。</li>
+<li>データ処理・保存先リージョン（国内優先、国外の場合は適用法令リスクを評価）、保存期間、契約終了時の削除・返却義務。</li>
+<li>インシデント・脆弱性・モデル更新時の通知と原因調査への協力義務。</li>
+<li>API 利用料の暴走（EDoS）を防ぐ上限設定（ハードリミット・トークン上限）。</li>
+</ul>
+</li>
+<li><strong>「AI エージェントが読める範囲」の統制</strong>
+<ul>
+<li>コーディングエージェントは作業ディレクトリ配下のファイルを自律的に読み取ります。作業用リポジトリやフォルダには、本番の <code>.env</code>、秘密鍵、住民データ CSV、庁内ネットワーク構成図を置かない構成を徹底します。</li>
+<li>IPA 手引書が指摘するとおり、動的マスキング（NER 等）やブロックリストには検知漏れ（残存リスク）があり、非構造化データや文脈中の機密情報は完全には防げません。フィルタリングは補助防御と位置付け、「作業環境に機密を置かない」「本番認証情報を分離する」構造的対策を優先します。</li>
+</ul>
+</li>
+<li><strong>シークレットスキャンと通信制御</strong>
+<ul>
+<li>Git リポジトリへのコミット前・Push 前に、Gitleaks 等の機械検査で API キー・パスワード・個人情報パターンの混入を自動検査します（本リポジトリの <code>tools/check_publication.py</code> と同じ考え方）。</li>
+<li>デジタル庁「源内工房」の設計例にあるように、開発用サンドボックスでは「情報取得（GET）と外部送信（POST/PUT）の分離」「クラウドのロール機能による API キー非保持」など、ネットワーク・認証構造による持ち出し抑止が有効です。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="section-9">3. AI 生成コード・成果物のセキュリティ検証とレビュー体制</h2>
+<h3 id="section-10">3.1 「指示ファイル」だけでは守れない：技術的強制と権限設計</h3>
+<p>IPA「AI セキュリティ短信（2026 年 9 月号）」やデジタル庁「源内基準」は、<strong>プロンプトや設定ファイル（<code>AGENTS.md</code> / <code>CLAUDE.md</code> 等）に書いた禁止事項は統制ではなく、ツール呼び出し層・権限・サンドボックスで技術的に強制すべき</strong> であることを明確にしています。</p>
+<p>自治体で AI コーディングエージェントを使う場合は、次の 3 層で行動を制御します（独自提案）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">制御層</th>
+<th style="text-align:left">具体的な仕組み</th>
+<th style="text-align:left">役割と限界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>第 1 層：ルール明文化</strong></td>
+<td style="text-align:left">リポジトリ直下の <code>AGENTS.md</code> 等に禁止操作・コーディング規約・検証手順を簡潔に記述する</td>
+<td style="text-align:left">AI の出力品質と作業手順を揃えるが、<strong>遵守の保証はない</strong>。外部リポジトリのルール・スキル・MCP 設定は悪意ある指示（間接プロンプトインジェクション）がないか人が確認してから使う。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>第 2 層：権限・サンドボックス</strong></td>
+<td style="text-align:left">ツール実行前の承認（ファイル削除・外部送信・権限変更・本番反映）、危険コマンドの Hook ブロック、開発環境と本番環境の完全分離、エージェント用アカウントの最小権限化</td>
+<td style="text-align:left">AI が誤動作しても被害を隔離環境に閉じ込める。承認対象を増やしすぎると「承認疲れ」で形骸化するため、高リスク操作に絞る（IPA 手引書 H-1）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>第 3 層：機械検査・独立検証</strong></td>
+<td style="text-align:left">Lint、型検査、自動テスト、SAST（静的解析）、シークレットスキャン、依存ライブラリ脆弱性検査・SBOM 確認</td>
+<td style="text-align:left">実装した AI の自己申告（「テストを通しました」）を根拠にせず、<strong>作る手段と確かめる手段を分ける</strong>。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-11">3.2 AI 生成コード特有の脆弱性とサプライチェーン対策</h3>
+<p>AI が生成するコードには、従来の手書きコード以上に次の欠陥が紛れ込みやすい傾向があります。レビュー基準（付属様式 <code>03</code>）と機械検査を組み合わせて潰します。</p>
+<ul>
+<li><strong>依存関係・サプライチェーンリスク</strong>：存在しないパッケージ名の生成（スロップスクワッティング／架空パッケージの悪用）、古い脆弱バージョンの指定、意図しない外部 CDN 参照（閉域・LGWAN 環境で動作不能または外部通信発生）。依存関係はロックファイルで固定し、閉域環境への持ち込み時は <a href="../../technical-validation/01_offline-sbom-vuln-matching.html">技術検証 01（オフライン SBOM・脆弱性突合）</a> の手順を応用して検査します。</li>
+<li><strong>検証のすり抜けと隠れた欠陥</strong>：テストを通すためだけの仕様改変、例外の握りつぶし、入力検証の欠落（SQL インジェクション・XSS・パストラバーサル）、認証・認可チェックの抜け、設定や認証情報のハードコード。</li>
+<li><strong>ライセンス・著作権リスク</strong>：第三者のライセンス条件（GPL 等のコピーレフト条件を含む）が不明なコード片の混入、権利関係が未確認の素材利用。</li>
+</ul>
+<h3 id="section-12">3.3 人間によるレビュー責任分界</h3>
+<p>デジタル庁 DS-930 プレスリリースおよび総務省指針の共通原則は、<strong>「作業は AI が担っても、最終判断と説明責任は常に人間が負う」</strong> です。生成されたコード全行を非エンジニア職員が逐一精読するのは現実的ではないため、リスク段階に応じて人間の確認範囲を設計します（独自提案）。</p>
+<ul>
+<li><strong>低リスク（個人用の集計補助・架空試作）</strong>：入力データと出力結果の検算（境界値・件数・合計値の手動照合）、外部通信なしの確認。</li>
+<li><strong>中リスク（所属内で共有する業務ツール）</strong>：上記に加え、業務要件との一致確認、シークレットスキャン・静的解析の通過確認、代替担当者による操作・異常時停止手順の確認。</li>
+<li><strong>高リスク（庁内横断・個人情報取扱い・外部公開・既存システム連携）</strong>：情報政策部門または専門人材（CAIO 補佐官・外部監査人等）によるコード・設定・権限・依存関係の独立レビュー、および公開系では脆弱性診断（ガイド 01〜05 参照）を実施します。<strong>「なぜこの設定・依存関係が必要かを担当者が説明できること」</strong> を受入条件とします。</li>
+</ul>
+<hr />
+<h2 id="section-13">4. 職員による内製アプリの管理と野良アプリ対策</h2>
+<p>現場の職員が AI を使って便利な業務ツールを試作できること自体は、人員不足に悩む自治体にとって大きな価値があります。問題は、<strong>試作がいつの間にか業務の前提になり、組織が存在や責任者を把握できない「野良アプリ」へ変質すること</strong> です。</p>
+<p>一律禁止ではなく、<strong>「試作は自由に、業務利用に移る境界だけ明確にする」</strong> 設計が、小規模自治体でも継続できる現実解です（独自提案）。</p>
+<h3 id="section-14">4.1 試作から業務利用へ移る境界の判定</h3>
+<p>相談・届出・承認・審査が必要になる境界は、「使う人数」だけでは決められません。<strong>個人利用であっても、高リスク条件に 1 つでも該当すれば事前相談・審査が必要</strong> です。</p>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="t12b d12b">
+  <title id="t12b">職員内製アプリの試作から業務利用への境界判定・相談・承認フロー</title>
+  <desc id="d12b">試作・学習から個人利用、所属内利用、庁内利用、住民向け提供へ進む際に、人数だけでなく機密性・外部通信・実行権限・誤処理影響の5軸でリスクを評価し、相談・届出・承認・審査へ分岐するフロー図。</desc>
+  <defs>
+    <marker id="a12b-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f3460"/>
+    </marker>
+    <marker id="a12b-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="a12b-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="470" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="380" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="bold" fill="#0b1f3a">試作から業務利用への境界判定・相談・承認フロー（独自提案）</text>
+  <text x="380" y="47" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">「使う人数」だけでなく、機密性・外部通信・実行権限・誤処理影響の 4 リスク軸で早期に相談・審査へ分岐する</text>
+
+  <rect x="24" y="68" width="150" height="72" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="99" y="92" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">Stage 0：学習・試作</text>
+  <text x="99" y="110" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">架空データのみ／業務未使用</text>
+  <text x="99" y="126" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#0369a1">手続：不要（ルール遵守のみ）</text>
+
+  <line x1="174" y1="104" x2="212" y2="104" stroke="#0f3460" stroke-width="1.8" marker-end="url(#a12b-navy)"/>
+
+  <rect x="218" y="64" width="230" height="80" rx="8" fill="#ffffff" stroke="#0f3460" stroke-width="1.8"/>
+  <text x="333" y="86" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">ゲート 1：高リスク要件の該当確認</text>
+  <text x="333" y="104" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">①個人情報・機密性2以上を扱う</text>
+  <text x="333" y="119" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">②外部通信・API連携／③強い実行権限</text>
+  <text x="333" y="134" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">④誤処理が金銭・処分・住民権利に影響</text>
+
+  <line x1="448" y1="104" x2="500" y2="104" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#a12b-red)"/>
+  <text x="474" y="96" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#b91c1c">1つでも該当</text>
+
+  <rect x="506" y="64" width="230" height="80" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="621" y="86" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">個人利用でも事前相談・審査必須</text>
+  <text x="621" y="104" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">例：個人PCの自動化マクロで住民データ</text>
+  <text x="621" y="119" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">集計・外部API送信・庁内ファイル一括更新</text>
+  <text x="621" y="134" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#991b1b">→ 情報政策部門へ事前相談・Stage 2以上扱い</text>
+
+  <line x1="333" y1="144" x2="333" y2="180" stroke="#0f3460" stroke-width="1.8" marker-end="url(#a12b-navy)"/>
+  <text x="382" y="166" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#0f3460">該当なし（低リスク）</text>
+
+  <rect x="24" y="186" width="170" height="122" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="109" y="208" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#065f46">Stage 1：個人業務利用</text>
+  <text x="109" y="226" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">本人の手元効率化のみ</text>
+  <text x="109" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">出力は毎回本人が検算</text>
+  <text x="109" y="258" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">外部送信なし・権限最小</text>
+  <rect x="34" y="272" width="150" height="26" rx="4" fill="#d1fae5"/>
+  <text x="109" y="289" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#065f46">所属長へ共有・簡易記録</text>
+
+  <line x1="194" y1="247" x2="220" y2="247" stroke="#0f3460" stroke-width="1.8" marker-end="url(#a12b-navy)"/>
+
+  <rect x="226" y="186" width="170" height="122" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="311" y="208" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#92400e">Stage 2：所属内利用</text>
+  <text x="311" y="226" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">共有フォルダ配布・複数人利用</text>
+  <text x="311" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">定例業務への組み込み</text>
+  <text x="311" y="258" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">※ここから野良化リスク急増</text>
+  <rect x="236" y="272" width="150" height="26" rx="4" fill="#fde68a"/>
+  <text x="311" y="289" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#78350f">届出＋台帳登録＋事前点検</text>
+
+  <line x1="396" y1="247" x2="422" y2="247" stroke="#b45309" stroke-width="1.8" marker-end="url(#a12b-amber)"/>
+
+  <rect x="428" y="186" width="150" height="122" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="503" y="208" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#9a3412">Stage 3：庁内横断利用</text>
+  <text x="503" y="226" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">複数課・全庁展開</text>
+  <text x="503" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">サーバ配置・既存連携</text>
+  <text x="503" y="258" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">代替担当・保守体制必須</text>
+  <rect x="438" y="272" width="130" height="26" rx="4" fill="#fed7aa"/>
+  <text x="503" y="289" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#9a3412">情報政策審査＋承認</text>
+
+  <line x1="578" y1="247" x2="604" y2="247" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#a12b-red)"/>
+
+  <rect x="610" y="186" width="126" height="122" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="673" y="208" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Stage 4：住民向け</text>
+  <text x="673" y="226" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">外部公開・電子申請</text>
+  <text x="673" y="242" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">インターネット公開</text>
+  <text x="673" y="258" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">脆弱性診断・規約</text>
+  <rect x="618" y="272" width="110" height="26" rx="4" fill="#fecaca"/>
+  <text x="673" y="289" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" font-weight="bold" fill="#7f1d1d">厳格審査・診断必須</text>
+
+  <rect x="24" y="328" width="712" height="124" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="40" y="352" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">再確認・一時停止・相談が必要なトリガー（運用開始後も適用）</text>
+  <text x="40" y="374" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・配布先の拡大（個人→課内、課内→他課・住民）または扱う情報区分の引き上げ（公開情報→個人情報）</text>
+  <text x="40" y="394" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・外部通信・API・MCP連携の追加、既存基幹システムや庁内共有ツールとの重複判明</text>
+  <text x="40" y="414" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・集計ミス・異常動作・情報漏えい疑いの検知（直ちに利用停止し、主管課管理職と情報政策部門へ連絡）</text>
+  <text x="40" y="434" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">・作成者の異動・退職（引き継ぎ先が決まらない場合は業務利用を継続せず、廃止または既存手段へ戻す）</text>
+</svg></div><figcaption>職員内製アプリの試作から業務利用への境界判定・相談・承認フロー</figcaption></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">段階（Stage）</th>
+<th style="text-align:left">典型例</th>
+<th style="text-align:left">必要な手続（最小運用案）</th>
+<th style="text-align:left">主な承認・確認者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Stage 0：学習・試作</strong></td>
+<td style="text-align:left">架空データのみを使った画面・スクリプトの実験（業務未使用）</td>
+<td style="text-align:left">届出不要（承認済 AI・機密非入力ルールのみ遵守）</td>
+<td style="text-align:left">本人</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Stage 1：個人業務利用（低リスク）</strong></td>
+<td style="text-align:left">本人手元での定型文書整形、公開データの簡易集計（毎回本人が検算）</td>
+<td style="text-align:left">所属長への口頭・簡易共有（課内メモ等）</td>
+<td style="text-align:left">本人・所属長</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Stage 2：所属内利用</strong></td>
+<td style="text-align:left">共有フォルダに置いた Excel マクロ・HTML ツール・Python スクリプトを課内で複数人が定例利用</td>
+<td style="text-align:left"><strong>利用届出＋内製アプリ管理台帳への登録＋業務利用前チェックリスト実施</strong></td>
+<td style="text-align:left">業務主管課長（情報政策へ届出）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Stage 3：庁内横断利用</strong></td>
+<td style="text-align:left">複数課・全庁への配布、庁内サーバ配置、既存システムとのデータ連携</td>
+<td style="text-align:left"><strong>情報政策部門による事前審査＋セキュリティレビュー＋代替担当者の確定</strong></td>
+<td style="text-align:left">業務主管課長＋情報政策部門（CISO/CAIO）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Stage 4：住民向け・外部公開</strong></td>
+<td style="text-align:left">住民向け Web アプリ、電子申請補助、インターネット公開ツール</td>
+<td style="text-align:left"><strong>厳格な事前審査＋脆弱性診断＋利用規約・障害連絡体制の整備</strong>（原則として内製単独の可否から慎重判断）</td>
+<td style="text-align:left">情報政策部門＋関係部局＋首長/CAIO 決裁</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>個人利用でも高リスクになり、Stage 2 以上として事前相談が必要な具体例</strong></p>
+<ol>
+<li>住民個人情報や要配慮個人情報（機密性 3C・3B）を読み込む個人用集計マクロ・スクリプト。</li>
+<li>外部 API やクラウドサービスへ業務データを自動送信するツール、またはブラウザ操作を自動化するスクリプト。</li>
+<li>庁内共有ファイルサーバやデータベースに対して一括更新・削除を行う強い権限で動くツール。</li>
+<li>出力結果が補助金算定、税・料金計算、許認可判断など住民の権利義務・金銭に直接影響し、誤処理の見落としが重大事故になるツール。</li>
+</ol>
+<h3 id="section-15">4.2 庁内ルールと 4 者の役割分担</h3>
+<p>野良アプリ化を防ぐ最大のポイントは、<strong>「作った職員個人の善意や記憶」に保守と責任を押し付けないこと</strong> です。作成者・業務主管課・管理職・情報政策部門の 4 者で役割を明確に分けます。</p>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t12c d12c">
+  <title id="t12c">内製アプリのライフサイクルと庁内4者の役割分担図</title>
+  <desc id="d12c">内製アプリの企画・試作、利用前検査・登録、運用・保守・障害対応、異動引き継ぎ、廃止の各工程において、作成者、業務主管課、管理職、情報政策部門が担う役割分担を示す図。</desc>
+  <defs>
+    <marker id="a12c-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="380" y="28" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="bold" fill="#0b1f3a">内製アプリのライフサイクルと庁内 4 者の役割分担（独自提案）</text>
+  <text x="380" y="47" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#475569">作成者個人の善意や記憶に依存せず、「主管課が業務責任、情報政策部門が技術・規程支援」で役割を分ける</text>
+
+  <rect x="130" y="64" width="110" height="32" rx="6" fill="#0f766e"/>
+  <text x="185" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">1. 試作・相談</text>
+  <line x1="240" y1="80" x2="252" y2="80" stroke="#0f766e" stroke-width="1.6" marker-end="url(#a12c-teal)"/>
+
+  <rect x="256" y="64" width="110" height="32" rx="6" fill="#0369a1"/>
+  <text x="311" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">2. 検査・登録</text>
+  <line x1="366" y1="80" x2="378" y2="80" stroke="#0f766e" stroke-width="1.6" marker-end="url(#a12c-teal)"/>
+
+  <rect x="382" y="64" width="110" height="32" rx="6" fill="#0f3460"/>
+  <text x="437" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">3. 運用・保守</text>
+  <line x1="492" y1="80" x2="504" y2="80" stroke="#0f766e" stroke-width="1.6" marker-end="url(#a12c-teal)"/>
+
+  <rect x="508" y="64" width="110" height="32" rx="6" fill="#b45309"/>
+  <text x="563" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">4. 異動引継</text>
+  <line x1="618" y1="80" x2="630" y2="80" stroke="#0f766e" stroke-width="1.6" marker-end="url(#a12c-teal)"/>
+
+  <rect x="634" y="64" width="106" height="32" rx="6" fill="#475569"/>
+  <text x="687" y="84" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">5. 廃止・整理</text>
+
+  <rect x="20" y="108" width="102" height="72" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="71" y="138" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">作成者</text>
+  <text x="71" y="156" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">（開発職員）</text>
+
+  <rect x="130" y="108" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="185" y="130" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">架空データで試作</text>
+  <text x="185" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">利用AI・範囲整理</text>
+  <text x="185" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">判断フロー確認</text>
+
+  <rect x="256" y="108" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="311" y="130" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">ソース・手順保管</text>
+  <text x="311" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">業務前チェック実施</text>
+  <text x="311" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">台帳の初期記入</text>
+
+  <rect x="382" y="108" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="437" y="130" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">改修履歴の記録</text>
+  <text x="437" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">不具合時の報告</text>
+  <text x="437" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">用途変更の再届出</text>
+
+  <rect x="508" y="108" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="563" y="130" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">操作・改修手順伝達</text>
+  <text x="563" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">権限・保管先移管</text>
+  <text x="563" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">引継確認票の作成</text>
+
+  <rect x="634" y="108" width="106" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="687" y="130" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">配布物・鍵の撤去</text>
+  <text x="687" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">データ退避・消去</text>
+  <text x="687" y="162" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">廃止確認票の提出</text>
+
+  <rect x="20" y="190" width="102" height="72" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <text x="71" y="220" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#065f46">業務主管課</text>
+  <text x="71" y="238" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">（利用部署）</text>
+
+  <rect x="130" y="190" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="185" y="212" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">業務要件の確認</text>
+  <text x="185" y="228" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">代替手段（手作業等）</text>
+  <text x="185" y="244" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">の確認</text>
+
+  <rect x="256" y="190" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="311" y="212" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">業務結果の検算</text>
+  <text x="311" y="228" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">代替担当者の指定</text>
+  <text x="311" y="244" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">課内利用ルール周知</text>
+
+  <rect x="382" y="190" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="437" y="212" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">出力結果の確認</text>
+  <text x="437" y="228" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">年1回の棚卸し回答</text>
+  <text x="437" y="244" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">障害時の業務切替</text>
+
+  <rect x="508" y="190" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="563" y="212" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">後任担当者の受入</text>
+  <text x="563" y="228" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">継続可否の協議</text>
+  <text x="563" y="244" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">台帳の担当者更新</text>
+
+  <rect x="634" y="190" width="106" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="687" y="212" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">利用者への終了通知</text>
+  <text x="687" y="228" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">業務記録の保存確認</text>
+  <text x="687" y="244" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">代替業務への移行</text>
+
+  <rect x="20" y="272" width="102" height="72" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="71" y="302" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#78350f">管理職</text>
+  <text x="71" y="320" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">（所属長等）</text>
+
+  <rect x="130" y="272" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="185" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">試作活動の把握</text>
+  <text x="185" y="310" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">情報政策部門への</text>
+  <text x="185" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">相談を促す</text>
+
+  <rect x="256" y="272" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="311" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">所属内利用の承認</text>
+  <text x="311" y="310" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">管理責任者の確定</text>
+  <text x="311" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">業務リスクの受容</text>
+
+  <rect x="382" y="272" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="437" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">利用停止の即時判断</text>
+  <text x="437" y="310" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">インシデント報告</text>
+  <text x="437" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">保守工数の調整</text>
+
+  <rect x="508" y="272" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="563" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">異動時の存続・廃止</text>
+  <text x="563" y="310" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">を最終決定</text>
+  <text x="563" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">引継完了の確認</text>
+
+  <rect x="634" y="272" width="106" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="687" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">廃止承認</text>
+  <text x="687" y="310" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">データ消去・権限</text>
+  <text x="687" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">剥奪の最終確認</text>
+
+  <rect x="20" y="354" width="102" height="72" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+  <text x="71" y="384" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0b1f3a">情報政策部門</text>
+  <text x="71" y="402" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">（CAIO/CISO）</text>
+
+  <rect x="130" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="185" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">既存システム重複確認</text>
+  <text x="185" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">承認済AI・環境案内</text>
+  <text x="185" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">安全な試作枠の提供</text>
+
+  <rect x="256" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="311" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">全庁台帳の一元管理</text>
+  <text x="311" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">Stage3以上の審査</text>
+  <text x="311" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">脆弱性・権限確認</text>
+
+  <rect x="382" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="437" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">年次棚卸しの実施</text>
+  <text x="437" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">重大障害時の支援</text>
+  <text x="437" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">横展開・標準化検討</text>
+
+  <rect x="508" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="563" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">異動期のリマインド</text>
+  <text x="563" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">担当者不在アプリの</text>
+  <text x="563" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">棚卸し・是正調整</text>
+
+  <rect x="634" y="354" width="106" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="687" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">台帳の廃止反映</text>
+  <text x="687" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">サーバ・アカウント</text>
+  <text x="687" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">削除の最終確認</text>
+</svg></div><figcaption>内製アプリのライフサイクルと庁内4者の役割分担図</figcaption></figure>
+<ul>
+<li><strong>作成者（開発職員）</strong>：試作時のルール遵守、ソースコードと簡易手順書（動かし方・止め方）の共有保管、利用前チェックの実施、改修履歴の記録、異動時の引き継ぎ。</li>
+<li><strong>業務主管課（利用部署）</strong>：業務上の正しさの検算、代替担当者の指定、停止時の代替手段（手作業等）の維持、年 1 回の棚卸し回答。</li>
+<li><strong>管理職（所属長等）</strong>：所属内利用の承認、管理責任者の確定、不具合・誤集計時の即時利用停止判断、<strong>異動時に引き継ぎ先がない場合の廃止判断</strong>。</li>
+<li><strong>情報政策部門（CAIO / CISO 側）</strong>：既存システムや庁内標準ツールとの重複確認、承認済 AI・安全な試作環境の案内、全庁台帳の一元管理、Stage 3 以上の技術審査、年次棚卸しの推進。</li>
+</ul>
+<h3 id="section-16">4.3 利用開始から保守・異動引き継ぎ・廃止までの最小運用</h3>
+<p>小規模自治体でも形骸化させないため、管理台帳は <strong>最小 12 項目</strong> に絞ります（付属様式 <code>04</code> 参照）。特に次の 3 つの運用ルールが効きます。</p>
+<ol>
+<li><strong>ソースコードと手順の「個人 PC 外」保管</strong>：作成者のローカル PC や個人アカウントのみに置かず、庁内共有フォルダまたは庁内 Git リポジトリにソース・操作手順・既知の制限を置きます。</li>
+<li><strong>障害・誤処理時の「すぐ止めて代替手段へ戻す」ルール</strong>：集計ミスや異常動作が見つかったら、作成者が直すのを待たず、主管課管理職の判断で利用を止め、元の手作業等へ切り替えます。</li>
+<li><strong>異動・退職時の「引き継ぎ不能なら廃止」原則</strong>：毎年 2〜3 月の異動期に台帳を確認し、後任の管理責任者と代替担当者が決まらない内製アプリは、業務利用を継続せず計画的に廃止します。廃止時はデータ退避・消去、共有停止、API キー・アカウント失効を確認票で記録します。</li>
+</ol>
+<h3 id="section-17">4.4 既存の野良アプリへの対応（相談しやすい棚卸しと 4 分類是正）</h3>
+<p>すでに庁内に存在する野良アプリ（過去の Excel マクロ、Access ツール、自作スクリプト、試作 Web アプリ等）を一気に摘発しようとすると、現場が隠蔽して逆効果になります。付属様式 <code>05</code> の手順に沿って、次の進め方を推奨します（独自提案）。</p>
+<ol>
+<li><strong>「改善意欲の否定ではなく、業務停止と事故から職員を守るための棚卸し」</strong> であることを事前周知し、初回申告に対する不利益扱いをしない方針を明確にします。</li>
+<li>情報政策部門が 1 枚アンケート等で把握し、次の 4 区分で現実的に仕分けます。
+<ul>
+<li><strong>継続利用（台帳登録）</strong>：低リスクで保守可能。最小限の手順書と代替担当者を補って正規登録する。</li>
+<li><strong>是正付き継続</strong>：業務有用性は高いが、個人情報取扱いや権限・保管先に不備がある。期限を切って是正する。</li>
+<li><strong>既存システム・標準ツールへ移行</strong>：既存の基幹システム、グループウェア、庁内共通ツールで代替可能。移行計画を立てて廃止する。</li>
+<li><strong>利用停止</strong>：作成者不明で中身が検証できない、高リスク（住民影響・漏えい懸念）かつ保守不能。速やかに代替業務へ切り替えて停止する。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="section-18">5. 自治体規模別の導入パターンと委託開発への落とし込み</h2>
+<h3 id="section-19">5.1 自治体規模別の現実的な導入パターン（独自提案）</h3>
+<p>すべての自治体が初年度から閉域 GPU サーバや専用 AI 基盤を構築する必要はありません。規模と体制に応じて段階的に広げます。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">自治体規模の目安</th>
+<th style="text-align:left">推奨する最初のステップ</th>
+<th style="text-align:left">AI 環境の現実解</th>
+<th style="text-align:left">体制の工夫</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>小規模自治体</strong>（情報担当が少人数・兼務）</td>
+<td style="text-align:left">まず「ガイドラインひな形（様式 01）」と「判断フロー（様式 02）」「台帳（様式 04）」の 3 点から開始。既存の野良ツール棚卸しを実施。</td>
+<td style="text-align:left">法人契約クラウド AI（機密性 1〜2、学習オプトアウト確認済）を基本とし、開発時は架空データ原則を徹底。</td>
+<td style="text-align:left">都道府県・広域連携による CAIO 補佐官派遣や共同研修を活用（総務省ガイドブック第 4 版）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>中規模自治体</strong>（情報政策課あり・複数名）</td>
+<td style="text-align:left">庁内の承認済 AI ツール一覧（別表）と安全な試作環境を整備。Stage 2 以上の届出・台帳管理と年次棚卸しを定着。</td>
+<td style="text-align:left">法人契約クラウド AI（LBO または閉域接続）＋ 必要に応じ検証用リポジトリで CI（シークレットスキャン・SAST）を導入。</td>
+<td style="text-align:left">DX 推進部門と情報セキュリティ部門が共同で相談窓口を設置し、先行部門から小さく実証。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>大規模自治体</strong>（政令市・都道府県等）</td>
+<td style="text-align:left">庁内専用 AI 基盤（ISMAP クラウド閉域接続またはローカル LLM 併用）と開発者向けガイドライン・MCP 審査基準を整備。</td>
+<td style="text-align:left">ガバメントクラウド / 閉域接続クラウド AI（源内工房型の権限制御・ガードレール）と用途別ローカル LLM の併用。</td>
+<td style="text-align:left">CAIO・専門エンジニアによる技術審査体制、監査ログの自動分析、庁内スキル・テンプレートの横展開。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-20">5.2 委託開発における仕様書・契約・検収への落とし込み</h3>
+<p>受託事業者が AI 駆動開発を活用すること自体は、品質向上（テスト自動化・早期脆弱性確認）や工数適正化につながる一方、無統制な利用は情報漏えいや権利侵害の原因になります。デジタル庁 DS-920（第 2.0 版）の契約チェックシートおよび DS-930 公表資料を踏まえ、委託開発では次の項目を調達仕様書・契約書へ明記します（条項案は付属様式 <code>01</code> 第 7 章に収録）。</p>
+<ol>
+<li><strong>事前申請・承認</strong>：受託者が AI 開発ツールを利用する場合、ツール名、提供形態、学習オプトアウト条件、入力する情報区分、検証方法を事前に申請し、発注者の承認を得る（特定の AI ツール利用を強制しない）。</li>
+<li><strong>入力情報の制限と再委託管理</strong>：発注者の承諾なく要機密情報・個人情報を AI へ入力させない。再委託先にも同等の義務を書面で課し、受託者が監督責任を負う。</li>
+<li><strong>責任の非免責</strong>：AI を利用して生成した成果物であっても、契約不適合責任、セキュリティ確保義務、第三者の知的財産権非侵害責任は受託者が負う（発注者の AI 利用承認は成果物の適法性・品質保証を意味しない）。</li>
+<li><strong>検証根拠と利用記録の提出</strong>：検収時に、静的解析・脆弱性検査・テスト結果、依存関係（SBOM 相当）、および AI 利用の概要記録（既存の開発管理記録での代替を認め、過度な負担を避ける）を確認する。</li>
+<li><strong>契約終了時の措置</strong>：利用した認証情報の失効、受託者環境に残る入力データ・RAG データの削除と完了報告を求める。</li>
+</ol>
+<hr />
+<h2 id="section-21">6. 勉強会との連携・未確認事項・公開出典一覧</h2>
+<h3 id="section-22">6.1 GitHub × AI 勉強会との役割分担</h3>
+<p>本ガイドおよび付属様式セットは、<a href="https://github.com/LGUG-jp/github-ai-workshop">LGUG-jp/github-ai-workshop</a> の教材・演習の原本として管理します。</p>
+<ul>
+<li><strong>本編全 6 回（workshop #28）</strong>：AI に渡す情報の境界、権限設定、レビュー受入判断、リポジトリへの手順・ルール記録など、安全な開発習慣の実習と本ガイド第 2〜3 章・様式 <code>03</code> を対応付けます。</li>
+<li><strong>自治体実践編（workshop #30）</strong>：試作した業務アプリを課内共有フォルダで使う前に何を確認し誰に相談するかを架空事例で検討する演習に、本ガイド第 4 章および様式 <code>02</code>・<code>04</code> をそのまま参照版として活用します。</li>
+</ul>
+<h3 id="section-23">6.2 未確認事項・今後の検証計画（Phase 2）</h3>
+<p>本第 1.0 版の時点で未確認または後続フェーズへ切り分けた事項は次のとおりです。</p>
+<ol>
+<li><strong>デジタル庁 DS-930 本体 PDF（全 96 頁）の逐条照合</strong>：本版では 2026 年 12 月 17 日公表の公式プレスリリースおよび DS-920 第 2.0 版・源内基準の原文を中心に参照しました。DS-930 本体 PDF 収録のプロンプト例 22 例・チェックリスト 5 種・細部設定例との逐条照合と差分反映は、第 1.1 版以降の改訂で実施します。</li>
+<li><strong>閉域環境での独立技術検証（Phase 2）</strong>：隔離環境・架空データを用いたローカル LLM 推論性能・コスト比較、シークレットスキャン／SAST／SBOM 検査の再現キット（<code>lab/</code>）は、研究方針 #20 に従い後続 Issue で検証します。</li>
+<li><strong>個人情報保護法改正（2026 年 7 月公布動向）の政令・ガイドライン確定版</strong>：施行に向けた政令・規則・個人情報保護委員会ガイドラインの確定内容が公表され次第、第 2 章および様式 <code>01</code> を更新します。</li>
+</ol>
+<h3 id="section-24">6.3 参考資料・公開出典一覧（確認日：2026 年 12 月 25 日）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">資料名</th>
+<th style="text-align:left">発行主体</th>
+<th style="text-align:left">公表・改定日</th>
+<th style="text-align:left">出典 URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">AI を活用した政府情報システム開発の実践的な指針「AI 駆動開発実践ガイドブック」（DS-930）公表プレスリリース</td>
+<td style="text-align:left">デジタル庁</td>
+<td style="text-align:left">2026 年 12 月 17 日</td>
+<td style="text-align:left"><a href="https://www.digital.go.jp/press/f6c7d91a-85ac-48ce-b5d8-c6dbb2495c79">https://www.digital.go.jp/press/f6c7d91a-85ac-48ce-b5d8-c6dbb2495c79</a></td>
+</tr>
+<tr>
+<td style="text-align:left">行政の進化と革新のための生成 AI の調達・利活用に係るガイドライン（DS-920 第 2.0 版）策定発表</td>
+<td style="text-align:left">デジタル庁</td>
+<td style="text-align:left">2026 年 6 月 12 日（9 月 1 日施行）</td>
+<td style="text-align:left"><a href="https://www.digital.go.jp/news/decb64eb-f26e-41cb-8d37-f3dd173108b8">https://www.digital.go.jp/news/decb64eb-f26e-41cb-8d37-f3dd173108b8</a></td>
+</tr>
+<tr>
+<td style="text-align:left">ガバメント AI 源内 ガバナンス・セキュリティ・セーフティに関する基準（「源内基準」）</td>
+<td style="text-align:left">デジタル庁</td>
+<td style="text-align:left">2026 年 10 月 20 日（12 月 8 日更新）</td>
+<td style="text-align:left"><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/b033337d-dad1-4493-9316-d929597e4667/9bbaf559/20261020_policies_genai_guideline_02.pdf">https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/b033337d-dad1-4493-9316-d929597e4667/9bbaf559/20261020_policies_genai_guideline_02.pdf</a></td>
+</tr>
+<tr>
+<td style="text-align:left">ガバメント AI 源内における「AI エージェント」利用環境の導入</td>
+<td style="text-align:left">デジタル庁</td>
+<td style="text-align:left">2026 年 10 月 20 日</td>
+<td style="text-align:left"><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/b033337d-dad1-4493-9316-d929597e4667/aaad4788/20261020_policies_genai_guideline_03.pdf">https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/b033337d-dad1-4493-9316-d929597e4667/aaad4788/20261020_policies_genai_guideline_03.pdf</a></td>
+</tr>
+<tr>
+<td style="text-align:left">自治体における AI 活用・導入ガイドブック＜導入手順編＞（第 4 版・生成 AI システム利用ガイドラインひな形別添）</td>
+<td style="text-align:left">総務省</td>
+<td style="text-align:left">2025 年 12 月 16 日</td>
+<td style="text-align:left"><a href="https://www.soumu.go.jp/main_content/000820109.pdf">https://www.soumu.go.jp/main_content/000820109.pdf</a></td>
+</tr>
+<tr>
+<td style="text-align:left">地方公共団体における情報セキュリティポリシーに関するガイドライン解説資料</td>
+<td style="text-align:left">総務省</td>
+<td style="text-align:left">令和 7〜8 年改定対応</td>
+<td style="text-align:left"><a href="https://www.soumu.go.jp/main_content/001069408.pdf">https://www.soumu.go.jp/main_content/001069408.pdf</a></td>
+</tr>
+<tr>
+<td style="text-align:left">AI 事業者ガイドライン（第 1.2 版）本編</td>
+<td style="text-align:left">総務省・経済産業省</td>
+<td style="text-align:left">2026 年 3 月 31 日</td>
+<td style="text-align:left"><a href="https://www.soumu.go.jp/main_content/001064279.pdf">https://www.soumu.go.jp/main_content/001064279.pdf</a></td>
+</tr>
+<tr>
+<td style="text-align:left">生成 AI および AI エージェントを安全に活用するための手引書</td>
+<td style="text-align:left">IPA</td>
+<td style="text-align:left">2026 年 7 月 31 日</td>
+<td style="text-align:left"><a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2026/rcu1hd0000018kkn-att/rcu1hd0000019kwj.pdf">https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2026/rcu1hd0000018kkn-att/rcu1hd0000019kwj.pdf</a></td>
+</tr>
+<tr>
+<td style="text-align:left">AI セキュリティ短信 2026 年 9 月号</td>
+<td style="text-align:left">IPA</td>
+<td style="text-align:left">2026 年 9 月 28 日</td>
+<td style="text-align:left"><a href="https://www.ipa.go.jp/digital/ai/security/rcu1hd0000007gji-att/2026-3_0928.pdf">https://www.ipa.go.jp/digital/ai/security/rcu1hd0000007gji-att/2026-3_0928.pdf</a></td>
+</tr>
+<tr>
+<td style="text-align:left">生成 AI サービスの利用に関する注意喚起等について</td>
+<td style="text-align:left">個人情報保護委員会</td>
+<td style="text-align:left">2023 年 6 月 2 日</td>
+<td style="text-align:left"><a href="https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/">https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/</a></td>
+</tr>
+<tr>
+<td style="text-align:left">Secure Software Development Practices for Generative AI and Dual-Use Foundation Models (NIST SP 800-218A)</td>
+<td style="text-align:left">NIST</td>
+<td style="text-align:left">2024 年 7 月 26 日最終版</td>
+<td style="text-align:left"><a href="https://csrc.nist.gov/pubs/sp/800/218/a/ipd">https://csrc.nist.gov/pubs/sp/800/218/a/ipd</a></td>
+</tr>
+<tr>
+<td style="text-align:left">OWASP Top 10 for LLM Applications 2025</td>
+<td style="text-align:left">OWASP</td>
+<td style="text-align:left">2024 年 11 月 17 日</td>
+<td style="text-align:left"><a href="https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/">https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/</a></td>
+</tr>
+<tr>
+<td style="text-align:left">全国 12 自治体が Claude の業務活用を検証し、活用成果を報告（参考：先行実証）</td>
+<td style="text-align:left">アンドドット株式会社</td>
+<td style="text-align:left">2026 年 12 月 7 日</td>
+<td style="text-align:left"><a href="https://www.and-dot.co.jp/news/0113">https://www.and-dot.co.jp/news/0113</a></td>
+</tr>
+<tr>
+<td style="text-align:left">Claude Code を活用した行政事務改善の検証を開始します（参考：先行実証）</td>
+<td style="text-align:left">鹿嶋市</td>
+<td style="text-align:left">2026 年 8 月 6 日</td>
+<td style="text-align:left"><a href="https://www.city.kashima.ibaraki.jp/site/news/93537.html">https://www.city.kashima.ibaraki.jp/site/news/93537.html</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="section-25">ライセンス・免責事項</h2>
+<p>本ガイドおよび付属様式の本文は <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International（CC BY 4.0）</a> で公開しています。自治体内の規程整備・研修・内部検討に自由に改変して利用できます。</p>
+<p>本ガイドは情報提供および実務検討の支援を目的としており、法的助言や特定製品・サービスの推奨を行うものではありません。具体的な規程改定、契約条項の確定、情報資産区分の判定、業務利用の可否判断は、各地方公共団体の条例・規程・体制に基づき責任者が行ってください。</p>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>
