@@ -31,7 +31,7 @@
 13. **簡素な構成の維持**：必要以上の設計、過度な共通化、不要なライブラリやビルド基盤・CI/CD の追加を避けます。共通化や基盤整備は、コンテンツが増えて必要性が明確になってから検討します。
 - **配布・実装方式のハイブリッド基準**：自治体現場での配布・利用形態に応じ、外部通信非依存を維持したまま以下の2系統を使い分けます。
     - **単一HTML維持（オフライン直開き対応）**：研修スライド（閲覧版・編集可能版）、実務ガイドHTML、既存のAI脆弱性診断Webツール（3種）。庁内共有フォルダ配布やオフライン投影を優先します。
-    - **HTTP前提（ES Modules / `fetch()` + JSON単一正本）**：ポータル本体（`docs/index.html`・`docs/assets/portal/`・`docs/data/catalog.json` のビルド不要・直接編集構成、共通ヘッダー `portal-header.js` 単一正本、テーマ・特設ページの `topic-sync.js` 自動同期）、eラーニング・理解度テスト共通基盤（`docs/quiz/`）、および今後の新規Webアプリ。手元での確認は `python3 -m http.server 8000 --directory docs`（外部通信なし）で行い、`file://` 直開き時はローカルHTTPサーバーの起動案内を表示します。
+    - **HTTP前提（ES Modules / `fetch()` + JSON単一正本）**：ポータル本体（`docs/index.html`・`docs/assets/portal/`・`docs/data/catalog.json` のビルド不要・直接編集構成、共通ヘッダー `portal-header.js` 単一正本、テーマ・特設ページの `topic-sync.js` 自動同期）、eラーニング・理解度テスト共通基盤（`docs/quiz/`）、および今後の新規Webアプリ。手元での確認は[第8節の手順](#8-起動とテスト)で行い、`file://` 直開き時はローカルHTTPサーバーの起動案内を表示します。
 
 ## 5. 品質・整合性の確認
 
@@ -53,3 +53,36 @@
 23. **中立性と適用条件**：特定サービスへの誘導・独自ランキングを避け、同じ比較軸で条件、利点、制約、根拠を示します。最終判断は利用自治体が行います。
 24. **安全な技術検証**：権限・範囲が明確な隔離環境と架空/合成データを使用し、通信・実行権限・停止手順を事前に定めます。検証条件、版、指標、限界を記録し、実在システムの無許可診断や未修正の悪用可能な詳細の公開は行いません。[研究方針](planning/research-policy.md) を参照してください。
 25. **正本と公開成果物**：公開版のみを GitHub で編集管理します。非公開資料、元資料の非公開部分、非公開の作業記録は、ブランチ・Issue・PR・ログを含め登録しません。Markdownからの生成物は再生成可能にし、ExcelとWebツールの項目ID・判定仕様を同期します。既存の研修HTMLは現行方式を維持します。
+
+## 8. 起動とテスト
+
+以下のコマンドはリポジトリ直下で実行します。Python 3.10 以上と Node.js 18 以上を使用します。CI と同じ環境で確認する場合は Python 3.12 と Node.js 22 を使用します。追加パッケージのインストールやビルドは不要です。
+
+### ポータルとクイズの起動
+
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1 --directory docs
+```
+
+ブラウザで `http://127.0.0.1:3000/` を開き、資料一覧が表示されることを確認します。`http://127.0.0.1:3000/quiz/` では、ジャンルを選んで出題を確認します。3000 番ポートが使用中の場合は、コマンドと URL の両方を空いているポート番号に変更します。終了時は起動した端末で `Ctrl+C` を押します。
+
+### CI と同じ検証
+
+[CI の定義](.github/workflows/verify-portal.yml)に沿って、カタログと問題データの整合性を検証し、ポータル、クイズ、ラボの単体テストを実行します。HTTP サーバーの起動は不要です。
+
+```sh
+python3 tools/portal/build.py --check
+python3 -m unittest discover -s tools/portal -p "test_*.py" -v
+node --test tools/portal/test_portal_modules.mjs
+python3 tools/quiz/validate.py
+node --test tools/quiz/test_engine.mjs
+python3 -m unittest discover -s lab/closed-network-sbom-offline -p "test_*.py" -v
+```
+
+### 共通ヘッダーの表示確認（任意）
+
+Chromium が利用できる環境では、次のコマンドで PC とスマートフォンの画面幅ごとに各ページの共通ヘッダーを比較できます。`HEADER_CONSISTENCY_PASS` が表示されれば合格です。
+
+```sh
+python3 tools/portal/check_header_consistency.py
+```
