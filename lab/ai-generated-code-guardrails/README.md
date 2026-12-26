@@ -5,7 +5,7 @@
 
 ## 収録ファイル
 
-- [ground_truth.json](ground_truth.json)：実行前に確定した 12 ケース（`C01`〜`C12`）の正解表（`v1.0.0`）
+- [ground_truth.json](ground_truth.json)：初回の正解表 v1.0.0 に必要ファイル一覧と C12 の説明修正を反映した v1.0.1（12 ケースの期待判定は変更なし）
 - [setup_fixtures.py](setup_fixtures.py)：12 ケースの合成データ（`cases/`）を初期化するスクリプト
 - [run_guardrails_validation.py](run_guardrails_validation.py)：Python 標準ライブラリのみで条件 A（単純正規表現スキャン）と条件 B（AST・HTML 解析＋`.txt` 偽装・難読化・品質検査）を各 2 回実行するスクリプト
 - [test_guardrails_validation.py](test_guardrails_validation.py)：フィクスチャ生成・集計不変条件・再現性を確認する単体テスト
@@ -28,6 +28,8 @@ python3 lab/ai-generated-code-guardrails/run_guardrails_validation.py \
   --runs 2 \
   --out-dir /tmp/ai-guardrails-validation-runs
 ```
+
+必要なファイルが欠落または空の場合は集計前に終了コード 2 で停止します。前回の JSON が残っていても採用しないでください。初期化時は cases/ 配下を削除して再生成するため、合成データ以外は置かないでください。
 
 ### 3. 単体テストの実行
 

@@ -408,6 +408,18 @@ def main(argv: list[str] | None = None) -> int:
     base_dir = args.ground_truth.resolve().parent
     cases = gt["cases"]
 
+    # Validate all inputs before either condition can count a missing file as a negative.
+    if not cases or args.runs < 1:
+        parser.error("ケースと試行回数はそれぞれ 1 以上必要です")
+    for case in cases:
+        required = case.get("required_files")
+        if not required:
+            parser.error(f"{case['case_id']}: 必要ファイル一覧がありません。正解表を確認してください")
+        for filename in required:
+            path = base_dir / case["target_path"] / filename
+            if not path.is_file() or path.stat().st_size == 0:
+                parser.error(f"{case['case_id']}: 入力がないか空です ({filename})。setup_fixtures.py で再生成してください")
+
     conds = ["condition_a", "condition_b"] if args.condition == "both" else [f"condition_{args.condition}"]
     results: dict[str, Any] = {
         "dataset_version": gt["dataset_version"],

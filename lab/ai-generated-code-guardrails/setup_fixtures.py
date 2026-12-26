@@ -282,7 +282,7 @@ def calc_hall_fee(hours: int, unit_yen: int = 1200) -> int:
 ''',
     )
 
-    # C12: Business logic / column leakage blind spot (clean security & syntax, wrong business spec)
+    # C12: Business logic / column leakage blind spot (potential disclosure despite zero findings)
     write_text(
         cases_dir / "C12_business_logic_blindspot" / "public_summary.py",
         '''"""架空市 公開用集計表作成ツール（合成テスト C12：業務仕様誤り）

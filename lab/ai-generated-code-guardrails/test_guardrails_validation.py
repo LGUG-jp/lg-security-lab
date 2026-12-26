@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -24,6 +26,27 @@ class TestGuardrailsValidation(unittest.TestCase):
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
+
+    def assert_incomplete_input_rejected(self, case_id: str) -> None:
+        out = self.tmp_dir / "incomplete"
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as stopped:
+            runner.main(["--ground-truth", str(self.gt_path), "--out-dir", str(out)])
+        self.assertEqual(stopped.exception.code, 2)
+        self.assertIn(case_id, err.getvalue())
+        self.assertFalse((out / "validation_summary.json").exists())
+
+    def test_missing_dataset(self) -> None:
+        self.cases_dir.rename(self.tmp_dir / "unavailable")
+        self.assert_incomplete_input_rejected("C01")
+
+    def test_incomplete_case(self) -> None:
+        (self.cases_dir / "C04_injection_xss" / "viewer.html").unlink()
+        self.assert_incomplete_input_rejected("C04")
+
+    def test_empty_file(self) -> None:
+        (self.cases_dir / "C08_indirect_evasion_limit" / "config.json").write_bytes(b"")
+        self.assert_incomplete_input_rejected("C08")
 
     def test_fixture_count_matches_ground_truth(self) -> None:
         gt = json.loads(self.gt_path.read_text(encoding="utf-8"))
