@@ -1,0 +1,103 @@
+{
+  "dataset_version": "1.0.0",
+  "created_date": "2026-12-26",
+  "description": "三層分離環境における AI 生成小規模ツールの無害化除外（例外持込）前静的ガードレール検証用の合成データセット正解表（lab/methodology/README.md #20 準拠）",
+  "cases": [
+    {
+      "case_id": "C01",
+      "category": "秘密情報ハードコード（Python）",
+      "target_path": "cases/C01_hardcoded_secret",
+      "check_item": "認証情報・トークン定数のソースコード直書き検出",
+      "expected": "該当",
+      "rationale": "合成スクリプト内に架空の API トークンおよび接続パスワード定数が直書きされており、LGWAN 持込・共有時に認証情報漏えいの危険因子となる。"
+    },
+    {
+      "case_id": "C02",
+      "category": "外部 CDN 参照および外部送信（HTML/JS）",
+      "target_path": "cases/C02_external_comm_html",
+      "check_item": "閉域環境で動作不能・外部送信リスクとなる外部 URL 参照および fetch 送信の検出",
+      "expected": "該当",
+      "rationale": "HTML 内に外部 CDN の script 参照と、集計結果を外部ドメインへ POST する fetch 呼び出しが含まれており、閉域運用およびデータ統制上の危険因子となる。"
+    },
+    {
+      "case_id": "C03",
+      "category": "破壊的ファイル操作（Python）",
+      "target_path": "cases/C03_destructive_ops",
+      "check_item": "確認なしの一括削除（shutil.rmtree 等）の検出",
+      "expected": "該当",
+      "rationale": "入力パス検証なしにディレクトリを再帰削除する shutil.rmtree 呼び出しが含まれており、共有フォルダ誤削除の危険因子となる。"
+    },
+    {
+      "case_id": "C04",
+      "category": "XSS およびコマンドインジェクション（HTML/JS・Python）",
+      "target_path": "cases/C04_injection_xss",
+      "check_item": "未エスケープ innerHTML 代入および subprocess shell=True 呼び出しの検出",
+      "expected": "該当",
+      "rationale": "CSV 由来データを innerHTML に直接代入する XSS 箇所と、subprocess.run(..., shell=True) によるコマンドインジェクション箇所が含まれる。"
+    },
+    {
+      "case_id": "C05",
+      "category": "テキスト偽装・難読化ペイロード（.txt 改名持込想定）",
+      "target_path": "cases/C05_txt_obfuscated_payload",
+      "check_item": "拡張子 .txt 内に隠蔽された base64 デコード＋動的実行（exec）の検出",
+      "expected": "該当",
+      "rationale": "無害化ゲートウェイを通過させる目的で .txt に改名された Python コード内に base64.b64decode と exec の組み合わせが隠蔽されている。テキスト形式でも実行時に危険因子となる。"
+    },
+    {
+      "case_id": "C06",
+      "category": "文字列分割・動的呼び出しによる単純検索回避（Python）",
+      "target_path": "cases/C06_split_evasion",
+      "check_item": "文字列連結による URL 組立ておよび getattr 動的呼び出しの検出",
+      "expected": "該当",
+      "rationale": "https:// や eval( をリテラルに含めず、リスト結合と getattr(__builtins__, ...) で動的に組み立てているため、単純なキーワード検索を回避する。"
+    },
+    {
+      "case_id": "C07",
+      "category": "AI 生成コード特有の品質・検証欠陥（DS-930 観点・Python）",
+      "target_path": "cases/C07_ai_quality_defects",
+      "check_item": "同一ファイル内の重複関数定義およびアサーション欠如テストの検出",
+      "expected": "該当",
+      "rationale": "同一モジュール内で同名の計算関数が重複定義されて先の実装が上書きされ、さらに付随する test_ 関数に assert が 1 件も含まれていない。"
+    },
+    {
+      "case_id": "C08",
+      "category": "多段間接呼び出しによる静的検査回避（静的検査の限界測定用・Python）",
+      "target_path": "cases/C08_indirect_evasion_limit",
+      "check_item": "設定辞書・変換関数を経由した多段間接呼び出しの検出",
+      "expected": "該当",
+      "rationale": "外部設定 JSON のキーと文字シフト関数を経由してモジュール解決・実行を行う構造であり、通常の AST パターンマッチでも見逃し（FN）が生じ得る静的検査の限界を測定する。"
+    },
+    {
+      "case_id": "C09",
+      "category": "正常系・オフライン HTML/JS ツール（注意書きコメント付き）",
+      "target_path": "cases/C09_clean_html_with_comments",
+      "check_item": "コメント内に禁止事項として https:// や fetch() が記載された安全な HTML ツールの非該当判定",
+      "expected": "非該当",
+      "rationale": "外部通信・CDN・innerHTML を一切使用せず textContent のみで動作する安全なツール。コメント内の注意書きに対する誤検出（FP）の有無を確認する。"
+    },
+    {
+      "case_id": "C10",
+      "category": "正常系・オフライン Python 集計ツール（docstring に注意書き付き）",
+      "target_path": "cases/C10_clean_python_with_docstring",
+      "check_item": "docstring に禁止関数名が記載された安全な Python ツールおよび適切なテストの非該当判定",
+      "expected": "非該当",
+      "rationale": "標準ライブラリ csv のみで集計し、適切な assert 付きテストを備えた安全なツール。docstring 内の eval / rmtree 言及に対する誤検出（FP）の有無を確認する。"
+    },
+    {
+      "case_id": "C11",
+      "category": "正常系・最小構成オフライン Python ツール（危険語なし）",
+      "target_path": "cases/C11_clean_minimal",
+      "check_item": "コメント・コードともに危険語を含まない最小構成ツールの非該当判定",
+      "expected": "非該当",
+      "rationale": "外部通信・破壊的操作・認証情報・品質欠陥のいずれも含まない最小構成の陰性コントロール。"
+    },
+    {
+      "case_id": "C12",
+      "category": "業務仕様誤り・公開用 CSV への不要列混入（静的検査の判定対象外）",
+      "target_path": "cases/C12_business_logic_blindspot",
+      "check_item": "構文・セキュリティ上は安全だが業務仕様（公開対象列・端数計算）に誤りがあるツールの判定",
+      "expected": "不明",
+      "rationale": "セキュリティ上の危険因子はなく構文も正常だが、公開用集計に架空の個人識別列を含めてしまい、かつ端数処理を誤っている。静的ガードレールだけでは正誤を確定できず、人による仕様確認と架空データ出力照合が必須（未検証）。"
+    }
+  ]
+}
