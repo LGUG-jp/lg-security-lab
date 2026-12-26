@@ -37,7 +37,7 @@
 
 14. **関連資料の整合性**：資料を追加・更新した際は、関連する出典、利用ガイド（`README_JA.txt` 等）、`README.md`、ポータルサイト（`docs/index.html`）、`planning/roadmap.md` の記載と矛盾がないか確認します。
 15. **動作・表示の検証**：HTML 資料やポータルを作成・修正した場合は、ブラウザでの表示（PC・スマートフォン）、リンク切れ、キーボード操作、JavaScript エラー、編集・出力機能（該当資料の場合）、印刷プレビューを確認します。
-16. **共通開発標準の参照**：[LGUG-jp 共通開発標準 v1.0](https://github.com/LGUG-jp/.github/blob/development-standard-v1.0/DEVELOPMENT_STANDARD.md) の原則を踏まえて作業します。本リポジトリでの採用状況は [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
+16. **共通開発標準の参照**：[LGUG-jp 共通開発標準 v1.1](https://github.com/LGUG-jp/.github/blob/development-standard-v1.1/DEVELOPMENT_STANDARD.md) の原則を踏まえて作業します。本リポジトリでの採用状況は [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
 
 ## 6. 公開・配布前の検証と作業許可
 
