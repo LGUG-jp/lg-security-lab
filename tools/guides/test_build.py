@@ -158,7 +158,7 @@ class GuideBuildTest(unittest.TestCase):
     def test_discovers_all_guides(self):
         sources = discover_sources()
         numbers = [s.name[:2] for s in sources]
-        self.assertEqual(numbers, ["01", "01", "02", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"])
+        self.assertEqual(numbers, ["01", "01", "02", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"])
 
     def test_favicon_embedding_normalizes_crlf_and_prefers_root_dir(self):
         import base64
