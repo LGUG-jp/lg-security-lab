@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-labelledby="title desc">
+  <title id="title">3 体制（兼務 1 人・専任 1 人自己開発・複数担当）の役割分離と自己承認回避モデル</title>
+  <desc id="desc">兼務1人、専任1人自己開発、複数担当の3体制について、搬入承認と業務利用承認をどう分離し自己承認を避けるかを比較した図</desc>
+
+  <rect width="960" height="390" rx="12" fill="#f8fafc" />
+  <text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">3 体制における「搬入承認」と「業務利用承認」の分離・自己承認回避（独自提案）</text>
+
+  <rect x="24" y="54" width="292" height="312" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.6" />
+  <rect x="38" y="68" width="128" height="22" rx="4" fill="#b45309" />
+  <text x="48" y="83" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">体制 A：兼務 1 人</text>
+  <text x="38" y="110" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">コード精読を自前で持てない</text>
+  <text x="38" y="132" font-family="sans-serif" font-size="11.5" fill="#334155">・作成者：業務主管課の職員</text>
+  <text x="38" y="152" font-family="sans-serif" font-size="11.5" fill="#334155">・技術確認：静的検査＋共同</text>
+  <text x="38" y="168" font-family="sans-serif" font-size="11.5" fill="#334155">　レビュー／外部支援（必須）</text>
+  <text x="38" y="190" font-family="sans-serif" font-size="11.5" fill="#334155">・搬入承認：情報セキュリティ</text>
+  <text x="38" y="206" font-family="sans-serif" font-size="11.5" fill="#334155">　責任者（総務課長等）</text>
+  <text x="38" y="228" font-family="sans-serif" font-size="11.5" fill="#334155">・業務利用承認：業務主管課長</text>
+  <text x="38" y="244" font-family="sans-serif" font-size="11.5" fill="#334155">　（架空データ検算結果を確認）</text>
+  <rect x="38" y="264" width="264" height="86" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="48" y="284" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#92400e">現実的な境界線</text>
+  <text x="48" y="303" font-family="sans-serif" font-size="11" fill="#78350f">外部・共同確認を確保できない</text>
+  <text x="48" y="319" font-family="sans-serif" font-size="11" fill="#78350f">場合は例外搬入を見送り、閉域</text>
+  <text x="48" y="335" font-family="sans-serif" font-size="11" fill="#78350f">内完結（既存 Excel 等）へ切替</text>
+
+  <rect x="334" y="54" width="292" height="312" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6" />
+  <rect x="348" y="68" width="190" height="22" rx="4" fill="#b91c1c" />
+  <text x="358" y="83" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">体制 B：専任 1 人（自己開発）</text>
+  <text x="348" y="110" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">自己承認リスクが最も高い</text>
+  <text x="348" y="132" font-family="sans-serif" font-size="11.5" fill="#334155">・作成者：専任情シス本人</text>
+  <text x="348" y="152" font-family="sans-serif" font-size="11.5" fill="#334155">・技術確認：静的検査ログ保存＋</text>
+  <text x="348" y="168" font-family="sans-serif" font-size="11.5" fill="#334155">　共同レビュー／外部支援で補完</text>
+  <text x="348" y="190" font-family="sans-serif" font-size="11.5" fill="#334155">・搬入承認：必ず上位決裁者</text>
+  <text x="348" y="206" font-family="sans-serif" font-size="11.5" fill="#334155">　（課長等）へ分離し本人禁止</text>
+  <text x="348" y="228" font-family="sans-serif" font-size="11.5" fill="#334155">・業務利用承認：業務主管課長</text>
+  <text x="348" y="244" font-family="sans-serif" font-size="11.5" fill="#334155">　＋主管課側での独立検算</text>
+  <rect x="348" y="264" width="264" height="86" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="358" y="284" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">自己承認を避ける鉄則</text>
+  <text x="358" y="303" font-family="sans-serif" font-size="11" fill="#7f1d1d">「作った本人が搬入も利用も OK」</text>
+  <text x="358" y="319" font-family="sans-serif" font-size="11" fill="#7f1d1d">を禁止。第三者確認が取れない</text>
+  <text x="358" y="335" font-family="sans-serif" font-size="11" fill="#7f1d1d">高リスク案件は導入を見送る</text>
+
+  <rect x="644" y="54" width="292" height="312" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" />
+  <rect x="658" y="68" width="146" height="22" rx="4" fill="#0f766e" />
+  <text x="668" y="83" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">体制 C：複数担当</text>
+  <text x="658" y="110" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">庁内で牽制と交代を回せる</text>
+  <text x="658" y="132" font-family="sans-serif" font-size="11.5" fill="#334155">・作成者：業務主管課または情シス A</text>
+  <text x="658" y="152" font-family="sans-serif" font-size="11.5" fill="#334155">・技術確認：別の情報政策担当 B</text>
+  <text x="658" y="168" font-family="sans-serif" font-size="11.5" fill="#334155">　（静的検査＋コード目視＋隔離）</text>
+  <text x="658" y="190" font-family="sans-serif" font-size="11.5" fill="#334155">・搬入承認：情報政策課長（統括）</text>
+  <text x="658" y="206" font-family="sans-serif" font-size="11.5" fill="#334155">　（仮登録までを承認）</text>
+  <text x="658" y="228" font-family="sans-serif" font-size="11.5" fill="#334155">・業務利用承認：業務主管課長</text>
+  <text x="658" y="244" font-family="sans-serif" font-size="11.5" fill="#334155">　（代替担当者も同時に指定）</text>
+  <rect x="658" y="264" width="264" height="86" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" />
+  <text x="668" y="284" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#065f46">継続運用の要点</text>
+  <text x="668" y="303" font-family="sans-serif" font-size="11" fill="#064e3b">庁内で役割分離できるが、業務</text>
+  <text x="668" y="319" font-family="sans-serif" font-size="11" fill="#064e3b">検算を情シスへ丸投げせず、</text>
+  <text x="668" y="335" font-family="sans-serif" font-size="11" fill="#064e3b">主管課の保守・廃止責任を明記</text>
+</svg>

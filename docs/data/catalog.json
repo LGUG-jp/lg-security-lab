@@ -1489,6 +1489,81 @@
       ]
     },
     {
+      "id": "research-13-small-muni-ai-review",
+      "title": "小規模自治体における AI 生成コードの搬入・業務利用審査体制 実践研究ガイド",
+      "short_note": "少人数自治体のAI審査体制",
+      "summary": "ひとり情シスや兼務体制で AI 生成コードの搬入・業務利用審査をどう回すかを、兼務1人・専任1人（自己開発）・複数担当の3体制で比較し、自己承認回避・4つの停止条件・代替策・工数試算と記入例を整理します。",
+      "purpose": "trends",
+      "management_category": "research",
+      "type": "research",
+      "audiences": [
+        "it_staff",
+        "manager",
+        "advisor"
+      ],
+      "theme": "governance",
+      "version": "第1.0版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-26",
+      "reference_date": "2026-12-26",
+      "published": true,
+      "featured": false,
+      "format_label": "HTML閲覧・印刷対応 / Markdown（研究レポート）",
+      "meta": {
+        "guide_number": "13",
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "research/ai-driven-dev/2026/13_small-municipality-ai-code-review-governance.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdownを保存",
+          "sub": "13_small-municipality-ai-code-review-governance.md",
+          "href": "research/ai-driven-dev/2026/13_small-municipality-ai-code-review-governance.md",
+          "download": "13_small-municipality-ai-code-review-governance.md"
+        },
+        {
+          "label": "実践研究ガイド（12）",
+          "sub": "安全な AI 駆動開発の全体指針",
+          "href": "research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html"
+        },
+        {
+          "label": "独立技術検証報告（02）",
+          "sub": "持ち込み前静的ガードレール検証",
+          "href": "research/technical-validation/02_ai-generated-code-guardrails-validation.html"
+        },
+        {
+          "label": "内製アプリ管理台帳（様式 04）",
+          "sub": "最小12項目・異動／廃止確認票",
+          "href": "templates/ai-driven-dev/04_inhouse-app-ledger-and-lifecycle.md",
+          "download": "04_inhouse-app-ledger-and-lifecycle.md"
+        }
+      ],
+      "keywords": [
+        "小規模自治体",
+        "ひとり情シス",
+        "AI駆動開発",
+        "自己承認回避",
+        "例外持込",
+        "停止条件",
+        "共同レビュー",
+        "工数試算",
+        "内製アプリ台帳"
+      ],
+      "related_issues": [
+        135,
+        118,
+        124
+      ]
+    },
+    {
       "id": "templates-ai-driven-dev",
       "title": "自治体向け 安全な AI 駆動開発・内製アプリ管理 様式セット",
       "short_note": "ガイドラインひな形・チェック・台帳CSV",
@@ -1641,6 +1716,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-26",
+      "label": "研究・実務ガイド",
+      "title": "小規模自治体における AI 生成コードの搬入・業務利用審査体制 実践研究ガイド（13）を公開",
+      "summary": "兼務1人・専任1人（自己開発）・複数担当の3体制で搬入承認と業務利用承認の分離、自己承認回避、4つの停止条件と代替策比較、工数・費用・残余リスク試算（#124還元項目含む）と判断図・架空記入例を整理（#135）",
+      "item_id": "research-13-small-muni-ai-review"
+    },
     {
       "date": "2026-12-26",
       "label": "研究・技術検証",
