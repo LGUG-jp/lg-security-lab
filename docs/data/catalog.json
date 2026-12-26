@@ -551,7 +551,7 @@
       "version": "第1.1版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-23",
+      "updated_at": "2026-12-26",
       "reference_date": "2026-12-23",
       "published": true,
       "featured": false,
@@ -674,7 +674,7 @@
         "procurement"
       ],
       "theme": "governance",
-      "version": "第1.2版",
+      "version": "第1.3版",
       "fiscal_year": "R8",
       "year": "2026",
       "updated_at": "2026-12-23",
@@ -1575,6 +1575,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-26",
+      "label": "実務ガイド",
+      "title": "法制度実務ガイド（08）を第1.3版に改訂",
+      "summary": "機関ごとの方針確認、委任と共同策定の違い、本人通知の例外、施行日をまたぐ契約の確認方法を整理しました。",
+      "item_id": "guide-08-governance"
+    },
     {
       "date": "2026-12-25",
       "label": "研究・様式",
