@@ -848,10 +848,10 @@
         "advisor"
       ],
       "theme": "ai-vulnerability",
-      "version": "第3.3版",
+      "version": "第3.4版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-24",
+      "updated_at": "2026-12-26",
       "reference_date": "2026-12-17",
       "published": true,
       "featured": false,
@@ -901,10 +901,10 @@
         "advisor"
       ],
       "theme": "ai-vulnerability",
-      "version": "第2.3版",
+      "version": "第2.4版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-24",
+      "updated_at": "2026-12-26",
       "reference_date": "2026-12-17",
       "published": true,
       "featured": false,
@@ -953,10 +953,10 @@
         "it_staff"
       ],
       "theme": "ai-vulnerability",
-      "version": "第2.3版",
+      "version": "第2.4版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-24",
+      "updated_at": "2026-12-26",
       "reference_date": "2026-12-17",
       "published": true,
       "featured": false,
@@ -1007,10 +1007,10 @@
         "advisor"
       ],
       "theme": "ai-vulnerability",
-      "version": "第2.3版",
+      "version": "第2.4版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-24",
+      "updated_at": "2026-12-26",
       "reference_date": "2026-12-17",
       "published": true,
       "featured": false,
@@ -1061,10 +1061,10 @@
         "manager"
       ],
       "theme": "ai-vulnerability",
-      "version": "第2.3版",
+      "version": "第2.4版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-24",
+      "updated_at": "2026-12-26",
       "reference_date": "2026-12-17",
       "published": true,
       "featured": false,
@@ -1575,6 +1575,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-26",
+      "label": "研究・実務ガイド",
+      "title": "AI脆弱性診断ガイド5本の契約・費用・選定・進捗管理を更新",
+      "summary": "契約外の対応、固定費の計算、推論先と照会結果、複数の指摘を含む進捗の集計方法を整理しました。",
+      "item_id": "guide-05-ai-vuln-ciso"
+    },
     {
       "date": "2026-12-26",
       "label": "実務ガイド",
