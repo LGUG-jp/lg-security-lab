@@ -1404,6 +1404,11 @@
           "sub": "最小12項目・架空記入例2件入り",
           "href": "templates/ai-driven-dev/04_inhouse-app-ledger-template.csv",
           "download": "04_inhouse-app-ledger-template.csv"
+        },
+        {
+          "label": "静的ガードレール検証レポート",
+          "sub": "独立技術検証（02）",
+          "href": "research/technical-validation/02_ai-generated-code-guardrails-validation.html"
         }
       ],
       "keywords": [
@@ -1420,6 +1425,67 @@
       ],
       "related_issues": [
         118
+      ]
+    },
+    {
+      "id": "research-tv-02-ai-code-guardrails",
+      "title": "独立技術検証報告 02：三層分離における AI 生成コードの持ち込み前静的ガードレール検証",
+      "short_note": "AIコード静的ガードレール検証",
+      "summary": "三層分離で通常経路の無害化（CDR）が適用できない場合の例外持込前検査として、静的ガードレールでどこまで危険因子を検出でき、どの死角が人手確認として残るかを合成 12 ケースで実測検証します。",
+      "purpose": "trends",
+      "management_category": "research",
+      "type": "research",
+      "audiences": [
+        "it_staff",
+        "manager",
+        "advisor"
+      ],
+      "theme": "governance",
+      "version": "第1.0版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-26",
+      "reference_date": "2026-12-26",
+      "published": true,
+      "featured": false,
+      "format_label": "HTML閲覧・印刷対応 / Markdown（独立技術検証）",
+      "meta": {
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "research/technical-validation/02_ai-generated-code-guardrails-validation.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdownを保存",
+          "sub": "02_ai-generated-code-guardrails-validation.md",
+          "href": "research/technical-validation/02_ai-generated-code-guardrails-validation.md",
+          "download": "02_ai-generated-code-guardrails-validation.md"
+        },
+        {
+          "label": "再現キット（GitHub）",
+          "sub": "lab/ai-generated-code-guardrails/README.md",
+          "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/ai-generated-code-guardrails/README.md"
+        }
+      ],
+      "keywords": [
+        "独立技術検証",
+        "AI駆動開発",
+        "三層分離",
+        "無害化除外",
+        "静的ガードレール",
+        "AST解析",
+        "オフライン",
+        "LGWAN"
+      ],
+      "related_issues": [
+        118,
+        20
       ]
     },
     {
@@ -1575,6 +1641,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-26",
+      "label": "研究・技術検証",
+      "title": "独立技術検証報告 02（三層分離における AI 生成コードの持ち込み前静的ガードレール検証）と再現キットを公開",
+      "summary": "三層分離での例外持込前検査と搬入・業務利用審査の分離を整理し、合成 12 ケースで単純正規表現（検出率50.0%・FP2）と標準ライブラリAST/HTML解析（検出率87.5%・FP0）を比較実測した報告 02 と lab 再現キットを公開（#118・#20）",
+      "item_id": "research-tv-02-ai-code-guardrails"
+    },
     {
       "date": "2026-12-26",
       "label": "研究・実務ガイド",

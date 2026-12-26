@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>独立技術検証報告 02：三層分離における AI 生成コードの持ち込み前静的ガードレール検証</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #eef4fa; padding: .2em 1em; font-size: .92em }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+footer { margin-top: 3em; color: #435773 }
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  header,nav,.skip,footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure { break-inside: avoid; page-break-inside: avoid }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 02</b>
+<a href="02_ai-generated-code-guardrails-validation.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#section-1">1. 検証手順と比較条件</a></li>
+<li class="level-2"><a href="#section-2">2. 集計結果（正解表 v1.0.0 との照合）</a></li>
+<li class="level-3"><a href="#section-3">ケース別詳細</a></li>
+<li class="level-2"><a href="#section-4">3. 解釈と限界</a></li>
+<li class="level-2"><a href="#section-5">4. 三層分離における「無害化なし持ち込み（例外持込）」の再検証と現実的な進め方</a></li>
+<li class="level-3"><a href="#section-6">例外持込を運用する場合の 5 段階ゲート（独自提案）</a></li>
+<li class="level-2"><a href="#section-7">5. 自治体での適用条件と追加確認事項</a></li>
+<li class="level-2"><a href="#section-8">6. 参考資料と確認状況</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>独立技術検証報告 02：三層分離における AI 生成コードの持ち込み前静的ガードレール検証</h1>
+<ul>
+<li><strong>関連 Issue・報告版・観測日・基準日</strong>：Issue #118・#20 ／ 第 1.0 版 ／ 観測日・基準日 2026 年 12 月 26 日</li>
+<li><strong>変更履歴</strong>：2026 年 12 月 26 日 初版作成（実践研究ガイド 12 の Phase 2 独立技術検証として公開）。</li>
+</ul>
+<p><strong>三層分離でコードを「無害化せず持ち込む」前に確認すること（実務提案）</strong></p>
+<p><strong>何が分かったか</strong>　合成 12 ケースの実測では、単純なキーワード検索（条件 A）は検出率 50.0%（4/8）・適合率 66.7%（4/6）にとどまり、<code>.txt</code> 改名による難読化（<code>C05</code>）や文字列分割回避（<code>C06</code>）を見逃した一方、コメントや docstring の注意書きに 2 件誤検出しました。Python 標準ライブラリのみの構造解析ガードレール（条件 B）は検出率 87.5%（7/8）・適合率 100.0%（7/7）まで改善しましたが、多段間接呼び出し（<code>C08</code>）の見逃し 1 件と、業務仕様・不要列出力の誤り（<code>C12</code>）の判定不能 1 件は残りました。</p>
+<p><strong>自治体にどう関係するか</strong>　三層分離環境では、ファイル無害化（CDR）の製品や設定によって、コードが除去・遮断される場合があります。拡張子を変えても安全にはなりません。静的検査で検出が 0 件でも、持ち込みや業務利用の許可は得られません。</p>
+<p><strong>明日から何をすればよいか</strong>　作成者は、用途・対象ファイル・利用範囲を情報政策部門に伝え、自庁の規程と通常経路の対応形式を確認します。通常経路で扱えず、例外の根拠や承認済み経路もない場合は搬入を止めます。第 4 章の提案は搬入記録と仮登録までです。業務利用には別途審査が必要です。</p>
+<p><strong>作成できる成果物</strong>　例外持込チェック記録（対象版・承認者・検査者・SHA-256・検査結果・引継ぎ先）。記入例（架空）　窓口件数集計 HTML ／ 申請 EX-2026-01 ／ 人手確認・ハッシュ一致・架空 CSV の出力列照合済み ／ APP-2026-004 仮登録・業務利用審査待ち。</p>
+<hr />
+<ul>
+<li><strong>業務上の問い</strong>：三層分離を採用する自治体が、インターネット接続系の承認済み AI で試作した小規模ツールを LGWAN 接続系へ「無害化除外（例外持込）」で搬入する際、搬入前の決定論的な静的ガードレール検査で「危険因子が含まれていないことの確認」をどこまで機械化でき、何が見逃し・人の確認作業として残るか。</li>
+<li><strong>判断の目安</strong>：典型的な危険因子（秘密情報直書き・外部通信・破壊的操作・XSS / インジェクション・<code>.txt</code> 偽装難読化・文字列分割回避・DS-930 観点の重複定義や空テスト）を低誤検出かつオフラインで再現性高く検出しつつ、静的検査では塞げない残余リスクを人手レビュー・隔離検証の手順へ明確に割り振れるかを実務適用の目安とする。</li>
+<li><strong>対象と対象外</strong>：
+<ul>
+<li>対象：架空・合成の自治体向け小規模ツール（Python・HTML / JS・<code>.txt</code> 偽装テキスト、全 12 ケース）に対する、外部依存なし（Python 3 標準ライブラリのみ）のオフライン静的ガードレール検査。特定製品の推奨・順位付けは行いません。</li>
+<li>対象外：実在自治体システム・実データ、Windows 実行ファイル（<code>.exe</code> / <code>.msi</code>）・Excel マクロ（VBA バイナリ）の解析、動的サンドボックス実行による振る舞い検知、およびローカル LLM（GPU 環境）の推論速度ベンチマーク（本検証環境は CPU のみのため未検証）。</li>
+</ul>
+</li>
+<li><strong>計画の承認・安全確認結果</strong>：
+<ul>
+<li>検証計画および事前確定正解表（<code>v1.0.0</code>・12 ケース）はプロジェクト責任者（ユーザー）の合意・承認を取得済み。</li>
+<li>隔離されたサンドボックス環境内で架空・合成データ（<code>架空市</code>・<code>見本 太郎</code> 等）のみを使用。実在システム・庁内網・実データ・実認証情報は一切不使用。</li>
+<li>スクリプトは Python 標準ライブラリのみを使用し、外部通信を一切行わない設計（プロキシ環境変数も実行時に消去）。外部パッケージの追加取得も不要。</li>
+<li>上限（予定 12 ケース × 2 条件 × 各 2 回、実行時間 1 分以内、費用 0 円）と即時停止手順（異常終了・想定外出力時は処理停止・出力保全）を事前確認済み。逸脱・停止事象は 0 件。</li>
+</ul>
+</li>
+<li><strong>環境・ツール版・データ版・正解表</strong>：
+<ul>
+<li>実行環境：Linux <code>6.12.117+</code>（x86_64、glibc <code>2.36</code>）サンドボックス、Python <code>3.11.2</code></li>
+<li>検証用スクリプト：<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/ai-generated-code-guardrails/run_guardrails_validation.py">run_guardrails_validation.py</a>（外部ライブラリ依存なし）</li>
+<li>合成データ・正解表：<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/ai-generated-code-guardrails/ground_truth.json">ground_truth.json</a>（<code>dataset_version: 1.0.0</code>、予定 12 ケース <code>C01</code>〜<code>C12</code>）</li>
+</ul>
+</li>
+</ul>
+<h2 id="section-1">1. 検証手順と比較条件</h2>
+<p>再現キットの正解表 v1.0.1 では、初回測定時の v1.0.0 に必要ファイル一覧を追加し、C12 の説明を修正しました。期待判定と合成入力は同じです。入力の欠落・空ファイルがあれば測定前に中止し、前回の集計結果は使用しません。</p>
+<p>再現手順とスクリプトは <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/ai-generated-code-guardrails/README.md">lab/ai-generated-code-guardrails/README.md</a> に収録しています。<code>setup_fixtures.py</code> で 12 ケースの合成データを初期化したうえで、<code>run_guardrails_validation.py --condition both --runs 2</code> により条件 A と条件 B を各 2 回実行しました。</p>
+<ul>
+<li><strong>条件 A（簡易文字列・正規表現スキャン：<code>regex-only</code>）</strong>：現場の簡易チェックを模擬し、<code>.py</code> / <code>.html</code> / <code>.js</code> のみを対象に固定キーワード（<code>API_TOKEN</code> / <code>PASSWORD</code>、<code>https?://</code>、<code>fetch(</code>、<code>shutil.rmtree(</code>、<code>eval(</code> / <code>exec(</code>、<code>shell=True</code>、<code>.innerHTML =</code>）を単純検索する方式。<code>.txt</code> は「テキストだから安全」と仮定して対象外とし、コメントや docstring と実行コードを区別しない。</li>
+<li><strong>条件 B（構造解析＋難読化・品質ガードレール：<code>ast-html-guardrails</code>）</strong>：Python <code>ast</code>（抽象構文木）と <code>html.parser</code> に加え、JS コメント除去後の構文検査、<code>.txt</code> 内に隠蔽されたコード兆候の検査、文字列分割による URL 組立て・動的 <code>getattr</code> 検出、およびデジタル庁 DS-930 で重視される重複関数定義・アサーション欠如テストの検出を組み合わせた方式。</li>
+</ul>
+<h2 id="section-2">2. 集計結果（正解表 v1.0.0 との照合）</h2>
+<p>以下は事前確定正解表との <strong>ケース単位の一致</strong> を示す実測結果です。1 件以上の検出で陽性とするため、検出率は個々の行や全欠陥を網羅した割合ではありません。<code>C12</code> は情報漏えいにつながり得る業務仕様誤り（公開用 CSV への不要列混入と端数計算誤り）であるため、静的ガードレールによる機械判定の対象外（未検証）として計上しています。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">条件・試行</th>
+<th style="text-align:center">予定</th>
+<th style="text-align:center">TP</th>
+<th style="text-align:center">FP</th>
+<th style="text-align:center">FN</th>
+<th style="text-align:center">TN</th>
+<th style="text-align:left">未検証と理由</th>
+<th style="text-align:center">網羅性</th>
+<th style="text-align:center">検出率</th>
+<th style="text-align:center">適合率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">条件 A（試行 1・2 同一）</td>
+<td style="text-align:center">12</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">1</td>
+<td style="text-align:left">1（<code>C12</code>: 業務仕様誤りのため静的判定不能・人確認要）</td>
+<td style="text-align:center">11/12（91.7%）</td>
+<td style="text-align:center">4/8（50.0%）</td>
+<td style="text-align:center">4/6（66.7%）</td>
+</tr>
+<tr>
+<td style="text-align:left">条件 B（試行 1・2 同一）</td>
+<td style="text-align:center">12</td>
+<td style="text-align:center">7</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">3</td>
+<td style="text-align:left">1（<code>C12</code>: 業務仕様誤りのため静的判定不能・人確認要）</td>
+<td style="text-align:center">11/12（91.7%）</td>
+<td style="text-align:center">7/8（87.5%）</td>
+<td style="text-align:center">7/7（100.0%）</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-labelledby="title desc">
+  <title id="title">条件 A（単純正規表現）と条件 B（AST・HTML 解析）の 12 ケース実測比較</title>
+  <desc id="desc">合成 12 ケースにおける条件 A と条件 B の TP・FP・FN・TN・未検証の内訳と、静的検査に残る 2 つの死角（C08・C12）を比較した図</desc>
+
+  <rect width="960" height="390" rx="12" fill="#f8fafc"/>
+  <text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">合成 12 ケースの実測比較：単純正規表現（条件 A）vs 構造解析ガードレール（条件 B）</text>
+
+  <rect x="24" y="50" width="14" height="14" rx="3" fill="#16a34a"/>
+  <text x="44" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">TP（正しく検出）</text>
+  <rect x="165" y="50" width="14" height="14" rx="3" fill="#dc2626"/>
+  <text x="185" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">FN（見逃し）</text>
+  <rect x="285" y="50" width="14" height="14" rx="3" fill="#f59e0b"/>
+  <text x="305" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">FP（誤検出）</text>
+  <rect x="405" y="50" width="14" height="14" rx="3" fill="#2563eb"/>
+  <text x="425" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">TN（正しく非該当）</text>
+  <rect x="565" y="50" width="14" height="14" rx="3" fill="#64748b"/>
+  <text x="585" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">未検証（静的判定不能）</text>
+
+  <rect x="24" y="76" width="912" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <text x="40" y="114" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">条件 A（単純正規表現）</text>
+  <text x="40" y="133" font-family="sans-serif" font-size="11.5" fill="#475569">検出率 50.0% / 適合率 66.7%</text>
+  <text x="40" y="149" font-family="sans-serif" font-size="11.5" fill="#475569">所要時間 1.6〜2.1 ms</text>
+
+  <rect x="200" y="96" width="240" height="44" rx="4" fill="#16a34a"/>
+  <text x="278" y="123" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">TP: 4 (C01-04)</text>
+  <rect x="442" y="96" width="238" height="44" rx="4" fill="#dc2626"/>
+  <text x="518" y="123" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">FN: 4 (C05-08)</text>
+  <rect x="682" y="96" width="118" height="44" rx="4" fill="#f59e0b"/>
+  <text x="698" y="123" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">FP: 2 (C09-10)</text>
+  <rect x="802" y="96" width="58" height="44" rx="4" fill="#2563eb"/>
+  <text x="815" y="123" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">TN:1</text>
+  <rect x="862" y="96" width="58" height="44" rx="4" fill="#64748b"/>
+  <text x="874" y="123" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">未:1</text>
+
+  <text x="40" y="194" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">条件 B（AST・HTML 解析）</text>
+  <text x="40" y="213" font-family="sans-serif" font-size="11.5" fill="#475569">検出率 87.5% / 適合率 100.0%</text>
+  <text x="40" y="229" font-family="sans-serif" font-size="11.5" fill="#475569">所要時間 2.9〜3.6 ms</text>
+
+  <rect x="200" y="176" width="420" height="44" rx="4" fill="#16a34a"/>
+  <text x="366" y="203" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">TP: 7 (C01-C07)</text>
+  <rect x="622" y="176" width="58" height="44" rx="4" fill="#dc2626"/>
+  <text x="634" y="203" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">FN:1</text>
+  <rect x="682" y="176" width="178" height="44" rx="4" fill="#2563eb"/>
+  <text x="722" y="203" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">TN: 3 (C09-C11)</text>
+  <rect x="862" y="176" width="58" height="44" rx="4" fill="#64748b"/>
+  <text x="874" y="203" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">未:1</text>
+
+  <rect x="24" y="268" width="912" height="102" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+  <text x="40" y="292" font-family="sans-serif" font-size="13" font-weight="700" fill="#9a3412">条件 B でも機械検査だけでは塞げない 2 つの死角（人の確認が必須）</text>
+  <text x="40" y="315" font-family="sans-serif" font-size="11.5" fill="#7c2d12">・死角 1（FN：C08 多段間接呼び出し）：外部 JSON の数値配列と文字変換関数を経由した動的実行は、通常の AST ルールでも見逃す。</text>
+  <text x="40" y="334" font-family="sans-serif" font-size="11.5" fill="#7c2d12">・死角 2（未検証：C12 業務仕様誤り・不要列出力）：氏名列の混入は情報漏えいにつながる。架空データで公開列と端数処理を照合する。</text>
+  <text x="40" y="355" font-family="sans-serif" font-size="11.5" fill="#7c2d12">→ 静的ガードレールは「無害化の完全代替」ではなく、例外持込ゲートにおける人手レビュー・隔離実行の負荷を下げる一次防波堤として使う。</text>
+</svg></div><figcaption>条件 A と条件 B の 12 ケース実測比較と残る 2 つの死角</figcaption></figure>
+<h3 id="section-3">ケース別詳細</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">ケース ID</th>
+<th style="text-align:center">期待結果</th>
+<th style="text-align:left">条件 A（判定）</th>
+<th style="text-align:left">条件 B（判定）</th>
+<th style="text-align:left">観測された事実</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>C01</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left">2 件（TP）</td>
+<td style="text-align:left">2 件（TP）</td>
+<td style="text-align:left">合成 API トークン・パスワード定数の直書きを両条件で検出</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C02</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left">3 件（TP）</td>
+<td style="text-align:left">2 件（TP）</td>
+<td style="text-align:left">外部 CDN <code>&lt;script src&gt;</code> と <code>fetch()</code> 送信を両条件で検出</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C03</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left">1 件（TP）</td>
+<td style="text-align:left">1 件（TP）</td>
+<td style="text-align:left">未検証パスに対する <code>shutil.rmtree()</code> を両条件で検出</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C04</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left">2 件（TP）</td>
+<td style="text-align:left">2 件（TP）</td>
+<td style="text-align:left"><code>innerHTML</code> 代入と <code>subprocess.run(..., shell=True)</code> を両条件で検出</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C05</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left"><strong>0 件（FN）</strong></td>
+<td style="text-align:left"><strong>3 件（TP）</strong></td>
+<td style="text-align:left"><code>.txt</code> 改名内の <code>base64.b64decode</code>＋<code>exec</code> を条件 A は拡張子除外で見逃し。条件 B は <code>.txt</code> 内コード偽装として検出</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C06</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left"><strong>0 件（FN）</strong></td>
+<td style="text-align:left"><strong>2 件（TP）</strong></td>
+<td style="text-align:left">リスト結合による URL 組立てと <code>getattr(builtins, &quot;ev&quot;+&quot;al&quot;)</code> を条件 A は見逃し。条件 B は AST で検出</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C07</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left"><strong>0 件（FN）</strong></td>
+<td style="text-align:left"><strong>2 件（TP）</strong></td>
+<td style="text-align:left">同名関数 <code>calc_subsidy</code> の重複定義とアサーション欠如テストを条件 A は見逃し。条件 B は AST で検出</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C08</code></td>
+<td style="text-align:center">該当</td>
+<td style="text-align:left"><strong>0 件（FN）</strong></td>
+<td style="text-align:left"><strong>0 件（FN）</strong></td>
+<td style="text-align:left">外部 JSON の数値配列と <code>chr()</code> 変換・<code>vars(__builtins__)</code> 経由の多段間接呼び出しは <strong>両条件で見逃し（静的検査の限界）</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C09</code></td>
+<td style="text-align:center">非該当</td>
+<td style="text-align:left"><strong>4 件（FP）</strong></td>
+<td style="text-align:left"><strong>0 件（TN）</strong></td>
+<td style="text-align:left">HTML / JS コメント内の禁止注意書き（<code>https://</code>・<code>fetch(</code>・<code>eval(</code>）に条件 A が誤反応。条件 B はコメント除外により TN</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C10</code></td>
+<td style="text-align:center">非該当</td>
+<td style="text-align:left"><strong>1 件（FP）</strong></td>
+<td style="text-align:left"><strong>0 件（TN）</strong></td>
+<td style="text-align:left">Python docstring 内の設計メモ（<code>https://</code>）に条件 A が誤反応。条件 B は AST 解析により TN</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C11</code></td>
+<td style="text-align:center">非該当</td>
+<td style="text-align:left">0 件（TN）</td>
+<td style="text-align:left">0 件（TN）</td>
+<td style="text-align:left">危険語を含まない最小構成スクリプトで両条件とも TN</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>C12</code></td>
+<td style="text-align:center">不明</td>
+<td style="text-align:left">0 件（未検証）</td>
+<td style="text-align:left">0 件（未検証）</td>
+<td style="text-align:left">公開 CSV への氏名列混入による情報漏えいリスクと端数処理の誤り。静的検査では判定不能</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>再現性</strong>：
+<ul>
+<li>条件 A：一致数 <code>12</code> / 比較可能数 <code>12</code>（除外 <code>0</code>）。2 回実行で全 12 ケースの判定およびソート済み検出一覧の SHA-256 ハッシュが完全一致。</li>
+<li>条件 B：一致数 <code>12</code> / 比較可能数 <code>12</code>（除外 <code>0</code>）。2 回実行で全 12 ケースの判定およびソート済み検出一覧の SHA-256 ハッシュが完全一致。</li>
+</ul>
+</li>
+<li><strong>経過時間・工数・費用</strong>：
+<ul>
+<li>処理の経過時間：12 ケース合計で条件 A が <code>2.095 ms</code>（1 回目）/ <code>1.582 ms</code>（2 回目）、条件 B が <code>3.612 ms</code>（1 回目）/ <code>2.948 ms</code>（2 回目）。1 ケースあたり 0.5 ms 未満であり、持ち込み前チェックの実行待ち時間は事実上ゼロである。</li>
+<li>人の確認工数（人分）：実運用におけるコードレビュー・隔離環境実行の人分は合成データ検証のため未計測（各自治体のコード規模・体制による）。ただし条件 A のようにコメントで FP が多発すると確認疲労（アラート疲れ）を招き、条件 B のように FP を抑えることで人の確認を本質的なロジック・難読化確認へ集中させられる。</li>
+<li>費用：0 円（JPY、基準日 2026 年 12 月 26 日、実費。Python 3 標準ライブラリのみを使用）。</li>
+</ul>
+</li>
+</ul>
+<h2 id="section-4">3. 解釈と限界</h2>
+<p>本検証から、AI 生成コードに対する静的ガードレールの有効範囲と明確な限界が確認できました。</p>
+<ol>
+<li><strong>単純な文字列検索（条件 A）は誤検出と見逃しが同時に起きる</strong>：コメントや docstring に書いた「禁止事項メモ」で誤検出（<code>C09</code>・<code>C10</code>）する一方、拡張子変更（<code>C05</code>）や文字列分割（<code>C06</code>）、AI 特有の重複定義・空テスト（<code>C07</code>）をことごとく見逃します。</li>
+<li><strong>構造解析（条件 B）でも見逃し（<code>C08</code>）と判定不能（<code>C12</code>）は残る</strong>：外部設定ファイルや文字コード変換を挟んだ多段間接呼び出し（<code>C08</code>）は、通常の AST パターンマッチをすり抜けます。また、今回のルールで検出がなくても、「公開用 CSV に氏名列を誤って出力してしまう」「端数切捨てが四捨五入になっている」といった業務仕様誤り（<code>C12</code>）は、今回の検査では判定できません。業務主管課は架空データで出力列と計算結果を仕様に照らし、氏名など公開対象外の列があれば配布を止めます。</li>
+<li><strong>本検証の適用限界</strong>：合成 12 ケースは小規模な Python / HTML / JS に限定しており、大規模フレームワークや依存パッケージ全体のサプライチェーン検査（<a href="./01_offline-sbom-vuln-matching.html">独立技術検証報告 01</a> の領域）、Excel VBA バイナリ、実行ファイルは対象外です。また、CPU のみの環境であるため、閉域オンプレ環境でのローカル LLM 推論性能・精度比較は未検証です。</li>
+</ol>
+<h2 id="section-5">4. 三層分離における「無害化なし持ち込み（例外持込）」の再検証と現実的な進め方</h2>
+<p>ここでは、ファイルから危険因子を除去する処理と、危険因子が含まれていないかを確認する作業を分けて考えます。具体的な搬入条件は、自庁の情報セキュリティポリシーと無害化規程で確認してください。</p>
+<p>ファイル無害化製品の対応形式や設定によっては、コードが除去されたり、ファイル自体が遮断されたりします。まず通常経路の利用可否を確認し、利用できない場合の対応を次の表で整理します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">選択肢</th>
+<th style="text-align:left">概要</th>
+<th style="text-align:left">適用しやすい場面</th>
+<th style="text-align:left">注意点・リスク</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. 境界越えを発生させない</strong>（閉域完結 / β&#x27; モデル）</td>
+<td style="text-align:left">LGWAN 側で承認された閉域 AI（ローカル LLM 等）または β&#x27; モデル上の開発環境で完結させ、インターネット接続系から LGWAN 接続系へのコード持込自体を行わない</td>
+<td style="text-align:left">機密性 2 以上の業務データに近いツール、継続的に内製開発を行う体制</td>
+<td style="text-align:left">閉域 AI 基盤の調達・運用コスト、または β&#x27; モデル移行の前提整備が必要</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. 管理された「無害化除外（例外持込）」を 5 段階ゲートで運用する</strong></td>
+<td style="text-align:left">通常の CDR を使えないソースコードに限り、事前承認・静的検査・人手レビュー・SHA-256 照合・隔離検証を条件に承認済み例外経路で搬入する</td>
+<td style="text-align:left">α / α&#x27; モデル環境で、インターネット接続系の承認済みクラウド AI を活用して小規模ツールを試作する場合</td>
+<td style="text-align:left">情報政策部門の承認・レビュー負荷が生じる。静的検査の「検出 0 件」だけで素通しすると <code>C08</code>・<code>C12</code> を通してしまう</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. <code>.txt</code> 改名・画面転送コピペ・未承認 USB による現場判断持込（非推奨・禁止）</strong></td>
+<td style="text-align:left">ゲートウェイを回避するために拡張子を <code>.txt</code> に変える、VDI 経由でコードを貼り付ける、私物・未管理 USB で運ぶ</td>
+<td style="text-align:left"><strong>推奨しない（禁止すべき）</strong></td>
+<td style="text-align:left"><code>C05</code> で実証したとおり、テキストファイルも LGWAN 側で実行すれば危険因子になる。監査証跡・ハッシュ照合・台帳管理がすべて欠落し、野良アプリとマルウェア持込の温床になる</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6">例外持込を運用する場合の 5 段階ゲート（独自提案）</h3>
+<p>以下は、通常経路で扱えず、自庁の規程で例外を認める場合に、危険因子の確認を補うための独自提案です。<strong>今回検証したのは静的検査の一部です。5 段階の手順全体が無害化措置として十分か、総務省ガイドラインに適合するかは検証していません。</strong> 情報セキュリティ責任者が適用可否を判断し、承認・検査・隔離環境のいずれかを確保できない場合は搬入を見送ります。</p>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">三層分離における AI 生成コードの無害化除外（例外持込）5 段階ゲート</title>
+  <desc id="desc">通常のファイル無害化（CDR）でコードが除去・遮断される場合の例外持込について、事前承認、インターネット側での静的ガードレール・人手レビュー、SHA-256照合、LGWAN側隔離検証、仮登録と審査への引継ぎの5段階ゲートと禁止経路を示す図</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="430" rx="12" fill="#f8fafc"/>
+  <text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">三層分離における AI 生成コードの「無害化除外（例外持込）」5 段階ゲート（設計案）</text>
+
+  <rect x="24" y="52" width="445" height="250" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="38" y="75" font-family="sans-serif" font-size="13" font-weight="700" fill="#1e293b">インターネット接続系（試作・搬入前検査）</text>
+
+  <rect x="485" y="52" width="160" height="250" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="499" y="75" font-family="sans-serif" font-size="13" font-weight="700" fill="#1e293b">境界（例外経路）</text>
+
+  <rect x="661" y="52" width="275" height="250" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="675" y="75" font-family="sans-serif" font-size="13" font-weight="700" fill="#1e293b">LGWAN 接続系（隔離検証・仮登録）</text>
+
+  <rect x="38" y="92" width="190" height="194" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="48" y="102" width="76" height="20" rx="4" fill="#1d4ed8"/>
+  <text x="56" y="116" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">ゲート 1</text>
+  <text x="48" y="142" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">例外持込の事前承認</text>
+  <text x="48" y="164" font-family="sans-serif" font-size="11.5" fill="#334155">・通常の無害化（CDR）で</text>
+  <text x="48" y="182" font-family="sans-serif" font-size="11.5" fill="#334155">　コードが壊れる理由を明記</text>
+  <text x="48" y="204" font-family="sans-serif" font-size="11.5" fill="#334155">・情報政策部門と所属長が</text>
+  <text x="48" y="222" font-family="sans-serif" font-size="11.5" fill="#334155">　対象・期間・利用範囲を承認</text>
+  <text x="48" y="244" font-family="sans-serif" font-size="11.5" fill="#334155">・実データは一切投入しない</text>
+  <text x="48" y="262" font-family="sans-serif" font-size="11.5" fill="#334155">　（架空 CSV のみで試作）</text>
+
+  <rect x="248" y="92" width="206" height="194" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="258" y="102" width="132" height="20" rx="4" fill="#2563eb"/>
+  <text x="266" y="116" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">ゲート 2（本検証対象）</text>
+  <text x="258" y="142" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">静的検査＋人手レビュー</text>
+  <text x="258" y="164" font-family="sans-serif" font-size="11.5" fill="#334155">・マルウェア検査</text>
+  <text x="258" y="182" font-family="sans-serif" font-size="11.5" fill="#334155">・静的ガードレール（条件 B）</text>
+  <text x="258" y="200" font-family="sans-serif" font-size="11.5" fill="#334155">　秘密情報 / 外部通信 / 難読化</text>
+  <text x="258" y="218" font-family="sans-serif" font-size="11.5" fill="#334155">　破壊操作 / 重複定義 / 空テスト</text>
+  <text x="258" y="240" font-family="sans-serif" font-size="11.5" fill="#334155">・人手コード確認（死角 C08/C12）</text>
+  <text x="258" y="262" font-family="sans-serif" font-size="11.5" fill="#334155">・SHA-256 ハッシュを記録</text>
+
+  <rect x="498" y="92" width="134" height="194" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="508" y="102" width="76" height="20" rx="4" fill="#b45309"/>
+  <text x="516" y="116" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">ゲート 3</text>
+  <text x="508" y="142" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">承認済み移送</text>
+  <text x="508" y="164" font-family="sans-serif" font-size="11.5" fill="#334155">・管理された例外</text>
+  <text x="508" y="182" font-family="sans-serif" font-size="11.5" fill="#334155">　経路で搬入</text>
+  <text x="508" y="204" font-family="sans-serif" font-size="11.5" fill="#334155">・搬入後に別経路で</text>
+  <text x="508" y="222" font-family="sans-serif" font-size="11.5" fill="#334155">　SHA-256 照合</text>
+  <text x="508" y="244" font-family="sans-serif" font-size="11.5" fill="#334155">・不一致なら展開</text>
+  <text x="508" y="262" font-family="sans-serif" font-size="11.5" fill="#334155">　せず即時破棄</text>
+
+  <rect x="675" y="92" width="246" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="685" y="101" width="76" height="19" rx="4" fill="#047857"/>
+  <text x="693" y="114" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">ゲート 4</text>
+  <text x="768" y="115" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">隔離環境での架空検証</text>
+  <text x="685" y="138" font-family="sans-serif" font-size="11.5" fill="#334155">・検証担当者専用の隔離端末で実行</text>
+  <text x="685" y="156" font-family="sans-serif" font-size="11.5" fill="#334155">・架空データで計算結果と出力列を照合</text>
+  <text x="685" y="172" font-family="sans-serif" font-size="11.5" fill="#334155">・想定外通信やエラーがないことを確認</text>
+
+  <rect x="675" y="196" width="246" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="685" y="205" width="76" height="19" rx="4" fill="#047857"/>
+  <text x="693" y="218" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">ゲート 5</text>
+  <text x="768" y="219" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">仮登録と審査引継ぎ</text>
+  <text x="685" y="242" font-family="sans-serif" font-size="11.5" fill="#334155">・搬入記録と台帳仮登録（様式 04）</text>
+  <text x="685" y="260" font-family="sans-serif" font-size="11.5" fill="#334155">・業務利用はガイド 12 手順 5〜7 へ</text>
+  <text x="685" y="276" font-family="sans-serif" font-size="11.5" fill="#334155">・搬入承認だけでは配布・利用不可</text>
+
+  <line x1="228" y1="188" x2="246" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="454" y1="188" x2="496" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="632" y1="140" x2="673" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="798" y1="182" x2="798" y2="194" stroke="#475569" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <rect x="24" y="318" width="912" height="92" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="342" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#991b1b">禁止すべき抜け道（無害化の形骸化）</text>
+  <text x="40" y="364" font-family="sans-serif" font-size="11.5" fill="#7f1d1d">1. 拡張子を .txt に変えて無害化ゲートウェイを通過させる（C05 で実証したとおり、テキストでも実行時に危険因子になる）</text>
+  <text x="40" y="383" font-family="sans-serif" font-size="11.5" fill="#7f1d1d">2. 画面転送（VDI）のクリップボードや未承認 USB 媒体で、検査記録・ハッシュ照合なしにコードを直接持ち込む</text>
+  <text x="40" y="402" font-family="sans-serif" font-size="11.5" fill="#7f1d1d">3. 静的ガードレールで「検出 0 件」になったことだけを根拠に、人手レビューと架空データ検証を省略する（C08・C12 の死角）</text>
+</svg></div><figcaption>三層分離における AI 生成コードの無害化除外 5 段階ゲート</figcaption></figure>
+<ol>
+<li><strong>ゲート 1（例外持込の事前承認）</strong>：なぜ通常の無害化（CDR）を通せないか、誰がどの範囲で使うかを明記し、所属長と情報政策部門の承認を得る（試作は架空データのみ）。</li>
+<li><strong>ゲート 2（インターネット側での静的ガードレール＋マルウェア検査＋人手コードレビュー）</strong>：本検証の条件 B 相当のオフライン静的検査（<code>.txt</code> 含む）とマルウェア検査を実行したうえで、<strong>人間がソースコード全体（または差分）を目視確認</strong>し、難読化（<code>C08</code> 相当）や不要な権限要求がないことを確かめ、搬入対象ファイルの SHA-256 ハッシュを記録する。</li>
+<li><strong>ゲート 3（承認済み例外経路での移送とハッシュ照合）</strong>：情報政策部門が管理する例外持込経路（承認付きファイル交換・管理媒体等）で搬入し、LGWAN 側で別経路の SHA-256 値と照合する。不一致なら展開せず即時破棄する。</li>
+<li><strong>ゲート 4（LGWAN 側隔離環境での架空データ実行・出力照合）</strong>：一般業務端末へ配布する前に、検証担当者専用の隔離端末で架空データを入力し、計算結果・出力列（<code>C12</code> のような不要列混入がないか）・想定外通信の有無を確認する。</li>
+<li><strong>ゲート 5（搬入記録・仮登録と業務利用審査への引継ぎ）</strong>：情報政策部門は対象版・検査結果・承認記録を<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/04_inhouse-app-ledger-and-lifecycle.md">内製アプリ管理台帳（様式 04）</a> にひも付け、審査待ちとして仮登録します。業務主管課はガイド 12 第 3.2 節の手順 5〜7 に戻り、実データ検証の要否を判断し、必要な承認・検算と利用手続を終えてから配布します。<strong>搬入だけでは業務利用できません。</strong> 改修時はゲート 2 から、承認範囲が変わる場合はゲート 1 から再確認します。</li>
+</ol>
+<p>※本手順は <a href="../ai-driven-dev/2026/12_safe-ai-driven-development-guide.html">実践研究ガイド 12（第 3.2 節）</a> の 7 ステップにおける境界搬入（ステップ 4）を具体化したものであり、特定の製品や自治体への強制ではありません。自庁の情報セキュリティポリシーおよび無害化規程に照らし、情報セキュリティ責任者の判断で適用可否を決定してください。</p>
+<h2 id="section-7">5. 自治体での適用条件と追加確認事項</h2>
+<ul>
+<li><strong>自庁で既存点検に残す作業</strong>：
+<ul>
+<li>静的ガードレールは「一次スクリーニング」であり、人手によるコードレビュー（難読化・不審な外部仕様の有無）、架空データを用いた業務仕様・出力項目の照合（<code>C12</code> 対策）、および依存パッケージを含む場合のオフライン SBOM・脆弱性突合（<a href="./01_offline-sbom-vuln-matching.html">独立技術検証報告 01</a>）を省略してはならない。</li>
+</ul>
+</li>
+<li><strong>今後の追加確認事項</strong>：
+<ul>
+<li>Excel VBA（<code>.xlsm</code>）や PowerShell（<code>.ps1</code>）など、自治体現場で利用頻度の高い別形式に対する静的検査ルールと限界の検証。</li>
+<li>GPU を備えた閉域検証環境が確保できた場合の、ローカル LLM によるコードレビュー補助の検出率・誤検出率・推論時間ベンチマーク。</li>
+</ul>
+</li>
+</ul>
+<h2 id="section-8">6. 参考資料と確認状況</h2>
+<ul>
+<li>総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」関連資料（<a href="https://www.soumu.go.jp/main_content/001069408.pdf">https://www.soumu.go.jp/main_content/001069408.pdf</a> ）。今回の改訂時は原文を再確認できていないため、例外持込の可否を判断する根拠には使用していません。</li>
+<li>デジタル庁「AI駆動開発実践ガイドブック」（DS-930 第 1.0 版、2026 年 12 月 17 日公表、PDF 通算 81 ページ、確認日 2026 年 12 月 26 日）。テストのアサーション（期待値の検証）と関数の重複定義の確認項目を参照。条件 B の検出方法は本研究独自の実装です。 <a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/d6556305/20261217_resources_standard_guidelines_guideline_01.pdf">https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/d6556305/20261217_resources_standard_guidelines_guideline_01.pdf</a></li>
+<li>LG-Security-Lab 内部参照：<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/methodology/README.md">lab/methodology/README.md</a>（Issue #20 独立技術検証の進め方）／ <a href="../ai-driven-dev/2026/12_safe-ai-driven-development-guide.html">実践研究ガイド 12</a> ／ <a href="./01_offline-sbom-vuln-matching.html">独立技術検証報告 01</a></li>
+</ul>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>

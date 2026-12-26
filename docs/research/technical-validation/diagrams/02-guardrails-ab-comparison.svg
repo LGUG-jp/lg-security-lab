@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-labelledby="title desc">
+  <title id="title">条件 A（単純正規表現）と条件 B（AST・HTML 解析）の 12 ケース実測比較</title>
+  <desc id="desc">合成 12 ケースにおける条件 A と条件 B の TP・FP・FN・TN・未検証の内訳と、静的検査に残る 2 つの死角（C08・C12）を比較した図</desc>
+
+  <rect width="960" height="390" rx="12" fill="#f8fafc" />
+  <text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">合成 12 ケースの実測比較：単純正規表現（条件 A）vs 構造解析ガードレール（条件 B）</text>
+
+  <rect x="24" y="50" width="14" height="14" rx="3" fill="#16a34a" />
+  <text x="44" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">TP（正しく検出）</text>
+  <rect x="165" y="50" width="14" height="14" rx="3" fill="#dc2626" />
+  <text x="185" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">FN（見逃し）</text>
+  <rect x="285" y="50" width="14" height="14" rx="3" fill="#f59e0b" />
+  <text x="305" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">FP（誤検出）</text>
+  <rect x="405" y="50" width="14" height="14" rx="3" fill="#2563eb" />
+  <text x="425" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">TN（正しく非該当）</text>
+  <rect x="565" y="50" width="14" height="14" rx="3" fill="#64748b" />
+  <text x="585" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">未検証（静的判定不能）</text>
+
+  <rect x="24" y="76" width="912" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+
+  <text x="40" y="114" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">条件 A（単純正規表現）</text>
+  <text x="40" y="133" font-family="sans-serif" font-size="11.5" fill="#475569">検出率 50.0% / 適合率 66.7%</text>
+  <text x="40" y="149" font-family="sans-serif" font-size="11.5" fill="#475569">所要時間 1.6〜2.1 ms</text>
+
+  <rect x="200" y="96" width="240" height="44" rx="4" fill="#16a34a" />
+  <text x="278" y="123" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">TP: 4 (C01-04)</text>
+  <rect x="442" y="96" width="238" height="44" rx="4" fill="#dc2626" />
+  <text x="518" y="123" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">FN: 4 (C05-08)</text>
+  <rect x="682" y="96" width="118" height="44" rx="4" fill="#f59e0b" />
+  <text x="698" y="123" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">FP: 2 (C09-10)</text>
+  <rect x="802" y="96" width="58" height="44" rx="4" fill="#2563eb" />
+  <text x="815" y="123" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">TN:1</text>
+  <rect x="862" y="96" width="58" height="44" rx="4" fill="#64748b" />
+  <text x="874" y="123" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">未:1</text>
+
+  <text x="40" y="194" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e293b">条件 B（AST・HTML 解析）</text>
+  <text x="40" y="213" font-family="sans-serif" font-size="11.5" fill="#475569">検出率 87.5% / 適合率 100.0%</text>
+  <text x="40" y="229" font-family="sans-serif" font-size="11.5" fill="#475569">所要時間 2.9〜3.6 ms</text>
+
+  <rect x="200" y="176" width="420" height="44" rx="4" fill="#16a34a" />
+  <text x="366" y="203" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">TP: 7 (C01-C07)</text>
+  <rect x="622" y="176" width="58" height="44" rx="4" fill="#dc2626" />
+  <text x="634" y="203" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">FN:1</text>
+  <rect x="682" y="176" width="178" height="44" rx="4" fill="#2563eb" />
+  <text x="722" y="203" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">TN: 3 (C09-C11)</text>
+  <rect x="862" y="176" width="58" height="44" rx="4" fill="#64748b" />
+  <text x="874" y="203" font-family="sans-serif" font-size="12" font-weight="700" fill="#ffffff">未:1</text>
+
+  <rect x="24" y="268" width="912" height="102" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4" />
+  <text x="40" y="292" font-family="sans-serif" font-size="13" font-weight="700" fill="#9a3412">条件 B でも機械検査だけでは塞げない 2 つの死角（人の確認が必須）</text>
+  <text x="40" y="315" font-family="sans-serif" font-size="11.5" fill="#7c2d12">・死角 1（FN：C08 多段間接呼び出し）：外部 JSON の数値配列と文字変換関数を経由した動的実行は、通常の AST ルールでも見逃す。</text>
+  <text x="40" y="334" font-family="sans-serif" font-size="11.5" fill="#7c2d12">・死角 2（未検証：C12 業務仕様誤り・不要列出力）：氏名列の混入は情報漏えいにつながる。架空データで公開列と端数処理を照合する。</text>
+  <text x="40" y="355" font-family="sans-serif" font-size="11.5" fill="#7c2d12">→ 静的ガードレールは「無害化の完全代替」ではなく、例外持込ゲートにおける人手レビュー・隔離実行の負荷を下げる一次防波堤として使う。</text>
+</svg>
