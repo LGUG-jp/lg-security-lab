@@ -406,10 +406,10 @@
         "procurement"
       ],
       "theme": "governance",
-      "version": "第1.3版",
+      "version": "第1.4版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-24",
+      "updated_at": "2026-12-26",
       "reference_date": "2026-12-24",
       "published": true,
       "featured": false,
@@ -548,10 +548,10 @@
         "procurement"
       ],
       "theme": "architecture",
-      "version": "第1.1版",
+      "version": "第1.2版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-23",
+      "updated_at": "2026-12-26",
       "reference_date": "2026-12-23",
       "published": true,
       "featured": false,
@@ -730,10 +730,10 @@
         "procurement"
       ],
       "theme": "architecture",
-      "version": "第1.1版",
+      "version": "第1.2版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-23",
+      "updated_at": "2026-12-26",
       "reference_date": "2026-12-17",
       "published": true,
       "featured": false,
@@ -1575,6 +1575,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-26",
+      "label": "研究・実務ガイド",
+      "title": "ネットワーク・閉域環境・制度研究の点検手順を更新",
+      "summary": "アクセス判定、端末ごとの更新状況、評価書の監査欄と未実施の回答方法を整理しました。",
+      "item_id": "research-11-policy-gap"
+    },
     {
       "date": "2026-12-26",
       "label": "研究・実務ガイド",

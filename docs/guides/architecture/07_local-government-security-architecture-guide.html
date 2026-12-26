@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.1版）</title>
+<title>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.2版）</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
@@ -131,15 +131,18 @@ footer { margin-top: 3em; color: #435773 }
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.1版）</h1>
+<h1>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.2版）</h1>
 <blockquote>
 <p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）<br />
 <strong>収録先</strong>：<code>docs/guides/architecture/07_local-government-security-architecture-guide.md</code><br />
-<strong>版・情報基準日</strong>：第1.1版 ／ 2026年（令和8年）12月17日<br />
+<strong>版・情報基準日</strong>：第1.2版 ／ 2026年（令和8年）12月17日<br />
 <strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
 </blockquote>
 <blockquote>
 <p><strong>改訂記録</strong>　第1.1版（2026年12月23日）「一つの申請を受付から保存まで追う」を追加。情報基準日は変更なし。</p>
+</blockquote>
+<blockquote>
+<p><strong>改訂記録</strong>　第1.2版（2026年12月26日）接続時の判定を点検表に追加し、稼働率の対象を明記。情報基準日は変更していません。</p>
 </blockquote>
 <p><strong>一つの申請を受付から保存まで追う（実務提案）</strong></p>
 <p><strong>何が分かったか</strong>　ネットワークのモデル名だけでは、個々のデータが通る経路や障害時に調査できる範囲は分かりません。扱う情報、接続条件、運用の分担を組み合わせて判断します（第3〜6章）。</p>
@@ -331,7 +334,7 @@ footer { margin-top: 3em; color: #435773 }
 <td style="text-align:left"><strong>令和6年（2024年）10月</strong></td>
 <td style="text-align:left"><strong>第五次LGWAN</strong> 運用開始（LGCS提供開始）</td>
 <td style="text-align:left">現行基盤（J-LIS）</td>
-<td style="text-align:left">第四次LGWAN（令和8年3月に並行稼働期間終了）から移行。直接接続方式の推奨、東西冗長（稼働率99.99%）、<strong>LGWANガバメントクラウド接続サービス（LGCS）</strong>を整備。</td>
+<td style="text-align:left">第四次LGWAN（令和8年3月に並行稼働期間終了）から移行。直接接続方式の推奨、東西冗長、<strong>LGWANガバメントクラウド接続サービス（LGCS）</strong>を整備。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>令和7年（2025年）〜令和8年（2026年）</strong></td>
@@ -769,7 +772,7 @@ footer { margin-top: 3em; color: #435773 }
 <h3 id="section-16">5.2 ガバメントクラウドへの接続方式と第五次LGWAN（LGCS）</h3>
 <p>ガバメントクラウドと庁内システム（マイナンバー利用事務系等）との接続には、インターネット回線を経由せず日本国内に閉じた閉域ネットワーク接続が求められます。なお、かつてデジタル庁が検証参画団体向けに調達・提供していた「ガバメントクラウド接続サービス（NaaS）」は<strong>令和5年度（2023年度）で提供を終了</strong>しており、現在は国による回線の一括調達は行われていません。各地方公共団体（または共同利用団体等）が要件やコストに応じて回線を調達・選択する運用となっており、主な接続パターンは以下の4つです。</p>
 <ol>
-<li><strong>LGWANガバメントクラウド接続サービス（略称：LGCS、第五次LGWAN機能）を経由する方法</strong>：令和6年（2024年）10月中旬に運用開始した<strong>第五次LGWAN</strong>（第四次LGWANは令和8年3月に並行稼働期間終了）で新たに整備された接続機能。都道府県ノード接続方式または<strong>直接接続方式（強く推奨）</strong>により、マルチキャリア・東西冗長（ネットワーク稼働率99.99%）でAWS / Google Cloud / Azure / OCI等のガバメントクラウド接続点まで閉域接続を提供します。</li>
+<li><strong>LGWANガバメントクラウド接続サービス（略称：LGCS、第五次LGWAN機能）を経由する方法</strong>：令和6年（2024年）10月中旬に運用開始した<strong>第五次LGWAN</strong>（第四次LGWANは令和8年3月に並行稼働期間終了）で新たに整備された接続機能。都道府県ノード接続方式または<strong>直接接続方式（強く推奨）</strong>により、マルチキャリア・東西冗長でAWS / Google Cloud / Azure / OCI等のガバメントクラウド接続点まで閉域接続を提供します。 <a href="https://www.soumu.go.jp/main_content/000986171.pdf">J-LISの説明資料（3ページ）</a>にある99.99%は、直接接続の構成図に示されたネットワーク稼働率です。個別の業務アプリの実測値や契約上の保証値とは区別し、保証対象の区間と条件を契約書で確認します。</li>
 <li><strong>地方公共団体から専用回線等で直接接続する方法（個別調達回線）</strong>：各地方公共団体が要件や投資対効果を踏まえ、国内完結・閉域の通信回線サービスを個別調達して庁舎からガバメントクラウドへ直接接続する方式です。</li>
 <li><strong>ASP／ベンダーのデータセンター（DC）を経由して接続する方法</strong>：既存の庁舎〜ベンダーDC間の回線等を活用してDCで接続を集約し、DCからガバメントクラウドへ専用回線で接続する方式です（複数団体の共同利用型ではIPアドレス重複対策やCIDR管理が重要になります）。</li>
 <li><strong>都道府県WAN等の地域イントラネット（地域回線）を経由して接続する方法</strong>：既存の都道府県WAN等の地域回線を活用し、地域回線内のデータセンター等から敷設した回線でガバメントクラウドへ接続する方式です。</li>
@@ -974,6 +977,7 @@ footer { margin-top: 3em; color: #435773 }
 <ul>
 <li>[ ] <strong>Identity</strong>：全職員IDの定期棚卸し、特権IDのライフサイクル管理、重要システム・クラウドへのMFA適用ができているか。</li>
 <li>[ ] <strong>Device</strong>：全業務用端末（モバイル・テレワーク端末含む）の資産管理、自動パッチ適用、暗号化、EPP/EDR導入状況を把握しているか。</li>
+<li>[ ] <strong>Validation（検証）</strong>：アクセス要求の都度、利用者と端末の状態を確認し、必要な接続先だけを許可しているか。</li>
 <li>[ ] <strong>Telemetry / 監視</strong>：セキュリティクラウド・EDR・主要システムのログが保全され、有事に「誰が・いつ・何をしたか」を追跡できるか。</li>
 <li>[ ] 公開Webシステム・外部委託システムの脆弱性診断・ASM（地方版ASMの活用検討含む）の実施計画と事前承認手順が整っているか。</li>
 </ul>

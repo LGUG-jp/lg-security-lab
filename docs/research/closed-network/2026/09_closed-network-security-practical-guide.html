@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>閉域環境セキュリティ実践研究ガイド（第1.1版）</title>
+<title>閉域環境セキュリティ実践研究ガイド（第1.2版）</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
@@ -109,20 +109,23 @@ footer { margin-top: 3em; color: #435773 }
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>閉域環境セキュリティ実践研究ガイド（第1.1版）</h1>
+<h1>閉域環境セキュリティ実践研究ガイド（第1.2版）</h1>
 <blockquote>
 <p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）
 <strong>収録先</strong>：<code>docs/research/closed-network/2026/09_closed-network-security-practical-guide.md</code>
-<strong>版・情報基準日</strong>：第1.1版 ／ 2026年（令和8年）12月23日
+<strong>版・情報基準日</strong>：第1.2版 ／ 2026年（令和8年）12月23日
 <strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
 </blockquote>
 <blockquote>
 <p><strong>改訂記録</strong>　第1.1版（2026年12月23日）更新状況を確認する手順を冒頭に追加。</p>
 </blockquote>
+<blockquote>
+<p><strong>改訂記録</strong>　第1.2版（2026年12月26日）端末単位での更新確認と接続時の課題を整理。情報基準日は変更していません。</p>
+</blockquote>
 <p><strong>更新対象と適用済みの台数を照合する（実務提案）</strong></p>
 <p><strong>何が分かったか</strong>　閉域内でも、OSとアプリでは更新経路や自動更新の仕組みが異なります。OSの更新記録だけでは、端末に入っているアプリの更新状況は分かりません。</p>
 <p><strong>自治体にどう関係するか</strong>　例えば窓口端末で使うPDF閲覧ソフトが保守契約の対象外で、庁内の配布担当も決まっていなければ、更新が必要になっても対応が遅れます。</p>
-<p><strong>明日から何をすればよいか</strong>　主管課と情報システム担当で窓口業務を一つ選び、資産台帳にあるアプリの導入台数と、保守報告書で更新後の版を確認できた台数を照合します。差があれば未確認端末を特定し、担当者と再確認日を決めます。報告書に記載がなければ、第6章の照会例を使って保守事業者に確認します。</p>
+<p><strong>明日から何をすればよいか</strong>　主管課と情報システム担当で窓口業務を一つ選び、資産台帳と保守報告書を端末管理番号で突き合わせ、対象アプリと適用済みの版を端末ごとに確認します。差があれば未確認端末を特定し、担当者と再確認日を決めます。報告書に記載がなければ、第6章の照会例を使って保守事業者に確認します。</p>
 <h2 id="section-1">本資料の位置づけと読み方</h2>
 <p>本ガイドは、日本の地方公共団体が運用する閉域環境（物理隔離、LGWAN 経由、限定外部通信、ガバメントクラウド閉域接続）において、パッチ適用・ソフトウェア更新・脆弱性把握を実務として成立させるための前提整理と課題マップを示します（Issue #83・設計方針 <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/research-policy.md">planning/research-policy.md</a> に準拠）。</p>
 <p><a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（07）</a> が制度・三層分離・将来構想の全体像を扱い、<a href="../../../guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.html">AI 脆弱性診断 実務ガイド群（01〜05）</a> が外部公開システムの診断実務を扱うのに対し、本資料は <strong>外部からスキャンできない閉域内部の更新管理と脆弱性把握</strong> に焦点を当てます。</p>
@@ -324,7 +327,7 @@ footer { margin-top: 3em; color: #435773 }
 </svg></div><figcaption>閉域環境の3類型と更新プログラム・脆弱性情報の持ち込みルート比較図</figcaption></figure>
 <h3 id="section-4">2.1 国（GSS）と LGWAN の境界と実証で見えた課題</h3>
 <p>総務省・デジタル庁の「国・地方ネットワークの将来像及び実現シナリオ検討会報告書」（2024年5月）および総務省・デジタル庁の「令和7年度 国・地方ネットワーク将来像検証事業」（2026年6月、総務省公開資料）では、国のガバメントソリューションサービス（GSS）と自治体の LGWAN を連携させる実証結果が報告されています。</p>
-<p>同検証事業では、名取市（GSS の G-Net 端末から LGWAN-ASP へアクセス）、鯖江市・高浜町（アプリ審査のボトルネックや障害切り分けの複雑化）、岩国市（県 WAN と GSS ネットワークの接続によるオンプレミス端末からの一元アクセス、DLP 検知精度への懸念）といった実務上の課題が記録されています。
+<p>同検証事業では、端末からの接続経路に加え、アプリ審査にかかる時間、障害時の原因の切り分け、情報漏えい対策（DLP）の検知精度が論点になりました。自団体でも、審査の窓口と障害時に各事業者が調べる範囲を事前に確認します。
 ネットワーク統合が進む過渡期であっても、当面は「完全オフライン」「LGWAN 中継」「限定外部通信」が庁内に混在する前提で更新運用を設計する必要があります。</p>
 <h3 id="section-5">2.2 ガバメントクラウドの閉域接続におけるアップデート構造</h3>
 <p>デジタル庁の「政府情報システムにおけるクラウドサービスの適切な利用に係る基本方針」（DS-310、2025年6月改定）および GCAS ガイド「別紙2 ガバメントクラウドポリシーへの準拠確認」（2026年12月）は、ゼロトラストの考え方に基づき <strong>インターネット経由での接続を基本</strong> と定めています。
@@ -591,7 +594,7 @@ Microsoft Learn の「Windows Server で削除または非推奨となった機�
 <li>LBO 許可リスト設計の詳細・閉域環境での安全な AI 駆動開発</li>
 </ul>
 <h2 id="section-16">6. 自庁で最初に確認すること（独自提案）</h2>
-<p>まず、停止すると窓口業務に影響するシステムを一つ選びます。業務主管課と情報システム担当で直近の保守報告書を開き、更新対象の台数と適用済みの台数を照合します。委託先が管理する機器は、契約に沿って報告を求めます。</p>
+<p>まず、停止すると窓口業務に影響するシステムを一つ選びます。業務主管課と情報システム担当で直近の保守報告書を開き、資産台帳と端末管理番号を照合し、各端末の対象ソフトと適用済みの版を確認します。委託先が管理する機器は、契約に沿って報告を求めます。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -635,6 +638,7 @@ Microsoft Learn の「Windows Server で削除または非推奨となった機�
 </table></div>
 <p>各行を「対応済・一部対応・未対応・不明・対象外」で記録します。「対象外」には理由を、未解決の項目には担当者と期限を付けます。緊急の対応が必要な場合は定例会を待たず、庁内の連絡手順に従います。</p>
 <p><strong>記入例（架空）</strong>　窓口端末 20 台のうち 18 台で更新後の版を確認。残る 2 台は「不明」とし、主管課が翌開庁日に起動状況を確認し、情報システム担当が適用ログと照合する。更新できない場合は代替策と再確認日を決める。</p>
+<p><strong>台数が一致する場合</strong>　報告書の20台に撤去済みの旧端末が1台含まれていれば、入れ替えた新端末の更新が未確認のままでも合計は一致します。新端末の管理番号で適用記録を確認できるまで「不明」として追跡します。</p>
 <h3 id="section-17">保守事業者への照会例</h3>
 <blockquote>
 <p>対象システムの直近の更新について、OS・ミドルウェア・アプリ・OSS ごとに、管理対象と対象外、構成情報（SBOM 等）の提供可否、脆弱性情報の確認頻度と影響判定の連絡時期をお知らせください。あわせて、更新ファイルの持込方法、適用済み・未確認の内訳、延期分の代替策と次回予定を、契約上の連絡経路でご回答ください。</p>
