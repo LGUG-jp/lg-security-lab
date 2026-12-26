@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.3版）</title>
+<title>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.4版）</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
@@ -124,11 +124,12 @@ footer { margin-top: 3em; color: #435773 }
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.3版）</h1>
+<h1>自治体セキュリティ制度・政策の実装ギャップ研究レポート（第1.4版）</h1>
 <ul>
-<li><strong>版数</strong>：第1.3版（2026年12月24日）</li>
+<li><strong>版数</strong>：第1.4版（2026年12月26日）</li>
 <li><strong>公開日</strong>：2026年12月24日</li>
 <li><strong>情報基準日</strong>：2026年12月24日</li>
+<li><strong>改訂内容</strong>：監査欄の案内と照会時の回答区分を修正。</li>
 <li><strong>対象読者</strong>：自治体の情報政策担当、情報システム担当、総務・法規担当、監査担当、管理職・CISO</li>
 <li><strong>関連資料</strong>：<a href="../../../guides/governance/08_local-government-cybersecurity-governance-guide.html">地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（ガイド 08）</a> ／ <a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（ガイド 07）</a> ／ <a href="../../closed-network/2026/09_closed-network-security-practical-guide.html">閉域環境セキュリティ実践研究ガイド（ガイド 09）</a></li>
 <li><strong>配布データ</strong>：<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/req_gap_summary_anonymized.csv">要求事項別 匿名化・集計済みCSV（req_gap_summary_anonymized.csv）</a> ／ <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/research/policy-gap/2026/data/survey_sheet_template.csv">調査票 テンプレートCSV（架空記入例つき・survey_sheet_template.csv）</a></li>
@@ -339,7 +340,7 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 <tr>
 <td style="text-align:left">3. 特定個人情報保護評価書（PIA）</td>
-<td style="text-align:left">公式サイトの「マイナンバー」「特定個人情報保護評価」ページ、または PPC のマイナンバー保護評価 Web で自団体を検索。<strong>基礎項目評価書では「II しきい値判断結果」後の「監査」欄（様式によりセクション 9）、重点項目評価書では「III 特定個人情報ファイルの取扱プロセスにおけるリスク対策」内の「監査」欄（III 8 等）</strong>を開く。</td>
+<td style="text-align:left">公式サイトの「マイナンバー」「特定個人情報保護評価」ページ、または PPC のマイナンバー保護評価 Web で自団体を検索。<a href="https://www.ppc.go.jp/files/pdf/format2_kiso.pdf">基礎項目評価書（様式2）</a>では「Ⅲ しきい値判断結果」の次の「Ⅳ リスク対策」の「9 監査」、<a href="https://www.ppc.go.jp/files/pdf/format3_zyuten.pdf">重点項目評価書（様式3）</a>では「Ⅲ」の「8 監査」を開く。旧様式などで番号が異なる場合は「監査」で文書内を検索する。</td>
 </tr>
 <tr>
 <td style="text-align:left">4. 直近の通常監査報告書</td>
@@ -525,7 +526,7 @@ footer { margin-top: 3em; color: #435773 }
 お疲れ様です。情報政策課の〇〇です。
 改正地方自治法への対応状況と令和9年7月施行の改正規則に向けた準備状況を確認しています。以下は当団体の契約・協定や情報セキュリティポリシーに照らして確認する項目で、すべてが一律に法令で義務付けられているわけではありません。
 
-貴課所管の委託業務・指定管理業務のうち、個人情報を扱う主なものについて、以下の3点の現状をご教示いただけますでしょうか。現時点で未整備・確認中の項目は「確認中」とご回答いただいて差し支えありません。
+貴課所管の委託業務・指定管理業務のうち、個人情報を扱う主なものについて、以下の3点の現状をご教示いただけますでしょうか。実施していないことが分かっている場合は「未実施」としてください。事実関係を調べている場合は「確認中」とし、回答予定日を添えてください。
 
 1. 再委託に関して契約・協定で求める承認手続と記録の保管を行っているか
 2. 施設・現場で使用するPC・タブレット・記録媒体の時間外施錠保管を確認しているか
@@ -777,7 +778,7 @@ footer { margin-top: 3em; color: #435773 }
 <li><a href="https://www.soumu.go.jp/main_content/000983159.pdf">総務省通知「改正地方自治法の公布及び施行について」（総行行第 280 号・令和 6 年 7 月 2 日）</a></li>
 <li><a href="https://www.soumu.go.jp/main_content/001080538.pdf">総務省通知「地方自治法施行規則の一部を改正する省令の公布等について」（総行サ第 42 号・令和 8 年 6 月 26 日）</a></li>
 <li><a href="https://www.soumu.go.jp/main_content/001064404.pdf">総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和 8 年 3 月 27 日改定）</a></li>
-<li><a href="https://www.soumu.go.jp/main_content/001064405.pdf">総務省「地方公共団体における情報セキュリティ監査に関するガイドライン」（令和 8 年 3 月 27 日改定）</a>（『自治体 DX・情報化推進概要』令和 7 年 12 月発表引用：都道府県 93.6 %・44 団体、市区町村 42.8 %・745 団体）</li>
+<li><a href="https://www.soumu.go.jp/main_content/001064405.pdf">総務省「地方公共団体における情報セキュリティ監査に関するガイドライン」（令和 8 年 3 月 27 日改定）</a>（本文2ページ、PDFの6ページ目。『自治体 DX・情報化推進概要』令和 7 年 12 月発表引用：都道府県 93.6 %・44 団体、市区町村 42.8 %・745 団体）</li>
 <li><a href="https://www.soumu.go.jp/main_content/001080815.pdf">総務省「令和 7 年度 国・地方ネットワークの将来像の実現に向けた検証事業」（令和 8 年 6 月）</a>（ゼロトラスト最小構成 4 要素：Identity・Device・Validation・Telemetry）</li>
 <li><a href="https://www.soumu.go.jp/main_content/001047919.pdf">総務省「地方公共団体において求められるサイバーセキュリティについて」（三層対策とゼロトラスト）</a></li>
 <li><a href="https://www.ppc.go.jp/legal/policy/my_number_guideline_gyosei">個人情報保護委員会「特定個人情報の適正な取扱いに関するガイドライン（行政機関等編）」（令和 7 年 6 月改正）</a></li>
