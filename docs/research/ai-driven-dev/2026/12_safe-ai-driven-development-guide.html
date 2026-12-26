@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>自治体における安全な AI 駆動開発の実践研究ガイド（第1.0版）</title>
+<title>自治体における安全な AI 駆動開発の実践研究ガイド（第1.1版）</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
@@ -118,15 +118,18 @@ footer { margin-top: 3em; color: #435773 }
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>自治体における安全な AI 駆動開発の実践研究ガイド（第1.0版）</h1>
+<h1>自治体における安全な AI 駆動開発の実践研究ガイド（第1.1版）</h1>
 <blockquote>
 <p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）
 <strong>収録先</strong>：<code>docs/research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.md</code>
-<strong>版・情報基準日</strong>：第1.0版 ／ 2026年（令和8年）12月25日
+<strong>版・情報基準日</strong>：第1.1版 ／ 2026年（令和8年）12月25日
 <strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
 </blockquote>
 <blockquote>
 <p><strong>改訂記録</strong>　第1.0版（2026年12月25日）新規公開（Issue #118 Phase 1：閉域・クラウド併用設計、AI 生成コード検証、内製アプリ管理・野良アプリ対策、開発ルール・ガイドラインひな形および最小運用様式セットを整備）。</p>
+</blockquote>
+<blockquote>
+<p><strong>改訂記録</strong>　第1.1版（2026年12月26日）高リスク案件の審査条件を本文・図・様式で統一。情報基準日は変更していません。</p>
 </blockquote>
 <p><strong>試作の入口を閉じず、業務利用の境界と技術統制を先に決める（実務提案）</strong></p>
 <p><strong>何が分かったか</strong>　生成 AI の業務利用は文章要約や照会から、AI コーディングエージェント（自律的にファイル操作やコマンド実行を行う開発支援ツール）を用いたアプリ試作・改修・委託開発へ広がっています。国の一次資料では、約款型クラウドへの機密性 2 以上の入力制限（総務省指針・デジタル庁 DS-920 第 2.0 版）、作業の多くは AI が担い判断と責任は人間が負う原則（デジタル庁 DS-930 本体）、プロンプトの指示だけでなくツール呼び出し層・権限分離・サンドボックスで制御する原則（デジタル庁「源内基準」、IPA 手引書・AI セキュリティ短信）が共通して示されています。自治体の実証からは、試作後に誰が検証し、保守を引き継ぐかを決めておく必要性が見えてきます。</p>
@@ -456,6 +459,7 @@ footer { margin-top: 3em; color: #435773 }
 </ul>
 <h3 id="section-13">3.3 人間によるレビュー責任分界</h3>
 <p>デジタル庁 DS-930（1.4.1 節）および総務省指針の共通原則は、<strong>「作業は AI が担っても、最終判断と説明責任は常に人間が負う」</strong> です。生成されたコード全行を非エンジニア職員が逐一精読するのは現実的ではないため、リスク段階に応じて人間の確認範囲を設計します（独自提案）。</p>
+<p>以下はレビューの深さを決める例です。まず第 4.1 節の 5 軸で判定し、1 つでも該当すれば、個人用や所属内のツールでも高リスクの手順を適用します。</p>
 <ul>
 <li><strong>低リスク（個人用の集計補助・架空試作）</strong>：入力データと出力結果の検算（境界値・件数・合計値の手動照合）、外部通信なしの確認。</li>
 <li><strong>中リスク（所属内で共有する業務ツール）</strong>：上記に加え、業務要件との一致確認、シークレットスキャン・静的解析の通過確認、代替担当者による操作・異常時停止手順の確認。</li>
@@ -583,7 +587,7 @@ footer { margin-top: 3em; color: #435773 }
 <td style="text-align:left"><strong>Stage 2：所属内利用</strong></td>
 <td style="text-align:left">共有フォルダに置いた Excel マクロ・HTML ツール・Python スクリプトを課内で複数人が定例利用</td>
 <td style="text-align:left"><strong>所属内レビュー＋所属長承認＋利用届出＋内製アプリ管理台帳への登録＋業務利用前チェックリスト実施</strong></td>
-<td style="text-align:left">業務主管課長（情報政策へ届出）</td>
+<td style="text-align:left">業務主管課長（情報政策部門へ届出。高リスクの場合は同部門の事前審査も必要）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Stage 3：庁内横断利用</strong></td>
@@ -599,15 +603,15 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
-<p><strong>個人利用でも高リスクになり、Stage 2 以上として事前相談が必要な具体例</strong></p>
+<p><strong>個人利用でも高リスクになり、Stage 2 以上として事前相談・審査が必要な具体例</strong></p>
 <ol>
-<li>住民個人情報や要配慮個人情報（機密性 3C・3B）を読み込む個人用集計マクロ・スクリプト。</li>
+<li>住民の個人情報や機密性 2 以上の業務データを読み込む個人用集計マクロ・スクリプト。</li>
 <li>外部 API やクラウドサービスへ業務データを自動送信するツール、またはブラウザ操作を自動化するスクリプト。</li>
 <li>庁内共有ファイルサーバやデータベースに対して一括更新・削除を行う強い権限で動くツール。</li>
 <li>出力結果が補助金算定、税・料金計算、許認可判断など住民の権利義務・金銭に直接影響し、誤処理の見落としが重大事故になるツール。</li>
 <li>作成者の不在で月次処理が止まる、または代替手順がないツール（継続性・代替性）。</li>
 </ol>
-<p><strong>小規模自治体の分担例</strong>　5 軸のどれにも該当しない Stage 2 は所属内で別の職員が点検し、所属長が承認します。情報政策部門は届出を受けて台帳に登録し、定期的に抽出点検します。高リスク案件と Stage 3 以上は事前に個別審査します。</p>
+<p><strong>小規模自治体の分担例</strong>　5 軸のどれにも該当しない Stage 2 は所属内で別の職員が点検し、所属長が承認します。情報政策部門は届出を受けて台帳に登録し、定期的に抽出点検します。高リスクまたは Stage 3 以上の場合は、情報政策部門が業務利用前に個別審査します。</p>
 <h3 id="section-16">4.2 庁内ルールと 4 者の役割分担</h3>
 <p>野良アプリ化を防ぐ最大のポイントは、<strong>「作った職員個人の善意や記憶」に保守と責任を押し付けないこと</strong> です。作成者・業務主管課・管理職・情報政策部門の 4 者で役割を明確に分けます。</p>
 <figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t12c d12c">
@@ -739,9 +743,10 @@ footer { margin-top: 3em; color: #435773 }
   <text x="185" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">安全な試作枠の提供</text>
 
   <rect x="256" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="311" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">全庁台帳の一元管理</text>
-  <text x="311" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">Stage3以上の審査</text>
-  <text x="311" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">脆弱性・権限確認</text>
+  <text x="311" y="369" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">全庁台帳の一元管理</text>
+  <text x="311" y="384" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">高リスクまたは</text>
+  <text x="311" y="400" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">Stage 3以上を事前審査</text>
+  <text x="311" y="416" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">脆弱性・権限確認</text>
 
   <rect x="382" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
   <text x="437" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">年次棚卸しの実施</text>
@@ -762,7 +767,7 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>作成者（開発職員）</strong>：試作時のルール遵守、ソースコードと簡易手順書（動かし方・止め方）の共有保管、利用前チェックの実施、改修履歴の記録、異動時の引き継ぎ。</li>
 <li><strong>業務主管課（利用部署）</strong>：業務上の正しさの検算、代替担当者の指定、停止時の代替手段（手作業等）の維持、年 1 回の棚卸し回答。</li>
 <li><strong>管理職（所属長等）</strong>：所属内利用の承認、管理責任者の確定、不具合・誤集計時の即時利用停止判断、<strong>異動時に引き継ぎ先がない場合の廃止判断</strong>。</li>
-<li><strong>情報政策部門（CAIO / CISO 側）</strong>：既存システムや庁内標準ツールとの重複確認、承認済 AI・安全な試作環境の案内、全庁台帳の一元管理、Stage 3 以上の技術審査、年次棚卸しの推進。</li>
+<li><strong>情報政策部門（CAIO / CISO 側）</strong>：既存システムや庁内標準ツールとの重複確認、承認済 AI・安全な試作環境の案内、全庁台帳の一元管理、高リスクまたは Stage 3 以上の案件の事前技術審査、年次棚卸しの推進。</li>
 </ul>
 <h3 id="section-17">4.3 利用開始から保守・異動引き継ぎ・廃止までの最小運用</h3>
 <p>小規模自治体でも形骸化させないため、管理台帳は <strong>最小 12 項目</strong> に絞ります（付属様式 <code>04</code> 参照）。特に次の 3 つの運用ルールが効きます。</p>

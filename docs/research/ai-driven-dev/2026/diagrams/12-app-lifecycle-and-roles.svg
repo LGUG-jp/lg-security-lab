@@ -127,9 +127,10 @@
   <text x="185" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">安全な試作枠の提供</text>
 
   <rect x="256" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="311" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">全庁台帳の一元管理</text>
-  <text x="311" y="392" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">Stage3以上の審査</text>
-  <text x="311" y="408" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">脆弱性・権限確認</text>
+  <text x="311" y="369" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">全庁台帳の一元管理</text>
+  <text x="311" y="384" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">高リスクまたは</text>
+  <text x="311" y="400" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">Stage 3以上を事前審査</text>
+  <text x="311" y="416" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">脆弱性・権限確認</text>
 
   <rect x="382" y="354" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
   <text x="437" y="376" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">年次棚卸しの実施</text>

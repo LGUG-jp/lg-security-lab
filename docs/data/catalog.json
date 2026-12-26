@@ -1360,10 +1360,10 @@
         "procurement"
       ],
       "theme": "governance",
-      "version": "第1.0版",
+      "version": "第1.1版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-25",
+      "updated_at": "2026-12-26",
       "reference_date": "2026-12-25",
       "published": true,
       "featured": false,
@@ -1437,10 +1437,10 @@
         "general"
       ],
       "theme": "governance",
-      "version": "第1.0版",
+      "version": "第1.1版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-25",
+      "updated_at": "2026-12-26",
       "reference_date": "2026-12-25",
       "published": true,
       "featured": false,
@@ -1575,6 +1575,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-26",
+      "label": "研究・実務ガイド",
+      "title": "安全なAI駆動開発ガイドの審査条件を統一",
+      "summary": "個人利用でも高リスクなら事前審査が必要となる運用例を本文・図・様式で確認できます。",
+      "item_id": "research-12-safe-ai-driven-dev"
+    },
     {
       "date": "2026-12-26",
       "label": "研究・実務ガイド",
