@@ -48,9 +48,9 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 #### 実務ガイド・解説（Markdown原本）
 
 - [閉域環境のパッチ・更新運用 実践ガイド（第1.1版）](docs/research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.md)
-- [閉域環境セキュリティ実践研究ガイド（第1.1版）](docs/research/closed-network/2026/09_closed-network-security-practical-guide.md)
+- [閉域環境セキュリティ実践研究ガイド（第1.2版）](docs/research/closed-network/2026/09_closed-network-security-practical-guide.md)
 - [地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド（第1.3版）](docs/guides/governance/08_local-government-cybersecurity-governance-guide.md)
-- [自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.1版）](docs/guides/architecture/07_local-government-security-architecture-guide.md)
+- [自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.2版）](docs/guides/architecture/07_local-government-security-architecture-guide.md)
 - [国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1.1版）](docs/research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.md)
 - [初回ヒアリング＆AI脆弱性診断 導入・判断ステップガイド（第3.4版）](docs/guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.md)
 - [AI脆弱性診断の基本的な仕組みと進め方（第2.4版）](docs/guides/ai-vulnerability/02_ai-vulnerability-assessment-practical-guide.md)
