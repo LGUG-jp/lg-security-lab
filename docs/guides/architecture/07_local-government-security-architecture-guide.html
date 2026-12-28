@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.2版）</title>
+<title>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.3版）</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
@@ -161,28 +161,29 @@ main > footer { margin-top: 3em; color: #435773 }
 <li class="level-3"><a href="#section-25">7.1 国・地方ネットワークの将来像と令和7年度検証事業の知見</a></li>
 <li class="level-3"><a href="#section-26">7.2 デジタル庁が示したゼロトラスト導入の「必要最低限の4要素」</a></li>
 <li class="level-3"><a href="#section-27">7.3 今後の工程と自治体側の移行課題</a></li>
-<li class="level-2"><a href="#section-28">8. 自治体の現状確認・検討チェックリスト（独自提案）</a></li>
-<li class="level-4"><a href="#section-29">A. ネットワーク構成・採用モデル</a></li>
-<li class="level-4"><a href="#section-30">B. 情報資産区分・マイナンバー対応</a></li>
-<li class="level-4"><a href="#section-31">C. クラウド利用・標準化・LGWAN</a></li>
-<li class="level-4"><a href="#section-32">D. ゼロトラスト基礎4要素・監視・脆弱性管理</a></li>
-<li class="level-4"><a href="#section-33">E. 体制・予算・将来移行</a></li>
-<li class="level-2"><a href="#section-34">9. 自己点検・内部監査・研修への展開案（独自提案）</a></li>
-<li class="level-2"><a href="#section-35">10. 既存資料への反映候補（Issue #15 向け申し送り）</a></li>
-<li class="level-2"><a href="#section-36">11. Q&amp;A・未確認事項・公開出典一覧</a></li>
-<li class="level-3"><a href="#section-37">11.1 自治体現場のよくある疑問（Q&amp;A）</a></li>
-<li class="level-3"><a href="#section-38">11.2 未確認事項（今後の継続調査・確認対象）</a></li>
-<li class="level-3"><a href="#section-39">11.3 参考資料・公開出典一覧</a></li>
-<li class="level-2"><a href="#section-40">ライセンス・免責事項</a></li>
+<li class="level-3"><a href="#section-28">7.4 ゼロトラスト共通基盤WG（第2回・令和8年12月9日）の検討案（将来構想・素案）</a></li>
+<li class="level-2"><a href="#section-29">8. 自治体の現状確認・検討チェックリスト（独自提案）</a></li>
+<li class="level-4"><a href="#section-30">A. ネットワーク構成・採用モデル</a></li>
+<li class="level-4"><a href="#section-31">B. 情報資産区分・マイナンバー対応</a></li>
+<li class="level-4"><a href="#section-32">C. クラウド利用・標準化・LGWAN</a></li>
+<li class="level-4"><a href="#section-33">D. ゼロトラスト基礎4要素・監視・脆弱性管理</a></li>
+<li class="level-4"><a href="#section-34">E. 体制・予算・将来移行</a></li>
+<li class="level-2"><a href="#section-35">9. 自己点検・内部監査・研修への展開案（独自提案）</a></li>
+<li class="level-2"><a href="#section-36">10. 既存資料への反映候補（Issue #15 向け申し送り）</a></li>
+<li class="level-2"><a href="#section-37">11. Q&amp;A・未確認事項・公開出典一覧</a></li>
+<li class="level-3"><a href="#section-38">11.1 自治体現場のよくある疑問（Q&amp;A）</a></li>
+<li class="level-3"><a href="#section-39">11.2 未確認事項（今後の継続調査・確認対象）</a></li>
+<li class="level-3"><a href="#section-40">11.3 参考資料・公開出典一覧</a></li>
+<li class="level-2"><a href="#section-41">ライセンス・免責事項</a></li>
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.2版）</h1>
+<h1>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.3版）</h1>
 <div class="doc-meta">
 <blockquote>
 <p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）<br />
 <strong>収録先</strong>：<code>docs/guides/architecture/07_local-government-security-architecture-guide.md</code><br />
-<strong>版・情報基準日</strong>：第1.2版 ／ 2026年（令和8年）12月17日<br />
+<strong>版・情報基準日</strong>：第1.3版 ／ 2026年（令和8年）12月28日<br />
 <strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
 </blockquote>
 <blockquote>
@@ -190,6 +191,9 @@ main > footer { margin-top: 3em; color: #435773 }
 </blockquote>
 <blockquote>
 <p><strong>改訂記録</strong>　第1.2版（2026年12月26日）接続時の判定を点検表に追加し、稼働率の対象を明記。情報基準日は変更していません。</p>
+</blockquote>
+<blockquote>
+<p><strong>改訂記録</strong>　第1.3版（2026年12月28日）総務省「地方公共団体におけるゼロトラスト共通基盤の検討に係るワーキンググループ」（第2回・令和8年12月9日）の事務局提出資料（案・素案）を第7.4節および第11章へ追記。</p>
 </blockquote>
 </div>
 <section class="lead-summary"><div class="lead-summary-header"><h2 id="lead-summary" class="lead-summary-title">この記事の要点</h2><p class="lead-summary-kicker">一つの申請を受付から保存まで追う（実務提案）</p></div><div class="summary-grid"><article class="summary-card summary-card--finding"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">01</span><span>何が分かったか</span></h3><p class="summary-card-body">ネットワークのモデル名だけでは、個々のデータが通る経路や障害時に調査できる範囲は分かりません。扱う情報、接続条件、運用の分担を組み合わせて判断します（第3〜6章）。</p></article><article class="summary-card summary-card--impact"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">02</span><span>自治体にどう関係するか</span></h3><p class="summary-card-body">例えば電子申請の添付書類が庁内で開けないとき、受付サービス、ファイルの受渡し、庁内の保存先の担当が違うと、どこまで届いたかの確認に時間がかかります。</p></article><article class="summary-card summary-card--action"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">03</span><span>明日から何をすればよいか</span></h3><p class="summary-card-body">主管課が申請を一種類選び、情報システム担当と最新の構成図、操作手順書、保守契約を並べます。実際の住民情報を転記せず、下の確認表に沿って経路ごとに確認します。</p></article></div><div class="summary-deliverable"><h3 class="summary-deliverable-title">作成できる成果物</h3><p>各区間の担当・確認記録・一次連絡先を追記した構成図と、担当の重複・空白を整理した確認メモ（下の確認表を使用）。</p></div></section>
@@ -999,26 +1003,57 @@ main > footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
+<h3 id="section-28">7.4 ゼロトラスト共通基盤WG（第2回・令和8年12月9日）の検討案（将来構想・素案）</h3>
+<p>総務省「地方公共団体におけるゼロトラスト共通基盤の検討に係るワーキンググループ」（第2回・令和8年12月9日）では、2030年頃の新たなセキュリティモデルに向け、現行の自治体情報セキュリティクラウドを「ゼロトラスト共通基盤」へバージョンアップする構想の事務局案が示されました。<strong>以下は第2回WG時点の検討案・素案であり、確定した要件・仕様ではありません。</strong></p>
+<ul>
+<li><strong>背景と方向性（資料3）</strong>：β&#x27;モデルやローカルブレイクアウト（LBO）の拡大に伴い、県WANの帯域やオンプレ型セキュリティクラウド機器の拡張性・ボトルネック、およびLBOによりSOCによる集中監視が一部（Web閲覧）にとどまる課題が挙げられています。このため、令和8年度ガイドライン改定でゼロトラストの考え方と対応モデルを追記予定としつつ、柔軟性のあるクラウドネイティブな共通基盤へ発展させる方向が示されています（マイナンバー利用事務系は専用回線・LGWAN側を維持するイメージ）。</li>
+<li><strong>国・都道府県・市区町村の責任分界点（案）（資料2-1）</strong>：国は基盤そのものを提供しない方針を前提に、以下の3層分担案が示されています。</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">層</th>
+<th style="text-align:left">主な役割（案）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>国</strong></td>
+<td style="text-align:left">標準要件とSASE・IDaaS移行／運用手順書の提示、構築・運用経費の財政支援（基盤そのものは提供しない方針）。AIを活用した国SOC（全自治体ログ集約・相関分析・地方版ASM連携）と高度な助言。インシデント発生時の「専門家派遣チーム」を創設準備中。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>都道府県（一例）</strong></td>
+<td style="text-align:left">共通基盤の運用設計・共同調達取りまとめ・市町村接続規約の改正。SASE（FW/SWG/ZTNA・EDR/XDR）およびIDaaS（共通ポリシー・認証認可連携）の構築・運用。セキュリティクラウドでのSOC一次対応と国SOC連携。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>市区町村（一例）</strong></td>
+<td style="text-align:left">要件遵守と負担金の支払い、庁内LAN・WAN設定変更、<strong>独自利用サービス（SaaS等）の運用</strong>、<strong>端末へのエージェント・EDR導入とパッチ適用</strong>、<strong>人事異動時を含むアカウント・特権権限・業務データ管理</strong>、庁内初動対応および県・国への報告。</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>実証から整備予定のドキュメント6点（案）（資料4）</strong>：2030年頃の「第4期自治体情報セキュリティクラウド」に向け、①標準要件（必須／オプション区分）、②現行モデル（α／α&#x27;／β／β&#x27;）別移行手順書（債務負担行為・ライセンス共同調達を含む）、③運用手順書（業務システムとIDaaSの認証連携・県職員の負荷軽減策を含む）、④各団体の移行計画策定ガイド、⑤実証結果報告書（単独構築比のコスト評価等）、⑥国SOC要件・規模感の整理、を取りまとめる案が示されています。</li>
+</ul>
 <hr />
-<h2 id="section-28">8. 自治体の現状確認・検討チェックリスト（独自提案）</h2>
+<h2 id="section-29">8. 自治体の現状確認・検討チェックリスト（独自提案）</h2>
 <p>自庁のネットワーク・アーキテクチャの現状を棚卸しし、次期更新や令和9年7月施行対応の検討材料とするためのチェックリストです。</p>
-<h4 id="section-29">A. ネットワーク構成・採用モデル</h4>
+<h4 id="section-30">A. ネットワーク構成・採用モデル</h4>
 <ul>
 <li>[ ] 自庁の現行モデル（α／α&#x27;／β／β&#x27;）と、三層間の全接続点（特定通信・無害化・LBO・保守リモート接続）をネットワーク構成図で把握しているか。</li>
 <li>[ ] α&#x27;モデルやLBOを利用している場合、接続先制限・テナントアクセス制御の設定を定期確認する手順があるか。</li>
 <li>[ ] 自治体情報セキュリティクラウドの契約終了時期と次期更新方針（オプション機能の取捨選択含む）を確認しているか。</li>
 </ul>
-<h4 id="section-30">B. 情報資産区分・マイナンバー対応</h4>
+<h4 id="section-31">B. 情報資産区分・マイナンバー対応</h4>
 <ul>
 <li>[ ] 情報資産管理台帳に、各システム・クラウドの「情報区分（自治体機密性3A〜1等）」と「特定個人情報の有無」が紐づいているか。</li>
 <li>[ ] マイナンバー利用事務系の多要素認証・持ち出し不可設定・特定通信制限・特定個人情報保護評価（PIA）の最新状態を確認しているか。</li>
 </ul>
-<h4 id="section-31">C. クラウド利用・標準化・LGWAN</h4>
+<h4 id="section-32">C. クラウド利用・標準化・LGWAN</h4>
 <ul>
 <li>[ ] 標準化対象20業務および関連システムのガバメントクラウド利用方式（共同利用／単独利用）と、運用管理補助者との責任分界（データ管理・バックアップ・終了時消去）を把握しているか。</li>
 <li>[ ] ガバメントクラウドへの接続方式（LGCS／個別調達による直接接続／ベンダーDC経由／都道府県WAN等の地域回線経由）と帯域・冗長構成を確認しているか。</li>
 </ul>
-<h4 id="section-32">D. ゼロトラスト基礎4要素・監視・脆弱性管理</h4>
+<h4 id="section-33">D. ゼロトラスト基礎4要素・監視・脆弱性管理</h4>
 <ul>
 <li>[ ] <strong>Identity</strong>：全職員IDの定期棚卸し、特権IDのライフサイクル管理、重要システム・クラウドへのMFA適用ができているか。</li>
 <li>[ ] <strong>Device</strong>：全業務用端末（モバイル・テレワーク端末含む）の資産管理、自動パッチ適用、暗号化、EPP/EDR導入状況を把握しているか。</li>
@@ -1026,12 +1061,12 @@ main > footer { margin-top: 3em; color: #435773 }
 <li>[ ] <strong>Telemetry / 監視</strong>：セキュリティクラウド・EDR・主要システムのログが保全され、有事に「誰が・いつ・何をしたか」を追跡できるか。</li>
 <li>[ ] 公開Webシステム・外部委託システムの脆弱性診断・ASM（地方版ASMの活用検討含む）の実施計画と事前承認手順が整っているか。</li>
 </ul>
-<h4 id="section-33">E. 体制・予算・将来移行</h4>
+<h4 id="section-34">E. 体制・予算・将来移行</h4>
 <ul>
 <li>[ ] 現行ネットワークの課題（VDI遅延、無害化負荷、テレワーク制約、運用人材不足）を整理し、次期更改に向けた要件・財源（交付税・デジタル債・国庫補助等）を財政部門と協議しているか。</li>
 </ul>
 <hr />
-<h2 id="section-34">9. 自己点検・内部監査・研修への展開案（独自提案）</h2>
+<h2 id="section-35">9. 自己点検・内部監査・研修への展開案（独自提案）</h2>
 <p>本ガイドの内容は、<a href="../governance/08_local-government-cybersecurity-governance-guide.html">法制度ガイド（08）</a> の施行規則第16条の3（8項目）と組み合わせることで、以下の実務コンテンツへ展開できます。</p>
 <ul>
 <li><strong>自己点検（今後の <code>docs/self-assessment/</code> 整備候補）</strong>：
@@ -1077,7 +1112,7 @@ main > footer { margin-top: 3em; color: #435773 }
 </li>
 </ul>
 <hr />
-<h2 id="section-35">10. 既存資料への反映候補（Issue #15 向け申し送り）</h2>
+<h2 id="section-36">10. 既存資料への反映候補（Issue #15 向け申し送り）</h2>
 <p>本PRでは既存資料・ポータルを変更しない方針のため、既存コンテンツへの反映候補を以下に記録し、Issue #15（既存資料への反映・整合調整）へ申し送ります。</p>
 <ol>
 <li><strong>法制度ガイド（<code>docs/guides/governance/08_local-government-cybersecurity-governance-guide.md</code>）</strong>：
@@ -1103,8 +1138,8 @@ main > footer { margin-top: 3em; color: #435773 }
 </li>
 </ol>
 <hr />
-<h2 id="section-36">11. Q&amp;A・未確認事項・公開出典一覧</h2>
-<h3 id="section-37">11.1 自治体現場のよくある疑問（Q&amp;A）</h3>
+<h2 id="section-37">11. Q&amp;A・未確認事項・公開出典一覧</h2>
+<h3 id="section-38">11.1 自治体現場のよくある疑問（Q&amp;A）</h3>
 <ul>
 <li><strong>Q1. ゼロトラストを導入すれば、マイナンバー利用事務系のネットワーク分離は不要になりますか？</strong><br />
 A. 現時点では不要とは言えません。令和7年度の国・地方ネットワーク検証事業でも、情報漏えい防止（DLP）の検知精度への懸念等からマイナンバー利用事務系の統合可否については意見が分かれており、現行ポリシーガイドラインでもマイナンバー利用事務系の分離と特定通信が維持されています。当面は分離を維持しつつ、MFA・端末一元管理・ログ集約等のゼロトラスト基礎4要素を段階的に整備するアプローチが現実的です。</li>
@@ -1119,17 +1154,21 @@ A. 待つことはできません。セキュリティクラウドがない状�
 <li><strong>Q6. 外部公開システムに脆弱性診断やAIテストを実施するとき、庁内ネットワーク側で注意することはありますか？</strong><br />
 A. インターネット接続系の公開システムであっても、自治体情報セキュリティクラウド（WAF/IPS/SOC）の配下にある場合は、事前連絡なしで診断を実施すると攻撃と誤検知されて遮断・アラート対応が発生します。また、SaaSやガバメントクラウド上の環境は提供事業者・運用管理補助者の規約・承認が必須であり、本番データや特定個人情報を診断ツール・外部AIへ投入しない安全管理が不可欠です。</li>
 </ul>
-<h3 id="section-38">11.2 未確認事項（今後の継続調査・確認対象）</h3>
-<p>本ガイド作成時点（2026年12月17日）において、公開一次情報から確定できなかった事項は以下のとおりです。推測で補完せず、今後の公式資料の確認・公表に合わせて更新します。</p>
+<h3 id="section-39">11.2 未確認事項（今後の継続調査・確認対象）</h3>
+<p>本ガイド更新時点（2026年12月28日）において、公開一次情報から確定できなかった事項は以下のとおりです。推測で補完せず、今後の公式資料の確認・公表に合わせて更新します。</p>
 <ol>
 <li><strong>ポリシーガイドライン令和8年3月27日改定版（全422頁本体）におけるα&#x27;モデル3ケースおよび第4編クラウド特則の逐条細目</strong>：本資料では概要資料（<code>001069408.pdf</code>）および検討会資料（<code>000944344.pdf</code>）等で枠組みを確認していますが、422頁本体PDFの逐条細目の全項精査は未完了です。</li>
 <li><strong>標準化対象20業務の全国移行進捗率および特定移行支援システムの最新状況</strong>：デジタル庁の2026年11月資料で振り返り・将来像検討の継続を確認していますが、最新時点の全国完了率・残存団体の定量内訳は未照合です。</li>
-<li><strong>2030年度以降のGSSネットワーク基盤共用化・ゼロトラスト移行および将来像移行後のセキュリティクラウドの正式仕様・費用負担区分</strong>：令和8年度〜9年度にかけて検討・参照手順書案作成・意見照会が行われる段階であり、確定仕様・財政措置の詳細は未確定です。</li>
+<li><strong>2030年度以降のGSSネットワーク基盤共用化・第4期自治体情報セキュリティクラウド（ゼロトラスト共通基盤）・国SOC・専門家派遣チームの正式仕様・費用負担区分</strong>：第2回ゼロトラスト共通基盤WG（令和8年12月9日）で責任分界点（案）とドキュメント整備案が示された段階であり、令和8年度ガイドライン改定内容を含め確定仕様・財政措置の詳細は未確定です。</li>
 </ol>
-<h3 id="section-39">11.3 参考資料・公開出典一覧</h3>
-<p>本資料は、以下の公開一次資料に基づき作成しました（確認日：2026年12月17日）。</p>
+<h3 id="section-40">11.3 参考資料・公開出典一覧</h3>
+<p>本資料は、以下の公開一次資料に基づき作成しました（確認日：2026年12月17日／第2回ゼロトラスト共通基盤WG資料は2026年12月28日確認）。</p>
 <ul>
 <li>総務省「【ご参考】『地方公共団体における情報セキュリティポリシーに関するガイドライン』の概要について」（令和8年度版・令和8年3月27日改定・全422頁の概要）：<a href="https://www.soumu.go.jp/main_content/001069408.pdf">https://www.soumu.go.jp/main_content/001069408.pdf</a></li>
+<li>総務省「地方公共団体における情報セキュリティポリシーに関するガイドラインの改定等に係る検討会」および「地方公共団体におけるゼロトラスト共通基盤の検討に係るワーキンググループ」掲載ページ：<a href="https://www.soumu.go.jp/main_sosiki/kenkyu/chiho_security_r03/index.html">https://www.soumu.go.jp/main_sosiki/kenkyu/chiho_security_r03/index.html</a></li>
+<li>総務省「国・県・市区町村の責任分界点について」（ゼロトラスト共通基盤WG 第2回 資料2-1・令和8年12月9日）：<a href="https://www.soumu.go.jp/main_content/001108473.pdf">https://www.soumu.go.jp/main_content/001108473.pdf</a></li>
+<li>総務省「来年度事業の素案について」（ゼロトラスト共通基盤WG 第2回 資料3・令和8年12月9日）：<a href="https://www.soumu.go.jp/main_content/001108474.pdf">https://www.soumu.go.jp/main_content/001108474.pdf</a></li>
+<li>総務省「実証を踏まえた自治体向けドキュメントの作成について」（ゼロトラスト共通基盤WG 第2回 資料4・令和8年12月9日）：<a href="https://www.soumu.go.jp/main_content/001108475.pdf">https://www.soumu.go.jp/main_content/001108475.pdf</a></li>
 <li>総務省「地方公共団体における情報セキュリティポリシーに関するガイドラインの改定等に係る検討会（第22回）」掲載ページ（令和8年6月8日）：<a href="https://www.soumu.go.jp/main_sosiki/kenkyu/chiho_security_r03/02gyosei02_04000253.html">https://www.soumu.go.jp/main_sosiki/kenkyu/chiho_security_r03/02gyosei02_04000253.html</a></li>
 <li>デジタル庁「令和7年度 国・地方ネットワークの将来像の実現に向けた検証事業」（第22回検討会 資料2・令和8年6月8日）：<a href="https://www.soumu.go.jp/main_content/001080815.pdf">https://www.soumu.go.jp/main_content/001080815.pdf</a></li>
 <li>総務省・デジタル庁「国・地方ネットワークの将来像及び実現シナリオに関する検討会 報告書」（令和6年5月31日）：<a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/9c407fc9-90b0-49b9-bb51-c0d2662fa509/4924f4be/20240531_councils_local-goverments-network_report_02.pdf">https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/9c407fc9-90b0-49b9-bb51-c0d2662fa509/4924f4be/20240531_councils_local-goverments-network_report_02.pdf</a></li>
@@ -1154,7 +1193,7 @@ A. インターネット接続系の公開システムであっても、自治�
 <li>e-Gov 法令検索「地方公共団体情報システムの標準化に関する法律（令和3年法律第40号）」第10条：<a href="https://laws.e-gov.go.jp/law/503AC0000000040">https://laws.e-gov.go.jp/law/503AC0000000040</a></li>
 <li>e-Gov パブリック・コメント「地方自治法施行規則の一部を改正する省令案に対する意見募集の結果（御意見に対する考え方）」：<a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000316474">https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000316474</a></li>
 </ul>
-<h2 id="section-40">ライセンス・免責事項</h2>
+<h2 id="section-41">ライセンス・免責事項</h2>
 <ul>
 <li><strong>著作権・ライセンス</strong>：本資料のオリジナル部分（文章・構成・表・架空概念図等）は、特に明記されたものを除き <strong>Creative Commons Attribution 4.0 International（CC BY 4.0）</strong> の下で公開されています（<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>）。再利用時は出典（LGUG-jp「LG-Security-Lab」・資料名・リポジトリURL）・ライセンス・改変の有無を表示してください。</li>
 <li><strong>第三者素材・引用資料の扱い</strong>：本資料に含まれる第三者の著作物、法令・ガイドライン等の引用部分、外部リンク先のコンテンツ等には、本ライセンスによる権利の付与は行われません。各権利者の利用条件に従ってください。</li>
