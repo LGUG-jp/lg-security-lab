@@ -103,7 +103,7 @@
   <text x="311" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">業務リスクの受容</text>
 
   <rect x="382" y="272" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="437" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">利用停止の即時判断</text>
+  <text x="437" y="294" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">停止徹底・再開判断</text>
   <text x="437" y="310" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">インシデント報告</text>
   <text x="437" y="326" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="10" fill="#334155">保守工数の調整</text>
 

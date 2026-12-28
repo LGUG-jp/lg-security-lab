@@ -1360,11 +1360,11 @@
         "procurement"
       ],
       "theme": "governance",
-      "version": "第1.1版",
+      "version": "第1.2版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-26",
-      "reference_date": "2026-12-25",
+      "updated_at": "2026-12-28",
+      "reference_date": "2026-12-28",
       "published": true,
       "featured": false,
       "format_label": "HTML閲覧・印刷対応 / Markdown（研究レポート）",
@@ -1578,11 +1578,11 @@
         "general"
       ],
       "theme": "governance",
-      "version": "第1.1版",
+      "version": "第1.2版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-26",
-      "reference_date": "2026-12-25",
+      "updated_at": "2026-12-28",
+      "reference_date": "2026-12-28",
       "published": true,
       "featured": false,
       "format_label": "Markdown / CSV（様式・ひな形セット全6点）",
@@ -1716,6 +1716,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-28",
+      "label": "研究・実務ガイド",
+      "title": "安全なAI駆動開発ガイド（12）と様式01・02・04・05を第1.2版へ改訂",
+      "summary": "関数表や申請フォームを含む自作ツールの管理について、法令と実務提案を区別し、自庁で決める7項目を整理。変更時の検算、手作業への復帰訓練、停止と再開の記録欄を追加しました。",
+      "item_id": "research-12-safe-ai-driven-dev"
+    },
     {
       "date": "2026-12-26",
       "label": "研究・実務ガイド",
