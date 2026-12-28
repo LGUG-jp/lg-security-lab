@@ -33,7 +33,13 @@ def check(browser, label, count, total):
     notes = json.loads(read(ROOT/'notes.json'))
     ids = source['profiles'][label]['include']
     assert len(ids) == count
-    assert '教材作成者による講義では' in read(folder/'README_JA.txt')
+    guide = read(folder/'README_JA.txt')
+    author = '初版企画・制作：@yu-k5'
+    assert guide.count(author) == guide.count('教材作成者による講義では') == 1
+    assert guide.index('第8章の事例を選ぶ') < guide.index('■ 講師による研修')
+    section = guide.split('■ 講師による研修')[1].split('\n\n')[1].splitlines()
+    assert section[0] == '■ ライセンス・クレジット'
+    assert section[1].startswith('配布元：') and section[2] == author
     csv = folder/'CSV講師補足.md'
     assert csv.exists() == ('03' in ids)
     office = re.findall(r'data:image/png;base64,([A-Za-z0-9+/=]+)', read(ROOT/'slides/19・20・21.html'))

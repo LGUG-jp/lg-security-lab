@@ -208,6 +208,13 @@ def print_pages(browser, data, template, folder, credit, fields):
     return len(result)
 
 
+def render_guide(title, credit, fields):
+    guide = fill(read('guide.txt'), dict(author=PROJECT.split('　')[0], credit=credit,
+                                         source=fields['rawTableSource'],
+                                         office=OFFICE, fiction=FICTION))
+    return f'{title}\n\n{guide}'
+
+
 def build(browser, course, notes, label, profile):
     folder = OUT / label
     folder.mkdir(parents=True, exist_ok=True)
@@ -251,7 +258,7 @@ def build(browser, course, notes, label, profile):
     page.close()
     write(folder/'講師用ノート.md', '# '+title+'\n\n'+
           '\n\n'.join('## '+i['num']+'　'+i['title']+'\n\n'+i['notes'] for i in items)+'\n\n'+attribution+'\n')
-    write(folder/'README_JA.txt', attribution+'\n\n'+read('guide.txt'))
+    write(folder/'README_JA.txt', render_guide(title, credit, fields))
     csv = folder/'CSV講師補足.md'
     if '03' in ids:
         item = items[ids.index('03')]
