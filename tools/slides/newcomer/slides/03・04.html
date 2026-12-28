@@ -1,0 +1,131 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>第1章　パソコンの基礎知識 03・04 ｜ 新人職員研修</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7eff2;color:#132f48;font:clamp(17px,min(1.85vw,2.8vh),32px)/1.47 "Yu Gothic Medium",Meiryo,sans-serif}
+section{margin:2vh auto;background:white;width:min(96vw,158vh);min-height:88vh;padding:1.25em 2em;display:flex;flex-direction:column;justify-content:center;border-top:7px solid #007b75}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:#00665e;font-size:.79em;font-weight:bold;gap:.6em}
+h1{margin:.28em 0 .55em;line-height:1.25;font-size:1.75em}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.95em}
+th{background:#163955;color:white;font-weight:500}
+td,th{padding:.4em .72em}td{border-bottom:1px solid #cfdee2}
+tr:nth-child(odd) td{background:#f0f6f7}
+td:first-child,b{font-weight:bold;color:#006860}
+code,kbd{font:700 1.02em Consolas,monospace}
+kbd{display:inline-block;border:1px solid #91abba;border-bottom:3px solid #7995a6;padding:.08em .35em;border-radius:.24em;background:white}
+aside{margin-top:.8em;padding:.62em .92em;background:#e1f4ef;border-left:.25em solid #00786d}
+.warn{background:#fff1dc;border-color:#bb5100}
+mark,.danger td:first-child{color:#9a3600;background:#ffebd4;font-weight:bold}
+svg{width:100%;max-height:21vh;margin:0 auto .4em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin-bottom:.65em}
+.cols div{padding:.65em;border:1px solid #bdd0d6;border-top:4px solid #00786d;background:#f4f9f9}
+.large{font-size:1.4em;line-height:1.8;font-weight:700}footer{justify-content:center;position:sticky;bottom:0;background:#e7eff2;height:7vh}
+button,select{font:inherit;color:#133953;border:1px solid #8aa6b4;background:white;padding:.4em .65em;border-radius:.28em;cursor:pointer}
+button:last-child{background:#006860;color:white}button:disabled{opacity:.45}
+@media screen{body.live section:not(.active){display:none}}
+@media (max-width:700px){
+section{padding:1.1em .85em;width:100%;margin:0;min-height:calc(100dvh - 56px)}
+h1{font-size:1.46em;margin:.65em 0}header{font-size:.75em}
+.cols{grid-template-columns:1fr;gap:.4em}
+table{font-size:.84em;line-height:1.5}td,th{padding:.55em .32em}td:first-child{width:25%}
+.large{font-size:1.18em}aside{font-size:.93em}
+footer{height:56px}select{max-width:55vw}
+}
+@page{size:A4 landscape;margin:0}
+@media print{body{background:white;font-size:20px;print-color-adjust:exact}section{width:100%;min-height:99vh;margin:0;break-after:page}section:last-of-type{break-after:auto}footer{display:none}}
+
+.figures{display:grid;grid-template-columns:1.42fr 1fr;gap:.9em;margin-bottom:.6em}
+figure{margin:0}
+figcaption{background:#e9f4f3;color:#005953;font-weight:bold;padding:.2em .6em;text-align:center}
+figure svg{display:block;max-height:none;width:100%;height:auto;margin:0}
+svg text{font:600 17px 'Yu Gothic Medium',Meiryo,sans-serif;fill:#123952}
+.ops svg{display:inline-block;width:1.4em;height:1.9em;vertical-align:middle;margin:0 .7em 0 0}
+.ops td:first-child{white-space:nowrap}
+kbd{min-width:3.1em;text-align:center;margin-right:.5em}
+.path{font-weight:bold;color:#005c54;display:block;margin-bottom:.4em}
+.path:before{content:"";display:inline-block;width:1.25em;height:.86em;background:#eeb44c;clip-path:polygon(0 0,40% 0,51% 20%,100% 20%,100% 100%,0 100%);margin-right:.45em}
+.cols div{border:none;border-top:3px solid #6690a7;background:#eef4f7}
+.cols div+div{border-color:#00786d;background:#e8f6f2}
+.file{display:block;font-size:1.2em;line-height:1.65;font-weight:700}
+p{margin:0 0 .65em}
+@media screen and (max-width:800px){.figures{grid-template-columns:1fr}figure+figure svg{width:78%}.ops td:first-child{white-space:normal}.ops svg{display:block} .ops td:first-child{width:30%} .ops th{white-space:nowrap}}
+@media screen and (min-width:801px),print{
+figure svg{height:26vh}
+section{padding:.85em 1.8em}
+h1{margin:.24em 0 .42em}
+aside{margin-top:.6em;padding:.5em .76em}
+}
+@page{size:1280px 720px;margin:0}
+@media print{body{font-size:22px}section{height:720px;min-height:0;padding:1em 2.2em}header{font-size:.85em}h1{font-size:1.8em}}
+
+.types td,.types th{padding:.18em .8em}
+.types td:first-child{font:bold 1.07em Consolas,monospace}
+.types td:last-child{width:40%}
+.types tbody tr:nth-last-child(-n+2) td:first-child{color:#973808}
+.types td:nth-child(2){width:42%}
+.sample{font-size:1.07em}
+.demo{padding:.7em 1em;background:#edf4f8;margin-bottom:.8em}
+.demo b{display:block;font-size:.85em}
+.filename{font-size:1.65em;font-weight:bold;line-height:1.65}
+.filename mark{border-bottom:3px solid #b64a10;padding:0 .08em}
+.arrow{color:#587489;font-size:1.5em;margin:0 .75em}
+.compare td:first-child{width:28%}
+.compare td:nth-child(2){font-size:1.1em;font-weight:bold}
+.keys td{padding:.33em .62em}
+.keys td:nth-child(odd){width:23%}
+.keys td:nth-child(even){white-space:nowrap}
+.keys kbd,.lock kbd,.clip kbd{min-width:2.05em;margin:0 .12em;font-size:.94em}
+.lock{display:flex;align-items:center;gap:1em;background:#e1f4ef;border-left:.25em solid #00786d;margin:.1em 0 1em;padding:.7em 1em}
+.lock b{white-space:nowrap;font-size:1.3em}
+.lock strong{display:block;color:#00665e;font-size:1.16em}
+@media screen and (max-width:800px){
+.types td,.types th,.compare td,.compare th{padding:.46em .25em}
+.types td:nth-child(2),.types td:last-child{width:37%}
+.types td:first-child{font-size:1em}
+.demo{padding:.5em}.filename{display:block;font-size:1.2em}
+.arrow{display:none}.lock{display:block}.lock b{font-size:1.1em}.lock strong{margin:.6em 0 .2em}
+.keys tr{display:grid;grid-template-columns:45% 55%}
+.keys td:nth-child(n){width:auto;padding:.24em .25em}
+.keys th:nth-child(n+3){display:none}
+.compare td:nth-child(2){font-size:1em;overflow-wrap:anywhere}
+}
+section:first-of-type .types td{padding-block:.12em}
+.types tbody tr.csvrow td{background:#dcf4ed}
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin:.2em 0 .6em}
+.forms figure{background:#f2f6f8}
+.forms figcaption{background:#17425a;color:white;text-align:left;padding:.32em .75em}
+.forms figure+figure figcaption{background:#006860}
+.forms pre{font:1.16em/1.5 monospace;margin:.42em 1em}
+.forms pre b{color:#b13210}
+.forms table{background:white;width:94%;margin:.45em auto;text-align:center}
+.forms td,.forms th{border:1px solid #adc7c3;background:white;padding:.13em .35em;color:#133952}
+.forms th{background:#e0f0e8;font-weight:bold}
+.saving td,.saving th{padding:.28em .65em}
+.saving td:first-child{width:23%}
+@media screen and (max-width:800px){.forms{grid-template-columns:1fr}.forms pre{font-size:1em}.saving{font-size:.82em}section:first-of-type .types td{padding-block:.42em}}
+.csv dl{display:flex;gap:1em;margin:.55em 0;font-size:.94em}.csv dt,.csv aside{font-weight:bold}.csv dt{white-space:nowrap;color:#006860}.csv dd{margin:0}.csv aside{margin:0}.save{background:#fff3da;border-left:.26em solid #c4680b;padding:.5em .8em;font-size:.93em}.save b{display:block;color:#873900;font-size:1.07em}.csv mark{background:#ffe4b6}
+</style>
+<section class="csv"><header>第1章　パソコンの基礎知識<span>03</span></header>
+<h1>同じCSVでも、開くアプリで見え方が変わる</h1>
+<p>市民講座の「受付表.csv」を開いた例です。Excelはカンマのところで列を分け、表にして表示します。</p>
+<article class="forms"><figure><figcaption>メモ帳　｜　受付表.csv</figcaption><pre>受付番号<mark>,</mark>講座名<mark>,</mark>人数
+101<mark>,</mark>書道<mark>,</mark>2
+102<mark>,</mark>陶芸<mark>,</mark>3</pre></figure>
+<figure><figcaption>Excel　｜　受付表.csv</figcaption><table><tr><th>受付番号</th><th>講座名</th><th>人数</th></tr><tr><td>101</td><td>書道</td><td>2</td></tr><tr><td>102</td><td>陶芸</td><td>3</td></tr></table></figure></article>
+<aside>Excelで開いても、ファイル形式はCSV（.csv）のままです。</aside>
+<dl><dt>開くとき</dt><dd>受付番号「001」が数値の「1」になることがあります。番号は文字列として取り込みます。</dd>
+</dl>
+<div class="save"><b>シートを追加したり、セルに色を付けたりしたら、Excel ブック（.xlsx）で保存</b>
+CSVに保存できるのは、選択中のシート1枚分の値だけです。<br>ほかのシートやセルの色は残りません。数式は計算結果だけが残ります。</div></section>
+
+<section><header>第1章　パソコンの基礎知識<span>04</span></header><h1>よく使うショートカットキー</h1><div class="lock"><b><kbd>Win</kbd> ＋ <kbd>L</kbd></b><div><strong>席を離れるときは、画面をロック</strong>Win は Windows ロゴキーです。Win ＋ D ではロックできません。</div></div><table class="keys"><thead><tr><th>編集する</th><th>キー</th><th>検索・保存・表示</th><th>キー</th></tr></thead><tbody><tr><td>コピー</td><td><kbd>Ctrl</kbd> ＋ <kbd>C</kbd></td><td>文字を検索</td><td><kbd>Ctrl</kbd> ＋ <kbd>F</kbd></td></tr><tr><td>貼り付け</td><td><kbd>Ctrl</kbd> ＋ <kbd>V</kbd></td><td>上書き保存</td><td><kbd>Ctrl</kbd> ＋ <kbd>S</kbd></td></tr><tr><td>切り取り</td><td><kbd>Ctrl</kbd> ＋ <kbd>X</kbd></td><td>ファイル名の変更</td><td><kbd>F2</kbd></td></tr><tr><td>すべて選択</td><td><kbd>Ctrl</kbd> ＋ <kbd>A</kbd></td><td>エクスプローラー</td><td><kbd>Win</kbd> ＋ <kbd>E</kbd></td></tr><tr><td>元に戻す</td><td><kbd>Ctrl</kbd> ＋ <kbd>Z</kbd></td><td>デスクトップを表示</td><td><kbd>Win</kbd> ＋ <kbd>D</kbd></td></tr></tbody></table><aside class="clip"><b><kbd>Win</kbd> ＋ <kbd>V</kbd>　クリップボードの履歴から選んで貼り付け</b><br>履歴が有効だと、氏名や住所も残ります。個人情報はピン留めしません。<br><b>個別に削除</b>　項目の［…］→［削除］　　<b>PCの再起動</b>　ピン留めした項目以外は消えます。</aside></section>
+<footer><button id="back">前へ</button><select aria-label="ページ選択"></select><button id="next">次へ</button></footer>
+<script>
+const pages=[...document.querySelectorAll('section')],menu=document.querySelector('select'),back=document.querySelector('#back'),next=document.querySelector('#next');
+let i=0;
+pages.forEach((p,n)=>menu.add(new Option(p.querySelector('header span').textContent+'　'+p.querySelector('h1').textContent,n)));
+function show(n){i=Math.min(pages.length-1,Math.max(0,n));pages.forEach((p,k)=>p.classList.toggle('active',i===k));menu.value=i;back.disabled=!i;next.disabled=i===pages.length-1;scrollTo(0,0)}
+menu.onchange=()=>{show(+menu.value);menu.blur()};back.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
+document.onkeydown=e=>{if(e.target===menu)return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)};
+document.body.classList.add('live');show(0);
+</script></html>

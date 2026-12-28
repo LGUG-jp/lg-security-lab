@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'">
+<title>電子メールとファイル共有 25〜27 ｜ 新人職員研修</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e7eff2;color:#132f48;font:clamp(17px,min(1.85vw,2.8vh),32px)/1.47 "Yu Gothic Medium",Meiryo,"Noto Sans CJK JP",sans-serif}
+section{width:min(96vw,158vh);min-height:88vh;margin:2vh auto;padding:1em 1.85em;display:flex;flex-direction:column;justify-content:center;background:white;border-top:7px solid #007b75}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:.5em;font-weight:bold;font-size:.82em;color:#00665e}
+h1{font-size:1.66em;line-height:1.26;margin:.28em 0 .39em}
+h2,h3,p,figure{margin:0}
+.lead{margin:0 0 .62em}
+aside{margin-top:.61em;border-left:5px solid #00786d;background:#e1f4ef;padding:.55em .8em}
+aside b{color:#00665e}
+footer{position:sticky;bottom:0;background:#e7eff2;min-height:7vh;justify-content:center;padding:.3em .2em}
+footer select{max-width:67vw}
+button,select{font:inherit;font-weight:bold;border-radius:.32em;border:1px solid #8ba6b3;color:#15354d;background:white;cursor:pointer;padding:.36em .65em}
+body{font-size:min(1.74vw,2.83vh,32px)}
+button:focus-visible,select:focus-visible{outline:3px solid #a64900;outline-offset:3px}
+button:hover{border-color:#006860}
+:disabled{opacity:.5}
+#next,.cta,button[aria-pressed=true]{background:#006860;color:white}
+#refs a{color:#005f59;text-underline-offset:.18em;font-weight:bold}#refs article{border-left:5px solid #05776f;padding:.58em .9em;background:#f2f6fa;margin:.33em 0}#refs p{font-size:.92em;margin-top:.25em}#refs article b{color:#00665e;display:block;font-size:.84em}#refs small{margin-top:1em;color:#38556c}body{font-size:min(1.7vw,2.63vh,32px)}
+body.live section:not(.active),.print,[hidden]{display:none}
+section{margin:1vh auto;padding-block:.65em}
+.grid,.trio{display:grid;grid-template-columns:1fr 1.6fr;gap:.85em}
+.trio{grid-template-columns:repeat(3,1fr);margin-top:.7em}
+.panel{border:1px solid #aabfcc;background:#f5f9fc;min-width:0}
+h2{font-size:1em;background:#193f59;color:white;padding:.44em .78em}
+.ok h2{background:#006961}
+.pad{padding:.7em .9em;line-height:1.55;overflow-wrap:anywhere}
+.line{padding:.48em .85em;border-bottom:1px solid #cadbe3;background:white;overflow-wrap:anywhere}
+label,.label{font-size:.85em;color:#466177;font-weight:bold;margin-right:.7em}
+.file{display:inline-block;font-size:.91em;padding:.21em .65em;background:#e3ecf2;border:1px solid #bbd0dc;border-radius:.3em;margin-top:.5em}
+.sign{margin-top:.55em;color:#36576c;font-size:.86em}
+.note{color:#893e0b;background:#fff1dc;padding:.55em .75em;border-left:4px solid #bc610f;margin:.4em 0 0}
+.trio>div{background:#eef4f8;padding:.56em .8em;border-top:3px solid #437489;font-size:.9em}
+.trio b,strong{color:#00645e}
+.trio b{display:block;margin-bottom:.15em}
+.switch{display:flex;gap:.45em;align-items:center;flex-wrap:wrap;margin:.55em 0;font-size:.92em}
+button{cursor:pointer}
+button[aria-pressed=true],#next{background:#006860;color:white}
+.tail{margin-left:auto}
+.mailgrid{grid-template-columns:1fr 1.12fr}
+.add{display:flex;align-items:center;gap:.4em;padding:.32em .65em;border-bottom:1px solid #d1dfe8;min-height:2.55em;flex-wrap:wrap}
+.add b{min-width:2.6em}
+.chip{font-size:.89em;background:#dfebf1;padding:.13em .49em;border-radius:.3em}
+.chip.me{background:#c5eae2;color:#005852}
+.contacts{padding:.43em .8em;background:#fff;font-size:.85em}
+.received{padding:.5em .85em;font-size:.9em}
+#toView{font-size:.95em;min-height:4.25em}
+#toView span{display:inline-block;margin-right:.5em}
+#who{background:white;padding:.3em .65em;border-bottom:1px solid #c1d2d9}
+#who button{font-size:.86em;margin-right:.5em}
+aside{font-size:.95em}
+#sample{background:white}
+#sample mark{background:transparent;color:inherit}
+#sample.lit mark{background:#ffe0ad;color:#7e3400;box-shadow:0 2px #cf6800}
+#tips p{padding:.5em .8em;border-bottom:1px solid #cedfe8}
+#tips b{color:#00645e;margin-right:.45em}
+#sample .pad{min-height:7.3em}
+#sample .line{font-size:.94em}
+#act{font-size:.91em}
+#act button{margin:.5em .25em 0 0}
+@media screen and (max-width:800px){
+body{font-size:16px}section{width:100%;margin:0;min-height:calc(100dvh - 56px);padding:.9em}
+h1{font-size:1.37em}.grid,.trio{grid-template-columns:1fr;gap:.55em}
+footer{min-height:56px;font-size:.86em}footer select{max-width:54vw}.tail{margin:0}
+#who button{margin-right:.25em}button{min-height:38px}}
+@page{size:1280px 720px;margin:0}
+@media print{
+body{font-size:22px;background:white;print-color-adjust:exact}
+body.live section:not(.active),section{display:flex;width:100%;height:720px;min-height:0;margin:0;break-after:page;padding:1em 2em}
+section:last-of-type{break-after:auto}footer,.screen{display:none!important}.print{display:block}
+table{border-collapse:collapse;width:100%;margin:.8em 0}td,th{padding:.7em;border:1px solid #aac2ce;text-align:left}th{background:#193f59;color:white}tr:last-child{background:#e1f4ef}}
+.business{font-size:.92em;line-height:1.41;padding:.55em .85em}.business .sign{border-top:1px solid #bbd0dc;padding-top:.3em}.business .file{margin-top:.2em}
+#modes button,#who button{min-width:4.6em;border:2px solid #006860;border-radius:2em}
+#modes button[aria-pressed=true]:before,#who button[aria-pressed=true]:before{content:"✓ "}
+
+@media screen and (max-width:800px){#modes b{width:100%}.business{font-size:1em}#who{display:flex;flex-wrap:wrap;align-items:center}}
+.intro28{margin-bottom:.56em;font-size:.93em}
+@media print,screen and (min-width:801px){section:first-of-type{font-size:.92em;padding-block:.45em}section:first-of-type .trio{margin-top:.45em}section:first-of-type .trio>div{padding-block:.35em}section:first-of-type aside{margin-top:.45em;padding-block:.35em}}
+#who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em;padding:.42em .65em}
+#whoLabel{grid-column:1/-1;font-size:.85em}
+#who button{margin:0;padding:.4em .1em;min-width:0;white-space:nowrap;font-size:.9em}
+@media screen and (max-width:365px){#who{padding:.4em .25em;gap:.2em}#who button{font-size:.8em}}
+.warning30{background:#fff1dc;border-left:5px solid #b4510a;color:#723407;padding:.42em .8em;font-size:.94em}
+@media screen and (min-width:801px),print{section:nth-of-type(3){font-size:.94em}#sample .pad{min-height:0}#tips p{padding:.42em .8em}}
+@media print,screen and (min-width:801px){section:first-of-type .trio{grid-template-columns:.86fr 1fr 1.14fr}}
+</style></head><body>
+<section><header>第６章　電子メールとファイル共有<span>25</span></header>
+<h1>事業者への依頼メール　何を、いつまでに</h1>
+<p class="intro28"><strong>プライベートのSNSとビジネスメールは違います。</strong><br>相手が状況を知らなくても、誰からの連絡で、何を、いつまでに求められているのかが伝わるようにしましょう。</p>
+<div class="grid"><article class="panel"><h2>SNS感覚のメール</h2>
+<div class="line"><span class="label">件名</span>確認お願いします</div>
+<div class="pad">お疲れさまです。<br>これでいいですか？<br>早めにお願いします。<br><span class="file">添付ファイル　配置図.pdf</span></div>
+<div class="note">何を確認する？　いつまでに？<br>設営できる場合も返信は必要？</div>
+</article>
+<article class="panel ok"><h2>ビジネスメールの例</h2>
+<div class="line"><span class="label">件名</span>【4月10日まで】市民講座の会場配置図のご確認</div>
+<div class="pad business">株式会社あおば企画　運営部　山田 太郎 様<br>
+いつもお世話になっております。<br>〇〇市役所 生涯学習課の佐藤です。<br>
+市民講座の会場配置図を添付いたします。<br><strong>図のとおりに机と椅子を設置できるか</strong>、<strong>4月10日 15時までに</strong>ご返信いただけますと幸いです。<br>お手数をおかけしますが、どうぞよろしくお願いいたします。
+<div class="sign">〇〇市役所　生涯学習課　佐藤 花子<br>電話　00-0000-0000　｜　メール　sato@city.example.jp</div><span class="file">添付ファイル　市民講座_会場配置図.pdf</span></div></article></div>
+<div class="trio"><div><b>返信</b>通常は差出人に返す</div><div><b>全員に返信</b>差出人とほかのTo・Ccにも届く</div><div><b>転送</b>別の相手に送る。履歴・添付ファイルも確認</div></div>
+<aside><b>送信前に、宛先と添付ファイルの中身を確認。</b>　設営の依頼に、申込者名簿まで添付していませんか。</aside>
+</section>
+<section><header>第６章　電子メールとファイル共有<span>26</span></header>
+<h1>To・Cc・Bcc　受信者に見えるアドレス</h1>
+<p>面識のない申込者３人に、市民講座の日程変更を一斉に知らせます。</p>
+<div class="screen"><div class="switch" id="modes"><b>３人を入れる欄を選ぶ</b><button>To</button><button>Cc</button><button>Bcc</button></div>
+<div class="grid mailgrid"><article class="panel"><h2>事務局が送るメール</h2><div class="contacts">差出人　事務局　desk@example.org</div><div id="out"></div><div class="received" id="role"></div></article>
+<article class="panel ok"><h2 id="inTitle">受信したメール</h2><div id="who" role="group" aria-labelledby="whoLabel"><b id="whoLabel">受信者を切り替える</b><button type="button">青木さん</button><button type="button">伊藤さん</button><button type="button">上田さん</button></div>
+<div class="received"><b>件名　市民講座の日程変更</b><div id="toView"></div></div>
+<div id="impact" aria-live="polite"></div></article></div>
+</div>
+<div class="print"><table><tr><th>３人の指定</th><th>To欄</th><th>青木さんに見えるほかの申込者のアドレス</th></tr><tr><td>To（主な宛先）</td><td>申込者３人</td><td>伊藤さん・上田さんのアドレス</td></tr><tr><td>Cc（情報共有）</td><td>事務局</td><td>伊藤さん・上田さんのアドレス</td></tr><tr><td>Bcc（宛先を隠す）</td><td>事務局</td><td>ほかの申込者のアドレスは見えない</td></tr></table></div>
+<aside>To・Ccは全員に見えます。Bccでも本文や添付の名簿は全員に届きます。<br><b>今回の３人のように宛先が少人数なら、一人ずつ送ることも検討しましょう。</b><br>一斉に送る場合は、職場のルールに沿って一斉配信システムやBccを使います。</aside>
+</section>
+<section><header>第６章　電子メールとファイル共有<span>27</span></header>
+<h1>不審なメールは、別の経路で確かめる</h1>
+<p class="warning30"><b>差出人のメールアドレスは簡単に偽装できます。</b><br>いつものアドレスと一致しても、それだけで正規のメールと判断しないようにしましょう。</p>
+<div id="cases" class="switch screen"><button>利用停止の通知</button><button>取引先からの添付ファイル</button><button>予定していた連絡</button><button class="tail" id="toggle">確認箇所を表示</button></div>
+<div class="grid mailgrid"><article class="panel" id="sample"><h2>受信トレイ　｜　研修用の架空メール</h2><div id="msg"></div></article><article class="panel ok"><h2 id="guidance">確認の手順</h2><div id="tips" aria-live="polite"></div></article></div>
+<div id="act" class="screen"><button id="after">リンクや添付ファイルを開いた場合</button><span id="report" role="status"></span></div>
+<aside><b>開いたり、情報を入力したりしたら、すぐに職場の窓口へ報告。</b><br>時刻・メールの件名・どこまで操作したかを伝えます。パスワードそのものは伝えません。</aside>
+</section>
+<section id="refs"><header>第６章　電子メールとファイル共有<span>巻末</span></header><h1>主な参考資料・出典</h1>
+<article><b>25　Microsoft サポート</b><a target="_blank" rel="noopener noreferrer" href="{{url:25:0}}">従来の Outlook でメール メッセージに返信または転送する</a><p>返信・全員に返信・転送の送信先と添付ファイル</p></article>
+<article><b>26　Microsoft サポート</b><a target="_blank" rel="noopener noreferrer" href="{{url:26:0}}">Outlook for Windows の Bcc 欄</a><p>他の受信者から見える宛先の範囲</p></article>
+<article><b>27　IPA・総務省</b><a target="_blank" rel="noopener noreferrer" href="{{url:27:0}}">メールの見かけ上の送信元情報を安易に信じないで</a><br><a target="_blank" rel="noopener noreferrer" href="{{url:27:1}}">情報セキュリティ10大脅威 2023 解説書（PDF 62ページ）</a>　／　<a target="_blank" rel="noopener noreferrer" href="{{url:27:2}}">総務省ガイドライン（令和８年３月版 ⅱ-28）</a><p>リンク・添付ファイルの確認、別経路での照会、インシデント報告</p></article>
+<small>照合日　{{checked}}　｜　メール・人名・アドレスはすべて研修用の架空例です。</small></section>
+<footer><button id="back">前へ</button><select aria-label="ページ選択"></select><button id="next">次へ</button></footer>
+<script>const $=id=>document.getElementById(id),list=id=>[...$(id).querySelectorAll('button')],names=['青木','伊藤','上田'],addr=['aoki','ito','ueda'].map(x=>x+'@example.net'),fields=['To','Cc','Bcc'];
+let mode=0,person=0,kind=0,lit=false,after=false;
+function select(id,n){list(id).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))}
+function draw(){
+ select('modes',mode);select('who',person);
+
+
+ $('out').innerHTML=fields.map((f,k)=>'<div class="add"><b>'+f+'</b>'+(k===mode?names.map((n,j)=>'<span class="chip '+(j===person?'me':'')+'">'+n+'さん</span>').join(''):k===0?'事務局':'—')+'</div>').join('');
+ $('role').textContent=['To　主な宛先','Cc　情報を共有する相手','Bcc　他の受信者に宛先を見せずに送る'][mode];
+ $('inTitle').textContent=names[person]+'さんの受信画面';
+ $('toView').innerHTML=(mode===0?'To　':'To　desk@example.org<br>')+(mode===1?'Cc　':'')+(mode===2?'Cc　—':addr.map((a,j)=>'<span style="color:'+(j===person?'#00625d':'#913d00')+'">'+a+'</span>').join(''));
+ $('impact').className=mode===2?'received':'note';
+ $('impact').textContent=mode===2?'ほかの申込者のアドレスは見えません。':names.filter((_,i)=>i!==person).join('さん・')+'さんのアドレスも見えます。';
+}
+list('modes').forEach((b,k)=>b.onclick=()=>{mode=k;draw()});
+list('who').forEach((button,index)=>button.onclick=()=>{person=index;draw()});
+const cases=[
+['情報システム担当','notice@example.net','本日中に確認しないと利用停止','本日17時までに','利用登録を更新してください。','登録を確認する　↗<br>移動先　login.example.net','表示名だけで判断せず、差出人のメールアドレスを、以前から把握しているアドレスと見比べます。','期限で急がせ、外部サイトへ誘導しています。リンクは開きません。','普段把握している連絡先で情報担当に確認します。','リンクを開き、パスワードを入力しました。'],
+['会場設営会社','sales@example.org','変更見積書を送付します','先ほどの見積書を訂正します。','差し替えをお願いします。','見積書.pdf.exe','見積書を依頼した覚えがありません。差出人のアドレスも、以前から把握しているものと見比べます。','末尾は .exe。PDFに見えても実行ファイルです。開きません。','以前から使っている電話番号で発注先に照会します。','添付ファイルをダブルクリックしました。実行されたかは分かりません。'],
+['あおば企画　山田','yamada@example.org','Re: 【4月10日まで】市民講座の会場配置図のご確認','配置図のとおりに','机と椅子を設置できます。','添付ファイル・リンクなし','アドレスが一致しても、送信済みの依頼と返信内容を照らし合わせます。','依頼した内容への回答です。新たな操作の要求はありません。','やり取りに矛盾がなければ通常処理へ。違和感があれば既知の番号に電話します。','']];
+function mail(){
+ const [name,from,title,time,txt,file,...tips]=cases[kind];select('cases',kind);$('toggle').setAttribute('aria-pressed',String(lit));$('toggle').textContent=lit?'強調を解除':'確認箇所を表示';
+ $('sample').classList.toggle('lit',lit);
+ $('msg').innerHTML='<div class="line"><b>'+name+'</b><br><mark>'+from+'</mark></div><div class="line">件名　'+title+'</div><div class="pad"><mark>'+time+'</mark>'+txt+'<br><span class="file"><mark>'+file+'</mark></span></div>';
+ $('guidance').textContent=lit?'このメールで確認する点':'確認の手順';
+ $('tips').innerHTML=(lit?tips.slice(0,3):['差出人の名前とアドレスを確認し、用件と合わせて判断する。','依頼した内容か、急がせていないか、リンクや添付ファイルが必要かを見る。','疑わしいときは返信せず、普段把握している連絡先で相手に確認する。']).map((x,k)=>'<p><b>'+['① 差出人','② 用件','③ 次の行動'][k]+'</b>'+x+'</p>').join('');
+ $('act').hidden=kind===2;$('report').textContent=after?'「10時に『'+title+'』というメールを受け取り、'+tips[3]+'」':'';
+ $('after').textContent=after?'第一報を閉じる':'リンクや添付ファイルを開いた場合';
+}
+list('cases').slice(0,3).forEach((b,k)=>b.onclick=()=>{kind=k;lit=true;after=false;mail()});
+$('toggle').onclick=()=>{lit=!lit;mail()};$('after').onclick=()=>{after=!after;mail()};draw();mail();
+let saved;
+window.addEventListener('beforeprint',()=>{if(!saved)saved=[kind,lit,after];kind=0;lit=true;after=false;mail()});
+window.addEventListener('afterprint',()=>{if(saved){[kind,lit,after]=saved;saved=null;mail()}});
+
+const pages=[...document.querySelectorAll('section')],menu=document.querySelector('footer select'),back=document.querySelector('#back'),next=document.querySelector('#next');
+let i=0;
+pages.forEach((p,n)=>menu.add(new Option(p.querySelector('header span').textContent+'　'+p.querySelector('h1').textContent,n)));
+function show(n){i=Math.min(pages.length-1,Math.max(0,n));pages.forEach((p,k)=>p.classList.toggle('active',i===k));menu.value=i;back.disabled=!i;next.disabled=i===pages.length-1;scrollTo(0,0)}
+menu.addEventListener('change',()=>show(Number(menu.value)));back.addEventListener('click',()=>show(i-1));next.addEventListener('click',()=>show(i+1));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();show(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(i-1)}});
+document.body.classList.add('live');show(0);
+
+</script></body></html>

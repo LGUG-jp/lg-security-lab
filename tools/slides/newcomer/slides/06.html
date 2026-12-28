@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>情報セキュリティとは｜本編06</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e7eff2;color:#132f48;font:clamp(17px,min(1.85vw,2.8vh),32px)/1.47 "Yu Gothic Medium",Meiryo,"Noto Sans CJK JP",sans-serif}
+section{width:min(96vw,158vh);min-height:88vh;margin:2vh auto;padding:1em 1.85em;display:flex;flex-direction:column;justify-content:center;background:white;border-top:7px solid #007b75}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:.5em;font-weight:bold;font-size:.82em;color:#00665e}
+h1{font-size:1.66em;line-height:1.26;margin:.28em 0 .39em}
+h2,h3,p,figure{margin:0}
+.lead{margin:0 0 .62em}
+aside{margin-top:.61em;border-left:5px solid #00786d;background:#e1f4ef;padding:.55em .8em}
+aside b{color:#00665e}
+footer{position:sticky;bottom:0;background:#e7eff2;min-height:7vh;justify-content:center;padding:.3em .2em}
+footer select{max-width:67vw}
+button,select{font:inherit;font-weight:bold;border-radius:.32em;border:1px solid #8ba6b3;color:#15354d;background:white;cursor:pointer;padding:.36em .65em}
+button:last-child{background:#006860;color:white}
+button:disabled{opacity:.47}
+button:focus-visible,select:focus-visible{outline:3px solid #a64900;outline-offset:3px}
+.ico{width:1.65em;height:1.65em;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icons{position:absolute;width:0;height:0;overflow:hidden}
+/* 機密性・完全性・可用性の定義と影響を並べる。 */
+.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.62em}
+.concept{--ink:#00685f;--soft:#e4f4ef;border:1px solid #a9c0cb;border-radius:.25em;overflow:hidden;background:#fbfdfe;display:grid;grid-template-rows:auto 3.1em auto 1fr;min-width:0}
+.concept.integrity{--ink:#205890;--soft:#eaf1fa}
+.concept.availability{--ink:#675083;--soft:#f0ebf7}
+.concept h2{display:flex;gap:.42em;align-items:center;background:var(--ink);color:white;font-size:1.05em;padding:.48em .56em}
+.concept h2 span{margin-left:auto;font-size:.64em;line-height:1.28}
+.concept .plain{margin:.53em .69em 0;font-size:.9em;font-weight:bold;line-height:1.43}
+.scene{min-height:5.7em;margin:.28em .66em 0;border-top:1px solid #c5d6df;padding:.41em .02em .33em;display:flex;align-items:center;gap:.45em;color:#74370d;font-size:.87em}
+.scene .label,.impact .label{font-size:.74em;padding:.19em .38em;white-space:nowrap;border-radius:.18em;line-height:1.4;font-weight:bold}
+.scene .label{background:#fae8cf;color:#753609}
+.scene strong{line-height:1.36}
+.impact{margin:.16em .66em .61em;padding:.44em .49em .48em;background:var(--soft);font-size:.86em;line-height:1.36}
+.impact .label{display:block;padding:0 0 .2em;color:var(--ink)}
+/* 方針・対策基準と職場での実施手順を分ける。 */
+.policy{display:grid;grid-template-columns:5.45em minmax(0,1fr);gap:.43em;align-items:stretch}
+.policy-tag{display:flex;align-items:center;justify-content:center;text-align:center;background:#e3f3ef;color:#075f58;border-left:4px solid #007b75;font-size:.79em;font-weight:bold;padding:.25em;line-height:1.4}
+.policy-tag.local{background:#eaf1f8;border-color:#245a90;color:#224e77}
+.policy ol{list-style:none;padding:0;margin:0;display:grid;gap:.35em}
+.policy li,.policy-step{display:grid;grid-template-columns:9.6em minmax(0,1fr);align-items:center;gap:.25em;background:#f4f8fa;border:1px solid #bfced7;padding:.46em .65em}
+.policy h2{display:grid;gap:.05em;font-size:.94em;line-height:1.28;color:#16415b}
+.policy h2 span{font-size:.74em;color:#456275}
+.policy p{font-size:.9em;line-height:1.37}
+.policy-arrow{grid-column:2;text-align:center;color:#42717d;font-size:.85em;font-weight:bold;line-height:1.05}
+.policy-arrow span{font-size:.85em}
+.local-reference{display:grid;grid-template-columns:1fr auto;gap:.4em;align-items:center;padding:.48em .7em}
+.local-reference .prompt{font-size:.89em;font-weight:bold;color:#00665e}
+.local-reference .local-slot{font-size:.88em;min-width:0;overflow-wrap:anywhere}
+.local-reference small{color:#315d61;font-size:.74em}
+.local-reference .fill{display:inline-block;width:min(19em,100%);border-bottom:1px solid #39768a;min-height:.9em;vertical-align:baseline}
+/* 手順を省く習慣と、それを止める行動。 */
+.habit{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.67em}
+.habit h2{font-size:1em;margin-bottom:.34em;color:#16415b}
+.habit figure{border:1px solid #c2d3dc;border-radius:.24em;background:#f5f9fb;padding:.56em .59em}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) 1.36em minmax(0,1fr);grid-template-rows:auto 1.14em auto;align-items:stretch}
+.loop-step{--box:#e9f0f6;position:relative;background:var(--box);border:1px solid #a4bbc8;border-radius:.22em;padding:.45em .4em;font-size:.84em;line-height:1.42;min-width:0;overflow-wrap:anywhere}
+.loop-step strong{display:block;color:#16415b}
+.loop-step span{font-size:.91em}
+.loop-step.risk{--box:#fff1dd;border-color:#d3ae81}
+.loop-step.risk strong{color:#743909}
+.loop-step.i1{grid-area:1/1}
+.loop-step.i2{grid-area:1/3}
+.loop-step.i3{grid-area:3/3}
+.loop-step.i4{grid-area:3/1}
+.arrow{color:#295775;text-align:center;align-self:center;font-weight:900;line-height:1;font-size:1.04em}
+.arrow.right{grid-area:1/2}.arrow.down{grid-area:2/3}.arrow.left{grid-area:3/2}.arrow.up{grid-area:2/1}
+.counter{padding:.51em .61em;border:1px solid #a8c9c0;border-radius:.24em;background:#edf8f5}
+.counter h2{color:#00665e}
+.counter ul{list-style:none;padding:0;margin:0}
+.counter li{position:relative;padding:.35em .16em .35em 1.15em;border-top:1px solid #bad4cd;font-size:.84em;line-height:1.39}
+.counter li::before{content:"✓";font-weight:bold;position:absolute;left:0;color:#00665e}
+.counter strong{display:block}
+#page18 aside{font-size:.9em}
+@media screen{body.live section:not(.active){display:none}}
+@media screen and (max-width:800px){
+ section{width:100%;min-height:calc(100dvh - 56px);margin:0;padding:.94em}
+ footer{min-height:56px}footer select{max-width:55vw}
+ h1{font-size:1.4em;margin:.42em 0 .34em}
+ .triad,.habit{grid-template-columns:1fr}
+ .concept{grid-template-rows:auto auto auto auto}
+ .concept .plain{margin:.38em .66em 0}
+ .concept .scene{min-height:0}
+ .policy{grid-template-columns:4em minmax(0,1fr)}
+ .policy li,.policy-step{grid-template-columns:1fr;gap:.25em}
+ .local-reference{grid-template-columns:1fr}
+}
+@media screen and (max-width:360px){.loop{grid-template-columns:minmax(0,1fr) 1.16em minmax(0,1fr)}}
+@page{size:1280px 720px;margin:0}
+@media print{
+ body{background:white;font-size:22px;print-color-adjust:exact}
+ section{width:100%;height:720px;min-height:0;padding:1.1em 2.2em;margin:0;break-after:page}
+ section:last-of-type{break-after:auto}footer{display:none}
+}
+/* Definition: align the three terms with the corresponding cards. */
+.definition{line-height:1.55;margin-bottom:.78em}
+.definition .conf{color:#00685f}.definition .int{color:#205890}.definition .avail{color:#675083}
+@media screen and (max-width:800px){section{min-height:100dvh;justify-content:flex-start}.definition{margin-bottom:.85em}}
+</style>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="s16-lock" viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="s16-check" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5m-10 6 2 2 4-4"/></symbol>
+<symbol id="s16-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.3 2.1"/></symbol>
+</defs></svg>
+<section id="page16" aria-labelledby="title16">
+<header>第2章　情報セキュリティの基本<span>06</span></header>
+<h1 id="title16">情報セキュリティとは</h1>
+<p class="lead definition"><b class="conf">許可された人（機密性）</b>が、<b class="int">正しい情報（完全性）</b>を<b class="avail">必要なときに利用できる状態を保つ（可用性）</b>ことです。</p>
+<div class="triad">
+<article class="concept"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#s16-lock"/></svg>機密性<span>見られる人を限る</span></h2>
+<p class="plain">許可された人だけが情報を見られる。</p>
+<div class="scene"><span class="label">崩れた例</span><strong>市民講座の申込者名簿（氏名・連絡先）を、誤って自治体のホームページに公開した。</strong></div>
+<p class="impact"><span class="label">申込者への影響</span>氏名や連絡先が、本来知られるはずのない相手に渡るおそれがあります。</p></article>
+<article class="concept integrity"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#s16-check"/></svg>完全性<span>正しさを保つ</span></h2>
+<p class="plain">情報が正しく、欠けたり、許可なく変えられたりしていない。</p>
+<div class="scene"><span class="label">崩れた例</span><strong>自治体のホームページに、予防接種の実施日を誤って掲載した。</strong></div>
+<p class="impact"><span class="label">住民への影響</span>案内を見て誤った日に来場し、その日に接種を受けられないことがあります。</p></article>
+<article class="concept availability"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#s16-time"/></svg>可用性<span>必要なときに使える</span></h2>
+<p class="plain">許可された人が、必要なときに情報やシステムを使える。</p>
+<div class="scene"><span class="label">崩れた例</span><strong>証明書の発行が止まる</strong></div>
+<p class="impact"><span class="label">住民への影響</span>証明書が間に合わず、就職や転居などの手続きが遅れることがあります。</p></article>
+</div>
+<aside><b>誰が見られるか、内容は正しいか、必要なときに使えるか。どれも仕事に欠かせません。</b></aside>
+</section>
+</body>
+</html>

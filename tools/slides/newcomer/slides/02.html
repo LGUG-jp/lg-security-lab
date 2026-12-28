@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>拡張子の種類と二重拡張子｜本編02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7eff2;color:#173950;font:19px/1.4 "Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif}
+section{width:min(100%,1280px);background:white;margin:1.5vh auto;padding:25px 43px 24px;border-top:7px solid #007b75;display:flex;flex-direction:column;gap:10px;min-height:680px}
+header{display:flex;align-items:center;justify-content:space-between;color:#00685f;font-size:16px;font-weight:bold}
+header .badge{border:1px solid #c4d6da;border-radius:4px;padding:2px 9px;color:#173950}
+h1{font-size:38px;line-height:1.2;margin:0}h2{font-size:22px;line-height:1.25;margin:0 0 7px;padding:0 0 6px;border-bottom:2px solid #8ac0ba;color:#005d56}
+.lead{font-size:20px;margin:0 0 3px}.lead b{color:#00665e}
+.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:25px;align-items:start}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:17px;line-height:1.3}
+th,td{padding:4px 8px;vertical-align:middle;border-bottom:1px solid #d4e0e4}th{background:#163955;color:white;font-size:16px;font-weight:600;text-align:left}
+.types td:first-child{font-weight:bold;color:#00685f;font-family:Consolas,"Noto Sans Mono CJK JP",monospace;white-space:nowrap;width:17%}
+.types td:nth-child(2){width:41%}.types tr:nth-child(odd){background:#f0f6f7}.types tr.danger td:first-child{color:#953700}
+small{font-size:15px;color:#466275}.ex-note{margin:9px 0 0;background:#e1f4ef;padding:8px 10px;border-left:4px solid #00786d;font-size:16px}
+.demo{background:#f1f6f7;border:1px solid #bdcfd7;border-radius:5px;padding:10px 12px;margin-bottom:9px}
+.demo-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px;font-weight:bold;color:#285167}
+.toggle{display:flex;gap:5px}button{border:1px solid #86a6b4;padding:4px 8px;border-radius:4px;background:white;color:#173950;font:inherit;cursor:pointer;min-height:32px;font-size:15px}button[aria-pressed="true"]{color:white;background:#00685f}
+.demo-name{font:700 25px/1.25 "Yu Gothic","Meiryo",sans-serif;margin:8px 0 3px;overflow-wrap:anywhere}mark{background:#ffebd4;color:#9a3600;font-weight:bold;padding:0 3px}
+.demo-p{font-size:15px;margin:5px 0 0;color:#314f63}
+.demo-print{display:none}
+.compare{font-size:15px;margin:0 0 9px}.compare th,.compare td{padding:4px 5px}.compare td:nth-child(2),.compare td:nth-child(3){white-space:nowrap}
+.compare th{font-size:14px}.compare tr:last-child{background:#fff2df}
+.path{padding:8px 11px;background:#edf4f8;border-left:4px solid #6690a7;line-height:1.4;font-size:16px;margin:0 0 8px}.path b{color:#285167}
+.warning{background:#fff1dc;border-left:4px solid #bb5100;padding:9px 11px;margin:0;font-size:16px}
+.warning b{display:block;color:#963600;font-size:18px;margin-bottom:2px}
+@media screen and (max-width:950px){section{width:100%;margin:0;padding:17px 18px;min-height:100vh;display:block}h1{font-size:29px;margin:10px 0}.lead{font-size:17px;margin-bottom:15px}.grid{grid-template-columns:1fr;gap:18px}.types td{font-size:16px;padding:6px 5px}.types th{padding:5px}.ex-note{margin-top:8px}.demo-name{font-size:23px}.compare td:nth-child(2),.compare td:nth-child(3){white-space:normal;overflow-wrap:anywhere}.demo-top{flex-wrap:wrap}button{min-height:42px}}
+@media screen and (max-width:450px){section{padding:16px 13px}h1{font-size:28px}.types td{font-size:14px;padding:7px 4px}.types th{font-size:14px}.types td:first-child{width:18%}.types td:nth-child(2){width:36%}.lead{font-size:16px}.demo-name{font-size:22px}.compare{font-size:14px}.compare th{font-size:13px}}
+@page{size:1280px 720px;margin:0}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{margin:0;width:1280px;height:720px;min-height:0;padding:23px 43px;border-top:7px solid #007b75;break-after:auto}
+.demo-live{display:none}.demo-print{display:block}.demo-name{font-size:25px;white-space:nowrap}.demo-print .muted{color:#647e8a;font-size:20px;padding:0 6px}.toggle{display:none}}
+</style></head><body><section class="slide" aria-labelledby="title">
+<header><span>第1章　パソコンの基礎知識</span><span class="badge">02</span></header>
+<h1 id="title">拡張子の種類と二重拡張子</h1><p class="lead">「受付表.xlsx」の末尾にある<b>「.xlsx」</b>が、ファイルの種類を示す拡張子です。</p>
+<div class="grid"><article><h2>業務でよく見るファイル</h2>
+<table class="types"><thead><tr><th>拡張子</th><th>ファイルの種類</th><th>業務での使用例</th></tr></thead><tbody>
+<tr><td>.docx</td><td>Word 文書</td><td>照会文・通知文の原稿</td></tr>
+<tr><td>.xlsx</td><td>Excel ブック</td><td>申込名簿・集計表</td></tr>
+<tr><td>.csv</td><td>カンマ区切りのテキスト</td><td>業務システムから出力した一覧</td></tr>
+<tr><td>.pptx</td><td>PowerPoint スライド</td><td>説明会のスライド</td></tr>
+<tr><td>.pdf</td><td>PDF 文書</td><td>募集要項・申請書</td></tr>
+<tr><td>.jpg</td><td>JPEG 画像</td><td>現場写真</td></tr>
+<tr><td>.png</td><td>PNG 画像</td><td>操作画面の記録・図版</td></tr>
+<tr><td>.zip</td><td>圧縮ファイル</td><td>複数の提出資料を<br>一つにまとめたもの</td></tr>
+<tr class="danger"><td>.xlsm</td><td>Excel マクロ有効ブック</td><td>集計作業を自動化する様式</td></tr>
+<tr class="danger"><td>.exe</td><td>実行ファイル</td><td>ソフトのインストーラーなど</td></tr>
+</tbody></table><p class="ex-note"><b>Excelで開ける形式は複数あります。</b> 表に見えても、保存できる内容は形式によって異なります。</p></article>
+<article><h2>二重拡張子・ファイル名の表示</h2>
+<div class="demo demo-live">
+<div class="demo-top"><span>同じファイルの表示例</span><div class="toggle" aria-label="ファイル名拡張子の表示切替"><button type="button" data-show="0" aria-pressed="true">非表示</button><button type="button" data-show="1" aria-pressed="false">表示</button></div></div>
+<p class="demo-name" aria-live="polite" id="name">請求書.pdf</p><p class="demo-p" id="description">PDF文書のように見える実行ファイルです。</p></div>
+<div class="demo demo-print"><div class="demo-top">同じファイルの表示例（左：非表示／右：表示）</div><p class="demo-name">請求書.pdf<span class="muted">→</span>請求書.pdf<mark>.exe</mark></p><p class="demo-p">拡張子を表示すると、末尾に .exe が見えます。</p></div>
+<table class="compare"><thead><tr><th>種類</th><th>実際のファイル名</th><th>拡張子を非表示</th></tr></thead><tbody><tr><td>PDF文書</td><td>請求書.pdf</td><td>請求書</td></tr><tr><td>実行ファイル</td><td>請求書.pdf.exe</td><td>請求書.pdf</td></tr></tbody></table>
+<p class="path"><b>Windows 11での表示設定</b><br>エクスプローラー →［表示］→［表示］→［ファイル名拡張子］をオン</p>
+<p class="warning"><b>請求書のはずが実行ファイルなら、開かずに相談。</b> 拡張子だけで安全性は判断できません。送り主や用件にも心当たりがあるか確認します。</p>
+</article></div>
+</section><script>
+(()=>{const b=[...document.querySelectorAll('[data-show]')],n=document.getElementById('name'),d=document.getElementById('description');function show(k){n.innerHTML=k?'請求書.pdf<mark>.exe</mark>':'請求書.pdf';d.textContent=k?'拡張子を表示すると、末尾に .exe が見えます。':'PDF文書のように見える実行ファイルです。';b.forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.show)===k)))}b.forEach(x=>x.addEventListener('click',()=>show(Number(x.dataset.show))));show(0)})();
+</script></body></html>

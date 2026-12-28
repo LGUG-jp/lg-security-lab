@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>情報セキュリティの基本 07〜08 ｜ 新人職員研修</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e7eff2;color:#132f48;font:clamp(17px,min(1.85vw,2.8vh),32px)/1.47 "Yu Gothic Medium",Meiryo,"Noto Sans CJK JP",sans-serif}
+section{width:min(96vw,158vh);min-height:88vh;margin:2vh auto;padding:1em 1.85em;display:flex;flex-direction:column;justify-content:center;background:white;border-top:7px solid #007b75}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:.5em;font-weight:bold;font-size:.82em;color:#00665e}
+h1{font-size:1.66em;line-height:1.26;margin:.28em 0 .39em}
+h2,h3,p,figure{margin:0}
+.lead{margin:0 0 .62em}
+aside{margin-top:.61em;border-left:5px solid #00786d;background:#e1f4ef;padding:.55em .8em}
+aside b{color:#00665e}
+footer{position:sticky;bottom:0;background:#e7eff2;min-height:7vh;justify-content:center;padding:.3em .2em}
+footer select{max-width:67vw}
+button,select{font:inherit;font-weight:bold;border-radius:.32em;border:1px solid #8ba6b3;color:#15354d;background:white;cursor:pointer;padding:.36em .65em}
+button:last-child{background:#006860;color:white}
+button:disabled{opacity:.47}
+button:focus-visible,select:focus-visible{outline:3px solid #a64900;outline-offset:3px}
+.ico{width:1.65em;height:1.65em;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icons{position:absolute;width:0;height:0;overflow:hidden}
+/* 機密性・完全性・可用性の定義と影響を並べる。 */
+.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.62em}
+.concept{--ink:#00685f;--soft:#e4f4ef;border:1px solid #a9c0cb;border-radius:.25em;overflow:hidden;background:#fbfdfe;display:grid;grid-template-rows:auto 3.1em auto 1fr;min-width:0}
+.concept.integrity{--ink:#205890;--soft:#eaf1fa}
+.concept.availability{--ink:#675083;--soft:#f0ebf7}
+.concept h2{display:flex;gap:.42em;align-items:center;background:var(--ink);color:white;font-size:1.05em;padding:.48em .56em}
+.concept h2 span{margin-left:auto;font-size:.64em;line-height:1.28}
+.concept .plain{margin:.53em .69em 0;font-size:.9em;font-weight:bold;line-height:1.43}
+.scene{min-height:5.7em;margin:.28em .66em 0;border-top:1px solid #c5d6df;padding:.41em .02em .33em;display:flex;align-items:center;gap:.45em;color:#74370d;font-size:.87em}
+.scene .label,.impact .label{font-size:.74em;padding:.19em .38em;white-space:nowrap;border-radius:.18em;line-height:1.4;font-weight:bold}
+.scene .label{background:#fae8cf;color:#753609}
+.scene strong{line-height:1.36}
+.impact{margin:.16em .66em .61em;padding:.44em .49em .48em;background:var(--soft);font-size:.86em;line-height:1.36}
+.impact .label{display:block;padding:0 0 .2em;color:var(--ink)}
+/* 方針・対策基準と職場での実施手順を分ける。 */
+.policy{display:grid;grid-template-columns:5.45em minmax(0,1fr);gap:.43em;align-items:stretch}
+.policy-tag{display:flex;align-items:center;justify-content:center;text-align:center;background:#e3f3ef;color:#075f58;border-left:4px solid #007b75;font-size:.79em;font-weight:bold;padding:.25em;line-height:1.4}
+.policy-tag.local{background:#eaf1f8;border-color:#245a90;color:#224e77}
+.policy ol{list-style:none;padding:0;margin:0;display:grid;gap:.35em}
+.policy li,.policy-step{display:grid;grid-template-columns:9.6em minmax(0,1fr);align-items:center;gap:.25em;background:#f4f8fa;border:1px solid #bfced7;padding:.46em .65em}
+.policy h2{display:grid;gap:.05em;font-size:.94em;line-height:1.28;color:#16415b}
+.policy h2 span{font-size:.74em;color:#456275}
+.policy p{font-size:.9em;line-height:1.37}
+.policy-arrow{grid-column:2;text-align:center;color:#42717d;font-size:.85em;font-weight:bold;line-height:1.05}
+.policy-arrow span{font-size:.85em}
+.local-reference{display:grid;grid-template-columns:1fr auto;gap:.4em;align-items:center;padding:.48em .7em}
+.local-reference .prompt{font-size:.89em;font-weight:bold;color:#00665e}
+.local-reference .local-slot{font-size:.88em;min-width:0;overflow-wrap:anywhere}
+.local-reference small{color:#315d61;font-size:.74em}
+.local-reference .fill{display:inline-block;width:min(19em,100%);border-bottom:1px solid #39768a;min-height:.9em;vertical-align:baseline}
+/* 手順を省く習慣と、それを止める行動。 */
+.habit{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.67em}
+.habit h2{font-size:1em;margin-bottom:.34em;color:#16415b}
+.habit figure{border:1px solid #c2d3dc;border-radius:.24em;background:#f5f9fb;padding:.56em .59em}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) 1.36em minmax(0,1fr);grid-template-rows:auto 1.14em auto;align-items:stretch}
+.loop-step{--box:#e9f0f6;position:relative;background:var(--box);border:1px solid #a4bbc8;border-radius:.22em;padding:.45em .4em;font-size:.84em;line-height:1.42;min-width:0;overflow-wrap:anywhere}
+.loop-step strong{display:block;color:#16415b}
+.loop-step span{font-size:.91em}
+.loop-step.risk{--box:#fff1dd;border-color:#d3ae81}
+.loop-step.risk strong{color:#743909}
+.loop-step.i1{grid-area:1/1}
+.loop-step.i2{grid-area:1/3}
+.loop-step.i3{grid-area:3/3}
+.loop-step.i4{grid-area:3/1}
+.arrow{color:#295775;text-align:center;align-self:center;font-weight:900;line-height:1;font-size:1.04em}
+.arrow.right{grid-area:1/2}.arrow.down{grid-area:2/3}.arrow.left{grid-area:3/2}.arrow.up{grid-area:2/1}
+.counter{padding:.51em .61em;border:1px solid #a8c9c0;border-radius:.24em;background:#edf8f5}
+.counter h2{color:#00665e}
+.counter ul{list-style:none;padding:0;margin:0}
+.counter li{position:relative;padding:.35em .16em .35em 1.15em;border-top:1px solid #bad4cd;font-size:.84em;line-height:1.39}
+.counter li::before{content:"✓";font-weight:bold;position:absolute;left:0;color:#00665e}
+.counter strong{display:block}
+#page18 aside{font-size:.9em}
+@media screen{body.live section:not(.active){display:none}}
+@media screen and (max-width:800px){
+ section{width:100%;min-height:calc(100dvh - 56px);margin:0;padding:.94em}
+ footer{min-height:56px}footer select{max-width:55vw}
+ h1{font-size:1.4em;margin:.42em 0 .34em}
+ .triad,.habit{grid-template-columns:1fr}
+ .concept{grid-template-rows:auto auto auto auto}
+ .concept .plain{margin:.38em .66em 0}
+ .concept .scene{min-height:0}
+ .policy{grid-template-columns:4em minmax(0,1fr)}
+ .policy li,.policy-step{grid-template-columns:1fr;gap:.25em}
+ .local-reference{grid-template-columns:1fr}
+}
+@media screen and (max-width:360px){.loop{grid-template-columns:minmax(0,1fr) 1.16em minmax(0,1fr)}}
+@page{size:1280px 720px;margin:0}
+@media print{
+ body{background:white;font-size:22px;print-color-adjust:exact}
+ section{width:100%;height:720px;min-height:0;padding:1.1em 2.2em;margin:0;break-after:page}
+ section:last-of-type{break-after:auto}footer{display:none}
+}
+</style>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="s16-lock" viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="s16-check" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5m-10 6 2 2 4-4"/></symbol>
+<symbol id="s16-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.3 2.1"/></symbol>
+</defs></svg>
+
+<section id="page17" aria-labelledby="title17">
+<header>第2章　情報セキュリティの基本<span>07</span></header>
+<h1 id="title17">情報セキュリティポリシー</h1>
+<p class="lead">組織の方針とルールは「ポリシー」に、現場での具体的な進め方は「実施手順」に定めます。</p>
+<div class="policy">
+<div class="policy-tag">ポリシー</div>
+<ol aria-label="ポリシーを構成する文書">
+<li><h2>基本方針<span>組織としての考え方</span></h2><p>何を守るのか、どう取り組むのか、誰が責任を持つのかを定めます。</p></li>
+<li><h2>対策基準<span>具体的に守るルール</span></h2><p>情報の保存・共有や利用権限など、職員や管理者が守るルールを定めます。</p></li>
+</ol>
+<div class="policy-arrow" aria-hidden="true">↓ <span>基準を日々の操作に落とし込む</span></div>
+<div class="policy-tag local">実際の<br>仕事に使う</div>
+<div class="policy-step"><h2>実施手順<span>仕事での進め方</span></h2><p>対策基準を実行するため、誰が・いつ・何を・どう確認し、操作するかを定めます。</p></div>
+</div>
+<aside class="local-reference">
+<div><strong class="prompt">迷ったら、まず職場の手順を確認する</strong><br><span class="local-slot">手順を見ても判断できないときは、作業を進める前に上司や担当窓口に相談しましょう。</span></div>
+</aside>
+</section>
+<section id="page18" aria-labelledby="title18">
+<header>第2章　情報セキュリティの基本<span>08</span></header>
+<h1 id="title18">手順を省くと、それが当たり前になる</h1>
+<p class="lead">例：交代で対応する仕事。作業を終えたら共有台帳に記録する決まりです。</p>
+<div class="habit">
+<figure>
+<h2>一度の近道が、次の近道につながる</h2>
+<div class="loop" role="list" aria-label="記録を省くことが繰り返される流れ。4から1に戻る。">
+<div class="loop-step i1 risk" role="listitem"><strong>① 記録を後回しにする</strong><span>作業だけ済ませて次へ進む</span></div>
+<span class="arrow right" aria-hidden="true">→</span>
+<div class="loop-step i2" role="listitem"><strong>② その場では早く済む</strong><span>記録にかかる時間が省ける</span></div>
+<span class="arrow down" aria-hidden="true">↓</span>
+<div class="loop-step i3" role="listitem"><strong>③ 抜けたままになる</strong><span>後で書くつもりが、そのまま</span></div>
+<span class="arrow left" aria-hidden="true">←</span>
+<div class="loop-step i4 risk" role="listitem"><strong>④ 次も記録を省く</strong><span>記録しないやり方が定着</span></div>
+<span class="arrow up" aria-hidden="true">↑</span>
+</div>
+</figure>
+<div class="counter">
+<h2>忙しい日にも続けられる工夫</h2>
+<ul>
+<li><strong>記録までを「完了」にする</strong>作業を終えたら、その場で一行記録する。</li>
+<li><strong>交代時は、共有台帳を見て引き継ぐ</strong>済んだものと、まだのものを区別する。</li>
+<li><strong>続けにくいなら、記録の仕方を見直す</strong>引き継ぎに必要な項目を職場で相談する。</li>
+</ul>
+</div>
+</div>
+<aside><b>記録がないと、次の担当者は終わったか判断できず、同じ仕事を二度することがあります。</b></aside>
+</section>
+<footer aria-label="スライド操作"><button id="back" type="button">前へ</button><select aria-label="ページ選択"></select><button id="next" type="button">次へ</button></footer>
+<script>
+const pages=[...document.querySelectorAll('section')],menu=document.querySelector('footer select'),back=document.querySelector('#back'),next=document.querySelector('#next');
+let i=0;
+pages.forEach((p,n)=>menu.add(new Option(p.querySelector('header span').textContent+'　'+p.querySelector('h1').textContent,n)));
+function show(n){i=Math.min(pages.length-1,Math.max(0,n));pages.forEach((p,k)=>p.classList.toggle('active',i===k));menu.value=i;back.disabled=!i;next.disabled=i===pages.length-1;scrollTo(0,0)}
+menu.addEventListener('change',()=>show(Number(menu.value)));back.addEventListener('click',()=>show(i-1));next.addEventListener('click',()=>show(i+1));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();show(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(i-1)}});
+document.body.classList.add('live');show(0);
+</script>
+</body>
+</html>

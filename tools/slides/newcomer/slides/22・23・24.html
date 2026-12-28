@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'">
+<title>私物機器・個人ID・多要素認証 22〜24 ｜ 新人職員研修</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e7eff2;color:#132f48;font:clamp(17px,min(1.85vw,2.8vh),32px)/1.47 "Yu Gothic Medium",Meiryo,"Noto Sans CJK JP",sans-serif}
+section{width:min(96vw,158vh);min-height:88vh;margin:2vh auto;padding:1em 1.85em;display:flex;flex-direction:column;justify-content:center;background:white;border-top:7px solid #007b75}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:.5em;font-weight:bold;font-size:.82em;color:#00665e}
+h1{font-size:1.66em;line-height:1.26;margin:.28em 0 .39em}
+h2,h3,p,figure{margin:0}
+.lead{margin:0 0 .62em}
+aside{margin-top:.61em;border-left:5px solid #00786d;background:#e1f4ef;padding:.55em .8em}
+aside b{color:#00665e}
+footer{position:sticky;bottom:0;background:#e7eff2;min-height:7vh;justify-content:center;padding:.3em .2em}
+footer select{max-width:67vw}
+button,select{font:inherit;font-weight:bold;border-radius:.32em;border:1px solid #8ba6b3;color:#15354d;background:white;cursor:pointer;padding:.36em .65em}
+body{font-size:min(1.74vw,2.83vh,32px)}
+button:focus-visible,select:focus-visible{outline:3px solid #a64900;outline-offset:3px}
+button:hover{border-color:#006860}
+:disabled{opacity:.5}
+#next,.cta,button[aria-pressed=true]{background:#006860;color:white}
+svg{display:inline-block;vertical-align:middle;flex:none;width:1.55em;height:1.55em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.src{font-size:.69em;color:#4b6170;margin-top:.88em}
+table{border-collapse:collapse;text-align:left;line-height:1.42;font-size:.92em}
+td,th{padding:.57em .66em;border-bottom:1px solid #bed1da}
+thead{background:#193f59;color:white}
+tbody th{color:#095f59;background:#e3f3ee;width:27%}
+tbody tr:nth-child(even){background:#f1f6f9}
+th span,.row,.tabs,.tile,.factor{display:flex;align-items:center;gap:.5em}
+thead th:nth-child(2){width:32%}
+aside{font-size:.93em}
+.tabs{font-size:.85em;flex-wrap:wrap;margin:0 0 .7em}
+.tabs strong{margin-right:.5em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:.85em}
+.box{border:1px solid #b3cbd6;padding:.76em;background:#f4f8fa;min-width:0}
+h2{font-size:1em;color:#184763}
+.path{display:grid;grid-template-columns:1fr 1.7em 1fr;align-items:stretch;margin:.65em 0}
+.tile{flex-direction:column;justify-content:center;text-align:center;background:white;border:1px solid #a5c1cf;padding:.48em .2em;font-size:.89em;gap:.16em}
+.tile svg{color:#26628a}
+.tile small,.factor small{font-size:.86em}
+.arr{display:grid;place-items:center;font-size:1.25em;color:#3b6984}
+.log{padding:.5em .65em;background:#1c3c54;color:#fff;font-size:.84em;letter-spacing:.02em}
+.log b{color:#ffe18f}
+.consequence{color:#873f06;background:#fff0db;border-left:.25em solid #b46018;padding:.5em .68em;font-size:.88em;margin-top:.53em}
+.good .consequence,.safe{background:#def4ec;color:#03564c;border-color:#087560}
+.demo-note{font-size:.8em;color:#3f6176}
+#s26 .consequence{min-height:4em}
+.factors{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;margin:.5em 0 .7em}
+.factor{padding:.43em .62em;color:#164661;background:#ecf4f8;border-top:3px solid #30799b;font-size:.9em}
+.factor b,.factor small{display:block}
+.factor:nth-child(2){color:#00645a;background:#e3f5ee;border-color:#16877c}
+.factor:nth-child(3){color:#564174;background:#f4effa;border-color:#79619c}
+.prompt{display:grid;grid-template-columns:37% 1fr;gap:1.1em;align-items:center}
+.mock{border:.25em solid #193f59;border-radius:.7em;background:white;padding:.63em .8em;font-size:.9em}
+.mock .cap{display:flex;align-items:center;justify-content:space-between;font-weight:bold;font-size:.82em;color:#416279;margin-bottom:.6em}
+.mock h2{display:flex;gap:.45em;align-items:center}
+.mock p{font-size:.9em;margin:.45em 0}
+.mock button{width:100%;font-size:.94em;margin-top:.28em}
+#reject{background:#006860;color:#fff}#mistake{color:#8b4214;border-color:#af794b}
+#reset{font-size:.8em;background:#fff;color:#174763;padding:.28em .6em}
+.actions{display:grid;gap:.46em}
+.actions p{font-size:.9em}
+.actions h2{color:#8c4107;font-size:1.07em}
+.quote{font-size:.89em;border-left:4px solid #16877c;background:#e4f5f0;padding:.55em .72em}
+.quote b{display:block;color:#005c53}
+.print{display:none}
+@media screen and (min-width:801px){section{padding-block:.55em;margin:1vh auto}body{font-size:min(1.72vw,2.71vh,32px)}}
+@media screen{body.live section:not(.active){display:none}}
+@media screen and (max-width:800px){
+body{font-size:16px}section{width:100%;min-height:calc(100dvh - 56px);margin:0;padding:.94em}
+footer{min-height:56px;font-size:.86em}footer select{max-width:54vw}
+h1{font-size:1.4em;margin:.5em 0}
+table,tbody,tr,th,td{display:block;width:100%!important}thead{display:none}td{display:grid;grid-template-columns:5em 1fr;gap:.45em}
+td:before{content:attr(data-label);font-weight:bold;color:#1e536c}
+tbody tr{margin-bottom:.6em}.src{font-size:.8em}
+.cols,.prompt{grid-template-columns:1fr}.factors{grid-template-columns:1fr;gap:.28em}
+.factor b,.factor small{display:inline}.factor b{margin-right:.6em}
+.tabs strong{width:100%}.tabs{position:sticky;top:0;z-index:1;background:white;padding:.45em 0}
+#s26 .consequence{min-height:0}.actions{gap:.65em}
+}
+@page{size:1280px 720px;margin:0}
+@media print{
+ body{background:white;font-size:23px;print-color-adjust:exact}
+ section{width:100%;height:720px;min-height:0;padding:1em 2em;margin:0;break-after:page}
+ section:last-of-type{break-after:auto}footer,.screen{display:none!important}.print{display:block}
+ #s26 .consequence{min-height:0}.mock{padding:1.1em}.mock .print{font-weight:bold;color:#006359}
+}
+#refs a{color:#005f59;text-underline-offset:.18em;font-weight:bold}#refs article{border-left:5px solid #05776f;padding:.58em .9em;background:#f2f6fa;margin:.33em 0}#refs p{font-size:.92em;margin-top:.25em}#refs article b{color:#00665e;display:block;font-size:.84em}#refs small{margin-top:1em;color:#38556c}</style></head><body>
+<section><header>第５章　日常業務での注意点<span>22</span></header>
+<h1>私物機器やソフトを使う前に</h1>
+<p class="lead">日常のさまざまな業務で、職場で使える機器やサービスを確認します。</p>
+<table><thead><tr><th>こんなとき</th><th>気をつけたいこと</th><th>職場での対応例</th></tr></thead><tbody>
+<tr><th><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M10 19h4m-1-14-4 7h6l-4 5"/></svg>私物スマホの充電</span></th><td>業務PCのUSB端子は充電のほかにデータ通信もできる。</td><td>充電目的でも無断でつながず、充電してよい場所と方法を確認する。</td></tr>
+<tr><th><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 9V2h8v7M6 9h12v12H6zM11 5v1m2-1v1M10 18h4"/></svg>出張先へ資料を運ぶ</span></th><td>私物のUSBメモリは紛失やマルウェア感染の原因になる。</td><td>職場指定の受渡し方法を使う。持出しに承認が必要なら先に申請する。</td></tr>
+<tr><th><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 6 10 7 10-7"/></svg>自宅で税務資料を確認</span></th><td>私用メールに送ると、職場で管理できない場所に住民の情報が残る。</td><td>私用アドレスに送らず、庁外での作業が認められるか上司に相談する。</td></tr>
+<tr><th><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20m-10 3v7m-4-3.5h8"/></svg>議会資料のPDFを結合</span></th><td>無料ソフトでも、利用条件や安全性の確認が必要。</td><td>職場で認められた方法で結合する。未承認のサイトには資料をアップロードしない。</td></tr>
+</tbody></table>
+<aside><b>相談するときは、やりたい作業を具体的に。</b>「出張先で業務資料を見るには、どの方法が使えますか」</aside>
+</section>
+<section id="s26"><header>第５章　日常業務での注意点<span>23</span></header>
+<h1>個人IDを貸さない。パスワードを使い回さない。</h1>
+<div class="tabs screen"><strong>同じ場面で比較</strong><button id="risk" aria-pressed="true">貸し借り・使い回しあり</button><button id="safe" aria-pressed="false">対策後</button></div>
+<div class="cols" aria-live="polite">
+<article class="box"><h2>① 個人IDと操作記録</h2>
+<div class="path"><div class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg><b>実際の担当者　Bさん</b><small>窓口で申請を受け付ける</small></div><span class="arr">→</span><div class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><b id="account">Aさんがログインした端末</b><small id="uid">使用したID　職員A</small></div></div>
+<div class="log">架空の操作記録　10:15　<b id="who">職員A</b>　申請を受付</div>
+<p class="consequence" id="why">記録に残るのはAさんのID。この記録だけでは、Bさんが受け付けたと分かりません。</p></article>
+<article class="box"><h2>② パスワードの使い回し</h2>
+<div class="path"><div class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="7" cy="12" r="5"/><path d="M12 12h10m-6 0v4m4-4v4"/></svg><b>研修サイト</b><small>パスワードが流出</small></div><span class="arr" id="link">→</span><div class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v3"/></svg><b>庁内サービス</b><small id="keytype">同じパスワード</small></div></div>
+<div class="log">別のサービスへの影響　<b id="spread">不正ログインのおそれ</b></div>
+<p class="consequence" id="why2">同じIDとパスワードを使っていると、流出した組み合わせで庁内サービスにも入られるおそれがあります。</p></article></div>
+<aside><b>自分のIDで作業できないときは、権限の申請や代理処理の手順を確認。</b><br>パスワードはサービスごとに変え、他の人には教えません。</aside>
+</section>
+<section id="s27"><header>第５章　日常業務での注意点<span>24</span></header>
+<h1>多要素認証と、身に覚えのない承認通知</h1>
+<p><b>異なる２種類以上</b>を組み合わせます。パスワード＋登録端末での承認が一例です。暗証番号も「知識」です。</p>
+<div class="factors">
+<div class="factor"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="7" cy="12" r="5"/><path d="M12 12h10m-6 0v4m4-4v4"/></svg><div><b>知識</b><small>覚えているもの　パスワード・暗証番号</small></div></div>
+<div class="factor"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16q3-5 6 0m3-6h5m-5 4h4"/></svg><div><b>所持</b><small>持っているもの　ICカード・登録端末</small></div></div>
+<div class="factor"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M8 9v2m8-2v2m-4 0v3h-1m-2 2q3 3 6 0"/></svg><div><b>生体（存在）</b><small>身体の特徴　指紋・顔</small></div></div>
+</div>
+<div class="prompt">
+<div class="mock"><div class="cap">研修用の模擬通知<span>10:15</span></div><h2><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v3"/></svg>ログインの承認依頼</h2><p>対象　業務用サービス</p>
+<div class="screen"><button id="reject">この要求を拒否する</button><button id="mistake">誤って承認した場合を見る</button><button id="reset">最初に戻す</button></div>
+<p class="print">自分の操作でなければ承認しない。</p></div>
+<div class="actions" aria-live="polite"><h2 id="action">今、自分ではログインしていません。</h2>
+<p id="steps">承認せず、認証アプリで拒否できる場合は拒否します。繰り返し届いても承認しません。</p>
+<div class="quote"><b>職場への第一報の例</b><span id="report">「10時15分、ログインしていないのに承認依頼が届きました。承認していません」</span></div></div>
+</div>
+<aside><b>誤って承認したら、すぐにその事実も報告。</b> 普段の連絡先を使い、発生時刻と自分がした操作を伝えます。確認コードは誰にも教えません。</aside>
+
+</section>
+<section id="refs"><header>第５章　日常業務での注意点<span>巻末</span></header>
+<h1>主な参考資料・出典</h1>
+<article><b>22〜24　総務省　令和８年３月版</b><a href="{{url:22:2}}" target="_blank" rel="noopener noreferrer">地方公共団体における情報セキュリティポリシーに関するガイドライン</a>
+<p>22　私物機器・メール・ソフトウェア　ⅱ-25〜26、ⅱ-34<br>23　ID・パスワードの管理　ⅱ-29〜30、ⅲ-97<br>24　認証の種類と報告　ⅱ-25、ⅱ-28</p></article>
+<article><b>24　情報処理推進機構（IPA）</b><a href="{{url:24:2}}" target="_blank" rel="noopener noreferrer">多段階認証、多要素認証</a><p>認証の回数と、本人確認に使う要素の違い</p></article>
+<article><b>24　Microsoft Learn</b><a href="{{url:24:3}}" target="_blank" rel="noopener noreferrer">リスク検出とは</a><p>身に覚えのない認証要求を報告する機能の例</p></article>
+<small>照合日　{{checked}}　｜　資料名から外部サイトを開けます。操作記録と通知は研修用の架空例です。</small></section>
+<footer><button id="back">前へ</button><select aria-label="ページ選択"></select><button id="next">次へ</button></footer>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('tbody tr').forEach(r=>{r.cells[1].dataset.label='注意点';r.cells[2].dataset.label='対応例'});
+const unsafe=['account','uid','who','link','keytype','spread','why','why2'].map(id=>[id,$(id).textContent]);
+const better=['Bさん自身のIDでログイン','使用したID　職員B','職員B','≠','別のパスワード','同じパスワードでは入れない','Bさんに必要な権限を付与。実際の担当者と、操作記録に残るIDが一致します。','研修サイトから流出したパスワードでは入れません。研修サイトのパスワードはすぐに変更します。'];
+function compare(good){
+ $('s26').classList.toggle('good',good);
+ $('risk').setAttribute('aria-pressed',String(!good));$('safe').setAttribute('aria-pressed',String(good));
+ unsafe.forEach(([id,v],k)=>$(id).textContent=good?better[k]:v);
+}
+$('risk').onclick=()=>compare(false);$('safe').onclick=()=>compare(true);
+const fields=['action','steps','report'];
+const states=[fields.map(id=>$(id).textContent),
+['拒否しました。次は職場へ連絡します。','拒否しても、パスワードが知られている可能性があります。職場の手順に従い、担当窓口へすぐに連絡します。','「10時15分、身に覚えのない承認依頼を拒否しました。自分ではログインしていません」'],
+['誤って承認しました。すぐに連絡します。','第三者がログインした可能性があります。被害の確認を待たず、職場の担当窓口へ連絡して指示を受けます。','「10時15分、自分でログインしていないのに承認を押しました。対象は業務用サービスです」']];
+let state=0;
+function simulate(n){state=n;fields.forEach((id,k)=>$(id).textContent=states[n][k]);$('reject').disabled=n!==0;$('mistake').disabled=n===2;$('reset').disabled=n===0;$('action').style.color=n===1?'#00665e':''}
+['reset','reject','mistake'].forEach((id,n)=>$(id).onclick=()=>simulate(n));simulate(0);
+let saved;
+window.addEventListener('beforeprint',()=>{if(!saved)saved=[$('s26').classList.contains('good'),state];compare(false);simulate(0)});
+window.addEventListener('afterprint',()=>{if(saved){compare(saved[0]);simulate(saved[1]);saved=null}});
+const pages=[...document.querySelectorAll('section')],menu=document.querySelector('footer select'),back=document.querySelector('#back'),next=document.querySelector('#next');
+let i=0;
+pages.forEach((p,n)=>menu.add(new Option(p.querySelector('header span').textContent+'　'+p.querySelector('h1').textContent,n)));
+function show(n){i=Math.min(pages.length-1,Math.max(0,n));pages.forEach((p,k)=>p.classList.toggle('active',i===k));menu.value=i;back.disabled=!i;next.disabled=i===pages.length-1;scrollTo(0,0)}
+menu.addEventListener('change',()=>show(Number(menu.value)));back.addEventListener('click',()=>show(i-1));next.addEventListener('click',()=>show(i+1));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();show(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(i-1)}});
+document.body.classList.add('live');show(0);
+
+</script></body></html>

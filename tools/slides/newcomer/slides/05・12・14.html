@@ -1,0 +1,162 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>障害連絡と自治体のネットワーク 05・12・14 ｜ 新人職員研修</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7eff2;color:#132f48;font:clamp(17px,min(1.85vw,2.8vh),32px)/1.47 "Yu Gothic Medium",Meiryo,sans-serif}
+section{margin:2vh auto;background:white;width:min(96vw,158vh);min-height:88vh;padding:1.25em 2em;display:flex;flex-direction:column;justify-content:center;border-top:7px solid #007b75}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:#00665e;font-size:.79em;font-weight:bold;gap:.6em}
+h1{margin:.28em 0 .55em;line-height:1.25;font-size:1.75em}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.95em}
+th{background:#163955;color:white;font-weight:500}
+td,th{padding:.4em .72em}td{border-bottom:1px solid #cfdee2}
+tr:nth-child(odd) td{background:#f0f6f7}
+td:first-child,b{font-weight:bold;color:#006860}
+code,kbd{font:700 1.02em Consolas,monospace}
+kbd{display:inline-block;border:1px solid #91abba;border-bottom:3px solid #7995a6;padding:.08em .35em;border-radius:.24em;background:white}
+aside{margin-top:.8em;padding:.62em .92em;background:#e1f4ef;border-left:.25em solid #00786d}
+.warn{background:#fff1dc;border-color:#bb5100}
+mark,.danger td:first-child{color:#9a3600;background:#ffebd4;font-weight:bold}
+svg{width:100%;max-height:21vh;margin:0 auto .4em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin-bottom:.65em}
+.cols div{padding:.65em;border:1px solid #bdd0d6;border-top:4px solid #00786d;background:#f4f9f9}
+.large{font-size:1.4em;line-height:1.8;font-weight:700}footer{justify-content:center;position:sticky;bottom:0;background:#e7eff2;height:7vh}
+button,select{font:inherit;color:#133953;border:1px solid #8aa6b4;background:white;padding:.4em .65em;border-radius:.28em;cursor:pointer}
+button:last-child{background:#006860;color:white}button:disabled{opacity:.45}
+@media screen{body.live section:not(.active){display:none}}
+@media (max-width:700px){
+section{padding:1.1em .85em;width:100%;margin:0;min-height:calc(100dvh - 56px)}
+h1{font-size:1.46em;margin:.65em 0}header{font-size:.75em}
+.cols{grid-template-columns:1fr;gap:.4em}
+table{font-size:.84em;line-height:1.5}td,th{padding:.55em .32em}td:first-child{width:25%}
+.large{font-size:1.18em}aside{font-size:.93em}
+footer{height:56px}select{max-width:55vw}
+}
+@page{size:A4 landscape;margin:0}
+@media print{body{background:white;font-size:20px;print-color-adjust:exact}section{width:100%;min-height:99vh;margin:0;break-after:page}section:last-of-type{break-after:auto}footer{display:none}}
+
+
+@page{size:1280px 720px;margin:0}
+p{margin:0 0 .7em}svg{max-height:none;display:block;margin:0}
+.report{display:flex;gap:1em;align-items:center;border:1px solid #9dbbc7;padding:.7em 1em;margin-top:.8em}
+.report b{white-space:nowrap}.report div{border-left:2px solid #adc4cd;padding-left:1em}
+.contacts{display:flex;justify-content:space-between;font-size:.92em;margin-top:.7em}
+.windows{display:grid;grid-template-columns:repeat(3,1fr);gap:3%}
+.windows button{border-radius:.28em;background:#fff;padding:0;overflow:hidden;border:2px solid var(--tone);color:#132f48;text-align:left}
+.windows strong{display:block;background:var(--tone);color:white;padding:.34em .7em}
+.windows button[aria-pressed=true]{outline:4px solid #eea624;outline-offset:3px}
+.windows button:hover{background:#fffaed}
+.windows svg{height:5em}
+.windows small{display:block;text-align:center;background:#eff4f6;font-size:.94em;padding:.25em}
+.desk{width:100%;height:8em}
+.detail{background:#e1f4ef;border-left:5px solid #00786d;padding:.55em .9em}
+.net text,.desk text{font-size:23px;fill:#132f48;font-weight:bold}
+.net .white,.desk .white{fill:white}.net .small{font-size:21px}
+.net{max-height:49vh}
+.mobile{display:none}
+@media print{body{font-size:22px}section{height:720px;min-height:0;padding:1em 2.2em}header{font-size:.85em}h1{font-size:1.8em}.windows button[aria-pressed]{outline:none}.net{max-height:none}.desk{height:178px}.detail{display:none}.printnote{display:block!important}}
+.printnote{display:none}
+@media screen and (max-width:800px){
+section{width:100%;padding:1em;min-height:calc(100dvh - 56px);margin:0}
+.contacts,.report{display:block}.contacts span{display:block}.report div{border:0;padding:0}.windows{grid-template-columns:1fr;gap:.8em}
+.windows button{display:grid;grid-template-columns:46% 54%;align-items:center}.windows strong,.windows small{grid-column:2;grid-row:1;text-align:left;font-size:.88em}.windows small{grid-row:2}.windows svg{grid-column:1;grid-row:1/3;height:4em}
+.desk,.net{display:none}.mobile{display:block}.mobile div{padding:.6em;border-left:5px solid var(--tone);margin:.5em 0;background:#eef4f7}.mobile b{color:var(--tone)}.detail{margin-top:1em}
+}
+@media screen and (min-width:801px){
+section:nth-of-type(2){padding:.85em 1.7em}
+.desk{height:6.45em}.windows svg{height:4.2em}
+.detail{font-size:.95em;padding:.4em .8em}
+section:nth-of-type(2) aside{margin-top:.5em;padding:.42em .8em}
+}
+
+.setup{display:flex;align-items:center;justify-content:space-between;margin-bottom:.65em}
+.setup label{font-size:.82em}
+.setup select{padding:.18em .6em}
+.desk{width:100%;height:auto}
+.windows small span{display:none}
+#explain{background:#e9f3fb;border-color:#215c96}
+.detail{background:white;border:0;text-align:center;padding:.25em 0;font-size:.94em}
+@media screen and (min-width:801px){
+section:nth-of-type(2){font-size:.94em}
+section:nth-of-type(2) .desk{height:auto}
+section:nth-of-type(2) .windows svg{height:3.55em}
+}
+@media screen and (max-width:800px){
+.setup{display:block}.setup label{display:block;margin-top:.4em}
+.windows small span{display:block;color:var(--tone);font-weight:bold}
+.detail{margin-top:.5em}
+}
+@media print{.setup label{display:none}.windows svg{height:4em}.desk{height:auto}}
+.extraPC{margin-top:.5em;font-size:.91em;color:#314f63}
+</style>
+<section><header>第1章　パソコンの基礎知識<span>05</span></header><h1>障害発生時の連絡</h1>
+<p>担当者に「いつ・どの機器で・何をしたら・どこまで影響が出たか」を伝えます。</p>
+<table><thead><tr><th>症状</th><th>機器・操作・画面の表示例</th><th>影響の範囲を伝える例</th></tr></thead>
+<tbody><tr><td>印刷できない</td><td>窓口のプリンターで「用紙詰まり」</td><td>証明書を渡せず、２人お待ちです</td></tr>
+<tr><td>つながらない</td><td>共有フォルダーを開くと「接続できません」</td><td>隣の席でも同じ状態です</td></tr>
+<tr><td>操作できない</td><td>端末03で文書の保存中に画面が固まった</td><td>今のところ、この１台だけです</td></tr></tbody></table>
+<div class="report"><b>電話での連絡例</b><div>「窓口担当です。午前10時ごろ、１番窓口のプリンターで証明書を印刷したら『用紙詰まり』と出ました。今、２人お待ちです。」</div></div>
+<aside class="warn"><b>別の人の証明書を渡したかもしれないときは、すぐに第一報を。</b><br>事実がすべて分かるのを待たず、上司と所定の事故報告先に、今分かっていることを伝えます。</aside>
+</section>
+<section><header>第3章　自治体のネットワーク<span>14</span></header><h1>同じ机で使う、３つの業務環境</h1><div class="setup"><b id="summary">２台の端末で３つの環境を使う例</b><label>職場の構成　<select id="mode" aria-label="端末の構成"><option value="2">２台（セキュアブラウザ）</option><option value="3">３台（業務ごとに別）</option><option value="1">１台（画面切り替え）</option></select></label></div><div class="windows"><button type="button" style="--tone:#724579" aria-pressed="false"><strong>住民記録</strong><svg viewBox="0 0 300 100" color="#724579" fill="#724579" aria-hidden="true"><rect x="29" y="15" width="242" height="70" rx="6" fill="#f6eff7"/><circle cx="74" cy="39" r="14"/><path d="M48 74q25-40 52 0Z"/><path d="M122 34h116M122 51h84M122 68h104" stroke="currentColor" stroke-width="6"/></svg><small>転入の届出を処理する</small></button><button type="button" style="--tone:#006860" aria-pressed="false"><strong>庁内文書</strong><svg viewBox="0 0 300 100" color="#006860" fill="#006860" aria-hidden="true"><path d="M31 27h78l12 12h58v43H31Z" fill="#d9a235"/><path d="M31 82l14-38h145l-11 38Z" fill="#ffd47b"/><rect x="155" y="11" width="98" height="77" fill="#ebf8f5" stroke="currentColor" stroke-width="3"/><path d="M173 30h39m-39 15h61m-61 14h61m-61 14h42" stroke="currentColor" stroke-width="5"/></svg><small>会議の資料を作る</small></button><button type="button" style="--tone:#215c96" aria-pressed="false"><strong>ウェブ閲覧</strong><svg viewBox="0 0 300 100" color="#215c96" fill="#215c96" aria-hidden="true"><rect x="33" y="13" width="234" height="74" rx="5" fill="#eff6fa" stroke="currentColor" stroke-width="3"/><path d="M33 32h234M50 22h7m6 0h7m6 0h7" stroke="currentColor" stroke-width="4"/><rect x="60" y="47" width="182" height="25" rx="12" fill="white"/><circle cx="214" cy="57" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M219 62l8 8" stroke="currentColor" stroke-width="4"/></svg><small>バス会社のサイトで時刻表を調べる</small></button></div><svg class="desk" viewBox="0 0 1170 185" role="img"></svg>
+<div class="detail" aria-live="polite"></div>
+<aside id="explain"></aside>
+<div class="extraPC">※ 部署によっては、独自の業務システム用に、別のPCを使うこともあります。</div></section><section><header>第3章　自治体のネットワーク<span>12</span></header><h1>三層分離の仕組み</h1><p>住民情報を守るため、端末の台数にかかわらず、ネットワークを３つに分けて通信を制限します。</p>
+<svg class="net" viewBox="0 0 1170 338" role="img" aria-label="３つの領域を破線で区切り、各領域の接続例を実線で示す。住基ネットへの特定通信と一般のウェブ閲覧は別の経路。">
+<path d="M390 0v280M780 0v280" stroke="#a24d12" stroke-width="4" stroke-dasharray="9 8"/><g text-anchor="middle"><g transform="translate(195,0)"><rect x="-168" y="5" width="336" height="53" rx="26" fill="white" stroke="#724579" stroke-width="3"/><text y="40">住基ネット</text>
+<path d="M0 58V151" stroke="#724579" stroke-width="5"/><rect x="-146" y="87" width="292" height="34" fill="white"/><text class="small" y="112">特定通信（接続先を限定）</text>
+<rect x="-175" y="150" width="350" height="123" fill="#724579" fill-opacity=".09"/><rect x="-175" y="150" width="350" height="50" fill="#724579"/><text class="white" y="184">マイナンバー利用事務系</text>
+<g stroke="#724579" stroke-width="4" fill="white"><rect x="-115" y="216" width="52" height="33" rx="3"/><path d="M-89 249v9m-14 0h28"/></g><text x="35" y="245">住民記録・税など</text></g><g transform="translate(585,0)"><rect x="-168" y="5" width="336" height="53" rx="26" fill="white" stroke="#006860" stroke-width="3"/><text y="40">LGWAN（行政専用）</text>
+<path d="M0 58V151" stroke="#006860" stroke-width="5"/><rect x="-146" y="76" width="292" height="57" fill="white"/><text class="small"><tspan x="0" y="98">行政機関との通信、</tspan><tspan x="0" y="122">LGWAN-ASPの利用</tspan></text>
+<rect x="-175" y="150" width="350" height="123" fill="#006860" fill-opacity=".09"/><rect x="-175" y="150" width="350" height="50" fill="#006860"/><text class="white" y="184">LGWAN接続系</text>
+<g stroke="#006860" stroke-width="4" fill="white"><rect x="-115" y="216" width="52" height="33" rx="3"/><path d="M-89 249v9m-14 0h28"/></g><text x="35" y="245">庁内文書</text></g><g transform="translate(975,0)"><rect x="-168" y="5" width="336" height="53" rx="26" fill="white" stroke="#215c96" stroke-width="3"/><text y="40">インターネット</text>
+<path d="M0 58V151" stroke="#215c96" stroke-width="5"/><rect x="-146" y="87" width="292" height="34" fill="white"/><text class="small" y="112">ウェブ通信</text>
+<rect x="-175" y="150" width="350" height="123" fill="#215c96" fill-opacity=".09"/><rect x="-175" y="150" width="350" height="50" fill="#215c96"/><text class="white" y="184">インターネット接続系</text>
+<g stroke="#215c96" stroke-width="4" fill="white"><rect x="-115" y="216" width="52" height="33" rx="3"/><path d="M-89 249v9m-14 0h28"/></g><text x="35" y="245">ウェブ閲覧</text></g></g><path d="M12 310h63" stroke="#224c61" stroke-width="4"/><path d="M325 310h58" stroke="#a24d12" stroke-width="4" stroke-dasharray="9 8"/>
+<text y="318" x="90" class="small">業務で使う通信の例</text><text y="318" x="400" class="small">自由に越えられない境界</text><text y="318" x="760" class="small">※ 業務の配置は自治体により異なります。</text></svg><div class="mobile"><div style="--tone:#724579"><b>マイナンバー利用事務系</b><br>住民記録・税など ｜ 住基ネット<br>特定通信（接続先を限定）</div><div style="--tone:#006860"><b>LGWAN接続系</b><br>庁内文書 ｜ LGWAN（行政専用）<br>行政機関との通信、LGWAN-ASPの利用</div><div style="--tone:#215c96"><b>インターネット接続系</b><br>ウェブ閲覧 ｜ インターネット<br>ウェブ通信</div>業務の配置は自治体により異なります。</div><aside><b>この例では、住民記録の環境から一般のウェブサイトには直接接続できません。</b><br>バス会社の公式サイトを見るときは、職場で指定されたウェブ閲覧用の環境に切り替えます。</aside></section><footer><button id="back">前へ</button><select aria-label="ページ選択"></select><button id="next">次へ</button></footer>
+<script>
+const pages=[...document.querySelectorAll('section')],menu=document.querySelector('footer select'),back=document.querySelector('#back'),next=document.querySelector('#next');
+let i=0;
+pages.forEach((p,n)=>menu.add(new Option(p.querySelector('header span').textContent+'　'+p.querySelector('h1').textContent,n)));
+function show(n){i=Math.min(pages.length-1,Math.max(0,n));pages.forEach((p,k)=>p.classList.toggle('active',i===k));menu.value=i;back.disabled=!i;next.disabled=i===pages.length-1;scrollTo(0,0)}
+menu.onchange=()=>{show(+menu.value);menu.blur()};back.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
+document.onkeydown=e=>{if(e.target.tagName==="SELECT")return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)};
+document.body.classList.add('live');show(0);
+
+
+const mode=document.querySelector('#mode'), choices=[...document.querySelectorAll('.windows button')];
+const desk=document.querySelector('.desk'), detail=document.querySelector('.detail');
+const names=['マイナンバー系端末','LGWAN端末','インターネット端末'];
+const layouts={
+  1:{nodes:[585],labels:['業務端末'],use:[0,0,0],title:'１台で業務ごとに画面を切り替える例',note:'<b>同じ端末でも、保存先は別の場合があります。</b> ダウンロードした時刻表のPDFが庁内文書の画面に見当たらないときは、所属先の受け渡し手順を確認します。'},
+  2:{nodes:[182,787],labels:names.slice(0,2),use:[0,1,1],title:'２台の端末で３つの環境を使う例',note:'<b>LGWAN端末でウェブを見るときは、セキュアブラウザを開きます。</b><br>この例では、別の環境で開いたウェブページの画面を、手元のLGWAN端末に表示します。'},
+  3:{nodes:[182,585,988],labels:names,use:[0,1,2],title:'３つの環境で、それぞれ別の端末を使う例',note:'<b>バス会社の公式サイトを見るときは、インターネット端末を使います。</b><br>時刻表のPDFを庁内で使うときは、職場で決められたファイルの受け渡し手順に従います。'}
+};
+const tones=['#724579','#006860','#215c96'];
+function render(active=-1){
+ const layout=layouts[mode.value], two=mode.value==='2';
+ document.querySelector('#summary').textContent=layout.title;
+ document.querySelector('#explain').innerHTML=layout.note;
+ desk.setAttribute('aria-label',layout.title);
+ let art='';
+ choices.forEach((btn,j)=>{
+  btn.setAttribute('aria-pressed',String(j===active));
+  const dest=layout.nodes[layout.use[j]], x=[182,585,988][j];
+  const label=layout.labels[layout.use[j]]+(two&&j===2?'のセキュアブラウザ':'');
+  const small=btn.querySelector('small');
+  small.querySelector('span')?.remove();
+  const span=document.createElement('span');span.textContent=label;small.append(span);
+  art+='<path d="M'+x+' 0V37H'+(dest+Math.sign(x-dest)*85)+'V77" fill="none" stroke="'+tones[j]+'" stroke-width="'+(active===j?8:4)+'"/>';
+ });
+ if(two)art+='<rect x="878" y="17" width="218" height="38" rx="6" fill="#215c96"/><text class="white" x="987" y="44" text-anchor="middle">セキュアブラウザ</text>';
+ layout.nodes.forEach((x,k)=>{
+  const on=layout.use[active]===k;
+  const color=on?tones[active]:'#25485b';
+  art+='<g transform="translate('+x+',0)"><path d="M-22 142h44v21h46v8H-68v-8h46Z" fill="#658598"/><rect x="-158" y="68" width="316" height="82" rx="8" fill="'+color+'"/><rect x="-150" y="76" width="300" height="66" rx="3" fill="'+(on?color:'#f0f6f7')+'"/><text class="'+(on?'white':'')+'" text-anchor="middle" y="118">'+layout.labels[k]+'</text></g>';
+ });
+ desk.innerHTML=art;
+ detail.textContent=active<0?'上の業務を選ぶと、使う端末が分かります。':['転入の届出は、担当する住民記録の画面で処理します。','会議資料の保存先は、誰が閲覧できるか確認して選びます。',two?'バスの時刻表を調べるときも、会議資料を作ったLGWAN端末を使います。':'時刻表をウェブで見る操作と、PDFを庁内に取り込む操作は別です。'][active];
+}
+mode.onchange=()=>render();
+choices.forEach((el,j)=>el.onclick=()=>render(j));
+render();
+</script></html>

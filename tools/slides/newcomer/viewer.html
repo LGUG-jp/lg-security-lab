@@ -1,0 +1,709 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; frame-src 'self' blob: about:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; font-src data:">
+<title>{{title}}</title><style>*{box-sizing:border-box}html,body{height:100%;margin:0}
+:root{--ink:#102033;--canvas:#f4f6f9;--dark:#1B3040;--primary:#156E55;--line:#a4b5c3;--accent:#B45309}
+body{font:16px/1.45 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--canvas)}
+[hidden]{display:none!important}.app{height:100%;height:100dvh;display:flex;flex-direction:column}
+.toolbar{background:var(--dark);color:white;display:flex;align-items:center;gap:.55rem;padding:.5rem .7rem;flex-wrap:wrap}
+.brand{flex:1;min-width:12rem}.brand h1{font-size:1rem;margin:0}.brand #modified{font-size:.8rem;color:#ffdfad;font-weight:bold}
+.tools{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+button,select,textarea{font:inherit;color:var(--ink);background:white;border:1px solid #8fa7b5;border-radius:.35rem;padding:.42rem .65rem}
+button{font-weight:bold;cursor:pointer}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{flex:1;min-height:0;display:flex;position:relative}.stage{position:relative;flex:1;min-width:0}.stage iframe{width:100%;height:100%;border:0;display:block}
+.status{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;background:var(--canvas)}
+.notes{width:min(34vw,480px);overflow:auto;background:white;border-left:1px solid #a6bfc8;padding:1rem;white-space:pre-wrap}.notes h2{margin:0 0 .8rem;color:var(--primary);font-size:1.1rem}.notes p{margin:0}
+dialog{border:1px solid #a3b7c2;border-radius:.7rem;max-width:min(92vw,680px);max-height:86vh;color:var(--ink);padding:1.2rem;overflow:auto}dialog::backdrop{background:#152d3b99}dialog h2{margin-top:0}dialog button{margin:.25rem .25rem .25rem 0}
+.contents button,.dialogItems button{display:block;text-align:left;width:100%;font-weight:normal}.contents button[aria-current]{border:2px solid var(--primary);background:#eaf7f2;font-weight:bold}
+.study{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;padding:.8rem;scroll-behavior:auto}.study article{margin:0 auto 1rem;max-width:1280px;background:white;border:1px solid #bdcbd4;border-radius:.5rem;overflow:hidden}.study h2{font-size:.93rem;margin:0;padding:.4rem .7rem;color:var(--primary);background:#eaf7f2}
+.study iframe{display:block;width:100%;height:660px;border:0}.study img{width:100%;height:auto;display:block}
+#printArea{display:none}
+@media(max-width:800px){.toolbar{padding:.35rem .5rem;gap:.35rem}.brand{flex-basis:100%}.brand h1{font-size:.86rem}.tools{gap:.25rem}button,select{min-height:38px;padding:.27rem .48rem;font-size:.86rem}.wide{display:none}.notes{position:absolute;inset:0;z-index:5;width:100%;border:0}.page{font-size:.75rem}.study{padding:.25rem}.study iframe{height:620px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@page{size:1280px 720px;margin:0}
+@media print{.app,dialog,noscript{display:none!important}html,body{height:auto;background:white}#printArea{display:block}#printArea article{break-after:page;width:1280px;height:720px;display:flex;align-items:center;justify-content:center;overflow:hidden}#printArea article:last-child{break-after:auto}#printArea img{max-width:100%;max-height:100%;object-fit:contain}#printArea iframe{width:1280px;height:720px;border:0;display:block}#printArea .print-frame{width:1280px;height:720px;position:relative}}
+
+/* 幅の狭い画面でもページ移動ボタンを上部に表示する。 */
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 10px;align-items:center;border-bottom:2px solid var(--primary);padding:8px 14px;position:relative;z-index:6;flex:0 0 auto}
+.brand{min-width:0;justify-self:start}
+.tools{min-width:0;justify-content:flex-end;justify-self:end;gap:6px}
+.toolbar-nav{display:inline-flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:6px;justify-self:center}
+.toolbar button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 11px;font-size:13px;font-weight:700;white-space:nowrap;flex:0 0 auto;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(255,255,255,.1)}
+.toolbar button:hover:not(:disabled){background:rgba(255,255,255,.2)}
+.toolbar button:disabled{opacity:.45;cursor:not-allowed}
+.toolbar button:focus-visible{outline-color:#ffdfad}
+.toolbar-nav .page{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;width:76px;min-width:76px;white-space:nowrap;text-align:center;color:#fff}
+#menuDialog label{display:block;font-size:.9rem;font-weight:bold;margin:.65rem 0 .25rem}
+#menuDialog select{display:block;width:100%;max-width:100%;min-width:0;margin-bottom:.6rem}
+@media(max-width:1400px) and (min-width:801px){.toolbar{padding-inline:10px;gap:6px 8px}.toolbar button{padding:5px 8px;font-size:12.5px}.tools{gap:5px}}
+@media(max-width:1120px) and (min-width:801px){.toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.toolbar-nav{grid-column:1/-1;grid-row:2}.tools{grid-column:2;grid-row:1}}
+@media(max-width:800px){.toolbar{display:grid;grid-template-columns:minmax(0,1fr);padding:6px 10px;gap:6px}.brand{justify-self:stretch}.toolbar-nav{grid-row:2;padding:0;min-width:0}.tools{grid-row:3;justify-self:stretch;justify-content:center;gap:5px}.toolbar button{min-height:38px;padding:4px 8px;font-size:12px}.toolbar button.wide{display:none}.toolbar-nav .page{font-size:13px}}
+
+/* 印刷補足は閲覧画面数に含めない。 */
+#supplementOptions{border:1px solid #98b6ba;border-radius:.45rem;padding:.6rem .7rem;margin:.8rem 0}
+#supplementOptions legend{padding:0 .25rem;font-weight:bold}
+#supplementChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .65rem}
+#supplementChoices label{display:flex;align-items:center;gap:.4rem;font-size:.93rem;cursor:pointer}
+#supplementChoices input{width:1.15rem;height:1.15rem;flex:none;accent-color:var(--primary)}
+#supplementChoices input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#supplementOptions #printCount{font-size:.9rem;font-weight:bold;margin:.35rem 0 0;color:var(--primary)}
+@media(max-width:600px){#supplementChoices{grid-template-columns:1fr}}
+</style><style id="editor-style" data-editor-only>.editorBar{background:#eaf7f2;border-bottom:1px solid #94bbae;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;padding:.35rem .6rem;font-size:.83rem}
+.editorBar button{font-size:.82rem;min-height:32px;padding:.25rem .48rem}
+.editorBar #editStatus{font-weight:bold;min-width:8rem;color:#156e55}
+#editDialog label{display:block;margin:.6rem 0 .25rem;font-weight:bold}
+#editDialog select,#editDialog textarea{width:100%;max-width:100%}
+#editMsg{color:#a15c07;font-weight:bold;min-height:1.2em}
+@media(max-width:800px){.editorBar{gap:.2rem;padding:.3rem}.editorBar #editStatus{flex-basis:100%}}
+</style>
+</head><body>
+<div class="app"><header class="toolbar"><div class="brand"><h1>{{title}}</h1><span id="modified" hidden>利用者による改変あり</span></div>
+<nav class="toolbar-nav" aria-label="スライド操作"><button id="prev" type="button" aria-label="前へ">← 前へ</button><span id="count" class="page" aria-live="polite"></span><button id="next" type="button" aria-label="次へ">次へ →</button></nav><div class="tools"><button id="mode" type="button">縦スクロール表示へ</button><button id="toc" type="button">目次</button><button id="notesBtn" type="button" aria-expanded="false">ノート</button><button id="menuBtn" type="button" aria-haspopup="dialog">メニュー</button><button id="full" class="wide" type="button">全画面</button><button id="printBtn" class="wide" type="button">印刷</button><button id="rightsBtn" class="wide" type="button">出典・権利</button><button id="editBtn" data-editor-only type="button">編集</button></div></header>
+<div id="editorBar" data-editor-only class="editorBar" hidden><span id="editStatus" role="status">編集モード</span><button id="cases">事例の設定</button><button id="editList">文章を選ぶ</button><button id="editNotes">講師ノート</button><button id="undo">元に戻す</button><button id="redo">やり直す</button><button id="before">変更前</button><button id="preview">プレビュー</button><button id="saveEdit">編集用コピーを保存</button><button id="exportView">配布用を出力</button><button id="closeEdit">編集を終了</button></div>
+<main id="main"><div class="stage" id="stage"><div class="status" id="loading" role="status">読み込み中…</div></div><div id="study" class="study" hidden></div><aside id="notes" class="notes" hidden><h2>講師ノート</h2><p id="note"></p></aside></main>
+</div>
+<dialog id="tocDialog"><h2>{{label}}の目次</h2><button class="close">閉じる</button><p>{{extra}}<button id="tocPrintSupplements" type="button">印刷用補足を選ぶ</button></p><div id="contents" class="contents"></div></dialog>
+<dialog id="menuDialog"><h2>表示・配布</h2><button class="close">閉じる</button><div class="dialogItems"><label for="menu">ページ移動</label><select id="menu" aria-label="ページ移動"></select><button data-action="full">全画面</button><button data-action="printBtn">印刷</button><button data-action="rightsBtn">出典・権利</button><button id="sourceBtn">現在の分冊HTMLを保存</button><button id="notesSave">全講師メモを保存</button><p>段階表示・実演はスライド内の各ボタンから操作します。縦スクロール表示では各ページが独立します。</p><p>閲覧用HTMLにも講師ノートが含まれます。分冊にはこの版で表示しないページや画像が残る場合があります。共有前に保存したファイルの中身を確認してください。</p></div></dialog>
+<dialog id="printDialog"><h2>印刷・PDF保存</h2><p>印刷範囲は下の表示を確認してください。背景のグラフィックを有効、ヘッダーとフッターを無効にしてください。演習の入力欄は反映しません。</p><fieldset id="supplementOptions"><legend>印刷する補足を選ぶ（必要なモデルだけでも可）</legend><div id="supplementChoices"></div><div class="supplementButtons"><button id="suppAll" type="button">すべて選ぶ</button><button id="suppNone" type="button">補足を外す</button></div><p id="printCount" aria-live="polite"></p></fieldset><p id="printNotice" role="status"></p><button id="pdf" hidden>全{{total}}頁PDFを保存</button><button id="printWide">PDF保存用（16:9・余白なし）</button><button id="printA4">紙印刷用（A4横・中央配置）</button><button class="close">閉じる</button></dialog>
+<dialog id="rightsDialog"><h2>出典・権利</h2><p id="attribution" style="white-space:pre-line;overflow-wrap:anywhere">{{attribution}}</p><details><summary>実装部分の権利表示（共通基盤を含む、MIT License）</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.86em" lang="en">{{mit}}</pre></details><details><summary>フォントの通知（DejaVu・該当する字形のみ）</summary><pre lang="en" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.86em">{{dejavu}}</pre></details><p id="changeCredit"></p><button id="refsJump">巻末の参考資料・出典へ</button><button class="close">閉じる</button></dialog>
+<style data-editor-only>
+#cases{background:#00645c;color:white;border-color:#00645c}
+#caseDialog{width:min(94vw,640px);max-height:90dvh;padding:clamp(14px,3vw,26px);color:#142f43;border:none;border-radius:16px;overflow:auto}
+#caseDialog h2{font-size:1.35rem;margin:0}#caseDialog p{font-size:.89rem;line-height:1.6;margin:.6em 0}
+#caseDialog .actions{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}
+#caseDialog button,#caseDialog select{min-height:38px;font-size:.89rem;border:1px solid #a4b9c3;border-radius:8px;padding:.4rem .65rem;color:#16435a;background:white}
+#caseRows label{display:grid;grid-template-columns:1.7rem 1fr auto;align-items:center;gap:.4rem;padding:.55rem .25rem;border-top:1px solid #d6e3e8;font-size:.94rem}
+#caseRows label b{color:#00645c;font-variant-numeric:tabular-nums}
+#caseRows select[data-mode=free]{background:#e0f5ee;color:#075a53}#caseRows select[data-mode=off]{background:#edf0f3;color:#586270}
+#caseDialog #applyCases{background:#00645c;color:white;border-color:#00645c}#caseDialog .end{justify-content:flex-end;margin-bottom:0}
+#caseWarning{border-left:4px solid #c58719;background:#fff4db;padding:.5rem .75rem}
+</style>
+<dialog data-editor-only id="caseDialog" aria-labelledby="caseHeading"><h2 id="caseHeading">第8章　事例の設定</h2>
+<p>左は固定の管理番号です。投影・印刷では、表示する事例とまとめに33から順に番号を付けます。</p>
+<div class="actions"><button id="caseDefault">標準に戻す</button><button id="caseFree">すべて自由枠</button><button id="caseOff">すべて非表示</button></div>
+<div id="caseRows"></div>
+<p role="status" id="caseSummary"></p><p id="caseWarning" hidden></p>
+<p>反映後、自由枠の見出しや本文をクリックして編集できます。非表示にしても編集用コピーには原稿と講師ノートが残ります。配布用HTMLにも表示対象の講師ノートや、分冊内の省略ページ・画像が含まれます。</p>
+<div class="actions end"><button class="close">キャンセル</button><button id="applyCases">反映して確認</button></div></dialog>
+<dialog id="editDialog" data-editor-only><h2 id="editDialogTitle">文章の編集</h2><p id="editHelp">文章のみ編集できます。図・演習・出典・属性は保護しています。</p><label for="slotChoice" id="slotLabel">編集箇所</label><select id="slotChoice"></select><label for="editText">内容</label><textarea id="editText" rows="7" maxlength="14000"></textarea><p id="editMsg" role="status"></p><button id="applyText">反映</button><button id="restoreText">原文に戻す</button><button class="close">取消</button></dialog>
+<div id="printArea"></div><style id="printLayout"></style>
+<noscript><p>操作型教材にはJavaScriptが必要です。JavaScriptを利用できない場合は、研修担当者にPDF版を依頼してください。</p></noscript>
+<script id="courseData" type="application/json">{{data}}</script>
+<script id="print-supplement-script">/* 本編13の印刷補足。編集後の分冊からモデル2〜4を描画する。モデル1は本編に収録。 */
+function networkAppendixSource(source, modelIndex) {
+  if (typeof source !== 'string' || !Number.isInteger(modelIndex) || modelIndex < 2 || modelIndex > 4) throw new Error('Invalid network appendix source or model index');
+  if (!/id=["']network["']/.test(source) || !/id=["']model["']/.test(source)) throw new Error('Network appendix source lacks original model controls');
+  const labels=['','αモデル','α′モデル','βモデル','β′モデル'];
+  const label='13補足 '+labels[modelIndex];
+  const css=`
+@page{size:1280px 720px;margin:0}
+html,body{width:1280px!important;height:720px!important;min-width:1280px!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:white!important}
+body{font-size:22px!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+section:not(#network),footer,nav,dialog{display:none!important}
+#network,#network:not(.active){display:flex!important;flex-direction:column;justify-content:center!important;width:1280px!important;height:720px!important;min-height:0!important;margin:0!important;break-after:auto!important;break-before:auto!important;overflow:hidden!important;padding:.65em 1.55em!important}
+#network .row label,#network .mobile,#network .cms [role=group]{display:none!important}
+#network .pane{overflow:visible!important;border:0!important}
+#network #net11{display:block!important;width:100%!important;height:auto!important;max-height:414px!important}
+#network #key{display:flex!important;justify-content:center!important}
+#network #cmsPrint{display:inline!important;font-size:.94em}
+#network .cms{margin:.12em 0!important}
+#network #summary{margin-top:.25em!important}
+#network [data-course-appendix-error]{color:#8d1e1e;font-weight:bold}
+`;
+  // This runs *after* the original draw() initializer. It executes the original
+  // model selector's event handler; it never recreates the underlying diagrams.
+  const init=`(()=>{
+  const page=document.querySelector('#network'),sel=page&&page.querySelector('#model');
+  const fail=()=>{ if(page){const e=document.createElement('p');e.dataset.courseAppendixError='yes';e.textContent='図の生成に失敗しました。印刷せず原稿の構成を確認してください。';page.prepend(e);} document.documentElement.dataset.courseNetworkAppendix='error'; };
+  try {
+    if(!page||!sel||sel.options.length!==4)throw new Error('Invalid model selector');
+    sel.value=String(${modelIndex});
+    if(sel.value!==String(${modelIndex}))throw new Error('Missing model option');
+    sel.dispatchEvent(new Event('change',{bubbles:true}));
+    // A CMS path is a separate choice independent of the municipality model.
+    const web=page.querySelector('#webCMS'),cmsPrint=page.querySelector('#cmsPrint');
+    if(!web||!cmsPrint)throw new Error('Missing CMS selector');
+    web.click();
+    cmsPrint.textContent += '　※モデルとCMS利用経路は独立した選択です。';
+    const header=page.querySelector('header span'),svg=page.querySelector('#net11');
+    if(!header||!svg||!svg.querySelector('text')||!page.querySelector('#modelTitle').textContent.trim())throw new Error('Model was not drawn');
+    header.textContent=${JSON.stringify(label)};
+    const chapter=header.parentElement.firstChild;if(chapter&&chapter.nodeType===Node.TEXT_NODE)chapter.textContent+=' ｜ 巻末出典3';
+    document.documentElement.dataset.courseNetworkAppendix='ready';
+    document.documentElement.dataset.courseNetworkModel=String(${modelIndex});
+    window.__supplementReady=true;
+    document.documentElement.dataset.supplementReady='true';
+  } catch(e){fail();}
+})();`;
+  const addition='<style id="course-network-appendix-css">'+css+'</style><script>'+init+'<'+ '/script>';
+  if (/<\/body\s*>/i.test(source)) return source.replace(/<\/body\s*>/i, m=>addition+m);
+  if (/<\/html\s*>/i.test(source)) return source.replace(/<\/html\s*>/i, m=>addition+m);
+  return source+addition;
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={networkAppendixSource};
+
+// 14/16 supplements are rendered from the already edited source, not stored as screenshots.
+function deskMailSupplementSource(source,num) {
+  num=String(num);
+  if (!['14','16'].includes(num)) throw new Error('Unsupported desk/mail supplement: '+num);
+  const css=`
+  @page{size:1280px 720px;margin:0}
+  html,body{width:1280px!important;height:720px!important;margin:0!important;padding:0!important;background:#fff!important;overflow:hidden!important}
+  body{font:22px/1.4 "Yu Gothic Medium",Meiryo,"Noto Sans CJK JP",sans-serif!important;color:#132f48}
+  body>section:not(#appendix-dm),body>footer{display:none!important}
+  #appendix-dm{display:flex!important;flex-direction:column;justify-content:flex-start!important;gap:0!important;width:1280px!important;height:720px!important;min-height:0!important;max-height:none!important;margin:0!important;padding:20px 44px 16px!important;border-top:7px solid #007b75!important;background:white!important;break-after:auto!important;page-break-after:auto!important;overflow:hidden!important;print-color-adjust:exact}
+  #appendix-dm header{font-size:20px!important;color:#00665e;display:flex;justify-content:space-between}
+  #appendix-dm h1{font-size:36px!important;margin:8px 0 8px!important;line-height:1.25!important}
+  #appendix-dm .ap-lead{font-size:20px;margin:0 0 12px;color:#39586b}
+  #appendix-dm .ap-desk-rows{display:grid;gap:9px}
+  #appendix-dm .ap-desk-row{display:grid;grid-template-columns:325px 1fr;gap:14px;align-items:center;padding:9px 14px 7px;border:1px solid #b7cbd3;background:#f4f8f9;border-radius:7px}
+  #appendix-dm .ap-desk-caption h2{font-size:24px;line-height:1.28;color:#006860;margin:0 0 6px}
+  #appendix-dm .ap-desk-caption .ap-note{font-size:18px;line-height:1.40;margin:0}
+  #appendix-dm .ap-desk-caption .ap-note b{color:#132f48}
+  #appendix-dm .ap-desk-figure{min-width:0}
+  #appendix-dm .windows{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3%!important}
+  #appendix-dm .windows button{display:block!important;border-radius:5px;background:white!important;color:#132f48!important;cursor:default;padding:0!important;outline:none!important}
+  #appendix-dm .windows strong{font-size:19px;padding:3px 7px!important}
+  #appendix-dm .windows svg{display:block!important;width:100%!important;height:37px!important;margin:0!important}
+  #appendix-dm .windows small{font-size:15px!important;line-height:1.3;padding:3px!important;text-align:center}
+  #appendix-dm .windows small span{display:none!important}
+  #appendix-dm svg.desk{display:block!important;width:100%!important;height:auto!important;max-height:135px!important;margin:0!important}
+  #appendix-dm .desk text{font-size:23px!important}
+  #appendix-dm .extraPC{font-size:19px!important;margin:7px 0 0!important}
+  #appendix-dm .ap-sender{font-size:19px;line-height:1.4;background:#edf3f7;border-left:4px solid #215c96;padding:6px 11px;margin:0 0 2px}
+  #appendix-dm .ap-mail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:6px}
+  #appendix-dm .ap-mail-case{display:flex;flex-direction:column;min-width:0;border:1px solid #b7cbd3;background:#f4f8f9;padding:9px;border-radius:7px}
+  #appendix-dm .ap-mail-case>h2{color:#006860;font-size:25px!important;margin:0 0 6px!important;min-height:38px;line-height:1.32}
+  #appendix-dm .mail{display:block!important;margin:0 0 7px!important}
+  #appendix-dm .mail article{display:block!important;background:#fff}
+  #appendix-dm .mail h2{font-size:20px!important}
+  #appendix-dm .subject{font-size:19px!important;padding:7px 0!important}
+  #appendix-dm .body{font-size:19px!important;min-height:38px;padding:6px 14px!important}
+  #appendix-dm .file{font-size:19px!important;display:flex;align-items:center;flex-wrap:wrap;word-break:break-word;min-height:44px;padding:7px!important}
+  #appendix-dm .ap-received.clean{background:#ddf4ef;color:#065e56}
+  #appendix-dm .ap-received.clean span{background:#006860}
+  #appendix-dm .ap-received.link{background:#e6f0f9;color:#174e80}
+  #appendix-dm .ap-received.link span{background:#215c96}
+  #appendix-dm .ap-mail-text{font-size:20px;line-height:1.45;margin:0}
+  #appendix-dm .ap-mail-small{font-size:20px;color:#3a5567;margin:8px 0 0}
+  #appendix-dm .warning{font-size:20px!important;line-height:1.4;margin:9px 0 0!important;padding:8px 13px!important}
+  `;
+  function renderSupplement(num) {
+    const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+    const copy=(n)=>{if(!n)throw Error('Supplement source node missing');const c=n.cloneNode(true);[c,...c.querySelectorAll('[id]')].forEach(x=>x.removeAttribute('id'));return c};
+    const src=num==='14'?document.querySelector('#mode').closest('section'):document.querySelector('#mail-slide');
+    const section=el('section','active');section.id='appendix-dm';
+    const header=copy(src.querySelector('header'));header.querySelector('span').textContent=num+'補足';if(header.firstChild&&header.firstChild.nodeType===Node.TEXT_NODE)header.firstChild.textContent+=' ｜ 巻末出典'+(num==='14'?'3':'4');section.append(header);
+    const heading=copy(src.querySelector('h1'));
+    // Retain editor-modified source heading on the supplement.
+    section.append(heading);
+    function change(select,value){select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}))}
+    if(num==='14'){
+      const select=src.querySelector('#mode');
+      section.append(el('p','ap-lead','端末の構成：１台と３台の例（２台の例は本編14）'));
+      const rows=el('div','ap-desk-rows');
+      for(const n of ['1','3']){
+        change(select,n);
+        const row=el('div','ap-desk-row'),caption=el('div','ap-desk-caption'),figure=el('div','ap-desk-figure');
+        caption.append(el('h2','',src.querySelector('#summary').textContent));
+        const note=copy(src.querySelector('#explain'));note.className='ap-note';
+        // Preserve markup and wording of the source note, using a compact container.
+        const noteBody=el('div','ap-note');noteBody.append(...note.childNodes);caption.append(noteBody);
+        figure.append(copy(src.querySelector('.windows')),copy(src.querySelector('svg.desk')));
+        row.append(caption,figure);rows.append(row);
+      }
+      section.append(rows,copy(src.querySelector('.extraPC')));
+    }else{
+      const select=src.querySelector('#mailType'),grid=el('div','ap-mail-grid');
+      section.append(el('p','ap-lead',src.querySelector('.controls>span').textContent+'（その他の３方式の受信画面）'));
+      const sender=src.querySelector('.mail article:first-child'),senderLine=el('p','ap-sender');
+      senderLine.append(copy(sender.querySelector('h2')).textContent+'｜'+copy(sender.querySelector('.subject')).textContent+'｜'+copy(sender.querySelector('.body')).textContent+'　'+copy(sender.querySelector('.file')).textContent);section.append(senderLine);
+      for(let i=1;i<=3;i++){
+        select.selectedIndex=i;select.dispatchEvent(new Event('change',{bubbles:true}));
+        const summary=src.querySelectorAll('.mode-summary li')[i];
+        const caseBox=el('div','ap-mail-case'),title=copy(summary.querySelector('b'));
+        caseBox.append(el('h2','',title.textContent));
+        const screen=el('div','mail'),received=copy(src.querySelector('.mail article:last-child'));
+        received.querySelector('.file').classList.add('ap-received');
+        screen.append(received);
+        const description=copy(summary);description.querySelector('b').remove();
+        const detail=el('div','ap-mail-text');detail.append(...description.childNodes);
+        caseBox.append(screen,detail);grid.append(caseBox);
+      }
+      section.append(grid);
+      const small=copy(src.querySelector('.mode-summary small'));small.className='ap-mail-small';
+      section.append(small,copy(src.querySelector('.warning')));
+    }
+    document.body.append(section);
+    // Original sections and their DOM remain intact for their existing print listeners.
+    window.__supplementReady=true;document.documentElement.dataset.supplementReady='true';
+  }
+  const script='<script>('+renderSupplement.toString()+')('+JSON.stringify(num)+');<'+ '/script>';
+  const style='<style>'+css+'</style>';
+  if(/<\/head\s*>/i.test(source))source=source.replace(/<\/head\s*>/i,()=>style+'</head>');
+  else source=source.replace(/<\/title\s*>/i,m=>m+style);
+  if(/<\/body\s*>/i.test(source))return source.replace(/<\/body\s*>/i,()=>script+'</body>');
+  return source.replace(/<\/html\s*>/i,()=>script+'</html>');
+}
+</script>
+<script id="viewer-script">'use strict';
+window.addEventListener('DOMContentLoaded',()=>{
+ const $=id=>document.getElementById(id), d=JSON.parse($('courseData').textContent), cleanRoot=document.documentElement.cloneNode(true);
+ const sourceDocs=new Map(), frameMap=new Map(), studyFrames=new Map(), supplementFrames=new Map(), state={edits:{...(d.edits||{})},notes:{...(d.noteEdits||{})}};
+ const stage=$('stage'), study=$('study');
+ let current=0, view='present', editMode=false,beforeMode=false,observer=null,scrollTimer=null,printPending=0, printEpoch=0, mounting=false;
+ const supplements=Array.isArray(d.supplements)?d.supplements:[], selectedSupplements=new Set(supplements.map(s=>s.id));
+ const chapters=d.chapters||{"01":"第1章 パソコンの基礎知識","06":"第2章 情報セキュリティの基本","10":"第3章 自治体のネットワーク","17":"第4章 自治体職員が扱う情報","20":"第5章 日常業務での注意点","25":"第6章 電子メールとファイル共有","30":"第7章 生成AI・SNS・著作権","33":"第8章 事故事例から学ぶ予防と対応","38":"まとめ","出典1":"巻末 参考資料・出典"};
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const norm=s=>s.replace(/\s+/g,'').trim();
+ const changed=()=>custom()||Object.keys(state.edits).length>0||Object.keys(state.notes).length>0;
+ const visualChanged=()=>custom()||Object.keys(state.edits).length>0;
+ function pageNo(it){return it.displayNum||it.num}
+ const nums=['33','34','35','36','37'], defaults=['std','std','std','std','free'];
+ const first=d.files.length-3, baseFiles=d.files.slice(first), baseItems=d.items;
+ const custom=()=>!!d.customized||!!state.modes?.some((m,i)=>m!==defaults[i]);
+ const chapter8='第8章 事故事例から学ぶ予防と対応';
+ function chapterStart(){
+  for(const n of nums)delete chapters[n];
+  const start=d.items.find(it=>nums.includes(it.num));
+  if(start)chapters[start.num]=chapter8
+ }
+ function arrange(){
+  const target=d.items[current].num, modes=state.modes;
+  d.files.splice(first,3,...baseFiles);d.items=baseItems;sourceDocs.clear();
+  if(custom()&&d.editable){
+   const [a,b,r]=baseFiles.map(f=>new DOMParser().parseFromString(f.html,'text/html'));
+   const byNum=n=>baseItems.find(it=>it.num===n);
+   const free=b.querySelector('#localcase'), ending=b.querySelector('#p42');
+   const tail=pages(b);tail.slice(0,4).forEach(p=>p.remove());
+   const list=[], links=pages(r);
+   if(modes[0]!=='std'){
+    a.querySelector('#events').remove();a.querySelector('#refs')?.remove();
+    a.title='新入職員研修｜SNS・著作権';
+   }
+   for(const [i,n] of nums.entries()){
+    const mode=modes[i],row=[...r.querySelectorAll('.refrow')].find(x=>x.querySelector('dt')?.textContent===n);
+    if(mode==='off'){row?.remove();continue}
+    const it={...byNum(n)};
+    if(mode==='free'){
+     const node=free.cloneNode(true);
+     node.id='localcase'+n;node.querySelector('header span:last-child').textContent=n;
+     it.title='自団体の事例 '+modes.slice(0,i+1).filter(v=>v==='free').length;node.querySelector('h1').textContent=it.title;
+     node.querySelector('aside p').textContent='同じ場面で、明日から実行する行動を一つ決めましょう。';
+     it.notes='この事例の経緯、住民への影響、職場の報告先を説明します。差し替えた内容の出典と利用条件を記録してください。実際の個人情報は記載しないでください。';
+     it.source=first+1;it.index=pages(b).length-1;ending.before(node);delete it.print;
+     if(row){const dd=row.querySelectorAll('dd');dd[0].textContent='自団体の事例';dd[1].textContent='所属先の手順や研修用に使用できる資料を参照。'}
+    }else if(n!=='33'){
+     const node=tail[i-1];it.index=pages(b).length-1;ending.before(node);
+     if(n==='34'&&modes[2]!=='std'){
+      node.querySelector('.bridge').textContent='開封されたか分からなくても報告します。';
+      it.notes=it.notes.replace('左の名簿は次の第一報の練習につながります。','左は誤送信の場面です。');delete it.print
+     }
+    }
+    list.push(it)
+   }
+   b.title='新入職員研修｜事例とまとめ';
+   const last={...byNum('38'),index:pages(b).length-1};
+   // Keep management numbers stable for drafts and history. Render a separate sequence.
+   const sequence=[...list,last], numbers=new Map(sequence.map((it,i)=>[it.num,String(33+i)]));
+   const casePages=pages(b);
+   for(const it of sequence){
+    it.displayNum=numbers.get(it.num);
+    if(it.displayNum!==it.num){
+     casePages[it.index].querySelector('header span:last-child').textContent=it.displayNum;
+     delete it.print
+    }
+   }
+   for(const dt of r.querySelectorAll('.refrow dt'))if(numbers.has(dt.textContent))dt.textContent=numbers.get(dt.textContent);
+   const bridge=b.querySelector('#p39 .bridge');
+   if(bridge&&modes[2]==='std')bridge.innerHTML=bridge.innerHTML.replace('35ページ',numbers.get('35')+'ページ');
+   const refs=baseItems.slice(-8).map((it,j)=>{
+    if(j<6)return it;
+    const next={...it},page=links[j],numbers=[...page.querySelectorAll('.refrow dt')].map(t=>t.textContent);
+    next.title=page.querySelector('h1').textContent='本編 '+numbers.join('・')+' の参考資料';
+    page.querySelectorAll('.note').forEach(p=>{if(p.textContent.startsWith('複数の公表'))p.remove()});
+    delete next.print;return next
+   });
+   d.items=[...baseItems.slice(0,baseItems.indexOf(byNum('33'))),...list,last,...refs];
+   const end=Number(last.displayNum);
+   if(end!==38){
+    const body=d.items.length-10;
+    for(const i of [0,1]){
+     const intro={...d.items[i]};
+     intro.notes=intro.notes.replaceAll('最後の38','最後の'+end).replaceAll('まとめ（38）','まとめ（'+end+'）')
+      .replace(/本編38頁の40講義頁/g,'本編'+body+'頁の'+(body+2)+'講義頁')
+      .replace(/本文(18|28)頁、序章2頁、共通出典8頁、閲覧\d+画面。固定PDF\d+頁。[^。]*。/g,'本文'+body+'頁、序章2頁、共通出典8頁、閲覧'+d.items.length+'画面。')
+      .replace(/(18|28)本文＋序章/g,body+'本文＋序章')
+      .replace('フル版と共通の本編番号・章番号を維持。','32まではフル版と共通の本編番号を維持。')
+      .replace('フル版と共通の本編番号・章番号で参照し、欠番は省略頁です。','32までは共通番号です。33以降は表示する事例とまとめに順に番号を付けます。')
+      .replace(/^\| 第8章 .*$/gm,line=>list.length?line.replace('33〜37',end===34?'33':'33〜'+(end-1)):'')
+      .replace(/^\| 合計 .*$/gm,'');
+     if(i===0)intro.notes='事例の設定を反映しています。時間配分は標準構成の目安です。まとめは'+end+'ページです。\n\n'+intro.notes;
+     d.items[i]=intro
+    }
+   }
+   for(const [j,doc] of [a,b,r].entries())d.files[first+j]={name:['SNSと著作権','事例とまとめ','参考資料'][j]+'.html',html:'<!DOCTYPE html>'+doc.documentElement.outerHTML}
+  }
+  chapterStart();current=d.items.findIndex(it=>it.num===target);
+  if(current<0)current=d.items.findIndex(it=>it.num==='38')
+ }
+ function switchCases(modes){
+  const key=it=>it.num+(nums.includes(it.num)?'/'+state.modes[nums.indexOf(it.num)]:'');
+  for(const [i,it] of d.items.entries()){
+   const entry={texts:{}};
+   for(const [id,v] of Object.entries(state.edits))if(id.startsWith(i+':'))entry.texts[id.split(':')[1]]=v;
+   if(Object.hasOwn(state.notes,i))entry.note=state.notes[i];
+   state.bank[key(it)]=entry
+  }
+  state.modes=modes;arrange();state.edits={};state.notes={};
+  for(const [i,it] of d.items.entries()){
+   const id=key(it),entry=state.bank[id];if(!entry)continue;
+   for(const [k,v] of Object.entries(entry.texts))state.edits[i+':'+k]=v;
+   if(Object.hasOwn(entry,'note'))state.notes[i]=entry.note;
+   delete state.bank[id]
+  }
+  refresh()
+ }
+ if(d.editable){state.modes=d.modes||defaults.slice();state.bank=d.bank||{};arrange()}else chapterStart();
+ function pages(doc){let a=[...doc.querySelectorAll('body > section, main > section')];if(!a.length)a=[...doc.querySelectorAll('.slide,.page')];if(!a.length)a=[...doc.querySelectorAll('section')].filter(x=>!x.parentElement.closest('section'));return a}
+ function parseSource(idx){return new DOMParser().parseFromString(d.files[idx].html,'text/html')}
+ function candidates(doc,ix,scriptText){
+  const pg=pages(doc)[ix];if(!pg)return [];
+  return [...pg.querySelectorAll('h1,h2,h3,p,li,figcaption')].filter(el=>{
+   if(el.childElementCount||!el.textContent.trim()||el.closest('svg,button,a,input,select,textarea,dialog,output,code,pre,[hidden],[aria-hidden=true],[contenteditable],.screen,.print,.demo-live,.demo-print,.printView,.liveView,.controls,.source,.refs,#refs,[data-from],[data-mode],[data-on],[role=button]'))return false;
+   if(el.id&&(scriptText.includes('"'+el.id+'"')||scriptText.includes("'"+el.id+"'")||scriptText.includes('#'+el.id)))return false;
+   // Explicit dynamic widgets and examples remain controlled by their original scripts.
+   let n=el.parentElement;while(n&&n!==pg){if(n.id&&(scriptText.includes('"'+n.id+'"')||scriptText.includes("'"+n.id+"'")||scriptText.includes('#'+n.id)))return false;n=n.parentElement}
+   return true
+  })
+ }
+ function model(idx){
+  if(sourceDocs.has(idx))return sourceDocs.get(idx);
+  const doc=parseSource(idx),scripts=[...doc.querySelectorAll('script')].map(s=>s.textContent).join('\n'),slots={};
+  for(const [global,it] of d.items.entries()){
+   if(it.source!==idx||String(it.num).startsWith('出典'))continue;
+   const els=candidates(doc,it.index,scripts);
+   slots[global]=els.map((el,j)=>({id:global+':'+j,global,j,original:el.textContent,tag:el.tagName.toLowerCase(),title:el.tagName==='H1'&&norm(el.textContent)===norm(it.title)}))
+  }
+  const out={scripts,slots};sourceDocs.set(idx,out);return out
+ }
+ function slots(i){return model(d.items[i].source).slots[i]||[]}
+ function titleFor(i){const a=slots(i).find(x=>x.title);return a&&!beforeMode&&Object.hasOwn(state.edits,a.id)?state.edits[a.id]:d.items[i].title}
+ function noteFor(i){return !beforeMode&&Object.hasOwn(state.notes,String(i))?state.notes[i]:d.items[i].notes||'講師メモなし'}
+ function pageChanged(i){return Object.keys(state.edits).some(k=>k.startsWith(i+':'))}
+ function groupChanged(idx){return d.items.some((it,i)=>it.source===idx&&pageChanged(i))}
+ function modifiedSource(idx,opts={}){
+  const patched=!opts.before&&groupChanged(idx);
+  if(!patched&&!opts.edit&&opts.printPage==null)return d.files[idx].html;
+  const doc=parseSource(idx), m=model(idx);
+  for(const [g,ss] of Object.entries(m.slots)){
+   const it=d.items[Number(g)],els=candidates(doc,it.index,m.scripts);
+   for(const s of ss){const el=els[s.j];if(!el)continue;
+    if(patched&&Object.hasOwn(state.edits,s.id))el.textContent=state.edits[s.id];
+    if(opts.edit)el.setAttribute('data-course-slot',s.id)
+   }
+  }
+  if(opts.edit){const st=doc.createElement('style');st.textContent='[data-course-slot]{outline:1.5px dashed #156e55;outline-offset:2px;cursor:text} [data-course-slot]:hover{background-color:#eaf7f2}';doc.head.append(st)}
+  if(opts.printPage!=null){
+   const pgs=pages(doc);for(const [k,p] of pgs.entries())p.setAttribute('data-course-print',k===opts.printPage?'yes':'no');
+   const st=doc.createElement('style');st.textContent="@media print{html,body{width:1280px!important;height:720px!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important} [data-course-print=no]{display:none!important} [data-course-print=yes]{display:flex!important;width:1280px!important;height:720px!important;min-height:0!important;margin:0!important;break-after:auto!important;break-before:auto!important;overflow:hidden!important} footer,nav,dialog{display:none!important}}";
+   doc.head.append(st)
+   if(opts.printCredit&&pgs[opts.printPage]){const note=doc.createElement('p');note.className='note';note.textContent='利用者による改変あり。追加部分の出典・利用条件は変更者に確認してください。';note.style.fontSize='12pt';note.style.color='#46586a';pgs[opts.printPage].append(note)}
+  }
+  return '<!doctype html>\n'+doc.documentElement.outerHTML
+ }
+ const bridgeCode=String.raw`
+(()=> {
+ const send=(kind,extra={})=>parent.postMessage({courseBridge:true,kind,...extra},'*');
+ let pages=[],menu,selected=0,ro;
+ function measure(){let p=pages[selected];if(!p)return;const rect=p.getBoundingClientRect();send('height',{index:selected,height:Math.max(rect.height,p.scrollHeight,240)})}
+ function init(){
+  menu=document.querySelector('footer select, nav select, #pageSelect, #slideSelect, #slide-select');
+  pages=[...document.querySelectorAll('body > section, main > section')];if(!pages.length)pages=[...document.querySelectorAll('.slide,.page')];if(!pages.length)pages=[...document.querySelectorAll('section')].filter(x=>!x.parentElement.closest('section'));
+  let nav=menu&&menu.closest('footer,nav,.controls,.navigation');if(nav)nav.style.setProperty('display','none','important');
+  document.querySelectorAll('a[href]').forEach(a=>{if(/^https?:/i.test(a.getAttribute('href'))){a.target='_blank';a.rel='noopener noreferrer'}});
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-course-slot]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();send('edit',{slot:el.dataset.courseSlot})},true);
+  document.addEventListener('keydown',e=>{
+   if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,select,textarea,[contenteditable],button,a,dialog,[role=button]'))return;
+   const key=e.key;if(['ArrowLeft','ArrowRight',' ','PageDown','PageUp','Home','End'].includes(key)){e.preventDefault();e.stopImmediatePropagation();send('key',{key})}
+  },true);send('ready',{count:pages.length})
+ }
+ function select(n){
+  document.querySelectorAll('dialog[open]').forEach(x=>x.close());let ok=false;selected=n;
+  if(menu&&menu.options[n]){menu.selectedIndex=n;menu.dispatchEvent(new Event('change',{bubbles:true}));ok=true}
+  else if(typeof show==='function'){show(n);ok=true}
+  else if(typeof pick==='function'){pick(n,false);ok=true}
+  else if(typeof showSlide==='function'){showSlide(n);ok=true}
+  else if(typeof goToSlide==='function'){goToSlide(n);ok=true}
+  else if(pages[n]){pages.forEach((p,k)=>{p.hidden=k!==n;p.classList.toggle('active',k===n);if(k!==n)p.style.setProperty('display','none','important');else p.style.removeProperty('display')});ok=true}
+  if(ro)ro.disconnect();if(pages[n]&&typeof ResizeObserver==='function'){ro=new ResizeObserver(()=>measure());ro.observe(pages[n])}
+  scrollTo(0,0);send('selected',{index:n,ok});requestAnimationFrame(measure);document.fonts&&document.fonts.ready.then(measure)
+ }
+ window.addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.courseControl!==true)return;if(e.data.kind==='select')select(e.data.index)});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()
+})();`;
+ function inject(source,isPrint=false){
+  const policy='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; font-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; media-src data: blob:; connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'none\'">';
+  const wrapper=isPrint?'':'<script>'+bridgeCode.replace(/<\/script/gi,'<\\/script')+'<'+ '/script>';
+  let content=source.replace(/<head(?:\s[^>]*)?>/i,x=>x+policy);
+  if(content===source)content=policy+source;
+  if(/<\/body\s*>/i.test(content))return content.replace(/<\/body\s*>/i,()=>wrapper+'</body>');
+  return content+wrapper
+ }
+ function frame(idx,title,opts={}){
+  const f=document.createElement('iframe');f.title=title;f.setAttribute('sandbox',opts.print?'allow-scripts':'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads');
+  f.srcdoc=inject(modifiedSource(idx,{edit:opts.edit,printPage:opts.printPage,printCredit:opts.printCredit,before:opts.before}),!!opts.print);
+  return f
+ }
+ function prepare(idx){if(frameMap.has(idx))return frameMap.get(idx);let f=frame(idx,'研修スライド',{edit:editMode&&!beforeMode,before:beforeMode});f.hidden=true;const e={f,ready:false,source:idx};frameMap.set(idx,e);stage.insertBefore(f,$('loading'));return e}
+ function sendSelect(e,i){e.f.contentWindow.postMessage({courseControl:true,kind:'select',index:i},'*')}
+ function clearFrames(){for(const x of frameMap.values())x.f.remove();frameMap.clear();clearStudy()}
+ function clearStudy(){if(observer)observer.disconnect();observer=null;studyFrames.clear();study.replaceChildren()}
+ function mountStudy(){
+  clearStudy();const frag=document.createDocumentFragment();
+  for(const [i,item] of d.items.entries()){
+   const card=document.createElement('article');card.dataset.index=i;const h=document.createElement('h2');h.textContent=pageNo(item)+'　'+titleFor(i);card.append(h);
+   const ph=new Image;ph.alt='ページを読み込み中';if(item.print&&!pageChanged(i))ph.src=item.print;ph.dataset.placeholder='yes';card.append(ph);frag.append(card)
+  }study.append(frag);
+  observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const i=Number(entry.target.dataset.index);if(!studyFrames.has(i)){const item=d.items[i],f=frame(item.source,pageNo(item)+' '+titleFor(i),{before:beforeMode});let e={f,ready:false,source:item.source,global:i};studyFrames.set(i,e);entry.target.querySelector('img')?.replaceWith(f);entry.target.style.minHeight='';observer.unobserve(entry.target)}}},{root:study,rootMargin:'500px'});
+  for(const card of study.children)observer.observe(card)
+ }
+ function controls(){const i=d.items[current];$('menu').value=current;$('count').textContent=(current+1)+' / '+d.items.length;$('count').title=pageNo(i)+'　'+titleFor(current);$('count').setAttribute('aria-label',pageNo(i)+'　'+(current+1)+' / '+d.items.length);
+  $('prev').disabled=current===0;$('next').disabled=current===d.items.length-1;$('note').textContent=noteFor(current);
+  [...$('contents').children].forEach((b,k)=>{if(k===current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.dispatchEvent(new CustomEvent('course-page',{detail:current}))
+ }
+ function buildToc(){const s=$('menu'),c=$('contents');s.replaceChildren();c.replaceChildren();for(const [n,item] of d.items.entries()){const label=(chapters[item.num]?chapters[item.num]+' ｜ ':'')+pageNo(item)+'　'+titleFor(n);s.add(new Option(label,n));let b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{$('tocDialog').close();go(n)};c.append(b)}controls()}
+ function go(n,scroll=true){
+  current=Math.max(0,Math.min(d.items.length-1,Number(n)||0));controls();
+  if(view==='study'){if(scroll)study.children[current]?.scrollIntoView({block:'start',behavior:'instant'});return}
+  const i=d.items[current];$('loading').hidden=false;$('loading').textContent='読み込み中…';const e=prepare(i.source);for(const [idx,x] of frameMap)x.f.hidden=idx!==i.source;
+  if(e.ready)sendSelect(e,i.index)
+ }
+ function keyGo(key){if(key==='Home')go(0);else if(key==='End')go(d.items.length-1);else if(['ArrowLeft','PageUp'].includes(key))go(current-1);else go(current+1)}
+ function setView(to){
+  if(to===view&&((to==='study'&&study.childElementCount)||(to==='present'&&frameMap.size)))return;
+  view=to;stage.hidden=to==='study';study.hidden=to!=='study';
+  $('mode').textContent=to==='study'?'スライド表示へ':'縦スクロール表示へ';
+  if(to==='study'){mountStudy();go(current)}else{clearStudy();go(current)}
+ }
+ window.addEventListener('message',e=>{
+  if(e.data&&e.data.coursePrintSupplement===true&&e.data.ready===true){
+   for(const [f,p] of supplementFrames)if(e.source===f.contentWindow){
+    if(p===printEpoch)printPending=Math.max(0,printPending-1);
+    supplementFrames.delete(f);return;
+   }
+  }
+  let entry=[...frameMap.values()].find(x=>x.f.contentWindow===e.source),isStudy=false;if(!entry){entry=[...studyFrames.values()].find(x=>x.f.contentWindow===e.source);isStudy=!!entry}
+  if(!entry||!e.data||e.data.courseBridge!==true)return;
+  const item=isStudy?d.items[entry.global]:d.items[current];
+  if(e.data.kind==='ready'){entry.ready=true;if(isStudy||entry.source===item.source)sendSelect(entry,item.index)}
+  if(e.data.kind==='selected'&&!isStudy&&entry.source===item.source&&e.data.index===item.index){$('loading').hidden=!!e.data.ok;if(!e.data.ok)$('loading').textContent='ページを表示できません。分冊HTMLを保存してご確認ください。'}
+  if(e.data.kind==='height'&&isStudy&&e.data.index===item.index){const h=Math.min(4000,Math.max(280,Math.ceil(Number(e.data.height)||620)));if(Math.abs(entry.f.clientHeight-h)>3)entry.f.style.height=h+'px'}
+  if(e.data.kind==='key'){if(isStudy)current=entry.global;if(entry.source===d.items[current].source||isStudy)keyGo(e.data.key)}
+  if(e.data.kind==='edit'&&!isStudy&&editMode&&!beforeMode&&entry.source===item.source&&slots(current).some(x=>x.id===e.data.slot)){window.dispatchEvent(new CustomEvent('course-edit-slot',{detail:e.data.slot}))}
+ });
+ study.addEventListener('scroll',()=>{if(view!=='study'||mounting)return;clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{const top=study.getBoundingClientRect().top+25;let i=[...study.children].findIndex(x=>x.getBoundingClientRect().bottom>top);if(i>=0&&i!==current){current=i;controls()}},80)});
+ function showDialog(id){const x=$(id);if(x&&!x.open)x.showModal()}
+ function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+ function updateCredit(){const m=changed();$('modified').hidden=!m;$('changeCredit').textContent=m?'利用者による改変あり（元の出典・権利表記を保持）。実際の連絡先等を含む改変版を外部へ公開しないでください。':'標準構成です。';document.title=(m?'改変版｜':'')+d.title}
+ function formatPrint(isA4){
+  $('printLayout').textContent=isA4?'@page{size:A4 landscape;margin:0}@media print{#printArea article{width:297mm;height:210mm}#printArea .print-frame{width:1122.52px;height:631.418px}#printArea iframe{transform:scale(.8769685);transform-origin:top left}}':'@page{size:1280px 720px;margin:0}';
+ }
+ function setPrintButtons(){
+  const n=selectedSupplements.size,notice=d.fontSheet?1:0,total=d.items.length+n+notice;
+  $('printCount').textContent='印刷 '+total+'頁（閲覧 '+d.items.length+'画面＋補足 '+n+'頁'+(notice?'＋権利表示 1頁':'')+'）';
+  $('pdf').hidden=visualChanged()||!d.pdf||n!==supplements.length;
+  $('pdf').textContent=changed()?'全'+(d.items.length+supplements.length+notice)+'頁PDF（本文未変更）を保存':'全'+(d.items.length+supplements.length+notice)+'頁PDFを保存（全補足）';
+ }
+ function setupSupplements(){
+  const box=$('supplementChoices');box.replaceChildren();
+  for(const s of supplements){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=s.id;input.checked=selectedSupplements.has(s.id);input.addEventListener('change',()=>{if(input.checked)selectedSupplements.add(s.id);else selectedSupplements.delete(s.id);makePrint()});label.append(input,document.createTextNode(s.label));box.append(label)}
+  for(const [id,checked] of [['suppAll',true],['suppNone',false]])$(id).onclick=()=>{selectedSupplements.clear();if(checked)for(const s of supplements)selectedSupplements.add(s.id);for(const x of box.querySelectorAll('input'))x.checked=checked;makePrint()}
+  setPrintButtons()
+ }
+ function supplementFrame(s,epoch){
+  // Read the current edited original, never the transient state of a shown exercise.
+  const owner=d.items[s.itemIndex],raw=modifiedSource(owner.source);
+  let source=s.kind==='network'?networkAppendixSource(raw,s.model):deskMailSupplementSource(raw,s.after_num);
+  const ready='<script>(()=>{const started=Date.now();const done=()=>{if(window.__supplementReady===true){parent.postMessage({coursePrintSupplement:true,ready:true},"*");return}if(Date.now()-started<12000)setTimeout(done,50)};done()})();<'+ '/script>';
+  if(/<\/body\s*>/i.test(source))source=source.replace(/<\/body\s*>/i,()=>ready+'</body>');else source+=ready;
+  const f=document.createElement('iframe');f.title='印刷用 '+s.label;f.setAttribute('sandbox','allow-scripts');printPending++;supplementFrames.set(f,epoch);f.srcdoc=inject(source,true);return f
+ }
+ function appendSupplement(s,epoch){
+  const a=document.createElement('article');a.dataset.supplement=s.id;
+  if(!pageChanged(s.itemIndex)&&s.print){const im=new Image;im.src=s.print;im.alt=s.label+' '+s.title;a.append(im)}
+  else{const wrap=document.createElement('div');wrap.className='print-frame';wrap.append(supplementFrame(s,epoch));a.append(wrap)}
+  $('printArea').append(a)
+ }
+ function makePrint(){
+  const epoch=++printEpoch;printPending=0;supplementFrames.clear();$('printArea').replaceChildren();
+  for(const [i,item] of d.items.entries()){let a=document.createElement('article');a.dataset.screen=String(i);
+   const printCredit=changed()&&i===d.items.length-1;if(!pageChanged(i)&&item.print&&!printCredit){let im=new Image;im.src=item.print;im.alt=pageNo(item)+' '+titleFor(i);a.append(im)}
+   else{let wrap=document.createElement('div');wrap.className='print-frame';let f=frame(item.source,'印刷用 '+pageNo(item),{print:true,printPage:item.index,printCredit});printPending++;f.addEventListener('load',()=>{if(epoch===printEpoch)printPending=Math.max(0,printPending-1)},{once:true});wrap.append(f);a.append(wrap)}
+   $('printArea').append(a);
+   for(const s of supplements)if(s.itemIndex===i&&selectedSupplements.has(s.id))appendSupplement(s,epoch)
+  }
+  if(d.fontSheet){
+   const a=document.createElement('article'),im=new Image;
+   im.src=d.fontSheet.print;im.alt=d.fontSheet.title;a.append(im);$('printArea').append(a)
+  }
+  setPrintButtons();
+ }
+ async function printNow(a4){
+  $('printNotice').textContent=printPending?'変更したページの印刷準備中…':'';
+  if(printPending){const start=Date.now();while(printPending&&Date.now()-start<12000)await new Promise(r=>setTimeout(r,80))}
+  if(printPending){$('printNotice').textContent='印刷準備が完了しません。再度お試しください。';return}
+  formatPrint(a4);$('printDialog').close();setTimeout(()=>window.print(),80)
+ }
+ function exportHtml(editable){
+  const root=cleanRoot.cloneNode(true);
+  let data;
+  if(editable){
+   data=JSON.parse(root.querySelector('#courseData').textContent);
+   data.edits=clone(state.edits);data.noteEdits=clone(state.notes);data.modes=clone(state.modes);data.bank=clone(state.bank);
+  }else{
+   const {bank,modes,edits,noteEdits,pdf,...rest}=d;
+   data=clone(rest);data.editable=false;data.customized=changed();
+   if(!visualChanged()&&pdf)data.pdf=pdf;
+   for(const [j,file] of data.files.entries())if(groupChanged(j))file.html=modifiedSource(j);
+   for(const [i,it] of data.items.entries()){
+    if(pageChanged(i)){delete it.print;it.title=titleFor(i)}
+    if(Object.hasOwn(state.notes,i))it.notes=state.notes[i]
+   }
+   for(const s of data.supplements||[])if(pageChanged(s.itemIndex))delete s.print;
+  }
+  root.querySelector('#courseData').textContent=JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
+  root.querySelector('title').textContent=(changed()?'改変版｜':'')+d.title;
+  if(!editable){
+   root.querySelectorAll('[data-editor-only]').forEach(x=>x.remove());
+   const js=root.querySelector('#viewer-script'),v=js.textContent;
+   js.textContent=v.slice(0,v.indexOf(' function arrange(){'))+' chapterStart();'+v.slice(v.indexOf(' function pages(doc)')).replaceAll('switchCases,rearrange:arrange,','')
+  }
+  return '<!doctype html>\n'+root.outerHTML
+ }
+ function refresh(){
+  clearFrames();buildToc();updateCredit();makePrint();if(view==='study')mountStudy();go(current)
+ }
+ function setEditMode(active,before=false){editMode=!!active;beforeMode=!!before;if(editMode&&view==='study')setView('present');clearFrames();buildToc();if(view==='study')mountStudy();go(current)}
+ $('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('menu').onchange=()=>{go($('menu').value);if($('menuDialog').open)$('menuDialog').close()};
+ $('mode').onclick=()=>{if(editMode)return;setView(view==='present'?'study':'present')};
+ document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.target.closest('input,select,textarea,[contenteditable],button,a,dialog'))return;if(['ArrowLeft','ArrowRight',' ','PageUp','PageDown','Home','End'].includes(e.key)){e.preventDefault();keyGo(e.key)}});
+ $('toc').onclick=()=>showDialog('tocDialog');$('menuBtn').onclick=()=>showDialog('menuDialog');$('tocPrintSupplements').onclick=()=>{$('tocDialog').close();$('printBtn').click()};$('printBtn').onclick=()=>{if(visualChanged()||!d.pdf){$('printNotice').textContent='編集が反映された本文・補足を印刷します。旧版PDFの保存は無効です。'}else $('printNotice').textContent='';showDialog('printDialog')};$('rightsBtn').onclick=()=>showDialog('rightsDialog');$('refsJump').onclick=()=>{$('rightsDialog').close();go(d.items.findIndex(x=>x.num==='出典1'))};
+ $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){/* Browser may restrict fullscreen. */}};
+ document.querySelectorAll('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{b.closest('dialog').close();$(b.dataset.action).click()});
+ $('notesBtn').onclick=()=>{let v=$('notes').hidden;$('notes').hidden=!v;$('notesBtn').setAttribute('aria-expanded',String(v))};
+ function standaloneSource(index){
+  const doc=new DOMParser().parseFromString(modifiedSource(index),'text/html');
+  const rights=doc.createElement('details'),summary=doc.createElement('summary');
+  rights.id='standalone-rights';summary.textContent='出典・権利と変更の有無';
+  rights.append(summary);
+  for(const id of ['attribution','changeCredit'])rights.append($(id).cloneNode(true));
+  for(const notice of $('rightsDialog').querySelectorAll('details'))rights.append(notice.cloneNode(true));
+  const css=doc.createElement('style');
+  css.textContent='#standalone-rights{background:white;color:#17354a;padding:1em;max-width:100%;font:15px/1.6 sans-serif;overflow-wrap:anywhere}#standalone-rights summary{color:#00665e;font-weight:bold;cursor:pointer} @media print{#standalone-rights{display:none!important}#standalone-credit{display:block!important;break-before:page;padding:36pt;font:14pt/1.6 sans-serif;white-space:pre-line;overflow-wrap:anywhere}}';
+  const paper=doc.createElement('div');paper.id='standalone-credit';paper.style.display='none';
+  paper.textContent=$('attribution').textContent+'\n'+$('changeCredit').textContent;
+  doc.head.append(css);doc.body.append(rights,paper);
+  if(d.files[index].usesDejaVu&&d.fontSheet){
+   const sheet=doc.createElement('img');
+   sheet.id='standalone-font';sheet.alt=d.fontSheet.title;sheet.src=d.fontSheet.print;
+   css.textContent+='#standalone-font{display:none}@media print{#standalone-font{display:block;break-before:page;width:100%;height:auto}}';
+   doc.body.append(sheet)
+  }
+  return '<!doctype html>\n'+doc.documentElement.outerHTML
+ }
+ $('sourceBtn').onclick=()=>{let item=d.items[current],s=d.files[item.source];downloadBlob(new Blob([standaloneSource(item.source)],{type:'text/html;charset=utf-8'}),s.name)};
+ $('notesSave').onclick=()=>downloadBlob(new Blob([d.items.map((i,k)=>pageNo(i)+' '+titleFor(k)+'\n'+noteFor(k)+'\n').join('\n')+'\n'+$('attribution').textContent+'\n'+$('changeCredit').textContent+'\n'],{type:'text/plain;charset=utf-8'}),'講師メモ.txt');
+ $('pdf').onclick=()=>{if(visualChanged()||!d.pdf||selectedSupplements.size!==supplements.length)return;let b=atob(d.pdf.data.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);downloadBlob(new Blob([u],{type:'application/pdf'}),d.pdf.name)};
+ $('printWide').onclick=()=>printNow(false);$('printA4').onclick=()=>printNow(true);
+ window.Course={pageNo,d,state,switchCases,rearrange:arrange,clone,slots,noteFor,titleFor,changed,visualChanged,get current(){return current},get before(){return beforeMode},get editable(){return !!d.editable},setEditMode,refresh,exportHtml,downloadBlob,showDialog,go,updateCredit};
+ setupSupplements();buildToc();updateCredit();makePrint();if(matchMedia('(max-width:800px)').matches)setView('study');else go(0)
+});
+</script>
+<script id="editor-script" data-editor-only>'use strict';
+window.addEventListener('DOMContentLoaded',()=>{
+ const C=window.Course;if(!C||!C.editable)return;
+ const $=id=>document.getElementById(id), hist=[], redo=[];let mode='off',kind='text',selected=null,storedPage=0,saved=JSON.stringify(C.state);
+ const choices=['業務外閲覧','誤送信・偽警告の初動','事故の第一報','電話での本人確認','自団体の事例'].map((t,i)=>{
+  const label=document.createElement('label'),num=document.createElement('b'),sel=document.createElement('select');
+  num.textContent=33+i;
+  if(i<4)sel.add(new Option('標準事例','std'));
+  sel.add(new Option('自由枠','free'));sel.add(new Option('非表示','off'));
+  label.append(num,t,sel);$('caseRows').append(label);sel.onchange=describe;return sel
+ });
+ function describe(){
+  const v=choices.map(s=>s.dataset.mode=s.value);
+  const count=v.filter(x=>x!=='off').length;
+  $('caseSummary').textContent='表示 '+count+' / 5 枚　うち自由枠 '+v.filter(x=>x==='free').length+' 枚'+'　まとめ '+(33+count)+'ページ';
+  const missing=['初動','第一報'].filter((t,j)=>v[j+1]!=='std');
+  $('caseWarning').hidden=!missing.length;$('caseWarning').textContent=missing.join('・')+'の標準事例を省きます。気づいたらすぐに報告することと、職場の連絡先を別途伝えてください。'
+ }
+ function preset(v){choices.forEach((s,i)=>s.value=v[i]);describe()}
+ $('cases').onclick=()=>{preset(C.state.modes);C.showDialog('caseDialog')};
+ $('caseDefault').onclick=()=>preset(['std','std','std','std','free']);
+ $('caseFree').onclick=()=>preset(choices.map(()=>'free'));
+ $('caseOff').onclick=()=>preset(choices.map(()=>'off'));
+ $('applyCases').onclick=()=>{
+  const m=choices.map(s=>s.value);$('caseDialog').close();
+  if(m.join()!=C.state.modes.join()){checkpoint();C.switchCases(m)}
+  enter('edit');const first=m.indexOf('free'),i=first>=0?first:m.findIndex(x=>x!=='off');
+  C.go(C.d.items.findIndex(x=>x.num===String(i<0?38:33+i)))
+ };
+ function snap(){return C.clone(C.state)}
+ function restore(s){Object.assign(C.state,C.clone(s));C.rearrange();C.refresh();status()}
+ function status(){const n=Object.keys(C.state.edits).length+Object.keys(C.state.notes).length;$('editStatus').textContent=(mode==='before'?'変更前':mode==='preview'?'プレビュー':'編集モード')+'｜'+n+'箇所';$('undo').disabled=!hist.length;$('redo').disabled=!redo.length;$('before').disabled=mode==='before';$('preview').textContent=mode==='edit'?'プレビュー':'文章編集に戻る';$('editList').disabled=mode!=='edit'||!C.slots(C.current).length;$('editNotes').disabled=mode!=='edit'||String(C.d.items[C.current].num).startsWith('出典');$('mode').disabled=mode!=='off'}
+ function enter(m){mode=m;$('editorBar').hidden=m==='off';C.setEditMode(m==='edit',m==='before');status()}
+ function checkpoint(){hist.push(snap());if(hist.length>50)hist.shift();redo.length=0}
+ function val(s){return Object.hasOwn(C.state.edits,s.id)?C.state.edits[s.id]:s.original}
+ function pickSlot(id){
+  selected=C.slots(storedPage).find(s=>s.id===id);if(!selected)return;
+  $('slotChoice').value=selected.id;$('editText').value=val(selected);
+  $('editText').maxLength=Math.min(1800,Math.max(90,selected.original.length+Math.ceil(selected.original.length*.65)+28));
+  $('editMsg').textContent='原文に近い長さで編集し、プレビューで収まりを確認してください。';$('editText').focus()
+ }
+ function openText(id){
+  if(mode!=='edit')return;kind='text';storedPage=C.current;
+  const ss=C.slots(storedPage);if(!ss.length)return;
+  $('editDialogTitle').textContent='文章の編集（'+C.pageNo(C.d.items[storedPage])+'）';$('editHelp').textContent='純粋なテキスト葉だけ編集できます。図・演習用データ・出典・構造は保護しています。';
+  $('slotLabel').hidden=$('slotChoice').hidden=false;$('slotChoice').replaceChildren();for(const s of ss){$('slotChoice').add(new Option(s.tag.toUpperCase()+'｜'+s.original.trim().slice(0,70),s.id))}
+  C.showDialog('editDialog');pickSlot(id||ss[0].id)
+ }
+ function openNotes(){
+  if(mode!=='edit'||String(C.d.items[C.current].num).startsWith('出典'))return;kind='notes';storedPage=C.current;selected=null;
+  $('editDialogTitle').textContent='講師ノートの編集（'+C.pageNo(C.d.items[storedPage])+'）';
+  $('editHelp').textContent='自団体に合わせた補足ができます。講師ノートも配布用HTMLに入ります。個人情報や内部情報は入力しないでください。';
+  $('slotLabel').hidden=$('slotChoice').hidden=true;$('editText').maxLength=14000;$('editText').value=C.noteFor(storedPage);$('editMsg').textContent='';C.showDialog('editDialog');$('editText').focus()
+ }
+ function apply(reset=false){
+  if(kind==='text'){
+   if(!selected)return;let text=reset?selected.original:$('editText').value.trim();
+   if(!text){$('editMsg').textContent='空欄にはできません。';return}
+   if(text.length>$('editText').maxLength){$('editMsg').textContent='文章が長すぎます。短くしてください。';return}
+   if(text===val(selected)){$('editDialog').close();return}
+   checkpoint();if(text===selected.original)delete C.state.edits[selected.id];else C.state.edits[selected.id]=text
+  }else{
+   const base=C.d.items[storedPage].notes||'',text=reset?base:$('editText').value;
+   if(text===C.noteFor(storedPage)){$('editDialog').close();return}
+   checkpoint();if(text===base)delete C.state.notes[storedPage];else C.state.notes[storedPage]=text
+  }
+  $('editDialog').close();C.refresh();status()
+ }
+ $('editBtn').onclick=()=>enter(mode==='off'?'edit':'off');$('closeEdit').onclick=()=>enter('off');
+ $('editList').onclick=()=>openText();$('editNotes').onclick=openNotes;$('slotChoice').onchange=()=>pickSlot($('slotChoice').value);
+ window.addEventListener('course-edit-slot',e=>openText(e.detail));
+ $('applyText').onclick=()=>apply();$('restoreText').onclick=()=>apply(true);
+ $('undo').onclick=()=>{if(!hist.length)return;redo.push(snap());restore(hist.pop())};$('redo').onclick=()=>{if(!redo.length)return;hist.push(snap());restore(redo.pop())};
+ $('before').onclick=()=>enter('before');$('preview').onclick=()=>enter(mode==='edit'?'preview':'edit');
+ $('saveEdit').onclick=()=>{C.downloadBlob(new Blob([C.exportHtml(true)],{type:'text/html;charset=utf-8'}),'R8_newcomer_security_edited.html');saved=JSON.stringify(C.state);$('editStatus').textContent='編集用コピーを保存しました。非表示の原稿・講師ノートを含むため配布しないでください。'};
+ $('exportView').onclick=()=>{if(!confirm('配布用HTMLには表示対象の講師ノートが含まれます。分冊には省略ページや画像も残る場合があります。共有前に出力ファイルを確認してください。個人情報や内部情報を含むファイルは配布できません。出力しますか？'))return;C.downloadBlob(new Blob([C.exportHtml(false)],{type:'text/html;charset=utf-8'}),'R8_newcomer_security_view.html');$('editStatus').textContent='配布用を出力しました'};
+ document.addEventListener('keydown',e=>{if(mode==='off'||!e.ctrlKey||e.altKey||e.metaKey||e.target.closest('textarea,input,[contenteditable]'))return;if(e.key==='z'&&!e.shiftKey){e.preventDefault();$('undo').click()}else if(e.key==='y'||(e.key==='z'&&e.shiftKey)){e.preventDefault();$('redo').click()}});
+ window.addEventListener('course-page',status);
+ // A user opening a different page may change editable controls.
+ document.getElementById('menu').addEventListener('change',()=>setTimeout(status,0));
+ for(const id of ['prev','next','toc'])$(id).addEventListener('click',()=>setTimeout(status,0));
+ document.getElementById('contents').addEventListener('click',()=>setTimeout(status,0));
+ window.addEventListener('beforeunload',e=>{if(JSON.stringify(C.state)!==saved){e.preventDefault();e.returnValue=''}});
+ status()
+});
+</script>
+</body></html>

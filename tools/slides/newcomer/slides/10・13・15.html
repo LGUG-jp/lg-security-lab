@@ -1,0 +1,744 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>自治体のネットワーク 10・13・15 ｜ 新人職員研修</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7eff2;color:#132f48;font:clamp(17px,min(1.85vw,2.8vh),32px)/1.47 "Yu Gothic Medium",Meiryo,sans-serif}
+
+section{width:min(96vw,158vh);min-height:88vh;margin:2vh auto;padding:1em 1.85em;display:flex;flex-direction:column;justify-content:center;background:white;border-top:7px solid #007b75}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+header,footer{font-weight:bold;font-size:.82em;color:#00665e}
+h1{font-size:1.75em;line-height:1.3;margin:.28em 0 .4em}
+p{margin:0 0 .5em}b{color:#00665e}
+aside{margin-top:.6em;border-left:5px solid #00786d;background:#e1f4ef;padding:.55em .8em}
+footer{position:sticky;bottom:0;background:#e7eff2;height:7vh;justify-content:center}
+button,select{font:inherit;font-weight:bold;border-radius:.32em;border:1px solid #8ba6b3;color:#15354d;background:white;cursor:pointer;padding:.36em .65em}
+button:last-child,button[aria-pressed=true]{background:#006860;color:white}
+button:disabled{opacity:.46}
+svg{display:block;width:100%;font:bold 24px "Yu Gothic Medium",Meiryo,sans-serif;fill:#14374f}
+.white{fill:white}.small{font-size:21px}.mobile{display:none}
+.row label{font-size:.83em;white-space:nowrap}
+.row select{padding:.2em .5em}
+#modelTitle{font-size:1.06em}
+#key{font-size:.85em;display:flex;gap:1.4em;align-items:center;justify-content:center;padding:.15em}
+#key span{display:flex;align-items:center;gap:.4em}
+#key i{width:1.6em;border-top:3px solid #18445c}
+#key .bound{border-top:dashed 3px #a84808}
+#key .special{border-top:4px solid #724579}
+#key .pc{border:3px solid #173952;display:inline-block;height:.94em;width:1.34em}
+#summary{min-height:4.1em}
+.lane{display:grid;grid-template-columns:18% 1fr 5% 1fr 5% 1fr;align-items:stretch;margin:.55em 0;background:#f1f6f8;border:2px solid transparent}
+.lane button{font-size:1.04em;border:none;border-radius:0;color:white;background:var(--tone);padding:.5em}
+.lane button small{display:block;font-size:.73em;margin-bottom:.24em}
+.lane[data-on]{border-color:var(--tone);box-shadow:0 0 0 2px var(--tone)}
+.lane div{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:5.6em;padding:.4em;font-size:.93em}
+.lane b{color:var(--tone);font-size:1.08em}
+.lane i{align-self:center;font-style:normal;color:var(--tone);text-align:center;font-size:1.7em}
+.lane .result{background:var(--light)}
+.lane button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.3em}.lane button:hover{filter:brightness(1.16)}#tip{background:#fff2df;border-color:#bc570c}
+#tip b{color:#853900}
+#tip p{margin:0}
+#tip output{display:block}
+#tip output,#tip .print{text-wrap:balance}
+.cue{color:#006860;font-size:.84em;font-weight:bold}.print{display:none}
+@media screen{body.live section:not(.active){display:none}}
+@media screen and (max-width:800px){
+section{width:100%;margin:0;min-height:calc(100dvh - 56px);padding:.9em}
+footer{height:56px}footer select{max-width:53vw}h1{font-size:1.38em}
+.row{display:block}.row label{display:block;margin:.4em 0}
+svg,#key{display:none}.mobile{display:block}.mobile div{border-left:.3em solid var(--t);background:#f0f5f7;margin:.5em 0;padding:.55em}
+.mobile b{color:var(--t)}
+.lane{grid-template-columns:1fr;margin:.8em 0}
+.lane button small{display:inline;margin-right:.75em}
+.lane div{min-height:0;padding:.36em;display:block}.lane b{margin-right:.6em}.lane i{justify-self:center;transform:rotate(90deg);line-height:.8;pointer-events:none}
+}
+@page{size:1280px 720px;margin:0}
+@media print{body{font-size:22px;print-color-adjust:exact;background:white}section{width:100%;height:720px;min-height:0;padding:1em 2.2em;margin:0;break-after:page}section:last-of-type{break-after:auto}footer,.row label,#tip output,.cue{display:none}.print{display:block}.lane[data-on]{box-shadow:none;border-color:transparent}}
+
+#net11 text{font-family:"Noto Sans CJK JP",Meiryo,"Yu Gothic",sans-serif;fill:#132d3e;text-anchor:middle}
+#net11 .kicker{font-weight:700;font-size:18px;letter-spacing:2px}
+#net11 .heading{font-weight:700;font-size:53px;letter-spacing:1px}
+#net11 .summary{font-size:24px;font-weight:500;fill:#354d60}
+#net11 .zone{font-weight:700;font-size:29px;text-anchor:start}
+#net11 .zoneid{font-weight:700;font-size:21px;fill:#fff}
+#net11 .outname{font-weight:700;font-size:23px}
+#net11 .outsmall{font-size:19px;font-weight:600}
+#net11 .node{font-size:22px;font-weight:700}
+#net11 .detail{font-size:18px;fill:#385563;font-weight:500}
+#net11 .gate{font-size:20px;font-weight:700;fill:#452765}
+#net11 .gatesmall{font-size:17px;font-weight:600;fill:#4b3367}
+#net11 .legend{font-size:20px;font-weight:600;fill:#304b59}
+#net11 .legal{font-size:15px;font-weight:500;fill:#3d5868}
+#net11 .icon{fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+#net11 .bus,#net11 .branch{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#net11 .bus{stroke-width:5.5}
+#net11 .branch{stroke-width:3.5}
+
+#net11{display:block;width:100%;height:auto;max-height:54vh}
+#net11 .node{font-size:22px}
+#network{padding:.65em 1.55em}
+#network h1{font-size:1.47em;margin:.1em 0}
+#network .row{margin:.18em 0}
+#modelTitle{font-size:.96em;text-wrap:balance}#network select{max-width:100%}@media screen and (max-width:800px){#network label{white-space:normal}#network .row select{display:block;width:100%;font-size:16px}}
+#key{font-size:.8em;flex-wrap:wrap;gap:.25em 1em}
+#key .special{border-top:3px dashed #bb5000}
+#key .transfer{border-top:4px dotted #6B5188}
+#key .cloud{border-top:3px dashed #4755AB}
+#summary{font-size:.9em;min-height:0;margin-top:.3em;padding:.32em .7em}
+.scope{font-size:.83em;color:#344f62;margin-top:.28em}
+#network .pane{width:100%;overflow:auto}
+@media screen and (max-width:800px){#network{padding:.9em}#net11{width:950px;max-height:none}#key{display:flex;justify-content:flex-start}#network .pane{border:1px solid #a8c0cc}#network .mobile{font-size:.85em;margin-top:.5em}}
+@media print{#net11{max-height:410px}#network .pane{overflow:visible}}
+
+.cms{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35em .9em;font-size:.85em;margin:.15em 0}
+.cms button{font-size:1em;padding:.15em .65em;color:#27475a;background:#fff}
+#webCMS[aria-pressed=true]{color:white;background:#215c96}
+#aspCMS[aria-pressed=true]{color:white;background:#006860}
+@media screen and (min-width:801px){#net11{max-height:49vh}}
+@media print{.cms [role=group]{display:none}#net11{max-height:392px}.cms{margin:0}.cms .print{font-weight:bold}}
+</style>
+<section><header>第3章　自治体のネットワーク<span>10</span></header><h1>LGWANは、自治体同士をつなぐ行政専用のネットワーク</h1>
+<p>総合行政ネットワーク（LGWAN／エルジーワン）は、国の機関との情報交換にも使われます。</p>
+<svg viewBox="0 0 1170 362" role="img" aria-label="市・町・県がLGWANを介してつながり、政府共通ネットワークと相互接続。自治体の公式ホームページはインターネット側。">
+<defs><g id="hall" fill="currentColor"><path d="M0 16L29 0L58 16V20H0ZM3 49H55V54H3Z"/><path stroke="currentColor" stroke-width="7" d="M10 23V46M23 23V46M36 23V46M49 23V46"/></g></defs>
+<rect width="1170" height="241" fill="#edf7f5" rx="10"/>
+<path d="M210 49H247V194H210M210 121H327M619 121H880" stroke="#006860" stroke-width="5" fill="none"/>
+<g color="#006860"><use href="#hall" x="46" y="21"/><use href="#hall" x="46" y="93"/><use href="#hall" x="46" y="165"/></g>
+<text x="120" y="57">市役所</text><text x="120" y="129">町役場</text><text x="120" y="201">県庁</text>
+<g text-anchor="middle">
+<rect x="327" y="61" width="292" height="120" rx="60" fill="#006860"/>
+<text x="473" y="116" class="white" style="font-size:36px">LGWAN</text><text x="473" y="151" class="white small">総合行政ネットワーク</text>
+<path d="M640 111l-18 10 18 10M858 111l18 10-18 10" stroke="#006860" stroke-width="5" fill="none"/>
+<text x="749" y="102">相互接続</text>
+<rect x="880" y="43" width="263" height="156" rx="10" fill="white" stroke="#176366" stroke-width="3"/>
+<use href="#hall" x="983" y="59" color="#164459"/><text x="1012" y="143">国の機関</text><text x="1012" y="177" class="small">政府共通ネットワーク</text>
+<rect x="0" y="257" width="1170" height="102" rx="10" fill="#e9f2fc"/>
+<path d="M248 308H941" stroke="#215c96" stroke-width="5"/>
+<rect x="28" y="278" width="300" height="60" rx="6" fill="white"/><text x="178" y="317">ウェブ閲覧用の環境</text>
+<rect x="451" y="276" width="268" height="64" rx="32" fill="#215c96"/><text x="585" y="317" class="white">インターネット</text>
+<rect x="826" y="278" width="317" height="60" rx="6" fill="white"/><text x="985" y="317">自治体の公式ホームページ</text>
+</g></svg>
+<div class="mobile"><div style="--t:#006860"><b>行政の情報交換</b><br>市役所・町役場・県庁<br>↕ LGWAN（総合行政ネットワーク）<br>↕ 政府共通ネットワーク<br>国の機関</div><div style="--t:#215c96"><b>一般のウェブ閲覧</b><br>ウェブ閲覧用の環境<br>↕ インターネット<br>自治体の公式ホームページ</div></div>
+<aside><b>自治体の公式ホームページは、住民もインターネットから閲覧できます。</b><br>担当職員は、ホームページを管理するシステム（CMS）で申請書などを掲載します。</aside></section>
+<section id="network"><header>第3章　自治体のネットワーク<span>13</span></header><h1>自治体のネットワーク構成</h1>
+<div class="row"><b id="modelTitle">αモデル（アルファ）　｜　主な業務端末はLGWAN接続系</b><label>職場の構成　<select id="model"><option value="1">αモデル（アルファ）</option><option value="2">α′モデル（アルファダッシュ）</option><option value="3">βモデル（ベータ）</option><option value="4">β′モデル（ベータダッシュ）</option></select></label></div>
+<div class="mobile">図を左右にスワイプして、端末と接続先を確認できます。</div>
+<div class="pane" tabindex="0" aria-label="ネットワーク構成図"><svg id="net11" viewBox="39 189 1520 546" role="img"></svg></div>
+<div id="key"></div>
+<div class="cms"><b>CMS（ホームページ更新用）の利用経路</b>
+<div role="group" aria-label="CMSの利用経路"><button id="webCMS" aria-pressed="true">インターネット</button><button id="aspCMS" aria-pressed="false">LGWAN-ASP</button></div>
+<span class="print" id="cmsPrint"></span></div>
+<aside id="summary" aria-live="polite"></aside><div class="scope">※ 各システムの配置は一例です。実際の構成は自治体によって異なります。</div></section>
+<section><header>第3章　自治体のネットワーク<span>15</span></header><h1>公式ホームページの申請書を見る・ダウンロードする</h1>
+<p>自治体のホームページにある市民会館の利用申請書を、LGWAN端末で確認する例です。<span class="cue"> 操作を選択 ▼</span></p>
+<div class="lane" style="--tone:#215c96;--light:#e0edfb">
+<button aria-pressed="false"><small>ウェブ閲覧</small>申請書を見る</button>
+<div><b>セキュアブラウザ</b>別の環境でサイトを開く</div><i>→</i><div><b>画面転送</b>表示内容を送る</div><i>→</i><div class="result"><b>手元で見る</b>申請書の画面</div></div>
+<div class="lane" style="--tone:#006860;--light:#dff4ef">
+<button aria-pressed="false"><small>ファイルの受け渡し</small>PDFを取り込む</button>
+<div><b>ダウンロード</b>閲覧環境でPDFを取得</div><i>→</i><div><b>受け渡し・無害化</b>危険な要素を取り除く</div><i>→</i><div class="result"><b>指定先で受け取る</b>処理後のPDF</div></div>
+<aside id="tip"><b>画面転送で届くのは表示内容です。PDFは手元の端末に保存されません。</b>
+<output aria-live="polite">庁内で使うときは、職場の手順でPDFを受け取り、無害化による表示の崩れや必要な情報の欠落がないか確認します。</output>
+<div class="print">庁内で使うときは、職場の手順でPDFを受け取り、無害化による表示の崩れや必要な情報の欠落がないか確認します。</div></aside></section>
+<footer><button id="back">前へ</button><select aria-label="ページ選択"></select><button id="next">次へ</button></footer>
+<script>
+const pages=[...document.querySelectorAll('section')],menu=document.querySelector('footer select'),back=document.querySelector('#back'),next=document.querySelector('#next');
+let i=0;
+pages.forEach((p,n)=>menu.add(new Option(p.querySelector('header span').textContent+'　'+p.querySelector('h1').textContent,n)));
+function show(n){i=Math.min(pages.length-1,Math.max(0,n));pages.forEach((p,k)=>p.classList.toggle('active',i===k));menu.value=i;back.disabled=!i;next.disabled=i===pages.length-1;scrollTo(0,0)}
+menu.onchange=()=>{show(+menu.value);menu.blur()};back.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
+document.onkeydown=e=>{if(e.target.tagName==="SELECT")return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)};
+document.body.classList.add('live');show(0);
+
+// 選択した図だけをDOMに展開する。
+const groupware = `<g aria-label="グループウェア（予定共有・掲示板など）">
+  <path d="M1353 593V618" stroke="#215C96" stroke-width="4"/>
+  <circle cx="1353" cy="593" r="5" fill="#215C96"/>
+  <rect x="1190" y="618" width="326" height="80" rx="12" fill="white" stroke="#215C96" stroke-width="2.5"/>
+  <g transform="translate(1204 633)" stroke="#215C96" stroke-width="3.5" fill="none">
+   <rect x="0" y="4" width="53" height="46" rx="5"/><path d="M0 18H53M13 0V10M40 0V10M12 32l9 9 18-17"/>
+  </g>
+  <text class="node" x="1386" y="652">グループウェア</text>
+  <text class="detail" x="1386" y="680">予定共有・掲示板など</text>
+ </g>`;
+const diagrams=[
+ `<defs>
+ <g id="monitor" class="icon">
+  <rect x="6" y="9" width="83" height="53" rx="7"/>
+  <path d="M47.5 62v15M30 78h35M16 20h63M17 48h33"/>
+  <circle cx="75" cy="51" r="2"/>
+ </g>
+ <g id="server" class="icon">
+  <rect x="15" y="7" width="64" height="22" rx="5"/>
+  <rect x="15" y="33" width="64" height="22" rx="5"/>
+  <rect x="15" y="59" width="64" height="22" rx="5"/>
+  <path d="M34 18h33M34 44h33M34 70h33M24 18h1m-1 26h1m-1 26h1"/>
+ </g>
+ <g id="mail" class="icon">
+  <rect x="10" y="17" width="77" height="55" rx="7"/><path d="M14 22l34 27 35-27"/>
+ </g>
+ <g id="browser" class="icon">
+  <rect x="5" y="12" width="85" height="60" rx="7"/><path d="M7 27h81M16 20h.1m9 0h.1m9 0h.1M18 39h32M18 49h51M18 59h42"/>
+ </g>
+ <g id="cloud" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 19a6 6 0 0 1 0-12h3a9 9 0 0 1 17 2h1a5 5 0 0 1 0 10Z" />
+ </g>
+ <g id="shield" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 3l10 3v7a14 14 0 0 1-10 12A14 14 0 0 1 4 13V6zM10 13l3 3 6-7" />
+ </g>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+  <path d="M1 1l8 4-8 4z" fill="#6B5188"/>
+ </marker>
+</defs><g id="zones">
+ <rect x="55" y="327" width="389" height="387" rx="17" fill="#F8F0F8" stroke="#B890B7" stroke-width="2"/>
+ <rect x="484" y="327" width="449" height="387" rx="17" fill="#EAF7F4" stroke="#8CBEB7" stroke-width="2"/>
+ <rect x="1085" y="327" width="460" height="387" rx="17" fill="#EEF5FF" stroke="#91B4D4" stroke-width="2"/>
+ <path d="M465 325v392M1009 325v301" stroke="#758594" stroke-width="2.6" stroke-dasharray="6 9" fill="none"/>
+ <rect x="70" y="344" width="37" height="37" rx="9" fill="#724579"/>
+ <text class="zoneid" x="88.5" y="371">1</text>
+ <text class="zone" x="115" y="373" style="font-size:27px">マイナンバー利用事務系</text>
+ <rect x="503" y="344" width="37" height="37" rx="9" fill="#006860"/>
+ <text class="zoneid" x="521.5" y="371">2</text>
+ <text class="zone" x="552" y="373">LGWAN接続系</text>
+ <rect x="1103" y="344" width="37" height="37" rx="9" fill="#215C96"/>
+ <text class="zoneid" x="1121.5" y="371">3</text>
+ <text class="zone" x="1152" y="373">インターネット接続系</text>
+</g>
+
+<!-- Backbones: different networks, no direct link between zones. -->
+<g stroke="#724579">
+ <path class="bus" d="M98 593h301"/>
+ <path class="branch" d="M148 548v45m184-45v45"/>
+ <circle cx="148" cy="593" r="5" fill="#724579"/><circle cx="332" cy="593" r="5" fill="#724579"/>
+</g>
+<g stroke="#006860">
+ <path class="bus" d="M524 593h368"/>
+ <path class="branch" d="M592 548v45m230-45v45M707 282v29h215v259h-32v23"/>
+ <circle cx="592" cy="593" r="5" fill="#006860"/><circle cx="890" cy="593" r="5" fill="#006860"/><circle cx="822" cy="593" r="5" fill="#006860"/>
+</g>
+<g stroke="#215C96">
+ <path class="bus" d="M1126 593h374"/>
+ <path class="branch" d="M1189 548v45m239-45v45M1314 308v4h213v258h-27v23"/>
+ <circle cx="1189" cy="593" r="5" fill="#215C96"/><circle cx="1500" cy="593" r="5" fill="#215C96"/><circle cx="1428" cy="593" r="5" fill="#215C96"/>
+ <path class="branch" d="M1314 245v11"/>
+</g>
+
+<!-- 特定通信：外部の特定先に限定。別系統への横断線ではない。 -->
+<g id="specified" role="group" aria-label="特定通信は、接続先・経路・通信の種類を限定し、マイナンバー利用事務系を住基ネット等の信頼できる特定先とつなぐ">
+ <g fill="none" stroke="#BB5000" stroke-width="4" stroke-dasharray="11 4 2 4" stroke-linejoin="round">
+  <path d="M249 247v11"/>
+  <path d="M249 307v6h181v258h-32v22"/>
+ </g>
+ <circle cx="398" cy="593" r="5" fill="#BB5000"/>
+ <rect x="62" y="204" width="374" height="44" rx="22" fill="#FFF" stroke="#A85A29" stroke-width="2.4"/>
+ <g transform="translate(79 214)" style="color:#724579"><use href="#cloud"/></g>
+ <text class="outname" x="263" y="234">住基ネット（接続先の例）</text>
+ <rect x="79" y="257" width="340" height="50" rx="12" fill="#FFE5CE" stroke="#A85A29" stroke-width="2"/>
+ <g transform="translate(95 267)" style="color:#724579"><use href="#shield"/></g>
+ <text class="outsmall" x="266" y="290">特定通信（接続先を限定）</text>
+</g>
+
+<!-- Outside networks -->
+<g>
+ <g id="outsideServices"></g>
+ <rect x="1126" y="254" width="376" height="53" rx="12" fill="#DDEDFC" stroke="#215C96" stroke-width="2"/>
+ <g transform="translate(1146 266)" style="color:#215C96"><use href="#shield"/></g>
+ <text class="outsmall" x="1321" y="289">自治体情報セキュリティクラウド</text>
+</g>
+
+<!-- Explicit equipment nodes -->
+<g aria-label="マイナンバー利用事務系の端末と業務システム">
+ <rect x="78" y="411" width="140" height="137" rx="14" fill="#FFF" stroke="#B890B7" stroke-width="2"/>
+ <g transform="translate(102 418) scale(.97)" style="color:#724579"><use href="#monitor"/></g>
+ <text class="node" x="148" y="528">事務端末</text>
+ <rect x="240" y="411" width="184" height="137" rx="14" fill="#FFF" stroke="#B890B7" stroke-width="2"/>
+ <g transform="translate(288 419) scale(.94)" style="color:#724579"><use href="#server"/></g>
+ <text class="node" x="332" y="528" style="font-size:21px">住民記録など</text>
+</g>
+<g aria-label="LGWAN接続系の主な業務端末と財務会計・文書管理など">
+ <rect x="503" y="411" width="178" height="137" rx="14" fill="#FFF" stroke="#006860" stroke-width="3"/>
+ <g transform="translate(546 418) scale(.97)" style="color:#006860"><use href="#monitor"/></g>
+ <text class="node" x="592" y="528">主な業務端末</text>
+ <rect x="728" y="411" width="188" height="137" rx="14" fill="#FFF" stroke="#8CBEB7" stroke-width="2"/>
+ <g transform="translate(785 417) scale(.79)" style="color:#006860"><use href="#server"/></g>
+ <text class="node" x="822" y="509">財務会計</text>
+ <text class="node" x="822" y="536">文書管理など</text>
+</g>
+<g aria-label="インターネット接続系のウェブ閲覧環境と外部メール">
+ <rect x="1106" y="411" width="166" height="137" rx="14" fill="#FFF" stroke="#91B4D4" stroke-width="2"/>
+ <g transform="translate(1143 421) scale(.97)" style="color:#215C96"><use href="#browser"/></g>
+ <text class="node" x="1189" y="528">ウェブ閲覧環境</text>
+ <rect x="1350" y="411" width="156" height="137" rx="14" fill="#FFF" stroke="#91B4D4" stroke-width="2"/>
+ <g transform="translate(1381 421) scale(.97)" style="color:#215C96"><use href="#mail"/></g>
+ <text class="node" x="1428" y="528">外部メール</text>
+</g>
+
+<rect x="103" y="640" width="292" height="43" rx="21" fill="#EEDCEF"/>
+<text class="detail" x="249" y="669" style="font-weight:700;fill:#724579">ほかのネットワークとは原則分離</text>
+
+<!-- Controlled inbound interaction, not a general connection -->
+<g fill="none" stroke="#6B5188" stroke-width="4.5" stroke-dasharray="8 7" stroke-linejoin="round">
+ <path d="M1168 594v83h-72" marker-end="url(#arrow)"/>
+ <path d="M921 677h-72v-80" marker-end="url(#arrow)"/>
+</g>
+<rect x="921" y="633" width="175" height="83" rx="13" fill="#F3EDF9" stroke="#6B5188" stroke-width="2.5"/>
+<text class="gate" x="1008.5" y="664">受け渡し制御</text>
+<text class="gatesmall" x="1008.5" y="696">許可した方法のみ</text>
+
+`,
+ `<defs>
+ <g id="monitor" class="icon">
+  <rect x="6" y="9" width="83" height="53" rx="7"/>
+  <path d="M47.5 62v15M30 78h35M16 20h63M17 48h33"/>
+  <circle cx="75" cy="51" r="2"/>
+ </g>
+ <g id="server" class="icon">
+  <rect x="15" y="7" width="64" height="22" rx="5"/>
+  <rect x="15" y="33" width="64" height="22" rx="5"/>
+  <rect x="15" y="59" width="64" height="22" rx="5"/>
+  <path d="M34 18h33M34 44h33M34 70h33M24 18h1m-1 26h1m-1 26h1"/>
+ </g>
+ <g id="mail" class="icon">
+  <rect x="10" y="17" width="77" height="55" rx="7"/><path d="M14 22l34 27 35-27"/>
+ </g>
+ <g id="browser" class="icon">
+  <rect x="5" y="12" width="85" height="60" rx="7"/><path d="M7 27h81M16 20h.1m9 0h.1m9 0h.1M18 39h32M18 49h51M18 59h42"/>
+ </g>
+ <g id="cloud" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 19a6 6 0 0 1 0-12h3a9 9 0 0 1 17 2h1a5 5 0 0 1 0 10Z" />
+ </g>
+ <g id="shield" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 3l10 3v7a14 14 0 0 1-10 12A14 14 0 0 1 4 13V6zM10 13l3 3 6-7" />
+ </g>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+  <path d="M1 1l8 4-8 4z" fill="#6B5188"/>
+ </marker>
+</defs><g id="zones">
+ <rect x="55" y="327" width="389" height="387" rx="17" fill="#F8F0F8" stroke="#B890B7" stroke-width="2"/>
+ <rect x="484" y="327" width="449" height="387" rx="17" fill="#EAF7F4" stroke="#8CBEB7" stroke-width="2"/>
+ <rect x="1085" y="327" width="460" height="387" rx="17" fill="#EEF5FF" stroke="#91B4D4" stroke-width="2"/>
+ <path d="M465 325v392M1009 325v301" stroke="#758594" stroke-width="2.6" stroke-dasharray="6 9" fill="none"/>
+ <rect x="70" y="344" width="37" height="37" rx="9" fill="#724579"/>
+ <text class="zoneid" x="88.5" y="371">1</text>
+ <text class="zone" x="115" y="373" style="font-size:27px">マイナンバー利用事務系</text>
+ <rect x="503" y="344" width="37" height="37" rx="9" fill="#006860"/>
+ <text class="zoneid" x="521.5" y="371">2</text>
+ <text class="zone" x="552" y="373">LGWAN接続系</text>
+ <rect x="1103" y="344" width="37" height="37" rx="9" fill="#215C96"/>
+ <text class="zoneid" x="1121.5" y="371">3</text>
+ <text class="zone" x="1152" y="373">インターネット接続系</text>
+</g>
+
+<!-- Backbones: different networks, no direct link between zones. -->
+<g stroke="#724579">
+ <path class="bus" d="M98 593h301"/>
+ <path class="branch" d="M148 548v45m184-45v45"/>
+ <circle cx="148" cy="593" r="5" fill="#724579"/><circle cx="332" cy="593" r="5" fill="#724579"/>
+</g>
+<g stroke="#006860">
+ <path class="bus" d="M524 593h368"/>
+ <path class="branch" d="M592 548v45m230-45v45M707 282v29h215v259h-32v23"/>
+ <circle cx="592" cy="593" r="5" fill="#006860"/><circle cx="890" cy="593" r="5" fill="#006860"/><circle cx="822" cy="593" r="5" fill="#006860"/>
+</g>
+<g stroke="#215C96">
+ <path class="bus" d="M1126 593h374"/>
+ <path class="branch" d="M1189 548v45m239-45v45M1314 308v4h213v258h-27v23"/>
+ <circle cx="1189" cy="593" r="5" fill="#215C96"/><circle cx="1500" cy="593" r="5" fill="#215C96"/><circle cx="1428" cy="593" r="5" fill="#215C96"/>
+ <path class="branch" d="M1314 245v11"/>
+</g>
+
+<!-- 特定通信：外部の特定先に限定。別系統への横断線ではない。 -->
+<g id="specified" role="group" aria-label="特定通信は、接続先・経路・通信の種類を限定し、マイナンバー利用事務系を住基ネット等の信頼できる特定先とつなぐ">
+ <g fill="none" stroke="#BB5000" stroke-width="4" stroke-dasharray="11 4 2 4" stroke-linejoin="round">
+  <path d="M249 247v11"/>
+  <path d="M249 307v6h181v258h-32v22"/>
+ </g>
+ <circle cx="398" cy="593" r="5" fill="#BB5000"/>
+ <rect x="62" y="204" width="374" height="44" rx="22" fill="#FFF" stroke="#A85A29" stroke-width="2.4"/>
+ <g transform="translate(79 214)" style="color:#724579"><use href="#cloud"/></g>
+ <text class="outname" x="263" y="234">住基ネット（接続先の例）</text>
+ <rect x="79" y="257" width="340" height="50" rx="12" fill="#FFE5CE" stroke="#A85A29" stroke-width="2"/>
+ <g transform="translate(95 267)" style="color:#724579"><use href="#shield"/></g>
+ <text class="outsmall" x="266" y="290">特定通信（接続先を限定）</text>
+</g>
+
+<!-- Outside networks -->
+<g>
+ <g id="outsideServices"></g>
+ <rect x="1126" y="254" width="376" height="53" rx="12" fill="#DDEDFC" stroke="#215C96" stroke-width="2"/>
+ <g transform="translate(1146 266)" style="color:#215C96"><use href="#shield"/></g>
+ <text class="outsmall" x="1321" y="289">自治体情報セキュリティクラウド</text>
+</g>
+
+<!-- Explicit equipment nodes -->
+<g aria-label="マイナンバー利用事務系の端末と業務システム">
+ <rect x="78" y="411" width="140" height="137" rx="14" fill="#FFF" stroke="#B890B7" stroke-width="2"/>
+ <g transform="translate(102 418) scale(.97)" style="color:#724579"><use href="#monitor"/></g>
+ <text class="node" x="148" y="528">事務端末</text>
+ <rect x="240" y="411" width="184" height="137" rx="14" fill="#FFF" stroke="#B890B7" stroke-width="2"/>
+ <g transform="translate(288 419) scale(.94)" style="color:#724579"><use href="#server"/></g>
+ <text class="node" x="332" y="528" style="font-size:21px">住民記録など</text>
+</g>
+<g aria-label="LGWAN接続系の主な業務端末と財務会計・文書管理など">
+ <rect x="503" y="411" width="178" height="137" rx="14" fill="#FFF" stroke="#006860" stroke-width="3"/>
+ <g transform="translate(546 418) scale(.97)" style="color:#006860"><use href="#monitor"/></g>
+ <text class="node" x="592" y="528">主な業務端末</text>
+ <rect x="728" y="411" width="188" height="137" rx="14" fill="#FFF" stroke="#8CBEB7" stroke-width="2"/>
+ <g transform="translate(785 417) scale(.79)" style="color:#006860"><use href="#server"/></g>
+ <text class="node" x="822" y="509">財務会計</text>
+ <text class="node" x="822" y="536">文書管理など</text>
+</g>
+<g aria-label="インターネット接続系のウェブ閲覧環境と外部メール">
+ <rect x="1106" y="411" width="166" height="137" rx="14" fill="#FFF" stroke="#91B4D4" stroke-width="2"/>
+ <g transform="translate(1143 421) scale(.97)" style="color:#215C96"><use href="#browser"/></g>
+ <text class="node" x="1189" y="528">ウェブ閲覧環境</text>
+ <rect x="1350" y="411" width="156" height="137" rx="14" fill="#FFF" stroke="#91B4D4" stroke-width="2"/>
+ <g transform="translate(1381 421) scale(.97)" style="color:#215C96"><use href="#mail"/></g>
+ <text class="node" x="1428" y="528">外部メール</text>
+</g>
+
+<rect x="103" y="640" width="292" height="43" rx="21" fill="#EEDCEF"/>
+<text class="detail" x="249" y="669" style="font-weight:700;fill:#724579">ほかのネットワークとは原則分離</text>
+
+
+<!-- α′限定クラウド：外向けの別経路。一般Webや緑系統への接続線は描かない。 -->
+<g id="allowed-cloud" role="group" aria-label="LGWAN接続系から承認された外部クラウドだけへ別経路で接続">
+ <path d="M869 593v22h97V304h40v-12m0-40v-8" stroke="#4755AB" stroke-width="4" stroke-dasharray="11 6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <circle cx="869" cy="593" r="5" fill="#4755AB"/>
+ <rect x="903" y="198" width="213" height="47" rx="23" fill="#FFF" stroke="#4755AB" stroke-width="2.4"/>
+ <text class="outsmall" x="1009.5" y="228" style="font-size:18px;fill:#26367F">許可されたクラウド</text>
+ <rect x="903" y="252" width="213" height="43" rx="10" fill="#E6EAFA" stroke="#4755AB" stroke-width="2"/>
+ <text class="gatesmall" x="1009.5" y="281" style="font-size:16px;fill:#26367F">接続先を限定・認証等</text>
+</g>
+
+<!-- Controlled inbound interaction, not a general connection -->
+<g fill="none" stroke="#6B5188" stroke-width="4.5" stroke-dasharray="8 7" stroke-linejoin="round">
+ <path d="M1168 594v83h-72" marker-end="url(#arrow)"/>
+ <path d="M921 677h-72v-80" marker-end="url(#arrow)"/>
+</g>
+<rect x="921" y="633" width="175" height="83" rx="13" fill="#F3EDF9" stroke="#6B5188" stroke-width="2.5"/>
+<text class="gate" x="1008.5" y="664">受け渡し制御</text>
+<text class="gatesmall" x="1008.5" y="696">許可した方法のみ</text>
+
+`,
+ `<defs>
+ <g id="monitor" class="icon">
+  <rect x="6" y="9" width="83" height="53" rx="7"/>
+  <path d="M47.5 62v15M30 78h35M16 20h63M17 48h33"/>
+  <circle cx="75" cy="51" r="2"/>
+ </g>
+ <g id="server" class="icon">
+  <rect x="15" y="7" width="64" height="22" rx="5"/>
+  <rect x="15" y="33" width="64" height="22" rx="5"/>
+  <rect x="15" y="59" width="64" height="22" rx="5"/>
+  <path d="M34 18h33M34 44h33M34 70h33M24 18h1m-1 26h1m-1 26h1"/>
+ </g>
+ <g id="mail" class="icon">
+  <rect x="10" y="17" width="77" height="55" rx="7"/><path d="M14 22l34 27 35-27"/>
+ </g>
+ <g id="browser" class="icon">
+  <rect x="5" y="12" width="85" height="60" rx="7"/><path d="M7 27h81M16 20h.1m9 0h.1m9 0h.1M18 39h32M18 49h51M18 59h42"/>
+ </g>
+ <g id="cloud" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 19a6 6 0 0 1 0-12h3a9 9 0 0 1 17 2h1a5 5 0 0 1 0 10Z" />
+ </g>
+ <g id="shield" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 3l10 3v7a14 14 0 0 1-10 12A14 14 0 0 1 4 13V6zM10 13l3 3 6-7" />
+ </g>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+  <path d="M1 1l8 4-8 4z" fill="#6B5188"/>
+ </marker>
+</defs><g id="zones">
+ <rect x="55" y="327" width="389" height="387" rx="17" fill="#F8F0F8" stroke="#B890B7" stroke-width="2"/>
+ <rect x="484" y="327" width="449" height="387" rx="17" fill="#EAF7F4" stroke="#8CBEB7" stroke-width="2"/>
+ <rect x="1085" y="327" width="460" height="387" rx="17" fill="#EEF5FF" stroke="#91B4D4" stroke-width="2"/>
+ <path d="M465 325v392M1009 325v301" stroke="#758594" stroke-width="2.6" stroke-dasharray="6 9" fill="none"/>
+ <rect x="70" y="344" width="37" height="37" rx="9" fill="#724579"/>
+ <text class="zoneid" x="88.5" y="371">1</text>
+ <text class="zone" x="115" y="373" style="font-size:27px">マイナンバー利用事務系</text>
+ <rect x="503" y="344" width="37" height="37" rx="9" fill="#006860"/>
+ <text class="zoneid" x="521.5" y="371">2</text>
+ <text class="zone" x="552" y="373">LGWAN接続系</text>
+ <rect x="1103" y="344" width="37" height="37" rx="9" fill="#215C96"/>
+ <text class="zoneid" x="1121.5" y="371">3</text>
+ <text class="zone" x="1152" y="373">インターネット接続系</text>
+</g>
+
+<!-- Backbones: different networks, no direct link between zones. -->
+<g stroke="#724579">
+ <path class="bus" d="M98 593h301"/>
+ <path class="branch" d="M148 548v45m184-45v45"/>
+ <circle cx="148" cy="593" r="5" fill="#724579"/><circle cx="332" cy="593" r="5" fill="#724579"/>
+</g>
+<g stroke="#006860">
+ <path class="bus" d="M524 593h368"/>
+ <path class="branch" d="M592 548v45m230-45v45M707 282v29h215v259h-32v23"/>
+ <circle cx="592" cy="593" r="5" fill="#006860"/><circle cx="890" cy="593" r="5" fill="#006860"/><circle cx="822" cy="593" r="5" fill="#006860"/>
+</g>
+<g stroke="#215C96">
+ <path class="bus" d="M1126 593h374"/>
+ <path class="branch" d="M1189 548v45m239-45v45M1314 308v4h213v258h-27v23"/>
+ <circle cx="1189" cy="593" r="5" fill="#215C96"/><circle cx="1500" cy="593" r="5" fill="#215C96"/><circle cx="1428" cy="593" r="5" fill="#215C96"/>
+ <path class="branch" d="M1314 245v11"/>
+</g>
+
+<!-- 特定通信：外部の特定先に限定。別系統への横断線ではない。 -->
+<g id="specified" role="group" aria-label="特定通信は、接続先・経路・通信の種類を限定し、マイナンバー利用事務系を住基ネット等の信頼できる特定先とつなぐ">
+ <g fill="none" stroke="#BB5000" stroke-width="4" stroke-dasharray="11 4 2 4" stroke-linejoin="round">
+  <path d="M249 247v11"/>
+  <path d="M249 307v6h181v258h-32v22"/>
+ </g>
+ <circle cx="398" cy="593" r="5" fill="#BB5000"/>
+ <rect x="62" y="204" width="374" height="44" rx="22" fill="#FFF" stroke="#A85A29" stroke-width="2.4"/>
+ <g transform="translate(79 214)" style="color:#724579"><use href="#cloud"/></g>
+ <text class="outname" x="263" y="234">住基ネット（接続先の例）</text>
+ <rect x="79" y="257" width="340" height="50" rx="12" fill="#FFE5CE" stroke="#A85A29" stroke-width="2"/>
+ <g transform="translate(95 267)" style="color:#724579"><use href="#shield"/></g>
+ <text class="outsmall" x="266" y="290">特定通信（接続先を限定）</text>
+</g>
+
+<!-- Outside networks -->
+<g>
+ <g id="outsideServices"></g>
+ <rect x="1126" y="254" width="376" height="53" rx="12" fill="#DDEDFC" stroke="#215C96" stroke-width="2"/>
+ <g transform="translate(1146 266)" style="color:#215C96"><use href="#shield"/></g>
+ <text class="outsmall" x="1321" y="289">自治体情報セキュリティクラウド</text>
+</g>
+
+<!-- Explicit equipment nodes -->
+<g aria-label="マイナンバー利用事務系の端末と業務システム">
+ <rect x="78" y="411" width="140" height="137" rx="14" fill="#FFF" stroke="#B890B7" stroke-width="2"/>
+ <g transform="translate(102 418) scale(.97)" style="color:#724579"><use href="#monitor"/></g>
+ <text class="node" x="148" y="528">事務端末</text>
+ <rect x="240" y="411" width="184" height="137" rx="14" fill="#FFF" stroke="#B890B7" stroke-width="2"/>
+ <g transform="translate(288 419) scale(.94)" style="color:#724579"><use href="#server"/></g>
+ <text class="node" x="332" y="528" style="font-size:21px">住民記録など</text>
+</g>
+<g aria-label="LGWAN接続系の利用端末と残る業務システム">
+ <rect x="503" y="411" width="178" height="137" rx="14" fill="#FFF" stroke="#8CBEB7" stroke-width="2"/>
+ <g transform="translate(546 418) scale(.97)" style="color:#006860"><use href="#monitor"/></g>
+ <text class="node" x="592" y="528">画面転送用端末</text>
+ <rect x="728" y="411" width="188" height="137" rx="14" fill="#FFF" stroke="#8CBEB7" stroke-width="2"/>
+ <g transform="translate(785 417) scale(.79)" style="color:#006860"><use href="#server"/></g>
+ <text class="node" x="822" y="509">財務会計</text>
+ <text class="node" x="822" y="536">文書管理など</text>
+</g>
+<g aria-label="インターネット接続系の主な業務端末と対象業務システム">
+ <rect x="1106" y="411" width="166" height="137" rx="14" fill="#FFF" stroke="#215C96" stroke-width="3"/>
+ <g transform="translate(1143 418) scale(.97)" style="color:#215C96"><use href="#monitor"/></g>
+ <text class="node" x="1189" y="528">主な業務端末</text>
+ <rect x="1340" y="411" width="176" height="137" rx="14" fill="#FFF" stroke="#91B4D4" stroke-width="2"/>
+ <g transform="translate(1383 421) scale(.97)" style="color:#215C96"><use href="#browser"/></g>
+ <text class="node" x="1428" y="528" style="font-size:20px">ウェブ閲覧</text>
+</g>
+
+<rect x="103" y="640" width="292" height="43" rx="21" fill="#EEDCEF"/>
+<text class="detail" x="249" y="669" style="font-weight:700;fill:#724579">ほかのネットワークとは原則分離</text>
+
+<g id="placement-note">
+ <rect x="503" y="639" width="316" height="49" rx="14" fill="#D3EEE9"/>
+ <text class="outsmall" x="661" y="660" style="font-size:18px;fill:#006860"><tspan x="661">重要な情報資産は</tspan><tspan x="661" dy="20">LGWAN接続系に残す</tspan></text>
+
+</g>
+<!-- 画面の表示方向の一例、ファイル転送を表さない。 -->
+<g fill="none" stroke="#6B5188" stroke-width="4.5" stroke-dasharray="8 7" stroke-linejoin="round">
+ <path data-flow="screen-from-lgwan" d="M849 594v83h72"/>
+ <path data-flow="screen-to-terminal" d="M1096 677h72v-80" marker-end="url(#arrow)"/>
+</g>
+<rect x="921" y="633" width="175" height="83" rx="13" fill="#F3EDF9" stroke="#6B5188" stroke-width="2.5"/>
+<text class="gate" x="1008.5" y="664">画面転送</text>
+<text class="gatesmall" x="1008.5" y="696">LGWANの画面を表示</text>
+
+`,
+ `<defs>
+ <g id="monitor" class="icon">
+  <rect x="6" y="9" width="83" height="53" rx="7"/>
+  <path d="M47.5 62v15M30 78h35M16 20h63M17 48h33"/>
+  <circle cx="75" cy="51" r="2"/>
+ </g>
+ <g id="server" class="icon">
+  <rect x="15" y="7" width="64" height="22" rx="5"/>
+  <rect x="15" y="33" width="64" height="22" rx="5"/>
+  <rect x="15" y="59" width="64" height="22" rx="5"/>
+  <path d="M34 18h33M34 44h33M34 70h33M24 18h1m-1 26h1m-1 26h1"/>
+ </g>
+ <g id="mail" class="icon">
+  <rect x="10" y="17" width="77" height="55" rx="7"/><path d="M14 22l34 27 35-27"/>
+ </g>
+ <g id="browser" class="icon">
+  <rect x="5" y="12" width="85" height="60" rx="7"/><path d="M7 27h81M16 20h.1m9 0h.1m9 0h.1M18 39h32M18 49h51M18 59h42"/>
+ </g>
+ <g id="cloud" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 19a6 6 0 0 1 0-12h3a9 9 0 0 1 17 2h1a5 5 0 0 1 0 10Z" />
+ </g>
+ <g id="shield" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 3l10 3v7a14 14 0 0 1-10 12A14 14 0 0 1 4 13V6zM10 13l3 3 6-7" />
+ </g>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+  <path d="M1 1l8 4-8 4z" fill="#6B5188"/>
+ </marker>
+</defs><g id="zones">
+ <rect x="55" y="327" width="389" height="387" rx="17" fill="#F8F0F8" stroke="#B890B7" stroke-width="2"/>
+ <rect x="484" y="327" width="449" height="387" rx="17" fill="#EAF7F4" stroke="#8CBEB7" stroke-width="2"/>
+ <rect x="1085" y="327" width="460" height="387" rx="17" fill="#EEF5FF" stroke="#91B4D4" stroke-width="2"/>
+ <path d="M465 325v392M1009 325v301" stroke="#758594" stroke-width="2.6" stroke-dasharray="6 9" fill="none"/>
+ <rect x="70" y="344" width="37" height="37" rx="9" fill="#724579"/>
+ <text class="zoneid" x="88.5" y="371">1</text>
+ <text class="zone" x="115" y="373" style="font-size:27px">マイナンバー利用事務系</text>
+ <rect x="503" y="344" width="37" height="37" rx="9" fill="#006860"/>
+ <text class="zoneid" x="521.5" y="371">2</text>
+ <text class="zone" x="552" y="373">LGWAN接続系</text>
+ <rect x="1103" y="344" width="37" height="37" rx="9" fill="#215C96"/>
+ <text class="zoneid" x="1121.5" y="371">3</text>
+ <text class="zone" x="1152" y="373">インターネット接続系</text>
+</g>
+
+<!-- Backbones: different networks, no direct link between zones. -->
+<g stroke="#724579">
+ <path class="bus" d="M98 593h301"/>
+ <path class="branch" d="M148 548v45m184-45v45"/>
+ <circle cx="148" cy="593" r="5" fill="#724579"/><circle cx="332" cy="593" r="5" fill="#724579"/>
+</g>
+<g stroke="#006860">
+ <path class="bus" d="M524 593h368"/>
+ <path class="branch" d="M592 548v45m230-45v45M707 282v29h215v259h-32v23"/>
+ <circle cx="592" cy="593" r="5" fill="#006860"/><circle cx="890" cy="593" r="5" fill="#006860"/><circle cx="822" cy="593" r="5" fill="#006860"/>
+</g>
+<g stroke="#215C96">
+ <path class="bus" d="M1126 593h374"/>
+ <path class="branch" d="M1189 548v45m239-45v45M1314 308v4h213v258h-27v23"/>
+ <circle cx="1189" cy="593" r="5" fill="#215C96"/><circle cx="1500" cy="593" r="5" fill="#215C96"/><circle cx="1428" cy="593" r="5" fill="#215C96"/>
+ <path class="branch" d="M1314 245v11"/>
+</g>
+
+<!-- 特定通信：外部の特定先に限定。別系統への横断線ではない。 -->
+<g id="specified" role="group" aria-label="特定通信は、接続先・経路・通信の種類を限定し、マイナンバー利用事務系を住基ネット等の信頼できる特定先とつなぐ">
+ <g fill="none" stroke="#BB5000" stroke-width="4" stroke-dasharray="11 4 2 4" stroke-linejoin="round">
+  <path d="M249 247v11"/>
+  <path d="M249 307v6h181v258h-32v22"/>
+ </g>
+ <circle cx="398" cy="593" r="5" fill="#BB5000"/>
+ <rect x="62" y="204" width="374" height="44" rx="22" fill="#FFF" stroke="#A85A29" stroke-width="2.4"/>
+ <g transform="translate(79 214)" style="color:#724579"><use href="#cloud"/></g>
+ <text class="outname" x="263" y="234">住基ネット（接続先の例）</text>
+ <rect x="79" y="257" width="340" height="50" rx="12" fill="#FFE5CE" stroke="#A85A29" stroke-width="2"/>
+ <g transform="translate(95 267)" style="color:#724579"><use href="#shield"/></g>
+ <text class="outsmall" x="266" y="290">特定通信（接続先を限定）</text>
+</g>
+
+<!-- Outside networks -->
+<g>
+ <g id="outsideServices"></g>
+ <rect x="1126" y="254" width="376" height="53" rx="12" fill="#DDEDFC" stroke="#215C96" stroke-width="2"/>
+ <g transform="translate(1146 266)" style="color:#215C96"><use href="#shield"/></g>
+ <text class="outsmall" x="1321" y="289">自治体情報セキュリティクラウド</text>
+</g>
+
+<!-- Explicit equipment nodes -->
+<g aria-label="マイナンバー利用事務系の端末と業務システム">
+ <rect x="78" y="411" width="140" height="137" rx="14" fill="#FFF" stroke="#B890B7" stroke-width="2"/>
+ <g transform="translate(102 418) scale(.97)" style="color:#724579"><use href="#monitor"/></g>
+ <text class="node" x="148" y="528">事務端末</text>
+ <rect x="240" y="411" width="184" height="137" rx="14" fill="#FFF" stroke="#B890B7" stroke-width="2"/>
+ <g transform="translate(288 419) scale(.94)" style="color:#724579"><use href="#server"/></g>
+ <text class="node" x="332" y="528" style="font-size:21px">住民記録など</text>
+</g>
+<g aria-label="LGWAN接続系の利用端末と残る業務システム">
+ <rect x="503" y="411" width="178" height="137" rx="14" fill="#FFF" stroke="#8CBEB7" stroke-width="2"/>
+ <g transform="translate(546 418) scale(.97)" style="color:#006860"><use href="#monitor"/></g>
+ <text class="node" x="592" y="528">画面転送用端末</text>
+ <rect x="728" y="411" width="188" height="137" rx="14" fill="#FFF" stroke="#8CBEB7" stroke-width="2"/>
+ <g transform="translate(785 417) scale(.79)" style="color:#006860"><use href="#server"/></g>
+ <text class="node" x="822" y="528">LGWANメール</text>
+</g>
+<g aria-label="インターネット接続系の主な業務端末と対象業務システム">
+ <rect x="1106" y="411" width="166" height="137" rx="14" fill="#FFF" stroke="#215C96" stroke-width="3"/>
+ <g transform="translate(1143 418) scale(.97)" style="color:#215C96"><use href="#monitor"/></g>
+ <text class="node" x="1189" y="528">主な業務端末</text>
+ <rect x="1340" y="411" width="176" height="137" rx="14" fill="#FFF" stroke="#91B4D4" stroke-width="2"/>
+ <g transform="translate(1391 417) scale(.79)" style="color:#215C96"><use href="#server"/></g>
+ <text class="node" x="1428" y="509">財務会計</text>
+  <text class="node" x="1428" y="536">文書管理など</text>
+</g>
+
+<rect x="103" y="640" width="292" height="43" rx="21" fill="#EEDCEF"/>
+<text class="detail" x="249" y="669" style="font-weight:700;fill:#724579">ほかのネットワークとは原則分離</text>
+
+<g id="placement-note">
+ <rect x="503" y="639" width="316" height="49" rx="14" fill="#D3EEE9"/>
+ <text class="outsmall" x="661" y="671" style="font-size:18px;fill:#006860">LGWANを使う業務は残す例</text>
+
+</g>
+<!-- 画面の表示方向の一例、ファイル転送を表さない。 -->
+<g fill="none" stroke="#6B5188" stroke-width="4.5" stroke-dasharray="8 7" stroke-linejoin="round">
+ <path data-flow="screen-from-lgwan" d="M849 594v83h72"/>
+ <path data-flow="screen-to-terminal" d="M1096 677h72v-80" marker-end="url(#arrow)"/>
+</g>
+<rect x="921" y="633" width="175" height="83" rx="13" fill="#F3EDF9" stroke="#6B5188" stroke-width="2.5"/>
+<text class="gate" x="1008.5" y="664">画面転送</text>
+<text class="gatesmall" x="1008.5" y="696">LGWANの画面を表示</text>
+
+`
+];
+const model=document.querySelector('#model'), chart=document.querySelector('#net11');
+const titles=[null,'αモデル（アルファ）　｜　主な業務端末はLGWAN接続系','α′モデル（アルファダッシュ）　｜　許可されたクラウドに限定して直接接続','βモデル（ベータ）　｜　主な業務端末はインターネット接続系','β′モデル（ベータダッシュ）　｜　財務会計・文書管理などの業務システムもインターネット接続系に配置する'];
+const notes=[
+null,
+'自治体の公式ホームページを別の環境で開き、その画面をLGWAN端末に表示する例です。LGWAN-ASPは、LGWANを通じて業務サービスを利用できる仕組みです。',
+'この図ではグループウェアはLGWAN接続系です。許可された外部クラウドを使う場合もあります。',
+'グループウェアはインターネット接続系に配置します。LGWAN接続系の財務会計・文書管理は、画面転送で利用します。',
+'グループウェアに加え、財務会計・文書管理など、重要な情報を扱う業務システムもインターネット接続系に配置する例です。'];
+const webCMS=document.querySelector('#webCMS'),aspCMS=document.querySelector('#aspCMS');
+let viaAsp=false;
+function updateCMS(){
+ const label=viaAsp?'LGWAN-ASP':'インターネット';
+ webCMS.setAttribute('aria-pressed',String(!viaAsp));
+ aspCMS.setAttribute('aria-pressed',String(viaAsp));
+ document.querySelector('#cmsPrint').textContent=label+'経由の例（'+(viaAsp?'インターネット':'LGWAN-ASP')+'経由の職場もあります）';
+ chart.querySelector('#outsideServices').innerHTML=`
+ <rect x="520" y="240" width="374" height="42" rx="20" fill="#fff" stroke="#006860" stroke-width="2.5"/>
+ <text class="outname" x="707" y="269">LGWAN（行政専用の網）</text>
+ <path d="M707 229v11" stroke="#006860" stroke-width="4"/>
+ <rect x="540" y="192" width="334" height="37" rx="8" fill="${viaAsp?'#006860':'#eaf7f4'}" stroke="#006860" stroke-width="2"/>
+ <text class="outname" x="707" y="218" style="fill:${viaAsp?'white':'#006860'}">LGWAN-ASP${viaAsp?'（CMS）':''}</text>
+ <rect x="${viaAsp?1174:1130}" y="199" width="${viaAsp?280:224}" height="46" rx="22" fill="#FFF" stroke="#215C96" stroke-width="2.4"/>
+ <text class="outname" x="${viaAsp?1314:1242}" y="230">インターネット</text>
+ ${viaAsp?'':'<path d="M1354 221H1390" stroke="#215c96" stroke-width="4"/><rect x="1390" y="199" width="139" height="46" rx="9" fill="#215c96"/><text class="outname" x="1460" y="230" style="fill:white">CMS</text>'}`;
+ chart.setAttribute('aria-label',chart.dataset.desc+' CMSは'+label+'経由の利用例。');
+}
+[webCMS,aspCMS].forEach(el=>el.onclick=()=>{
+ viaAsp=el===aspCMS;
+ updateCMS();
+ const pane=document.querySelector('#network .pane');
+ pane.scrollLeft=viaAsp?(pane.scrollWidth-pane.clientWidth)*.43:pane.scrollWidth;
+});
+function draw(){
+ const m=Number(model.value);
+ document.querySelector('#modelTitle').textContent=titles[m];
+ const internal=m<=2;
+ const service=internal?groupware.replaceAll('#215C96','#006860'):groupware;
+ chart.innerHTML=diagrams[m-1]+'<g transform="translate('+(internal?-692:0)+' 0)">'+service+'</g>';
+ // 端末とシステムを同じ目印で追えるよう、該当する機器枠を強調する。
+ chart.querySelectorAll('text.node').forEach(el=>{
+   const system=el.textContent==='財務会計';
+   if(!system && el.textContent!=='主な業務端末')return;
+   const box=el.previousElementSibling.previousElementSibling;
+   if(box.localName!=='rect')return;
+   box.setAttribute('fill',system?'#fff1c6':'#fff');
+   box.setAttribute('stroke',system?'#a96a00':'#123952');
+   box.setAttribute('stroke-width','5');
+ });
+ chart.dataset.desc=titles[m]+'。住基ネットへは特定通信のみ。グループウェアの配置例は'+(internal?'LGWAN接続系':'インターネット接続系')+'。'+notes[m];
+ updateCMS();
+ const keys=[['','各系統の接続'],['special','特定通信（住基ネットの例）'],['transfer',m>=3?'画面転送の向き':'許可された受け渡し']];
+ if(m===2)keys.push(['cloud','指定クラウドへの経路']);
+ document.querySelector('#key').innerHTML=keys.map(([k,v])=>'<span><i class="'+k+'"></i>'+v+'</span>').join('');
+ document.querySelector('#summary').textContent=notes[m];
+ document.querySelector('.pane').scrollLeft=0;
+}
+model.onchange=draw;draw();
+const lanes=[...document.querySelectorAll('.lane')];
+lanes.forEach((lane,j)=>lane.querySelector('button').onclick=()=>{
+ lanes.forEach((l,n)=>{l.toggleAttribute('data-on',n===j);l.querySelector('button').setAttribute('aria-pressed',j===n)});
+ document.querySelector('#tip output').textContent=j?'例えば画像だけのPDFに変換すると、リンクは使えなくなります。無害化による表示の崩れや必要な情報の欠落がないか確認します。':'申請書の記入項目を案内するだけなら、画面で確認できます。PDFを庁内に取り込む必要はありません。';
+});
+</script></html>

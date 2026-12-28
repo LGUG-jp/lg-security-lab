@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'">
+<title>共有・公開・生成AI｜新入職員研修 28〜30</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e7eff2;color:#132f48;font:clamp(17px,min(1.85vw,2.8vh),32px)/1.47 "Yu Gothic Medium",Meiryo,"Noto Sans CJK JP",sans-serif}
+section{width:min(96vw,158vh);min-height:88vh;margin:2vh auto;padding:1em 1.85em;display:flex;flex-direction:column;justify-content:center;background:white;border-top:7px solid #007b75}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:.5em;font-weight:bold;font-size:.82em;color:#00665e}
+h1{font-size:1.66em;line-height:1.26;margin:.28em 0 .39em}
+h2,h3,p,figure{margin:0}
+.lead{margin:0 0 .62em}
+aside{margin-top:.61em;border-left:5px solid #00786d;background:#e1f4ef;padding:.55em .8em}
+aside b{color:#00665e}
+footer{position:sticky;bottom:0;background:#e7eff2;min-height:7vh;justify-content:center;padding:.3em .2em}
+footer select{max-width:67vw}
+button,select{font:inherit;font-weight:bold;border-radius:.32em;border:1px solid #8ba6b3;color:#15354d;background:white;cursor:pointer;padding:.36em .65em}
+body{font-size:min(1.7vw,2.7vh,32px)}
+section{margin:1vh auto;padding-block:.72em}
+body.live section:not(.active),[hidden],.print{display:none}
+button{cursor:pointer}
+button:hover,button:focus-visible,a:focus-visible{outline:3px solid #bd6505;outline-offset:2px}
+#next,button[aria-pressed=true]{background:#006860;color:white}
+button[aria-pressed=true]:before{content:'✓ '}
+h2{background:#183e58;color:white;padding:.47em .8em;font-size:1em}
+h3{font-size:1em;color:#00635b}
+table{border-collapse:collapse;width:100%;background:white}
+th,td{text-align:left;padding:.6em .72em;border:1px solid #b5ccd6}
+thead{background:#173e59;color:white}
+tbody th{background:#edf4f7}
+strong,b{color:#00655e}
+aside{font-size:.96em}
+.pair,.compare{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin-top:.6em}
+.card{border:1px solid #aac3ce;background:#f6f9fb;min-width:0}
+.pad{padding:.72em .85em}
+.tab{display:flex;align-items:center;gap:.5em;margin:.52em 0;flex-wrap:wrap;font-size:.93em}
+.tab button{border-radius:1.5em;padding:.35em .95em;border:2px solid #006860}
+.reset{margin-left:auto}
+.ribbon,.warn,.good{padding:.55em .8em;background:#e8eff5;border-left:4px solid #345b74;margin:.52em 0}
+.warn{background:#fff0db;color:#823904;border-color:#c66508}
+.good{background:#e0f4ef;color:#005b51;border-color:#007267}
+#share th:first-child{width:20%}
+#share td{width:26.66%}
+#share td b{display:block}
+#share .pair>div{padding:.58em .85em;margin:0}
+#share h3{color:inherit;margin-bottom:.22em}
+#book h2{background:#146145}
+#book table{text-align:center;table-layout:fixed;font-size:.91em}
+#book th,#book td{padding:.32em .15em;text-align:center}
+#book th:first-child{width:8%}
+#book thead{color:#255843;background:#dfede5}
+#book .hiddenData,.hiddenData{background:#ffdfb5;color:#772d00;font-weight:bold}
+#tabs{display:flex;padding:.4em;background:#e1e9eb;font-size:.87em;gap:.5em}
+#tabs span{padding:.25em .7em;background:white;border-bottom:3px solid #167555}
+#tabs .hiddenData{background:#ffe6c3;border-color:#c26a10}
+.demoGrid{grid-template-columns:1.45fr 1fr}
+#way button:not([hidden]){display:block;margin:.34em 0;width:100%;text-align:left;font-size:.94em;padding:.48em .7em}
+#feedback{font-size:.94em;min-height:3.9em;margin-bottom:0}
+.paper{margin:.7em;background:white;border:1px solid #b7cdd5;padding:.75em 1em;box-shadow:1px 3px 4px #173e591a}
+.paper p{margin:.4em 0}
+.cover{position:relative;display:inline-block}
+.cover:after{position:absolute;content:'';inset:1px -2px;background:#141e27}
+#extract{margin-top:.55em;font-size:.92em}
+#ai .card p{margin:.35em 0}
+#ai .card:last-child h2{background:#00685e}
+#ai .warn,#ai .good,#ai .ribbon{margin:.35em 0 .55em}
+#ai .card button{width:100%;border-color:#047368}
+#ai .card{display:flex;flex-direction:column}
+#ai .pad{display:flex;flex-direction:column;flex:1}
+#ai .pad button{margin-top:auto}
+#ai .explain{margin:.45em 0 0}
+mark{color:#853600;background:#ffddad;font-weight:bold}
+#refs article{background:#eef4f7;border-left:4px solid #00776f;margin:.38em 0;padding:.65em .85em}
+#refs a{color:#005e58;text-underline-offset:.18em}
+#refs p{margin-top:.3em}
+small{color:#48637a;font-size:.84em}
+@media screen and (max-width:800px){
+body{font-size:16px}section{width:100%;margin:0;padding:.85em;min-height:calc(100dvh - 56px)}h1{font-size:1.4em}
+.pair,.compare{grid-template-columns:1fr;gap:.56em}
+footer{min-height:56px;font-size:.86em}footer select{max-width:54vw}
+button{min-height:39px}.tab button{padding:.28em .65em}
+#share table,#share tbody,#share tr,#share tbody th,#share td{display:block;width:100%}
+#share thead{display:none}#share tr{margin-top:.45em}
+#share td{display:grid;grid-template-columns:5.7em 1fr;gap:.18em;border-top:0;padding:.4em}
+#share td:before{content:attr(data-title);color:#496174;font-weight:bold}
+#book table{font-size:clamp(10px,3.25vw,15px)}.paper{margin:.4em;padding:.48em;font-size:.93em}
+#feedback{min-height:0}#ai .explain{margin-top:.45em}
+}
+@page{size:1280px 720px;margin:0}
+@media print{
+body{font-size:22px;print-color-adjust:exact;background:white}
+section,body.live section:not(.active){display:flex;width:100%;height:720px;min-height:0;padding:1em 2em;margin:0;break-after:page}
+section:last-of-type{break-after:auto}footer,.screen,button{display:none!important}.print{display:block}
+}
+#book td{overflow-wrap:anywhere}#book td.hiddenData{font-size:.89em}#ai{font-size:.94em}#ai .pad{padding:.49em .72em}#ai .ribbon,#ai .warn,#ai .good{padding:.38em .6em;margin:.25em 0}#ai .pad button{margin-top:.4em}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:.8em;font-size:.91em;margin-top:.52em}
+.methods>div{border-top:3px solid #00786d;padding:.4em .75em;background:#edf4f7}
+#pdfEnd aside{font-size:.91em;margin-top:.5em}
+#hidden.pdfMode .paper{margin:.4em;padding:.4em .8em}
+#hidden.pdfMode .paper p{margin:.19em 0}
+#hidden.pdfMode #extract{margin:.25em .4em;padding:.25em .5em}
+#hidden.pdfMode .tab{margin:.32em 0}
+#hidden.pdfMode .demoGrid{margin-top:.3em}
+#hidden.pdfMode #feedback{min-height:0}
+@media screen and (max-width:800px){.methods{grid-template-columns:1fr;font-size:1em}#pdfEnd aside{font-size:1em}}
+@media print{#pdfEnd[hidden]{display:block}#hidden td,#hidden th{padding:.39em .55em}#hidden .print table{margin:.5em 0!important}}
+</style></head><body>
+<section id="share"><header>第６章　電子メールとファイル共有<span>28</span></header>
+<h1>同じ市民講座でも、必要な情報は担当ごとに違う</h1>
+<p>申込者は30人。会場設営と当日の受付、それぞれの担当者に資料を共有します。</p>
+<div class="ribbon"><b>事務局の申込台帳</b>　受付番号　／　氏名　／　電話番号　／　メールアドレス</div>
+<table><thead><tr><th>共有する相手</th><th>作業の目的</th><th>渡す情報</th><th>共有設定の例</th></tr></thead><tbody>
+<tr><th>会場設営の担当者</th><td data-title="作業の目的">椅子の必要数を確認する</td><td data-title="渡す情報"><b>参加予定人数　30人</b></td><td data-title="共有設定">人数だけを伝える。台帳へのアクセスは不要</td></tr>
+<tr><th>当日の受付担当者</th><td data-title="作業の目的">申込者を照合し、出席を記録する</td><td data-title="渡す情報"><b>受付番号・氏名・出席欄</b></td><td data-title="共有設定">受付用の別ファイルを受付担当者だけが編集</td></tr>
+</tbody></table>
+<div class="pair"><div class="warn"><h3>親フォルダーの共有設定に注意</h3>親フォルダーの権限を引き継ぐと、受付担当者が元の台帳まで開けることがあります。</div><div class="good"><h3>共有する直前に</h3>受付担当者が開けるのは受付用ファイルだけか、編集できるのは誰かを確認。終了後は権限を見直します。</div></div>
+<aside><b>相手の作業に必要な項目だけで、渡す資料を作ります。</b>　元の台帳をそのまま渡さないようにしましょう。</aside></section>
+<section id="hidden"><header>第６章　電子メールとファイル共有<span>29</span></header>
+<h1>隠すだけでは、情報は消えない</h1>
+<p>市民講座の受付用に、連絡先を隠した名簿を作りました。受け取った人の画面で確かめます。</p>
+<div class="screen">
+<div class="tab"><button id="excel">Excel</button><button id="pdf">PDF</button><small>架空の名簿を使った模擬操作</small><button class="reset" id="reset">最初に戻す</button></div>
+<div class="pair demoGrid">
+<article class="card" id="book"><h2>市民講座_受付.xlsx</h2><table id="cells"></table><div id="tabs"></div></article>
+<article class="card" id="paper" hidden><h2>市民講座_受付.pdf</h2><div class="paper"><h3>市民講座　受付一覧（抜粋）</h3><p>受付番号　001　　青木 花</p><p>連絡先　<span class="cover" id="under">aoki@example.org</span></p><p>出席欄　□</p></div><div id="extract" class="warn" hidden></div></article>
+<article class="card"><h2>受け取った人の操作</h2><div class="pad" id="way"><div id="sheetActions"><button id="column">非表示の列を再表示</button><button id="sheet">非表示のシートを再表示</button></div><button id="copy" hidden>文字をコピーして貼り付ける</button><p id="feedback" aria-live="polite"></p></div></article></div></div>
+<div class="print"><p><b>Excelは、必要な項目だけを新しいファイルに移します。</b></p><table style="margin:.85em 0"><thead><tr><th>隠した方法</th><th>受け取った人の操作</th><th>見えてしまう情報</th></tr></thead><tbody><tr><th>Excel　Ｃ列を非表示</th><td>列を再表示</td><td>申込者の電話番号</td></tr><tr><th>Excel　シートを非表示</th><td>シートを再表示</td><td>連絡先一覧のメールアドレス</td></tr><tr><th>PDF　黒い図形を重ねる</th><td>文字をコピーして貼り付ける</td><td>図形の下に残ったメールアドレス</td></tr></tbody></table></div>
+<aside id="xlEnd" class="screen"><b>共有・公開用には、必要な項目だけを新しいファイルに移します。</b><br>最後に、実際に渡すファイルを開き直して確認します。</aside>
+<div id="pdfEnd" hidden>
+<div class="methods">
+<div><h3>紙に印刷してスキャン</h3>黒塗りした資料を紙に印刷。文字の透けや隠し漏れがないか確かめてから、スキャンして新しいPDFを作ります。</div>
+<div><h3>墨消し機能を使う</h3>墨消しを適用して対象の情報を削除します。非表示の情報も確認・削除し、別名で保存します。</div>
+</div>
+<aside><b>どちらも、渡すPDFを開き直して全ページを目視確認。</b>　画像内の文字も拡大して確認し、検索・コピーで元の文字が残っていないかも調べます。</aside></div></section>
+<section id="ai"><header>第７章　生成AI・SNS・著作権<span>30</span></header>
+<h1>生成AIを使う前と、回答を住民に届ける前に</h1>
+<p>粗大ごみの出し方についてよくある質問が届きました。公開済みの収集案内を使って、住民向けの回答案を作ります。</p>
+<div class="pair">
+<article class="card"><h2>入力前　｜　相談記録をそのまま貼らない</h2><div class="pad">
+<h3>相談記録の例</h3><div class="warn">氏名・住所・電話番号の記載あり<br>「本棚を粗大ごみに出したいのですが、メールで予約できますか」</div>
+<p>必要なのは申込方法の説明です。相談者の連絡先は入力せず、職場で認められたサービスと資料を使います。</p>
+<button id="prompt">個別の事情を除いた依頼文を見る</button>
+<div id="inputExample" class="good explain" hidden>「次の公開済みの収集案内をもとに、予約方法と申込期限を短く説明してください」</div>
+</div></article>
+<article class="card"><h2>利用前　｜　回答案を収集案内と照合する</h2><div class="pad">
+<h3>公開済みの収集案内（架空の自治体）</h3><div class="ribbon">予約方法　電話のみ<br>申込期限　収集日の３開庁日前まで</div>
+<h3>生成AIの回答案（誤りを含む例）</h3>
+<p id="answer">収集日の前日までに、電話またはメールで予約できます。</p>
+<button id="verify">収集案内と見比べる</button>
+<div id="correction" class="good explain" hidden><b>修正案</b>　メールでは予約できません。収集日の３開庁日前までにお電話ください。</div>
+</div></article></div>
+<aside><b>AIは間違えることがあります。公開前に、職員が原文と照らし合わせます。</b>　日付・条件・連絡先の誤りや、文章・画像の著作権侵害にも注意します。</aside>
+</section>
+<section id="refs"><header>第６・７章　電子メールとファイル共有／生成AI・SNS・著作権<span>巻末</span></header>
+<h1>主な参考資料・出典</h1>
+<article><b>28　個人情報保護委員会　｜　アクセス権限の範囲</b><p><a target="_blank" rel="noopener noreferrer" href="{{url:28:0}}">行政機関等による保有個人情報の適正な取扱いのためのポイント（PDF 13ページ）</a></p></article>
+<article><b>29　Microsoft・Adobe・LG-Security-Lab　｜　非表示と情報の削除</b><p><a target="_blank" rel="noopener noreferrer" href="{{url:29:0}}">行・列の表示と非表示</a>　／　<a target="_blank" rel="noopener noreferrer" href="{{url:29:1}}">ワークシートの表示と非表示</a></p><p><a target="_blank" rel="noopener noreferrer" href="{{url:29:2}}">PDFの墨消しと非表示情報の削除</a>　／　<a target="_blank" rel="noopener noreferrer" href="{{url:29:3}}">{{name:29:3}}</a></p></article>
+<article><b>30　個人情報保護委員会・デジタル庁　｜　生成AIへの入力と出力の確認</b><p><a target="_blank" rel="noopener noreferrer" href="{{url:30:0}}">生成AIサービスの利用に関する注意喚起等（行政機関等の項）</a></p><p><a target="_blank" rel="noopener noreferrer" href="{{url:30:1}}">行政の進化と革新のための生成AIの調達・利活用に係るガイドラインの概要（2.0版）</a></p></article>
+<small>照合日　{{checked}}　｜　名簿・相談記録・募集要項・回答例はすべて架空です。実際の取扱いは所属先の規程に従ってください。</small>
+</section>
+<footer><button id="back">前へ</button><select aria-label="ページ選択"></select><button id="next">次へ</button></footer>
+<script>const $=id=>document.getElementById(id);
+let pdf=false,col=false,contact=false,paste=false;
+const rows=[['001','青木 花','000-0000-0001','aoki'],['002','伊藤 空','000-0000-0002','ito'],['003','上田 海','000-0000-0003','ueda']];
+function draw(){
+ $('hidden').classList.toggle('pdfMode',pdf);
+ $('xlEnd').hidden=pdf;$('pdfEnd').hidden=!pdf;
+ $('pdf').setAttribute('aria-pressed',String(pdf));$('excel').setAttribute('aria-pressed',String(!pdf));
+ $('book').hidden=$('sheetActions').hidden=pdf;
+ $('paper').hidden=$('copy').hidden=!pdf;
+ $('extract').hidden=!paste;
+ $('extract').textContent=paste?'貼り付け先　連絡先　'+$('under').textContent:'';
+ $('copy').textContent=paste?'貼り付け結果を隠す':'文字をコピーして貼り付ける';
+ $('column').textContent=col?'Ｃ列を隠す':'非表示の列を再表示';
+ $('column').disabled=contact;
+ $('sheet').textContent=contact?'受付シートに戻る':'非表示のシートを再表示';
+ const indices=contact?['A','B']:col?['A','B','C','D']:['A','B','D'];
+ const data=contact?[['氏名','メールアドレス'],...rows.map(r=>[r[1],r[3]+'@example.org'])]:[['受付番号','氏名',...(col?['電話番号']:[]),'出席欄'],...rows.map(r=>[r[0],r[1],...(col?[r[2]]:[]),'□'])];
+ $('cells').innerHTML='<thead><tr><th></th>'+indices.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+data.map((r,j)=>'<tr><th>'+(j+1)+'</th>'+r.map((v,k)=>'<td class="'+(contact&&k===1||col&&!contact&&k===2?'hiddenData':'')+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ $('tabs').innerHTML='<span>受付</span>'+(contact?'<span class="hiddenData">連絡先一覧</span>':'');
+ $('feedback').textContent=pdf?(paste?'黒い図形の下に、メールアドレスが文字として残っていました。':'黒い図形を重ねた部分も含めて文字をコピーします。'):contact?'隠したシートを開くと、メールアドレスが残っています。':col?'Ｃ列に電話番号が残っています。':'列の記号がＢからＤに飛んでいます。';
+}
+$('pdf').onclick=()=>{pdf=true;draw()};$('excel').onclick=()=>{pdf=false;draw()};
+$('reset').onclick=()=>{col=contact=paste=false;draw()};
+$('column').onclick=()=>{col=!col;draw()};
+$('sheet').onclick=()=>{contact=!contact;draw()};
+$('copy').onclick=()=>{paste=!paste;draw()};draw();
+function ai(left,right){
+ $('inputExample').hidden=!left;$('correction').hidden=!right;
+ $('prompt').textContent=left?'依頼文を閉じる':'個別の事情を除いた依頼文を見る';
+ $('verify').textContent=right?'修正案を閉じる':'収集案内と見比べる';
+ $('answer').innerHTML=right?'収集日の<mark>前日まで</mark>に、電話または<mark>メール</mark>で予約できます。<br><b>メール受付はありません。期限も「前日」ではなく「３開庁日前」です。</b>':'収集日の前日までに、電話またはメールで予約できます。';
+ $('prompt').setAttribute('aria-expanded',String(left));$('verify').setAttribute('aria-expanded',String(right))
+}
+$('prompt').onclick=()=>ai($('inputExample').hidden,!$('correction').hidden);
+$('verify').onclick=()=>ai(!$('inputExample').hidden,$('correction').hidden);
+ai(false,false);
+let saved;
+window.addEventListener('beforeprint',()=>{if(!saved)saved=[!$('inputExample').hidden,!$('correction').hidden];ai(true,true)});
+window.addEventListener('afterprint',()=>{if(saved){ai(...saved);saved=null}});
+
+const pages=[...document.querySelectorAll('section')],menu=document.querySelector('footer select'),back=document.querySelector('#back'),next=document.querySelector('#next');
+let i=0;
+pages.forEach((p,n)=>menu.add(new Option(p.querySelector('header span').textContent+'　'+p.querySelector('h1').textContent,n)));
+function show(n){i=Math.min(pages.length-1,Math.max(0,n));pages.forEach((p,k)=>p.classList.toggle('active',i===k));menu.value=i;back.disabled=!i;next.disabled=i===pages.length-1;scrollTo(0,0)}
+menu.addEventListener('change',()=>show(Number(menu.value)));back.addEventListener('click',()=>show(i-1));next.addEventListener('click',()=>show(i+1));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();show(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(i-1)}});
+document.body.classList.add('live');show(0);
+
+</script></body></html>
