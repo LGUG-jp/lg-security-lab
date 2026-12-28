@@ -84,7 +84,7 @@
   <rect x="24" y="328" width="712" height="124" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
   <text x="40" y="352" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="12" font-weight="bold" fill="#0b1f3a">再確認・一時停止・相談が必要なトリガー（運用開始後も適用）</text>
   <text x="40" y="374" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・配布先の拡大（個人→課内、課内→他課・住民）または扱う情報区分の引き上げ（公開情報→個人情報）</text>
-  <text x="40" y="394" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・外部通信・API・MCP連携の追加、既存基幹システムや庁内共有ツールとの重複判明</text>
-  <text x="40" y="414" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・集計ミス・異常動作・情報漏えい疑いの検知（直ちに利用停止し、主管課管理職と情報政策部門へ連絡）</text>
+  <text x="40" y="394" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・外部通信・API・MCP連携の追加、既存システムとの重複、制度・単価・入力様式・計算式・判定条件の変更</text>
+  <text x="40" y="414" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#334155">・誤集計・異常動作・漏えいの疑い（直ちに停止し、所属長・情報政策部門・庁内窓口へ報告）</text>
   <text x="40" y="434" font-family="BIZ UDPGothic, Yu Gothic, Meiryo, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">・作成者の異動・退職（引き継ぎ先が決まらない場合は業務利用を継続せず、廃止または既存手段へ戻す）</text>
 </svg>
