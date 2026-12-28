@@ -1,4 +1,4 @@
-# 自治体向け 安全な AI 駆動開発・内製アプリ管理 様式セット（第1.1版）
+# 自治体向け 安全な AI 駆動開発・内製アプリ管理 様式セット（第1.2版）
 
 > **配布元**：LGUG-jp「LG-Security-Lab」（[https://github.com/LGUG-jp/lg-security-lab](https://github.com/LGUG-jp/lg-security-lab)）
 > **関連ガイド**：[自治体における安全な AI 駆動開発の実践研究ガイド（12）](../../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.md)

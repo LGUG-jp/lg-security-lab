@@ -1360,11 +1360,11 @@
         "procurement"
       ],
       "theme": "governance",
-      "version": "第1.1版",
+      "version": "第1.2版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-26",
-      "reference_date": "2026-12-25",
+      "updated_at": "2026-12-28",
+      "reference_date": "2026-12-28",
       "published": true,
       "featured": false,
       "format_label": "HTML閲覧・印刷対応 / Markdown（研究レポート）",
@@ -1578,11 +1578,11 @@
         "general"
       ],
       "theme": "governance",
-      "version": "第1.1版",
+      "version": "第1.2版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-26",
-      "reference_date": "2026-12-25",
+      "updated_at": "2026-12-28",
+      "reference_date": "2026-12-28",
       "published": true,
       "featured": false,
       "format_label": "Markdown / CSV（様式・ひな形セット全6点）",
@@ -1716,6 +1716,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-28",
+      "label": "研究・実務ガイド",
+      "title": "安全なAI駆動開発ガイド（12）と様式01・02・04を第1.2版へ改訂",
+      "summary": "地方自治法第244条の5・第150条、著作権法第15条第2項（職務著作）、総務省RPA導入ガイドブック（令和7年7月版）・令和7年度生成AI導入状況調査を一次確認のうえ反映し、金銭・合否判定の関数表や各課作成の申請フォームへの対象拡張と計算式・元データ検算を追記。",
+      "item_id": "research-12-safe-ai-driven-dev"
+    },
     {
       "date": "2026-12-26",
       "label": "研究・実務ガイド",

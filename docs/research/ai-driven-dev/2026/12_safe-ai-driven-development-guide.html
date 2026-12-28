@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>自治体における安全な AI 駆動開発の実践研究ガイド（第1.1版）</title>
+<title>自治体における安全な AI 駆動開発の実践研究ガイド（第1.2版）</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
@@ -113,16 +113,16 @@ footer { margin-top: 3em; color: #435773 }
 <li class="level-2"><a href="#section-23">6. 勉強会との連携・未確認事項・公開出典一覧</a></li>
 <li class="level-3"><a href="#section-24">6.1 GitHub × AI 勉強会との役割分担</a></li>
 <li class="level-3"><a href="#section-25">6.2 未確認事項・今後の検証計画（Phase 2）</a></li>
-<li class="level-3"><a href="#section-26">6.3 参考資料・公開出典一覧（確認日：2026 年 12 月 25 日）</a></li>
+<li class="level-3"><a href="#section-26">6.3 参考資料・公開出典一覧（確認日：2026 年 12 月 28 日）</a></li>
 <li class="level-2"><a href="#section-27">ライセンス・免責事項</a></li>
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>自治体における安全な AI 駆動開発の実践研究ガイド（第1.1版）</h1>
+<h1>自治体における安全な AI 駆動開発の実践研究ガイド（第1.2版）</h1>
 <blockquote>
 <p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）
 <strong>収録先</strong>：<code>docs/research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.md</code>
-<strong>版・情報基準日</strong>：第1.1版 ／ 2026年（令和8年）12月25日
+<strong>版・情報基準日</strong>：第1.2版 ／ 2026年（令和8年）12月28日
 <strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
 </blockquote>
 <blockquote>
@@ -130,6 +130,9 @@ footer { margin-top: 3em; color: #435773 }
 </blockquote>
 <blockquote>
 <p><strong>改訂記録</strong>　第1.1版（2026年12月26日）高リスク案件の審査条件を本文・図・様式で統一。情報基準日は変更していません。</p>
+</blockquote>
+<blockquote>
+<p><strong>改訂記録</strong>　第1.2版（2026年12月28日）法令根拠（地方自治法第 244 条の 5・第 150 条、著作権法第 15 条第 2 項の職務著作等）、総務省「自治体における RPA 導入ガイドブック（令和 7 年 7 月版）」・令和 7 年度生成 AI 導入状況調査を一次確認のうえ追記し、自作ツールの対象範囲（金銭・合否判定の関数表、各課作成の申請フォーム）および「決めた理由を残す」運用方針を反映。</p>
 </blockquote>
 <p><strong>試作の入口を閉じず、業務利用の境界と技術統制を先に決める（実務提案）</strong></p>
 <p><strong>何が分かったか</strong>　生成 AI の業務利用は文章要約や照会から、AI コーディングエージェント（自律的にファイル操作やコマンド実行を行う開発支援ツール）を用いたアプリ試作・改修・委託開発へ広がっています。国の一次資料では、約款型クラウドへの機密性 2 以上の入力制限（総務省指針・デジタル庁 DS-920 第 2.0 版）、作業の多くは AI が担い判断と責任は人間が負う原則（デジタル庁 DS-930 本体）、プロンプトの指示だけでなくツール呼び出し層・権限分離・サンドボックスで制御する原則（デジタル庁「源内基準」、IPA 手引書・AI セキュリティ短信）が共通して示されています。自治体の実証からは、試作後に誰が検証し、保守を引き継ぐかを決めておく必要性が見えてきます。</p>
@@ -211,6 +214,21 @@ footer { margin-top: 3em; color: #435773 }
 <td style="text-align:left">CAIO（AI 統括責任者）および CAIO 補佐官（共同設置・都道府県派遣含む）の体制、個人情報保護法の提供元基準、生成 AI システム利用ガイドライン（ひな形）。</td>
 </tr>
 <tr>
+<td style="text-align:left"><strong>自治体における生成 AI 導入状況（令和 7 年度調査）</strong>（総務省、2026 年 4 月公表）</td>
+<td style="text-align:left">自治体実態調査</td>
+<td style="text-align:left">都道府県・指定都市で導入済 100%、その他市区町村で 46%（検討中含む約 88%）。約款型（741 件）と個別契約等（616 件）が混在し、用途に「ローコードの作成（マクロ、VBA 等）」が広がる実態を示す。<strong>生成 AI を使う許可と、作ったツールを広げる許可は分けて考える</strong>必要がある。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>自治体における RPA 導入ガイドブック（令和 7 年 7 月版）</strong>（総務省、2025 年 7 月）</td>
+<td style="text-align:left">自治体向け参考指針（RPA 対象）</td>
+<td style="text-align:left">業務担当課が個々のツールを主体管理し、全庁ガバナンス体制がルール策定・全体把握・第三者的な保守性・安全性確認を担う分担モデル、報告・承認タイミングの明確化、台帳管理、異動時の引き継ぎ・属人化解消を示す。職員内製ツール全般の体制設計の公的手本となる。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>地方公共団体における内部統制制度の導入・実施ガイドライン（第 1 次改定）</strong>（総務省、2024 年 3 月）</td>
+<td style="text-align:left">地方自治法第 150 条の技術的助言（都道府県・指定都市は義務、その他市町村は努力義務）</td>
+<td style="text-align:left">財務に関する事務のリスク例（別紙 3）に「不十分な引継ぎ（No.1）」「ブラックボックス化（No.14）」「システムによる計算の誤り（No.45）」を明記。情報漏えいだけでなく、誤計算・引き継ぎ不全も内部統制上のリスクとなる。</td>
+</tr>
+<tr>
 <td style="text-align:left"><strong>行政の進化と革新のための生成 AI の調達・利活用に係るガイドライン（DS-920 第 2.0 版）</strong>（デジタル庁、2026 年 6 月決定・9 月施行）</td>
 <td style="text-align:left">国の府省庁向け（自治体は参考）</td>
 <td style="text-align:left">契約形態 3 類型（約款のみ／個別契約／個別開発）、調達・契約チェックシート、高度な自律タスクを行う AI エージェント作成時の制限または CAIO 報告ルール。</td>
@@ -237,6 +255,14 @@ footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
+<p><strong>自作ツール・内製アプリに共通する法令上の義務と権利・責任（整理）</strong></p>
+<p>職員が自作したツールであっても、自治体が業務で用いる以上、法令上の義務は外れません（個別の当てはめは各団体の規程・法務確認に従います）。</p>
+<ul>
+<li><strong>安全確保と「正しく動くこと」（地方自治法第 244 条の 5 第 2 項・第 244 条の 6）</strong>：自治体は情報システムの利用にあたり、サイバーセキュリティの確保・個人情報保護その他適正な利用に必要な措置を講じる義務があります。総務省ポリシーガイドラインでも「情報セキュリティインシデント、システム上の欠陥及び誤動作」が一体で扱われており、<strong>情報漏えいを防ぐだけでなく、計算や処理が正しく動くことも守る対象</strong>として捉える必要があります。</li>
+<li><strong>個人情報の取扱い（個人情報保護法）</strong>：1 人で使うツールであっても、利用目的に必要な範囲の取得、複製の最小化と不要時の速やかな消去、漏えい等（おそれを含む）の報告・通知義務は変わりません。</li>
+<li><strong>職務著作と権利の明確化（著作権法第 15 条第 2 項）</strong>：自治体の発意に基づき職員が職務上作成するプログラムの著作物は、契約・勤務規則等に別段の定めがない限り自治体が著作者となります。<strong>「業務として作成したこと」を届出や管理台帳に記録</strong>しておくことで、作成者の異動後も自治体の業務資産として保守・改修・廃止を判断しやすくなります。</li>
+<li><strong>規程遵守と損害賠償（地方公務員法第 32 条・第 29 条、国家賠償法第 1 条）</strong>：法令・庁内規程に従う義務があり、公権力の行使にあたり故意・過失で違法に損害を与えた場合は自治体が賠償責任を負います（故意・重過失では職員への求償もあり得ます）。手順と承認記録を残すことが、住民だけでなく職員自身を守ることにつながります。</li>
+</ul>
 <h3 id="section-5">1.3 先行自治体の実証から見える可能性と現実的課題</h3>
 <p>自治体や事業者の公表資料では、集計・照合の自動化や既存ツールの保守を支援する試みが報告されています。試作段階の報告を含むため、日常業務での効果や安全性までは判断できません。</p>
 <p><strong>自庁で確かめること</strong>　作成者が明日不在でも、別の職員が結果を検算し、問題があれば従来の手順に戻せますか。試作の段階で検算する人と代替手順を決めておきます。</p>
@@ -470,7 +496,8 @@ footer { margin-top: 3em; color: #435773 }
 <p>現場の職員が AI を使って便利な業務ツールを試作できること自体は、人員不足に悩む自治体にとって大きな価値があります。問題は、<strong>試作がいつの間にか業務の前提になり、組織が存在や責任者を把握できない「野良アプリ」へ変質すること</strong> です。</p>
 <p>一律禁止ではなく、<strong>「試作は自由に、業務利用に移る境界だけ明確にする」</strong> 設計が、小規模自治体でも継続できる現実解です（独自提案）。</p>
 <h3 id="section-15">4.1 試作から業務利用へ移る境界の判定</h3>
-<p>相談・届出・承認・審査が必要になる境界は、「使う人数」だけでは決められません。<strong>個人利用であっても、高リスク条件に 1 つでも該当すれば事前相談・審査が必要</strong> です。</p>
+<p>本ガイドで管理対象とする「内製アプリ・自作ツール」には、AI で生成したプログラムやスクリプトだけでなく、<strong>マクロ、RPA、ノーコードアプリ、各課の職員が作成・登録する申請フォーム</strong>も含みます。さらに、<strong>関数のみで構成される表計算ファイルであっても、補助金・税・料金などの金銭算定や合否・審査判定に用いるもの</strong>は対象に含めます（情報漏えいがなくても、参照セルのずれや計算式の誤りは重大な損害につながるためです）。</p>
+<p>相談・届出・承認・審査が必要になる境界は、「使う人数」だけでは決められません。<strong>個人利用であっても、高リスク条件に 1 つでも該当すれば事前相談・審査が必要</strong> です。また、<strong>複数人で目視確認や決裁を行っても、計算式や参照セルのずれに気づけないケース</strong>があるため、金銭・合否に関わるツールは作成者以外が計算式と元データを突合して検算します。</p>
 <figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="t12b d12b">
   <title id="t12b">職員内製アプリの試作から業務利用への境界判定・相談・承認フロー</title>
   <desc id="d12b">試作・学習から個人利用、所属内利用、庁内利用、住民向け提供へ進む際に、人数だけでなく機密性・外部通信・実行権限・誤処理影響・継続性と代替性の5軸でリスクを評価し、相談・届出・承認・審査へ分岐するフロー図。</desc>
@@ -772,9 +799,10 @@ footer { margin-top: 3em; color: #435773 }
 <h3 id="section-17">4.3 利用開始から保守・異動引き継ぎ・廃止までの最小運用</h3>
 <p>小規模自治体でも形骸化させないため、管理台帳は <strong>最小 12 項目</strong> に絞ります（付属様式 <code>04</code> 参照）。特に次の 3 つの運用ルールが効きます。</p>
 <ol>
-<li><strong>ソースコードと手順の「個人 PC 外」保管</strong>：作成者のローカル PC や個人アカウントのみに置かず、庁内共有フォルダまたは庁内 Git リポジトリにソース・操作手順・既知の制限を置きます。</li>
+<li><strong>ソースコードと手順の「個人 PC 外」保管と職務著作の記録</strong>：作成者のローカル PC や個人アカウントのみに置かず、庁内共有フォルダまたは庁内 Git リポジトリにソース・操作手順・既知の制限を置きます。あわせて台帳・届出で「業務として作成したこと」を記録し、著作権法第 15 条第 2 項（職務著作）に基づく自治体の業務資産として異動後の保守・改修を円滑にします。</li>
 <li><strong>障害・誤処理時の「すぐ止めて代替手段へ戻す」ルール</strong>：集計ミスや異常動作が見つかったら、作成者が直すのを待たず、主管課管理職の判断で利用を止め、元の手作業等へ切り替えます。</li>
-<li><strong>異動・退職時の「引き継ぎ不能なら廃止」原則</strong>：毎年 2〜3 月の異動期に台帳を確認し、後任の管理責任者と代替担当者が決まらない内製アプリは、業務利用を継続せず計画的に廃止します。廃止時はデータ退避・消去、共有停止、API キー・アカウント失効を確認票で記録します。</li>
+<li><strong>異動・退職時の「引き継ぎ不能なら廃止」原則</strong>：毎年 2〜3 月の異動期に台帳を確認し、後任の管理責任者と代替担当者が決まらない内製アプリは、業務利用を継続せず計画的に廃止します。廃止時はデータ退避・消去、共有停止、API キー・アカウント失効を確認票で記録します。また、ツールに任せきりにして手作業手順が失われる事態を防ぐため、代替手順書を毎年見直します（総務省 RPA 導入ガイドブックの教訓と共通）。</li>
+<li><strong>「まず決めて、使いながら見直す」と「決めた理由を残す」</strong>：国の文書に許可・試験・分担・台帳・引き継ぎの手がかりはすでに揃っています。自庁で決める境界（対象ツール・届出と承認の線引き・確認の深さ等）は完璧を待たずに小さく決め、<strong>なぜその基準にしたかの理由を記録</strong>しておくことで、国の指針改定や異動後の見直し・庁内外への説明に役立てます。</li>
 </ol>
 <h3 id="section-18">4.4 既存の野良アプリへの対応（相談しやすい棚卸しと 4 分類是正）</h3>
 <p>すでに庁内に存在する野良アプリ（過去の Excel マクロ、Access ツール、自作スクリプト、試作 Web アプリ等）を一気に摘発しようとすると、現場が隠蔽して逆効果になります。付属様式 <code>05</code> の手順に沿って、次の進め方を推奨します（独自提案）。</p>
@@ -852,7 +880,7 @@ footer { margin-top: 3em; color: #435773 }
 <li><strong>閉域環境での独立技術検証（Phase 2）</strong>：隔離環境・架空データを用いたローカル LLM 推論性能・コスト比較、シークレットスキャン／SAST／SBOM 検査の再現キット（<code>lab/</code>）は、研究方針 #20 に従い後続 Issue で検証します。</li>
 <li><strong>改正個人情報保護法（令和 8 年 7 月 17 日公布・令和 8 年法律第 56 号）の政令・規則・ガイドライン確定版</strong>：罰則強化の一部は 2027 年 1 月 17 日先行施行、全面施行は公布から 2 年以内（2028 年 7 月 17 日まで）の予定であり、施行に向けた政令・委員会規則・ガイドラインの確定内容が公表され次第、第 2 章および様式 <code>01</code> を更新します。</li>
 </ol>
-<h3 id="section-26">6.3 参考資料・公開出典一覧（確認日：2026 年 12 月 25 日）</h3>
+<h3 id="section-26">6.3 参考資料・公開出典一覧（確認日：2026 年 12 月 28 日）</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -898,6 +926,24 @@ footer { margin-top: 3em; color: #435773 }
 <td style="text-align:left">総務省</td>
 <td style="text-align:left">2025 年 12 月 16 日</td>
 <td style="text-align:left"><a href="https://www.soumu.go.jp/main_content/000820109.pdf">https://www.soumu.go.jp/main_content/000820109.pdf</a></td>
+</tr>
+<tr>
+<td style="text-align:left">自治体における生成 AI 導入状況（令和 7 年度「地方自治体における AI・RPA の実証実験・導入状況等調査」）</td>
+<td style="text-align:left">総務省</td>
+<td style="text-align:left">2026 年 4 月 24 日</td>
+<td style="text-align:left"><a href="https://www.soumu.go.jp/main_content/001070295.pdf">https://www.soumu.go.jp/main_content/001070295.pdf</a></td>
+</tr>
+<tr>
+<td style="text-align:left">自治体における RPA 導入ガイドブック（令和 7 年 7 月版）</td>
+<td style="text-align:left">総務省</td>
+<td style="text-align:left">2025 年 7 月</td>
+<td style="text-align:left"><a href="https://www.soumu.go.jp/main_content/000731625.pdf">https://www.soumu.go.jp/main_content/000731625.pdf</a></td>
+</tr>
+<tr>
+<td style="text-align:left">地方公共団体における内部統制制度の導入・実施ガイドライン（第 1 次改定）</td>
+<td style="text-align:left">総務省</td>
+<td style="text-align:left">2024 年 3 月 22 日</td>
+<td style="text-align:left"><a href="https://www.soumu.go.jp/main_content/000944071.pdf">https://www.soumu.go.jp/main_content/000944071.pdf</a></td>
 </tr>
 <tr>
 <td style="text-align:left">地方公共団体における情報セキュリティポリシーに関するガイドライン解説資料</td>
