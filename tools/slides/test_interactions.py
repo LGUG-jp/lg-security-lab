@@ -91,6 +91,18 @@ class InteractionTests(unittest.TestCase):
         self.assertEqual(self.js("q('#notes-body').textContent"), '進行メモ')
         self.assertFalse(self.js("!!q('#btn-edit, #p01, template[data-ed-source]')"))
 
+    def test_missing_choice_keeps_panels_readable_and_later_exercises_active(self):
+        html = build.build_deck(ROOT / 'patterns/patterns.src.html')
+        start = html.index('<select data-choice>')
+        end = html.index('</select>', start) + len('</select>')
+        self.load(html[:start] + html[end:])
+        self.js('go(8)')
+        self.assertEqual(self.js("shown('[data-panel]')"), 2)
+        self.js("go(9); click('[data-action=all]')")
+        self.assertEqual(self.js("shown('[data-answer]')"), 3)
+        self.js("click('[data-action=reset]')")
+        self.assertEqual(self.js("shown('[data-answer]')"), 0)
+
     def test_exercise_modes(self):
         html = build.build_deck(ROOT / 'patterns/patterns.src.html', editable=True)
         self.load(html)

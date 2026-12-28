@@ -3971,8 +3971,7 @@
 (() => {
   "use strict";
 
-  function setupSwitch(root) {
-    const choice = root.querySelector("select[data-choice]");
+  function setupSwitch(root, choice) {
     const panels = root.querySelectorAll("[data-panel]");
     function select() {
       panels.forEach((panel) => panel.toggleAttribute("data-concealed", panel.dataset.panel !== choice.value));
@@ -4003,9 +4002,15 @@
 
   function initialize() {
     document.querySelectorAll("[data-exercise]:not([data-exercise-ready])").forEach((root) => {
-      if (root.dataset.exercise === "switch") setupSwitch(root);
-      else if (root.dataset.exercise === "spots") setupSpots(root);
-      else return;
+      if (root.dataset.exercise === "switch") {
+        const choice = root.querySelector("select[data-choice]");
+        if (!choice) return;
+        setupSwitch(root, choice);
+      } else if (root.dataset.exercise === "spots") {
+        setupSpots(root);
+      } else {
+        return;
+      }
       root.setAttribute("data-exercise-ready", "");
     });
   }
