@@ -23,7 +23,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from string import Template
 
-FOUNDATION_VERSION = "1.2.0"
+FOUNDATION_VERSION = "1.3.0"
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -240,6 +240,7 @@ EDITOR_UI_HTML = """  <aside class="ed-bar" id="editor-bar" hidden aria-label="�
     </div>
     <div class="dialog-body">
       <p><strong>1. 文字の編集:</strong> ツールバーの「編集」を押すと、点線枠の文章をクリックして自自治体向けに書き換えられます（Esc で確定、Ctrl+Z / Ctrl+Y でやり直し）。</p>
+      <p>「構成」で事例の差し替えや表示ページの選択ができます。編集版には非表示のページと差し替え前の内容が残ります。配布には「配布用を出力」を使い、表示ページのノートや出典も確認してください。</p>
       <p><strong>2. 保存（再編集用）:</strong> 「上書き保存」「別名で保存」（対応ブラウザ）または「コピーを取得」で、次回も編集できるHTMLを保存します。</p>
       <p><strong>3. 配布用を出力:</strong> 受講者へ配布する閲覧専用HTML（編集バーなし・実演や段階表示を初期状態へリセット済み）を書き出します。</p>
       <p><strong>4. 出典・ライセンス:</strong> 本文を改変して保存・出力すると、「出典・権利」に改変の旨が自動記録されます。</p>
@@ -306,6 +307,15 @@ def build_deck(source_path: Path, theme_override: str | None = None, editable: b
     show_layout_labels = "true" if bool(meta.get("show_layout_labels", False)) else "false"
     tmpl = Template(TEMPLATE_PATH.read_text(encoding="utf-8"))
 
+    inline_css = load_inline_css()
+    inline_js = load_inline_js()
+    if re.search(r"\sdata-exercise\s*=", slides_html, re.IGNORECASE):
+        css = (STYLES_DIR / "exercises.css").read_text(encoding="utf-8").strip()
+        if CSS_EXT_URL_RE.search(css) or CSS_IMPORT_RE.search(css):
+            raise ValueError("演習CSSに外部参照が含まれています")
+        inline_css += "\n\n" + css
+        inline_js += "\n\n" + (SCRIPTS_DIR / "exercises.js").read_text(encoding="utf-8").strip()
+
     rendered = tmpl.substitute(
         source_path=rel_source,
         material_version=escape(str(meta["material_version"])),
@@ -323,9 +333,9 @@ def build_deck(source_path: Path, theme_override: str | None = None, editable: b
         theme_selector_html=render_theme_selector(theme, allow_theme_switch),
         slides_html=slides_html,
         sources_html=sources_html,
-        inline_css=load_inline_css(),
+        inline_css=inline_css,
         deck_css_block=(f"\n\n/* ===== deck-style ===== */\n@layer deck {{\n{deck_css}\n}}" if deck_css else ""),
-        inline_js=load_inline_js(),
+        inline_js=inline_js,
         editor_css_block=(f"\n<style data-editor-only>\n{load_editor_css()}\n</style>" if editable else ""),
         editor_btn_html=(EDITOR_BTN_HTML if editable else ""),
         editor_credit_html=(EDITOR_CREDIT_HTML if editable else ""),
@@ -340,6 +350,7 @@ def watch_targets(source_path: Path, editable: bool = False) -> list[Path]:
     """--watch で監視する対象ファイル一覧（原稿・テンプレート・共通CSS/JS）を返す。"""
     targets = [source_path, TEMPLATE_PATH, SCRIPTS_DIR / "viewer.js"]
     targets.extend(STYLES_DIR / name for name in CSS_ORDER)
+    targets.extend([STYLES_DIR / "exercises.css", SCRIPTS_DIR / "exercises.js"])
     if editable:
         targets.extend([STYLES_DIR / "editor.css", SCRIPTS_DIR / "editor.js"])
     return targets

@@ -1,5 +1,8 @@
 /* LG-Security-Lab Common Slide Foundation — Base & Accessibility */
 @layer base {
+  /* 印刷・縦表示の全展開でも、構成から外したページは表示しない。 */
+  .slide[data-omitted] { display: none !important; }
+
   *, *::before, *::after {
     box-sizing: border-box;
   }
