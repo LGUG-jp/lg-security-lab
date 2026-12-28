@@ -730,11 +730,11 @@
         "procurement"
       ],
       "theme": "architecture",
-      "version": "第1.2版",
+      "version": "第1.3版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-26",
-      "reference_date": "2026-12-17",
+      "updated_at": "2026-12-28",
+      "reference_date": "2026-12-28",
       "published": true,
       "featured": false,
       "format_label": "HTML閲覧・印刷対応 / Markdown",
@@ -1716,6 +1716,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-28",
+      "label": "実務ガイド",
+      "title": "自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（07）を第1.3版へ更新",
+      "summary": "総務省ゼロトラスト共通基盤WG（第2回・令和8年12月9日）の事務局提出資料（案・素案）を第7.4節および第11章に追記。国・県・市区町村の責任分界点（案）、第4期セキュリティクラウド構想、整備予定ドキュメント6点を整理。",
+      "item_id": "guide-07-architecture"
+    },
     {
       "date": "2026-12-28",
       "label": "研究・実務ガイド",
