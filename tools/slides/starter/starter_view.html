@@ -3109,6 +3109,9 @@
       btn.addEventListener("click", () => {
         tocDialog?.close();
         goToSlide(idx, "initial");
+        const destination = slides[idx];
+        destination.tabIndex = -1;
+        destination.focus({ preventScroll: true });
       });
       li.appendChild(btn);
       tocList.appendChild(li);
