@@ -786,11 +786,11 @@
         "procurement"
       ],
       "theme": "global-threats",
-      "version": "第1.1版",
+      "version": "第1.2版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-23",
-      "reference_date": "2026-12-17",
+      "updated_at": "2026-12-28",
+      "reference_date": "2026-12-28",
       "published": true,
       "featured": false,
       "format_label": "HTML閲覧・印刷対応 / Markdown（研究レポート）",
@@ -1360,7 +1360,7 @@
         "procurement"
       ],
       "theme": "governance",
-      "version": "第1.2版",
+      "version": "第1.3版",
       "fiscal_year": "R8",
       "year": "2026",
       "updated_at": "2026-12-28",
@@ -1578,7 +1578,7 @@
         "general"
       ],
       "theme": "governance",
-      "version": "第1.2版",
+      "version": "第1.3版",
       "fiscal_year": "R8",
       "year": "2026",
       "updated_at": "2026-12-28",
@@ -1716,6 +1716,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-28",
+      "label": "研究・実務ガイド",
+      "title": "安全なAI駆動開発ガイド（12）・様式01を第1.3版、国際サイバー脅威・AIセキュリティ動向ガイド（06）を第1.2版へ更新",
+      "summary": "デジタル庁「第7回先進的AI利活用アドバイザリーボード」（令和8年12月25日）資料1〜3を反映。各府省庁定期報告305件、DS-920次期改定方針案（AIエージェント6観点・高リスク判定2系統化・調達要件）、行政通則法ガイドライン案の基本3措置、米英シンガポールのAIルール、AIエージェント・サプライチェーン公表事例を追記しました。",
+      "item_id": "research-12-safe-ai-driven-dev"
+    },
     {
       "date": "2026-12-28",
       "label": "実務ガイド",
