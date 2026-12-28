@@ -342,6 +342,127 @@ def create_markdown_renderer(source_set: set[Path], root_dir: Path) -> MarkdownI
     return md
 
 
+LEAD_SUMMARY_CARDS = (
+    ("01", "何が分かったか", "finding"),
+    ("02", "自治体にどう関係するか", "impact"),
+    ("03", "明日から何をすればよいか", "action"),
+)
+DELIVERABLE_LABELS = frozenset({"作成できる成果物", "本ガイドと付属様式で作成できる成果物"})
+
+
+def _split_top_level_blocks(tokens: list) -> list[list]:
+    blocks: list[list] = []
+    cur: list = []
+    depth = 0
+    for tok in tokens:
+        cur.append(tok)
+        depth += tok.nesting
+        if depth == 0:
+            blocks.append(cur)
+            cur = []
+    if cur:
+        blocks.append(cur)
+    return blocks
+
+
+def _extract_labeled_paragraph(block: list, expected_labels: set[str] | frozenset[str]):
+    """先頭が **ラベル** で始まる単独段落から (ラベル, 本文インライントークン列) を抽出する。"""
+    if len(block) != 3 or block[0].type != "paragraph_open" or block[1].type != "inline":
+        return None
+    children = list(block[1].children or [])
+    if len(children) < 3 or children[0].type != "strong_open":
+        return None
+    close_idx = None
+    for idx in range(1, len(children)):
+        if children[idx].type == "strong_close":
+            close_idx = idx
+            break
+    if close_idx is None:
+        return None
+    label = "".join(t.content for t in children[1:close_idx]).strip()
+    if label not in expected_labels:
+        return None
+    rest = children[close_idx + 1 :]
+    if rest and rest[0].type == "text":
+        trimmed = rest[0].content.lstrip(" \t\u3000：:")
+        if trimmed:
+            from copy import copy
+            first = copy(rest[0])
+            first.content = trimmed
+            rest = [first, *rest[1:]]
+        else:
+            rest = rest[1:]
+    return label, rest
+
+
+def _extract_kicker_paragraph(block: list):
+    """段落全体が単一の **...** で囲まれた見出し行（キッカー）のインライントークン列を返す。"""
+    if len(block) != 3 or block[0].type != "paragraph_open" or block[1].type != "inline":
+        return None
+    children = list(block[1].children or [])
+    if len(children) < 3 or children[0].type != "strong_open" or children[-1].type != "strong_close":
+        return None
+    depth = 0
+    for idx, tok in enumerate(children):
+        depth += tok.nesting
+        if depth == 0 and idx != len(children) - 1:
+            return None
+    inner = children[1:-1]
+    text = "".join(t.content for t in inner).strip()
+    if not text or len(text) > 100 or text in DELIVERABLE_LABELS:
+        return None
+    return inner
+
+
+def _render_inline_tokens(renderer: MarkdownIt, inline_tokens: list, env: dict) -> str:
+    return renderer.renderer.renderInline(inline_tokens, renderer.options, env)
+
+
+def _render_blocks(renderer: MarkdownIt, blocks: list[list], env: dict) -> str:
+    flat = [tok for blk in blocks for tok in blk]
+    return renderer.renderer.render(flat, renderer.options, env)
+
+
+def _render_lead_summary_section(
+    renderer: MarkdownIt,
+    env: dict,
+    kicker_tokens: list | None,
+    card_contents: list[list],
+    deliverable_html: str | None,
+) -> str:
+    parts = [
+        '<section class="lead-summary">',
+        '<div class="lead-summary-header">',
+        '<h2 id="lead-summary" class="lead-summary-title">この記事の要点</h2>',
+    ]
+    if kicker_tokens:
+        kicker_html = _render_inline_tokens(renderer, kicker_tokens, env)
+        parts.append(f'<p class="lead-summary-kicker">{kicker_html}</p>')
+    parts.append("</div>")
+    parts.append('<div class="summary-grid">')
+    for (step_num, label, mod), content_tokens in zip(LEAD_SUMMARY_CARDS, card_contents):
+        body_html = _render_inline_tokens(renderer, content_tokens, env)
+        parts.append(
+            f'<article class="summary-card summary-card--{mod}">'
+            f'<h3 class="summary-card-title">'
+            f'<span class="summary-step" aria-hidden="true">{step_num}</span>'
+            f"<span>{escape(label)}</span>"
+            f"</h3>"
+            f'<p class="summary-card-body">{body_html}</p>'
+            f"</article>"
+        )
+    parts.append("</div>")
+    if deliverable_html:
+        parts.append(
+            '<div class="summary-deliverable">'
+            '<h3 class="summary-deliverable-title">作成できる成果物</h3>'
+            f"{deliverable_html}"
+            "</div>"
+        )
+    parts.append("</section>\n")
+    return "".join(parts)
+
+
 def render_guide_html(
     source: Path,
     source_set: set[Path],
@@ -368,7 +489,65 @@ def render_guide_html(
         label = escape("".join(t.content for t in tokens[i + 1].children))
         toc.append(f'<li class="level-{level}"><a href="#{anchor}">{label}</a></li>')
 
-    body = renderer.renderer.render(tokens, renderer.options, {"current_source": source})
+    env = {"current_source": source}
+    blocks = _split_top_level_blocks(tokens)
+    first_heading_idx = len(blocks)
+    for idx in range(1, len(blocks)):
+        if blocks[idx][0].type == "heading_open":
+            first_heading_idx = idx
+            break
+
+    intro_blocks = blocks[1:first_heading_idx]
+    summary_start = None
+    card_contents: list[list] = []
+    for idx in range(len(intro_blocks) - 2):
+        c1 = _extract_labeled_paragraph(intro_blocks[idx], {LEAD_SUMMARY_CARDS[0][1]})
+        c2 = _extract_labeled_paragraph(intro_blocks[idx + 1], {LEAD_SUMMARY_CARDS[1][1]})
+        c3 = _extract_labeled_paragraph(intro_blocks[idx + 2], {LEAD_SUMMARY_CARDS[2][1]})
+        if c1 and c2 and c3:
+            summary_start = idx
+            card_contents = [c1[1], c2[1], c3[1]]
+            break
+
+    if summary_start is not None:
+        kicker_tokens = None
+        meta_end = summary_start
+        if summary_start > 0:
+            maybe_kicker = _extract_kicker_paragraph(intro_blocks[summary_start - 1])
+            if maybe_kicker is not None:
+                kicker_tokens = maybe_kicker
+                meta_end = summary_start - 1
+
+        summary_end = summary_start + 3
+        deliverable_html = None
+        if summary_end < len(intro_blocks):
+            deliv = _extract_labeled_paragraph(intro_blocks[summary_end], DELIVERABLE_LABELS)
+            if deliv is not None:
+                if deliv[1]:
+                    deliverable_html = f"<p>{_render_inline_tokens(renderer, deliv[1], env)}</p>"
+                    summary_end += 1
+                elif (
+                    summary_end + 1 < len(intro_blocks)
+                    and intro_blocks[summary_end + 1][0].type == "bullet_list_open"
+                ):
+                    deliverable_html = _render_blocks(renderer, [intro_blocks[summary_end + 1]], env)
+                    summary_end += 2
+
+        html_parts = [_render_blocks(renderer, [blocks[0]], env)]
+        meta_blocks = intro_blocks[:meta_end]
+        if meta_blocks:
+            html_parts.append(f'<div class="doc-meta">\n{_render_blocks(renderer, meta_blocks, env)}</div>\n')
+        html_parts.append(
+            _render_lead_summary_section(renderer, env, kicker_tokens, card_contents, deliverable_html)
+        )
+        toc.insert(0, '<li class="level-2"><a href="#lead-summary">この記事の要点</a></li>')
+        remaining_blocks = intro_blocks[summary_end:] + blocks[first_heading_idx:]
+        if remaining_blocks:
+            html_parts.append(_render_blocks(renderer, remaining_blocks, env))
+        body = "".join(html_parts)
+    else:
+        body = renderer.renderer.render(tokens, renderer.options, env)
+
     # 単独図解ブロックの <p><figure ...>...</figure></p> を妥当なHTML5へ整形
     body = re.sub(
         r"<p>(<figure class=\"diagram-figure\">.*?</figure>)</p>",

@@ -179,6 +179,60 @@ class GuideBuildTest(unittest.TestCase):
             expected_b64 = base64.b64encode(svg_lf.encode("utf-8")).decode("ascii")
             self.assertIn(f'href="data:image/svg+xml;base64,{expected_b64}"', html_crlf)
 
+    def test_renders_lead_summary_cards_and_doc_meta(self):
+        tmp, root = self._make_temp_repo()
+        with tmp:
+            g_dir = root / "docs" / "guides" / "sample"
+            g_dir.mkdir(parents=True)
+            g = g_dir / "01_sample.md"
+            g2 = g_dir / "02_other.md"
+            g2.write_text("# 他ガイド\n", encoding="utf-8")
+            g.write_text(
+                "# サンプル実務ガイド\n\n"
+                "> **版・情報基準日**：第1.0版 ／ 2026年12月26日\n\n"
+                "**最初の15分で確認すること（実務提案）**\n\n"
+                "**何が分かったか**　結論Aが分かりました。\n\n"
+                "**自治体にどう関係するか**　主管課の確認が漏れると対応が遅れます。\n\n"
+                "**明日から何をすればよいか**　[他ガイド](02_other.md)を開いて確認します。\n\n"
+                "**作成できる成果物**　確認記録メモ。\n\n"
+                "## 1. 本文\n\n詳細です。\n",
+                encoding="utf-8",
+            )
+            html = render_guide_html(g, {g.resolve(), g2.resolve()}, root)
+            self.assertIn('<div class="doc-meta">', html)
+            self.assertIn('<section class="lead-summary">', html)
+            self.assertIn('<h2 id="lead-summary" class="lead-summary-title">この記事の要点</h2>', html)
+            self.assertIn('<p class="lead-summary-kicker">最初の15分で確認すること（実務提案）</p>', html)
+            self.assertIn('summary-card--finding', html)
+            self.assertIn('summary-card--impact', html)
+            self.assertIn('summary-card--action', html)
+            self.assertIn('<span class="summary-step" aria-hidden="true">01</span><span>何が分かったか</span>', html)
+            self.assertIn('<a href="02_other.html">他ガイド</a>', html)
+            self.assertIn('<div class="summary-deliverable"><h3 class="summary-deliverable-title">作成できる成果物</h3><p>確認記録メモ。</p></div>', html)
+            self.assertIn('<li class="level-2"><a href="#lead-summary">この記事の要点</a></li>\n<li class="level-2"><a href="#section-1">1. 本文</a></li>', html)
+
+    def test_renders_lead_summary_with_bullet_list_deliverables(self):
+        tmp, root = self._make_temp_repo()
+        with tmp:
+            g_dir = root / "docs" / "guides" / "sample"
+            g_dir.mkdir(parents=True)
+            g = g_dir / "01_sample.md"
+            g.write_text(
+                "# サンプル研究\n\n"
+                "**何が分かったか**　事実1。\n\n"
+                "**自治体にどう関係するか**　影響1。\n\n"
+                "**明日から何をすればよいか**　行動1。\n\n"
+                "**作成できる成果物**\n"
+                "- 成果物A\n"
+                "- 成果物B\n\n"
+                "## 1. 詳細\n",
+                encoding="utf-8",
+            )
+            html = render_guide_html(g, {g.resolve()}, root)
+            self.assertNotIn('<div class="doc-meta">', html)
+            self.assertNotIn('<p class="lead-summary-kicker">', html)
+            self.assertIn('<div class="summary-deliverable"><h3 class="summary-deliverable-title">作成できる成果物</h3><ul>\n<li>成果物A</li>\n<li>成果物B</li>\n</ul>\n</div>', html)
+
 
 if __name__ == "__main__":
     unittest.main()
