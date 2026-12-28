@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
-<title>国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1.1版）</title>
+<title>国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1.2版）</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
 <style>
 * { box-sizing: border-box }
@@ -144,37 +144,41 @@ main > footer { margin-top: 3em; color: #435773 }
 <li class="level-3"><a href="#section-8">3.1 攻撃側・防御側のAI活用（実観測・実験・予測の区別）</a></li>
 <li class="level-3"><a href="#section-9">3.2 AIアプリケーション・AIエージェント固有のリスク枠組み（2025〜2026年）</a></li>
 <li class="level-4"><a href="#section-10">OWASP Top 10 for Agentic Applications（2026年版：ASI01〜ASI10）と自治体設計の要点</a></li>
-<li class="level-2"><a href="#section-11">4. ゼロデイ・既知脆弱性悪用と優先順位付け（CVSS / KEV / EPSS）</a></li>
-<li class="level-3"><a href="#section-12">4.1 2026年の国際トレンド：パッチ適用期限の極端な短縮と「修正前の侵害調査」</a></li>
-<li class="level-3"><a href="#section-13">4.2 CVSS v4.0・CISA KEV・FIRST EPSS v5 の役割分担と限界</a></li>
-<li class="level-3"><a href="#section-14">4.3 脆弱性情報を受けた際の判断例（架空シナリオ・独自提案）</a></li>
-<li class="level-2"><a href="#section-15">5. 境界機器（VPN/FW）・認証・API・クラウド・OSSサプライチェーン</a></li>
-<li class="level-3"><a href="#section-16">5.1 境界機器（VPN・ファイアウォール・ルータ）の集中標的とEOS対策</a></li>
-<li class="level-3"><a href="#section-17">5.2 認証・ソーシャルエンジニアリングの高度化（メール依存からの脱却）</a></li>
-<li class="level-3"><a href="#section-18">5.3 API・クラウド・OSSサプライチェーンの3つの境界</a></li>
-<li class="level-2"><a href="#section-19">6. 海外の法制度・標準・基準と国内制度との切り分け</a></li>
-<li class="level-2"><a href="#section-20">7. 日本の自治体実務への還元と既存資料への反映候補（Issue #15 向け）</a></li>
-<li class="level-3"><a href="#section-21">7.1 海外動向の国内自治体への還元マトリクス</a></li>
-<li class="level-3"><a href="#section-22">7.2 既存資料への反映候補（Issue #15 向け申し送り）</a></li>
-<li class="level-2"><a href="#section-23">8. 独立技術検証候補（Issue #20 向け・未実施）</a></li>
-<li class="level-2"><a href="#section-24">9. Q&amp;A・未確認事項・公開出典一覧</a></li>
-<li class="level-3"><a href="#section-25">9.1 自治体現場のよくある疑問（Q&amp;A）</a></li>
-<li class="level-3"><a href="#section-26">9.2 未確認事項（今後の継続調査・確認対象）</a></li>
-<li class="level-3"><a href="#section-27">9.3 参考資料・公開出典一覧</a></li>
-<li class="level-2"><a href="#section-28">ライセンス・免責事項</a></li>
+<li class="level-4"><a href="#section-11">2026年後半のAIエージェント・関連サプライチェーン公表事例（実観測・民間公表／IPA整理）</a></li>
+<li class="level-2"><a href="#section-12">4. ゼロデイ・既知脆弱性悪用と優先順位付け（CVSS / KEV / EPSS）</a></li>
+<li class="level-3"><a href="#section-13">4.1 2026年の国際トレンド：パッチ適用期限の極端な短縮と「修正前の侵害調査」</a></li>
+<li class="level-3"><a href="#section-14">4.2 CVSS v4.0・CISA KEV・FIRST EPSS v5 の役割分担と限界</a></li>
+<li class="level-3"><a href="#section-15">4.3 脆弱性情報を受けた際の判断例（架空シナリオ・独自提案）</a></li>
+<li class="level-2"><a href="#section-16">5. 境界機器（VPN/FW）・認証・API・クラウド・OSSサプライチェーン</a></li>
+<li class="level-3"><a href="#section-17">5.1 境界機器（VPN・ファイアウォール・ルータ）の集中標的とEOS対策</a></li>
+<li class="level-3"><a href="#section-18">5.2 認証・ソーシャルエンジニアリングの高度化（メール依存からの脱却）</a></li>
+<li class="level-3"><a href="#section-19">5.3 API・クラウド・OSSサプライチェーンの3つの境界</a></li>
+<li class="level-2"><a href="#section-20">6. 海外の法制度・標準・基準と国内制度との切り分け</a></li>
+<li class="level-2"><a href="#section-21">7. 日本の自治体実務への還元と既存資料への反映候補（Issue #15 向け）</a></li>
+<li class="level-3"><a href="#section-22">7.1 海外動向の国内自治体への還元マトリクス</a></li>
+<li class="level-3"><a href="#section-23">7.2 既存資料への反映候補（Issue #15 向け申し送り）</a></li>
+<li class="level-2"><a href="#section-24">8. 独立技術検証候補（Issue #20 向け・未実施）</a></li>
+<li class="level-2"><a href="#section-25">9. Q&amp;A・未確認事項・公開出典一覧</a></li>
+<li class="level-3"><a href="#section-26">9.1 自治体現場のよくある疑問（Q&amp;A）</a></li>
+<li class="level-3"><a href="#section-27">9.2 未確認事項（今後の継続調査・確認対象）</a></li>
+<li class="level-3"><a href="#section-28">9.3 参考資料・公開出典一覧</a></li>
+<li class="level-2"><a href="#section-29">ライセンス・免責事項</a></li>
 </ul></details></nav>
 <main id="main" tabindex="-1">
 <article>
-<h1>国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1.1版）</h1>
+<h1>国際サイバー脅威・AIセキュリティ動向 実務ガイド（第1.2版）</h1>
 <div class="doc-meta">
 <blockquote>
 <p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）<br />
 <strong>収録先</strong>：<code>docs/research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.md</code><br />
-<strong>版・情報基準日</strong>：第1.1版 ／ 2026年（令和8年）12月17日<br />
+<strong>版・情報基準日</strong>：第1.2版 ／ 2026年（令和8年）12月28日<br />
 <strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
 </blockquote>
 <blockquote>
 <p><strong>改訂記録</strong>　第1.1版（2026年12月23日）「生成AIの連携権限を確認する」を追加。情報基準日は変更なし。</p>
+</blockquote>
+<blockquote>
+<p><strong>改訂記録</strong>　第1.2版（2026年12月28日）デジタル庁「第7回先進的AI利活用アドバイザリーボード」資料2（2026年12月25日公表）に基づき、2026年後半のAIエージェント・サプライチェーン公表事例（IPA「AIセキュリティ短信」2026年11・12月号整理）および諸外国政府のAI調達・利用ルール（米国GSA GSAR 552.239-7001、英国政府AIリスク管理ツールキット、シンガポール政府個人向けAIエージェント利用ガイダンス）を追記。</p>
 </blockquote>
 </div>
 <section class="lead-summary"><div class="lead-summary-header"><h2 id="lead-summary" class="lead-summary-title">この記事の要点</h2><p class="lead-summary-kicker">生成AIの連携権限を確認する（実務提案）</p></div><div class="summary-grid"><article class="summary-card summary-card--finding"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">01</span><span>何が分かったか</span></h3><p class="summary-card-body">海外で悪用が確認されたという情報だけでは、自庁への影響は決まりません。AIを使う業務でも、文章の下書きまでか、庁内文書の検索や外部への送信までできるかで、誤作動した場合の影響が変わります（第3・4章）。</p></article><article class="summary-card summary-card--impact"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">02</span><span>自治体にどう関係するか</span></h3><p class="summary-card-body">例えば住民からの問合せに対する回答案を作る場合、担当外の資料まで検索できる設定や、確認前に返信できる設定があると、誤った回答や情報の流出につながりかねません。</p></article><article class="summary-card summary-card--action"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">03</span><span>明日から何をすればよいか</span></h3><p class="summary-card-body">生成AIを使う業務を一つ選び、主管課と情報システム担当が利用申請書と管理画面を照合します。未導入なら、下の確認表を試行前の質問に使えます。</p></article></div><div class="summary-deliverable"><h3 class="summary-deliverable-title">作成できる成果物</h3><p>生成 AI の連携権限確認メモと、悪用報告製品に関する事業者への照会記録（下の確認表と第 1 章を使用）。</p></div></section>
@@ -571,17 +575,24 @@ main > footer { margin-top: 3em; color: #435773 }
 </tbody>
 </table></div>
 <p>※プロンプトインジェクション防御は「完全に遮断する」前提に立たず（静的テストで高防御率を示した手法でも適応的攻撃で突破される研究報告がある）、<strong>侵入・誘導されても被害が拡大しない権限分離・最小エージェンシー・承認ゲート設計</strong>を中核に置くことが国際的な合意になっています。</p>
+<h4 id="section-11">2026年後半のAIエージェント・関連サプライチェーン公表事例（実観測・民間公表／IPA整理）</h4>
+<p>デジタル庁「第7回先進的AI利活用アドバイザリーボード」資料2（2026年12月25日公表）では、IPA「AIセキュリティ短信」（2026年11月号・12月号）を基に、AIエージェントおよび周辺基盤の具体的な事故・サプライチェーン事例が整理されています。いずれも民間事業者の公表事例であり発生頻度の統計ではありませんが、自治体での導入審査・委託管理の観点に直結します。</p>
+<ul>
+<li><strong>非信頼フォルダ内の悪意ある指示ファイル追従（2026年10月26日公表）</strong>：顧客端末の <code>Downloads</code> フォルダに置かれた悪意ある指示ファイルをAIコーディングエージェントが起動時に読み込み、悪性パッケージの導入を試みた事案。対策として、非信頼ディレクトリでエージェントを起動しないこと、承認ゲートとサンドボックスを有効に保つことが挙げられています。</li>
+<li><strong>AI推論基盤への不正アクセスとZDR契約違反残存（2026年11月10日公表）</strong>：AI推論基盤事業者（Fireworks AI）への不正アクセスが利用企業（Notion・Uber・Cursor等）へ波及し、ゼロデータ保持（ZDR）契約に反して基盤側にデータが残存していた事案が公表されました。契約条項の確認に加え、「実個人情報・極秘情報を入力しない」「APIキーを速やかにローテーションできる」構造が不可欠です。</li>
+<li><strong>公式パッケージ汚染・ビルド基盤からのAIキー優先窃取（2026年11月11日・18日公表）</strong>：Microsoftの公式PyPIパッケージ（<code>agent-framework</code> 1.26.1/1.26.2）への情報窃取コード混入（同日削除）、およびクラウドホスティング事業者のビルド基盤侵害で顧客のAIプロバイダキーが優先的に窃取・悪用された事案が報告されています。</li>
+</ul>
 <hr />
-<h2 id="section-11">4. ゼロデイ・既知脆弱性悪用と優先順位付け（CVSS / KEV / EPSS）</h2>
+<h2 id="section-12">4. ゼロデイ・既知脆弱性悪用と優先順位付け（CVSS / KEV / EPSS）</h2>
 <p>本資料では、修正プログラム提供前の悪用を<strong>ゼロデイ悪用</strong>、修正提供後も未更新環境を狙うものを<strong>既知脆弱性の悪用</strong>として区別します。同一の脆弱性であっても、悪用状況の進展により必要な対応は変化します。</p>
-<h3 id="section-12">4.1 2026年の国際トレンド：パッチ適用期限の極端な短縮と「修正前の侵害調査」</h3>
+<h3 id="section-13">4.1 2026年の国際トレンド：パッチ適用期限の極端な短縮と「修正前の侵害調査」</h3>
 <p>2026年6月10日、米CISAは <strong>Binding Operational Directive（BOD）26-04「Prioritizing Security Updates Based on Risk」</strong> を発出し、従来のBOD 19-02およびBOD 22-01を廃止・統合しました（実施ガイダンスは2026年12月10日更新）。※BOD 26-04は米国連邦行政機関（FCEB）に対する義務であり、日本の自治体への法的義務ではありませんが、実務設計の参考として極めて示唆に富みます。</p>
 <ul>
 <li><strong>リスクに応じた5段階の対応区分</strong>：BOD 26-04はKEV掲載脆弱性全般へ一律の短期期限やフォレンジックトリアージを課すものではなく、<strong>資産の外部公開状況、悪用確認状況、攻撃の自動化可能性、技術的影響</strong>に応じて、①<strong>3日以内＋フォレンジックトリアージ</strong>、②<strong>3日以内</strong>、③<strong>14日以内</strong>、④<strong>60日以内</strong>、⑤<strong>次回のシステム更新時</strong>の5区分で対応を振り分けています（例：2026年12月16日のKEV 22件追加では18件が3日後期限、うち半数超の14件は2025年以前公表の既知脆弱性）。</li>
 <li><strong>フォレンジックトリアージの適用条件と開始目安</strong>：BOD 26-04実施ガイダンスでは、トリアージ対象となる高リスクKEV項目について、<strong>KEV追加から24〜48時間以内を証拠分析の推奨開始目安</strong>（一律の調査完了期限ではない）とし、揮発性・非揮発性データの証拠保全と侵害有無のトリアージ（不正アクセス、横展開、永続化、データ持ち出しの確認）を修正・封じ込めと連携して実施する手順を示しています。</li>
 <li><strong>日本の自治体への適用（独自提案）</strong>：上記の5区分・開始目安は米国連邦機関向けの指令要件であり日本の自治体への法的義務ではありませんが、本プロジェクトでは安全側の実務提案として、悪用確認済みの公開機器・委託先システムではパッチ適用と並行して「修正前の侵害有無確認」を委託先へ照会することを推奨します。</li>
 </ul>
-<h3 id="section-13">4.2 CVSS v4.0・CISA KEV・FIRST EPSS v5 の役割分担と限界</h3>
+<h3 id="section-14">4.2 CVSS v4.0・CISA KEV・FIRST EPSS v5 の役割分担と限界</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -612,7 +623,7 @@ main > footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-14">4.3 脆弱性情報を受けた際の判断例（架空シナリオ・独自提案）</h3>
+<h3 id="section-15">4.3 脆弱性情報を受けた際の判断例（架空シナリオ・独自提案）</h3>
 <p>同日に次の3件の通知を受けた場合、点数を単純合算して一列に並べるのではなく、<strong>具体的な侵害兆候・実悪用・到達性</strong>で初動を振り分けます。</p>
 <ol>
 <li><strong>不審な管理操作の兆候あり・修正パッチ未提供（ゼロデイ疑い）</strong>：KEV掲載を待たず、直ちに自団体の事故対応窓口へ連絡し、揮発性ログを含む証跡を保全します。公式の緩和策と業務影響を確認し、接続制限・一時停止の可否を責任者が判断します。</li>
@@ -620,22 +631,22 @@ main > footer { margin-top: 3em; color: #435773 }
 <li><strong>CVSS基本値が高い・委託先から「対象機能は無効」との回答</strong>：該当バージョン、設定の根拠（設定値・証跡）、過去に有効だった期間の有無、および別経路の有無を確認します。非該当と判定する場合も理由と機能変更時の再判定条件を記録し、根拠が届くまでは「未確認」として管理します。</li>
 </ol>
 <hr />
-<h2 id="section-15">5. 境界機器（VPN/FW）・認証・API・クラウド・OSSサプライチェーン</h2>
-<h3 id="section-16">5.1 境界機器（VPN・ファイアウォール・ルータ）の集中標的とEOS対策</h3>
+<h2 id="section-16">5. 境界機器（VPN/FW）・認証・API・クラウド・OSSサプライチェーン</h2>
+<h3 id="section-17">5.1 境界機器（VPN・ファイアウォール・ルータ）の集中標的とEOS対策</h3>
 <p>ENISA 2026およびCERT-EU 2025の双方で、ファイアウォール・VPNアプライアンス・ネットワーク管理機器等の<strong>エッジ（境界）機器</strong>が依然として最も影響の大きい初期侵入経路であることが報告されています（Fortinet、Ivanti、Cisco、Palo Alto、Citrix等の製品群が繰り返し標的化）。</p>
 <ul>
 <li><strong>CISA BOD 26-02（2026年2月5日発出）「Mitigating Risk From End-of-Support Edge Devices」</strong>（米国FCEB機関向け義務・CISA/FBI/NCSCが全組織へ準拠を推奨）：サポート終了（EOS）の境界機器およびファームウェアはパッチ提供が止まり国家関連主体等の侵入口となるため、棚卸し・サポート期限管理を行い、18か月以内に撤去・更改することを求めています。</li>
 <li><strong>緊急指令の頻発</strong>：2025年9月の <code>ED 25-03</code>（Cisco ASA/FTD、2026年4月改訂）、2025年10月の <code>ED 26-01</code>（F5）、2026年2月の <code>ED 26-03</code>（Cisco SD-WAN、3月改訂）など、境界機器への緊急対応が連続しています。</li>
 <li><strong>日本の自治体での実務ポイント</strong>：庁内設置機器だけでなく、<strong>委託先の保守用VPNやクラウド接続ゲートウェイのEOSL（サポート終了日）</strong>を把握し、管理画面のインターネット露出遮断・機器外へのログ転送（SIEM等）を徹底します。</li>
 </ul>
-<h3 id="section-17">5.2 認証・ソーシャルエンジニアリングの高度化（メール依存からの脱却）</h3>
+<h3 id="section-18">5.2 認証・ソーシャルエンジニアリングの高度化（メール依存からの脱却）</h3>
 <p>CERT-EU 2025およびENISA 2026は、従来の「メール添付・リンク型フィッシング」から、MFAをすり抜ける手口への明確な移行を観測しています。</p>
 <ul>
 <li><strong>AiTM（Adversary-in-the-Middle）フィッシング</strong>：Tycoon 2FA等のPhaaS（Phishing-as-a-Service）キットが中継プロキシとしてセッションCookieを窃取し、一般的なTOTP/SMS型のMFAを突破します。耐フィッシングMFA（FIDO2 / パスキー）への移行が国際的な推奨軸（英国NCSC Annual Review 2026、CERT-EU 2025）です。</li>
 <li><strong>ClickFix（偽エラー修復誘導）</strong>：ブラウザの偽エラーや偽CAPTCHAを表示し、利用者に自ら悪意あるコマンドを実行させる手口が2025年を通じて拡大しました。</li>
 <li><strong>音声フィッシング（vishing）・OAuth悪用・デバイスコード悪用</strong>：電話やメッセージアプリで職員へ接触し、正規の認証画面や悪意あるOAuthアプリ承認へ誘導する手口（例：CERT-EUが言及したUNC6040による90組織超へのSalesforce向け悪意あるOAuth承認誘導）。職員研修では「メールの日本語の不自然さ」に頼る訓練だけでなく、<strong>「登録済みの公式連絡先へ折り返し確認する」「見慣れないOAuth権限承認・コマンド実行要求を拒否する」</strong>実務訓練への更新が有効です。</li>
 </ul>
-<h3 id="section-18">5.3 API・クラウド・OSSサプライチェーンの3つの境界</h3>
+<h3 id="section-19">5.3 API・クラウド・OSSサプライチェーンの3つの境界</h3>
 <p>調達・システム更新時に自治体が見落としやすい3領域と、受領すべき証跡の例を整理します。</p>
 <div class="scroll"><table>
 <thead>
@@ -664,7 +675,7 @@ main > footer { margin-top: 3em; color: #435773 }
 </tbody>
 </table></div>
 <hr />
-<h2 id="section-19">6. 海外の法制度・標準・基準と国内制度との切り分け</h2>
+<h2 id="section-20">6. 海外の法制度・標準・基準と国内制度との切り分け</h2>
 <p>海外のサイバーセキュリティ法制度・基準は、日本の自治体に直接の法的義務を課すものではありませんが、<strong>調達するグローバル製品（クラウド・ネットワーク機器・ソフトウェア）の仕様や脆弱性報告の標準</strong>を規定するため、中長期の調達・運用設計に大きく影響します。</p>
 <div class="scroll"><table>
 <thead>
@@ -700,11 +711,29 @@ main > footer { margin-top: 3em; color: #435773 }
 <td style="text-align:left">ガバナンス（Govern）を中核とした6機能での抜け漏れ点検、敵対的ML対策、AIサイバープロファイル。</td>
 <td style="text-align:left">任意参照枠組み。自庁のポリシーや自己点検（<a href="../../../guides/architecture/07_local-government-security-architecture-guide.html">07</a>・<a href="../../../guides/governance/08_local-government-cybersecurity-governance-guide.html">08</a>）の抜け漏れ確認に活用できる。</td>
 </tr>
+<tr>
+<td style="text-align:left"><strong>米国 GSA 調達条項 <code>GSAR 552.239-7001</code></strong>&lt;br&gt;（LLM型AIシステムにおけるデータの基本的保護）</td>
+<td style="text-align:left">2026年10月19日発効（GSAクラス・デビエーション <code>RGO-2026-01</code> による先行適用）、2026年11月12日MAS追加。</td>
+<td style="text-align:left">政府データ・カスタム開発成果物の政府帰属、第三者LLMの学習・商業利用禁止、標準形式（JSON/XML等）でのデータ持ち出し、セキュリティインシデントおよび<strong>条項の重大な違反の72時間以内報告義務</strong>（CISA・契約担当官宛て）。</td>
+<td style="text-align:left">日本の自治体への義務ではない。国内の委託開発・AI調達仕様書で「学習禁止だけでなく契約違反時の報告義務・データ可搬性・成果物帰属」を明記する参考になる。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>英国政府「政府機関向けAIリスク管理ツールキット」</strong></td>
+<td style="text-align:left">2026年9月8日公開（HTMLガイダンス＋Excelワークブック）。</td>
+<td style="text-align:left">AIプロジェクトのリスク特定・評価・対策・進捗を記録し、対策前後のリスク変化と担当者別分布をダッシュボードで継続管理する公共部門向けツール。</td>
+<td style="text-align:left">日本の自治体への義務ではない。対策後の残存リスクまで台帳で継続管理する運用設計の参考になる。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>シンガポール政府「個人向けAIエージェント利用に係るガイダンス（SAFER）」</strong></td>
+<td style="text-align:left">2026年11月6日発行（CSA・GovTech・IMDA）。</td>
+<td style="text-align:left">アクセス範囲制限、読み取り専用・限定権限から開始、<strong>行動制限の指示文だけに依存せずアプリ層の設定で権限管理</strong>、異常時の接続解除、AIエージェント経由であることの明示の5ステップ。</td>
+<td style="text-align:left">日本の自治体への義務ではない。職員向け研修や庁内ガイドラインで「プロンプト任せにしない技術制御」を説明する参考になる。</td>
+</tr>
 </tbody>
 </table></div>
 <hr />
-<h2 id="section-20">7. 日本の自治体実務への還元と既存資料への反映候補（Issue #15 向け）</h2>
-<h3 id="section-21">7.1 海外動向の国内自治体への還元マトリクス</h3>
+<h2 id="section-21">7. 日本の自治体実務への還元と既存資料への反映候補（Issue #15 向け）</h2>
+<h3 id="section-22">7.1 海外動向の国内自治体への還元マトリクス</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -747,7 +776,7 @@ main > footer { margin-top: 3em; color: #435773 }
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-22">7.2 既存資料への反映候補（Issue #15 向け申し送り）</h3>
+<h3 id="section-23">7.2 既存資料への反映候補（Issue #15 向け申し送り）</h3>
 <ul>
 <li><strong>AI脆弱性診断ガイド（01・02・03・05）</strong>：トリアージ基準への「KEV＋EPSS v5＋修正前フォレンジックトリアージ」の補足、およびAIエージェント・MCP利用時の確認観点としてOWASP Agentic Top 10（ASI01〜ASI10）・最小エージェンシー原則への参照追加。</li>
 <li><strong>自治体ネットワーク・アーキテクチャガイド（07）</strong>：境界機器のEOSL撤去管理（CISA BOD 26-02の考え方）および耐フィッシングMFA（パスキー/FIDO2）の位置づけ補足。</li>
@@ -755,7 +784,7 @@ main > footer { margin-top: 3em; color: #435773 }
 <li><strong>一般職員・管理職向け研修教材（<code>docs/training/</code>）</strong>：メールの不自然さ依存から脱却した、ClickFix・音声フィッシング・OAuth承認悪用・AI過信（ASI09）への対処シナリオ追加。</li>
 </ul>
 <hr />
-<h2 id="section-23">8. 独立技術検証候補（Issue #20 向け・未実施）</h2>
+<h2 id="section-24">8. 独立技術検証候補（Issue #20 向け・未実施）</h2>
 <p>以下の検証は<strong>現時点で未実施</strong>です。具体的な実施計画は、Issue #20 で確定した共通手順（<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/methodology/README.md">独立技術検証の進め方（lab/methodology/README.md）</a>）に沿って個別の後続Issueとして設計します。</p>
 <div class="scroll"><table>
 <thead>
@@ -789,8 +818,8 @@ main > footer { margin-top: 3em; color: #435773 }
 </table></div>
 <p><strong>独立検証の必須安全条件（<code>planning/research-policy.md</code> 準拠）</strong>：すべての検証は許可された隔離環境で外部通信を遮断して実施し、実在の自治体データ・宛先・認証情報は一切使用しません。権限逸脱や外部通信の試行を検知した場合は即時停止し担当者へ報告します。ツール版・モデル版・試行数・費用・未判定・失敗例を記録し、人が正解と照合します。架空環境の結果を実運用の安全性保証には使いません。</p>
 <hr />
-<h2 id="section-24">9. Q&amp;A・未確認事項・公開出典一覧</h2>
-<h3 id="section-25">9.1 自治体現場のよくある疑問（Q&amp;A）</h3>
+<h2 id="section-25">9. Q&amp;A・未確認事項・公開出典一覧</h2>
+<h3 id="section-26">9.1 自治体現場のよくある疑問（Q&amp;A）</h3>
 <ul>
 <li><strong>Q1. CISA KEV に載っていない脆弱性なら、急いで対応しなくてもよいのでしょうか？</strong><br />
 A. そうとは限りません。KEVは「米CISAが悪用を確認して登録したカタログ」であり、未掲載であっても悪用されていない証明にはなりません。自庁の公開機器で不審な兆候がある場合や、ベンダーから悪用確認の緊急注意喚起が出ている場合は、KEV掲載を待たずに初動（証跡保全・緩和策・遮断判断）を行います。</li>
@@ -803,7 +832,7 @@ A. 入力フィルタや防御プロンプトだけで完全に防ぐことは�
 <li><strong>Q5. 民間セキュリティベンダーの脅威レポートは参考にしてはいけないのですか？</strong><br />
 A. 最新の攻撃手口を把握するうえで有用ですが、そのまま一般化せず「自社顧客・製品からの観測範囲に限られる」「防御製品の販売という利害がある」という前提を置いて読む必要があります。公的機関（CISA・ENISA・CERT-EU・NCSC・IPA・JPCERT/CC等）の一次情報と照合して活用してください。</li>
 </ul>
-<h3 id="section-26">9.2 未確認事項（今後の継続調査・確認対象）</h3>
+<h3 id="section-27">9.2 未確認事項（今後の継続調査・確認対象）</h3>
 <p>本ガイド作成時点（2026年12月17日）において、公開一次情報から確定できなかった事項は以下のとおりです。推測で補完せず、今後の継続更新（後続Issue）で確認・反映します。</p>
 <ol>
 <li><strong>ENISA Threat Landscape 2026 公式PDF本体の逐条精査</strong>：本資料では2026年9月22日公表の主要指標（8,257件、公共行政32%・うちイデオロギー動機DDoS 82%、不正アクセス経路特定率5%・うち脆弱性悪用約60%、CVE 48,000件超・前年比22%増、NIS2対象73%、NIS360公共行政評価等）を公式発表・複数解説と照合して記載していますが、PDF本体全頁の直接精査は未完了です。</li>
@@ -811,8 +840,8 @@ A. 最新の攻撃手口を把握するうえで有用ですが、そのまま�
 <li><strong>英国図書館（British Library）復旧案内ページの初出日</strong>：2024年3月の報告書に言及する案内本文は確認していますが、ウェブページ自体の初出日は未確認です。</li>
 <li><strong>民間レポート（Google GTIG等）の個別事案に関する独立検証</strong>：民間事業者が公表した個別攻撃事案の再現性や国内自治体への波及頻度は独立に検証できていません。</li>
 </ol>
-<h3 id="section-27">9.3 参考資料・公開出典一覧</h3>
-<p>すべての出典について、基準日・確認日は <strong>2026年12月17日</strong> です。</p>
+<h3 id="section-28">9.3 参考資料・公開出典一覧</h3>
+<p>出典 No.1〜22 の確認日は <strong>2026年12月17日</strong>、出典 No.23 の確認日は <strong>2026年12月28日</strong> です。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -955,14 +984,20 @@ A. 最新の攻撃手口を把握するうえで有用ですが、そのまま�
 <td style="text-align:left">2026年8月24日更新</td>
 <td style="text-align:left">クラウド責任分担モデルの説明例（自社モデルであり他社契約には直接適用されない）。</td>
 </tr>
+<tr>
+<td style="text-align:left">23</td>
+<td style="text-align:left"><a href="https://www.digital.go.jp/councils/ai-advisory-board/583047cd-baad-4e0d-811c-06f6c8f8f71b">デジタル庁「第7回先進的AI利活用アドバイザリーボード」</a> ／ <a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/583047cd-baad-4e0d-811c-06f6c8f8f71b/5e75af19/20261225_meeting_ai-advisory_outline_02.pdf">資料2「我が国及び諸外国における生成AIに係る動向」</a></td>
+<td style="text-align:left">2026年12月25日公表（2026年12月28日確認）</td>
+<td style="text-align:left">米国GSAR 552.239-7001、英国政府AIリスク管理ツールキット、シンガポール政府SAFERガイダンス、およびIPA「AIセキュリティ短信」2026年11・12月号ベースのAIエージェント・サプライチェーン事例整理。</td>
+</tr>
 </tbody>
 </table></div>
 <hr />
-<h2 id="section-28">ライセンス・免責事項</h2>
+<h2 id="section-29">ライセンス・免責事項</h2>
 <ul>
 <li><strong>著作権・ライセンス</strong>：本資料のオリジナル部分（文章・構成・表・架空判断例・照会文例等）は、特に明記されたものを除き <strong>Creative Commons Attribution 4.0 International（CC BY 4.0）</strong> の下で公開されています（<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>）。再利用時は出典（LGUG-jp「LG-Security-Lab」・資料名・リポジトリURL）・ライセンス・改変の有無を表示してください。</li>
 <li><strong>第三者素材・引用資料の扱い</strong>：本資料に含まれる第三者の著作物、海外公的機関・標準化団体・民間事業者の資料の引用・要約部分、および外部リンク先のコンテンツ等には、本ライセンスによる権利の付与は行われません。各権利者の利用条件に従ってください。</li>
-<li><strong>免責事項</strong>：本資料は公開一次情報等に基づく一般的な研究・実務支援資料であり、特定の事業者・製品・サービスの推奨・保証、または個別案件に対する法的・技術的助言を行うものではありません。掲載する脅威動向・海外制度・基準等は基準日（2026年12月17日）時点の情報であり変更される場合があります。最終的なインシデント対応、調達仕様の策定、セキュリティ対策および残存リスク受容の決定は、各地方公共団体の責任において自団体の規程・契約および最新の公式情報をご確認のうえ行ってください。</li>
+<li><strong>免責事項</strong>：本資料は公開一次情報等に基づく一般的な研究・実務支援資料であり、特定の事業者・製品・サービスの推奨・保証、または個別案件に対する法的・技術的助言を行うものではありません。掲載する脅威動向・海外制度・基準等は基準日（2026年12月28日）時点の情報であり変更される場合があります。最終的なインシデント対応、調達仕様の策定、セキュリティ対策および残存リスク受容の決定は、各地方公共団体の責任において自団体の規程・契約および最新の公式情報をご確認のうえ行ってください。</li>
 </ul>
 </article>
 <footer><a href="#main">本文の先頭へ戻る</a>
