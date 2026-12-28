@@ -26,6 +26,7 @@ MGMT_SRC = slide_build.ROOT / "docs/training/management/2026/R8_management.src.h
 MGMT_VIEW_OUT = slide_build.ROOT / "docs/training/management/2026/R8_management_view.html"
 MGMT_EDIT_OUT = slide_build.ROOT / "docs/training/management/2026/R8_management.html"
 VIEWER_JS = ROOT / "tools/slides/scripts/viewer.js"
+EXERCISES_JS = ROOT / "tools/slides/scripts/exercises.js"
 
 
 def make_min_manuscript(body: str, meta_extra: str = "") -> str:
@@ -157,12 +158,14 @@ class SlideBuilderTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 slide_build.build_deck(src)
 
-    def test_viewer_js_syntax(self) -> None:
+    def test_script_syntax(self) -> None:
         node = shutil.which("node")
         if not node:
             self.skipTest("node is not available")
-        res = subprocess.run([node, "--check", str(VIEWER_JS)], capture_output=True, text=True)
-        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        for script in (VIEWER_JS, EDITOR_JS, EXERCISES_JS):
+            with self.subTest(script=script.name):
+                res = subprocess.run([node, "--check", str(script)], capture_output=True, text=True)
+                self.assertEqual(res.returncode, 0, msg=res.stderr)
 
     def test_print_and_study_sync_guards(self) -> None:
         built = slide_build.build_deck(STARTER_SRC)
@@ -196,9 +199,8 @@ class SlideBuilderTests(unittest.TestCase):
         )
         rc = slide_build.main(["--check", str(PUB_V11_SRC), "-o", str(PUB_V11_OUT)])
         self.assertEqual(rc, 0)
-        self.assertEqual(slide_build.FOUNDATION_VERSION, "1.2.0")
         self.assertIn('<meta name="lgsl-material-version" content="v1.1">', first)
-        self.assertIn('<meta name="lgsl-foundation-version" content="1.2.0">', first)
+        self.assertIn(f'<meta name="lgsl-foundation-version" content="{slide_build.FOUNDATION_VERSION}">', first)
         self.assertIn('data-show-layout-labels="false"', first)
         self.assertEqual(len(re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', first)), 25)
         self.assertEqual(len(re.findall(r'\bdata-note="[^"]+"', first)), 25)
@@ -244,13 +246,6 @@ class SlideBuilderTests(unittest.TestCase):
         rc = slide_build.main(["--check", "--watch", str(STARTER_SRC), "-o", str(STARTER_OUT)])
         self.assertEqual(rc, 2)
 
-
-    def test_editor_js_syntax(self) -> None:
-        node = shutil.which("node")
-        if not node:
-            self.skipTest("node is not available")
-        res = subprocess.run([node, "--check", str(EDITOR_JS)], capture_output=True, text=True)
-        self.assertEqual(res.returncode, 0, msg=res.stderr)
 
     def test_management_view_and_editable_deterministic(self) -> None:
         view_first = slide_build.build_deck(MGMT_SRC)

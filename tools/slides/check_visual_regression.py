@@ -46,6 +46,8 @@ import sys
 import tempfile
 import time
 import urllib.request
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import unquote, urlparse
@@ -774,6 +776,12 @@ def check_slide_deck(cdp: SimpleCDP, html_path: Path) -> dict[str, Any]:
 
 
 def run_checks(files: list[Path], allow_no_sandbox: bool = False) -> list[dict[str, Any]]:
+    with _browser_session(allow_no_sandbox) as cdp:
+        return [check_slide_deck(cdp, path) for path in files]
+
+
+@contextmanager
+def _browser_session(allow_no_sandbox: bool = False) -> Iterator[SimpleCDP]:
     chromium_bin = find_chromium()
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -831,7 +839,7 @@ def run_checks(files: list[Path], allow_no_sandbox: bool = False) -> list[dict[s
                 cdp.call("Runtime.enable")
                 cdp.call("Network.enable")
                 cdp.call("Fetch.enable", {"patterns": [{"urlPattern": "*"}]})
-                return [check_slide_deck(cdp, path) for path in files]
+                yield cdp
             finally:
                 cdp.close()
         finally:

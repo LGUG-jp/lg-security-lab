@@ -5,7 +5,8 @@
   root.classList.remove("no-js");
   root.classList.add("js-ready");
 
-  const slides = Array.from(document.querySelectorAll(".slide"));
+  const visibleSlides = () => Array.from(document.querySelectorAll("#stage section.slide:not([data-omitted])"));
+  let slides = visibleSlides();
   if (slides.length === 0) return;
 
   const toolbar = document.getElementById("toolbar");
@@ -50,7 +51,7 @@
   let rmNoticeDismissed = false;
   let printFormat = "16-9";
 
-  const hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
+  let hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
 
   function syncRevealButton() {
     if (!btnReveal) return;
@@ -284,15 +285,15 @@
     }
   }
 
-  document.querySelectorAll("button[data-toggle-target]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const open = btn.getAttribute("aria-expanded") !== "true";
-      setToggleState(btn, open);
-    });
+  viewport?.addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-toggle-target]");
+    if (btn) setToggleState(btn, btn.getAttribute("aria-expanded") !== "true");
   });
 
-  /* Populate TOC */
-  if (tocList) {
+  function populateToc() {
+    if (!tocList) return;
+    tocList.replaceChildren();
+    document.getElementById("toc-heading").textContent = `スライド目次（全${slides.length}枚）`;
     slides.forEach((s, idx) => {
       const li = document.createElement("li");
       const btn = document.createElement("button");
@@ -323,11 +324,31 @@
       btn.addEventListener("click", () => {
         tocDialog?.close();
         goToSlide(idx, "initial");
+        const destination = slides[idx];
+        destination.tabIndex = -1;
+        destination.focus({ preventScroll: true });
       });
       li.appendChild(btn);
       tocList.appendChild(li);
     });
   }
+  populateToc();
+
+  document.addEventListener("deck:refresh", () => {
+    const previous = slides[current];
+    previous.classList.remove("is-active");
+    slides = visibleSlides();
+    slides.forEach((slide, i) => {
+      const number = slide.querySelector(".slide-num");
+      if (number) number.textContent = `${String(i + 1).padStart(2, "0")} / ${slides.length}`;
+    });
+    hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
+    syncReducedMotionNotice();
+    populateToc();
+    observeSlides();
+    const index = slides.findIndex((s) => s === previous || (s.id && s.id === previous.id));
+    goToSlide(index < 0 ? current : index);
+  });
 
   /* Controls */
   themeSelect?.addEventListener("change", (e) => {
@@ -430,7 +451,7 @@
 
   /* Keyboard navigation (respecting focused interactive controls & modifiers) */
   document.addEventListener("keydown", (e) => {
-    if (tocDialog?.open || printDialog?.open || sourcesDialog?.open) return;
+    if (e.defaultPrevented || document.querySelector("dialog[open]")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const target = e.target instanceof Element ? e.target : null;
     if (target?.closest("select, input, textarea, [contenteditable='true']")) return;
@@ -469,7 +490,9 @@
   let touchStartX = null;
   let touchStartY = null;
   viewport?.addEventListener("touchstart", (e) => {
-    if (root.dataset.view !== "present" || e.touches.length !== 1) return;
+    touchStartX = null;
+    if (root.dataset.view !== "present" || e.touches.length !== 1 ||
+        e.target.closest("button, select, input, textarea, [contenteditable='true']")) return;
     const t = e.touches[0];
     touchStartX = t.clientX;
     touchStartY = t.clientY;
@@ -522,8 +545,11 @@
   });
 
   /* Track current slide while scrolling in Study mode */
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
+  let io;
+  function observeSlides() {
+    if (!("IntersectionObserver" in window)) return;
+    io?.disconnect();
+    io = new IntersectionObserver((entries) => {
       if (root.dataset.view !== "study") return;
       let best = null;
       for (const ent of entries) {
@@ -541,6 +567,7 @@
     }, { threshold: [0.35, 0.6] });
     slides.forEach((s) => io.observe(s));
   }
+  observeSlides();
 
   /* Observe viewport resize & reduced-motion preference changes */
   if ("ResizeObserver" in window && viewport) {

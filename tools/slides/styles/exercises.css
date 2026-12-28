@@ -1,0 +1,64 @@
+@layer modes {
+  [data-exercise] {
+    display: grid;
+    gap: 24px;
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+  [data-exercise="spots"] {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+  }
+  .exercise-map { position: relative; }
+  .exercise-map svg { display: block; width: 100%; height: auto; }
+  .exercise-results { display: grid; gap: 16px; }
+  .exercise-results p, .exercise-results h3 { margin: 0; }
+  .exercise-results h3 { font-size: 1em; color: var(--theme-primary); }
+  [data-answer], [data-panel], [data-hint], [data-prompt] {
+    padding: .5em .8em;
+    border-inline-start: 5px solid var(--theme-primary);
+    background: var(--theme-soft);
+  }
+  [data-answer], [data-hint], [data-prompt] { font-size: var(--fs-compact); }
+  .exercise-controls, .exercise-map button, [data-exercise] [data-prompt] { display: none; }
+
+  @media screen {
+    [data-view="study"] [data-exercise="spots"], .no-js [data-exercise="spots"] { grid-template-columns: 1fr; }
+    .js-ready[data-view="present"] [data-exercise-ready] .exercise-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    [data-exercise] :is(button, select) {
+      font: inherit;
+      font-size: var(--fs-compact);
+      font-weight: 700;
+      color: var(--theme-primary);
+      background: var(--surface-slide);
+      border: 3px solid currentColor;
+      border-radius: 12px;
+      min-height: 68px;
+      padding: .25em .6em;
+      cursor: pointer;
+    }
+    [data-exercise] button[aria-pressed="true"] {
+      background: var(--theme-primary);
+      color: var(--surface-slide);
+      text-decoration: underline;
+    }
+    [data-exercise] :is(button, select):focus-visible { outline: 4px solid var(--ink-primary); outline-offset: 3px; }
+    .js-ready[data-view="present"] [data-exercise-ready] .exercise-map button {
+      display: block;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      font-size: var(--fs-body);
+    }
+    .js-ready[data-view="present"] [data-exercise-ready] [data-prompt] { display: block; }
+    .js-ready[data-view="present"] [data-exercise-ready] [data-concealed] { display: none; }
+  }
+}

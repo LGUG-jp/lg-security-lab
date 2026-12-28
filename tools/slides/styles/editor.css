@@ -51,6 +51,62 @@
     background: var(--theme-accent);
     border-color: #ffffff;
   }
+  #ed-structure-dialog :focus-visible {
+    outline: 3px solid var(--theme-primary);
+    outline-offset: 2px;
+  }
+  #ed-structure-dialog .dialog-head :focus-visible {
+    outline-color: white;
+  }
+  #ed-structure-dialog :is(button, select, .ed-check, input:not([type="checkbox"])) {
+    min-block-size: 44px;
+  }
+  #ed-structure-dialog .dialog-body {
+    grid-template-columns: minmax(0, 1fr);
+    overscroll-behavior: contain;
+  }
+  #ed-structure-dialog .ed-fields {
+    min-inline-size: 0;
+    padding: 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+  }
+  .ed-field {
+    display: grid;
+    gap: 4px;
+    grid-template-columns: minmax(0, 1fr);
+    font-weight: 700;
+  }
+  .ed-field + .ed-field {
+    margin-block-start: 10px;
+  }
+  .ed-field :is(input, textarea, select) {
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: 6px;
+    background: var(--surface-slide);
+    color: var(--ink-primary);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    border: 1px solid var(--ink-muted);
+    border-radius: 4px;
+  }
+  .ed-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .ed-check input {
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+    accent-color: var(--theme-primary);
+  }
+  #ed-apply {
+    font-size: 16px;
+  }
   .ed-status {
     display: flex;
     flex-wrap: wrap;

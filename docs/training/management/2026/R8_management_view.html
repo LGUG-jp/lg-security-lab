@@ -3,7 +3,7 @@
   GENERATED FILE — DO NOT EDIT DIRECTLY.
   Source: docs/training/management/2026/R8_management.src.html
   Material Version: v1.1
-  Slide Foundation Version: 1.2.0
+  Slide Foundation Version: 1.3.0
   Build: python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o <output.html>
 -->
 <html lang="ja" class="no-js" data-theme="management" data-view="study" data-show-layout-labels="false">
@@ -12,8 +12,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="lgsl-material-version" content="v1.1">
-<meta name="lgsl-foundation-version" content="1.2.0">
-<title>令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）</title>
+<meta name="lgsl-foundation-version" content="1.3.0">
+<title>令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1）</title>
 <style>
 @layer tokens, base, layouts, components, deck, modes, print;
 
@@ -128,6 +128,9 @@
 
 /* LG-Security-Lab Common Slide Foundation — Base & Accessibility */
 @layer base {
+  /* 印刷・縦表示の全展開でも、構成から外したページは表示しない。 */
+  .slide[data-omitted] { display: none !important; }
+
   *, *::before, *::after {
     box-sizing: border-box;
   }
@@ -3548,7 +3551,7 @@
   <main class="deck-viewport" id="main-content">
     <div class="stage" id="stage">
 <!--
-  LG-Security-Lab 共通スライド基盤 v1.2.0 正本原稿
+  LG-Security-Lab 共通スライド基盤 v1.3.0 正本原稿
   教材: 令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）
   生成: python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management_view.html
 -->
@@ -3600,7 +3603,7 @@
   </div>
   <div class="hero-meta">
     <span><strong>対象</strong>管理職向け（部長級・課長級等）</span>
-    <span><strong>版数</strong>全国自治体共通版 v1.1（共通基盤 v1.2.0）</span>
+    <span><strong>版数</strong>全国自治体共通版 v1.1（共通基盤 v1.3.0）</span>
     <span><strong>所要時間</strong>個人受講 20〜30分／演習込み 約45分</span>
     <span><strong>ライセンス</strong>本文 CC BY 4.0 ／ コード MIT</span>
   </div>
@@ -4865,14 +4868,14 @@
       <section class="print-rights-sheet" aria-label="出典・ライセンス・版情報">
         <header class="prs-head">
           <div class="prs-kicker">出典・ライセンス・権利表示（印刷・配布用付録）</div>
-          <h2 class="prs-title">令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1・全21枚）</h2>
+          <h2 class="prs-title">令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版 v1.1）</h2>
         </header>
         <div class="prs-body">
           <div class="prs-meta">
             <div><strong>配布元</strong><span>LG-Security-Lab</span></div>
             <div><strong>教材版</strong><span>v1.1</span></div>
             <div><strong>基準日</strong><span>2026年12月19日</span></div>
-            <div><strong>スライド基盤</strong><span>v1.2.0</span></div>
+            <div><strong>スライド基盤</strong><span>v1.3.0</span></div>
           </div>
           <div class="prs-license">
             <p><strong>ライセンス：</strong>本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
@@ -4880,7 +4883,7 @@
           </div>
           <div class="prs-sources">
             <h3>出典・配布情報</h3>
-<p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.2.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
+<p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・標準構成は全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.3.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
   <p>主な公開出典：地方自治法 第244条の5第2項・第244条の6、地方自治法施行規則 第16条の3（令和8年総務省令第80号）、IPA『AIセキュリティ短信』2026年11月号・12月号、IPA PHPの脆弱性（CVE-2024-4577）注意喚起、個人情報保護委員会『個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）』令和8年12月一部改正版（詳細は同ディレクトリの SOURCES.md 参照）。</p>
           </div>
         </div>
@@ -4956,9 +4959,9 @@
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p><strong>教材版:</strong> v1.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v1.2.0</p>
+      <p><strong>教材版:</strong> v1.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v1.3.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
-<p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.2.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
+<p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.1・標準構成は全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.3.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
   <p>主な公開出典：地方自治法 第244条の5第2項・第244条の6、地方自治法施行規則 第16条の3（令和8年総務省令第80号）、IPA『AIセキュリティ短信』2026年11月号・12月号、IPA PHPの脆弱性（CVE-2024-4577）注意喚起、個人情報保護委員会『個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）』令和8年12月一部改正版（詳細は同ディレクトリの SOURCES.md 参照）。</p>
     </div>
   </dialog>
@@ -4971,7 +4974,8 @@
   root.classList.remove("no-js");
   root.classList.add("js-ready");
 
-  const slides = Array.from(document.querySelectorAll(".slide"));
+  const visibleSlides = () => Array.from(document.querySelectorAll("#stage section.slide:not([data-omitted])"));
+  let slides = visibleSlides();
   if (slides.length === 0) return;
 
   const toolbar = document.getElementById("toolbar");
@@ -5016,7 +5020,7 @@
   let rmNoticeDismissed = false;
   let printFormat = "16-9";
 
-  const hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
+  let hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
 
   function syncRevealButton() {
     if (!btnReveal) return;
@@ -5250,15 +5254,15 @@
     }
   }
 
-  document.querySelectorAll("button[data-toggle-target]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const open = btn.getAttribute("aria-expanded") !== "true";
-      setToggleState(btn, open);
-    });
+  viewport?.addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-toggle-target]");
+    if (btn) setToggleState(btn, btn.getAttribute("aria-expanded") !== "true");
   });
 
-  /* Populate TOC */
-  if (tocList) {
+  function populateToc() {
+    if (!tocList) return;
+    tocList.replaceChildren();
+    document.getElementById("toc-heading").textContent = `スライド目次（全${slides.length}枚）`;
     slides.forEach((s, idx) => {
       const li = document.createElement("li");
       const btn = document.createElement("button");
@@ -5289,11 +5293,31 @@
       btn.addEventListener("click", () => {
         tocDialog?.close();
         goToSlide(idx, "initial");
+        const destination = slides[idx];
+        destination.tabIndex = -1;
+        destination.focus({ preventScroll: true });
       });
       li.appendChild(btn);
       tocList.appendChild(li);
     });
   }
+  populateToc();
+
+  document.addEventListener("deck:refresh", () => {
+    const previous = slides[current];
+    previous.classList.remove("is-active");
+    slides = visibleSlides();
+    slides.forEach((slide, i) => {
+      const number = slide.querySelector(".slide-num");
+      if (number) number.textContent = `${String(i + 1).padStart(2, "0")} / ${slides.length}`;
+    });
+    hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
+    syncReducedMotionNotice();
+    populateToc();
+    observeSlides();
+    const index = slides.findIndex((s) => s === previous || (s.id && s.id === previous.id));
+    goToSlide(index < 0 ? current : index);
+  });
 
   /* Controls */
   themeSelect?.addEventListener("change", (e) => {
@@ -5396,7 +5420,7 @@
 
   /* Keyboard navigation (respecting focused interactive controls & modifiers) */
   document.addEventListener("keydown", (e) => {
-    if (tocDialog?.open || printDialog?.open || sourcesDialog?.open) return;
+    if (e.defaultPrevented || document.querySelector("dialog[open]")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const target = e.target instanceof Element ? e.target : null;
     if (target?.closest("select, input, textarea, [contenteditable='true']")) return;
@@ -5435,7 +5459,9 @@
   let touchStartX = null;
   let touchStartY = null;
   viewport?.addEventListener("touchstart", (e) => {
-    if (root.dataset.view !== "present" || e.touches.length !== 1) return;
+    touchStartX = null;
+    if (root.dataset.view !== "present" || e.touches.length !== 1 ||
+        e.target.closest("button, select, input, textarea, [contenteditable='true']")) return;
     const t = e.touches[0];
     touchStartX = t.clientX;
     touchStartY = t.clientY;
@@ -5488,8 +5514,11 @@
   });
 
   /* Track current slide while scrolling in Study mode */
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
+  let io;
+  function observeSlides() {
+    if (!("IntersectionObserver" in window)) return;
+    io?.disconnect();
+    io = new IntersectionObserver((entries) => {
       if (root.dataset.view !== "study") return;
       let best = null;
       for (const ent of entries) {
@@ -5507,6 +5536,7 @@
     }, { threshold: [0.35, 0.6] });
     slides.forEach((s) => io.observe(s));
   }
+  observeSlides();
 
   /* Observe viewport resize & reduced-motion preference changes */
   if ("ResizeObserver" in window && viewport) {

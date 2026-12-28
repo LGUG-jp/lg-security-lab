@@ -2,8 +2,8 @@
 <!--
   GENERATED FILE — DO NOT EDIT DIRECTLY.
   Source: tools/slides/patterns/patterns.src.html
-  Material Version: v1.0
-  Slide Foundation Version: 1.2.0
+  Material Version: v1.1
+  Slide Foundation Version: 1.3.0
   Build: python3 tools/slides/build.py tools/slides/patterns/patterns.src.html -o <output.html>
 -->
 <html lang="ja" class="no-js" data-theme="ai-vuln" data-view="study" data-show-layout-labels="true">
@@ -11,8 +11,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
-<meta name="lgsl-material-version" content="v1.0">
-<meta name="lgsl-foundation-version" content="1.2.0">
+<meta name="lgsl-material-version" content="v1.1">
+<meta name="lgsl-foundation-version" content="1.3.0">
 <title>表現パターン集（実装見本）｜LG-Security-Lab 共通スライド基盤</title>
 <style>
 @layer tokens, base, layouts, components, deck, modes, print;
@@ -128,6 +128,9 @@
 
 /* LG-Security-Lab Common Slide Foundation — Base & Accessibility */
 @layer base {
+  /* 印刷・縦表示の全展開でも、構成から外したページは表示しない。 */
+  .slide[data-omitted] { display: none !important; }
+
   *, *::before, *::after {
     box-sizing: border-box;
   }
@@ -2367,6 +2370,71 @@
   }
 }
 
+@layer modes {
+  [data-exercise] {
+    display: grid;
+    gap: 24px;
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+  [data-exercise="spots"] {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+  }
+  .exercise-map { position: relative; }
+  .exercise-map svg { display: block; width: 100%; height: auto; }
+  .exercise-results { display: grid; gap: 16px; }
+  .exercise-results p, .exercise-results h3 { margin: 0; }
+  .exercise-results h3 { font-size: 1em; color: var(--theme-primary); }
+  [data-answer], [data-panel], [data-hint], [data-prompt] {
+    padding: .5em .8em;
+    border-inline-start: 5px solid var(--theme-primary);
+    background: var(--theme-soft);
+  }
+  [data-answer], [data-hint], [data-prompt] { font-size: var(--fs-compact); }
+  .exercise-controls, .exercise-map button, [data-exercise] [data-prompt] { display: none; }
+
+  @media screen {
+    [data-view="study"] [data-exercise="spots"], .no-js [data-exercise="spots"] { grid-template-columns: 1fr; }
+    .js-ready[data-view="present"] [data-exercise-ready] .exercise-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    [data-exercise] :is(button, select) {
+      font: inherit;
+      font-size: var(--fs-compact);
+      font-weight: 700;
+      color: var(--theme-primary);
+      background: var(--surface-slide);
+      border: 3px solid currentColor;
+      border-radius: 12px;
+      min-height: 68px;
+      padding: .25em .6em;
+      cursor: pointer;
+    }
+    [data-exercise] button[aria-pressed="true"] {
+      background: var(--theme-primary);
+      color: var(--surface-slide);
+      text-decoration: underline;
+    }
+    [data-exercise] :is(button, select):focus-visible { outline: 4px solid var(--ink-primary); outline-offset: 3px; }
+    .js-ready[data-view="present"] [data-exercise-ready] .exercise-map button {
+      display: block;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      font-size: var(--fs-body);
+    }
+    .js-ready[data-view="present"] [data-exercise-ready] [data-prompt] { display: block; }
+    .js-ready[data-view="present"] [data-exercise-ready] [data-concealed] { display: none; }
+  }
+}
+
 /* ===== deck-style ===== */
 @layer deck {
 /* Pattern 1: Anchor Pillar + Frameless 6 Principles */
@@ -2616,6 +2684,22 @@
       font-size: 1.12rem;
     }
   }
+
+  /* Pattern 8: network paths */
+  .pat-route {
+    display: flex;
+    gap: .6em;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: .5em 0;
+    font-weight: 700;
+  }
+  .pat-route span {
+    padding: .25em .6em;
+    background: var(--surface-slide);
+    border: 2px solid var(--theme-primary);
+    border-radius: 12px;
+  }
 }
 </style><style id="print-page-style">@page { size: 338.667mm 190.5mm; margin: 0; }</style>
 </head>
@@ -2624,7 +2708,7 @@
     <div class="toolbar-primary">
       <span class="toolbar-brand">
         LG-Security-Lab
-        <span class="toolbar-pill">Patterns v1.0</span>
+        <span class="toolbar-pill">Patterns v1.1</span>
       </span>
       <div class="toolbar-group js-only">
         <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false" title="全スライドを縦に並べて閲覧（スマホ・復習向け）">縦スクロール表示へ</button>
@@ -2634,7 +2718,7 @@
 
     <div class="toolbar-nav js-only" role="navigation" aria-label="スライド操作">
       <button type="button" id="btn-prev" class="tb-btn" aria-label="前へ">← 前へ</button>
-      <span id="counter" class="tb-counter" aria-live="polite">1 / 8</span>
+      <span id="counter" class="tb-counter" aria-live="polite">1 / 10</span>
       <button type="button" id="btn-next" class="tb-btn" aria-label="次へ">次へ →</button>
     </div>
 
@@ -2665,21 +2749,21 @@
     <div class="stage" id="stage">
 <!-- SLIDE 01: COVER -->
 <section class="slide layout-hero is-active" id="p01" data-title="表紙：表現パターン集（実装見本）" data-layout="Hero"
-  data-note="共通スライド基盤 v1.2.0 の実装見本（パターン集）です。カード羅列を避け、情報の構造に合った7つの表現パターンを収録しています。上部ツールバーからテーマ切替・縦スクロール切替・印刷を試せます。">
+  data-note="共通スライド基盤 v1.3.0 の実装見本です。7つの表現パターンと2つの対話型の図解を収録しています。上部ツールバーからテーマ切替・縦スクロール切替・印刷を試せます。">
   <div class="hero-grid">
     <div>
-      <span class="hero-eyebrow">LG-SECURITY-LAB 共通スライド基盤 v1.2.0</span>
+      <span class="hero-eyebrow">LG-SECURITY-LAB 共通スライド基盤 v1.3.0</span>
       <h1 class="hero-title">
         表現パターン集
-        <span class="accent-line">実装見本カタログ（7型）</span>
+        <span class="accent-line">実装見本カタログ（9型）</span>
       </h1>
-      <p class="hero-sub">実教材で有効性を確認した「枠なしタイポグラフィ・分離軸・マトリクス・関所ゲート・サイクル・タイムライン・段階表示連動」を、そのまま応用できるHTML＋SVG見本として収録しています。</p>
+      <p class="hero-sub">情報の構造を伝える7つの表現に、モデルを切り替えて比べる図と、気になる場所を選んで解説を読む図を加えました。</p>
     </div>
     <div class="pat-svg-box">
       <svg viewBox="0 0 460 340" width="460" height="340" role="img" aria-labelledby="pat-hero-title">
-        <title id="pat-hero-title">7つの表現パターンの構成マップ</title>
+        <title id="pat-hero-title">9つの表現パターンの構成マップ</title>
         <rect x="12" y="12" width="436" height="316" rx="18" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.24)" stroke-width="1.8"/>
-        <text x="230" y="48" text-anchor="middle" fill="#72def3" font-size="16" font-weight="800">情報構造に合わせて選ぶ 7 パターン</text>
+        <text x="230" y="48" text-anchor="middle" fill="#72def3" font-size="16" font-weight="800">情報構造に合わせて選ぶ 9 パターン</text>
         <rect x="32" y="72" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
         <text x="125" y="103" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P02 主役柱＋枠なし原則</text>
         <rect x="242" y="72" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
@@ -2693,7 +2777,7 @@
         <rect x="242" y="208" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
         <text x="335" y="239" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P07 タイムライン</text>
         <rect x="32" y="274" width="396" height="40" rx="10" fill="rgba(56,217,245,0.2)" stroke="#72def3" stroke-width="1.4"/>
-        <text x="230" y="300" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">P08 説明×図解連動＋段階表示（data-step）</text>
+        <text x="230" y="300" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">P08 段階表示　P09 図解切替　P10 場所探し</text>
       </svg>
     </div>
   </div>
@@ -2758,7 +2842,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P02 相当（固有CSS <code>.pat-pillar-grid</code>）</span>
-    <span class="slide-num">2 / 8</span>
+    <span class="slide-num">2 / 10</span>
   </footer>
 </section>
 
@@ -2802,7 +2886,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P10 相当（固有CSS <code>.pat-axis-grid</code>）</span>
-    <span class="slide-num">3 / 8</span>
+    <span class="slide-num">3 / 10</span>
   </footer>
 </section>
 
@@ -2849,7 +2933,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P11 相当（2軸4象限SVG）</span>
-    <span class="slide-num">4 / 8</span>
+    <span class="slide-num">4 / 10</span>
   </footer>
 </section>
 
@@ -2915,7 +2999,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P12〜P13 相当（関所ゲートSVG）</span>
-    <span class="slide-num">5 / 8</span>
+    <span class="slide-num">5 / 10</span>
   </footer>
 </section>
 
@@ -2978,7 +3062,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P04・P21 相当（階層＋サイクルSVG）</span>
-    <span class="slide-num">6 / 8</span>
+    <span class="slide-num">6 / 10</span>
   </footer>
 </section>
 
@@ -3020,7 +3104,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P20 相当（固有CSS <code>.pat-timeline</code>）</span>
-    <span class="slide-num">7 / 8</span>
+    <span class="slide-num">7 / 10</span>
   </footer>
 </section>
 
@@ -3083,7 +3167,104 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：<code>data-step="1..3"</code> と番号付きSVGの連動パターン</span>
-    <span class="slide-num">8 / 8</span>
+    <span class="slide-num">8 / 10</span>
+  </footer>
+</section>
+
+<!-- SLIDE 09: PATTERN 8 - MODEL SWITCH -->
+<section class="slide" id="p09" data-compose="center" data-title="パターン8：図解切替" data-layout="Free"
+  data-note="架空の二つの職場を例に、公開情報を調べる端末の違いを示します。選択欄で切り替えた後、自分の職場ではどの手順か確認を促します。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 08｜図解切替</div>
+    <h2 class="slide-title">ウェブで調べる前に、職場で指定された端末を確認する</h2>
+    <p class="slide-lead">架空の二つの職場で、インターネット上の公開資料を読むまでの経路を比べます。</p>
+  </header>
+  <div class="slide-body">
+    <div data-exercise="switch">
+      <label class="exercise-controls">職場のモデル
+        <select data-choice>
+          <option value="separate">見本町：専用端末</option>
+          <option value="remote">例示村：遠隔操作</option>
+        </select>
+      </label>
+      <div class="exercise-results" aria-live="polite" aria-atomic="true">
+        <div data-panel="separate">
+          <h3>見本町｜専用端末の席へ移動</h3>
+          <div class="pat-route"><span>専用端末</span> → <span>インターネット</span> → <span>公開資料</span></div>
+          <p>自席の業務端末では外部サイトを開けません。閲覧用の席で専用端末を使います。</p>
+        </div>
+        <div data-panel="remote">
+          <h3>例示村｜自席から別の端末を操作</h3>
+          <div class="pat-route"><span>業務端末</span> → 遠隔操作 → <span>閲覧用端末</span> → <span>インターネット</span> → <span>公開資料</span></div>
+          <p>自席で閲覧用端末の画面を呼び出します。外部サイトに接続するのは閲覧用端末です。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参照見本：<code>data-exercise="switch"</code>｜縦表示・印刷では両方の経路を掲載</span>
+    <span class="slide-num">9 / 10</span>
+  </footer>
+</section>
+
+<!-- SLIDE 10: PATTERN 9 - SPOT EXPLORER -->
+<section class="slide" id="p10" data-compose="center" data-title="パターン9：場所探し" data-layout="Free"
+  data-note="架空の執務室の図です。図の番号か一覧で個別に説明し、最後に全回答で離席前の行動を振り返ります。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 09｜場所探し</div>
+    <h2 class="slide-title">離席前に、ほかの人から見える情報を確認する</h2>
+    <p class="slide-lead">見本町の執務室（架空）です。窓口に来た人の目線で、机とその周りを見てみましょう。</p>
+  </header>
+  <div class="slide-body">
+    <div data-exercise="spots">
+      <div class="exercise-map">
+        <svg viewBox="0 0 720 460" width="100%" height="auto" role="img" aria-labelledby="pat-office-title">
+          <title id="pat-office-title">無人の机。左に検索結果を表示した画面、手前に広げた申請書、右に印刷物が残ったプリンター。</title>
+          <rect width="720" height="460" rx="16" fill="var(--surface-subtle)"/>
+          <path d="M0 285H720V460H0Z" fill="var(--theme-soft)"/>
+          <g stroke="var(--theme-dark)" stroke-width="4" fill="white">
+            <path d="M154 205V263H110V276H280V263H236V205Z"/>
+            <rect x="52" y="40" width="286" height="188" rx="12"/>
+            <path d="M211 300H394L438 438H230Z"/>
+            <rect x="460" y="119" width="222" height="162" rx="16"/>
+            <path d="M490 119V56H652V119Z M482 210H660V234H482Z"/>
+            <path d="M502 224H641L665 329H526Z"/>
+          </g>
+          <g fill="var(--theme-dark)" font-size="26" font-weight="700">
+            <text x="80" y="98">検索結果</text>
+            <text x="238" y="342">申請書</text>
+            <text x="530" y="271">名簿</text>
+          </g>
+          <path d="M80 132H234M80 160H208M80 188H234M252 376H349M260 402H360M540 300H635M482 159H536" fill="none" stroke="var(--theme-primary)" stroke-width="8"/>
+        </svg>
+        <button type="button" data-spot="1" style="left:40%;top:32%" aria-label="1 画面">1</button>
+        <button type="button" data-spot="2" style="left:53%;top:81%" aria-label="2 申請書">2</button>
+        <button type="button" data-spot="3" style="left:88%;top:51%" aria-label="3 プリンター">3</button>
+      </div>
+      <div>
+        <div class="exercise-controls" role="group" aria-label="確認する場所">
+          <button type="button" data-spot="1">1 画面</button>
+          <button type="button" data-spot="2">2 申請書</button>
+          <button type="button" data-spot="3">3 プリンター</button>
+        </div>
+        <div class="exercise-controls">
+          <button type="button" data-action="hint">ヒント</button>
+          <button type="button" data-action="all">全回答</button>
+          <button type="button" data-action="reset">リセット</button>
+        </div>
+        <div class="exercise-results" aria-live="polite" aria-atomic="true">
+          <p data-prompt>図の番号か一覧から場所を選ぶと、理由と対処を確認できます。</p>
+          <p data-hint>ヒント：画面のほかに、紙に書かれた情報にも目を向けましょう。</p>
+          <p data-answer="1"><strong>1 画面</strong>　検索結果が見えています。席を離れる前に画面をロックします。</p>
+          <p data-answer="2"><strong>2 申請書</strong>　机の上では記入内容を読まれます。指定の保管場所に戻します。</p>
+          <p data-answer="3"><strong>3 プリンター</strong>　名簿を他の人が持ち帰るおそれがあります。印刷したらすぐに回収します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参照見本：<code>data-exercise="spots"</code>｜図と一覧で番号を共有</span>
+    <span class="slide-num">10 / 10</span>
   </footer>
 </section>
       <section class="print-rights-sheet" aria-label="出典・ライセンス・版情報">
@@ -3094,9 +3275,9 @@
         <div class="prs-body">
           <div class="prs-meta">
             <div><strong>配布元</strong><span>LG-Security-Lab</span></div>
-            <div><strong>教材版</strong><span>v1.0</span></div>
-            <div><strong>基準日</strong><span>2026年12月21日</span></div>
-            <div><strong>スライド基盤</strong><span>v1.2.0</span></div>
+            <div><strong>教材版</strong><span>v1.1</span></div>
+            <div><strong>基準日</strong><span>2026年12月28日</span></div>
+            <div><strong>スライド基盤</strong><span>v1.3.0</span></div>
           </div>
           <div class="prs-license">
             <p><strong>ライセンス：</strong>本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
@@ -3135,7 +3316,7 @@
 
   <dialog class="deck-dialog" id="toc-dialog" aria-labelledby="toc-heading">
     <div class="dialog-head">
-      <h2 id="toc-heading">スライド目次（全8枚）</h2>
+      <h2 id="toc-heading">スライド目次（全10枚）</h2>
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
@@ -3180,7 +3361,7 @@
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p><strong>教材版:</strong> v1.0 / <strong>基準日:</strong> 2026年12月21日 / <strong>スライド基盤版:</strong> v1.2.0</p>
+      <p><strong>教材版:</strong> v1.1 / <strong>基準日:</strong> 2026年12月28日 / <strong>スライド基盤版:</strong> v1.3.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
 <p>このファイルは <code>tools/slides/patterns/patterns.src.html</code> を正本として <code>tools/slides/build.py</code> で生成した、実教材制作向けの実装見本（パターン集）です。</p>
   <p>各スライドのHTML・固有CSS（<code>#deck-style</code>）・SVGはそのまま別教材の <code>*.src.html</code> へコピーして応用できます。デザイン原則は <code>tools/slides/DESIGN.md</code> を参照してください。</p>
@@ -3195,7 +3376,8 @@
   root.classList.remove("no-js");
   root.classList.add("js-ready");
 
-  const slides = Array.from(document.querySelectorAll(".slide"));
+  const visibleSlides = () => Array.from(document.querySelectorAll("#stage section.slide:not([data-omitted])"));
+  let slides = visibleSlides();
   if (slides.length === 0) return;
 
   const toolbar = document.getElementById("toolbar");
@@ -3240,7 +3422,7 @@
   let rmNoticeDismissed = false;
   let printFormat = "16-9";
 
-  const hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
+  let hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
 
   function syncRevealButton() {
     if (!btnReveal) return;
@@ -3474,15 +3656,15 @@
     }
   }
 
-  document.querySelectorAll("button[data-toggle-target]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const open = btn.getAttribute("aria-expanded") !== "true";
-      setToggleState(btn, open);
-    });
+  viewport?.addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-toggle-target]");
+    if (btn) setToggleState(btn, btn.getAttribute("aria-expanded") !== "true");
   });
 
-  /* Populate TOC */
-  if (tocList) {
+  function populateToc() {
+    if (!tocList) return;
+    tocList.replaceChildren();
+    document.getElementById("toc-heading").textContent = `スライド目次（全${slides.length}枚）`;
     slides.forEach((s, idx) => {
       const li = document.createElement("li");
       const btn = document.createElement("button");
@@ -3513,11 +3695,31 @@
       btn.addEventListener("click", () => {
         tocDialog?.close();
         goToSlide(idx, "initial");
+        const destination = slides[idx];
+        destination.tabIndex = -1;
+        destination.focus({ preventScroll: true });
       });
       li.appendChild(btn);
       tocList.appendChild(li);
     });
   }
+  populateToc();
+
+  document.addEventListener("deck:refresh", () => {
+    const previous = slides[current];
+    previous.classList.remove("is-active");
+    slides = visibleSlides();
+    slides.forEach((slide, i) => {
+      const number = slide.querySelector(".slide-num");
+      if (number) number.textContent = `${String(i + 1).padStart(2, "0")} / ${slides.length}`;
+    });
+    hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
+    syncReducedMotionNotice();
+    populateToc();
+    observeSlides();
+    const index = slides.findIndex((s) => s === previous || (s.id && s.id === previous.id));
+    goToSlide(index < 0 ? current : index);
+  });
 
   /* Controls */
   themeSelect?.addEventListener("change", (e) => {
@@ -3620,7 +3822,7 @@
 
   /* Keyboard navigation (respecting focused interactive controls & modifiers) */
   document.addEventListener("keydown", (e) => {
-    if (tocDialog?.open || printDialog?.open || sourcesDialog?.open) return;
+    if (e.defaultPrevented || document.querySelector("dialog[open]")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const target = e.target instanceof Element ? e.target : null;
     if (target?.closest("select, input, textarea, [contenteditable='true']")) return;
@@ -3659,7 +3861,9 @@
   let touchStartX = null;
   let touchStartY = null;
   viewport?.addEventListener("touchstart", (e) => {
-    if (root.dataset.view !== "present" || e.touches.length !== 1) return;
+    touchStartX = null;
+    if (root.dataset.view !== "present" || e.touches.length !== 1 ||
+        e.target.closest("button, select, input, textarea, [contenteditable='true']")) return;
     const t = e.touches[0];
     touchStartX = t.clientX;
     touchStartY = t.clientY;
@@ -3712,8 +3916,11 @@
   });
 
   /* Track current slide while scrolling in Study mode */
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
+  let io;
+  function observeSlides() {
+    if (!("IntersectionObserver" in window)) return;
+    io?.disconnect();
+    io = new IntersectionObserver((entries) => {
       if (root.dataset.view !== "study") return;
       let best = null;
       for (const ent of entries) {
@@ -3731,6 +3938,7 @@
     }, { threshold: [0.35, 0.6] });
     slides.forEach((s) => io.observe(s));
   }
+  observeSlides();
 
   /* Observe viewport resize & reduced-motion preference changes */
   if ("ResizeObserver" in window && viewport) {
@@ -3758,6 +3966,66 @@
   currentStep = getInitialStep(slides[0]);
   setMode(shouldAutoStudy() ? "study" : "present", false);
   syncReducedMotionNotice();
+})();
+
+(() => {
+  "use strict";
+
+  function setupSwitch(root, choice) {
+    const panels = root.querySelectorAll("[data-panel]");
+    function select() {
+      panels.forEach((panel) => panel.toggleAttribute("data-concealed", panel.dataset.panel !== choice.value));
+    }
+    choice.selectedIndex = 0;
+    choice.addEventListener("change", select);
+    select();
+  }
+
+  function setupSpots(root) {
+    const spots = root.querySelectorAll("button[data-spot]");
+    const answers = root.querySelectorAll("[data-answer]");
+    const hint = root.querySelector("[data-hint]");
+    const prompt = root.querySelector("[data-prompt]");
+    function show(action, spot) {
+      const all = action === "all";
+      spots.forEach((button) => button.setAttribute("aria-pressed", String(all || button.dataset.spot === spot)));
+      answers.forEach((answer) => answer.toggleAttribute("data-concealed", !all && answer.dataset.answer !== spot));
+      hint?.toggleAttribute("data-concealed", action !== "hint");
+      prompt?.toggleAttribute("data-concealed", action !== "reset");
+    }
+    root.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-spot], button[data-action]");
+      if (button) show(button.dataset.action, button.dataset.spot);
+    });
+    show("reset");
+  }
+
+  function initialize() {
+    document.querySelectorAll("[data-exercise]:not([data-exercise-ready])").forEach((root) => {
+      if (root.dataset.exercise === "switch") {
+        const choice = root.querySelector("select[data-choice]");
+        if (!choice) return;
+        setupSwitch(root, choice);
+      } else if (root.dataset.exercise === "spots") {
+        setupSpots(root);
+      } else {
+        return;
+      }
+      root.setAttribute("data-exercise-ready", "");
+    });
+  }
+
+  document.addEventListener("deck:refresh", initialize);
+  document.addEventListener("deck:serialize", ({ detail }) => {
+    detail.querySelectorAll("[data-exercise-ready]").forEach((root) => {
+      root.removeAttribute("data-exercise-ready");
+      const choice = root.querySelector("select[data-choice]");
+      if (choice) choice.selectedIndex = 0;
+      root.querySelectorAll("[data-concealed]").forEach((el) => el.removeAttribute("data-concealed"));
+      root.querySelectorAll("button[data-spot]").forEach((el) => el.removeAttribute("aria-pressed"));
+    });
+  });
+  initialize();
 })();
 </script>
 </body>

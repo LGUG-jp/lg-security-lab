@@ -1,6 +1,6 @@
 # 共通スライド基盤（`tools/slides/`）
 
-通常の HTML 原稿（`*.src.html`）を正本とし、共通 CSS・`viewer.js` を Python 標準ライブラリのみで埋め込んで、**オフライン動作する単体 HTML スライド**を決定的に生成する基盤です（現行基盤バージョン: **v1.2.0**）。
+通常の HTML 原稿（`*.src.html`）を正本とし、共通 CSS・`viewer.js` を Python 標準ライブラリのみで埋め込んで、**オフライン動作する単体 HTML スライド**を決定的に生成する基盤です（現行基盤バージョン: **v1.3.0**）。
 
 デザイン原則・トークン・レイアウト分類・色設計の正本は [`DESIGN.md`](./DESIGN.md) を参照してください。
 
@@ -8,7 +8,7 @@
 
 ```text
 tools/slides/
-├── DESIGN.md                 # デザインガイド正本（v1.2）
+├── DESIGN.md                 # デザインガイド正本（v1.3）
 ├── README.md                 # 本ドキュメント（使い方・運用ルール）
 ├── build.py                  # 単体HTMLビルダー（Python標準ライブラリのみ / --check / --editable 対応）
 ├── check_visual_regression.py # Headless Chromium による表示回帰チェッカー（はみ出し・段階表示・スマホ・印刷）
@@ -23,12 +23,14 @@ tools/slides/
 │   ├── components.css        # ツールバー・カード・表・コールアウト・ダイアログ・ノート
 │   ├── responsive.css        # プレゼン16:9 / 自己学習（縦スクロール）/ reduced-motion / forced-colors
 │   ├── print.css             # A4横印刷（モード非依存・全展開・末尾に印刷専用「出典・権利」シートを自動出力）
+│   ├── exercises.css         # 演習の選択肢と図上のボタン
 │   └── editor.css            # 編集版専用UI（--editable 指定時のみ埋め込み）
 ├── scripts/
 │   ├── viewer.js             # 閲覧制御（モード判定・ステップ・キーボード・タッチ・印刷状態維持）
+│   ├── exercises.js          # 演習を使う教材だけに埋め込む操作処理
 │   └── editor.js             # 編集版制御（葉ノード限定編集・Undo/Redo・配布用HTML出力）
 ├── patterns/
-│   ├── patterns.src.html     # 表現パターン集（実装見本7型・原稿）
+│   ├── patterns.src.html     # 表現パターン集（実装見本9型・原稿）
 │   └── patterns_view.html    # 表現パターン集の生成物（テーマ切替・3モード確認可）
 └── starter/
     ├── deck.src.html         # 新規教材用スターター原稿
@@ -122,6 +124,31 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/slides/check_visual_regression.py --allo
      - `.process-flow`（3〜5段階プロセス）
      - `.data-table`（優先度バッジ付き構造化表）
      - `.ref-list` / `.glossary-grid`（公開出典一覧・2列用語集）
+
+## 図解を操作する演習
+
+[見本の原稿](patterns/patterns.src.html)の末尾 2 枚を参考に、`data-exercise` を付けた要素の中に図と解説を書きます。
+教材ごとの JavaScript は不要です。
+講師が順に見せる内容には従来の `data-step` を使い、参加者が見る順番を選ぶときに次の部品を使います。
+
+- `data-exercise="switch"`：`select[data-choice]` の各 `option` の `value` と、対応する図の `data-panel` に同じ値を指定します。
+- `data-exercise="spots"`：図上と一覧の `button[data-spot]` に同じ番号を付け、対応する解説の `data-answer` にもその番号を指定します。`data-hint` に手掛かりを書き、ヒント、全回答、リセットのボタンにそれぞれ `data-action="hint"`、`"all"`、`"reset"` を指定します。
+
+投影時に選択肢を操作できます。
+縦表示、印刷、JavaScript 無効時には操作しなくても各図と解説を読めるように、すべての内容を原稿に含めてください。
+これらの表示では図上の番号ボタンが消えます。
+場所探しの図には、ボタンとは別に、解説と対応する番号や「申請書」「プリンター」などのラベルを描き込んでください。
+事例を読んでから解答する演習では、問題を前のページに置き、解説ページに操作部品を置きます。
+
+## 自団体向けに構成を変える
+
+編集版で「編集」→「構成」を開き、対象を選んで表示の切替や事例の差し替えを行います。
+`section.slide` の `id` は管理用に固定し、ページの通し番号は目次、カウンター、`.slide-num` で表示します。
+見出しや本文に直接書いた章番号と参照先は自動では変わりません。
+
+再編集用の保存には非表示ページと差し替え前の原稿が残ります。
+受講者には「配布用を出力」で作った HTML を渡してください。
+配布前に表示ページのノートと共通の出典を確認し、非公開情報は入力しないでください。
 
 ## 閲覧・操作仕様
 

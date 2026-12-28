@@ -3,7 +3,7 @@
   GENERATED FILE — DO NOT EDIT DIRECTLY.
   Source: tools/slides/starter/deck.src.html
   Material Version: v0.1
-  Slide Foundation Version: 1.2.0
+  Slide Foundation Version: 1.3.0
   Build: python3 tools/slides/build.py tools/slides/starter/deck.src.html -o <output.html>
 -->
 <html lang="ja" class="no-js" data-theme="onboarding" data-view="study" data-show-layout-labels="true">
@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="lgsl-material-version" content="v0.1">
-<meta name="lgsl-foundation-version" content="1.2.0">
+<meta name="lgsl-foundation-version" content="1.3.0">
 <title>スターター研修スライド｜LG-Security-Lab 共通スライド基盤</title>
 <style>
 @layer tokens, base, layouts, components, deck, modes, print;
@@ -128,6 +128,9 @@
 
 /* LG-Security-Lab Common Slide Foundation — Base & Accessibility */
 @layer base {
+  /* 印刷・縦表示の全展開でも、構成から外したページは表示しない。 */
+  .slide[data-omitted] { display: none !important; }
+
   *, *::before, *::after {
     box-sizing: border-box;
   }
@@ -2688,7 +2691,7 @@
             <div><strong>配布元</strong><span>LG-Security-Lab</span></div>
             <div><strong>教材版</strong><span>v0.1</span></div>
             <div><strong>基準日</strong><span>2026年12月19日</span></div>
-            <div><strong>スライド基盤</strong><span>v1.2.0</span></div>
+            <div><strong>スライド基盤</strong><span>v1.3.0</span></div>
           </div>
           <div class="prs-license">
             <p><strong>ライセンス：</strong>本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
@@ -2772,7 +2775,7 @@
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p><strong>教材版:</strong> v0.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v1.2.0</p>
+      <p><strong>教材版:</strong> v0.1 / <strong>基準日:</strong> 2026年12月19日 / <strong>スライド基盤版:</strong> v1.3.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab） ／ HTML・CSS・JS 実装 MIT License</p>
 <p>このファイルは <code>tools/slides/starter/deck.src.html</code> を正本として <code>tools/slides/build.py</code> で生成したスターター見本です。</p>
   <p>詳細なデザイン原則・レイアウト分類・色設計は <code>tools/slides/DESIGN.md</code>、ビルド手順は <code>tools/slides/README.md</code> を参照してください。</p>
@@ -2787,7 +2790,8 @@
   root.classList.remove("no-js");
   root.classList.add("js-ready");
 
-  const slides = Array.from(document.querySelectorAll(".slide"));
+  const visibleSlides = () => Array.from(document.querySelectorAll("#stage section.slide:not([data-omitted])"));
+  let slides = visibleSlides();
   if (slides.length === 0) return;
 
   const toolbar = document.getElementById("toolbar");
@@ -2832,7 +2836,7 @@
   let rmNoticeDismissed = false;
   let printFormat = "16-9";
 
-  const hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
+  let hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
 
   function syncRevealButton() {
     if (!btnReveal) return;
@@ -3066,15 +3070,15 @@
     }
   }
 
-  document.querySelectorAll("button[data-toggle-target]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const open = btn.getAttribute("aria-expanded") !== "true";
-      setToggleState(btn, open);
-    });
+  viewport?.addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-toggle-target]");
+    if (btn) setToggleState(btn, btn.getAttribute("aria-expanded") !== "true");
   });
 
-  /* Populate TOC */
-  if (tocList) {
+  function populateToc() {
+    if (!tocList) return;
+    tocList.replaceChildren();
+    document.getElementById("toc-heading").textContent = `スライド目次（全${slides.length}枚）`;
     slides.forEach((s, idx) => {
       const li = document.createElement("li");
       const btn = document.createElement("button");
@@ -3105,11 +3109,31 @@
       btn.addEventListener("click", () => {
         tocDialog?.close();
         goToSlide(idx, "initial");
+        const destination = slides[idx];
+        destination.tabIndex = -1;
+        destination.focus({ preventScroll: true });
       });
       li.appendChild(btn);
       tocList.appendChild(li);
     });
   }
+  populateToc();
+
+  document.addEventListener("deck:refresh", () => {
+    const previous = slides[current];
+    previous.classList.remove("is-active");
+    slides = visibleSlides();
+    slides.forEach((slide, i) => {
+      const number = slide.querySelector(".slide-num");
+      if (number) number.textContent = `${String(i + 1).padStart(2, "0")} / ${slides.length}`;
+    });
+    hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
+    syncReducedMotionNotice();
+    populateToc();
+    observeSlides();
+    const index = slides.findIndex((s) => s === previous || (s.id && s.id === previous.id));
+    goToSlide(index < 0 ? current : index);
+  });
 
   /* Controls */
   themeSelect?.addEventListener("change", (e) => {
@@ -3212,7 +3236,7 @@
 
   /* Keyboard navigation (respecting focused interactive controls & modifiers) */
   document.addEventListener("keydown", (e) => {
-    if (tocDialog?.open || printDialog?.open || sourcesDialog?.open) return;
+    if (e.defaultPrevented || document.querySelector("dialog[open]")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const target = e.target instanceof Element ? e.target : null;
     if (target?.closest("select, input, textarea, [contenteditable='true']")) return;
@@ -3251,7 +3275,9 @@
   let touchStartX = null;
   let touchStartY = null;
   viewport?.addEventListener("touchstart", (e) => {
-    if (root.dataset.view !== "present" || e.touches.length !== 1) return;
+    touchStartX = null;
+    if (root.dataset.view !== "present" || e.touches.length !== 1 ||
+        e.target.closest("button, select, input, textarea, [contenteditable='true']")) return;
     const t = e.touches[0];
     touchStartX = t.clientX;
     touchStartY = t.clientY;
@@ -3304,8 +3330,11 @@
   });
 
   /* Track current slide while scrolling in Study mode */
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
+  let io;
+  function observeSlides() {
+    if (!("IntersectionObserver" in window)) return;
+    io?.disconnect();
+    io = new IntersectionObserver((entries) => {
       if (root.dataset.view !== "study") return;
       let best = null;
       for (const ent of entries) {
@@ -3323,6 +3352,7 @@
     }, { threshold: [0.35, 0.6] });
     slides.forEach((s) => io.observe(s));
   }
+  observeSlides();
 
   /* Observe viewport resize & reduced-motion preference changes */
   if ("ResizeObserver" in window && viewport) {
