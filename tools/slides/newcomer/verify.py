@@ -23,7 +23,7 @@ def check_notice(value):
     compact = ''.join(value.split())
     for token in ('v0.1', 'レビュー版', '2026-12-28', 'Copyright(c)2026LGUG-jpandcontributors',
                   'CCBY4.0', 'https://creativecommons.org/licenses/by/4.0/',
-                  '変更の有無', '第三者', '配布元', 'github.com/LGUG-jp/lg-security-lab'):
+                  '初版企画・制作：@yu-k5', '変更の有無', '第三者', '配布元', 'github.com/LGUG-jp/lg-security-lab'):
         assert token in compact, token
 
 
@@ -33,6 +33,7 @@ def check(browser, label, count, total):
     notes = json.loads(read(ROOT/'notes.json'))
     ids = source['profiles'][label]['include']
     assert len(ids) == count
+    assert '教材作成者による講義では' in read(folder/'README_JA.txt')
     csv = folder/'CSV講師補足.md'
     assert csv.exists() == ('03' in ids)
     office = re.findall(r'data:image/png;base64,([A-Za-z0-9+/=]+)', read(ROOT/'slides/19・20・21.html'))

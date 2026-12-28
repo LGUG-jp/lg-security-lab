@@ -22,7 +22,7 @@ NOTICE = (
     '再利用時は著作者・出典・ライセンスへのリンク・変更の有無を示し、既存の変更表示を残してください。'
     '第三者の資料・商標・フォント、各団体が追加した内容にはそれぞれの条件が適用されます。'
 )
-PROJECT = '配布元　LGUG-jp「LG-Security-Lab」 https://github.com/LGUG-jp/lg-security-lab'
+PROJECT = '初版企画・制作：@yu-k5　配布元　LGUG-jp「LG-Security-Lab」 https://github.com/LGUG-jp/lg-security-lab'
 OFFICE = '20の執務室は生成AIで作成した架空の場面です。'
 FICTION = '標準事例は複数の公表資料を基に業務・人数・会話等を組み替えています。団体の特定を避けるため個別の出典は非掲載です。各事例を原資料と直接照合することはできません。'
 
