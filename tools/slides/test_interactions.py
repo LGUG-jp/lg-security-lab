@@ -60,6 +60,7 @@ class InteractionTests(unittest.TestCase):
         src = ROOT / 'patterns/patterns.src.html'
         html = build.build_deck(src, editable=True)
         self.load(html.replace('<section class="slide layout-hero', '<!-- 下書き識別子 --><section class="slide layout-hero', 1))
+        total = self.js("document.querySelectorAll('section.slide').length")
         self.js('''click('#btn-edit'); click('#ed-structure'); click('#ed-visible'); click('#ed-case');
             q('#ed-heading').value='非表示の例'; q('#ed-body').value='下書き本文';
             q('#ed-note').value='下書きノート'; click('#ed-apply'); click('#ed-structure')''')
@@ -68,10 +69,10 @@ class InteractionTests(unittest.TestCase):
             q('#ed-body').value='見本町 <例> & 確認'; q('#ed-note').value='進行メモ'; click('#ed-apply')''')
         self.assertEqual(self.js("q('#notes-body').textContent"), '進行メモ')
         self.js("click('#ed-undo'); click('#ed-redo'); click('#ed-compare')")
-        self.assertEqual(self.js("document.querySelectorAll('.toc-btn').length"), 10)
+        self.assertEqual(self.js("document.querySelectorAll('.toc-btn').length"), total)
         self.js("click('#ed-compare')")
         self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
-        self.assertEqual(self.js("shown('section.slide')"), 9)
+        self.assertEqual(self.js("shown('section.slide')"), total - 1)
         self.cdp.call('Emulation.setEmulatedMedia', {'media': 'screen'})
         saved = self.download('ed-backup')
         self.assertIn('下書き本文', saved)
@@ -82,14 +83,85 @@ class InteractionTests(unittest.TestCase):
             self.assertNotIn(text, public, text)
         self.js('''click('#ed-structure'); q('#ed-slide').selectedIndex=0;
             q('#ed-slide').dispatchEvent(new Event('change')); click('#ed-visible'); click('#ed-case'); click('#ed-apply')''')
-        self.assertEqual(self.js("document.querySelectorAll('.toc-btn').length"), 10)
+        self.assertEqual(self.js("document.querySelectorAll('.toc-btn').length"), total)
         self.assertTrue(self.js("!!q('#p01 .hero-title')"))
         self.load(public)
         self.assertEqual(self.js("q('.is-active .slide-body p').textContent"), '見本町 <例> & 確認')
-        self.assertEqual(self.js("q('.is-active .slide-num').textContent"), '01 / 9')
-        self.assertEqual(self.js("q('#counter').textContent"), '1 / 9')
+        self.assertEqual(self.js("q('.is-active .slide-num').textContent"), f'01 / {total - 1}')
+        self.assertEqual(self.js("q('#counter').textContent"), f'1 / {total - 1}')
         self.assertEqual(self.js("q('#notes-body').textContent"), '進行メモ')
         self.assertFalse(self.js("!!q('#btn-edit, #p01, template[data-ed-source]')"))
+
+    def test_newcomer_handout(self):
+        self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
+        # 1経路目で別ページに移動しても、縦表示で両方の本文を読めること。
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n13-services'))); go(1)")
+        self.assertEqual(self.js("shown('#file-demo .file-row b')"), 0)
+        self.js("click('#file-demo button')")
+        self.assertIn('会場図.pdf.exe', self.js("q('#file-demo').innerText"))
+        self.js("click('#file-demo button')")
+        self.assertNotIn('.exe', self.js("q('#file-demo').innerText"))
+        self.js("click('#btn-mode')")
+        for mode in ('study', 'print'):
+            with self.subTest(mode=mode):
+                if mode == 'print':
+                    self.js("click('#btn-mode'); go(0)")
+                    self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
+                self.assertEqual(self.js("shown('#file-demo .file-row b')"), 2)
+                self.assertIn('.xlsm', self.js("q('#n02-list').innerText"))
+                self.assertIn('kouza@example.invalid', self.js("q('#n25-2').innerText"))
+                self.assertEqual(self.js("""[...document.querySelectorAll('.service-route, .hunt-pin span, .slide .model-map')]
+                    .filter(e => e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility === 'visible'
+                              && getComputedStyle(e).opacity === '1').length"""), 13)
+                self.assertFalse(self.js("[...document.querySelectorAll('.service-route p')].some(p => p.closest('[inert]'))"))
+                self.assertEqual(self.js("shown('.hunt-checks li')"), 7)
+
+    def test_print_keeps_diagram_positions_after_projection(self):
+        self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n06')))")
+        self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
+        self.assertTrue(self.js("""(() => {
+            const [top, right, left] = [...document.querySelectorAll('#n06 [data-svg-layer]')]
+                .map(g => g.getBoundingClientRect());
+            return top.bottom < left.top && top.bottom < right.top && left.right < right.left;
+        })()"""))
+
+    def test_hunt_progress_and_hint(self):
+        self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n20')))")
+        self.assertTrue(self.js("q('.hunt-map img').naturalWidth > 0"))
+        self.js("click('.hunt-list label'); click('#hunt-hint')")
+        self.assertEqual(self.js("[...document.querySelectorAll('.hunt-pin span')].filter(e => getComputedStyle(e).opacity === '1').map(e => e.textContent)"), ['1', '2'])
+        self.js("click('#hunt-all')")
+        self.assertEqual(self.js("[...document.querySelectorAll('.hunt-pin span')].filter(e => getComputedStyle(e).opacity === '1').length"), 7)
+        self.assertEqual(self.js("shown('.hunt-pin input:checked')"), 1)
+        self.js("click('.hunt-pin input'); click('#hunt-all'); click('#hunt-hint')")
+        self.assertEqual(self.js("shown('.hunt-pin input:checked')"), 0)
+        self.js("click('.hunt-pin input'); click('.hunt button[type=reset]')")
+        self.assertEqual(self.js("shown('.hunt :checked')"), 0)
+
+    def test_first_report_before_model_answer(self):
+        self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
+        for motion in ('no-preference', 'reduce'):
+            with self.subTest(motion=motion):
+                self.cdp.call('Emulation.setEmulatedMedia', {
+                    'features': [{'name': 'prefers-reduced-motion', 'value': motion}],
+                })
+                vr._wait_for_page_ready(self.cdp)
+                self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n34')))")
+                if motion == 'no-preference':
+                    self.js("click('#btn-next')")
+                self.assertIn('声に出して', self.js("q('.is-active').innerText"))
+                self.assertNotIn('第一報の例', self.js("q('.is-active').innerText"))
+                self.js("click('#btn-next')")
+                if motion == 'no-preference':
+                    self.assertTrue(self.js("q('.is-active .c5-turn').inert"))
+                    self.js("click('#btn-next')")
+                self.assertFalse(self.js("q('.is-active .c5-turn').inert"))
+                self.assertIn('送信済みメール', self.js("q('.is-active .c5-turn').innerText"))
+                if motion == 'no-preference':
+                    self.js("click('#btn-prev')")
+                    self.assertTrue(self.js("q('.is-active .c5-turn').inert"))
 
     def test_missing_choice_keeps_panels_readable_and_later_exercises_active(self):
         html = build.build_deck(ROOT / 'patterns/patterns.src.html')
@@ -106,6 +178,7 @@ class InteractionTests(unittest.TestCase):
     def test_exercise_modes(self):
         html = build.build_deck(ROOT / 'patterns/patterns.src.html', editable=True)
         self.load(html)
+        all_content = self.js("document.querySelectorAll('[data-answer], [data-panel]').length")
         self.js("go(8); q('[data-choice]').focus()")
         self.cdp.call('Input.dispatchKeyEvent', {'type': 'keyDown', 'key': 'ArrowRight', 'windowsVirtualKeyCode': 39})
         self.assertTrue(self.js("q('#p09').classList.contains('is-active')"))
@@ -123,7 +196,7 @@ class InteractionTests(unittest.TestCase):
         self.js("click('[data-action=reset]')")
         self.assertEqual(self.js("shown('[data-answer]')"), 0)
         self.js("click('#btn-mode')")
-        self.assertEqual(self.js("shown('[data-answer], [data-panel]')"), 5)
+        self.assertEqual(self.js("shown('[data-answer], [data-panel]')"), all_content)
         self.js("go(9)")
         self.assertEqual(self.js("document.activeElement.id"), 'p10')
         self.js("click('#btn-mode'); click('[data-action=all]'); click('#btn-edit')")
@@ -132,4 +205,4 @@ class InteractionTests(unittest.TestCase):
         self.assertEqual(self.js("shown('[data-answer]')"), 0)
         self.assertEqual(self.js("q('[data-choice]').selectedIndex"), 0)
         self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
-        self.assertEqual(self.js("shown('[data-answer], [data-panel]')"), 5)
+        self.assertEqual(self.js("shown('[data-answer], [data-panel]')"), all_content)
