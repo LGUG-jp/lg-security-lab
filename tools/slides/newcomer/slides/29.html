@@ -1,52 +1,102 @@
 <style>
-.n29-pair { display:grid; grid-template-columns:1fr 1fr; gap:1em; font-size:var(--fs-compact); line-height:1.45; }
+.n29-pair { display:grid; grid-template-columns:1.06fr 1fr; gap:1em; font-size:.86em; line-height:1.32; }
 .n29-pair > div { min-width:0; overflow-wrap:anywhere; }
-.n29-pair b { display:block; padding:.25em .6em; background:#13344a; color:white; }
-.n29-pair b:first-child { margin-bottom:.25em; }
-.n29-pair table { width:100%; border-collapse:collapse; text-align:center; }
-.n29-pair :is(th,td) { border:1px solid #8ba6b3; padding:.15em; }
-.n29-pair th { background:#d6f4ea; }
-.n29-paper { padding:.2em .6em; border:1px solid #8ba6b3; line-height:1.8; }
-#n29 [data-panel] { margin:0; padding:0; }
-.n29-pair .n29-result { background:#fff0d9; color:#772d00; padding:.35em .6em; margin:.3em 0; }
-.n29-pair strong { color:#00685f; }
-@media screen and (max-width:960px) {
+.n29-window { border:2px solid #79929e; background:#edf2f6; }
+.n29-bar { background:#075849; color:white; font-weight:700; padding:.25em .65em; display:flex; align-items:center; justify-content:space-between; }
+.n29-bar svg { flex:none; width:3.4em; }
+.n29-pair table { width:100%; border-collapse:collapse; text-align:center; background:white; }
+.n29-pair :is(th,td) { border:1px solid #94a6ba; padding:.07em .2em; }
+.n29-pair th { background:#e1eaf0; }
+.n29-pair .n29-found, .n29-paste mark { background:#ffe0aa; color:#742d00; font-weight:700; }
+.n29-before { display:flex; align-items:center; gap:.7em; padding:.2em .5em; }
+.n29-before span { flex:1; text-align:center; background:white; border:1px solid #94a6ba; }
+.n29-before span:nth-child(2) { border-right:6px double #536979; }
+.n29-prompt { display:none; }
+.n29-tabs { padding-left:.5em; background:#e1eaf0; }
+.n29-tabs b { display:inline-block; background:white; color:#075849; padding:.1em .7em; border-bottom:4px solid #075849; }
+.n29-action { text-align:center; font-weight:700; color:#8b4000; padding:.2em 0; }
+.n29-pdf .n29-bar { background:#13344a; }
+.n29-paper { margin:.4em 1em; background:white; border:1px solid #94a6ba; padding:.3em 1em; line-height:1.46; }
+.n29-paper b { display:block; text-align:center; border-bottom:1px solid #94a6ba; }
+.n29-mask { display:inline-block; vertical-align:middle; width:9em; max-width:100%; border-top:1.2em solid black; }
+.n29-paste { border:2px solid #94a6ba; padding:.35em .7em; background:white; }
+.n29-paste mark { border-right:2px solid #13344a; }
+.n29-fix { margin-top:.35em; border-left:5px solid #075849; padding:.17em .5em; background:var(--theme-soft); }
+.n29-fix b { color:#075849; }
+@media print { .n29-pair { font-size:21px; } }
+@media screen {
+  .js-ready[data-view="present"] #n29:has(input:checked) .n29-before { display:none; }
+  .js-ready[data-view="present"] #n29:has(input[value="think"]:checked) .n29-prompt { display:block; margin-top:1em; padding:.6em; border-left:5px solid #215c96; background:#eef5fa; font-size:1.15em; }
+  .js-ready[data-view="present"] #n29:not(:has(input[value="column"]:checked)) .n29-column,
+  .js-ready[data-view="present"] #n29:has(input[value="think"]:checked) .n29-fix { display:none; }
+  .js-ready[data-view="present"] #n29:not(:has(input[value="column"]:checked)) .n29-book tr > :nth-child(3) { border-right:6px double #536979; }
+  .js-ready[data-view="present"] #n29:has(input[value="paste"]:checked) .n29-source { background:#cce4ff; outline:2px solid #1557a0; }
   :is([data-view="study"],.no-js) .n29-pair { grid-template-columns:1fr; }
 }
+@media screen and (max-width:960px) {
+  :is([data-view="study"],.no-js) .n29-paper { padding:.35em; margin:.35em; }
+  :is([data-view="study"],.no-js) .n29-pair :is(th,td) { padding:.1em; }
+}
 </style>
-<section class="slide" id="n29" data-layout="Free" data-title="29｜受付用ファイルの点検" data-note="非表示の列と黒い帯を示し、受け手に何が読めるかを聞いてから「解説」を選びます。">
+<section class="slide" id="n29" data-compose="top" data-layout="Free" data-title="29｜受付用ファイルの点検" data-note="Excel の列記号が B から D に飛ぶ箇所と PDF の黒い帯を示し、受け手に何が読めるかを聞きます。列の再表示、シートの再表示、PDF のコピーと貼り付けを順に選びます。最後に、検索できない画像の文字も目視で確認するよう伝えます。">
   <header class="slide-head">
     <div class="slide-kicker">29　第6章　電子メールとファイル共有</div>
     <h2 class="slide-title">連絡先を隠した名簿を受け取ると、何が読めますか？</h2>
     <p class="slide-lead">市民講座の受付用に、Excel では列とシートを非表示にし、PDF では黒い図形を重ねました。</p>
   </header>
   <div class="slide-body">
-    <div data-exercise="switch">
-      <label class="exercise-controls">受け取った人の操作（架空の名簿）
-        <select data-choice><option value="think">考える</option><option value="answer">解説</option></select>
-      </label>
-      <div class="n29-pair">
-        <div><b>Excel　市民講座_受付.xlsx</b>
-          <table aria-label="受付シートの抜粋"><thead><tr><th>A</th><th>B</th><th>D</th></tr></thead>
-            <tbody><tr><td>受付番号</td><td>氏名</td><td>出席欄</td></tr><tr><td>001</td><td>青木 花</td><td>□</td></tr></tbody>
-          </table>
-        </div>
-        <div><b>PDF　市民講座_受付.pdf</b>
-          <div class="n29-paper">受付番号　001　青木 花　　出席欄　□<br>連絡先　<span role="img" aria-label="黒い図形">██████████</span></div>
-        </div>
+    <div class="n-demo">
+      <div class="n-switch" role="group" aria-label="受け取った人の操作">
+        <label><input type="radio" name="n29" value="think" checked>受け取った直後</label>
+        <label><input type="radio" name="n29" value="column">列を再表示</label>
+        <label><input type="radio" name="n29" value="sheet">シートを再表示</label>
+        <label><input type="radio" name="n29" value="paste">PDF をコピーして貼り付け</label>
       </div>
-      <div class="exercise-results" aria-live="polite" aria-atomic="true">
-        <div data-panel="answer">
-          <div class="n29-pair">
-            <div>
-              <div class="n29-result">C 列を再表示 → 電話番号　000-0000-0001<br>「連絡先一覧」シートを再表示 → aoki@example.org</div>
-              <strong>必要な項目だけを新しいファイルに移します。</strong><br>実際に渡すファイルを開き直し、受付番号・氏名・出席欄だけになっているか確かめます。
+      <div class="n29-pair">
+        <div>
+          <div class="n29-window">
+            <div class="n29-bar">市民講座_受付.xlsx（架空の名簿）<svg viewBox="0 0 90 24" width="100%" height="auto" aria-hidden="true"><path d="M2 20h18 M36 4h16v16H36z M70 4l16 16M86 4L70 20" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
+            <div class="n29-before">受取時の列<span>A</span><span>B</span><span>D</span></div>
+            <table class="n29-book" aria-label="受付シートの抜粋">
+              <thead><tr><th></th><th>A</th><th>B</th><th class="n29-column n29-found">C</th><th>D</th></tr></thead>
+              <tbody>
+                <tr><th>1</th><td>受付番号</td><td>氏名</td><td class="n29-column n29-found">電話番号</td><td>出席欄</td></tr>
+                <tr><th>2</th><td>001</td><td>青木 花</td><td class="n29-column n29-found">000-0000-0001</td><td>□</td></tr>
+                <tr><th>3</th><td>002</td><td>伊藤 空</td><td class="n29-column n29-found">000-0000-0002</td><td>□</td></tr>
+              </tbody>
+            </table>
+            <div class="n29-tabs"><b>受付</b></div>
+          </div>
+          <div class="n29-prompt">B 列の隣は何列ですか？<br>ほかのシートがないか、どう確かめますか？</div>
+          <div class="n29-fix"><b>渡す前に</b>　必要な項目だけを新しいファイルに移します。開き直して受付番号・氏名・出席欄だけか確認します。</div>
+          <div data-panel="column" class="n29-action">B 列と D 列の間に、隠した C 列の電話番号が現れました。</div>
+          <div data-panel="sheet">
+            <div class="n29-action">↓　非表示の「連絡先一覧」シートを再表示</div>
+            <div class="n29-window">
+              <table aria-label="連絡先一覧シートの抜粋">
+                <thead><tr><th>氏名</th><th>メールアドレス</th></tr></thead>
+                <tbody><tr><td>青木 花</td><td class="n29-found">aoki@example.org</td></tr><tr><td>伊藤 空</td><td class="n29-found">ito@example.org</td></tr></tbody>
+              </table>
+              <div class="n29-tabs">受付　<b>連絡先一覧</b></div>
             </div>
-            <div>
-              <div class="n29-result">黒い部分を含めてコピーし、別の文書に貼り付ける<br>→ 連絡先　aoki@example.org</div>
-              <strong>方法 1　印刷してスキャン</strong>　黒塗りした紙に文字の透けや隠し漏れがないか確かめ、スキャンして新しい PDF を作ります。<br>
-              <strong>方法 2　墨消し機能</strong>　墨消しを適用して文字を削除し、非表示の情報も確認・削除して別名で保存します。
+          </div>
+        </div>
+        <div class="n29-pdf">
+          <div class="n29-window">
+            <div class="n29-bar">市民講座_受付.pdf<svg viewBox="0 0 90 24" width="100%" height="auto" aria-hidden="true"><path d="M2 20h18 M36 4h16v16H36z M70 4l16 16M86 4L70 20" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
+            <div class="n29-paper">
+              <b>市民講座　受付一覧（抜粋）</b>
+              受付番号　001　　青木 花<br>
+              <span class="n29-source">連絡先　<span class="n29-mask" role="img" aria-label="黒い図形"></span></span><br>
+              出席欄　□
             </div>
+          </div>
+          <div class="n29-prompt">黒い帯の前後をまとめてコピーします。<br>別の文書に貼り付けると、何が現れますか？</div>
+          <div data-panel="paste">
+            <div class="n29-action">↓　黒い部分を含めてコピーし、別の文書に貼り付け</div>
+            <div class="n29-paste">連絡先　<mark>aoki@example.org</mark></div>
+            <div class="n29-fix"><b>方法 1　印刷してスキャン</b>　黒塗りした紙に文字の透けや隠し漏れがないか確かめ、スキャンして新しい PDF を作ります。</div>
+            <div class="n29-fix"><b>方法 2　墨消し機能</b>　墨消しを適用して文字を削除し、非表示の情報も確認・削除して別名で保存します。</div>
           </div>
         </div>
       </div>

@@ -104,7 +104,13 @@ def assemble(course, notes, edition, profile, pattern):
         if count != 1:
             raise ValueError(f'{edition}: {i}ページの通し番号欄が不正です')
 
-    rights = (f'<p>{title}　{label}（改訂・照合日：{course["date"]}）。配布元：LGUG-jp / LG-Security-Lab。'
+    # 版に収録した比較図の値だけを使う。ラジオボタンの選択は保存用 HTML に書き戻さない。
+    panels = sorted({value for page in deck for value in re.findall(r'data-panel="([a-z-]+)"', page)})
+    panel_rules = '\n    '.join(
+        f'.js-ready[data-view="present"] .n-demo:not(:has(.n-switch input[value="{value}"]:checked)) '
+        f'[data-panel="{value}"] {{ display:none; }}' for value in panels)
+    styles.append(Template(read('demos.css')).substitute(panel_rules=panel_rules))
+    rights = (f'<p>{title}　{label}（改訂日：{course["date"]}）。配布元：LGUG-jp / LG-Security-Lab。'
               '初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。'
               'LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>\n'
               '<p>事例は業務・人数・会話などを組み替えた架空の例です。個別の出典は団体の特定を避けるため非掲載。'

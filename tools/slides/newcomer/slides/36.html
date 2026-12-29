@@ -1,36 +1,87 @@
 <style>
-.n36-call { margin: 0; font-size: var(--fs-compact); line-height: 1.4; }
-.n36-voice { background: #13344a; color: white; padding: .6em 1em; border-radius: 1em 1em 1em 0; }
-.n36-call > div { display: grid; grid-template-columns: 7em 1fr; align-items: center; padding: .38em; border-top: 2px solid var(--border-subtle); }
-.n36-call dt { display: flex; align-items: center; gap: .5em; font-weight: 700; color: #a12c28; }
-.n36-call dt::before { content: ""; width: 1em; height: 1em; border-radius: 50%; background: currentColor; }
-.n36-call > div:nth-child(2) dt { color: #885000; }
-.n36-call > div:last-child dt { color: #00685f; }
-.n36-call > div:last-child { background: var(--theme-soft); }
-.n36-call dd { margin: 0; }
-.n36-call b { display: block; }
-@media screen and (max-width: 960px) {
-  :is([data-view="study"],.no-js) .n36-call > div { grid-template-columns: 1fr; gap: .2em; }
+.n36-call { display:grid; grid-template-columns:19% 1fr 19%; gap:1em; align-items:start; color:#13344a; }
+.n36-person { text-align:center; font-weight:700; }
+.n36-person svg { width:100%; max-width:11em; display:block; margin:auto; }
+.n36-voice, .n36-reply { padding:.55em .8em; border-radius:1em; }
+.n36-voice { background:#13344a; color:white; border-bottom-left-radius:0; margin-right:1.5em; }
+.n36-prompt { margin:.45em 0; text-align:right; font-weight:700; }
+.n36-reply { background:#e6f5f3; color:#005950; border-bottom-right-radius:0; margin-left:1.5em; }
+.n36-check { display:grid; grid-template-columns:4fr 5fr; gap:1em; }
+.n36-check > div { border-top:4px solid currentColor; padding-top:.35em; }
+.n36-check b { display:block; }
+.n36-check > div:first-child { color:#96380f; }
+.n36-check > div:last-child { color:#13344a; }
+@media screen {
+  .js-ready[data-view="present"] #n36:has(input[value="answer"]:checked) .n36-voice strong { color:#ffdf86; text-decoration:underline; }
+  :is([data-view="study"],.no-js) :is(.n36-call,.n36-check) { grid-template-columns:1fr; }
+}
+@media screen and (max-width:960px) {
+  :is([data-view="study"],.no-js) :is(.n36-voice,.n36-reply) { margin:0; }
 }
 </style>
-<section class="slide" id="n36" data-layout="Free" data-title="36｜電話での本人確認" data-note="講師が電話の相手役を務めます。「はい」「いいえ」だけを求められたときの返答を待ち、「解説」で手続きを案内する例と比べます。">
+<section class="slide" id="n36" data-layout="Free" data-compose="top" data-title="36｜電話での本人確認" data-note="講師が電話の相手役を務めます。「はい」「いいえ」だけを求められたときの返答を待ち、「解説」で手続きを案内する例と比べます。">
   <header class="slide-head">
     <div class="slide-kicker">36　第8章　事故事例から学ぶ予防と対応</div>
     <h2 class="slide-title">「その住所で合っていますか？」と聞かれたら</h2>
     <p class="slide-lead">電話の相手が氏名と続柄を名乗りました。窓口の職員として、どう答えますか？</p>
   </header>
   <div class="slide-body">
-    <div data-exercise="switch">
-      <div class="n36-voice"><b>電話の相手</b>　「防災講座に申し込んだ母の件です。案内の送付先は、今から読み上げる住所で合っていますよね？　『はい』か『いいえ』だけでいいんです」</div>
-      <div><b>窓口の職員</b>　最初のひと言を声に出してみましょう。</div>
-      <label class="exercise-controls">電話での応対
-        <select data-choice><option value="think">考える</option><option value="answer">解説</option></select>
-      </label>
-      <dl class="n36-call" data-panel="answer" aria-live="polite">
-        <div><dt>止まる</dt><dd><b>氏名と続柄を名乗るだけでは、本人確認になりません。</b>「はい」「いいえ」だけでも、相手が読み上げた住所の正否を伝えてしまいます。</dd></div>
-        <div><dt>確かめる</dt><dd><b>この相手に、この内容を電話で答えてよいですか？</b>職場の手順に沿って本人確認を行い、代理人の権限と電話で回答できる範囲を確かめます。</dd></div>
-        <div><dt>案内する</dt><dd><b>「このお電話では個別の内容はお答えできません。手続きをご案内します」</b>確認できないときは、住所には触れず、次にどうすればよいかを伝えます。</dd></div>
-      </dl>
+    <div class="n-demo">
+      <div class="n-switch" role="group" aria-label="電話での応対">
+        <label><input type="radio" name="n36" value="think" checked>考える</label>
+        <label><input type="radio" name="n36" value="answer">解説</label>
+      </div>
+      <div class="n36-call">
+        <div class="n36-person">
+          <svg viewBox="0 0 280 238" aria-hidden="true">
+            <circle cx="139" cy="119" r="116" fill="#fff4d6"/>
+            <path d="M28 230Q31 141 122 140T221 230Z" fill="#b75b20"/>
+            <path d="M96 129V153Q121 175 146 153V129" fill="#ffcfad"/>
+            <rect x="78" y="34" width="99" height="107" rx="46" fill="#ffcfad"/>
+            <path d="M77 102Q48 78 65 42T130 11Q183 10 183 66L159 45Q124 65 92 65L87 102" fill="#13344a"/>
+            <path d="M123 82v5m34-5v5M132 110q9 7 18 0" stroke="#13344a" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <rect x="68" y="72" width="44" height="90" rx="8" transform="rotate(-18 90 117)" fill="#13344a" stroke="white" stroke-width="3"/>
+            <circle cx="75" cy="88" r="5" fill="#a6c3cb"/>
+            <path d="M66 209L79 137" stroke="#ffcfad" stroke-width="35" stroke-linecap="round"/>
+            <path d="M57 229L69 172" stroke="#d57a3f" stroke-width="54"/>
+            <path d="M194 91l27-16m-24 31h40m-43 15 27 16" fill="none" stroke="#96380f" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          電話の相手
+        </div>
+        <div>
+          <div class="n36-voice">「防災講座に申し込んだ母の件です。案内の送付先は、今から読み上げる住所で合っていますよね？　<strong>『はい』か『いいえ』だけ</strong>でいいんです」</div>
+          <div class="n36-prompt">窓口の職員として、最初のひと言を声に出してみましょう。</div>
+          <div class="n36-reply" data-panel="answer"><b>確認できないときの応対例</b><br>「このお電話では個別の内容はお答えできません。手続きをご案内します」</div>
+        </div>
+        <div class="n36-person">
+          <svg viewBox="0 0 280 238" aria-hidden="true">
+            <circle cx="140" cy="119" r="116" fill="#e6f5f3"/>
+            <path d="M87 136Q67 15 144 12T219 140Z" fill="#13344a"/>
+            <path d="M58 229Q63 140 148 140T244 229Z" fill="#325369"/>
+            <path d="M108 144L149 220 188 144" fill="white"/>
+            <path d="M124 121V151L149 173 173 151V121" fill="#ffcfad"/>
+            <rect x="96" y="34" width="99" height="106" rx="46" fill="#ffcfad"/>
+            <path d="M87 67Q95 12 146 17T207 84Q170 69 145 39Q122 66 87 67" fill="#13344a"/>
+            <path d="M114 82v5m34-5v5M123 111h14" stroke="#13344a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M103 151l46 52 42-52" fill="none" stroke="#64cabc" stroke-width="6"/>
+            <rect x="129" y="198" width="41" height="26" rx="3" fill="white"/>
+            <path d="M200 85Q194 131 152 150" stroke="white" stroke-width="31" fill="none"/>
+            <path d="M200 85Q194 131 152 150" stroke="#00685f" stroke-width="24" fill="none"/>
+            <path d="M186 81l26 10m-69 49 15 23" stroke="#00685f" stroke-width="23" stroke-linecap="round"/>
+            <path d="M215 182L197 119" stroke="#ffcfad" stroke-width="34" stroke-linecap="round"/>
+            <path d="M228 224L209 156" stroke="#49718a" stroke-width="50"/>
+            <path d="M151 168Q121 180 98 163T48 187" fill="none" stroke="#00685f" stroke-width="4"/>
+            <path d="M13 225L24 183H88L102 225Z" fill="#13344a"/>
+            <path d="M38 195h40m-44 15h48" stroke="white" stroke-dasharray="8 7" stroke-width="6"/>
+            <path d="M6 229H271" stroke="#13344a" stroke-width="6"/>
+          </svg>
+          窓口の職員
+        </div>
+      </div>
+      <div class="n36-check" data-panel="answer">
+        <div><b>「はい」→ 住所が一致　「いいえ」→ 不一致</b>どちらの返事でも、相手が読み上げた住所の正否を伝えてしまいます。</div>
+        <div><b>氏名と続柄を名乗るだけでは、本人確認になりません。</b>職場の手順に沿って本人確認を行い、代理人の権限と電話で回答できる範囲を確かめます。</div>
+      </div>
     </div>
   </div>
   <footer class="slide-foot"><span>架空事例です。申込みの有無も答えず、迷ったら上司に相談します。すでに伝えたおそれがあれば、すぐに職場へ報告します。</span><span class="slide-num"></span></footer>

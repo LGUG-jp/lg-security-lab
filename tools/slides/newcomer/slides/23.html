@@ -1,61 +1,86 @@
 <style>
-  .pair23 { display:grid; grid-template-columns:1fr 1fr; gap:1em; }
-  .pair23 h3 { color:#13344a; margin:0 0 .35em; font-size:1.08em; }
-  .flow23 { display:flex; align-items:center; justify-content:center; gap:.6em; background:#edf4f8; padding:.65em; }
-  .flow23 svg { width:2em; height:2em; stroke:#155878; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; }
-  .pair23 [data-panel] b { display:block; color:#00685f; margin-bottom:.3em; }
-  .pair23 [data-panel="before"] { background:#fff1dc; border-color:#a64313; }
-  .pair23 [data-panel="before"] b { color:#8d3506; }
-  .log23 { background:#13344a; color:white; padding:.35em .5em; margin-bottom:.32em; }
-  .log23 strong { color:#ffcd60; }
-  [data-panel="after"] .log23 strong { color:#99f9dc; }
-  @media print { .pair23 { font-size:22px; line-height:1.33; } }
+  .pair23 { display:grid; grid-template-columns:1fr 1fr; gap:1.2em; }
+  .pair23 h3 { margin:0; color:#13344a; font-size:1.1em; }
+  .pair23 figure { margin:.45em 0; padding:.35em; background:#eef5fa; }
+  .pair23 svg { display:block; width:100%; max-height:164px; stroke:#164365; stroke-width:4; fill:white; stroke-linejoin:round; stroke-linecap:round; }
+  .pair23 figcaption { display:grid; grid-template-columns:1fr 1fr; gap:1em; text-align:center; font-weight:bold; color:#164365; }
+  .pair23 [data-panel] { padding:.45em .7em; background:#e7f6f0; border-left:6px solid #00685f; }
+  .pair23 [data-panel="before"] { background:#fff2df; border-color:#a4470d; }
+  .pair23 [data-panel] + [data-panel] { margin-top:.45em; }
+  .log23 { background:#13344a; color:white; padding:.35em .5em; margin:.3em 0; }
+  .log23 strong { color:#99f9dc; }
+  [data-panel="before"] .log23 strong { color:#ffd38a; }
+  @media screen {
+    .js-ready[data-view="present"] .pair23 [data-panel] { margin:0; }
+    .js-ready[data-view="present"] #n23:has([value="before"]:checked) .mark23 { stroke:#ab420b; }
+    .js-ready[data-view="present"] #n23:has([value="after"]:checked) .mark23 { stroke:#00685f; }
+    .js-ready[data-view="present"] #n23:has([value="after"]:checked) .blocked23 { opacity:1; }
+  }
+  @media print { .pair23 { font-size:22px; line-height:1.3; } .pair23 svg { max-height:104px; } }
   @media screen and (max-width:960px) {
     :is([data-view="study"],.no-js) .pair23 { grid-template-columns:1fr; }
-    :is([data-view="study"],.no-js) .flow23 { flex-direction:column; text-align:center; }
-    :is([data-view="study"],.no-js) .flow23 span { transform:rotate(90deg); }
   }
 </style>
-<section class="slide" id="n23" data-layout="Free" data-title="23｜個人 ID とパスワード" data-note="対策の前後で操作記録に残る ID と、パスワードの使い回しによる影響を比べます。">
+<section class="slide" id="n23" data-compose="top" data-layout="Free" data-title="23｜個人 ID とパスワード" data-note="対策の前後で操作記録に残る ID と、パスワードの使い回しによる影響を比べます。">
   <header class="slide-head">
     <div class="slide-kicker">23　第5章　日常業務での注意点</div>
     <h2 class="slide-title">個人 ID を貸さず、パスワードはサービスごとに変える</h2>
-    <p class="slide-lead">窓口での申請受付と、研修サイトでパスワードが漏れた場面で、対策の前後を比べます。</p>
+    <p class="slide-lead">B さんが申請を受け付けたときと、研修サイトからパスワードが漏れたときの二つの例を比べます。</p>
   </header>
   <div class="slide-body">
-    <div data-exercise="switch">
-      <label class="exercise-controls">同じ場面で比較
-        <select data-choice>
-          <option value="before">貸し借り・使い回しあり</option>
-          <option value="after">対策後</option>
-        </select>
-      </label>
+    <div class="n-demo">
+      <div class="n-switch" role="group" aria-label="貸し借り・使い回しへの対策">
+        <label><input type="radio" name="n23" value="before" checked>対策前　貸し借り・使い回しあり</label>
+        <label><input type="radio" name="n23" value="after">対策後</label>
+      </div>
       <div class="pair23" aria-live="polite">
         <div>
-          <h3>① 個人 ID と操作記録</h3>
-          <div class="flow23"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg>担当は B さん<span>→</span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>窓口で申請を受付</div>
+          <h3>① 操作記録に残るのは誰の ID？</h3>
+          <figure>
+            <svg viewBox="0 0 600 165" aria-hidden="true">
+              <circle cx="125" cy="47" r="31" fill="#ffe3c4"/><path d="M94 43Q96 1 137 16Q156 21 156 44L136 31Q116 43 94 43" fill="#164365"/>
+              <path d="M64 146V124Q64 87 104 85L125 108L146 85Q186 87 186 124V146Z" fill="#b8dbe8"/><path d="M125 108v38M82 124v22"/>
+              <path d="M155 73h66l19 20v57h-85zM221 73v20h19M169 107h55m-55 14h42m-42 14h32"/>
+              <path class="mark23" d="M260 91h92m-20-17 20 17-20 17" fill="none" stroke-width="7"/>
+              <rect x="380" y="18" width="186" height="109" rx="8"/><path d="M380 40h186M459 127v17h-27 82-26v-17"/>
+              <circle cx="423" cy="72" r="12" fill="#b8dbe8"/><path d="M400 105q23-36 46 0Z" fill="#b8dbe8"/>
+              <path class="mark23" d="M462 65h78m-78 20h78m-78 20h52"/>
+            </svg>
+            <figcaption><span>窓口担当の B さん</span><span>申請を端末に登録</span></figcaption>
+          </figure>
           <div data-panel="before">
-            <b>貸し借りあり｜A さんがログイン中の端末を使う</b>
-            <div class="log23">操作記録　10:15　<strong>職員A</strong>　申請を受付</div>
-            記録に残るのは A さんの ID です。この記録だけでは、B さんが受け付けたと分かりません。
+            <b>対策前｜A さんがログイン中の端末を使う</b>
+            <div class="log23">操作記録　10:15　<strong>職員 A</strong>　申請を受付</div>
+            この記録だけでは、実際に申請を受け付けたのが B さんだと分かりません。
           </div>
           <div data-panel="after">
             <b>対策後｜B さんが自分の ID でログインする</b>
-            <div class="log23">操作記録　10:15　<strong>職員B</strong>　申請を受付</div>
-            必要な権限を B さんに付与し、自分の ID で作業すると、担当者と記録に残る ID が一致します。
+            <div class="log23">操作記録　10:15　<strong>職員 B</strong>　申請を受付</div>
+            必要な権限を申請し、自分の ID で作業すると、担当者と記録に残る ID が一致します。
           </div>
         </div>
         <div>
-          <h3>② パスワードの使い回し</h3>
-          <div class="flow23"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="7" cy="12" r="5"/><path d="M12 12h10m-6 0v4m4-4v4"/></svg>研修サイトで流出<span>→</span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>庁内サービスへの影響</div>
+          <h3>② 漏れたパスワードで別のサービスに入れる？</h3>
+          <figure>
+            <svg viewBox="0 0 600 165" aria-hidden="true">
+              <rect x="32" y="20" width="188" height="124" rx="8"/><path d="M32 45h188M48 33h2m10 0h2m10 0h2M60 67h82"/>
+              <rect x="60" y="85" width="132" height="33" rx="4" fill="#dceaf2"/><path d="M77 102h92" stroke-dasharray="1 16" stroke-width="9"/>
+              <g class="mark23"><circle cx="265" cy="80" r="23" fill="#ffe1a9"/><circle cx="258" cy="80" r="6"/>
+              <path d="M288 74h65v12h-10v12h-12V86h-43" fill="#ffe1a9"/><path d="M364 80h48m-14-12 14 12-14 12" fill="none"/>
+              <path class="blocked23" d="M379 49v62" opacity="0" stroke-width="12"/></g>
+              <path d="M461 70V48a40 40 0 0 1 80 0v22h-17V48a23 23 0 0 0-46 0v22Z" fill="#c1d7e6"/>
+              <rect x="437" y="68" width="128" height="78" rx="10" fill="#c3e9e0"/><circle cx="501" cy="99" r="10"/><path d="M501 110v15" stroke-width="8"/>
+            </svg>
+            <figcaption><span>研修サイトで流出</span><span>庁内サービス</span></figcaption>
+          </figure>
           <div data-panel="before">
-            <b>使い回しあり｜両方で同じパスワードを使用</b>
+            <b>対策前｜両方で同じパスワードを使う</b>
             <div class="log23">庁内サービス　<strong>不正ログインのおそれ</strong></div>
-            同じ ID とパスワードを使うと、漏れた組み合わせで庁内サービスにも入られるおそれがあります。
+            ID も同じなら、第三者が漏れた組み合わせで庁内サービスにも入れるおそれがあります。
           </div>
           <div data-panel="after">
-            <b>対策後｜サービスごとに異なるパスワードを使用</b>
-            <div class="log23">庁内サービス　<strong>流出したパスワードでは入れない</strong></div>
+            <b>対策後｜サービスごとにパスワードを変える</b>
+            <div class="log23">庁内サービス　<strong>漏れたパスワードでは入れない</strong></div>
             研修サイトのパスワードはすぐに変更し、職場の手順に沿って報告します。パスワードは他の人に教えません。
           </div>
         </div>

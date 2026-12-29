@@ -138,14 +138,35 @@ class InteractionTests(unittest.TestCase):
                 # 配布版の初回投影では、宛先の比較を始めるまで受信画面を見せない。
                 self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n26')))")
                 self.assertEqual(self.js("shown('#n26 [data-panel]')"), 0)
-                self.js("""q('#n26 select').value = 'bcc';
-                    q('#n26 select').dispatchEvent(new Event('change'))""")
-                self.assertIn('他の申込者のアドレスは見えません', self.js("q('#n26').innerText"))
-                self.assertNotIn('Cc に移しても', self.js("q('#n26').innerText"))
+                self.js("click('#n26 input[value=bcc]')")
+                inbox = '#n26 .n26-window:nth-child(3)'
+                self.assertIn('アドレスは見えません', self.js(f"q('{inbox}').innerText"))
+                self.assertNotIn('ito@example.net', self.js(f"q('{inbox}').innerText"))
+                self.js("click('#n26 input[value=cc]')")
+                self.assertIn('ito@example.net', self.js(f"q('{inbox}').innerText"))
                 self.js("click('#btn-mode')")
-                self.assertEqual(self.js("shown('#n26 [data-panel]')"), 3)
+                self.assertIn('アドレスは見えません', self.js(f"q('{inbox}').innerText"))
+                self.assertIn('ito@example.net', self.js(f"q('{inbox}').innerText"))
                 self.assertEqual(self.js("!!q('#n20 img')"), edition == 'フル版')
                 self.assertEqual(self.js("!!q('#n02')"), edition != '要点版')
+
+    def test_newcomer_notification(self):
+        path = ROOT.parents[1] / 'docs/training/newcomer/フル版/R8_newcomer_security_view.html'
+        self.load(path.read_text(encoding='utf-8'))
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n24')))")
+        position = "['.phone24', '.n-switch'].map(s => q('#n24 '+s).getBoundingClientRect().top)"
+        start = self.js(position)
+        self.assertEqual(self.js("shown('#n24 [data-panel]')"), 0)
+        for value, report in [('pending', '承認していません'), ('denied', '拒否しました'),
+                              ('approved', '承認を押しました')]:
+            self.js(f"click('#n24 input[value={value}]')")
+            self.assertEqual(self.js(position), start)
+            self.assertIn(report, self.js("q('#n24').innerText"))
+            self.assertEqual(self.js("shown('#n24 [data-panel]')"), 1)
+        self.js("click('#n24 input[value=think]')")
+        self.assertEqual(self.js("shown('#n24 [data-panel]')"), 0)
+        self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
+        self.assertEqual(self.js("shown('#n24 [data-panel]')"), 3)
 
     def test_newcomer_handout(self):
         self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))

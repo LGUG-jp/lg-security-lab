@@ -1,9 +1,8 @@
 <style>
   #n19 [data-panel] { --class-color:#00685f; --class-bg:#e2f5f0; padding:0; background:none; border:none; }
   #n19 [data-panel="importance"] { --class-color:#364a89; --class-bg:#e9edff; }
-  #n19 [data-exercise] { gap:0; }
-  #n19 .exercise-controls { font-weight:bold; margin-bottom:10px; }
-  #n19 select { min-height:56px; font-size:26px; }
+  #n19 [data-panel] + [data-panel] { margin-top:.4em; }
+  @media screen { .js-ready[data-view="present"] #n19 [data-panel] { margin:0; } }
   .n19tbl { width:100%; border-collapse:collapse; text-align:left; font-size:25px; line-height:1.32; }
   .n19tbl caption { text-align:left; color:var(--class-color); padding-bottom:.32em; font-size:.86em; }
   .n19tbl caption strong { font-size:1.2em; color:inherit; }
@@ -25,21 +24,19 @@
     .n19tbl :is(th,td) { padding:.16em .42em; }
   }
 </style>
-<section class="slide" id="n19" data-layout="Free" data-title="19｜情報の分類" data-note="所属先が使う分類を選び、数字が似ていても二つの分類を対応付けられない理由を説明します。">
+<section class="slide" id="n19" data-compose="top" data-layout="Free" data-title="19｜情報の分類" data-note="所属先が使う分類を選び、数字が似ていても二つの分類を対応付けられない理由を説明します。">
   <header class="slide-head">
     <div class="slide-kicker">19　第4章　自治体職員が扱う情報</div>
     <h2 class="slide-title">情報の分類｜機密性と重要性の区分例</h2>
     <p class="slide-lead">「自治体機密性 1」と「重要性 Ⅰ」は別の分類です。数字だけで共有の可否を判断しないでください。</p>
   </header>
   <div class="slide-body">
-    <div data-exercise="switch">
-      <label class="exercise-controls">所属先の分類に切り替える
-        <select data-choice>
-          <option value="confidential">自治体機密性（3A〜1）</option>
-          <option value="importance">重要性（Ⅰ〜Ⅳ）</option>
-        </select>
-      </label>
-      <div class="exercise-results" aria-live="polite" aria-atomic="true">
+    <div class="n-demo">
+      <div class="n-switch" role="group" aria-label="所属先の分類">
+        <label><input type="radio" name="n19" value="confidential" checked>自治体機密性（3A〜1）</label>
+        <label><input type="radio" name="n19" value="importance">重要性（Ⅰ〜Ⅳ）</label>
+      </div>
+      <div aria-live="polite">
         <div data-panel="confidential">
               <table class="n19tbl">
                 <caption><strong>自治体機密性</strong>　総務省ガイドライン（令和8年3月版）図表22 を基に再構成</caption>
