@@ -1,24 +1,30 @@
 <style>
-.n33-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: center; }
-.n33-cases > * { min-width: 0; overflow-wrap: anywhere; }
-@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n33-cases { grid-template-columns: 1fr; } }
-.n33-cases { align-items: stretch; }
-.n33-cases > div { border: 2px solid var(--border-subtle); }
-.n33-cases > div > div { padding: .55em .75em; }
-.n33-cases b { display: block; color: #00685f; }
-.n33-cases > div > div:first-child { background: #13344a; color: white; }
-.n33-cases > div > div:not(:first-child):last-child { background: var(--theme-soft); }
-#n33 .n33-scene { display: flex; align-items: center; justify-content: center; gap: .65em; padding: 1em; background: var(--theme-soft); color: #13344a; font-weight: 700; }
-.n33-scene svg { width: 3em; flex: none; stroke: currentColor; fill: none; stroke-width: 2; }
+#n33 [data-exercise] { gap: .5em; }
+#n33 .exercise-controls { margin: 0; }
+.n33-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+.n33-cases > div { min-width: 0; padding: .5em .75em; border: 2px solid var(--border-subtle); }
+.n33-scene { display: flex; align-items: center; gap: .65em; margin-bottom: .35em; color: #13344a; font-weight: 700; }
+.n33-scene svg { width: 2.6em; flex: none; stroke: currentColor; fill: none; stroke-width: 2; }
+#n33 [data-panel] { padding: 0; border: 0; background: none; }
+.n33-cases > div:has(b) { background: var(--theme-soft); }
+.n33-cases b { display: block; color: #96380f; }
+.n33-cases b + b { margin-top: .35em; color: #00685f; }
+@media screen and (max-width: 960px) {
+  :is([data-view="study"],.no-js) .n33-cases { grid-template-columns: 1fr; }
+}
 </style>
-<section class="slide" id="n33" data-layout="Free" data-title="33｜業務外の閲覧" data-note="二つの場面を読み、検索前と詳細を開く前の違いを聞いてから、断り方と照合手順を示します。">
+<section class="slide" id="n33" data-layout="Free" data-title="33｜業務外の閲覧" data-note="先に二つの場面でどこまで操作してよいかを尋ねます。「解説」を選び、頼まれたときの断り方を声に出してもらいます。">
   <header class="slide-head">
     <div class="slide-kicker">33　第8章　事故事例から学ぶ予防と対応</div>
     <h2 class="slide-title">住民の記録を開く理由を、本人に説明できますか？</h2>
     <p class="slide-lead">今の仕事に必要な情報かどうかを考え、どこで手を止めてどう行動するか答えてください。</p>
   </header>
   <div class="slide-body">
-    <div class="n33-cases">
+    <div data-exercise="switch">
+      <label class="exercise-controls">二つの場面を比べる
+        <select data-choice><option value="think">考える</option><option value="answer">解説</option></select>
+      </label>
+      <div class="n33-cases">
       <div>
         <div class="n33-scene"><svg viewBox="0 0 84 60" aria-hidden="true"><rect x="4" y="6" width="70" height="46" rx="3"/><path d="M4 8l35 25L74 8"/><path stroke="#aa4318" stroke-width="5" d="M40 44h39m-25-12L39 44l15 12"/></svg>場面1　戻った案内状</div>
         <div>同級会の幹事をしている友人から「案内が戻ってきた。役所なら転居先を調べられるよね」と頼まれました。</div>
@@ -27,27 +33,18 @@
         <div class="n33-scene"><svg viewBox="0 0 84 60" aria-hidden="true"><rect x="5" y="3" width="74" height="54" rx="3"/><path d="M5 15h74M14 24h40M14 46h35"/><path stroke="#00685f" stroke-width="6" d="M13 35h58"/><path fill="white" d="M52 27l6 24 5-9 10-1z"/></svg>場面2　窓口での検索</div>
         <div>「もしかして、あの人？」窓口で手続き中、検索候補に今の申請とは関係のない知人の名前を見つけました。</div>
       </div>
-    </div>
-  </div>
-  <footer class="slide-foot"><span>架空事例です。友人への返事と、窓口での行動を考えましょう。</span><span class="slide-num"></span></footer>
-</section>
-<section class="slide" id="n33-answer" data-layout="Free" data-title="33｜業務外閲覧への対応例" data-note="友人への断り方を声に出し、窓口で照合に迷ったときの相談先を確認します。">
-  <header class="slide-head">
-    <div class="slide-kicker">33　第8章　事故事例から学ぶ予防と対応</div>
-    <h2 class="slide-title">検索する前と、詳細を開く前に立ち止まる</h2>
-    <p class="slide-lead">今の手続きに必要な情報だけを扱います。</p>
-  </header>
-  <div class="slide-body">
-    <div class="n33-cases">
-      <div>
-        <div>友人に転居先を聞かれたら</div>
-        <div data-step="2"><b>検索する前に止まる</b>住所を教えなくても、私用で住民の情報を調べること自体が問題です。</div>
-        <div data-step="3"><b>依頼を断る</b>「仕事で預かった情報を、個人的な頼みで調べることはできません」</div>
       </div>
-      <div>
-        <div>申請と関係のない知人の名前が出たら</div>
-        <div data-step="2"><b>詳細を開く前に止まる</b>仕事中でも、知人の近況を知るために記録を開いてはいけません。</div>
-        <div data-step="3"><b>手続きに必要な記録だけを開く</b>同姓同名などで迷ったら職場の照合手順を確認し、上司に相談します。</div>
+      <div data-panel="answer" aria-live="polite">
+        <div class="n33-cases">
+          <div>
+            <b>場面1　検索する前に止まる</b>住所を教えなくても、私用で住民の情報を調べること自体が問題です。
+            <b>友人の依頼を断る</b>「仕事で預かった情報を、個人的な頼みで調べることはできません」
+          </div>
+          <div>
+            <b>場面2　詳細を開く前に止まる</b>仕事中でも、知人の近況を知るために記録を開いてはいけません。
+            <b>手続きに必要な記録だけを開く</b>同姓同名などで迷ったら、職場の照合手順を確認し、上司に相談します。
+          </div>
+        </div>
       </div>
     </div>
   </div>

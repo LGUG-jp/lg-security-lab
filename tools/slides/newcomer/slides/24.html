@@ -1,83 +1,76 @@
 <style>
-  .auth24 { display:grid; grid-template-columns:1.3fr 1fr; gap:1.5em; align-items:center; font-size:29px; }
+  .auth24, .answer24 { font-size:24px; line-height:1.3; }
+  .auth24 { display:grid; grid-template-columns:1.15fr 1fr; gap:1.2em; align-items:center; }
   .auth24 dl { margin:0; display:grid; grid-template-columns:auto 1fr; }
-  .auth24 :is(dt,dd) { margin:0; padding:.55em; border-bottom:2px solid #8dbab7; }
-  .auth24 dt { background:var(--theme-soft); color:#00685f; font-weight:bold; }
-  .phone24 { border:.3em solid #13344a; border-radius:1em; padding:.8em; box-shadow:0 .35em #d4e6e4; }
-  .phone24 strong { display:block; margin:.55em 0; font-size:1.25em; }
+  .auth24 :is(dt,dd) { margin:0; padding:.18em .5em; border-bottom:2px solid #8dbab7; }
+  .auth24 dt { display:flex; align-items:center; gap:.4em; background:var(--theme-soft); color:#00685f; font-weight:bold; }
+  .auth24 svg { width:1.55em; height:1.55em; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .auth24 p { margin:.36em 0 0; }
+  .phone24 { line-height:1.25; border:.23em solid #13344a; border-radius:1em; padding:.4em .8em; }
+  .phone24 strong { display:flex; align-items:center; gap:.4em; margin:.25em 0; font-size:1.22em; color:#13344a; }
   .phone24 time { float:right; }
-  .phone24 p { border-top:2px solid #8dbab7; padding-top:.55em; margin:.7em 0 0; }
-  #n24-answer [data-panel] { font-size:30px; }
-  #n24-answer [data-panel] p { margin:.6em 0; }
-  .report24 { color:white; background:#13344a; padding:.65em; }
-  .report24 strong { color:#ffcd60; }
-  @media print {
-    #n24-answer [data-panel] { font-size:22px; line-height:1.35; padding:.35em .65em; }
-    #n24-answer [data-panel] p { margin:.2em 0; }
-    .report24 { padding:.35em; }
-  }
+  .phone24 p { border-top:2px solid #8dbab7; padding-top:.3em; }
+  #n24 .exercise-controls { font-weight:bold; }
+  .answer24 > strong { display:block; padding:.25em .5em; background:#13344a; color:white; }
+  .report24 { display:grid; grid-template-columns:repeat(3,1fr); gap:.6em; margin-top:.4em; font-size:22px; line-height:1.25; }
+  .report24 > div { padding:.38em .55em; background:var(--theme-soft); border-top:4px solid #00685f; }
+  .report24 > div:last-child { background:#fff4ea; border-color:#9a3915; }
+  .report24 strong { display:block; color:#00685f; }
+  .report24 > div:last-child strong { color:#9a3915; }
+  .report24 p { padding-top:.25em; }
   @media screen and (max-width:960px) {
-    :is([data-view="study"],.no-js) .auth24 { grid-template-columns:1fr; font-size:1em; }
-    :is([data-view="study"],.no-js) #n24-answer [data-panel] { font-size:1em; }
+    :is([data-view="study"],.no-js) #n24 :is(.auth24,.answer24) { font-size:1em; }
+    :is([data-view="study"],.no-js) :is(.auth24,.auth24 dl,.report24) { grid-template-columns:1fr; font-size:1em; }
   }
 </style>
-<section class="slide" id="n24" data-layout="Free" data-title="24｜多要素認証と、身に覚えのない承認通知" data-note="二つの知識と二種類の要素を区別してから、通知を示し、第一報を考える時間を取ります。">
+<section class="slide" id="n24" data-layout="Free" data-title="24｜多要素認証と承認通知" data-note="「考える」で通知を示します。受講者の返答を待ち、「解説」で三つの状況と第一報を比べます。">
   <header class="slide-head">
     <div class="slide-kicker">24　第5章　日常業務での注意点</div>
     <h2 class="slide-title">多要素認証と、身に覚えのない承認通知</h2>
     <p class="slide-lead">多要素認証では、パスワードと登録端末での承認のように、異なる 2 種類以上の要素を組み合わせます。</p>
   </header>
   <div class="slide-body">
-    <div class="auth24">
-      <div>
-        <dl>
-          <dt>知識</dt><dd>覚えているもの<br>パスワード、暗証番号</dd>
-          <dt>所持</dt><dd>持っているもの<br>IC カード、登録端末</dd>
-          <dt>生体（存在）</dt><dd>身体の特徴<br>指紋、顔</dd>
-        </dl>
-        <p>パスワードと暗証番号は、どちらも「知識」です。入力が 2 回でも、要素は 1 種類です。</p>
-      </div>
-      <div class="phone24" data-step="2"><time>10:15</time>研修用の模擬通知
-        <strong>ログインの承認依頼</strong>対象　業務用サービス
-        <p>今、自分ではログインしていません。どう対応し、職場には何と伝えますか。</p>
-      </div>
-    </div>
-  </div>
-  <footer class="slide-foot"><span>IPA「多段階認証、多要素認証」｜模擬通知は架空の例です。</span><span class="slide-num"></span></footer>
-</section>
-<section class="slide" id="n24-answer" data-layout="Free" data-title="24｜承認通知への対応例" data-note="拒否した場合と誤って承認した場合を選び、それぞれの第一報を声に出してもらいます。">
-  <header class="slide-head">
-    <div class="slide-kicker">24　第5章　日常業務での注意点</div>
-    <h2 class="slide-title">自分の操作でなければ承認せず、すぐに職場へ連絡する</h2>
-    <p class="slide-lead">通知内のリンクや電話番号は使わず、普段の連絡先に発生時刻と自分がした操作を伝えます。</p>
-  </header>
-  <div class="slide-body">
     <div data-exercise="switch">
-      <label class="exercise-controls">承認依頼への対応
+      <div class="auth24">
+        <div>
+          <dl>
+            <dt><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="7" cy="12" r="5"/><path d="M12 12h10m-6 0v4m4-4v4"/></svg>知識</dt>
+            <dd>パスワード、暗証番号など、覚えているもの</dd>
+            <dt><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16q3-5 6 0m3-6h5m-5 4h4"/></svg>所持</dt>
+            <dd>IC カード、登録端末など、持っているもの</dd>
+            <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M8 9v2m8-2v2m-4 0v3h-1m-2 2q3 3 6 0"/></svg>生体</dt>
+            <dd>身体の特徴：指紋、顔</dd>
+          </dl>
+          <p>パスワードと暗証番号では、要素は「知識」の 1 種類です。</p>
+        </div>
+        <div class="phone24"><time>10:15</time>研修用の模擬通知
+          <strong><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>ログインの承認依頼</strong>対象　業務用サービス
+          <p>自分はログインしていません。職場に何と伝えますか？</p>
+        </div>
+      </div>
+      <label class="exercise-controls">承認依頼への対応と第一報
         <select data-choice>
-          <option value="pending">承認していない</option>
-          <option value="reject">要求を拒否した</option>
-          <option value="mistake">誤って承認した</option>
+          <option value="think">考える</option>
+          <option value="answer">解説</option>
         </select>
       </label>
       <div class="exercise-results" aria-live="polite" aria-atomic="true">
-        <div data-panel="pending">
-          <h3>繰り返し届いても承認しません。</h3>
-          <p>正規の認証アプリで拒否できる場合は拒否します。確認コードは誰にも教えません。</p>
-          <div class="report24"><strong>第一報の例</strong>　「10 時 15 分、ログインしていないのに承認依頼が届きました。承認していません。」</div>
-        </div>
-        <div data-panel="reject">
-          <h3>拒否しても、職場への連絡が必要です。</h3>
-          <p>パスワードが知られている可能性があります。職場の手順に従い、担当窓口に連絡します。</p>
-          <div class="report24"><strong>第一報の例</strong>　「10 時 15 分、身に覚えのない承認依頼を拒否しました。自分ではログインしていません。」</div>
-        </div>
-        <div data-panel="mistake">
-          <h3>誤って承認した事実も伝えます。</h3>
-          <p>第三者がログインした可能性があります。被害の確認を待たず、担当窓口に連絡して指示を受けます。</p>
-          <div class="report24"><strong>第一報の例</strong>　「10 時 15 分、自分でログインしていないのに承認を押しました。対象は業務用サービスです。」</div>
+        <div class="answer24" data-panel="answer">
+          <strong>通知のリンクや電話番号は使わず、普段の連絡先にすぐに時刻と操作内容を伝えます。</strong>
+          <div class="report24">
+            <div><strong>承認していない</strong>繰り返し届いても承認せず、正規の認証アプリで拒否できれば拒否します。確認コードは誰にも教えません。
+              <p>「10 時 15 分、ログインしていないのに依頼が届きました。承認していません」</p>
+            </div>
+            <div><strong>要求を拒否した</strong>パスワードが知られている可能性があります。拒否しても職場の手順に従って連絡します。
+              <p>「10 時 15 分、身に覚えのない承認依頼を拒否しました。自分ではログインしていません」</p>
+            </div>
+            <div><strong>誤って承認した</strong>第三者がログインした可能性があります。被害の確認を待たずに承認した事実を伝え、指示を受けます。
+              <p>「10 時 15 分、自分でログインしていないのに承認を押しました。対象は業務用サービスです」</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <footer class="slide-foot"><span>拒否や通報の機能は製品や設定によって異なります。第一報は研修用の例です。</span><span class="slide-num"></span></footer>
+  <footer class="slide-foot"><span>IPA「多段階認証、多要素認証」｜通知と第一報は架空の例です。拒否や通報の機能は製品や設定によって異なります。</span><span class="slide-num"></span></footer>
 </section>

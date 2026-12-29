@@ -1,101 +1,56 @@
 <style>
-.n29-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: center; }
-.n29-demo > * { min-width: 0; overflow-wrap: anywhere; }
-@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n29-demo { grid-template-columns: 1fr; } }
-.n29-book, .n29-paper { border: 2px solid #13344a; }
-.n29-book > b, .n29-paper > b { display: block; padding: .4em .8em; background: #13344a; color: white; }
-.n29-book table { width: 100%; border-collapse: collapse; text-align: center; font-variant-numeric: tabular-nums; }
-.n29-book :is(th,td) { padding: .23em; border: 1px solid #8ba6b3; }
-.n29-book th, .n29-book > div { background: #d6f4ea; padding: .25em; }
-#n29-excel .n29-book td:nth-child(4), #n29-excel [data-step="2"] .n29-book td:last-child { background: #ffdfb5; color: #772d00; }
-.n29-paper > div { padding: 1em; line-height: 2; }
-.n29-paper span { color: #132f48; }
-@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n29-book table { font-size: .92em; } }
+.n29-pair { display:grid; grid-template-columns:1fr 1fr; gap:1em; font-size:var(--fs-compact); line-height:1.45; }
+.n29-pair > div { min-width:0; overflow-wrap:anywhere; }
+.n29-pair b { display:block; padding:.25em .6em; background:#13344a; color:white; }
+.n29-pair b:first-child { margin-bottom:.25em; }
+.n29-pair table { width:100%; border-collapse:collapse; text-align:center; }
+.n29-pair :is(th,td) { border:1px solid #8ba6b3; padding:.15em; }
+.n29-pair th { background:#d6f4ea; }
+.n29-paper { padding:.2em .6em; border:1px solid #8ba6b3; line-height:1.8; }
+#n29 [data-panel] { margin:0; padding:0; }
+.n29-pair .n29-result { background:#fff0d9; color:#772d00; padding:.35em .6em; margin:.3em 0; }
+.n29-pair strong { color:#00685f; }
+@media screen and (max-width:960px) {
+  :is([data-view="study"],.no-js) .n29-pair { grid-template-columns:1fr; }
+}
 </style>
-<section class="slide" id="n29" data-layout="Free" data-title="29｜受付用ファイルの点検" data-note="列とシートを再表示したら何が見えるか、PDF の文字をコピーするとどうなるか聞きます。">
+<section class="slide" id="n29" data-layout="Free" data-title="29｜受付用ファイルの点検" data-note="非表示の列と黒い帯を示し、受け手に何が読めるかを聞いてから「解説」を選びます。">
   <header class="slide-head">
     <div class="slide-kicker">29　第6章　電子メールとファイル共有</div>
-    <h2 class="slide-title">受け取った人は、連絡先を読めますか？</h2>
-    <p class="slide-lead">市民講座の受付用に連絡先を隠しました。Excel では列とシートを非表示にし、PDF では黒い図形を重ねました。</p>
+    <h2 class="slide-title">連絡先を隠した名簿を受け取ると、何が読めますか？</h2>
+    <p class="slide-lead">市民講座の受付用に、Excel では列とシートを非表示にし、PDF では黒い図形を重ねました。</p>
   </header>
   <div class="slide-body">
-    <div class="n29-demo">
-    <div class="n29-book">
-      <b>市民講座_受付.xlsx</b>
-      <table><thead><tr><th></th><th>A</th><th>B</th><th>D</th></tr></thead>
-      <tbody>
-        <tr><th>1</th><td>受付番号</td><td>氏名</td><td>出席欄</td></tr>
-        <tr><th>2</th><td>001</td><td>青木 花</td><td>□</td></tr>
-        <tr><th>3</th><td>002</td><td>伊藤 空</td><td>□</td></tr>
-        <tr><th>4</th><td>003</td><td>上田 海</td><td>□</td></tr>
-      </tbody></table>
-      <div>受付</div>
-    </div>
-    <div class="n29-paper"><b>市民講座_受付.pdf</b>
-      <div>市民講座　受付一覧（抜粋）<br>受付番号　001　　青木 花<br>連絡先　<span aria-label="黒い図形">██████████</span><br>出席欄　□</div>
-    </div>
-    </div>
-  </div>
-  <footer class="slide-foot"><span>架空の名簿です。Excel の列の記号と、PDF の黒い部分に注目してください。</span><span class="slide-num"></span></footer>
-</section>
-
-<section class="slide" id="n29-excel" data-layout="Free" data-title="29｜列とシートの再表示" data-note="B 列と D 列の間に戻った電話番号と、連絡先一覧のメールアドレスを順番に示します。">
-  <header class="slide-head">
-    <div class="slide-kicker">29　第6章　電子メールとファイル共有</div>
-    <h2 class="slide-title">非表示の列とシートに連絡先が残っています</h2>
-    <p class="slide-lead">市民講座の受付用ファイルを受け取った人が、列とシートを再表示した例です。</p>
-  </header>
-  <div class="slide-body">
-    <div class="n29-demo">
-      <div data-step="1"><b>① C 列を再表示 → 電話番号</b>
-    <div class="n29-book">
-      <b>市民講座_受付.xlsx</b>
-      <table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
-      <tbody>
-        <tr><th>1</th><td>受付番号</td><td>氏名</td><td>電話番号</td><td>出席欄</td></tr>
-        <tr><th>2</th><td>001</td><td>青木 花</td><td>000-0000-0001</td><td>□</td></tr>
-        <tr><th>3</th><td>002</td><td>伊藤 空</td><td>000-0000-0002</td><td>□</td></tr>
-        <tr><th>4</th><td>003</td><td>上田 海</td><td>000-0000-0003</td><td>□</td></tr>
-      </tbody></table>
-      <div>受付</div>
-    </div>
+    <div data-exercise="switch">
+      <label class="exercise-controls">受け取った人の操作（架空の名簿）
+        <select data-choice><option value="think">考える</option><option value="answer">解説</option></select>
+      </label>
+      <div class="n29-pair">
+        <div><b>Excel　市民講座_受付.xlsx</b>
+          <table aria-label="受付シートの抜粋"><thead><tr><th>A</th><th>B</th><th>D</th></tr></thead>
+            <tbody><tr><td>受付番号</td><td>氏名</td><td>出席欄</td></tr><tr><td>001</td><td>青木 花</td><td>□</td></tr></tbody>
+          </table>
+        </div>
+        <div><b>PDF　市民講座_受付.pdf</b>
+          <div class="n29-paper">受付番号　001　青木 花　　出席欄　□<br>連絡先　<span role="img" aria-label="黒い図形">██████████</span></div>
+        </div>
       </div>
-      <div data-step="2"><b>② シートを再表示 → メールアドレス</b>
-    <div class="n29-book">
-      <b>市民講座_受付.xlsx</b>
-      <table><thead><tr><th></th><th>A</th><th>B</th></tr></thead>
-      <tbody>
-        <tr><th>1</th><td>氏名</td><td>メールアドレス</td></tr>
-        <tr><th>2</th><td>青木 花</td><td>aoki@example.org</td></tr>
-        <tr><th>3</th><td>伊藤 空</td><td>ito@example.org</td></tr>
-        <tr><th>4</th><td>上田 海</td><td>ueda@example.org</td></tr>
-      </tbody></table>
-      <div>受付　<b>連絡先一覧</b></div>
-    </div>
+      <div class="exercise-results" aria-live="polite" aria-atomic="true">
+        <div data-panel="answer">
+          <div class="n29-pair">
+            <div>
+              <div class="n29-result">C 列を再表示 → 電話番号　000-0000-0001<br>「連絡先一覧」シートを再表示 → aoki@example.org</div>
+              <strong>必要な項目だけを新しいファイルに移します。</strong><br>実際に渡すファイルを開き直し、受付番号・氏名・出席欄だけになっているか確かめます。
+            </div>
+            <div>
+              <div class="n29-result">黒い部分を含めてコピーし、別の文書に貼り付ける<br>→ 連絡先　aoki@example.org</div>
+              <strong>方法 1　印刷してスキャン</strong>　黒塗りした紙に文字の透けや隠し漏れがないか確かめ、スキャンして新しい PDF を作ります。<br>
+              <strong>方法 2　墨消し機能</strong>　墨消しを適用して文字を削除し、非表示の情報も確認・削除して別名で保存します。
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <footer class="slide-foot"><span>架空の名簿です。必要な項目だけを新しいファイルに移し、実際に渡すファイルを開き直して確認します。</span><span class="slide-num"></span></footer>
-</section>
-
-<section class="slide" id="n29-pdf" data-layout="Free" data-title="29｜黒塗りの点検" data-note="架空の連絡先を貼り付けた結果を示します。検索できない画像の文字も目視が必要と伝えます。">
-  <header class="slide-head">
-    <div class="slide-kicker">29　第6章　電子メールとファイル共有</div>
-    <h2 class="slide-title">黒い図形の下に文字が残る場合があります</h2>
-    <p class="slide-lead">受付一覧の文字を、黒い部分も含めてコピーし、別の文書に貼り付けた例です。</p>
-  </header>
-  <div class="slide-body">
-    <div class="n29-demo">
-      <div><div class="n29-paper"><b>市民講座_受付.pdf</b>
-      <div>市民講座　受付一覧（抜粋）<br>受付番号　001　　青木 花<br>連絡先　<span aria-label="黒い図形">██████████</span><br>出席欄　□</div>
-    </div>
-        <p class="n-band" data-step="1"><b>貼り付け先</b><br>連絡先　aoki@example.org</p>
-      </div>
-      <div>
-        <div data-step="2"><b>方法 1　紙に印刷してスキャン</b><br>黒塗りした資料を印刷します。文字の透けや隠し漏れがないことを確かめ、スキャンして新しい PDF を作ります。</div>
-        <p data-step="3"><b>方法 2　墨消し機能を使う</b><br>墨消しを適用して対象の情報を削除します。非表示の情報も確認して削除し、別名で保存します。</p>
-      </div>
-    </div>
-  </div>
-  <footer class="slide-foot"><span>渡す PDF を開き直し、全ページを目視し、画像も拡大します。検索やコピーでも元の文字が残っていないか確認します。</span><span class="slide-num"></span></footer>
+  <footer class="slide-foot"><span>渡す PDF を開き直して全ページを目視し、画像も拡大します。検索やコピーでも元の文字が残っていないか確認します。</span><span class="slide-num"></span></footer>
 </section>

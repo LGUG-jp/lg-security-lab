@@ -1,42 +1,44 @@
 <style>
-.n30-check { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: center; }
-.n30-check > * { min-width: 0; overflow-wrap: anywhere; }
-@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n30-check { grid-template-columns: 1fr; } }
-.n30-fix { margin: 0; }
-.n30-fix > div { display: grid; grid-template-columns: 7em 1fr; gap: .8em; padding: .55em; border-bottom: 2px solid var(--border-subtle); }
-.n30-fix dt { font-weight: 700; color: #00685f; }
-.n30-fix dd { margin: 0; }
-@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n30-fix > div { grid-template-columns: 1fr; gap: .2em; } }
-.n30-draft { border: 2px solid #13344a; padding: .8em; }
-.n30-draft b { display: block; color: #00685f; }
+.n30-pair { display:grid; grid-template-columns:1fr 1fr; gap:1em; line-height:1.45; }
+.n30-pair > div { padding:.45em .7em; border-top:5px solid #13344a; background:#eef5f8; }
+.n30-pair b { display:block; color:#13344a; margin-bottom:.25em; }
+.n30-pair strong { color:#772d00; }
+#n30 [data-panel] { margin:0; padding:0; }
+#n30 [data-panel] .n30-pair > div { background:#d6f4ea; border-color:#00685f; }
+#n30 [data-panel] b { color:#00685f; }
+@media screen and (max-width:960px) {
+  :is([data-view="study"],.no-js) .n30-pair { grid-template-columns:1fr; }
+}
 </style>
-<section class="slide" id="n30" data-layout="Free" data-title="30｜相談記録と回答案" data-note="相談者の情報をどこまで使うか聞き、次に収集案内と回答案を比較してもらいます。">
+<section class="slide" id="n30" data-layout="Free" data-title="30｜相談記録と回答案" data-note="相談記録から省く情報と、回答案の二つの誤りを聞いてから「解説」を選びます。">
   <header class="slide-head">
     <div class="slide-kicker">30　第7章　生成 AI・SNS・著作権</div>
     <h2 class="slide-title">生成 AI に何を入力し、回答案のどこを直しますか？</h2>
-    <p class="slide-lead">粗大ごみの予約について、公開済みの収集案内を使って住民向けの回答を作ります。</p>
+    <p class="slide-lead">粗大ごみの予約について、職場で認めたサービスと資料を使い、住民向けの回答を作ります。</p>
   </header>
   <div class="slide-body">
-    <div class="n30-draft"><b>相談記録（氏名、住所、電話番号の記載あり）</b>「本棚を粗大ごみに出したいのですが、メールで予約できますか」</div>
-    <p>① 相談記録のうち、申込方法の説明に必要な情報は何ですか？</p>
-    <div class="n30-check" data-step="2"><div class="n-band"><b>公開済みの収集案内（架空）</b><br>予約方法　電話のみ<br>申込期限　収集日の 3 開庁日前まで</div><div class="n30-draft"><b>生成 AI の回答案</b>収集日の前日までに、電話またはメールで予約できます。</div></div>
-  </div>
-  <footer class="slide-foot"><span>② 収集案内と回答案を見比べ、住民に案内する前に修正する箇所を挙げてください。</span><span class="slide-num"></span></footer>
-</section>
-
-<section class="slide" id="n30-fix" data-layout="Free" data-title="30｜依頼文と修正例" data-note="予約方法と期限を一つずつ直し、相談者の質問に直接答える例を読み上げます。">
-  <header class="slide-head">
-    <div class="slide-kicker">30　第7章　生成 AI・SNS・著作権</div>
-    <h2 class="slide-title">相談者の情報は入力せず、職員が原文と照合します</h2>
-    <p class="slide-lead">職場で認めたサービスと資料を使い、相談記録をそのまま貼り付けずに依頼します。</p>
-  </header>
-  <div class="slide-body">
-    <dl class="n30-fix">
-      <div data-step="1"><dt>依頼文の例</dt><dd>「次の公開済みの収集案内をもとに、予約方法と申込期限を短く説明してください」</dd></div>
-      <div data-step="2"><dt>予約方法</dt><dd>回答案は「電話またはメール」ですが、収集案内では<b>電話のみ</b>です。</dd></div>
-      <div data-step="3"><dt>申込期限</dt><dd>「前日まで」ではなく、収集日の<b> 3 開庁日前まで</b>です。</dd></div>
-    </dl>
-    <p class="n-band" data-step="4"><b>修正例</b>　「メールでは予約できません。収集日の 3 開庁日前までにお電話ください」</p>
+    <div data-exercise="switch">
+      <label class="exercise-controls">相談記録と回答案の点検
+        <select data-choice><option value="think">考える</option><option value="answer">解説</option></select>
+      </label>
+      <div class="n30-pair">
+        <div><b>① 入力前｜相談記録から何を使う？</b>
+          「本棚を粗大ごみに出したいのですが、メールで予約できますか」<br>記録には氏名・住所・電話番号もあります。
+        </div>
+        <div><b>② 回答前｜収集案内とどこが違う？</b>
+          <strong>公開済みの収集案内（架空）</strong>　電話のみ。収集日の 3 開庁日前まで。<br>
+          <strong>生成 AI の回答案</strong>　収集日の前日までに、電話またはメールで予約できます。
+        </div>
+      </div>
+      <div class="exercise-results" aria-live="polite" aria-atomic="true">
+        <div data-panel="answer">
+          <div class="n30-pair">
+            <div><b>相談者の情報は入力せず、公開資料で依頼</b>「次の公開済みの収集案内をもとに、予約方法と申込期限を短く説明してください」</div>
+            <div><b>職員が原文と照合し、予約方法と期限を修正</b>「メールでは予約できません。収集日の 3 開庁日前までにお電話ください」</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
   <footer class="slide-foot"><span>公開前に日付、条件、連絡先の誤りを確認します。文章や画像が著作権を侵害していないかも確認します。</span><span class="slide-num"></span></footer>
 </section>

@@ -1,56 +1,75 @@
 <style>
-.n32-check { margin: 0; }
-.n32-check > div { display: grid; grid-template-columns: 7em 1fr; gap: .8em; padding: .55em; border-bottom: 2px solid var(--border-subtle); }
-.n32-check dt { font-weight: 700; color: #00685f; }
-.n32-check dd { margin: 0; }
-@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n32-check > div { grid-template-columns: 1fr; gap: .2em; } }
-.n32-search { padding: .8em; border: 2px solid #13344a; }
-.n32-search div { border: 2px solid #54788a; border-radius: 2em; padding: .5em 1.2em; margin-top: .5em; }
-.n32-search span { float: right; color: #00685f; }
+.n32-search { display:flex; align-items:center; gap:1em; margin:.4em 0; }
+.n32-query { display:flex; align-items:center; gap:.5em; padding:.35em .8em; border:2px solid #54788a; border-radius:2em; }
+.n32-query svg { width:1em; height:1em; color:#00685f; }
+.n32-check { margin:0; }
+.n32-check > div { display:grid; grid-template-columns:8em 1fr; gap:.7em; padding:.35em; border-bottom:2px solid var(--border-subtle); }
+.n32-check dt { font-weight:700; color:#00685f; }
+.n32-check dd { margin:0; }
+#n32 [data-panel] { padding:0; margin:0; font-size:var(--fs-compact); line-height:1.45; }
+.n32-alert { padding:.4em .6em; background:#fff0d9; color:#772d00; }
+.n32-example { margin-top:.45em; padding:.4em .6em; background:#d6f4ea; }
+.n32-ask { display:flex; flex-wrap:wrap; gap:.5em; margin-top:.45em; }
+.n32-ask > div { flex:1 1 10em; padding:.5em; background:#eef5f8; border-top:5px solid #13344a; }
+.n32-ask b { display:block; color:#00685f; }
+@media screen and (max-width:960px) {
+  :is([data-view="study"],.no-js) .n32-check > div { grid-template-columns:1fr; gap:.2em; }
+  :is([data-view="study"],.no-js) .n32-search { flex-direction:column; align-items:start; gap:.3em; }
+}
 </style>
-<section class="slide" id="n32" data-layout="Free" data-title="32｜桜の絵の使い回し" data-note="無料という検索語の意味と、館内掲示とウェブ掲載の違いについて聞きます。">
+<section class="slide" id="n32" data-layout="Free" data-title="32｜桜の絵の利用条件" data-note="館内掲示とウェブ掲載の違いを尋ねてから「解説」を選び、配布元の条件を確かめます。">
   <header class="slide-head">
     <div class="slide-kicker">32　第7章　生成 AI・SNS・著作権</div>
     <h2 class="slide-title">館内に掲示した桜の絵をウェブにも載せられますか？</h2>
-    <p class="slide-lead">市民講座の募集ページを作ります。以前、次の検索で見つけた絵を館内掲示用に入手しました。</p>
+    <p class="slide-lead">市民講座の募集ページに同じ絵を載せる前に、どこで何を確かめますか？</p>
   </header>
   <div class="slide-body">
-    <div class="n32-search"><b>画像検索の例（架空）</b><div>無料　桜の絵<span>検索</span></div></div>
-    <p class="n-band" data-step="2">募集ページに同じ絵を載せる前に、どこで何を確かめますか？</p>
+    <div data-exercise="switch">
+      <label class="exercise-controls">桜の絵の利用条件（架空の事例）
+        <select data-choice><option value="think">考える</option><option value="answer">解説</option></select>
+      </label>
+      <div class="n32-search">
+        <b>画像検索</b>
+        <div class="n32-query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M14 14L22 22"/></svg>無料　桜の絵</div>
+        <span>館内掲示用に入手　→　募集ページに掲載？</span>
+      </div>
+      <div class="exercise-results" aria-live="polite" aria-atomic="true">
+        <div data-panel="answer">
+          <div class="n32-alert"><b>「無料」の検索結果には有料の絵や転載画像も含まれます。</b> 検索結果の画像をそのまま保存して使わないでください。</div>
+          <dl class="n32-check">
+            <div><dt>① 配布元</dt><dd>イラストの配布サイトを開き、サイト内で「桜」と検索します。</dd></div>
+            <div><dt>② 料金</dt><dd>無料に見える表示でも、絵ごとのページで購入や契約が必要か確かめます。</dd></div>
+            <div><dt>③ 利用条件</dt><dd>チラシやウェブへの掲載、切り抜き、作者名の表示条件を確認します。不明なら別の素材を選びます。</dd></div>
+          </dl>
+          <div class="n32-example"><b>掲載後に分かったこと</b>　この桜の絵は、ウェブ掲載に別の許可が必要でした。使い方が変わったら条件を確認し直します。</div>
+          <div>生成 AI の画像も、利用規約や既存作品との類似を確かめ、迷ったら公開前に相談します。</div>
+        </div>
+      </div>
+    </div>
   </div>
-  <footer class="slide-foot"><span>研修用の架空事例です。</span><span class="slide-num"></span></footer>
+  <footer class="slide-foot"><span>著作権を侵害すると損害賠償を請求されることがあります。</span><span class="slide-num"></span></footer>
 </section>
 
-<section class="slide" id="n32-license" data-layout="Free" data-title="32｜配布元の利用条件" data-note="無料で入手できることと今回の使い方が認められることを区別します。">
+<section class="slide" id="n32-services" data-layout="Free" data-title="32｜外部サービスの利用相談" data-note="目的、扱う情報、職場で使える方法の順で相談例を読み、翻訳やファイル転送に置き換えて話してもらいます。">
   <header class="slide-head">
     <div class="slide-kicker">32　第7章　生成 AI・SNS・著作権</div>
-    <h2 class="slide-title">「無料」の検索結果には有料の絵や転載画像も含まれます</h2>
-    <p class="slide-lead">架空事例では、桜の絵を募集ページに掲載した後で、ウェブ掲載には別の許可が必要だと分かりました。</p>
-  </header>
-  <div class="slide-body">
-    <dl class="n32-check">
-      <div data-step="1"><dt>1　配布元</dt><dd>検索結果の画像をそのまま保存して使わず、配布サイト内で「桜」と検索します。</dd></div>
-      <div data-step="2"><dt>2　料金</dt><dd>無料に見える表示でも、絵ごとのページで購入や契約が必要かを確認します。</dd></div>
-      <div data-step="3"><dt>3　利用条件</dt><dd>チラシやウェブへの掲載、切り抜き、作者名の表示条件を確認します。条件が不明なら別の素材を選びます。</dd></div>
-    </dl>
-    <div class="n-band">生成 AI の画像も、利用規約や既存作品との類似を確かめ、迷ったら公開前に相談します。</div>
-  </div>
-  <footer class="slide-foot"><span>使い方が変わったら条件を確認し直します。著作権を侵害すると損害賠償を請求されることがあります。</span><span class="slide-num"></span></footer>
-</section>
-
-<section class="slide" id="n32-services" data-layout="Free" data-title="32｜外部サービスの利用相談" data-note="三つの用途を比較し、目的と扱う情報を伝える相談文を声に出してもらいます。">
-  <header class="slide-head">
-    <div class="slide-kicker">32　第7章　生成 AI・SNS・著作権</div>
-    <h2 class="slide-title">外部サービスは登録や入力の前に職場で確認します</h2>
+    <h2 class="slide-title">外部サービスは登録や入力の前に職場で相談します</h2>
     <p class="slide-lead">職場が把握・許可していないサービスや機器を業務で使うことを「シャドー IT」と呼びます。</p>
   </header>
   <div class="slide-body">
     <dl class="n32-check">
       <div data-step="1"><dt>申込受付</dt><dd><b>無料フォーム</b>　氏名や連絡先をどこに保存し、誰が閲覧できるか。</dd></div>
       <div data-step="2"><dt>問い合わせ</dt><dd><b>オンライン翻訳</b>　相談内容を入力してよいか。入力後のデータをどう扱うか。</dd></div>
-      <div data-step="3"><dt>写真の受け渡し</dt><dd><b>ファイル転送</b>　共有相手を制限できるか。公開期限や削除方法はどうなっているか。</dd></div>
+      <div data-step="3"><dt>写真の受け渡し</dt><dd><b>ファイル転送</b>　共有相手を制限できるか。公開期限や削除方法はどうか。</dd></div>
     </dl>
-    <div class="n-band" data-step="4"><b>相談例</b>　「市民講座で氏名と連絡先を集めたいのですが、庁内で利用できる申込フォームはありますか」</div>
+    <div data-step="4">
+      <b>申込受付の相談例を声に出し、ほかの用途でも練習しましょう。</b>
+      <div class="n32-ask">
+        <div><b>① 目的</b>市民講座の参加申込を受け付けます。</div>
+        <div><b>② 扱う情報</b>氏名と連絡先を集めたいのですが、</div>
+        <div><b>③ 職場で使える方法</b>庁内で利用できる申込フォームはありますか？</div>
+      </div>
+    </div>
   </div>
   <footer class="slide-foot"><span>職場の管理外にデータを置くと、異動や退職の後も個人のアカウントに残るおそれがあります。</span><span class="slide-num"></span></footer>
 </section>

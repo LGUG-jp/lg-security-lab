@@ -1,5 +1,5 @@
 <style>
-  .n16-mail { display:grid; grid-template-columns:1fr auto 1fr; gap:.55em; align-items:center; color:#13344a; font-size:.91em; }
+  .n16-mail { display:grid; grid-template-columns:1fr .65fr 1fr; gap:.55em; align-items:center; color:#13344a; font-size:.91em; }
   .n16-mail article { border:3px solid #215c96; }
   .n16-mail article:last-child { border-color:#006860; }
   .n16-mail strong { display:block; background:#215c96; color:white; padding:.22em .6em; }
@@ -7,12 +7,15 @@
   .n16-mail article div { padding:.35em .6em; }
   .n16-mail article b { display:block; background:#eef5ff; padding:.25em .6em; }
   .n16-mail article:last-child b { background:#eaf7f4; }
-  .n16-mail>span { font-size:1.6em; }
+  .n16-gate { color:#006860; text-align:center; }
+  .n16-gate svg { display:block; width:100%; height:3em; }
   .n16-types { margin-top:.55em; font-size:.88em; }
   .n16-types>div { display:grid; grid-template-columns:12em 10em 1fr; gap:.5em; padding:.32em; border-top:2px solid #a3c8c4; }
   .n16-types strong { color:#006860; }
-  @media screen { :is([data-view="study"],.no-js) :is(.n16-mail,.n16-types>div) { grid-template-columns:1fr; font-size:1em; gap:.15em; }
-    :is([data-view="study"],.no-js) .n16-mail>span { transform:rotate(90deg); justify-self:center; } }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) :is(.n16-mail,.n16-types>div) { grid-template-columns:1fr; font-size:1em; gap:.15em; }
+    :is([data-view="study"],.no-js) .n16-gate svg { width:4em; height:4em; margin:auto; transform:rotate(90deg); }
+  }
 </style>
 <section class="slide" id="n16" data-layout="Free" data-title="16｜メール無害化と添付ファイルの届き方" data-note="送信時のファイル名を示し、受信時の四つの例と比較します。同名でも機能が失われる場合があります。">
   <header class="slide-head">
@@ -26,7 +29,14 @@
         <div>件名　市民講座の配布資料<br>配布資料を添付します。</div>
         <b>添付　配布資料.docx</b>
       </article>
-      <span>→</span>
+      <div class="n16-gate">
+        <svg viewBox="0 0 300 84" aria-hidden="true">
+          <path d="M3 42H286M264 26L293 42L264 58Z" fill="#006860" stroke="#006860" stroke-width="5"/>
+          <rect x="96" y="10" width="108" height="64" rx="6" fill="#e4f5f2" stroke="#006860" stroke-width="4"/>
+          <path d="M98 14L150 50L202 14M98 70L132 38M202 70L168 38" fill="none" stroke="#006860" stroke-width="4"/>
+        </svg>
+        <b>職場の設定に応じて<br>添付ファイルを処理</b>
+      </div>
       <article><strong>職員の受信画面</strong>
         <div>件名　市民講座の配布資料<br>配布資料を添付します。</div>
         <b>添付欄や受取案内の例 ↓</b>

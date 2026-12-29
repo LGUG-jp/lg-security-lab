@@ -105,7 +105,8 @@ class InteractionTests(unittest.TestCase):
                     title.textContent = '身近な例の振り返り';
                     title.dispatchEvent(new Event('input', {bubbles: true}));''')
                 self.assertEqual(self.js("q('#n37').dataset.title"), '37 身近な例の振り返り')
-                self.assertEqual(self.js("document.querySelectorAll('#n37 dd p[contenteditable]').length"), 4)
+                self.assertEqual(self.js("""[...q('#n37').querySelectorAll('dd')].filter(row =>
+                    row.firstElementChild.isContentEditable && row.lastElementChild.isContentEditable).length"""), 4)
                 self.js('''window.selectCase = id => {
                         click('#ed-structure');
                         q('#ed-slide').value = id;
@@ -133,8 +134,16 @@ class InteractionTests(unittest.TestCase):
                 self.assertFalse(self.js("!!q('#n37, #btn-edit')"))
                 self.assertEqual(self.js("q('#n36').dataset.note"), '見本の問い')
                 self.assertIn('所属先の手順で本人確認', self.js("q('#n36').textContent"))
-                self.assertEqual(self.js("q('#n36').nextElementSibling.id"), 'n36-answer')
-                self.assertEqual(self.js("q('#n36-answer').nextElementSibling.id"), 'n38')
+                self.assertEqual(self.js("q('#n36').nextElementSibling.id"), 'n38')
+                # 配布版の初回投影では、宛先の比較を始めるまで受信画面を見せない。
+                self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n26')))")
+                self.assertEqual(self.js("shown('#n26 [data-panel]')"), 0)
+                self.js("""q('#n26 select').value = 'bcc';
+                    q('#n26 select').dispatchEvent(new Event('change'))""")
+                self.assertIn('他の申込者のアドレスは見えません', self.js("q('#n26').innerText"))
+                self.assertNotIn('Cc に移しても', self.js("q('#n26').innerText"))
+                self.js("click('#btn-mode')")
+                self.assertEqual(self.js("shown('#n26 [data-panel]')"), 3)
                 self.assertEqual(self.js("!!q('#n20 img')"), edition == 'フル版')
                 self.assertEqual(self.js("!!q('#n02')"), edition != '要点版')
 

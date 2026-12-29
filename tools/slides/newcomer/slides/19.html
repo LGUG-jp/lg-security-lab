@@ -1,26 +1,31 @@
 <style>
-  .n19tbl { width:100%; border-collapse:collapse; text-align:left; font-size:25px; line-height:1.36; }
-  .n19tbl :is(th,td) { padding:.43em .55em; border-bottom:2px solid var(--border-subtle); }
-  .n19tbl thead { background:#13344a; color:white; }
-  .n19tbl th:first-child { width:18%; }
-  .n19tbl tbody th { color:#00685f; }
-  .n19tbl tbody tr:nth-child(even) { background:var(--theme-soft); }
+  #n19 [data-panel] { --class-color:#00685f; --class-bg:#e2f5f0; padding:0; background:none; border:none; }
+  #n19 [data-panel="importance"] { --class-color:#364a89; --class-bg:#e9edff; }
+  #n19 [data-exercise] { gap:0; }
+  #n19 .exercise-controls { font-weight:bold; margin-bottom:10px; }
+  #n19 select { min-height:56px; font-size:26px; }
+  .n19tbl { width:100%; border-collapse:collapse; text-align:left; font-size:25px; line-height:1.32; }
+  .n19tbl caption { text-align:left; color:var(--class-color); padding-bottom:.32em; font-size:.86em; }
+  .n19tbl caption strong { font-size:1.2em; color:inherit; }
+  .n19tbl :is(th,td) { padding:.28em .48em; border-bottom:2px solid #b7c8d2; }
+  .n19tbl thead { background:var(--class-color); color:white; }
+  .n19tbl thead th:first-child { width:18%; }
+  .n19tbl thead th:last-child { width:34%; }
+  .n19tbl tbody th { color:var(--class-color); background:var(--class-bg); }
+  .n19tbl td:last-child { border-left:2px solid #b7c8d2; }
+  .n19tbl tbody tr:nth-child(even) { background:#f3f6f9; }
   @media screen and (max-width:960px) {
     :is([data-view="study"],.no-js) .n19tbl { font-size:1em; }
     :is([data-view="study"],.no-js) .n19tbl thead { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden; }
     :is([data-view="study"],.no-js) .n19tbl :is(tbody,tr,th:first-child,td) { display:block; width:100%; }
     :is([data-view="study"],.no-js) .n19tbl td::before { content:attr(data-label) '：'; font-weight:bold; }
   }
-  #n19 [data-panel] { padding:0; background:none; border:none; }
-  #n19 [data-exercise] { gap:0; }
-  .n19tbl caption { text-align:left; font-weight:bold; color:#00685f; padding-bottom:.3em; }
-  .n19tbl :is(th,td) { padding:.28em .48em; }
   @media print {
     .n19tbl { font-size:19px; line-height:1.22; }
     .n19tbl :is(th,td) { padding:.16em .42em; }
   }
 </style>
-<section class="slide" id="n19" data-layout="Free" data-title="19｜情報の分類｜機密性と重要性の区分例" data-note="所属先の方式を選びます。両表を数字や行で対応付けず、重要性 Ⅲ の件数は基準ではないと伝えます。">
+<section class="slide" id="n19" data-layout="Free" data-title="19｜情報の分類" data-note="所属先が使う分類を選び、数字が似ていても二つの分類を対応付けられない理由を説明します。">
   <header class="slide-head">
     <div class="slide-kicker">19　第4章　自治体職員が扱う情報</div>
     <h2 class="slide-title">情報の分類｜機密性と重要性の区分例</h2>
@@ -28,7 +33,7 @@
   </header>
   <div class="slide-body">
     <div data-exercise="switch">
-      <label class="exercise-controls">表示する分類
+      <label class="exercise-controls">所属先の分類に切り替える
         <select data-choice>
           <option value="confidential">自治体機密性（3A〜1）</option>
           <option value="importance">重要性（Ⅰ〜Ⅳ）</option>
@@ -37,7 +42,7 @@
       <div class="exercise-results" aria-live="polite" aria-atomic="true">
         <div data-panel="confidential">
               <table class="n19tbl">
-                <caption>自治体機密性｜総務省ガイドライン（令和8年3月版）図表22 を基に再構成</caption>
+                <caption><strong>自治体機密性</strong>　総務省ガイドライン（令和8年3月版）図表22 を基に再構成</caption>
                 <thead><tr><th scope="col">区分</th><th scope="col">区分の考え方</th><th scope="col">具体例（研修用）</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">自治体機密性 3A</th><td data-label="区分の考え方">国の行政文書管理上の秘密文書に相当</td><td data-label="具体例（研修用）">極秘文書や秘文書に相当する文書</td></tr>
@@ -50,7 +55,7 @@
         </div>
         <div data-panel="importance">
               <table class="n19tbl">
-                <caption>重要性分類｜総務省ガイドライン（令和8年3月版）ⅲ-32〜33（注1）を要約</caption>
+                <caption><strong>重要性分類</strong>　総務省ガイドライン（令和8年3月版）ⅲ-32〜33（注1）を要約</caption>
                 <thead><tr><th scope="col">区分</th><th scope="col">区分の考え方</th><th scope="col">具体例（研修用）</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">重要性 Ⅰ</th><td data-label="区分の考え方">・個人情報<br>・事故で住民の生命や財産などに重大な影響が及ぶ情報</td><td data-label="具体例（研修用）">市民講座の申込者名簿（氏名、電話番号）</td></tr>

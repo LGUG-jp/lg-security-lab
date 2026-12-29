@@ -67,28 +67,19 @@ def assemble(course, notes, edition, profile, pattern):
     meta = dict(meta, title=f'{title}｜{label}（共同レビュー用）', pill=label,
                 material_version=version, reference_date=course['reference_date'])
     minutes = profile['minutes']
-    cover = sample['n00']
-    cover = re.sub(r'data-note="[^"]*"', 'data-note=""', cover, count=1)
-    cover = re.sub(r'<div class="hero-eyebrow">.*?</div>',
-                   f'<div class="hero-eyebrow">新入職員向け　／　{edition}</div>', cover)
-    cover = cover[:cover.index('<footer')] + (
-        f'<footer class="hero-meta"><strong>全国共通版 {version}（共同レビュー用）</strong>'
-        f'<span>講師による研修：約{minutes}分（目安）</span>'
-        '<span>初版企画・制作：@yu-k5</span><span class="slide-num"></span></footer>\n</section>')
     styles = [css]
     deck = []
     contents = []
-    keys = ['表紙', '目的', *include, *(f'出典{i}' for i in range(1, 9))]
+    keys = ['表紙', '目的', *include, '出典']
     for key in keys:
-        if key == '表紙':
-            group = [cover]
-        elif key in course['patterns']:
+        if key in course['patterns']:
             group = [sample[ident] for ident in course['patterns'][key]]
         else:
-            name = 'intro' if key == '目的' else key.replace('出典', 'refs')
+            name = {'表紙': 'cover', '目的': 'intro', '出典': 'refs'}.get(key, key)
             part = read(f'slides/{name}.html').strip()
-            if key == '目的':
-                part = Template(part).substitute(edition=edition, subtitle=profile['subtitle'])
+            if key in ('表紙', '目的'):
+                part = Template(part).substitute(edition=edition, subtitle=profile['subtitle'],
+                                                 version=version, minutes=minutes)
             if part.startswith('<style>'):
                 style, _, part = part.partition('</style>')
                 styles.append(style.removeprefix('<style>').strip())
@@ -97,7 +88,9 @@ def assemble(course, notes, edition, profile, pattern):
             heading = attribute(group[0], 'data-title').partition('｜')[2]
             contents.append(f'{key}：{len(deck) + 1}ページ　{heading}')
         variants = notes[key]
-        group[0] = with_note(group[0], variants.get(edition, variants['共通']))
+        note = variants.get(edition, variants['共通'])
+        for i in range(len(group) if key == '出典' else 1):
+            group[i] = with_note(group[i], note)
         # 共通エディターは「数字＋空白」を見出し編集後にも残す。
         deck.extend(re.sub(r'data-title="(\d+)(?:-解説)?｜', r'data-title="\1 ', p, count=1)
                     for p in group)

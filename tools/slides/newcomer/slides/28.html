@@ -1,33 +1,55 @@
 <style>
-.n28-flow { display: grid; grid-template-columns: 1fr 2.6em 1.3fr 1.45fr; align-items: center; gap: .6em; padding: .6em 0; border-bottom: 2px solid var(--border-subtle); }
-.n28-flow b { color: #00685f; display: block; }
-.n28-flow i { text-align: center; font-size: 1.6em; }
-@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n28-flow { grid-template-columns: 1fr; } :is([data-view="study"],.no-js) .n28-flow i { display: none; } }
+.n28-share { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--fs-compact); line-height: 1.35; }
+.n28-share :is(th,td) { padding: .46em; border: 2px solid var(--border-subtle); }
+.n28-share thead { background: #13344a; color: white; }
+.n28-share thead [data-panel] { color:#13344a; }
+.n28-share tbody th { width: 18%; }
+.n28-share td:nth-child(2) { width: 23%; }
+.n28-share td:nth-child(3) { width: 24%; background: var(--theme-soft); color: #00685f; font-weight: 700; }
+.n28-check { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; font-size: var(--fs-compact); }
+.n28-check > div { border-left: .25em solid #00685f; padding: .5em .8em; background: var(--theme-soft); }
+.n28-check > div:first-child { border-color: #995000; background: #fff3da; }
+.n28-check b { display: block; margin-bottom: .2em; }
+@media screen and (max-width: 960px) {
+  :is([data-view="study"],.no-js) .n28-check { grid-template-columns: 1fr; }
+  :is([data-view="study"],.no-js) .n28-share :is(tbody,tr,th,td) { display: block; width: auto; }
+  :is([data-view="study"],.no-js) .n28-share thead { display: none; }
+  :is([data-view="study"],.no-js) .n28-share th { background: #13344a; color: white; }
+  :is([data-view="study"],.no-js) .n28-share td::before { content: attr(data-label) '：'; font-weight: 700; }
+}
 </style>
-<section class="slide" id="n28" data-layout="Free" data-title="28｜担当別の共有範囲" data-note="設営と受付の作業を読み上げ、必要な項目を聞いてから共有先の権限を確認します。">
+<section class="slide" id="n28" data-layout="Free" data-title="28｜担当別の共有範囲" data-note="見本設営の山田さんから「椅子は何脚、用意しましょうか？」、受付担当者から「当日使う受付用のファイルをください」と聞かれました。設営、受付の順に、何を渡し、誰にどのファイルの編集を許すか聞いてから「解説」を選びます。最後に親フォルダーから引き継ぐ権限を説明します。">
   <header class="slide-head">
     <div class="slide-kicker">28　第6章　電子メールとファイル共有</div>
     <h2 class="slide-title">会場設営と受付に、同じ台帳が必要ですか？</h2>
     <p class="slide-lead">市民講座の申込者は 30 人です。担当者の作業に必要な項目だけで資料を作ります。</p>
   </header>
-  <div class="slide-body">
+  <div class="slide-body" data-exercise="switch">
+    <label class="exercise-controls">作業ごとに必要な情報を選ぶ
+      <select data-choice><option value="think">考える</option><option value="answer">解説</option></select>
+    </label>
     <div class="n-band"><b>事務局の申込台帳</b>　受付番号 ／ 氏名 ／ 電話番号 ／ メールアドレス</div>
-    <div class="n28-flow"><b>会場設営</b><i aria-hidden="true">→</i><div>椅子の数を決める</div><div>「椅子は何脚、用意しましょうか？」</div></div>
-    <div class="n28-flow"><b>当日の受付</b><i aria-hidden="true">→</i><div>申込者を照合し、出席を記録する</div><div>「当日使う受付用のファイルをください」</div></div>
+    <table class="n28-share">
+      <thead><tr><th scope="col">共有する相手</th><th scope="col">作業の目的</th><th scope="col" data-panel="answer">渡す情報</th><th scope="col" data-panel="answer">共有設定の例</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">会場設営<br>見本設営の山田さん</th>
+          <td data-label="作業の目的">椅子の数を決める</td>
+          <td data-panel="answer" data-label="渡す情報">参加予定人数　30 人</td>
+          <td data-panel="answer" data-label="共有設定の例">人数だけを伝えます。台帳へのアクセスは不要です。</td>
+        </tr>
+        <tr>
+          <th scope="row">当日の受付担当者</th>
+          <td data-label="作業の目的">申込者を照合し、出席を記録する</td>
+          <td data-panel="answer" data-label="渡す情報">受付番号・氏名・出席欄</td>
+          <td data-panel="answer" data-label="共有設定の例">受付用に別ファイルを作り、受付担当者だけに編集を許可します。</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="n28-check" data-panel="answer">
+      <div><b>親フォルダーの共有設定に注意</b>親フォルダーの権限を引き継ぐと、受付担当者が元の台帳まで開けることがあります。</div>
+      <div><b>共有する直前に確認</b>受付担当者が開けるのは受付用ファイルだけですか？　編集できるのは誰ですか？</div>
+    </div>
   </div>
-  <footer class="slide-foot"><span>相手に何を伝え、誰にどのファイルの編集を許しますか？</span><span class="slide-num"></span></footer>
-</section>
-<section class="slide" id="n28-answer" data-layout="Free" data-title="28｜担当別の共有範囲の解説" data-note="設営、受付の順に必要な項目を確かめ、権限の継承を説明します。">
-  <header class="slide-head">
-    <div class="slide-kicker">28　第6章　電子メールとファイル共有</div>
-    <h2 class="slide-title">設営には人数、受付には照合に使う項目だけを渡す</h2>
-    <p class="slide-lead">作業に必要な情報を選び、担当者が開ける範囲を確かめます。</p>
-  </header>
-  <div class="slide-body">
-    <div class="n-band"><b>事務局の申込台帳</b>　受付番号 ／ 氏名 ／ 電話番号 ／ メールアドレス</div>
-    <div class="n28-flow" data-step="1"><div><b>会場設営</b>椅子の数を決める</div><i aria-hidden="true">→</i><div><b>参加予定人数</b>30 人</div><div>人数だけを伝えます。台帳へのアクセスは不要です。</div></div>
-    <div class="n28-flow" data-step="2"><div><b>当日の受付</b>申込者を照合し、出席を記録する</div><i aria-hidden="true">→</i><div><b>受付用の別ファイル</b>受付番号、氏名、出席欄</div><div>受付担当者だけが受付用ファイルを編集できるようにします。</div></div>
-    <p data-step="3"><b>親フォルダーの共有設定も確認します。</b>権限を引き継ぐと、受付担当者が元の台帳まで開けることがあります。</p>
-  </div>
-  <footer class="slide-foot"><span>共有直前に、相手が開けるファイルと編集できる人を確認し、終了後は権限を見直します。</span><span class="slide-num"></span></footer>
+  <footer class="slide-foot"><span>講座の終了後は、ファイルを開いたり編集したりできる人を見直します。</span><span class="slide-num"></span></footer>
 </section>

@@ -1,38 +1,37 @@
 <style>
-.n36-call { margin: 0; }
-.n36-call > div { display: grid; grid-template-columns: 7em 1fr; gap: .8em; padding: .55em; border-bottom: 2px solid var(--border-subtle); }
-.n36-call dt { font-weight: 700; color: #00685f; }
+.n36-call { margin: 0; font-size: var(--fs-compact); line-height: 1.4; }
+.n36-voice { background: #13344a; color: white; padding: .6em 1em; border-radius: 1em 1em 1em 0; }
+.n36-call > div { display: grid; grid-template-columns: 7em 1fr; align-items: center; padding: .38em; border-top: 2px solid var(--border-subtle); }
+.n36-call dt { display: flex; align-items: center; gap: .5em; font-weight: 700; color: #a12c28; }
+.n36-call dt::before { content: ""; width: 1em; height: 1em; border-radius: 50%; background: currentColor; }
+.n36-call > div:nth-child(2) dt { color: #885000; }
+.n36-call > div:last-child dt { color: #00685f; }
+.n36-call > div:last-child { background: var(--theme-soft); }
 .n36-call dd { margin: 0; }
-@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n36-call > div { grid-template-columns: 1fr; gap: .2em; } }
-.n36-voice { background: #13344a; color: white; padding: .65em 1em; border-radius: 1em 1em 1em 0; margin-inline-end: 2em; }
-.n36-call > div:last-child { background: var(--theme-soft); border-radius: 1em 1em 0 1em; }
-.n36-reply { margin: .9em 0 0 2em; padding: .8em 1em; background: var(--theme-soft); border: 2px solid #00685f; border-radius: 1em 1em 0 1em; }
-.n36-reply b { color: #00685f; }
+.n36-call b { display: block; }
+@media screen and (max-width: 960px) {
+  :is([data-view="study"],.no-js) .n36-call > div { grid-template-columns: 1fr; gap: .2em; }
+}
 </style>
-<section class="slide" id="n36" data-layout="Free" data-title="36｜電話での本人確認" data-note="講師が電話の相手役を務めます。受講者の返答を待ち、住所の正否を伝えずに手続きを案内する例を示します。">
+<section class="slide" id="n36" data-layout="Free" data-title="36｜電話での本人確認" data-note="講師が電話の相手役を務めます。「はい」「いいえ」だけを求められたときの返答を待ち、「解説」で手続きを案内する例と比べます。">
   <header class="slide-head">
     <div class="slide-kicker">36　第8章　事故事例から学ぶ予防と対応</div>
     <h2 class="slide-title">「その住所で合っていますか？」と聞かれたら</h2>
     <p class="slide-lead">電話の相手が氏名と続柄を名乗りました。窓口の職員として、どう答えますか？</p>
   </header>
   <div class="slide-body">
-    <div class="n36-voice"><b>電話の相手</b>　「防災講座に申し込んだ母の件です。案内の送付先は、今から読み上げる住所で合っていますよね？」</div>
-    <div class="n36-reply"><b>窓口の職員（あなた）</b>　最初のひと言を声に出してください。<br>相手が「はい、いいえだけでいいんです」と続けたら、どう答えますか？</div>
+    <div data-exercise="switch">
+      <div class="n36-voice"><b>電話の相手</b>　「防災講座に申し込んだ母の件です。案内の送付先は、今から読み上げる住所で合っていますよね？　『はい』か『いいえ』だけでいいんです」</div>
+      <div><b>窓口の職員</b>　最初のひと言を声に出してみましょう。</div>
+      <label class="exercise-controls">電話での応対
+        <select data-choice><option value="think">考える</option><option value="answer">解説</option></select>
+      </label>
+      <dl class="n36-call" data-panel="answer" aria-live="polite">
+        <div><dt>止まる</dt><dd><b>氏名と続柄を名乗るだけでは、本人確認になりません。</b>「はい」「いいえ」だけでも、相手が読み上げた住所の正否を伝えてしまいます。</dd></div>
+        <div><dt>確かめる</dt><dd><b>この相手に、この内容を電話で答えてよいですか？</b>職場の手順に沿って本人確認を行い、代理人の権限と電話で回答できる範囲を確かめます。</dd></div>
+        <div><dt>案内する</dt><dd><b>「このお電話では個別の内容はお答えできません。手続きをご案内します」</b>確認できないときは、住所には触れず、次にどうすればよいかを伝えます。</dd></div>
+      </dl>
+    </div>
   </div>
-  <footer class="slide-foot"><span>架空事例です。二人一組で電話の相手と担当職員を演じてみましょう。</span><span class="slide-num"></span></footer>
-</section>
-<section class="slide" id="n36-answer" data-layout="Free" data-title="36｜電話応対の回答例" data-note="職場の手順に置き換え、相手に案内する言葉を練習してください。">
-  <header class="slide-head">
-    <div class="slide-kicker">36　第8章　事故事例から学ぶ予防と対応</div>
-    <h2 class="slide-title">住所が合っているかどうかも、確認前には答えない</h2>
-    <p class="slide-lead">氏名と続柄を名乗った相手に、住所の正否を聞かれたときの応対例です。</p>
-  </header>
-  <div class="slide-body">
-    <dl class="n36-call">
-      <div data-step="2"><dt>止まる</dt><dd>名乗るだけでは本人確認になりません。「はい、合っています」と答えるだけでも、相手に住所の情報を伝えることになります。</dd></div>
-      <div data-step="3"><dt>確かめる</dt><dd>この相手に、この内容を電話で答えてよいか。職場の手順に沿って本人確認を行い、代理人の権限と電話で回答できる範囲を確かめます。</dd></div>
-      <div data-step="4"><dt>確認できないとき</dt><dd>「このお電話では個別の内容はお答えできません。手続きをご案内します」</dd></div>
-    </dl>
-  </div>
-  <footer class="slide-foot"><span>架空事例です。住所も住民が安心して暮らすために守る情報です。迷ったら答える前に相談します。</span><span class="slide-num"></span></footer>
+  <footer class="slide-foot"><span>架空事例です。申込みの有無も答えず、迷ったら上司に相談します。すでに伝えたおそれがあれば、すぐに職場へ報告します。</span><span class="slide-num"></span></footer>
 </section>
