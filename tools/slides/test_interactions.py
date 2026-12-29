@@ -95,54 +95,70 @@ class InteractionTests(unittest.TestCase):
     def test_newcomer_handout(self):
         self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
         self.js('go(1)')
-        self.assertEqual(self.js("shown('#n02 table')"), 0)
-        self.js('go(3)')
-        self.assertEqual(self.js("shown('#n12 .n-route')"), 0)
-        self.js("go(6); q('#n25 select').value = 'after'; q('#n25 select').dispatchEvent(new Event('change', {bubbles:true}))")
-        self.assertEqual(self.js("shown('#n25 [data-panel=after]')"), 1)
-        self.assertEqual(self.js("shown('#n25 .n-signature')"), 0)
+        self.assertEqual(self.js("shown('#file-demo .file-row b')"), 0)
+        self.js("click('#file-demo button')")
+        self.assertIn('会場図.pdf.exe', self.js("q('#file-demo').innerText"))
+        self.js("click('#file-demo button')")
+        self.assertNotIn('.exe', self.js("q('#file-demo').innerText"))
         self.js("click('#btn-mode')")
-        self.assertEqual(self.js("shown('#n12 .n-route')"), 3)
-        self.assertIn('kouza@example.invalid', self.js("q('#n25').innerText"))
-        self.assertIn('.xlsm', self.js("q('#n02').innerText"))
-        self.assertEqual(self.js("shown('#n13 [data-panel]')"), 4)
-        self.assertEqual(self.js("shown('#n20 [data-answer]')"), 7)
-        self.js("click('#btn-mode'); go(0)")
+        for mode in ('study', 'print'):
+            with self.subTest(mode=mode):
+                if mode == 'print':
+                    self.js("click('#btn-mode'); go(0)")
+                    self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
+                self.assertEqual(self.js("shown('#file-demo .file-row b')"), 2)
+                self.assertIn('.xlsm', self.js("q('#n02-list').innerText"))
+                self.assertIn('kouza@example.invalid', self.js("q('#n25-2').innerText"))
+                self.assertEqual(self.js("""[...document.querySelectorAll('.r5-choices [data-panel], .hunt-pin span')]
+                    .filter(e => e.offsetWidth && getComputedStyle(e).visibility === 'visible'
+                              && getComputedStyle(e).opacity === '1').length"""), 13)
+                self.assertEqual(self.js("shown('.hunt-checks li')"), 7)
+
+    def test_print_keeps_diagram_positions_after_projection(self):
+        self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n06')))")
         self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
-        self.assertEqual(self.js("shown('#n12 .n-route')"), 3)
-        self.assertEqual(self.js("shown('#n25 .n-signature')"), 1)
-        self.assertEqual(self.js("shown('#n02 table tr')"), 10)
-        self.assertEqual(self.js("shown('#n13 [data-panel]')"), 4)
-        self.assertEqual(self.js("shown('#n20 [data-answer]')"), 7)
+        self.assertTrue(self.js("""(() => {
+            const [top, right, left] = [...document.querySelectorAll('#n06 [data-svg-layer]')]
+                .map(g => g.getBoundingClientRect());
+            return top.bottom < left.top && top.bottom < right.top && left.right < right.left;
+        })()"""))
+
+    def test_hunt_progress_and_hint(self):
+        self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n20')))")
+        self.js("click('.hunt-list label'); click('#hunt-hint')")
+        self.assertEqual(self.js("[...document.querySelectorAll('.hunt-pin span')].filter(e => getComputedStyle(e).opacity === '1').map(e => e.textContent)"), ['1', '2'])
+        self.js("click('#hunt-all')")
+        self.assertEqual(self.js("[...document.querySelectorAll('.hunt-pin span')].filter(e => getComputedStyle(e).opacity === '1').length"), 7)
+        self.assertEqual(self.js("shown('.hunt-pin input:checked')"), 1)
+        self.js("click('.hunt-pin input'); click('#hunt-all'); click('#hunt-hint')")
+        self.assertEqual(self.js("shown('.hunt-pin input:checked')"), 0)
+        self.js("click('.hunt-pin input'); click('.hunt button[type=reset]')")
+        self.assertEqual(self.js("shown('.hunt :checked')"), 0)
 
     def test_first_report_before_model_answer(self):
-        self.cdp.call('Emulation.setEmulatedMedia', {
-            'features': [{'name': 'prefers-reduced-motion', 'value': 'no-preference'}],
-        })
         self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
-        self.js('go(7)')
-        self.assertTrue(self.js("q('#n34 .n-alert').closest('[inert]') !== null"))
-        self.js("click('#btn-next'); click('#btn-next')")
-        self.assertTrue(self.js("q('#n34').classList.contains('is-active')"))
-        self.assertTrue(self.js("q('#n34 .n-alert').closest('[inert]') === null"))
-        self.assertIn('声に出して', self.js("q('.is-active').innerText"))
-        self.assertNotIn('第一報の例', self.js("q('.is-active').innerText"))
-        self.js("click('#btn-next')")
-        self.assertTrue(self.js("q('#n35 blockquote').inert"))
-        self.js("click('#btn-next')")
-        self.assertFalse(self.js("q('#n35 blockquote').inert"))
-        self.assertIn('第一報の例', self.js("q('.is-active blockquote').innerText"))
-        self.js("click('#btn-prev')")
-        self.assertTrue(self.js("q('#n35 blockquote').inert"))
-        self.cdp.call('Emulation.setEmulatedMedia', {
-            'features': [{'name': 'prefers-reduced-motion', 'value': 'reduce'}],
-        })
-        vr._wait_for_page_ready(self.cdp)
-        self.js('go(7)')
-        self.assertIn('声に出して', self.js("q('.is-active').innerText"))
-        self.assertNotIn('第一報の例', self.js("q('.is-active').innerText"))
-        self.js("click('#btn-next')")
-        self.assertFalse(self.js("q('#n35 blockquote').inert"))
+        for motion in ('no-preference', 'reduce'):
+            with self.subTest(motion=motion):
+                self.cdp.call('Emulation.setEmulatedMedia', {
+                    'features': [{'name': 'prefers-reduced-motion', 'value': motion}],
+                })
+                vr._wait_for_page_ready(self.cdp)
+                self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n34')))")
+                if motion == 'no-preference':
+                    self.js("click('#btn-next')")
+                self.assertIn('声に出して', self.js("q('.is-active').innerText"))
+                self.assertNotIn('第一報の例', self.js("q('.is-active').innerText"))
+                self.js("click('#btn-next')")
+                if motion == 'no-preference':
+                    self.assertTrue(self.js("q('.is-active .c5-turn').inert"))
+                    self.js("click('#btn-next')")
+                self.assertFalse(self.js("q('.is-active .c5-turn').inert"))
+                self.assertIn('送信済みメール', self.js("q('.is-active .c5-turn').innerText"))
+                if motion == 'no-preference':
+                    self.js("click('#btn-prev')")
+                    self.assertTrue(self.js("q('.is-active .c5-turn').inert"))
 
     def test_missing_choice_keeps_panels_readable_and_later_exercises_active(self):
         html = build.build_deck(ROOT / 'patterns/patterns.src.html')
