@@ -109,8 +109,8 @@ class InteractionTests(unittest.TestCase):
                 self.assertEqual(self.js("shown('#file-demo .file-row b')"), 2)
                 self.assertIn('.xlsm', self.js("q('#n02-list').innerText"))
                 self.assertIn('kouza@example.invalid', self.js("q('#n25-2').innerText"))
-                self.assertEqual(self.js("""[...document.querySelectorAll('.r5-choices [data-panel], .hunt-pin span')]
-                    .filter(e => e.offsetWidth && getComputedStyle(e).visibility === 'visible'
+                self.assertEqual(self.js("""[...document.querySelectorAll('.r5-choices [data-panel], .hunt-pin span, .slide .model-map')]
+                    .filter(e => e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility === 'visible'
                               && getComputedStyle(e).opacity === '1').length"""), 13)
                 self.assertEqual(self.js("shown('.hunt-checks li')"), 7)
 
@@ -127,6 +127,7 @@ class InteractionTests(unittest.TestCase):
     def test_hunt_progress_and_hint(self):
         self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
         self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n20')))")
+        self.assertTrue(self.js("q('.hunt-map img').naturalWidth > 0"))
         self.js("click('.hunt-list label'); click('#hunt-hint')")
         self.assertEqual(self.js("[...document.querySelectorAll('.hunt-pin span')].filter(e => getComputedStyle(e).opacity === '1').map(e => e.textContent)"), ['1', '2'])
         self.js("click('#hunt-all')")
