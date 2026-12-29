@@ -92,6 +92,21 @@ class InteractionTests(unittest.TestCase):
         self.assertEqual(self.js("q('#notes-body').textContent"), '進行メモ')
         self.assertFalse(self.js("!!q('#btn-edit, #p01, template[data-ed-source]')"))
 
+    def test_newcomer_handout(self):
+        self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
+        self.js('go(3)')
+        self.assertEqual(self.js("shown('#n12 .n-route')"), 0)
+        self.js("go(6); q('#n25 select').value = 'after'; q('#n25 select').dispatchEvent(new Event('change', {bubbles:true}))")
+        self.assertEqual(self.js("shown('#n25 [data-panel=after]')"), 1)
+        self.assertEqual(self.js("shown('#n25 .n-signature')"), 0)
+        self.js("click('#btn-mode')")
+        self.assertEqual(self.js("shown('#n12 .n-route')"), 3)
+        self.assertIn('kouza@example.invalid', self.js("q('#n25').innerText"))
+        self.js("click('#btn-mode'); go(0)")
+        self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
+        self.assertEqual(self.js("shown('#n12 .n-route')"), 3)
+        self.assertEqual(self.js("shown('#n25 .n-signature')"), 1)
+
     def test_first_report_before_model_answer(self):
         self.cdp.call('Emulation.setEmulatedMedia', {
             'features': [{'name': 'prefers-reduced-motion', 'value': 'no-preference'}],

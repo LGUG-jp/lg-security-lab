@@ -2,7 +2,7 @@
 <!--
   GENERATED FILE — DO NOT EDIT DIRECTLY.
   Source: tools/slides/patterns/newcomer.src.html
-  Material Version: v0.1
+  Material Version: v0.2
   Slide Foundation Version: 1.3.0
   Build: python3 tools/slides/build.py tools/slides/patterns/newcomer.src.html -o <output.html>
 -->
@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
-<meta name="lgsl-material-version" content="v0.1">
+<meta name="lgsl-material-version" content="v0.2">
 <meta name="lgsl-foundation-version" content="1.3.0">
 <title>新入職員向け ICT・情報セキュリティ基礎研修｜比較用試作版（正式教材ではありません）</title>
 <style>
@@ -2464,7 +2464,15 @@
   .n-mail h3 { border-bottom: 2px solid currentColor; padding-bottom: .35em; margin-bottom: .45em; }
   .n-mail p + p { margin-top: .5em; }
   .n-speech { margin: 0; border-radius: 0 1em 1em 1em; padding: .85em 1.15em; background: var(--theme-soft); border: 2px solid var(--theme-primary); font-size: 1.2em; }
+  .n-route { display: grid; justify-items: center; color: var(--theme-primary); font-weight: 700; }
+  .n-route b { border: 2px solid currentColor; padding: .2em .6em; border-radius: .35em; }
+  .n-route span { font-size: .9em; margin-top: .25em; }
+  .n-signature { border-top: 2px solid var(--border-subtle); padding-top: .35em; }
+  @media print {
+    #n12 .n-zones > div { padding-block: .3em; }
+  }
   @media screen {
+    .js-ready[data-view="present"] .n-handout { display: none; }
     .js-ready[data-view="present"] .n-zones p.is-focus { outline: 4px solid var(--theme-primary); outline-offset: 4px; }
     .js-ready[data-view="present"] .n-model {
       grid-template-columns: 1fr 1fr;
@@ -2496,7 +2504,7 @@
     <div class="toolbar-primary">
       <span class="toolbar-brand">
         LG-Security-Lab
-        <span class="toolbar-pill">試作版 v0.1</span>
+        <span class="toolbar-pill">試作版 v0.2</span>
       </span>
       <div class="toolbar-group js-only">
         <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false" title="全スライドを縦に並べて閲覧（スマホ・復習向け）">縦スクロール表示へ</button>
@@ -2546,7 +2554,7 @@
       <path d="M360 326L382 349L426 303" stroke="var(--theme-dark)" stroke-width="12" fill="none" stroke-linecap="round"/>
     </svg>
   </div>
-  <footer class="hero-meta"><strong>比較用試作版 v0.1</strong><span>正式教材ではありません</span><span>表紙と本編 9 枚を抜粋</span><span class="slide-num">1 / 10</span></footer>
+  <footer class="hero-meta"><strong>比較用試作版 v0.2</strong><span>正式教材ではありません</span><span>投影はスライド表示・配布は縦スクロール表示（12・25 に補足）</span><span class="slide-num">1 / 10</span></footer>
 </section>
 
 <section class="slide" id="n02" data-title="02 添付ファイルの末尾" data-layout="Statement"
@@ -2603,9 +2611,18 @@
   </header>
   <div class="slide-body">
     <div class="n-zones">
-      <div><h3>1　マイナンバー利用事務系</h3><strong>住民記録を扱う</strong><p data-step="1">住基ネットとの通信など、相手や経路、通信方法を限定した「特定通信」だけを認めます。</p></div>
-      <div><h3>2　LGWAN 接続系</h3><strong>庁内文書を作る</strong><p data-step="2">LGWAN は自治体などを結ぶ行政専用のネットワークです。この例ではここで文書を作ります。</p></div>
-      <div><h3>3　インターネット接続系</h3><strong>ウェブを閲覧する</strong><p data-step="3">公開資料が読めても、庁内に取り込むには職場が定めた受け渡しの手順に従います。</p></div>
+      <div><h3>1　マイナンバー利用事務系</h3>
+        <strong>住民記録を扱う</strong>
+        <div class="n-handout n-route"><span>↕ 特定通信</span><b>住基ネット</b></div>
+        <p data-step="1">住基ネットとの通信など、相手や経路、通信方法を限定した「特定通信」だけを認めます。</p></div>
+      <div><h3>2　LGWAN 接続系</h3>
+        <strong>庁内文書を作る</strong>
+        <div class="n-handout n-route"><span>↕ 行政専用ネットワーク</span><b>LGWAN</b></div>
+        <p data-step="2">LGWAN は自治体などを結ぶ行政専用のネットワークです。この例ではここで文書を作ります。</p></div>
+      <div><h3>3　インターネット接続系</h3>
+        <strong>ウェブを閲覧する</strong>
+        <div class="n-handout n-route"><span>↕ インターネット</span><b>公開ウェブサイト</b></div>
+        <p data-step="3">公開資料が読めても、庁内に取り込むには職場が定めた受け渡しの手順に従います。</p></div>
     </div>
   </div>
   <footer class="slide-foot"><span>業務の配置例です。領域の数と端末の台数は別です。</span><span class="slide-num">4 / 10</span></footer>
@@ -2710,13 +2727,18 @@
           <div><p>配置図を添付します。<br>これで大丈夫ですか？　急ぎでお願いします。</p></div>
         </div>
         <div data-panel="after" class="n-mail">
-          <h3>改善後｜件名：市民講座の机と椅子の配置確認（4 月 10 日まで）</h3>
-          <div><p>見本設営　ご担当者様<br>見本町の市民講座担当です。</p><p>添付の配置図どおりに机と椅子を並べられるか、<strong>4 月 10 日 15 時までにこのメールにご返信ください。</strong></p></div>
+          <h3>改善後｜件名：<br>市民講座の机と椅子の配置確認<wbr>（4 月 10 日まで）</h3>
+          <div><p>見本設営　ご担当者様<br>
+              <span class="n-handout">いつもお世話になっております。<br></span>見本町生涯学習課の見本 太郎です。</p>
+            <p>添付の配置図どおりに机と椅子を並べられるか、<strong>4 月 10 日 15 時までにこのメールにご返信ください。</strong></p>
+            <p class="n-handout">お忙しいところ恐れ入りますが、よろしくお願いいたします。</p>
+            <p class="n-handout n-signature">見本町 生涯学習課　見本 太郎<br>メール：kouza@example.invalid</p>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <footer class="slide-foot"><span>送信前に、宛先と添付した配置図の中身も確認します。</span><span class="slide-num">7 / 10</span></footer>
+  <footer class="slide-foot"><span>送信前に宛先と配置図の中身を確認します。<span class="n-handout">署名には庁外から連絡できる窓口を記載します。</span></span><span class="slide-num">7 / 10</span></footer>
 </section>
 
 <section class="slide" id="n34" data-title="34 演習｜送信後に気づいたら" data-layout="Scenario"
@@ -2780,7 +2802,7 @@
         <div class="prs-body">
           <div class="prs-meta">
             <div><strong>配布元</strong><span>LG-Security-Lab</span></div>
-            <div><strong>教材版</strong><span>v0.1</span></div>
+            <div><strong>教材版</strong><span>v0.2</span></div>
             <div><strong>基準日</strong><span>2026年12月29日</span></div>
             <div><strong>スライド基盤</strong><span>v1.3.0</span></div>
           </div>
@@ -2790,7 +2812,7 @@
           </div>
           <div class="prs-sources">
             <h3>出典・配布情報</h3>
-<p>試作版 v0.1（2026年12月29日）。正式教材ではありません。原案（初版企画・制作）：@yu-k5「自治体職員のための ICT・情報セキュリティ基礎研修　全国共通版」<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">Draft PR #146</a>。</p>
+<p>試作版 v0.2（2026年12月29日）。12 に通信先、25 に挨拶から署名までの文例を追加。正式教材ではありません。原案（初版企画・制作）：@yu-k5「自治体職員のための ICT・情報セキュリティ基礎研修　全国共通版」<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">Draft PR #146</a>。</p>
   <p>LG-Security-Lab が <a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/notes.json">講師ノート</a>と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/SOURCES.md">出典一覧</a>（内容基準日：2026年12月27日）から表紙と本編 9 枚を再構成。場面は架空で、図は今回描き起こしました。</p>
   <p>参照資料（2026年12月29日確認）：02 Microsoft「<a href="https://support.microsoft.com/ja-jp/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows">Windows の一般的なファイル名拡張子</a>」。06・12・13・20・34・35 総務省「<a href="https://www.soumu.go.jp/main_content/001068239.pdf">地方公共団体における情報セキュリティポリシーに関するガイドライン</a>」令和8年3月版（PDF 45、60、66、68、139〜140、146、154、156〜161 頁）。34・35 IPA「<a href="https://www.ipa.go.jp/security/economics/practices_navi/practice228.html">従業員の初動対応の規定</a>」は企業の例です。配置、メール文面、第一報の例、配属時の確認事項は研修用の提案です。所属先の規程を優先してください。</p>
   <p>Copyright (c) 2026 LGUG-jp and contributors。本文・独自図解：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
@@ -2886,9 +2908,9 @@ SOFTWARE.</p>
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p><strong>教材版:</strong> v0.1 / <strong>基準日:</strong> 2026年12月29日 / <strong>スライド基盤版:</strong> v1.3.0</p>
+      <p><strong>教材版:</strong> v0.2 / <strong>基準日:</strong> 2026年12月29日 / <strong>スライド基盤版:</strong> v1.3.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab、原案 yu-k5） ／ HTML・CSS・JS 実装 MIT License</p>
-<p>試作版 v0.1（2026年12月29日）。正式教材ではありません。原案（初版企画・制作）：@yu-k5「自治体職員のための ICT・情報セキュリティ基礎研修　全国共通版」<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">Draft PR #146</a>。</p>
+<p>試作版 v0.2（2026年12月29日）。12 に通信先、25 に挨拶から署名までの文例を追加。正式教材ではありません。原案（初版企画・制作）：@yu-k5「自治体職員のための ICT・情報セキュリティ基礎研修　全国共通版」<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">Draft PR #146</a>。</p>
   <p>LG-Security-Lab が <a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/notes.json">講師ノート</a>と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/SOURCES.md">出典一覧</a>（内容基準日：2026年12月27日）から表紙と本編 9 枚を再構成。場面は架空で、図は今回描き起こしました。</p>
   <p>参照資料（2026年12月29日確認）：02 Microsoft「<a href="https://support.microsoft.com/ja-jp/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows">Windows の一般的なファイル名拡張子</a>」。06・12・13・20・34・35 総務省「<a href="https://www.soumu.go.jp/main_content/001068239.pdf">地方公共団体における情報セキュリティポリシーに関するガイドライン</a>」令和8年3月版（PDF 45、60、66、68、139〜140、146、154、156〜161 頁）。34・35 IPA「<a href="https://www.ipa.go.jp/security/economics/practices_navi/practice228.html">従業員の初動対応の規定</a>」は企業の例です。配置、メール文面、第一報の例、配属時の確認事項は研修用の提案です。所属先の規程を優先してください。</p>
   <p>Copyright (c) 2026 LGUG-jp and contributors。本文・独自図解：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
