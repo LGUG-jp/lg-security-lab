@@ -94,6 +94,8 @@ class InteractionTests(unittest.TestCase):
 
     def test_newcomer_handout(self):
         self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
+        self.js('go(1)')
+        self.assertEqual(self.js("shown('#n02 table')"), 0)
         self.js('go(3)')
         self.assertEqual(self.js("shown('#n12 .n-route')"), 0)
         self.js("go(6); q('#n25 select').value = 'after'; q('#n25 select').dispatchEvent(new Event('change', {bubbles:true}))")
@@ -102,10 +104,16 @@ class InteractionTests(unittest.TestCase):
         self.js("click('#btn-mode')")
         self.assertEqual(self.js("shown('#n12 .n-route')"), 3)
         self.assertIn('kouza@example.invalid', self.js("q('#n25').innerText"))
+        self.assertIn('.xlsm', self.js("q('#n02').innerText"))
+        self.assertEqual(self.js("shown('#n13 [data-panel]')"), 4)
+        self.assertEqual(self.js("shown('#n20 [data-answer]')"), 7)
         self.js("click('#btn-mode'); go(0)")
         self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
         self.assertEqual(self.js("shown('#n12 .n-route')"), 3)
         self.assertEqual(self.js("shown('#n25 .n-signature')"), 1)
+        self.assertEqual(self.js("shown('#n02 table tr')"), 10)
+        self.assertEqual(self.js("shown('#n13 [data-panel]')"), 4)
+        self.assertEqual(self.js("shown('#n20 [data-answer]')"), 7)
 
     def test_first_report_before_model_answer(self):
         self.cdp.call('Emulation.setEmulatedMedia', {
@@ -113,6 +121,10 @@ class InteractionTests(unittest.TestCase):
         })
         self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
         self.js('go(7)')
+        self.assertTrue(self.js("q('#n34 .n-alert').closest('[inert]') !== null"))
+        self.js("click('#btn-next'); click('#btn-next')")
+        self.assertTrue(self.js("q('#n34').classList.contains('is-active')"))
+        self.assertTrue(self.js("q('#n34 .n-alert').closest('[inert]') === null"))
         self.assertIn('声に出して', self.js("q('.is-active').innerText"))
         self.assertNotIn('第一報の例', self.js("q('.is-active').innerText"))
         self.js("click('#btn-next')")
