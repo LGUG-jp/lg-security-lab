@@ -171,6 +171,35 @@ class InteractionTests(unittest.TestCase):
         self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
         self.assertEqual(self.js("shown('#n24 [data-panel]')"), 3)
 
+    def test_newcomer_pdf_preview(self):
+        path = ROOT.parents[1] / 'docs/training/newcomer/短縮版/R8_newcomer_security.html'
+        self.load(path.read_text(encoding='utf-8'))
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n15'))); click('#btn-next')")
+        self.js("q('#n15 input').focus()")
+        self.cdp.call('Input.insertText', {'text': '架空の入力見本'})
+        self.assertEqual(self.js("q('#n15 input').value"), '架空の入力見本')
+        self.js("click('#n15 .n15-form button')")
+        self.assertIn('見本 太郎', self.js("q('#n15 dialog:modal').innerText"))
+        # 記入例の上を横に払っても、背後のスライドに移動しない。
+        self.cdp.call('Emulation.setTouchEmulationEnabled', {'enabled': True})
+        for action, points in [('touchStart', [{'x': 655, 'y': 382}]),
+                               ('touchMove', [{'x': 480, 'y': 372}]), ('touchEnd', [])]:
+            self.cdp.call('Input.dispatchTouchEvent', {'type': action, 'touchPoints': points})
+        self.assertTrue(self.js("q('#n15').offsetWidth > 0 && !!q('#n15 dialog:modal')"))
+        self.js("click('#n15 dialog button')")
+        self.assertFalse(self.js("!!q('#n15 dialog[open]')"))
+        self.assertEqual(self.js("q('#n15 input').value"), '架空の入力見本')
+        self.assertEqual(self.js("shown('#n15 .n15-form :is(input,button,a)')"), 2)
+        self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
+        self.assertEqual(self.js("shown('#n15 input')"), 0)
+        self.cdp.call('Emulation.setEmulatedMedia', {'media': 'screen'})
+        self.js("click('#btn-edit')")
+        self.assertEqual(self.js("shown('#n15 input')"), 0)
+        self.js("click('#ed-preview')")
+        self.assertEqual(self.js("shown('#n15 input')"), 1)
+        self.js("click('#ed-preview')")
+        for button in ('ed-backup', 'ed-publish'):
+            self.assertNotIn('架空の入力見本', self.download(button))
     def test_newcomer_file_demo(self):
         path = ROOT.parents[1] / 'docs/training/newcomer/フル版/R8_newcomer_security_view.html'
         self.load(path.read_text(encoding='utf-8'))

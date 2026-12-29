@@ -2,7 +2,7 @@
 <!--
   GENERATED FILE — DO NOT EDIT DIRECTLY.
   Source: tools/slides/newcomer/course.json
-  Material Version: v0.5
+  Material Version: v0.6
   Slide Foundation Version: 1.3.0
   Build: python3 tools/slides/newcomer/generate.py
 -->
@@ -11,9 +11,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
-<meta name="lgsl-material-version" content="v0.5">
+<meta name="lgsl-material-version" content="v0.6">
 <meta name="lgsl-foundation-version" content="1.3.0">
-<title>自治体職員のためのICT・情報セキュリティ基礎研修｜フル版 v0.5（共同レビュー用）</title>
+<title>自治体職員のためのICT・情報セキュリティ基礎研修｜フル版 v0.6（共同レビュー用）</title>
 <style>
 @layer tokens, base, layouts, components, deck, modes, print;
 
@@ -2844,18 +2844,18 @@
     :is([data-view="study"],.no-js) .n11-link aside span::before { content:none; }
     :is([data-view="study"],.no-js) .n11-link aside span::after { content:"↓"; position:static; display:block; border:0; }
   }
-.n14-desk { display:grid; gap:.42em; color:#13344a; font-size:1em; line-height:1.35; }
+.n14-desk { display:grid; gap:.52em; color:#13344a; font-size:1.02em; line-height:1.35; }
   .n14-desk article { display:grid; grid-template-columns:3.5em repeat(3,minmax(0,1fr)); gap:.4em; }
   .n14-desk article>b { align-self:center; text-align:center; font-size:1.18em; }
   .n14-desk article>div { display:flex; align-items:center; justify-content:center; gap:.55em; padding:.43em; background:#f1f6f8; border-bottom:6px solid #806247; }
-  .n14-desk svg { flex:none; width:5.2em; }
+  .n14-desk svg { flex:none; width:5.7em; }
   .n14-desk strong { display:block; margin-bottom:.12em; }
   .n14-desk span { display:inline-block; padding:.04em .4em; color:white; background:#724579; border-radius:.18em; }
   .n14-desk .n14-doc { background:#006860; }
   .n14-desk .n14-web { background:#215c96; }
   .n14-desk .n14-pair { grid-column:span 2; }
   .n14-desk .n14-all { grid-column:span 3; }
-  .n14-desk+div { margin-top:.5em; font-size:.88em; }
+  .n14-desk+div { font-size:.95em; }
   @media screen and (max-width:960px) {
     :is([data-view="study"],.no-js) .n14-desk article { grid-template-columns:1fr; }
     :is([data-view="study"],.no-js) .n14-desk article>div { grid-column:1; flex-wrap:wrap; text-align:center; }
@@ -2867,10 +2867,29 @@
   .n15-flow svg { display:block; height:2.25em; width:100%; color:var(--route); fill:white; stroke:currentColor; stroke-width:4; stroke-linejoin:round; }
   .n15-flow > div:last-child { border:3px solid var(--route); background:white; padding:.15em; }
   .n15-form { background:white; border:2px solid #65798d; text-align:left; padding:.2em .55em; margin:.25em 0; }
-  .n15-form span { display:inline-block; vertical-align:middle; width:55%; height:1.15em; border:2px solid #65798d; }
-  .n15-form u { color:#215c96; }
-  .n15-form.n15-live span { border-color:#215c96; background:#eef5ff; padding:.12em; }
-  .n15-live span::before { content:""; display:block; height:100%; border-left:3px solid #13344a; }
+  .n15-form :is(input,span) { display:inline-block; vertical-align:middle; width:65%; height:1.45em; border:2px solid #65798d; }
+  .n15-form input { background:#eef5ff; padding:0 .25em; color:#13344a; font:inherit; border-color:#215c96; }
+  .n15-form input::placeholder { color:#435f73; }
+  .n15-form :is(u,button) { display:inline-block; font:inherit; padding:.1em 0; border:none; color:#145a98; background:none; text-decoration:underline; text-underline-offset:.14em; }
+  .n15-form button, .n15-example button { cursor:pointer; }
+  .n15-form :focus-visible { outline:4px solid #a04100; outline-offset:3px; }
+  .ed-writing .n15-form input { display:none; }
+  .ed-writing .n15-form label::after { content:"プレビューで入力"; color:#435f73; }
+  /* 記入例の全面を閉じる操作にして、タッチを背後のページ送りから分離する。 */
+  .n15-example { margin:0; border:none; padding:0; width:100%; height:100%; max-width:none; max-height:none; background:transparent; }
+  .n15-example::backdrop { background:rgb(9 27 41 / .65); }
+  .n15-example button { display:flex; width:100%; min-height:100%; padding:4vmin; border:none; background:none; font-size:clamp(18px,2vw,32px); line-height:1.45; color:#13344a; text-align:left; }
+  .n15-example span { display:block; }
+  .n15-example .sheet15 { width:min(100%,24em); margin:auto; overflow:hidden; border-radius:.6em; background:white; }
+  .n15-example #n15-title { padding:.65em 1em; background:#13344a; color:white; font-weight:bold; }
+  .n15-example .entry15 { margin:.7em 1em; }
+  .n15-example b { padding:.1em .7em; border-bottom:3px solid #00685f; color:#00685f; }
+  .n15-example .close15 { width:fit-content; margin:1em auto; border-radius:.35em; padding:.5em 1.2em; background:#00685f; color:white; }
+  .n15-example button:focus-visible .close15 { outline:4px solid #a04100; outline-offset:3px; }
+  @media print {
+    .n15-form input { display:none; }
+    #n15 .n15-form label::after { content:""; display:inline-block; width:65%; height:1.45em; border:2px solid #65798d; vertical-align:middle; }
+  }
   .n15-file+div { font-size:.9em; margin-top:.45em; }
   @media screen and (max-width:960px) {
     :is([data-view="study"],.no-js) .n15-flow { grid-template-columns:1fr; }
@@ -2952,18 +2971,26 @@
     .n19tbl { font-size:19px; line-height:1.22; }
     .n19tbl :is(th,td) { padding:.16em .42em; }
   }
-.n21tbl { width:100%; border-collapse:collapse; text-align:left; font-size:26px; line-height:1.29; }
-  .n21tbl :is(th,td) { padding:.28em .45em; border-bottom:2px solid var(--border-subtle); }
-  .n21tbl thead { background:#13344a; color:white; }
-  .n21tbl th:first-child { width:20%; }
-  .n21tbl thead th:nth-child(2) { width:32%; }
-  .n21tbl tbody th { color:#00685f; }
-  .n21tbl tbody tr:nth-child(even) { background:var(--theme-soft); }
+.desk21 { display:grid; grid-template-columns:41% 1fr; gap:1em; align-items:center; width:100%; }
+  .desk21 figure { margin:0; }
+  .desk21 svg { display:block; width:100%; stroke:#173f56; stroke-width:4; stroke-linejoin:round; stroke-linecap:round; fill:white; }
+  .desk21 figcaption { text-align:center; font-size:.88em; padding-top:.35em; color:#254e68; }
+  .desk21 .pin21 circle { fill:#96380f; stroke:white; stroke-width:3; }
+  @media screen {
+    [data-view="present"] .desk21 .pin21 .is-dim { opacity:1; }
+    [data-view="present"] .desk21 .pin21 .is-dim circle { fill:#173f56; }
+  }
+  .desk21 .pin21 text { fill:white; stroke:none; font-size:30px; font-weight:700; text-anchor:middle; }
+  .desk21 ol { margin:0; padding:0; list-style:none; font-size:24px; line-height:1.32; }
+  .desk21 li { display:grid; grid-template-columns:2em 1fr; gap:.55em; align-items:center; padding:.26em .45em; border-bottom:2px solid #b8cbd3; }
+  .desk21 li:nth-child(odd) { background:#eff5f7; }
+  .desk21 li > b { display:grid; place-items:center; height:2em; border-radius:50%; background:#96380f; color:white; font-weight:700; }
+  .desk21 p { margin:0; }
+  .desk21 strong { color:#00645b; }
   @media screen and (max-width:960px) {
-    :is([data-view="study"],.no-js) .n21tbl { font-size:1em; }
-    :is([data-view="study"],.no-js) .n21tbl thead { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden; }
-    :is([data-view="study"],.no-js) .n21tbl :is(tbody,tr,th:first-child,td) { display:block; width:100%; }
-    :is([data-view="study"],.no-js) .n21tbl td::before { content:attr(data-label) '：'; font-weight:bold; }
+    :is([data-view="study"],.no-js) .desk21 { grid-template-columns:1fr; }
+    :is([data-view="study"],.no-js) .desk21 ol { font-size:1em; }
+    :is([data-view="study"],.no-js) .desk21 li { padding:.6em .2em; align-items:start; }
   }
 .n22tbl { width:100%; border-collapse:collapse; text-align:left; font-size:25px; line-height:1.32; }
   .n22tbl :is(th,td) { padding:.25em .48em; border-bottom:2px solid var(--border-subtle); }
@@ -3363,7 +3390,7 @@
     <div class="toolbar-primary">
       <span class="toolbar-brand">
         LG-Security-Lab
-        <span class="toolbar-pill">フル版 v0.5</span>
+        <span class="toolbar-pill">フル版 v0.6</span>
       </span>
       <div class="toolbar-group js-only">
         <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false" title="全スライドを縦に並べて閲覧（スマホ・復習向け）">縦スクロール表示へ</button>
@@ -3639,7 +3666,7 @@
     </svg>
   </div>
   <footer class="hero-meta">
-    <strong>全国共通版 v0.5（共同レビュー用）</strong>
+    <strong>全国共通版 v0.6（共同レビュー用）</strong>
     <span>講師による研修：約120分（目安）</span>
     <span>初版企画・制作：@yu-k5</span><span class="slide-num">1 / 65</span>
   </footer>
@@ -3725,7 +3752,7 @@ Web のリンクは 1 回で開くことがあるので、リンク先表示を�
       <div><b>デスクトップパソコン</b><svg viewBox="0 0 340 133" role="img" ><title>デスクトップの模式図。左は本体、中央は画面、下にキーボード、右にマウス。</title>
 <g stroke="#204758" fill="#dce9ec" stroke-width="2.4" stroke-linejoin="round"><rect x="15" y="37" width="43" height="63" rx="4"/><path d="M22 47h29m-29 7h29"/><circle cx="36" cy="89" r="3" fill="#007965"/><rect x="83" y="24" width="118" height="62" rx="3"/><rect x="89" y="30" width="106" height="49" fill="#c4e7e6"/><path d="M135 87v8h-12m12 0h25m-13 0v-8"/><path d="M87 102h112l8 15H78Z"/><path d="M91 108h102" stroke-dasharray="5 3"/><rect x="231" y="84" width="22" height="32" rx="10"/><path d="M242 84v10m-10 1h20"/></g>
 <g stroke="#70939e" stroke-width="1.4" fill="none"><path d="M37 21v16M143 15v10M206 110h7v16h6M253 99h14"/></g><text x="14" y="19">本体</text><text x="125" y="15">画面</text><text x="220" y="132">キーボード</text><text x="271" y="104">マウス</text></svg></div>
-      <div data-step="1"><b>ノートパソコン</b><svg viewBox="0 0 248 142" role="img" ><title>ノートパソコン。画面の下にキーボードがあり、その手前中央のタッチパッドを緑色で表示。</title>
+      <div><b>ノートパソコン</b><svg viewBox="0 0 248 142" role="img" ><title>ノートパソコン。画面の下にキーボードがあり、その手前中央のタッチパッドを緑色で表示。</title>
 <g stroke="#274d5e" stroke-width="3" stroke-linejoin="round">
  <rect x="41" y="7" width="166" height="88" rx="6" fill="#dce9ed"/>
  <rect x="48" y="14" width="152" height="73" rx="2" fill="#c6e7e7"/>
@@ -3737,7 +3764,7 @@ Web のリンクは 1 回で開くことがあるので、リンク先表示を�
  <path d="M105 116H143L148 127H100Z" fill="#59b8a8" stroke="#005d53" stroke-width="2.4"/>
 </g></svg>キーボードの手前が<br><strong>タッチパッド</strong>です。</div>
     </div>
-    <div class="n-band" data-step="2">キーボードの操作例　<b>Tab</b> で次の入力欄に移動し、<b>Esc</b> で開いたメニューを閉じます。</div>
+    <div class="n-band">キーボードの操作例　<b>Tab</b> で次の入力欄に移動し、<b>Esc</b> で開いたメニューを閉じます。</div>
   </div>
   <footer class="slide-foot"><span>タッチパッドでも、マウスと同じようにポインターを動かせます。</span><span class="slide-num">3 / 65</span></footer>
 </section>
@@ -3971,14 +3998,14 @@ Ctrl ＋ Z は一部の操作を取り消せますが、送信済みメールや
         </div>
       </div>
       <div class="n-examples">
-        <table data-step="1"><caption>編集する</caption><tbody>
+        <table><caption>編集する</caption><tbody>
           <tr><th scope="row">コピー</th><td><kbd>Ctrl</kbd> ＋ <kbd>C</kbd></td></tr>
           <tr><th scope="row">貼り付け</th><td><kbd>Ctrl</kbd> ＋ <kbd>V</kbd></td></tr>
           <tr><th scope="row">切り取り</th><td><kbd>Ctrl</kbd> ＋ <kbd>X</kbd></td></tr>
           <tr><th scope="row">すべて選択</th><td><kbd>Ctrl</kbd> ＋ <kbd>A</kbd></td></tr>
           <tr><th scope="row">元に戻す</th><td><kbd>Ctrl</kbd> ＋ <kbd>Z</kbd></td></tr>
         </tbody></table>
-        <table data-step="2"><caption>検索・保存・表示</caption><tbody>
+        <table><caption>検索・保存・表示</caption><tbody>
           <tr><th scope="row">文字を検索</th><td><kbd>Ctrl</kbd> ＋ <kbd>F</kbd></td></tr>
           <tr><th scope="row">上書き保存</th><td><kbd>Ctrl</kbd> ＋ <kbd>S</kbd></td></tr>
           <tr><th scope="row">ファイル名の変更</th><td><kbd>F2</kbd></td></tr>
@@ -4692,11 +4719,11 @@ https://www.soumu.go.jp/main_content/001068239.pdf#page=161
   </div>
   <footer class="slide-foot"><span>業務システムは、所属先が指定した端末・接続方法で利用してください。</span><span class="slide-num">25 / 65</span></footer>
 </section>
-<section class="slide" id="n14" data-layout="Free" data-title="14 端末が 1 台でも、使い分ける業務環境は三つ" data-note="端末の台数ごとに三つの業務の表示をたどります。2 台の例では会議資料の作成と時刻表の閲覧に同じ端末を使います。
+<section class="slide" id="n14" data-layout="Free" data-title="14 端末が 1 台でも、使い分ける業務環境は三つ" data-note="三つの配置を最初から並べ、まず各段の緑と青が同じ端末にあるかを比べます。2 台の例では会議資料の作成と時刻表の閲覧に同じ端末を使います。
 
 ここまで見てきた自治体のネットワーク構成を、実際に机の上で使う端末や画面に置き換えて考えます。
 投影前に職場に近い構成を確認します。
-三つの業務でどの端末を使うかを順に示します。
+三つの配置が最初から並んでいます。庁内文書とウェブ閲覧がどの端末にあるかを指し示します。
 図は業務と端末の対応を示し、ネットワークの配線は表していません。
 
 図は端末の総数を示すものではありません。
@@ -4730,31 +4757,31 @@ LGWAN から一般のウェブへ直接接続する図ではありません。
   <header class="slide-head">
     <div class="slide-kicker">14　自治体のネットワーク</div>
     <h2 class="slide-title">端末が 1 台でも、使い分ける業務環境は三つ</h2>
-    <p class="slide-lead">転入届の処理、会議資料の作成、バスの時刻表の確認。机にある端末の台数が変わると、どの画面をどこで開きますか？</p>
+    <p class="slide-lead">会議資料を作った端末で、バスの時刻表も調べられますか？　「庁内文書」と「ウェブ閲覧」がどの端末にあるかを比べましょう。</p>
   </header>
   <div class="slide-body">
     <div class="n14-desk">
-      <article data-step="1">
+      <article>
         <b>2 台</b>
         <div><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-record"/></svg><div><strong>マイナンバー系端末</strong><span>住民記録：転入届</span></div></div>
         <div class="n14-pair"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-page" transform="translate(-4 6) scale(.76)"/><use href="#r5-web" transform="translate(58 33) scale(.6)"/></svg><div><strong>LGWAN 端末</strong><span class="n14-doc">庁内文書：会議資料</span> <span class="n14-web">ウェブ閲覧：時刻表</span><br>セキュアブラウザで別の環境の画面を表示します。</div></div>
       </article>
-      <article data-step="2">
+      <article>
         <b>3 台</b>
         <div><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-record"/></svg><div><strong>マイナンバー系端末</strong><span>住民記録：転入届</span></div></div>
         <div><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-page"/></svg><div><strong>LGWAN 端末</strong><span class="n14-doc">庁内文書：会議資料</span></div></div>
         <div><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-web"/></svg><div><strong>インターネット端末</strong><span class="n14-web">ウェブ閲覧：時刻表</span></div></div>
       </article>
-      <article data-step="3">
+      <article>
         <b>1 台</b>
         <div class="n14-all"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-record" transform="translate(10 29) scale(.34)"/><use href="#r5-page" transform="translate(46 26) scale(.45)"/><use href="#r5-web" transform="translate(96 29) scale(.37)"/></svg><div><strong>業務端末で画面を切り替える</strong><span>住民記録：転入届</span> <span class="n14-doc">庁内文書：会議資料</span> <span class="n14-web">ウェブ閲覧：時刻表</span></div></div>
       </article>
     </div>
-    <div class="n-band">同じ端末でも、画面によって保存先が異なる場合があります。時刻表の PDF を庁内で使うときは、職場の受け渡し手順を確認します。</div>
+    <div class="n-band"><b>端末が同じでも、保存先は同じとは限りません。</b>　時刻表の PDF を庁内で使うときは、職場の受け渡し手順を確認します。</div>
   </div>
   <footer class="slide-foot"><span>端末の配置例です。部署によっては、独自の業務システム用に別の端末を使います。</span><span class="slide-num">26 / 65</span></footer>
 </section>
-<section class="slide" id="n15" data-layout="Free" data-title="15 申請書の画面を見る操作と、PDF を取り込む操作" data-note="二つの経路の右端を比較します。記入項目の案内だけならファイルを受け取る必要はありません。
+<section class="slide" id="n15" data-layout="Free" data-title="15 申請書の画面を見る操作と、PDF を取り込む操作" data-note="画面転送の説明後、「次へ」で PDF の処理前後を表示します。編集時はプレビューを使います。左の氏名欄に「見本 太郎」と入力し、「記入例を見る」を開きます。閉じたら、右は画像のため入力もリンクの操作もできないことを示します。
 
 本編 14 のウェブ閲覧用の画面を使う構成例を踏まえ、画面で見ることとファイルを取り込むことの違いを確認します。
 
@@ -4765,7 +4792,7 @@ LGWAN から一般のウェブへ直接接続する図ではありません。
 画面に映っただけでは手元の端末に PDF は保存されません。」
 
 「今度は窓口で配るため、未記入の申請書を印刷します」。
-PDF を取り込む経路をたどります。
+PDF を取り込む経路をたどります。左の氏名欄には「見本 太郎」などの架空の名前だけを入力し、「記入例を見る」を押します。画面を押すか Esc で閉じ、処理後の図と比べます。左右は別々の見本で、実際に PDF を変換する操作ではありません。記入例が開かない環境では氏名欄の入力例を使います。
 「この例では、ダウンロードした PDF はまずウェブ閲覧用の環境にあります。
 職場で決められた受け渡しの仕組みで無害化し、手元の端末の指定先で受け取ります。
 画像だけの PDF に変換すると、入力欄やリンクが使えなくなることがあります。
@@ -4779,7 +4806,7 @@ PDF を取り込む経路をたどります。
   <header class="slide-head">
     <div class="slide-kicker">15　自治体のネットワーク</div>
     <h2 class="slide-title">申請書の画面を見る操作と、PDF を取り込む操作</h2>
-    <p class="slide-lead">市民会館の利用申請書を自治体の公式ホームページから LGWAN 端末で確認する例です。</p>
+    <p class="slide-lead">自治体のホームページで市民会館の申請書を LGWAN 端末で見る例です。下の申請書は操作の見本です。実在する人の名前は入力しないでください。</p>
   </header>
   <div class="slide-body">
     <div class="n15-flow" data-step="1">
@@ -4790,16 +4817,28 @@ PDF を取り込む経路をたどります。
     <article data-step="2">
       <div class="n15-flow n15-file">
         <div><strong>窓口で配る申請書を印刷する</strong>閲覧環境で PDF をダウンロード
-          <div class="n15-form n15-live">利用申請書　処理前<br>氏名　<span></span><br><u>記入例を見る</u></div>
-          氏名を入力でき、リンクも開ける
+          <div class="n15-form">利用申請書　処理前<br>
+            <label>氏名　<input type="text" placeholder="例：見本 太郎" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="n15-hint"></label><br>
+            <button type="button" commandfor="n15-example" command="show-modal" aria-haspopup="dialog">記入例を見る</button>
+          </div>
+          <div id="n15-hint">架空の名前で入力とリンクを試せます</div>
+          <dialog class="n15-example" id="n15-example" aria-labelledby="n15-title" aria-describedby="n15-description">
+            <button type="button" commandfor="n15-example" command="close" aria-labelledby="n15-close">
+              <span class="sheet15">
+                <span id="n15-title">市民会館　利用申請書の記入例</span>
+                <span class="entry15" id="n15-description">氏名　<b>見本 太郎</b><br>処理前の PDF では、リンクからこのように記入例を開けます。</span>
+                <span class="close15" id="n15-close">画面を押して閉じる</span>
+              </span>
+            </button>
+          </dialog>
         </div>
         <div><strong>無害化の例</strong>危険な要素を取り除くため<br>各ページを画像に変換
           <svg viewBox="0 0 220 80" aria-hidden="true"><path d="M4 40H205M185 22L214 40L185 58Z" fill="currentColor"/><path d="M110 5L143 16Q143 60 110 75Q77 60 77 16Z"/><path d="M94 38L106 50L127 26" fill="none"/></svg>
           画像だけの PDF にする
         </div>
         <div><strong>手元の端末の指定先で受け取る</strong>処理後の PDF を開く
-          <div class="n15-form">利用申請書　処理後<br>氏名　<span></span><br><u>記入例を見る</u></div>
-          見た目は同じでも、入力やリンクの操作はできない
+          <div class="n15-form" role="img" aria-label="処理後の申請書。氏名欄と記入例へのリンクは画像です。">利用申請書　処理後<br>氏名　<span></span><br><u>記入例を見る</u></div>
+          画像なので、入力もリンクの操作もできない
         </div>
       </div>
       <div class="n-band">印刷前に、様式の版、ページ数、記入欄を元の申請書と見比べます。</div>
@@ -5138,7 +5177,7 @@ https://www.soumu.go.jp/main_content/001068239.pdf#page=56
   </div>
   <footer class="slide-foot"><span>次のページで、図の番号と対処を照らし合わせます。</span><span class="slide-num">34 / 65</span></footer>
 </section>
-<section class="slide" id="n21" data-layout="Free" data-title="21 窓口での書類と端末の扱い" data-note="番号はフル版の間違い探しと対応します。画面と付箋、印刷と撮影、廃棄と窓口、USB メモリの順に確認します。
+<section class="slide" id="n21" data-layout="Free" data-svg-sync="layers" data-title="21 窓口での書類と端末の扱い" data-note="番号はフル版の間違い探しと対応します。画面と付箋、印刷と撮影、廃棄と窓口、USB メモリの順に確認します。
 
 「①で画面をロックしても、②の付箋にパスワードがあったらどうでしょう。③の印刷物を回収しても、⑥のように窓口で開いたままなら、後ろの人にも見えてしまいます。」
 
@@ -5154,21 +5193,64 @@ https://www.soumu.go.jp/main_content/001068239.pdf#page=56
   <header class="slide-head">
     <div class="slide-kicker">21　第5章　日常業務での注意点</div>
     <h2 class="slide-title">窓口の画面や書類を見て、どこを直しますか？</h2>
-    <p class="slide-lead">来庁者から見える場所、次の人が使う機器、片付けるときの手順を確認します。漏えいの疑いはすぐに報告します。</p>
+    <p class="slide-lead">図の番号と照らし合わせ、誰に何が見えるかを考えましょう。情報が漏れたおそれがあるときは、すぐに報告します。</p>
   </header>
   <div class="slide-body">
-    <table class="n21tbl">
-      <thead><tr><th scope="col">場所・物</th><th scope="col">起こり得ること</th><th scope="col">その場で取る行動</th></tr></thead>
-      <tbody>
-        <tr data-step="1"><th scope="row">① 離席中の画面</th><td data-label="起こり得ること">他の人が画面を見たり操作したりできる。</td><td data-label="その場で取る行動">離席前に画面をロックする。Windows ロゴキー ＋ L を押す。</td></tr>
-        <tr data-step="1"><th scope="row">② パスワードの付箋</th><td data-label="起こり得ること">他の人が本人になりすまして使える。</td><td data-label="その場で取る行動">付箋を外し、職場指定の方法で管理する。漏れたおそれがあればすぐ報告する。</td></tr>
-        <tr data-step="2"><th scope="row">③ 複合機の印刷物</th><td data-label="起こり得ること">次の人が名簿を持ち帰ってしまう。</td><td data-label="その場で取る行動">すぐ回収し、枚数と他の書類が混じっていないかを確認する。</td></tr>
-        <tr data-step="2"><th scope="row">④ 私物スマホで撮影</th><td data-label="起こり得ること">写真が個人のクラウドに同期される。</td><td data-label="その場で取る行動">私物で撮影せず、職場が認めた機器と方法を使う。</td></tr>
-        <tr data-step="3"><th scope="row">⑤ 一般ごみの書類</th><td data-label="起こり得ること">回収する人が捨てた名簿を読める。</td><td data-label="その場で取る行動">人目に触れないようにし、すぐ報告する。処分は職場の手順に従う。</td></tr>
-        <tr data-step="3"><th scope="row">⑥ 窓口の名簿</th><td data-label="起こり得ること">来庁者に他人の連絡先が見える。</td><td data-label="その場で取る行動">窓口から見えない場所に移し、使い終えたら閉じる。</td></tr>
-        <tr data-step="4"><th scope="row">⑦ 私物の USB メモリ</th><td data-label="起こり得ること">端末がマルウェアに感染したり、情報が流出したりする。</td><td data-label="その場で取る行動">私物の USB メモリは接続せず、職場指定の方法でデータを受け渡す。</td></tr>
-      </tbody>
-    </table>
+    <div class="desk21">
+      <figure>
+        <svg viewBox="0 0 600 520" role="img">
+          <title>市民講座の窓口。左の空席に①画面と②付箋、奥に③複合機と④スマホで撮影する職員、足元に⑤ごみ箱、手前に⑥名簿と⑦私物の USB メモリ。</title>
+          <rect x="2" y="2" width="596" height="516" rx="18" fill="#eaf3f7" stroke="#bad0da"/>
+          <path d="M5 261H596V510H5Z" fill="#dbe8ed" stroke="none"/>
+          <g fill="#c2d7df"><path d="M33 20h124v44H33zM168 20h63v44h-63z"/><path d="M46 34h91m-91 14h53" stroke="white"/></g>
+          <g transform="translate(249 53)">
+            <path d="M14 45V15h121l14 30" fill="#9ab6c5"/><rect x="0" y="43" width="156" height="152" rx="8" fill="#f9fcfd"/>
+            <path d="M16 87h120v34H16z" fill="#275268"/><path d="M22 96h85l-17 36H6z" fill="#fff2d6"/>
+            <path d="M35 105h51m-55 10h46M6 146h145m-91 22h32M16 64h43"/><circle cx="131" cy="65" r="6" fill="#149385"/>
+          </g>
+          <path d="M406 278v-75q12-48 80-48t82 48v75z" fill="#26827d"/>
+          <ellipse cx="490" cy="107" rx="43" ry="51" fill="#ffdcaf"/>
+          <path d="M447 111Q428 33 492 41q69-2 47 83l-18-20-17-31q-17 23-57 38Z" fill="#173f56"/>
+          <path d="M471 116v4m26-4v4m-21 16q8 4 15 0M450 183l28 36 37-44" fill="none"/>
+          <path d="M430 229l45-31 27 50-71 21z" fill="#fff0cb"/>
+          <g transform="rotate(18 520 195)"><rect x="494" y="151" width="52" height="86" rx="9" fill="#374f6c"/><circle cx="508" cy="166" r="6" fill="#aae3ea"/><path d="M555 217q-1-27-19-19l-12 17v26l21 10z" fill="#ffdcaf"/></g>
+          <path d="M25 246h537l29 56H9Z" fill="#efd2a1"/><path d="M10 302h580v20H10z" fill="#c78f5a"/>
+          <path d="M85 209h43l9 32h-60z" fill="#96b1c2"/><rect x="26" y="101" width="169" height="118" rx="8" fill="#173f56"/>
+          <rect x="36" y="112" width="149" height="94" fill="#f8fbfd"/>
+          <path d="M47 127h124m-124 21h124m-124 19h124m-124 19h124M91 128v59" stroke="#619191"/>
+          <path d="M22 93h63v46l-16 14H22z" fill="#ffdc82"/><path d="M31 108h43m-43 15h30"/>
+          <path d="M67 260h129l12 23H52Z"/><path d="M74 271h109" stroke-dasharray="4 7"/>
+          <rect x="127" y="310" width="114" height="91" rx="26" fill="#94b8c7"/><path d="M191 402v54m-43 0h79" stroke-width="12"/>
+          <g transform="translate(24 356)">
+            <path d="M3 37h92L81 129H17z" fill="#88b0c0"/>
+            <path d="M16 42 7 4l42-9 7 45m-9 2 9-52 38 10-8 40z" fill="#fff5df"/>
+            <path d="M1 43h95M30 66l6 37m27-37-5 37M63 6l19 5m-22 6 18 5"/>
+          </g>
+          <path d="M266 337h307l21 116H222Z" fill="#f4dfbb"/><path d="M222 453h372v61H222Z" fill="#b8804d"/>
+          <path d="M384 345l73 8 79-8 18 83-89 7-93-9Z"/><path d="M457 353l8 82m-66-71 44 5m-48 13 47 6m-49 14 51 6m28-37 50-7m-47 25 50-7m-47 25 50-7" stroke="#589497"/>
+          <g transform="rotate(-20 313 413)"><path d="M328 404h35v25h-35z" fill="#c3d0da"/><rect x="270" y="397" width="65" height="38" rx="8" fill="#d75034"/><path d="M281 416h6m58-6v11" stroke="white"/></g>
+          <g class="pin21">
+            <g class="svg-layer" data-svg-layer="1"><circle cx="152" cy="163" r="24"/><text x="152" y="173">1</text></g>
+            <g class="svg-layer" data-svg-layer="1"><circle cx="39" cy="76" r="24"/><text x="39" y="86">2</text></g>
+            <g class="svg-layer" data-svg-layer="2"><circle cx="335" cy="108" r="24"/><text x="335" y="118">3</text></g>
+            <g class="svg-layer" data-svg-layer="2"><circle cx="549" cy="149" r="24"/><text x="549" y="159">4</text></g>
+            <g class="svg-layer" data-svg-layer="3"><circle cx="55" cy="361" r="24"/><text x="55" y="371">5</text></g>
+            <g class="svg-layer" data-svg-layer="3"><circle cx="514" cy="345" r="24"/><text x="514" y="355">6</text></g>
+            <g class="svg-layer" data-svg-layer="4"><circle cx="289" cy="391" r="24"/><text x="289" y="401">7</text></g>
+          </g>
+        </svg>
+        <figcaption>市民講座の受付｜手前が来庁者の立つ側</figcaption>
+      </figure>
+      <ol>
+        <li><b>1</b><div><p><b>離席中の画面</b>　他の人が見たり操作したりできる。</p><p data-step="1"><strong>→ 席を離れる前にロック。Windows ロゴキー ＋ L。</strong></p></div></li>
+        <li><b>2</b><div><p><b>パスワードの付箋</b>　本人になりすまして使われる。</p><p data-step="1"><strong>→ 付箋を外し、職場指定の方法で管理する。</strong></p></div></li>
+        <li><b>3</b><div><p><b>複合機の印刷物</b>　次の人が誤って持ち帰る。</p><p data-step="2"><strong>→ すぐに回収し、枚数と他の書類の混入を確認する。</strong></p></div></li>
+        <li><b>4</b><div><p><b>私物スマホで撮影</b>　写真が個人用クラウドに残るおそれ。</p><p data-step="2"><strong>→ 撮影には、職場が認めた機器と方法を使う。</strong></p></div></li>
+        <li><b>5</b><div><p><b>一般ごみの名簿</b>　回収する人にも読める。</p><p data-step="3"><strong>→ 人目に触れないようにし、すぐ報告。処分は職場の手順で。</strong></p></div></li>
+        <li><b>6</b><div><p><b>窓口の名簿</b>　来庁者に他の人の連絡先が見える。</p><p data-step="3"><strong>→ 窓口から見えない場所に移し、使い終えたら閉じる。</strong></p></div></li>
+        <li><b>7</b><div><p><b>私物の USB メモリ</b>　マルウェア感染や情報流出。</p><p data-step="4"><strong>→ 接続しない。データは職場指定の方法で渡す。</strong></p></div></li>
+      </ol>
+    </div>
   </div>
   <footer class="slide-foot"><span>総務省ガイドライン（令和8年3月版）PDF 59、66、69 頁を基にした対応例</span><span class="slide-num">35 / 65</span></footer>
 </section>
@@ -6763,12 +6845,12 @@ AI の回答と、実際の案内を比べる：まず受講者に「受付方�
       <section class="print-rights-sheet" aria-label="出典・ライセンス・版情報">
         <header class="prs-head">
           <div class="prs-kicker">出典・ライセンス・権利表示（印刷・配布用付録）</div>
-          <h2 class="prs-title">自治体職員のためのICT・情報セキュリティ基礎研修｜フル版 v0.5（共同レビュー用）</h2>
+          <h2 class="prs-title">自治体職員のためのICT・情報セキュリティ基礎研修｜フル版 v0.6（共同レビュー用）</h2>
         </header>
         <div class="prs-body">
           <div class="prs-meta">
             <div><strong>配布元</strong><span>LG-Security-Lab</span></div>
-            <div><strong>教材版</strong><span>v0.5</span></div>
+            <div><strong>教材版</strong><span>v0.6</span></div>
             <div><strong>基準日</strong><span>2026年12月27日</span></div>
             <div><strong>スライド基盤</strong><span>v1.3.0</span></div>
           </div>
@@ -6778,7 +6860,7 @@ AI の回答と、実際の案内を比べる：まず受講者に「受付方�
           </div>
           <div class="prs-sources">
             <h3>出典・配布情報</h3>
-<p>自治体職員のためのICT・情報セキュリティ基礎研修　フル版 v0.5（改訂日：2026年12月30日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
+<p>自治体職員のためのICT・情報セキュリティ基礎研修　フル版 v0.6（改訂日：2026年12月30日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
 <p>事例は業務・人数・会話などを組み替えた架空の例です。個別の出典は団体の特定を避けるため非掲載。19は分類の加工例、20は生成AIによる架空の執務室（原画の変更なし）。巻末は3版共通です。</p>
 <p>Copyright (c) 2026 LGUG-jp and contributors。本文・講師ノート・図解・画像のうち許諾可能な部分：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
   <details lang="en">
@@ -6873,9 +6955,9 @@ SOFTWARE.</p>
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p><strong>教材版:</strong> v0.5 / <strong>基準日:</strong> 2026年12月27日 / <strong>スライド基盤版:</strong> v1.3.0</p>
+      <p><strong>教材版:</strong> v0.6 / <strong>基準日:</strong> 2026年12月27日 / <strong>スライド基盤版:</strong> v1.3.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab、原案 yu-k5） ／ HTML・CSS・JS 実装 MIT License</p>
-<p>自治体職員のためのICT・情報セキュリティ基礎研修　フル版 v0.5（改訂日：2026年12月30日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
+<p>自治体職員のためのICT・情報セキュリティ基礎研修　フル版 v0.6（改訂日：2026年12月30日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
 <p>事例は業務・人数・会話などを組み替えた架空の例です。個別の出典は団体の特定を避けるため非掲載。19は分類の加工例、20は生成AIによる架空の執務室（原画の変更なし）。巻末は3版共通です。</p>
 <p>Copyright (c) 2026 LGUG-jp and contributors。本文・講師ノート・図解・画像のうち許諾可能な部分：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
   <details lang="en">

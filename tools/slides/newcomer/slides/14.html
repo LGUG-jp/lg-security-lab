@@ -1,47 +1,47 @@
 <style>
-  .n14-desk { display:grid; gap:.42em; color:#13344a; font-size:1em; line-height:1.35; }
+  .n14-desk { display:grid; gap:.52em; color:#13344a; font-size:1.02em; line-height:1.35; }
   .n14-desk article { display:grid; grid-template-columns:3.5em repeat(3,minmax(0,1fr)); gap:.4em; }
   .n14-desk article>b { align-self:center; text-align:center; font-size:1.18em; }
   .n14-desk article>div { display:flex; align-items:center; justify-content:center; gap:.55em; padding:.43em; background:#f1f6f8; border-bottom:6px solid #806247; }
-  .n14-desk svg { flex:none; width:5.2em; }
+  .n14-desk svg { flex:none; width:5.7em; }
   .n14-desk strong { display:block; margin-bottom:.12em; }
   .n14-desk span { display:inline-block; padding:.04em .4em; color:white; background:#724579; border-radius:.18em; }
   .n14-desk .n14-doc { background:#006860; }
   .n14-desk .n14-web { background:#215c96; }
   .n14-desk .n14-pair { grid-column:span 2; }
   .n14-desk .n14-all { grid-column:span 3; }
-  .n14-desk+div { margin-top:.5em; font-size:.88em; }
+  .n14-desk+div { font-size:.95em; }
   @media screen and (max-width:960px) {
     :is([data-view="study"],.no-js) .n14-desk article { grid-template-columns:1fr; }
     :is([data-view="study"],.no-js) .n14-desk article>div { grid-column:1; flex-wrap:wrap; text-align:center; }
     :is([data-view="study"],.no-js) .n14-desk article>b { margin-top:.5em; }
   }
 </style>
-<section class="slide" id="n14" data-layout="Free" data-title="14｜端末が 1 台でも、使い分ける業務環境は三つ" data-note="端末の台数ごとに三つの業務の表示をたどります。2 台の例では会議資料の作成と時刻表の閲覧に同じ端末を使います。">
+<section class="slide" id="n14" data-layout="Free" data-title="14｜端末が 1 台でも、使い分ける業務環境は三つ" data-note="三つの配置を最初から並べ、まず各段の緑と青が同じ端末にあるかを比べます。2 台の例では会議資料の作成と時刻表の閲覧に同じ端末を使います。">
   <header class="slide-head">
     <div class="slide-kicker">14　自治体のネットワーク</div>
     <h2 class="slide-title">端末が 1 台でも、使い分ける業務環境は三つ</h2>
-    <p class="slide-lead">転入届の処理、会議資料の作成、バスの時刻表の確認。机にある端末の台数が変わると、どの画面をどこで開きますか？</p>
+    <p class="slide-lead">会議資料を作った端末で、バスの時刻表も調べられますか？　「庁内文書」と「ウェブ閲覧」がどの端末にあるかを比べましょう。</p>
   </header>
   <div class="slide-body">
     <div class="n14-desk">
-      <article data-step="1">
+      <article>
         <b>2 台</b>
         <div><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-record"/></svg><div><strong>マイナンバー系端末</strong><span>住民記録：転入届</span></div></div>
         <div class="n14-pair"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-page" transform="translate(-4 6) scale(.76)"/><use href="#r5-web" transform="translate(58 33) scale(.6)"/></svg><div><strong>LGWAN 端末</strong><span class="n14-doc">庁内文書：会議資料</span> <span class="n14-web">ウェブ閲覧：時刻表</span><br>セキュアブラウザで別の環境の画面を表示します。</div></div>
       </article>
-      <article data-step="2">
+      <article>
         <b>3 台</b>
         <div><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-record"/></svg><div><strong>マイナンバー系端末</strong><span>住民記録：転入届</span></div></div>
         <div><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-page"/></svg><div><strong>LGWAN 端末</strong><span class="n14-doc">庁内文書：会議資料</span></div></div>
         <div><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-web"/></svg><div><strong>インターネット端末</strong><span class="n14-web">ウェブ閲覧：時刻表</span></div></div>
       </article>
-      <article data-step="3">
+      <article>
         <b>1 台</b>
         <div class="n14-all"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-record" transform="translate(10 29) scale(.34)"/><use href="#r5-page" transform="translate(46 26) scale(.45)"/><use href="#r5-web" transform="translate(96 29) scale(.37)"/></svg><div><strong>業務端末で画面を切り替える</strong><span>住民記録：転入届</span> <span class="n14-doc">庁内文書：会議資料</span> <span class="n14-web">ウェブ閲覧：時刻表</span></div></div>
       </article>
     </div>
-    <div class="n-band">同じ端末でも、画面によって保存先が異なる場合があります。時刻表の PDF を庁内で使うときは、職場の受け渡し手順を確認します。</div>
+    <div class="n-band"><b>端末が同じでも、保存先は同じとは限りません。</b>　時刻表の PDF を庁内で使うときは、職場の受け渡し手順を確認します。</div>
   </div>
   <footer class="slide-foot"><span>端末の配置例です。部署によっては、独自の業務システム用に別の端末を使います。</span><span class="slide-num"></span></footer>
 </section>

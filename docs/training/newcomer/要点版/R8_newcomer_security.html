@@ -2,7 +2,7 @@
 <!--
   GENERATED FILE — DO NOT EDIT DIRECTLY.
   Source: tools/slides/newcomer/course.json
-  Material Version: v0.5
+  Material Version: v0.6
   Slide Foundation Version: 1.3.0
   Build: python3 tools/slides/newcomer/generate.py
 -->
@@ -11,9 +11,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
-<meta name="lgsl-material-version" content="v0.5">
+<meta name="lgsl-material-version" content="v0.6">
 <meta name="lgsl-foundation-version" content="1.3.0">
-<title>自治体職員のためのICT・情報セキュリティ基礎研修｜要点版 v0.5（共同レビュー用）</title>
+<title>自治体職員のためのICT・情報セキュリティ基礎研修｜要点版 v0.6（共同レビュー用）</title>
 <style>
 @layer tokens, base, layouts, components, deck, modes, print;
 
@@ -2729,18 +2729,26 @@
     :is([data-view="study"],.no-js) .n18tbl td::before { content:attr(data-label) '：'; font-weight:bold; }
     :is([data-view="study"],.no-js) :is(#n18,#n18-answer) .join18 { grid-template-columns:1fr; font-size:1em; gap:.5em; }
   }
-.n21tbl { width:100%; border-collapse:collapse; text-align:left; font-size:26px; line-height:1.29; }
-  .n21tbl :is(th,td) { padding:.28em .45em; border-bottom:2px solid var(--border-subtle); }
-  .n21tbl thead { background:#13344a; color:white; }
-  .n21tbl th:first-child { width:20%; }
-  .n21tbl thead th:nth-child(2) { width:32%; }
-  .n21tbl tbody th { color:#00685f; }
-  .n21tbl tbody tr:nth-child(even) { background:var(--theme-soft); }
+.desk21 { display:grid; grid-template-columns:41% 1fr; gap:1em; align-items:center; width:100%; }
+  .desk21 figure { margin:0; }
+  .desk21 svg { display:block; width:100%; stroke:#173f56; stroke-width:4; stroke-linejoin:round; stroke-linecap:round; fill:white; }
+  .desk21 figcaption { text-align:center; font-size:.88em; padding-top:.35em; color:#254e68; }
+  .desk21 .pin21 circle { fill:#96380f; stroke:white; stroke-width:3; }
+  @media screen {
+    [data-view="present"] .desk21 .pin21 .is-dim { opacity:1; }
+    [data-view="present"] .desk21 .pin21 .is-dim circle { fill:#173f56; }
+  }
+  .desk21 .pin21 text { fill:white; stroke:none; font-size:30px; font-weight:700; text-anchor:middle; }
+  .desk21 ol { margin:0; padding:0; list-style:none; font-size:24px; line-height:1.32; }
+  .desk21 li { display:grid; grid-template-columns:2em 1fr; gap:.55em; align-items:center; padding:.26em .45em; border-bottom:2px solid #b8cbd3; }
+  .desk21 li:nth-child(odd) { background:#eff5f7; }
+  .desk21 li > b { display:grid; place-items:center; height:2em; border-radius:50%; background:#96380f; color:white; font-weight:700; }
+  .desk21 p { margin:0; }
+  .desk21 strong { color:#00645b; }
   @media screen and (max-width:960px) {
-    :is([data-view="study"],.no-js) .n21tbl { font-size:1em; }
-    :is([data-view="study"],.no-js) .n21tbl thead { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden; }
-    :is([data-view="study"],.no-js) .n21tbl :is(tbody,tr,th:first-child,td) { display:block; width:100%; }
-    :is([data-view="study"],.no-js) .n21tbl td::before { content:attr(data-label) '：'; font-weight:bold; }
+    :is([data-view="study"],.no-js) .desk21 { grid-template-columns:1fr; }
+    :is([data-view="study"],.no-js) .desk21 ol { font-size:1em; }
+    :is([data-view="study"],.no-js) .desk21 li { padding:.6em .2em; align-items:start; }
   }
 .pair23 { display:grid; grid-template-columns:1fr 1fr; gap:1.2em; }
   .pair23 h3 { margin:0; color:#13344a; font-size:1.1em; }
@@ -3229,7 +3237,7 @@
     <div class="toolbar-primary">
       <span class="toolbar-brand">
         LG-Security-Lab
-        <span class="toolbar-pill">要点版 v0.5</span>
+        <span class="toolbar-pill">要点版 v0.6</span>
       </span>
       <div class="toolbar-group js-only">
         <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false" title="全スライドを縦に並べて閲覧（スマホ・復習向け）">縦スクロール表示へ</button>
@@ -3334,7 +3342,7 @@ AI・著作権（30・32）：3
     </svg>
   </div>
   <footer class="hero-meta">
-    <strong>全国共通版 v0.5（共同レビュー用）</strong>
+    <strong>全国共通版 v0.6（共同レビュー用）</strong>
     <span>講師による研修：約30分（目安）</span>
     <span>初版企画・制作：@yu-k5</span><span class="slide-num">1 / 33</span>
   </footer>
@@ -3661,7 +3669,7 @@ AI・著作権（30・32）：3
   </div>
   <footer class="slide-foot"><span>個人情報保護委員会｜個人情報保護法、特定個人情報の適正な取扱いに関する各ガイドライン（行政機関等編）</span><span class="slide-num">9 / 33</span></footer>
 </section>
-<section class="slide" id="n21" data-layout="Free" data-title="21 窓口での書類と端末の扱い" data-note="番号はフル版の間違い探しと対応します。画面と付箋、印刷と撮影、廃棄と窓口、USB メモリの順に確認します。
+<section class="slide" id="n21" data-layout="Free" data-svg-sync="layers" data-title="21 窓口での書類と端末の扱い" data-note="番号はフル版の間違い探しと対応します。画面と付箋、印刷と撮影、廃棄と窓口、USB メモリの順に確認します。
 
 「①で画面をロックしても、②の付箋にパスワードがあったらどうでしょう。③の印刷物を回収しても、⑥のように窓口で開いたままなら、後ろの人にも見えてしまいます。」
 
@@ -3678,21 +3686,64 @@ AI・著作権（30・32）：3
   <header class="slide-head">
     <div class="slide-kicker">21　第5章　日常業務での注意点</div>
     <h2 class="slide-title">窓口の画面や書類を見て、どこを直しますか？</h2>
-    <p class="slide-lead">来庁者から見える場所、次の人が使う機器、片付けるときの手順を確認します。漏えいの疑いはすぐに報告します。</p>
+    <p class="slide-lead">図の番号と照らし合わせ、誰に何が見えるかを考えましょう。情報が漏れたおそれがあるときは、すぐに報告します。</p>
   </header>
   <div class="slide-body">
-    <table class="n21tbl">
-      <thead><tr><th scope="col">場所・物</th><th scope="col">起こり得ること</th><th scope="col">その場で取る行動</th></tr></thead>
-      <tbody>
-        <tr data-step="1"><th scope="row">① 離席中の画面</th><td data-label="起こり得ること">他の人が画面を見たり操作したりできる。</td><td data-label="その場で取る行動">離席前に画面をロックする。Windows ロゴキー ＋ L を押す。</td></tr>
-        <tr data-step="1"><th scope="row">② パスワードの付箋</th><td data-label="起こり得ること">他の人が本人になりすまして使える。</td><td data-label="その場で取る行動">付箋を外し、職場指定の方法で管理する。漏れたおそれがあればすぐ報告する。</td></tr>
-        <tr data-step="2"><th scope="row">③ 複合機の印刷物</th><td data-label="起こり得ること">次の人が名簿を持ち帰ってしまう。</td><td data-label="その場で取る行動">すぐ回収し、枚数と他の書類が混じっていないかを確認する。</td></tr>
-        <tr data-step="2"><th scope="row">④ 私物スマホで撮影</th><td data-label="起こり得ること">写真が個人のクラウドに同期される。</td><td data-label="その場で取る行動">私物で撮影せず、職場が認めた機器と方法を使う。</td></tr>
-        <tr data-step="3"><th scope="row">⑤ 一般ごみの書類</th><td data-label="起こり得ること">回収する人が捨てた名簿を読める。</td><td data-label="その場で取る行動">人目に触れないようにし、すぐ報告する。処分は職場の手順に従う。</td></tr>
-        <tr data-step="3"><th scope="row">⑥ 窓口の名簿</th><td data-label="起こり得ること">来庁者に他人の連絡先が見える。</td><td data-label="その場で取る行動">窓口から見えない場所に移し、使い終えたら閉じる。</td></tr>
-        <tr data-step="4"><th scope="row">⑦ 私物の USB メモリ</th><td data-label="起こり得ること">端末がマルウェアに感染したり、情報が流出したりする。</td><td data-label="その場で取る行動">私物の USB メモリは接続せず、職場指定の方法でデータを受け渡す。</td></tr>
-      </tbody>
-    </table>
+    <div class="desk21">
+      <figure>
+        <svg viewBox="0 0 600 520" role="img">
+          <title>市民講座の窓口。左の空席に①画面と②付箋、奥に③複合機と④スマホで撮影する職員、足元に⑤ごみ箱、手前に⑥名簿と⑦私物の USB メモリ。</title>
+          <rect x="2" y="2" width="596" height="516" rx="18" fill="#eaf3f7" stroke="#bad0da"/>
+          <path d="M5 261H596V510H5Z" fill="#dbe8ed" stroke="none"/>
+          <g fill="#c2d7df"><path d="M33 20h124v44H33zM168 20h63v44h-63z"/><path d="M46 34h91m-91 14h53" stroke="white"/></g>
+          <g transform="translate(249 53)">
+            <path d="M14 45V15h121l14 30" fill="#9ab6c5"/><rect x="0" y="43" width="156" height="152" rx="8" fill="#f9fcfd"/>
+            <path d="M16 87h120v34H16z" fill="#275268"/><path d="M22 96h85l-17 36H6z" fill="#fff2d6"/>
+            <path d="M35 105h51m-55 10h46M6 146h145m-91 22h32M16 64h43"/><circle cx="131" cy="65" r="6" fill="#149385"/>
+          </g>
+          <path d="M406 278v-75q12-48 80-48t82 48v75z" fill="#26827d"/>
+          <ellipse cx="490" cy="107" rx="43" ry="51" fill="#ffdcaf"/>
+          <path d="M447 111Q428 33 492 41q69-2 47 83l-18-20-17-31q-17 23-57 38Z" fill="#173f56"/>
+          <path d="M471 116v4m26-4v4m-21 16q8 4 15 0M450 183l28 36 37-44" fill="none"/>
+          <path d="M430 229l45-31 27 50-71 21z" fill="#fff0cb"/>
+          <g transform="rotate(18 520 195)"><rect x="494" y="151" width="52" height="86" rx="9" fill="#374f6c"/><circle cx="508" cy="166" r="6" fill="#aae3ea"/><path d="M555 217q-1-27-19-19l-12 17v26l21 10z" fill="#ffdcaf"/></g>
+          <path d="M25 246h537l29 56H9Z" fill="#efd2a1"/><path d="M10 302h580v20H10z" fill="#c78f5a"/>
+          <path d="M85 209h43l9 32h-60z" fill="#96b1c2"/><rect x="26" y="101" width="169" height="118" rx="8" fill="#173f56"/>
+          <rect x="36" y="112" width="149" height="94" fill="#f8fbfd"/>
+          <path d="M47 127h124m-124 21h124m-124 19h124m-124 19h124M91 128v59" stroke="#619191"/>
+          <path d="M22 93h63v46l-16 14H22z" fill="#ffdc82"/><path d="M31 108h43m-43 15h30"/>
+          <path d="M67 260h129l12 23H52Z"/><path d="M74 271h109" stroke-dasharray="4 7"/>
+          <rect x="127" y="310" width="114" height="91" rx="26" fill="#94b8c7"/><path d="M191 402v54m-43 0h79" stroke-width="12"/>
+          <g transform="translate(24 356)">
+            <path d="M3 37h92L81 129H17z" fill="#88b0c0"/>
+            <path d="M16 42 7 4l42-9 7 45m-9 2 9-52 38 10-8 40z" fill="#fff5df"/>
+            <path d="M1 43h95M30 66l6 37m27-37-5 37M63 6l19 5m-22 6 18 5"/>
+          </g>
+          <path d="M266 337h307l21 116H222Z" fill="#f4dfbb"/><path d="M222 453h372v61H222Z" fill="#b8804d"/>
+          <path d="M384 345l73 8 79-8 18 83-89 7-93-9Z"/><path d="M457 353l8 82m-66-71 44 5m-48 13 47 6m-49 14 51 6m28-37 50-7m-47 25 50-7m-47 25 50-7" stroke="#589497"/>
+          <g transform="rotate(-20 313 413)"><path d="M328 404h35v25h-35z" fill="#c3d0da"/><rect x="270" y="397" width="65" height="38" rx="8" fill="#d75034"/><path d="M281 416h6m58-6v11" stroke="white"/></g>
+          <g class="pin21">
+            <g class="svg-layer" data-svg-layer="1"><circle cx="152" cy="163" r="24"/><text x="152" y="173">1</text></g>
+            <g class="svg-layer" data-svg-layer="1"><circle cx="39" cy="76" r="24"/><text x="39" y="86">2</text></g>
+            <g class="svg-layer" data-svg-layer="2"><circle cx="335" cy="108" r="24"/><text x="335" y="118">3</text></g>
+            <g class="svg-layer" data-svg-layer="2"><circle cx="549" cy="149" r="24"/><text x="549" y="159">4</text></g>
+            <g class="svg-layer" data-svg-layer="3"><circle cx="55" cy="361" r="24"/><text x="55" y="371">5</text></g>
+            <g class="svg-layer" data-svg-layer="3"><circle cx="514" cy="345" r="24"/><text x="514" y="355">6</text></g>
+            <g class="svg-layer" data-svg-layer="4"><circle cx="289" cy="391" r="24"/><text x="289" y="401">7</text></g>
+          </g>
+        </svg>
+        <figcaption>市民講座の受付｜手前が来庁者の立つ側</figcaption>
+      </figure>
+      <ol>
+        <li><b>1</b><div><p><b>離席中の画面</b>　他の人が見たり操作したりできる。</p><p data-step="1"><strong>→ 席を離れる前にロック。Windows ロゴキー ＋ L。</strong></p></div></li>
+        <li><b>2</b><div><p><b>パスワードの付箋</b>　本人になりすまして使われる。</p><p data-step="1"><strong>→ 付箋を外し、職場指定の方法で管理する。</strong></p></div></li>
+        <li><b>3</b><div><p><b>複合機の印刷物</b>　次の人が誤って持ち帰る。</p><p data-step="2"><strong>→ すぐに回収し、枚数と他の書類の混入を確認する。</strong></p></div></li>
+        <li><b>4</b><div><p><b>私物スマホで撮影</b>　写真が個人用クラウドに残るおそれ。</p><p data-step="2"><strong>→ 撮影には、職場が認めた機器と方法を使う。</strong></p></div></li>
+        <li><b>5</b><div><p><b>一般ごみの名簿</b>　回収する人にも読める。</p><p data-step="3"><strong>→ 人目に触れないようにし、すぐ報告。処分は職場の手順で。</strong></p></div></li>
+        <li><b>6</b><div><p><b>窓口の名簿</b>　来庁者に他の人の連絡先が見える。</p><p data-step="3"><strong>→ 窓口から見えない場所に移し、使い終えたら閉じる。</strong></p></div></li>
+        <li><b>7</b><div><p><b>私物の USB メモリ</b>　マルウェア感染や情報流出。</p><p data-step="4"><strong>→ 接続しない。データは職場指定の方法で渡す。</strong></p></div></li>
+      </ol>
+    </div>
   </div>
   <footer class="slide-foot"><span>総務省ガイドライン（令和8年3月版）PDF 59、66、69 頁を基にした対応例</span><span class="slide-num">10 / 33</span></footer>
 </section>
@@ -4946,12 +4997,12 @@ AI の回答と、実際の案内を比べる：まず受講者に「受付方�
       <section class="print-rights-sheet" aria-label="出典・ライセンス・版情報">
         <header class="prs-head">
           <div class="prs-kicker">出典・ライセンス・権利表示（印刷・配布用付録）</div>
-          <h2 class="prs-title">自治体職員のためのICT・情報セキュリティ基礎研修｜要点版 v0.5（共同レビュー用）</h2>
+          <h2 class="prs-title">自治体職員のためのICT・情報セキュリティ基礎研修｜要点版 v0.6（共同レビュー用）</h2>
         </header>
         <div class="prs-body">
           <div class="prs-meta">
             <div><strong>配布元</strong><span>LG-Security-Lab</span></div>
-            <div><strong>教材版</strong><span>v0.5</span></div>
+            <div><strong>教材版</strong><span>v0.6</span></div>
             <div><strong>基準日</strong><span>2026年12月27日</span></div>
             <div><strong>スライド基盤</strong><span>v1.3.0</span></div>
           </div>
@@ -4961,7 +5012,7 @@ AI の回答と、実際の案内を比べる：まず受講者に「受付方�
           </div>
           <div class="prs-sources">
             <h3>出典・配布情報</h3>
-<p>自治体職員のためのICT・情報セキュリティ基礎研修　要点版 v0.5（改訂日：2026年12月30日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
+<p>自治体職員のためのICT・情報セキュリティ基礎研修　要点版 v0.6（改訂日：2026年12月30日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
 <p>事例は業務・人数・会話などを組み替えた架空の例です。個別の出典は団体の特定を避けるため非掲載。19は分類の加工例、20は生成AIによる架空の執務室（原画の変更なし）。巻末は3版共通です。</p>
 <p>Copyright (c) 2026 LGUG-jp and contributors。本文・講師ノート・図解・画像のうち許諾可能な部分：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
   <details lang="en">
@@ -5057,9 +5108,9 @@ SOFTWARE.</p>
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p><strong>教材版:</strong> v0.5 / <strong>基準日:</strong> 2026年12月27日 / <strong>スライド基盤版:</strong> v1.3.0</p>
+      <p><strong>教材版:</strong> v0.6 / <strong>基準日:</strong> 2026年12月27日 / <strong>スライド基盤版:</strong> v1.3.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab、原案 yu-k5） ／ HTML・CSS・JS 実装 MIT License</p>
-<p>自治体職員のためのICT・情報セキュリティ基礎研修　要点版 v0.5（改訂日：2026年12月30日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
+<p>自治体職員のためのICT・情報セキュリティ基礎研修　要点版 v0.6（改訂日：2026年12月30日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
 <p>事例は業務・人数・会話などを組み替えた架空の例です。個別の出典は団体の特定を避けるため非掲載。19は分類の加工例、20は生成AIによる架空の執務室（原画の変更なし）。巻末は3版共通です。</p>
 <p>Copyright (c) 2026 LGUG-jp and contributors。本文・講師ノート・図解・画像のうち許諾可能な部分：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
   <details lang="en">
