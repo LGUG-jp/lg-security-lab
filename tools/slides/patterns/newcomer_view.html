@@ -2,7 +2,7 @@
 <!--
   GENERATED FILE — DO NOT EDIT DIRECTLY.
   Source: tools/slides/patterns/newcomer.src.html
-  Material Version: v0.5
+  Material Version: v0.6
   Slide Foundation Version: 1.3.0
   Build: python3 tools/slides/build.py tools/slides/patterns/newcomer.src.html -o <output.html>
 -->
@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
-<meta name="lgsl-material-version" content="v0.5">
+<meta name="lgsl-material-version" content="v0.6">
 <meta name="lgsl-foundation-version" content="1.3.0">
 <title>新入職員向け ICT・情報セキュリティ基礎研修｜比較用試作版（正式教材ではありません）</title>
 <style>
@@ -2370,71 +2370,6 @@
   }
 }
 
-@layer modes {
-  [data-exercise] {
-    display: grid;
-    gap: 24px;
-    font-size: var(--fs-body);
-    line-height: 1.5;
-  }
-  [data-exercise="spots"] {
-    grid-template-columns: 1.1fr 1fr;
-    align-items: start;
-  }
-  .exercise-map { position: relative; }
-  .exercise-map svg { display: block; width: 100%; height: auto; }
-  .exercise-results { display: grid; gap: 16px; }
-  .exercise-results p, .exercise-results h3 { margin: 0; }
-  .exercise-results h3 { font-size: 1em; color: var(--theme-primary); }
-  [data-answer], [data-panel], [data-hint], [data-prompt] {
-    padding: .5em .8em;
-    border-inline-start: 5px solid var(--theme-primary);
-    background: var(--theme-soft);
-  }
-  [data-answer], [data-hint], [data-prompt] { font-size: var(--fs-compact); }
-  .exercise-controls, .exercise-map button, [data-exercise] [data-prompt] { display: none; }
-
-  @media screen {
-    [data-view="study"] [data-exercise="spots"], .no-js [data-exercise="spots"] { grid-template-columns: 1fr; }
-    .js-ready[data-view="present"] [data-exercise-ready] .exercise-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    [data-exercise] :is(button, select) {
-      font: inherit;
-      font-size: var(--fs-compact);
-      font-weight: 700;
-      color: var(--theme-primary);
-      background: var(--surface-slide);
-      border: 3px solid currentColor;
-      border-radius: 12px;
-      min-height: 68px;
-      padding: .25em .6em;
-      cursor: pointer;
-    }
-    [data-exercise] button[aria-pressed="true"] {
-      background: var(--theme-primary);
-      color: var(--surface-slide);
-      text-decoration: underline;
-    }
-    [data-exercise] :is(button, select):focus-visible { outline: 4px solid var(--ink-primary); outline-offset: 3px; }
-    .js-ready[data-view="present"] [data-exercise-ready] .exercise-map button {
-      display: block;
-      position: absolute;
-      transform: translate(-50%, -50%);
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      font-size: var(--fs-body);
-    }
-    .js-ready[data-view="present"] [data-exercise-ready] [data-prompt] { display: block; }
-    .js-ready[data-view="present"] [data-exercise-ready] [data-concealed] { display: none; }
-  }
-}
-
 /* ===== deck-style ===== */
 @layer deck {
 .slide-body { font-size: var(--fs-body); line-height: 1.55; }
@@ -2553,32 +2488,24 @@
   .net-bus { stroke-width: 5.5 }
   .net-branch { stroke-width: 3.5 }
 
-  .r5-net { width: 100%; color: #13344a; font-size: 26px; line-height: 1.42 }
-  .r5-net svg { display: block; width: 100%; height: auto; stroke-linejoin: round; stroke-linecap: round }
-  .r5-track { stroke: #00685f; stroke-width: 5; stroke-dasharray: 14 10; fill: none }
-  .r5-net[data-exercise] { gap: 10px !important }
-  .r5-net [data-panel] { padding: 0 .6em !important }
-  .r5-net .exercise-controls { margin: 0 !important }
-  .r5-choices { display: grid }
+  /* 本文は常に比較できるよう、段階表示は注目する経路の枠だけに使う。 */
+  .route-focus { display: none; }
   @media screen {
-   /* CMS の経路を切り替えても図の位置を固定する。 */
-   .js-ready[data-view="present"] [data-exercise-ready] .r5-choices [data-panel] { grid-area: 1/1 }
-   .js-ready[data-view="present"] [data-exercise-ready] .r5-choices [data-concealed] { display: block !important; visibility: hidden }
-   }
-  .r5-cms { display: grid; grid-template-columns: 40% 1fr; align-items: center; gap: 28px; border-top: 2px solid #13344a; padding: 12px 0; font-size: 26px }
-  .r5-cms b { display: block; font-size: 31px; color: #00685f; margin-bottom: 6px }
-  @media screen and (prefers-reduced-motion:no-preference) {
-   @keyframes r5-travel { to { stroke-dashoffset: -96 } }
-   .js-ready[data-view="present"] .slide.is-active [data-panel]:not([data-concealed]) .r5-track { animation: r5-travel 1.6s linear 2 }
-   }
-  @media screen {
-   :is([data-view="study"],:root:not(.js-ready)) .r5-net { font-size: 1rem }
-   :is([data-view="study"],:root:not(.js-ready)) .r5-net :is(b,strong) { font-size: 1.12rem }
-   }
-  @media screen and (max-width:960px) {
-    :is([data-view="study"],.no-js) .r5-cms { grid-template-columns: 1fr; font-size: 1rem; gap: 8px; }
+    .js-ready[data-view="present"] .route-focus.is-focus { display: block; position: absolute; inset: 0; outline: 3px solid var(--route); pointer-events: none; }
   }
-
+  .service-route { position: relative; --route: #006860; display: grid; grid-template-columns: 42% 1fr; align-items: center; gap: 1.3em; padding: .5em 1em; border-left: 9px solid var(--route); background: #eaf7f4; }
+  .service-route.internet { --route: #215c96; background: #eef5ff; }
+  .service-route svg { display: block; width: 100%; color: var(--route); stroke-linejoin: round; stroke-linecap: round; }
+  .service-route h3 { margin: 0 0 .15em; font-size: 1.15em; color: var(--route); }
+  .service-route p, .service-example { margin: 0; line-height: 1.5; }
+  .service-example { padding: .45em 1em; border-top: 2px solid #c8dedc; }
+  @media screen and (prefers-reduced-motion:no-preference) {
+    @keyframes route-flow { to { stroke-dashoffset: -96; } }
+    .js-ready[data-view="present"] .slide.is-active .service-route:has(.route-focus.is-focus) .route-line { animation: route-flow 1.6s linear 2; }
+  }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) .service-route { grid-template-columns: 1fr; gap: .5em; padding: .75em; }
+  }
 
   .hunt { display: grid; grid-template-columns: 56fr 44fr; gap: 2em; align-items: center; counter-reset: found; }
   .hunt-map { position: relative; }
@@ -2709,7 +2636,7 @@
     <div class="toolbar-primary">
       <span class="toolbar-brand">
         LG-Security-Lab
-        <span class="toolbar-pill">試作版 v0.5</span>
+        <span class="toolbar-pill">試作版 v0.6</span>
       </span>
       <div class="toolbar-group js-only">
         <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false" title="全スライドを縦に並べて閲覧（スマホ・復習向け）">縦スクロール表示へ</button>
@@ -2746,7 +2673,7 @@
     <g id="r5-page" fill="#fff" stroke="#13344a" stroke-width="3"><path d="M49 20h56l15 15v43H49Z"/><path d="M105 20v15h15M60 34h28M60 47h46M60 59h31"/><circle cx="106" cy="65" r="8" fill="#ffcd60"/></g>
     <g id="r5-web"><path fill="#00685f" d="M14 13h142v16H14Z"/><circle cx="25" cy="21" r="3" fill="#ffcd60"/><path stroke="#fff" stroke-width="3" d="M38 21h97"/><path d="M24 74l20-30 12 13 9-9 21 26Z" fill="#00685f"/><circle cx="73" cy="40" r="7" fill="#ffcd60"/><path stroke="#13344a" stroke-width="5" d="M97 43h43M97 56h31M97 69h39"/></g>
     <g id="r5-hall" stroke="#13344a" stroke-width="3" fill="#fff"><path d="M12 122V44h136v78M0 123h160M5 43l75-35 75 35Z" fill="#d8eeec"/><circle cx="80" cy="29" r="9"/><path d="M80 24v5l4 3M21 53h118M21 111h118M63 122V85h34v37M80 85v37"/><path d="M30 66h100M30 92h21M109 92h21" stroke="#00685f" stroke-width="14" stroke-dasharray="9 14" stroke-linecap="butt"/></g>
-    <g id="r5-cloud" stroke="#13344a" stroke-width="3" fill="#fff"><path d="M40 110a33 33 0 0 1-5-66 48 48 0 0 1 92 7 30 30 0 0 1 3 59Z" fill="#d5edea"/><circle cx="82" cy="61" r="31"/><ellipse cx="82" cy="61" rx="13" ry="31"/><path d="M51 61h62M58 43h48M58 79h48"/></g>
+    <g id="r5-cloud" stroke="#13344a" stroke-width="3" fill="#fff"><path d="M40 110a33 33 0 0 1-5-66 48 48 0 0 1 92 7 30 30 0 0 1 3 59Z" fill="#dbeaff"/><circle cx="82" cy="61" r="31"/><ellipse cx="82" cy="61" rx="13" ry="31"/><path d="M51 61h62M58 43h48M58 79h48"/></g>
     <g id="r5-server" stroke="#13344a" stroke-width="3" fill="#fff"><path d="M12 25L38 6h97l15 19v92H12Z" fill="#c6e1e3"/><path d="M12 25h138v92H12Z"/><path d="M12 55h138M12 86h138M28 38h55M28 70h55M28 101h55"/><path stroke="#00685f" stroke-width="7" stroke-dasharray="1 12" d="M114 39h20M114 70h20M114 100h20"/></g>
      <g id="net-monitor" class="net-icon">
       <rect x="6" y="9" width="83" height="53" rx="7"/>
@@ -2935,7 +2862,7 @@
       <path d="M360 326L382 349L426 303" stroke="var(--theme-dark)" stroke-width="12" fill="none" stroke-linecap="round"/>
     </svg>
   </div>
-  <footer class="hero-meta"><strong>比較用試作版 v0.5</strong><span>正式教材ではありません</span><span>目次から実演を選べます。番号は原案の管理番号です。</span><span class="slide-num">1 / 21</span></footer>
+  <footer class="hero-meta"><strong>比較用試作版 v0.6</strong><span>正式教材ではありません</span><span>目次から実演を選べます。番号は原案の管理番号です。</span><span class="slide-num">1 / 21</span></footer>
 </section>
 
 <section class="slide" id="n02" data-title="02｜拡張子を表示する実演" data-layout="Free"
@@ -3231,28 +3158,41 @@
   <footer class="slide-foot"><span>インターネット接続系に置いても、業務システムは一般公開しません。端末の監視とアクセス制御を強化します。</span><span class="slide-num">10 / 21</span></footer>
 </section>
 
-<section class="slide" id="n13-cms" data-layout="Free" data-title="13｜公式サイトを更新する経路" data-note="住民が申請書を読む経路と、職員がその様式を掲載する経路を分けて説明します。職場の CMS の起動方法を補ってください。">
+<section class="slide" id="n13-services" data-layout="Free" data-title="13｜業務システムへの接続経路"
+  data-note="前の構成図で上部の LGWAN-ASP とインターネットを指し、職員の端末からの経路を順にたどります。どちらが安全かを比べる図ではありません。職員が自由に経路を選べるわけではないので、配属先で使うシステムと起動方法を補ってください。">
   <header class="slide-head">
-    <div class="slide-kicker">13　ネットワークの構成例　公式サイトの更新</div>
-    <h2 class="slide-title">公式サイトを更新する経路は、モデルだけでは決まらない</h2>
-    <p class="slide-lead">住民はインターネットで申請書を閲覧します。職員が申請書を掲載するときは、ホームページを管理するシステム（CMS）を使います。</p>
+    <div class="slide-kicker">13　ネットワークの構成例　／　業務システムへの接続</div>
+    <h2 class="slide-title">同じ業務でも、システムへの接続経路は異なる</h2>
+    <p class="slide-lead">電子申請の審査や文書管理では、使うサービスによって、職員が接続に使うネットワークが変わります。</p>
   </header>
   <div class="slide-body">
-    <div class="r5-net" data-exercise="switch">
-      <label class="exercise-controls">CMS の利用経路を比較　<select data-choice><option value="web">インターネット</option><option value="asp">LGWAN-ASP</option></select></label>
-      <div class="r5-choices" aria-live="polite" aria-atomic="true">
-        <div data-panel="web"><div class="r5-cms">
-          <svg viewBox="0 0 630 176" role="img"><title>職員の更新画面からインターネットを経由して CMS へ</title><g transform="translate(0 21)"><use href="#r5-pc"/><use href="#r5-web"/><path class="r5-track" d="M174 66H460"/><use href="#r5-cloud" x="230" y="5"/><path fill="#00685f" d="M472 66l-22-13v26Z"/><use href="#r5-server" x="472" y="3"/></g></svg>
-          <div><b>インターネット経由</b>インターネット接続系の環境から、職場が指定する CMS の管理画面を開きます。</div>
-        </div></div>
-        <div data-panel="asp"><div class="r5-cms">
-          <svg viewBox="0 0 630 176" role="img"><title>職員の更新画面から行政専用の LGWAN を経由して CMS へ</title><g transform="translate(0 21)"><use href="#r5-pc"/><use href="#r5-web"/><path class="r5-track" d="M174 66H460"/><use href="#r5-hall" x="230"/><path fill="#00685f" d="M472 66l-22-13v26Z"/><use href="#r5-server" x="472" y="3"/></g></svg>
-          <div><b>LGWAN-ASP 経由</b>LGWAN 接続系の環境から、行政専用のネットワークを通じて提供される CMS の管理画面を開きます。</div>
-        </div></div>
-      </div>
+    <div class="service-route">
+      <span class="route-focus" data-step="1" aria-hidden="true"></span>
+      <svg viewBox="0 0 630 184" role="img">
+        <title>LGWAN 接続系からLGWANを通じて業務システムへ</title>
+        <use href="#r5-pc"/><use href="#r5-page"/>
+        <path class="route-line" d="M174 66H460" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="14 10"/>
+        <use href="#r5-hall" x="230"/>
+        <path fill="currentColor" d="M472 66l-22-13v26Z"/><use href="#r5-server" x="472" y="3"/>
+        <g text-anchor="middle" font-size="26" font-weight="bold" fill="currentColor"><text x="85" y="171">職員の端末</text><text x="310" y="171">LGWAN</text><text x="550" y="171">業務システム</text></g>
+      </svg>
+      <div><h3>LGWAN-ASP</h3><p>行政専用のネットワーク（LGWAN）を通じて、自治体職員向けの業務サービスを利用します。</p><p><strong>利用環境の例：</strong>LGWAN 接続系</p></div>
     </div>
+    <div class="service-route internet">
+      <span class="route-focus" data-step="2" aria-hidden="true"></span>
+      <svg viewBox="0 0 630 184" role="img">
+        <title>インターネット接続系からインターネットを通じて業務システムへ</title>
+        <use href="#r5-pc"/><use href="#r5-page"/>
+        <path class="route-line" d="M174 66H460" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="14 10"/>
+        <use href="#r5-cloud" x="230"/>
+        <path fill="currentColor" d="M472 66l-22-13v26Z"/><use href="#r5-server" x="472" y="3"/>
+        <g text-anchor="middle" font-size="26" font-weight="bold" fill="currentColor"><text x="85" y="171">職員の端末</text><text x="310" y="171">インターネット</text><text x="550" y="171">業務システム</text></g>
+      </svg>
+      <div><h3>インターネット経由のサービス</h3><p>インターネットを通じて、職場が契約した業務サービスにログインします。</p><p><strong>利用環境の例：</strong>インターネット接続系</p></div>
+    </div>
+    <p class="service-example"><strong>例：公式サイトの更新</strong>　住民はインターネットでサイトを閲覧します。一方、職員は LGWAN からサイト管理システム（CMS）の更新画面を開く場合があります。</p>
   </div>
-  <footer class="slide-foot"><span>公式サイトの公開先が同じでも、更新に使う環境は異なります。担当者に配属先の手順を確認してください。</span><span class="slide-num">11 / 21</span></footer>
+  <footer class="slide-foot"><span>業務システムは、所属先が指定した端末・接続方法で利用してください。</span><span class="slide-num">11 / 21</span></footer>
 </section>
 
 <section class="slide" id="n20" data-title="20｜執務室で7か所を探す" data-layout="Free"
@@ -3549,7 +3489,7 @@
         <div class="prs-body">
           <div class="prs-meta">
             <div><strong>配布元</strong><span>LG-Security-Lab</span></div>
-            <div><strong>教材版</strong><span>v0.5</span></div>
+            <div><strong>教材版</strong><span>v0.6</span></div>
             <div><strong>基準日</strong><span>2026年12月29日</span></div>
             <div><strong>スライド基盤</strong><span>v1.3.0</span></div>
           </div>
@@ -3559,10 +3499,10 @@
           </div>
           <div class="prs-sources">
             <h3>出典・配布情報</h3>
-<p>試作版（2026年12月29日）。v0.5：通信図を強調、20は原画をそのまま使用、38は原案に戻しました。v0.4：6テーマの図解・演習を分割。v0.3：副題・業務例・構成図・執務室の7か所を復元。</p>
+<p>試作版（2026年12月29日）。v0.6：13で業務システムの接続経路を比較。v0.5：通信図を強調、20は原画をそのまま使用、38は原案に戻しました。v0.4：6テーマの図解・演習を分割。v0.3：副題・業務例・構成図・執務室の7か所を復元。</p>
   <p>v0.2（同日）：通信先とメール全文を追加。原案（初版企画・制作）：@yu-k5「自治体職員のための ICT・情報セキュリティ基礎研修　全国共通版」<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">Draft PR #146</a>。</p>
   <p>LG-Security-Lab が <a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/notes.json">講師ノート</a>と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/SOURCES.md">出典一覧</a>（内容基準日：2026年12月27日）から表紙と本編の 9 項目を再構成。13は原案の図を改変。20の執務室は生成AIによる架空の場面です。</p>
-  <p>参照資料（2026年12月29日確認）：02 Microsoft「<a href="https://support.microsoft.com/ja-jp/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows">Windows の一般的なファイル名拡張子</a>」。06・12・13・20・34・35 総務省「<a href="https://www.soumu.go.jp/main_content/001068239.pdf">地方公共団体における情報セキュリティポリシーに関するガイドライン</a>」令和8年3月版（PDF 45、60、66、68、139〜140、146、154、156〜161 頁）。34・35 IPA「<a href="https://www.ipa.go.jp/security/economics/practices_navi/practice228.html">従業員の初動対応の規定</a>」は企業の例です。配置、メール文面、第一報の例、配属時の確認事項は研修用の提案です。所属先の規程を優先してください。</p>
+  <p>参照資料（2026年12月29日確認）：02 Microsoft「<a href="https://support.microsoft.com/ja-jp/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows">Windows の一般的なファイル名拡張子</a>」。06・12・13・20・34・35 総務省「<a href="https://www.soumu.go.jp/main_content/001068239.pdf">地方公共団体における情報セキュリティポリシーに関するガイドライン</a>」令和8年3月版（PDF 45、60、66、68、139〜140、146、154、156〜161 頁）。13 J-LIS「<a href="https://www.j-lis.go.jp/lgwan/asp/cms_15041.html">LGWAN-ASP について</a>」（2024年3月28日更新）。34・35 IPA「<a href="https://www.ipa.go.jp/security/economics/practices_navi/practice228.html">従業員の初動対応の規定</a>」は企業の例です。配置、メール文面、第一報の例、配属時の確認事項は研修用の提案です。所属先の規程を優先してください。</p>
   <p>追加参照（2026年12月29日確認）：25 Microsoft「<a href="https://support.microsoft.com/ja-jp/outlook/reply-to-or-forward-an-email-message">従来の Outlook の返信と転送</a>」、34・35 IPA「<a href="https://www.ipa.go.jp/security/anshin/attention/2024/mgdayori20241119.html">偽のセキュリティ警告</a>」（2025年4月3日更新）。</p>
   <p>Copyright (c) 2026 LGUG-jp and contributors。本文・図解・画像のうち許諾可能な部分：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
   <details lang="en">
@@ -3657,12 +3597,12 @@ SOFTWARE.</p>
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p><strong>教材版:</strong> v0.5 / <strong>基準日:</strong> 2026年12月29日 / <strong>スライド基盤版:</strong> v1.3.0</p>
+      <p><strong>教材版:</strong> v0.6 / <strong>基準日:</strong> 2026年12月29日 / <strong>スライド基盤版:</strong> v1.3.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab、原案 yu-k5） ／ HTML・CSS・JS 実装 MIT License</p>
-<p>試作版（2026年12月29日）。v0.5：通信図を強調、20は原画をそのまま使用、38は原案に戻しました。v0.4：6テーマの図解・演習を分割。v0.3：副題・業務例・構成図・執務室の7か所を復元。</p>
+<p>試作版（2026年12月29日）。v0.6：13で業務システムの接続経路を比較。v0.5：通信図を強調、20は原画をそのまま使用、38は原案に戻しました。v0.4：6テーマの図解・演習を分割。v0.3：副題・業務例・構成図・執務室の7か所を復元。</p>
   <p>v0.2（同日）：通信先とメール全文を追加。原案（初版企画・制作）：@yu-k5「自治体職員のための ICT・情報セキュリティ基礎研修　全国共通版」<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">Draft PR #146</a>。</p>
   <p>LG-Security-Lab が <a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/notes.json">講師ノート</a>と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/SOURCES.md">出典一覧</a>（内容基準日：2026年12月27日）から表紙と本編の 9 項目を再構成。13は原案の図を改変。20の執務室は生成AIによる架空の場面です。</p>
-  <p>参照資料（2026年12月29日確認）：02 Microsoft「<a href="https://support.microsoft.com/ja-jp/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows">Windows の一般的なファイル名拡張子</a>」。06・12・13・20・34・35 総務省「<a href="https://www.soumu.go.jp/main_content/001068239.pdf">地方公共団体における情報セキュリティポリシーに関するガイドライン</a>」令和8年3月版（PDF 45、60、66、68、139〜140、146、154、156〜161 頁）。34・35 IPA「<a href="https://www.ipa.go.jp/security/economics/practices_navi/practice228.html">従業員の初動対応の規定</a>」は企業の例です。配置、メール文面、第一報の例、配属時の確認事項は研修用の提案です。所属先の規程を優先してください。</p>
+  <p>参照資料（2026年12月29日確認）：02 Microsoft「<a href="https://support.microsoft.com/ja-jp/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows">Windows の一般的なファイル名拡張子</a>」。06・12・13・20・34・35 総務省「<a href="https://www.soumu.go.jp/main_content/001068239.pdf">地方公共団体における情報セキュリティポリシーに関するガイドライン</a>」令和8年3月版（PDF 45、60、66、68、139〜140、146、154、156〜161 頁）。13 J-LIS「<a href="https://www.j-lis.go.jp/lgwan/asp/cms_15041.html">LGWAN-ASP について</a>」（2024年3月28日更新）。34・35 IPA「<a href="https://www.ipa.go.jp/security/economics/practices_navi/practice228.html">従業員の初動対応の規定</a>」は企業の例です。配置、メール文面、第一報の例、配属時の確認事項は研修用の提案です。所属先の規程を優先してください。</p>
   <p>追加参照（2026年12月29日確認）：25 Microsoft「<a href="https://support.microsoft.com/ja-jp/outlook/reply-to-or-forward-an-email-message">従来の Outlook の返信と転送</a>」、34・35 IPA「<a href="https://www.ipa.go.jp/security/anshin/attention/2024/mgdayori20241119.html">偽のセキュリティ警告</a>」（2025年4月3日更新）。</p>
   <p>Copyright (c) 2026 LGUG-jp and contributors。本文・図解・画像のうち許諾可能な部分：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
   <details lang="en">
@@ -4284,66 +4224,6 @@ SOFTWARE.</p>
   currentStep = getInitialStep(slides[0]);
   setMode(shouldAutoStudy() ? "study" : "present", false);
   syncReducedMotionNotice();
-})();
-
-(() => {
-  "use strict";
-
-  function setupSwitch(root, choice) {
-    const panels = root.querySelectorAll("[data-panel]");
-    function select() {
-      panels.forEach((panel) => panel.toggleAttribute("data-concealed", panel.dataset.panel !== choice.value));
-    }
-    choice.selectedIndex = 0;
-    choice.addEventListener("change", select);
-    select();
-  }
-
-  function setupSpots(root) {
-    const spots = root.querySelectorAll("button[data-spot]");
-    const answers = root.querySelectorAll("[data-answer]");
-    const hint = root.querySelector("[data-hint]");
-    const prompt = root.querySelector("[data-prompt]");
-    function show(action, spot) {
-      const all = action === "all";
-      spots.forEach((button) => button.setAttribute("aria-pressed", String(all || button.dataset.spot === spot)));
-      answers.forEach((answer) => answer.toggleAttribute("data-concealed", !all && answer.dataset.answer !== spot));
-      hint?.toggleAttribute("data-concealed", action !== "hint");
-      prompt?.toggleAttribute("data-concealed", action !== "reset");
-    }
-    root.addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-spot], button[data-action]");
-      if (button) show(button.dataset.action, button.dataset.spot);
-    });
-    show("reset");
-  }
-
-  function initialize() {
-    document.querySelectorAll("[data-exercise]:not([data-exercise-ready])").forEach((root) => {
-      if (root.dataset.exercise === "switch") {
-        const choice = root.querySelector("select[data-choice]");
-        if (!choice) return;
-        setupSwitch(root, choice);
-      } else if (root.dataset.exercise === "spots") {
-        setupSpots(root);
-      } else {
-        return;
-      }
-      root.setAttribute("data-exercise-ready", "");
-    });
-  }
-
-  document.addEventListener("deck:refresh", initialize);
-  document.addEventListener("deck:serialize", ({ detail }) => {
-    detail.querySelectorAll("[data-exercise-ready]").forEach((root) => {
-      root.removeAttribute("data-exercise-ready");
-      const choice = root.querySelector("select[data-choice]");
-      if (choice) choice.selectedIndex = 0;
-      root.querySelectorAll("[data-concealed]").forEach((el) => el.removeAttribute("data-concealed"));
-      root.querySelectorAll("button[data-spot]").forEach((el) => el.removeAttribute("aria-pressed"));
-    });
-  });
-  initialize();
 })();
 </script>
 </body>

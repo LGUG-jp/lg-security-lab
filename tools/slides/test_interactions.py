@@ -94,7 +94,8 @@ class InteractionTests(unittest.TestCase):
 
     def test_newcomer_handout(self):
         self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
-        self.js('go(1)')
+        # 1経路目で別ページに移動しても、縦表示で両方の本文を読めること。
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n13-services'))); go(1)")
         self.assertEqual(self.js("shown('#file-demo .file-row b')"), 0)
         self.js("click('#file-demo button')")
         self.assertIn('会場図.pdf.exe', self.js("q('#file-demo').innerText"))
@@ -109,9 +110,10 @@ class InteractionTests(unittest.TestCase):
                 self.assertEqual(self.js("shown('#file-demo .file-row b')"), 2)
                 self.assertIn('.xlsm', self.js("q('#n02-list').innerText"))
                 self.assertIn('kouza@example.invalid', self.js("q('#n25-2').innerText"))
-                self.assertEqual(self.js("""[...document.querySelectorAll('.r5-choices [data-panel], .hunt-pin span, .slide .model-map')]
+                self.assertEqual(self.js("""[...document.querySelectorAll('.service-route, .hunt-pin span, .slide .model-map')]
                     .filter(e => e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility === 'visible'
                               && getComputedStyle(e).opacity === '1').length"""), 13)
+                self.assertFalse(self.js("[...document.querySelectorAll('.service-route p')].some(p => p.closest('[inert]'))"))
                 self.assertEqual(self.js("shown('.hunt-checks li')"), 7)
 
     def test_print_keeps_diagram_positions_after_projection(self):
