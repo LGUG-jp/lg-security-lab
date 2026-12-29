@@ -1,5 +1,5 @@
 <style>
-  .n27-inbox { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75em; font-size:22px; line-height:1.35; }
+  .n27-inbox { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75em; font-size:24px; line-height:1.32; }
   .n27-row { min-width:0; overflow-wrap:anywhere; --cue:#913d00; --paper:#fff0ce; }
   .n27-row:last-child { --cue:#00685f; --paper:#e6f5f3; }
   .n27-letter { display:grid; grid-template-rows:auto 3.45em 3.6em 3.45em; border:2px solid #13344a; border-radius:.45em; }
@@ -10,17 +10,15 @@
   .n27-action { display:flex; align-items:center; gap:.5em; background:#edf2f6; }
   .n27-action svg { width:1.6em; flex:none; color:#325369; }
   .n27-letter mark { color:var(--cue); background:var(--paper); border-bottom:3px solid var(--cue); }
-  .n27-row [data-panel] { padding:.3em .45em; }
-  .n27-row [data-panel] b { display:block; color:#00685f; border-top:3px solid currentColor; padding-top:.2em; }
+  .n27-row [data-step] { padding:.3em .45em; }
+  .n27-row [data-step] b { display:block; color:#00685f; border-top:3px solid currentColor; padding-top:.2em; }
   @media screen {
-    .js-ready[data-view="present"] #n27:not(:has(input[value="notice"]:checked)) .n27-row:first-child mark,
-    .js-ready[data-view="present"] #n27:not(:has(input[value="file"]:checked)) .n27-row:nth-child(2) mark,
-    .js-ready[data-view="present"] #n27:not(:has(input[value="reply"]:checked)) .n27-row:last-child mark { color:inherit; background:transparent; border-color:transparent; }
+    .js-ready[data-view="present"] .n27-row:has([data-step]:not(.is-visible)) mark { color:inherit; background:transparent; border-color:transparent; }
     :is([data-view="study"],.no-js) .n27-inbox { grid-template-columns:1fr; font-size:1em; }
     :is([data-view="study"],.no-js) .n27-letter { grid-template-rows:auto; }
   }
 </style>
-<section class="slide" id="n27" data-compose="top" data-layout="Free" data-title="27｜受信トレイの 3 通" data-note="表示名やアドレスは偽装できます。以前から把握しているアドレスや送信済みの依頼と照らし合わせ、次の行動を聞いてから各メールの解説を選びます。疑わしいときは返信せず、普段の連絡先で確認します。操作した場合の第一報例は、1「10 時に『本日中に確認しないと利用停止』というメールを受け取り、リンクを開き、パスワードを入力しました。」2「10 時に『変更見積書を送付します』というメールを受け取り、添付ファイルをダブルクリックしました。実行されたかは分かりません。」">
+<section class="slide" id="n27" data-step-start="0" data-layout="Free" data-title="27｜受信トレイの 3 通" data-note="表示名やアドレスは偽装できます。以前から把握しているアドレスや送信済みの依頼と照らし合わせ、次の行動を聞いてから「次へ」で 1 通ずつ確認箇所と解説を示します。疑わしいときは返信せず、普段の連絡先で確認します。操作した場合の第一報例は、1「10 時に『本日中に確認しないと利用停止』というメールを受け取り、リンクを開き、パスワードを入力しました。」2「10 時に『変更見積書を送付します』というメールを受け取り、添付ファイルをダブルクリックしました。実行されたかは分かりません。」">
   <header class="slide-head">
     <div class="slide-kicker">27　第6章　電子メールとファイル共有</div>
     <h2 class="slide-title">3 通のメールを、どう確かめますか？</h2>
@@ -28,12 +26,6 @@
   </header>
   <div class="slide-body">
     <div class="n-demo">
-      <div class="n-switch" role="group" aria-label="架空の受信トレイの解説">
-        <label><input type="radio" name="n27" value="think" checked>考える</label>
-        <label><input type="radio" name="n27" value="notice">1　利用停止の通知</label>
-        <label><input type="radio" name="n27" value="file">2　変更見積書</label>
-        <label><input type="radio" name="n27" value="reply">3　配置図への返信</label>
-      </div>
       <div class="n27-inbox" aria-live="polite">
         <div class="n27-row">
           <div class="n27-letter">
@@ -45,7 +37,7 @@
               <div>リンク　登録を確認する<br>移動先　<mark>login.example.net</mark></div>
             </div>
           </div>
-          <div data-panel="notice"><b>↓ リンクを開かず → 庁内の連絡先</b>名前やアドレスは偽装できます。期限で急がせ、外部サイトへ誘導しています。返信せず、情報システム担当に確認します。</div>
+          <div data-step="1"><b>↓ リンクを開かず → 庁内の連絡先</b>名前やアドレスは偽装できます。期限で急がせ、外部サイトへ誘導しています。返信せず、情報システム担当に確認します。</div>
         </div>
         <div class="n27-row">
           <div class="n27-letter">
@@ -57,7 +49,7 @@
               <div>添付　見積書.pdf<mark>.exe</mark></div>
             </div>
           </div>
-          <div data-panel="file"><b>↓ 添付を開かず → 発注先に電話</b>頼んでいない見積書です。末尾が .exe なので、PDF ではなく実行ファイルです。返信せず、以前から使っている番号に電話します。</div>
+          <div data-step="2"><b>↓ 添付を開かず → 発注先に電話</b>頼んでいない見積書です。末尾が .exe なので、PDF ではなく実行ファイルです。返信せず、以前から使っている番号に電話します。</div>
         </div>
         <div class="n27-row">
           <div class="n27-letter">
@@ -66,7 +58,7 @@
             <div>配置図のとおりに<mark>机と椅子を設置できます</mark>。</div>
             <div class="n27-action"><mark>添付ファイル・リンクなし</mark></div>
           </div>
-          <div data-panel="reply"><b>↓ 送信済みの依頼 → 返信と照合</b>依頼先も回答内容も一致し、新たな操作の要求はありません。矛盾がなければ通常どおり処理し、違和感があれば既知の番号に電話します。</div>
+          <div data-step="3"><b>↓ 送信済みの依頼 → 返信と照合</b>依頼先も回答内容も一致し、新たな操作の要求はありません。矛盾がなければ通常どおり処理し、違和感があれば既知の番号に電話します。</div>
         </div>
       </div>
     </div>

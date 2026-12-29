@@ -1,27 +1,31 @@
 <style>
-  .n11-link { display:grid; grid-template-columns:18% 10% 44% 8% 20%; align-items:center; text-align:center; color:#13344a; font-size:.92em; }
-  .n11-halls { display:grid; gap:.6em; }
-  .n11-halls b { background:#eef5ff; padding:.25em; }
-  .n11-halls svg { width:3.6em; vertical-align:middle; }
+  .n11-link { display:grid; grid-template-columns:18% 10% 44% 8% 20%; align-items:center; text-align:center; color:#13344a; font-size:1.07em; }
+  .n11-halls { display:grid; gap:.5em; }
+  .n11-halls b { display:flex; align-items:center; justify-content:center; gap:.45em; background:#eef5ff; padding:.32em; }
+  .n11-halls svg { width:4.6em; }
   .n11-lines { width:100%; height:100%; min-height:0; contain:size; }
-  .n11-link article { border:3px solid #006860; border-radius:.5em; background:#e4f5f2; display:grid; grid-template-columns:1fr 1fr; gap:.55em; padding:0 .55em .55em; }
-  .n11-link article strong { grid-column:1/-1; background:#006860; color:white; padding:.5em 0; margin:0 -.55em; }
-  .n11-link article div { background:white; border:2px solid #19756d; padding:.45em .15em; }
-  .n11-link article svg { display:block; width:100%; height:2.5em; }
-  .n11-link article b,.n11-web b { display:block; margin:.25em 0; }
+  .n11-link article { border:3px solid #006860; border-radius:.5em; background:#e4f5f2; display:grid; grid-template-columns:1fr 1fr; gap:.5em; padding:0 .5em .5em; }
+  .n11-link article strong { grid-column:1/-1; background:#006860; color:white; padding:.45em 0; margin:0 -.5em; }
+  .n11-link article div { background:white; padding:.45em .15em; }
+  .n11-link article svg { display:block; width:100%; height:4em; }
+  .n11-link article b,.n11-web b { display:block; margin:.2em 0; }
   .n11-web svg { width:6em; }
-  .n11-link aside { grid-column:1/4; display:grid; grid-template-columns:35% 1fr; align-items:end; color:#934005; }
-  .n11-link aside span { position:relative; display:block; padding-top:1.2em; }
-  .n11-link aside svg { position:absolute; inset:0; width:100%; height:100%; }
-  .n11-link aside b { position:relative; background:white; padding:0 .4em; }
+  .n11-link aside { grid-column:1/4; display:grid; grid-template-columns:34% 1fr; align-items:end; color:#934005; }
+  .n11-link aside strong { display:flex; align-items:center; justify-content:center; gap:.4em; background:#fff4df; padding:.35em; }
+  .n11-link aside svg { width:2.2em; }
+  .n11-link aside span { position:relative; padding-top:1.7em; padding-bottom:.5em; }
+  .n11-link aside span::before { content:""; position:absolute; inset:0 16% 1.24em 0; border-right:4px dashed; border-bottom:4px dashed; }
+  .n11-link aside span::after { content:""; position:absolute; left:0; bottom:.94em; border:.38em solid transparent; border-right:.7em solid; border-left:0; }
+  .n11-link aside b { position:relative; background:white; padding:0 .4em; margin-right:16%; }
   @media screen and (max-width:960px) {
     :is([data-view="study"],.no-js) .n11-link { grid-template-columns:1fr; gap:.45em; }
     :is([data-view="study"],.no-js) .n11-link article { grid-template-columns:1fr; }
-    :is([data-view="study"],.no-js) .n11-lines,:is([data-view="study"],.no-js) .n11-link aside svg { display:none; }
-    :is([data-view="study"],.no-js) .n11-halls::after,:is([data-view="study"],.no-js) .n11-web::before { content:"↕"; display:block; color:#215c96; }
+    :is([data-view="study"],.no-js) .n11-lines { width:2em; height:2em; margin:auto; transform:rotate(90deg); }
     :is([data-view="study"],.no-js) .n11-link aside { grid-column:auto; display:flex; flex-direction:column-reverse; align-items:center; border:2px dashed; padding:.4em; }
     :is([data-view="study"],.no-js) .n11-link aside span { padding:0; }
-    :is([data-view="study"],.no-js) .n11-link aside span::after { content:"↓"; display:block; }
+    :is([data-view="study"],.no-js) .n11-link aside b { margin:0; }
+    :is([data-view="study"],.no-js) .n11-link aside span::before { content:none; }
+    :is([data-view="study"],.no-js) .n11-link aside span::after { content:"↓"; position:static; display:block; border:0; }
   }
 </style>
 <section class="slide" id="n11" data-layout="Free" data-title="11｜自治体情報セキュリティクラウドの役割" data-note="中央の監視と遮断を説明し、通信の経路と異常の通知先を区別して示します。">
@@ -33,14 +37,14 @@
   <div class="slide-body">
     <div class="n11-link">
       <div class="n11-halls"><b><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-hall"/></svg> 県庁</b><b><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-hall"/></svg> 市役所</b><b><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-hall"/></svg> 町役場</b></div>
-      <svg class="n11-lines" viewBox="0 0 120 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H60V255H0M0 150H120" fill="none" stroke="#215c96" stroke-width="5"/><circle cx="60" cy="150" r="7" fill="#215c96"/></svg>
+      <svg class="n11-lines" viewBox="0 0 120 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46H53V254H0M0 150H109" fill="none" stroke="#215c96" stroke-width="5"/><circle cx="53" cy="150" r="7" fill="#215c96"/><path d="M120 150L100 139V161Z" fill="#215c96"/></svg>
       <article><strong>自治体情報セキュリティクラウド</strong>
-        <div data-step="1"><svg viewBox="0 0 160 60" aria-hidden="true"><path d="M5 33H53L68 10L85 54L98 24L109 33H155" fill="none" stroke="#00786d" stroke-width="5"/></svg><b>通信を監視</b>不審な動きを検知</div>
-        <div data-step="2"><svg viewBox="0 0 160 60" aria-hidden="true"><path d="M50 55H110L80 4Z" fill="#fbe8cb" stroke="#ad4800" stroke-width="3"/><path d="M80 21V37M80 42V48" stroke="#ad4800" stroke-width="5"/></svg><b>異常に対応</b>必要に応じて<br>通信を遮断</div>
+        <div data-step="1"><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="21" y="4" width="118" height="61" rx="5" fill="#e4f5f2" stroke="#13344a" stroke-width="4"/><path d="M28 36H55L67 16L82 54L96 26L105 36H132" fill="none" stroke="#00786d" stroke-width="5"/><path d="M80 65V76M56 76H104" stroke="#13344a" stroke-width="5"/></svg><b>通信を監視</b>不審な動きを<br>見つける</div>
+        <div data-step="2"><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M8 40H67M50 23L67 40L50 57" fill="none" stroke="#215c96" stroke-width="6"/><path d="M89 7H117L136 26V54L117 73H89L70 54V26Z" fill="#fbe8cb" stroke="#ad4800" stroke-width="4"/><path d="M84 40H122" stroke="#ad4800" stroke-width="8"/></svg><b>異常に対応</b>必要に応じて<br>通信を遮断する</div>
       </article>
-      <svg class="n11-lines" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150H100" stroke="#215c96" stroke-width="5"/></svg>
-      <div class="n11-web"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-cloud"/></svg><b>インターネット</b>ウェブ閲覧・メールなど</div>
-      <aside data-step="3"><strong>各団体の担当者</strong><span><svg viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path d="M460 0V65H16" fill="none" stroke="#934005" stroke-width="4" stroke-dasharray="10 6"/><path d="M0 65L22 53V77Z" fill="#934005"/></svg><b>クラウドから異常を通知</b></span></aside>
+      <svg class="n11-lines" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150H92" stroke="#215c96" stroke-width="5"/><path d="M100 150L80 139V161Z" fill="#215c96"/></svg>
+      <div class="n11-web"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-cloud"/></svg><b>インターネット</b>ウェブ閲覧<br>メールの送受信</div>
+      <aside data-step="3"><strong><svg viewBox="0 0 64 60" aria-hidden="true"><circle cx="22" cy="15" r="12" fill="currentColor"/><path d="M2 55Q2 29 22 29T42 55Z" fill="currentColor"/><path d="M25 29H62V56H25ZM25 29L44 44L62 29" stroke="currentColor" stroke-width="3" fill="white"/></svg>各団体の担当者</strong><span><b>クラウドから異常を通知</b></span></aside>
     </div>
   </div>
   <footer class="slide-foot"><span>監視の範囲や異常時の対応は、自治体の構成によって異なります。</span><span class="slide-num"></span></footer>

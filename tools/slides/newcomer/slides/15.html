@@ -1,10 +1,15 @@
 <style>
-  .n15-flow { --route:#215c96; display:grid; grid-template-columns:1fr .7fr 1fr; align-items:center; gap:.4em; text-align:center; background:#eef5ff; padding:.45em; color:#13344a; font-size:.92em; }
-  .n15-file { --route:#006860; background:#e4f5f2; }
+  .n15-flow { --route:#215c96; display:grid; grid-template-columns:1fr .78fr 1fr; gap:.45em; align-items:center; text-align:center; background:#eef5ff; padding:.32em; color:#13344a; font-size:.96em; line-height:1.3; }
+  .n15-file { --route:#006860; background:#e4f5f2; margin-top:.45em; }
   .n15-flow strong { display:block; color:var(--route); }
-  .n15-flow svg { display:block; height:2.6em; width:100%; color:var(--route); fill:white; stroke:currentColor; stroke-width:4; stroke-linejoin:round; }
-  .n15-flow div:last-child { border:3px solid var(--route); background:white; padding:.15em; }
-  .n15-flow+div { padding:.25em .5em .45em; font-size:.9em; line-height:1.4; }
+  .n15-flow svg { display:block; height:2.25em; width:100%; color:var(--route); fill:white; stroke:currentColor; stroke-width:4; stroke-linejoin:round; }
+  .n15-flow > div:last-child { border:3px solid var(--route); background:white; padding:.15em; }
+  .n15-form { background:white; border:2px solid #65798d; text-align:left; padding:.2em .55em; margin:.25em 0; }
+  .n15-form span { display:inline-block; vertical-align:middle; width:55%; height:1.15em; border:2px solid #65798d; }
+  .n15-form u { color:#215c96; }
+  .n15-form.n15-live span { border-color:#215c96; background:#eef5ff; padding:.12em; }
+  .n15-live span::before { content:""; display:block; height:100%; border-left:3px solid #13344a; }
+  .n15-file+div { font-size:.9em; margin-top:.45em; }
   @media screen and (max-width:960px) {
     :is([data-view="study"],.no-js) .n15-flow { grid-template-columns:1fr; }
     :is([data-view="study"],.no-js) .n15-flow div:nth-child(2) svg { width:2.6em; margin:auto; transform:rotate(90deg); }
@@ -17,22 +22,28 @@
     <p class="slide-lead">市民会館の利用申請書を自治体の公式ホームページから LGWAN 端末で確認する例です。</p>
   </header>
   <div class="slide-body">
-    <article data-step="1">
-      <div class="n15-flow">
-        <div><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="7" y="5" width="106" height="70" rx="5"/><path d="M7 19H113M14 12H21M26 12H33M34 31H86M34 45H86M34 59H68"/></svg><strong>セキュアブラウザ</strong>別の環境で申請書を開く</div>
-        <div><svg viewBox="0 0 220 80" aria-hidden="true"><path d="M4 40H205" stroke-dasharray="12 7"/><path d="M185 22L214 40L185 58Z" fill="currentColor"/></svg><strong>画面転送</strong>表示内容だけを送る</div>
-        <div><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="7" y="4" width="106" height="59" rx="5"/><path d="M60 63V76M37 76H83M7 16H113M34 27H86M34 39H86M34 51H68"/></svg><strong>手元の端末で見る</strong>申請書の画面</div>
-      </div>
-      <div>記入項目の案内なら画面で確認できます。手元の端末に PDF は保存されません。</div>
-    </article>
+    <div class="n15-flow" data-step="1">
+      <div><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="7" y="5" width="106" height="70" rx="5"/><path d="M7 19H113M14 12H21M26 12H33M34 31H86M34 45H86M34 59H68"/></svg><strong>電話で記入項目を案内する</strong>セキュアブラウザで申請書を開く</div>
+      <div><svg viewBox="0 0 220 80" aria-hidden="true"><path d="M4 40H205" stroke-dasharray="12 7"/><path d="M185 22L214 40L185 58Z" fill="currentColor"/></svg><strong>画面転送</strong>表示内容だけを送る</div>
+      <div><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="7" y="4" width="106" height="59" rx="5"/><path d="M60 63V76M37 76H83M7 16H113M34 27H86M34 39H86M34 51H68"/></svg><strong>手元の端末で画面を見る</strong>PDF は手元に保存されない</div>
+    </div>
     <article data-step="2">
       <div class="n15-flow n15-file">
-        <div><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M18 4H56L74 22V76H18ZM56 4V22H74M28 37H64M28 50H64M28 63H53M97 12V60L84 47M97 60L110 47"/></svg><strong>ダウンロード</strong>閲覧環境で PDF を取得</div>
-        <div><svg viewBox="0 0 220 80" aria-hidden="true"><path d="M4 40H205M185 22L214 40L185 58Z" fill="currentColor"/><path d="M110 5L143 16Q143 60 110 75Q77 60 77 16Z"/><path d="M94 38L106 50L127 26" fill="none"/></svg><strong>受け渡し・無害化</strong>危険な要素を取り除く</div>
-        <div><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 71V20H46L56 31H109V71Z"/><path d="M35 4H72L87 19V62H35ZM72 4V19H87M44 28H78M44 39H78"/><path d="M8 73L20 47H116L106 73Z" fill="#e4f5f2"/></svg><strong>指定先で受け取る</strong>処理後の PDF</div>
+        <div><strong>窓口で配る申請書を印刷する</strong>閲覧環境で PDF をダウンロード
+          <div class="n15-form n15-live">利用申請書　処理前<br>氏名　<span></span><br><u>記入例を見る</u></div>
+          氏名を入力でき、リンクも開ける
+        </div>
+        <div><strong>無害化の例</strong>危険な要素を取り除くため<br>各ページを画像に変換
+          <svg viewBox="0 0 220 80" aria-hidden="true"><path d="M4 40H205M185 22L214 40L185 58Z" fill="currentColor"/><path d="M110 5L143 16Q143 60 110 75Q77 60 77 16Z"/><path d="M94 38L106 50L127 26" fill="none"/></svg>
+          画像だけの PDF にする
+        </div>
+        <div><strong>手元の端末の指定先で受け取る</strong>処理後の PDF を開く
+          <div class="n15-form">利用申請書　処理後<br>氏名　<span></span><br><u>記入例を見る</u></div>
+          見た目は同じでも、入力やリンクの操作はできない
+        </div>
       </div>
-      <div>例えば、画像だけの PDF に変換するとリンクは使えなくなります。<br>庁内で使う前に、表示の崩れや必要な情報の欠落がないか確認します。</div>
+      <div class="n-band">印刷前に、様式の版、ページ数、記入欄を元の申請書と見比べます。</div>
     </article>
   </div>
-  <footer class="slide-foot"><span>ファイルの受け渡しには、職場で決めた手順を使います。</span><span class="slide-num"></span></footer>
+  <footer class="slide-foot"><span>無害化しても、すべての危険を取り除けるとは限りません。ファイルの受け渡しには職場の手順を使います。</span><span class="slide-num"></span></footer>
 </section>

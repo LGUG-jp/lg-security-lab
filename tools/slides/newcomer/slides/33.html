@@ -10,13 +10,13 @@
 .n33-row strong { padding:0 .5em; border:2px solid #325369; border-radius:.25em; color:#13344a; }
 .n33-risk { background:#fff4d6; }
 .n33-empty { flex:1; border:2px solid #54788a; background:white; height:1.55em; }
-.n33-cases [data-panel] { padding-top:.3em; line-height:1.28; }
-.n33-cases [data-panel] b { color:#96380f; display:block; }
-.n33-cases [data-panel] div { margin-top:.25em; padding:.25em .55em; background:#e6f5f3; border-left:6px solid #00685f; }
+.n33-cases [data-step] { padding-top:.3em; line-height:1.28; }
+.n33-cases [data-step] b { color:#96380f; display:block; }
+.n33-cases [data-step] div { margin-top:.25em; padding:.25em .55em; background:#e6f5f3; border-left:6px solid #00685f; }
 @media screen {
-  .js-ready[data-view="present"] #n33:has(input[value="answer"]:checked) .n33-risk strong { color:#96380f; border-color:currentColor; text-decoration:line-through 4px; }
-  .js-ready[data-view="present"] #n33:has(input[value="answer"]:checked) .n33-empty { border:3px solid #96380f; background:linear-gradient(to bottom right, transparent 48%, #96380f 49% 51%, transparent 52%), white; }
-  .js-ready[data-view="present"] #n33:has(input[value="answer"]:checked) .n33-apply { background:#e6f5f3; box-shadow:inset 6px 0 #00685f; }
+  .js-ready[data-view="present"] .n33-cases > div:has([data-step].is-visible) .n33-risk strong { color:#96380f; border-color:currentColor; text-decoration:line-through 4px; }
+  .js-ready[data-view="present"] .n33-cases > div:has([data-step].is-visible) .n33-empty { border:3px solid #96380f; background:linear-gradient(to bottom right, transparent 48%, #96380f 49% 51%, transparent 52%), white; }
+  .js-ready[data-view="present"] .n33-cases > div:has([data-step].is-visible) .n33-apply { background:#e6f5f3; box-shadow:inset 6px 0 #00685f; }
   :is([data-view="study"],.no-js) .n33-cases { grid-template-columns:1fr; }
 }
 @media screen and (max-width:960px) {
@@ -24,7 +24,7 @@
   :is([data-view="study"],.no-js) .n33-scene svg { max-width:9em; justify-self:center; }
 }
 </style>
-<section class="slide" id="n33" data-layout="Free" data-compose="top" data-title="33｜業務外の閲覧" data-note="先に二つの場面でどこまで操作してよいかを尋ねます。「解説」を選び、頼まれたときの断り方を声に出してもらいます。">
+<section class="slide" id="n33" data-layout="Free" data-step-start="0" data-title="33｜業務外の閲覧" data-note="先に二つの場面でどこまで操作してよいかを尋ねます。「次へ」で一つずつ解説し、頼まれたときの断り方を声に出してもらいます。">
   <header class="slide-head">
     <div class="slide-kicker">33　第8章　事故事例から学ぶ予防と対応</div>
     <h2 class="slide-title">住民の記録を開く理由を、本人に説明できますか？</h2>
@@ -32,10 +32,6 @@
   </header>
   <div class="slide-body">
     <div class="n-demo">
-      <div class="n-switch" role="group" aria-label="二つの場面を比べる">
-        <label><input type="radio" name="n33" value="think" checked>考える</label>
-        <label><input type="radio" name="n33" value="answer">解説</label>
-      </div>
       <div class="n33-cases">
         <div>
           <div class="n33-scene">
@@ -61,7 +57,7 @@
             <div class="n33-row">氏名　<span class="n33-empty" role="img" aria-label="未入力"></span></div>
             <div class="n33-row n33-risk"><span>転居先を調べる？</span><strong>検索</strong></div>
           </div>
-          <div data-panel="answer">
+          <div data-step="1">
             <b>場面1　検索欄に氏名を入力する前に止まる</b>
             住所を教えなくても、私用で住民の情報を調べること自体が問題です。
             <div>「仕事で預かった情報を、個人的な頼みで調べることはできません」</div>
@@ -90,7 +86,7 @@
             <div class="n33-row n33-apply"><span>見本 花子　申請者</span><strong>詳細</strong></div>
             <div class="n33-row n33-risk"><span>見本 花美　知人</span><strong>詳細</strong></div>
           </div>
-          <div data-panel="answer">
+          <div data-step="2">
             <b>場面2　知人の詳細を開く前に止まる</b>
             仕事中でも、知人の近況を知るために記録を開いてはいけません。
             <div>申請に必要な記録だけを開きます。同姓同名で迷ったら、職場の照合手順を確認し、上司に相談します。</div>

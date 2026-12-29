@@ -1,4 +1,5 @@
 <style>
+#n36 .n-demo { font-size:1.08em; }
 .n36-call { display:grid; grid-template-columns:19% 1fr 19%; gap:1em; align-items:start; color:#13344a; }
 .n36-person { text-align:center; font-weight:700; }
 .n36-person svg { width:100%; max-width:11em; display:block; margin:auto; }
@@ -12,14 +13,14 @@
 .n36-check > div:first-child { color:#96380f; }
 .n36-check > div:last-child { color:#13344a; }
 @media screen {
-  .js-ready[data-view="present"] #n36:has(input[value="answer"]:checked) .n36-voice strong { color:#ffdf86; text-decoration:underline; }
+  .js-ready[data-view="present"] #n36:has([data-step="1"].is-visible) .n36-voice strong { color:#ffdf86; text-decoration:underline; }
   :is([data-view="study"],.no-js) :is(.n36-call,.n36-check) { grid-template-columns:1fr; }
 }
 @media screen and (max-width:960px) {
   :is([data-view="study"],.no-js) :is(.n36-voice,.n36-reply) { margin:0; }
 }
 </style>
-<section class="slide" id="n36" data-layout="Free" data-compose="top" data-title="36｜電話での本人確認" data-note="講師が電話の相手役を務めます。「はい」「いいえ」だけを求められたときの返答を待ち、「解説」で手続きを案内する例と比べます。">
+<section class="slide" id="n36" data-layout="Free" data-step-start="0" data-title="36｜電話での本人確認" data-note="講師が電話の相手役を務めます。「はい」「いいえ」だけを求められたときの返答を待ち、「次へ」で住所の正否、本人確認と代理権、案内の例の順に示します。">
   <header class="slide-head">
     <div class="slide-kicker">36　第8章　事故事例から学ぶ予防と対応</div>
     <h2 class="slide-title">「その住所で合っていますか？」と聞かれたら</h2>
@@ -27,10 +28,6 @@
   </header>
   <div class="slide-body">
     <div class="n-demo">
-      <div class="n-switch" role="group" aria-label="電話での応対">
-        <label><input type="radio" name="n36" value="think" checked>考える</label>
-        <label><input type="radio" name="n36" value="answer">解説</label>
-      </div>
       <div class="n36-call">
         <div class="n36-person">
           <svg viewBox="0 0 280 238" aria-hidden="true">
@@ -51,7 +48,7 @@
         <div>
           <div class="n36-voice">「防災講座に申し込んだ母の件です。案内の送付先は、今から読み上げる住所で合っていますよね？　<strong>『はい』か『いいえ』だけ</strong>でいいんです」</div>
           <div class="n36-prompt">窓口の職員として、最初のひと言を声に出してみましょう。</div>
-          <div class="n36-reply" data-panel="answer"><b>確認できないときの応対例</b><br>「このお電話では個別の内容はお答えできません。手続きをご案内します」</div>
+          <div class="n36-reply" data-step="3"><b>確認できないときの応対例</b><br>「このお電話では個別の内容はお答えできません。手続きをご案内します」</div>
         </div>
         <div class="n36-person">
           <svg viewBox="0 0 280 238" aria-hidden="true">
@@ -78,9 +75,9 @@
           窓口の職員
         </div>
       </div>
-      <div class="n36-check" data-panel="answer">
-        <div><b>「はい」→ 住所が一致　「いいえ」→ 不一致</b>どちらの返事でも、相手が読み上げた住所の正否を伝えてしまいます。</div>
-        <div><b>氏名と続柄を名乗るだけでは、本人確認になりません。</b>職場の手順に沿って本人確認を行い、代理人の権限と電話で回答できる範囲を確かめます。</div>
+      <div class="n36-check">
+        <div data-step="1"><b>「はい」→ 住所が一致　「いいえ」→ 不一致</b>どちらの返事でも、相手が読み上げた住所の正否を伝えてしまいます。</div>
+        <div data-step="2"><b>氏名と続柄を名乗るだけでは、本人確認になりません。</b>職場の手順に沿って本人確認を行い、代理人の権限と電話で回答できる範囲を確かめます。</div>
       </div>
     </div>
   </div>

@@ -1,13 +1,21 @@
 <style>
-  .n07-policy { display:grid; grid-template-columns:6em minmax(0,1fr); gap:.4em; }
-  .n07-policy > strong { display:grid; place-items:center; background:#00685f; color:white; }
-  .n07-policy > strong:first-child { grid-row:span 2; }
-  .n07-policy > strong:last-of-type { background:#13344a; }
-  .n07-rule { display:grid; grid-template-columns:6em minmax(0,1fr); padding:.5em; align-items:center; background:#edf4f6; }
-  .n07-arrow { grid-column:2; text-align:center; color:#00685f; font-weight:bold; }
+  .n07-policy { display:grid; grid-template-columns:1.15fr 1fr; gap:1.3em; align-items:center; line-height:1.4; }
+  .n07-doc { border:2px solid #00685f; border-radius:12px; overflow:hidden; }
+  .n07-doc > b, .n07-access > b { display:block; padding:.35em .75em; background:#00685f; color:white; }
+  .n07-rule { display:grid; grid-template-columns:5em 1fr; align-items:center; padding:.52em .7em; }
+  .n07-rule + .n07-rule { border-top:2px solid #adc4cd; }
+  .n07-rule b { color:#00685f; }
+  .n07-down { text-align:center; padding:.25em; font-weight:bold; color:#13344a; }
+  .n07-down + .n07-rule { background:#edf4f6; border-left:7px solid #13344a; }
+  .n07-down + .n07-rule b { color:#13344a; }
+  .n07-access { border:3px solid #13344a; border-radius:12px; overflow:hidden; margin:.45em 0; }
+  .n07-access > b { background:#13344a; }
+  .n07-access div { display:flex; align-items:center; gap:.55em; padding:.42em .7em; border-top:2px solid #adc4cd; flex-wrap:wrap; }
+  .n07-access svg { width:1.65em; }
+  .n07-access strong { margin-left:auto; color:#743909; background:#fff1dd; padding:0 .4em; }
+  .n07-help { margin-top:.65em; padding:.55em .85em; background:#e6f5f3; border-left:7px solid #00685f; line-height:1.4; }
   @media screen and (max-width:960px) {
     :is([data-view="study"],.no-js) :is(.n07-policy,.n07-rule) { grid-template-columns:minmax(0,1fr); }
-    :is([data-view="study"],.no-js) .n07-arrow { grid-column:1; }
   }
 </style>
 <section class="slide" id="n07" data-layout="Free" data-title="07｜情報セキュリティポリシー" data-note="上の二つと実施手順の違いを示し、所属先の最新版の掲載場所を口頭で案内します。">
@@ -17,15 +25,29 @@
     <p class="slide-lead">総務省のガイドラインの例では、基本方針と対策基準がポリシーを構成します。</p>
   </header>
   <div class="slide-body">
-    <div class="n07-policy">
-      <strong>ポリシー</strong>
-      <div class="n07-rule"><b>基本方針</b><span>組織として何を守り、どう取り組むか、誰が責任を持つかを定めます。</span></div>
-      <div class="n07-rule" data-step="1"><b>対策基準</b><span>情報の保存・共有や利用権限など、職員や管理者が守るルールを定めます。</span></div>
-      <div class="n07-arrow">↓　基準を日々の操作に具体化</div>
-      <strong>職場の手順</strong>
-      <div class="n07-rule" data-step="2"><b>実施手順</b><span>対策基準に沿って、誰が、いつ、何を、どう確認し、操作するかを定めます。</span></div>
+    <div>
+      <div class="n07-policy">
+        <div>
+          <div class="n07-doc">
+            <b>情報セキュリティポリシー</b>
+            <div class="n07-rule"><b>基本方針</b><span>組織として何を守り、どう取り組むか、誰が責任を持つかを定めます。</span></div>
+            <div class="n07-rule"><b>対策基準</b><span>情報の保存先や閲覧できる人の範囲など、守るルールを定めます。</span></div>
+          </div>
+          <div class="n07-down">↓　基準を職場の操作に具体化</div>
+          <div class="n07-rule"><b>実施手順</b><span>誰が、いつ、何を確認し、どう操作するかを定めます。</span></div>
+        </div>
+        <div data-step="1">
+          <b>市民講座の申込者名簿を保存する例（架空）</b>
+          <div class="n07-access">
+            <b>保存先の確認　／　閲覧できる人</b>
+            <div><svg viewBox="0 0 56 44" aria-hidden="true"><path d="M2 40V4H22L29 11H54V40Z" fill="#ffca4e"/><path d="M2 40V16H54V40Z" fill="#ffe19c" stroke="#743909" stroke-width="2"/></svg>市民講座・共通<strong>全職員</strong></div>
+            <div><svg viewBox="0 0 56 44" aria-hidden="true"><path d="M2 40V4H22L29 11H54V40Z" fill="#ffca4e"/><path d="M2 40V16H54V40Z" fill="#ffe19c" stroke="#743909" stroke-width="2"/></svg>市民講座・受付<b style="margin-left:auto">受付担当者のみ</b></div>
+          </div>
+          <div data-step="2"><b>基準：</b>名簿を閲覧できるのは受付担当者だけ。<br><b>手順：</b>受付担当者は保存前に閲覧範囲を確認し、「市民講座・受付」に保存します。</div>
+        </div>
+      </div>
+      <div class="n07-help" data-step="3"><b>迷ったら、職場の手順を確認します。</b><br>手順を見ても判断できないときは、作業を進める前に上司や担当窓口に相談します。</div>
     </div>
-    <div class="n-band" data-step="3"><b>迷ったら職場の手順を確認します。</b><br>手順を見ても判断できないときは、作業を進める前に上司や担当窓口に相談します。</div>
   </div>
   <footer class="slide-foot"><span>職場で使う手順書の名前と、最新版を確認できる場所を確かめましょう。</span><span class="slide-num"></span></footer>
 </section>

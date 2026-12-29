@@ -8,8 +8,9 @@
 .n28-map .n28-take, .n28-map thead th { background:#d6f4ea; color:#075849; }
 .n28-map thead th:last-child { background:#e0ecff; color:#163d7b; }
 .n28-routes { display:grid; gap:10px; }
-.n28-desk { min-height:154px; border-top:3px solid #13344a; }
+.n28-desk { display:grid; grid-template-rows:auto 1fr; min-height:154px; border-top:3px solid #13344a; }
 .n28-prompt { display:none; }
+.n28-desk > :is(.n28-prompt,[data-step]) { grid-area:2/1; align-self:start; }
 .n28-desk:last-child { min-height:226px; }
 .n28-task { display:flex; align-items:center; gap:.6em; padding:.18em 0; }
 .n28-task svg { width:3em; flex:none; }
@@ -19,9 +20,9 @@
 .n28-access { font-weight:700; color:#075849; margin-bottom:.2em; }
 .n28-check { border-left:6px solid #995000; background:#fff3da; padding:.35em .7em; font-size:.86em; }
 @media screen {
-  .js-ready[data-view="present"] #n28:has(input[value="think"]:checked) .n28-take { background:#eef3f7; color:inherit; }
-  .js-ready[data-view="present"] #n28:has(input[value="think"]:checked) td.n28-take { background:white; }
-  .js-ready[data-view="present"] #n28:has(input[value="think"]:checked) .n28-prompt { display:block; padding:.4em .7em; border:2px dashed #54788a; color:#164365; }
+  .js-ready[data-view="present"] #n28:has([data-step="2"]:not(.is-visible)) .n28-take { background:#eef3f7; color:inherit; }
+  .js-ready[data-view="present"] #n28:has([data-step="2"]:not(.is-visible)) td.n28-take { background:white; }
+  .js-ready[data-view="present"] .n28-desk:has([data-step]:not(.is-visible)) .n28-prompt { display:block; padding:.4em .7em; border:2px dashed #54788a; color:#164365; }
   :is([data-view="study"],.no-js) .n28-map { grid-template-columns:1fr; gap:1em; }
   :is([data-view="study"],.no-js) .n28-branch { display:none; }
   :is([data-view="study"],.no-js) #n28 .n28-desk { min-height:0; }
@@ -31,7 +32,7 @@
   :is([data-view="study"],.no-js) .n28-task { align-items:flex-start; }
 }
 </style>
-<section class="slide" id="n28" data-compose="top" data-layout="Free" data-title="28｜担当別の共有範囲" data-note="見本設営の山田さんから「椅子は何脚、用意しましょうか？」、受付担当者から「当日使う受付用のファイルをください」と聞かれました。設営、受付の順に、何を渡し、誰にどのファイルの編集を許すか聞いてから「解説」を選びます。最後に親フォルダーから引き継ぐ権限を説明します。">
+<section class="slide" id="n28" data-step-start="0" data-layout="Free" data-title="28｜担当別の共有範囲" data-note="見本設営の山田さんから「椅子は何脚、用意しましょうか？」、受付担当者から「当日使う受付用のファイルをください」と聞かれました。設営、受付の順に、何を渡し、誰にどのファイルの編集を許すか聞いてから「次へ」で設営、受付、共有設定の順に示します。最後に親フォルダーから引き継ぐ権限を説明します。">
   <header class="slide-head">
     <div class="slide-kicker">28　第6章　電子メールとファイル共有</div>
     <h2 class="slide-title">会場設営と受付に、同じ台帳が必要ですか？</h2>
@@ -39,10 +40,6 @@
   </header>
   <div class="slide-body">
     <div class="n-demo">
-      <div class="n-switch" role="group" aria-label="担当別の共有範囲">
-        <label><input type="radio" name="n28" value="think" checked>考える</label>
-        <label><input type="radio" name="n28" value="answer">解説</label>
-      </div>
       <div class="n28-map">
         <table>
           <caption>事務局の申込台帳（架空の例）</caption>
@@ -70,7 +67,7 @@
               <div><b>会場設営　見本設営の山田さん</b>「椅子は何脚、用意しましょうか？」</div>
             </div>
             <div class="n28-prompt">山田さんへの返事には、台帳のどの情報を使いますか？</div>
-            <div data-panel="answer" class="n28-number">参加予定は <strong>30 人</strong> です。人数だけを伝え、台帳は共有しません。</div>
+            <div data-step="1" class="n28-number">参加予定は <strong>30 人</strong> です。人数だけを伝え、台帳は共有しません。</div>
           </div>
           <div class="n28-desk">
             <div class="n28-task">
@@ -83,7 +80,7 @@
               <div><b>当日の受付担当者</b>「申込者を照合して、出席を記録するファイルをください」</div>
             </div>
             <div class="n28-prompt">受付用のファイルに残す列はどれですか？<br>誰が編集できるようにしますか？</div>
-            <div data-panel="answer">
+            <div data-step="2">
               <div class="n28-access">市民講座_受付.xlsx（別ファイル）　編集可：受付担当者のみ</div>
               <table aria-label="受付用ファイルの抜粋">
                 <thead><tr><th scope="col">受付番号</th><th scope="col">氏名</th><th scope="col">出席欄を追加</th></tr></thead>
@@ -93,7 +90,7 @@
           </div>
         </div>
       </div>
-      <div class="n28-check" data-panel="answer"><b>共有直前に、親フォルダーの設定も確認します。</b>権限を引き継ぐと、受付担当者が元の台帳まで開けることがあります。<br>受付担当者が開けるのは受付用ファイルだけですか？　編集できるのは誰ですか？</div>
+      <div class="n28-check" data-step="3"><b>共有直前に、親フォルダーの設定も確認します。</b>権限を引き継ぐと、受付担当者が元の台帳まで開けることがあります。<br>受付担当者が開けるのは受付用ファイルだけですか？　編集できるのは誰ですか？</div>
     </div>
   </div>
   <footer class="slide-foot"><span>講座の終了後は、ファイルを開いたり編集したりできる人を見直します。</span><span class="slide-num"></span></footer>

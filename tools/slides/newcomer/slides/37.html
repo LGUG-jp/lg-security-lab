@@ -1,27 +1,32 @@
 <style>
-.n37-review { margin: 0; }
-.n37-review > div { display: grid; grid-template-columns: 9em 1fr; gap: .8em; padding: .55em; border-bottom: 2px solid var(--border-subtle); }
-.n37-review dt { font-weight: 700; color: #00685f; }
-.n37-review dd, .n37-review p { margin: 0; }
-.n37-review p:first-child { font-weight: 700; }
-.n37-review p + p { color: #304e65; font-size: .9em; }
-.n37-review > div:last-child { background: var(--theme-soft); border-inline-start: 6px solid #00685f; }
-@media screen and (max-width: 960px) {
-  :is([data-view="study"],.no-js) .n37-review > div { grid-template-columns: 1fr; gap: .2em; }
+.n37-review { width:100%; margin:0; display:grid; gap:.38em; font-size:26px; line-height:1.36; }
+.n37-review > div { display:grid; grid-template-columns:8.8em 1fr; align-items:stretch; }
+.n37-review dt { display:flex; align-items:center; padding:.45em; color:white; background:#13344a; font-weight:700; }
+.n37-review dd { margin:0; display:grid; grid-template-columns:36% 1fr; gap:.65em; padding:.6em .7em; background:#eef4f9; }
+.n37-review p { margin:0; align-self:center; }
+.n37-review p:first-child { font-weight:bold; color:#13344a; }
+.n37-review p + p { padding-left:.7em; border-left:3px solid #8ba7b9; }
+.n37-review > div:last-child dt { background:#00685f; }
+.n37-review > div:last-child dd { background:#e6f5f3; }
+.n37-review > div:last-child p + p { border-color:#00685f; }
+@media screen and (max-width:960px) {
+  :is([data-view="study"],.no-js) .n37-review { font-size:1em; }
+  :is([data-view="study"],.no-js) .n37-review :is(div,dd) { grid-template-columns:1fr; gap:0; }
+  :is([data-view="study"],.no-js) .n37-review p + p { margin-top:.45em; }
 }
 </style>
-<section class="slide" id="n37" data-layout="Free" data-title="37｜職場での振り返り" data-note="電話の例を一つずつ示し、窓口や自分の担当業務に置き換え、明日からの予防と第一報の言葉を話してもらいます。">
+<section class="slide" id="n37" data-layout="Free" data-step-start="0" data-title="37｜職場での振り返り" data-note="まず問いだけを見せます。電話の例を一つずつ示し、自分の担当業務に置き換え、明日からの予防と第一報の言葉を考えてもらいます。">
   <header class="slide-head">
     <div class="slide-kicker">37　第8章　事故事例から学ぶ予防と対応</div>
-    <h2 class="slide-title">私たちの職場なら、明日からどうしますか？</h2>
-    <p class="slide-lead">電話応対の例を参考に、今日の事例を一つ選び、自分の仕事に置き換えて話しましょう。</p>
+    <h2 class="slide-title">明日、同じ電話を受けたら、どう答えますか？</h2>
+    <p class="slide-lead">電話で住所が正しいと答えてしまった例です。自分の仕事でも、答える前に確認することと、間違えたときの第一報を考えましょう。</p>
   </header>
   <div class="slide-body">
     <dl class="n37-review">
-      <div data-step="1"><dt>1　出来事</dt><dd><p>どの仕事で、誰のどんな情報を扱っていましたか？</p><p>例：防災講座の電話で、家族と名乗る人に申込者の住所が正しいと答えた。</p></dd></div>
-      <div data-step="2"><dt>2　気づく機会</dt><dd><p>どの場面で手を止めて確認できましたか？</p><p>例：「はい」と答える前に、電話でこの人に答えてよいか確かめられた。</p></dd></div>
-      <div data-step="3"><dt>3　住民への影響</dt><dd><p>情報を預けた方の暮らしに、どんな影響が考えられますか？</p><p>例：本人が居場所を知らせたくない相手に、住まいを知られるおそれがある。</p></dd></div>
-      <div data-step="4"><dt>4　明日の行動</dt><dd><p>どう防ぎますか？　起きたことに気づいたら、誰に何を伝えますか？</p><p>例：電話を取る前に本人確認の手順を読む。誤って答えたら、すぐに上司に電話の時刻と相手の名乗り、伝えた内容を報告する。</p></dd></div>
+      <div><dt>① 出来事</dt><dd><p>誰に、どんな情報を伝えましたか？</p><p data-step="1">防災講座の申込者の家族と名乗る人に、読み上げた住所で合っていると答えました。</p></dd></div>
+      <div><dt>② 確認の機会</dt><dd><p>どの一言の前に、手を止められましたか？</p><p data-step="2">「はい」と答える前です。「このお電話ではお答えできません。手続きをご案内します」と伝えます。</p></dd></div>
+      <div><dt>③ 住民への影響</dt><dd><p>その一言で、相手には何が分かりますか？</p><p data-step="3">本人が居場所を知らせたくない相手に、住まいを知られるおそれがあります。</p></dd></div>
+      <div><dt>④ 明日の行動</dt><dd><p>どう防ぎますか？　答えてしまったら、誰に何と伝えますか？</p><p data-step="4">電話を取る前に本人確認の手順を読みます。誤って答えたら、すぐ上司に「今、家族と名乗る人に、申込者の住所が正しいと答えてしまいました」と報告します。</p></dd></div>
     </dl>
   </div>
   <footer class="slide-foot"><span>職場の規程に沿って、相談先や第一報の連絡先を確認してください。</span><span class="slide-num"></span></footer>

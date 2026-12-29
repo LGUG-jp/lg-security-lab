@@ -1,13 +1,28 @@
 <style>
   .n03-csv { display:grid; grid-template-columns:1fr 1fr; gap:1em; }
   .n03-csv h3 { background:#13344a; color:white; font-size:1em; margin:0; padding:.4em .7em; }
-  .n03-lines { background:#eef4f7; padding:.45em; line-height:2; }
-  .n03-lines b { background:#ffebd4; color:#863800; padding:0 .12em; }
+  #n03 .n03-csv { font-size:30px; }
+  #n03 .n03-csv > div { border:2px solid #adc4cd; }
+  #n03 .n03-csv h3 { display:flex; justify-content:space-between; gap:.4em; flex-wrap:wrap; }
+  #n03 .n03-csv h3 span { font-weight:500; }
+  #n03 .n03-csv [data-step] h3 { background:var(--theme-primary); }
+  .n03-lines { font-family:var(--font-mono); }
+  .n03-lines div { line-height:2.25; padding-left:.8em; }
+  .n03-lines b { background:#ffebd4; color:#863800; padding:0 .12em; border-bottom:3px solid; }
+  #n03 .n03-csv table { border-style:hidden; }
+  #n03 .n03-csv :is(td,th) { padding:0 .4em; line-height:2.2; }
+  #n03 .n03-csv :is(thead th,tbody th,.n03-menu) { background:#eef4f7; color:#3f5166; font-size:.8em; line-height:2; text-align:center; }
+  #n03 .n03-csv .n03-menu { text-align:left; padding-left:1em; }
+  #n03 .n03-csv tbody td:not(:nth-child(3)) { text-align:right; }
+  #n03 .n03-csv tbody td:nth-child(3) { border-inline:4px solid #a15c07; }
+  #n03 .n03-csv tbody tr:nth-child(2) td, .n03-lines div:nth-child(2) { background:var(--theme-soft); color:#005953; font-weight:bold; }
+  .n03-match { padding:.45em .8em; background:var(--theme-soft); color:#005953; font-size:.88em; }
   .n03-csv table { width:100%; border-collapse:collapse; text-align:left; font-size:1em; }
   .n03-csv :is(td,th) { padding:.35em; border:2px solid #adc4cd; }
   .n03-csv th { background:var(--theme-soft); }
   @media screen and (max-width: 960px) {
     :is([data-view="study"], .no-js) .n03-csv { grid-template-columns: minmax(0,1fr); }
+    :is([data-view="study"],.no-js) #n03 .n03-csv { font-size:1rem; }
   }
 </style>
 <section class="slide" id="n03" data-layout="Free" data-title="03｜同じ CSV でも、開くアプリで見え方が変わる" data-note="書道の行を両方でたどり、カンマの位置と列の境目を照合します。">
@@ -18,8 +33,28 @@
   </header>
   <div class="slide-body">
     <div class="n03-csv">
-      <div><h3>メモ帳　｜　受付表.csv</h3><div class="n03-lines">受付番号<b>,</b>講座名<b>,</b>人数<br>101<b>,</b>書道<b>,</b>2<br>102<b>,</b>陶芸<b>,</b>3</div></div>
-      <div data-step="1"><h3>Excel　｜　受付表.csv</h3><table><thead><tr><th>受付番号</th><th>講座名</th><th>人数</th></tr></thead><tbody><tr><td>101</td><td>書道</td><td>2</td></tr><tr><td>102</td><td>陶芸</td><td>3</td></tr></tbody></table></div>
+      <div>
+        <h3>メモ帳<span>受付表.csv</span></h3>
+        <div class="n03-menu">ファイル　編集　表示</div>
+        <div class="n03-lines">
+          <div>受付番号<b>,</b>講座名<b>,</b>人数</div>
+          <div>101<b>,</b>書道<b>,</b>2</div>
+          <div>102<b>,</b>陶芸<b>,</b>3</div>
+        </div>
+        <div class="n03-match">2 行目のカンマで囲んだ部分が「書道」</div>
+      </div>
+      <div data-step="1">
+        <h3>Excel<span>受付表.csv</span></h3>
+        <table aria-label="受付表の表示例">
+          <thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>受付番号</td><td>講座名</td><td>人数</td></tr>
+            <tr><th scope="row">2</th><td>101</td><td>書道</td><td>2</td></tr>
+            <tr><th scope="row">3</th><td>102</td><td>陶芸</td><td>3</td></tr>
+          </tbody>
+        </table>
+        <div class="n03-match">B 列の 2 行目に「書道」</div>
+      </div>
     </div>
     <div class="n-band" data-step="2"><b>受付番号が「001」なら</b>　数値の「1」に変わることがあります。<br>先頭のゼロを残すには、元の CSV から取り込むときに番号の列を文字列に指定します。</div>
   </div>

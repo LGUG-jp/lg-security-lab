@@ -9,14 +9,17 @@
   .phone24 { border:10px solid #13344a; border-radius:38px; padding:.25em .8em 0; background:#e9f3fb; text-align:center; }
   .phone24 time { display:flex; justify-content:space-between; align-items:center; font-size:.85em; font-weight:bold; }
   .phone24 time svg { width:3.2em; }
-  .phone24::after { content:""; display:block; margin:.65em auto .3em; width:4em; height:6px; border-radius:5px; background:#13344a; }
-  .phone24 figure { margin:.55em 0; border:2px solid #aec5d3; background:white; border-radius:15px; padding:.55em .25em; }
-  .phone24 figure svg { width:4em; display:block; margin:0 auto .3em; }
+  .phone24::after { content:""; display:block; margin:.4em auto .3em; width:4em; height:6px; border-radius:5px; background:#13344a; }
+  .phone24 figure { margin:.3em 0; border:2px solid #aec5d3; background:white; border-radius:15px; padding:.55em .25em; }
+  .phone24 figure svg { width:3.1em; display:block; margin:0 auto .2em; }
   .phone24 b { display:block; font-size:1.16em; color:#143e50; }
   .phone24 small { color:#365369; }
   .question24 { padding:.45em .75em; background:#13344a; color:white; border-radius:0 .55em .55em .55em; font-size:1.12em; }
   .case24 .n-switch { margin:.6em 0; }
   .case24 .n-switch label { padding-inline:.63em; }
+  .phone24 .n-switch { margin:.3em 0; }
+  .phone24 .n-switch label { flex:1; border-color:#164365; color:#164365; }
+  .phone24 label:has(:checked) { color:white; background:#164365; }
   .reply24 { border-left:6px solid #007465; padding:.45em .8em; background:#e9f7f4; }
   .reply24 strong { color:#00685f; }
   .reply24[data-panel="approved"] { border-color:#ac4208; background:#fff1db; }
@@ -38,7 +41,7 @@
     :is([data-view="study"],.no-js) .phone24 { max-width:24em; justify-self:center; width:100%; }
   }
 </style>
-<section class="slide" id="n24" data-compose="top" data-layout="Free" data-title="24｜多要素認証と承認通知" data-note="通知を示し、受講者の返答を待ちます。操作ごとに、何をすぐに報告するか比べます。">
+<section class="slide" id="n24" data-compose="top" data-layout="Free" data-title="24｜多要素認証と承認通知" data-note="受講者の返答を待ちます。端末内の「拒否」と、誤って「承認」を押した場合の第一報を比べます。実際の認証操作は行いません。">
   <header class="slide-head">
     <div class="slide-kicker">24　第5章　日常業務での注意点</div>
     <h2 class="slide-title">ログインしていないのに、承認の通知が届いたら？</h2>
@@ -68,15 +71,17 @@
             <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5Q70 18 90 18V47Q89 76 50 95Q11 76 10 47V18Q30 18 50 5Z" fill="#d5f1ed" stroke="#00685f" stroke-width="4"/><path d="M37 44V35a13 13 0 0 1 26 0v9" stroke="#13344a" stroke-width="6" fill="none"/><rect x="29" y="41" width="42" height="30" rx="5" fill="#13344a"/><path d="M50 53v7" stroke="white" stroke-linecap="round" stroke-width="6"/></svg>
             <b>ログインの承認依頼</b>業務用サービス<br>このログインを許可しますか？
           </figure>
-          <small>登録端末に届いた通知の例</small>
+          <div class="n-switch" role="group" aria-label="模擬通知に対する操作">
+            <label><input type="radio" name="n24" value="denied">拒否</label>
+            <label><input type="radio" name="n24" value="approved">承認</label>
+          </div>
+          <small>研修用の模擬通知</small>
         </div>
         <div>
           <div class="question24">今、自分ではログインしていません。<br>この通知にどう対応し、職場には何と伝えますか？</div>
           <div class="n-switch" role="group" aria-label="通知への対応と第一報">
-            <label><input type="radio" name="n24" value="think" checked>考える</label>
-            <label><input type="radio" name="n24" value="pending">未承認</label>
-            <label><input type="radio" name="n24" value="denied">拒否した</label>
-            <label><input type="radio" name="n24" value="approved">誤って承認した</label>
+            <label><input type="radio" name="n24" value="think" checked>最初に戻す</label>
+            <label><input type="radio" name="n24" value="pending">未承認のまま報告</label>
           </div>
           <div aria-live="polite">
             <div class="reply24" data-panel="pending"><strong>未承認｜繰り返し届いても承認しない。</strong> 正規の認証アプリで拒否できれば拒否します。確認コードは誰にも教えません。<p>「10 時 15 分、ログインしていないのに依頼が届きました。承認していません」</p></div>

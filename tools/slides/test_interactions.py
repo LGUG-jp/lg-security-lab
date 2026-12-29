@@ -154,7 +154,10 @@ class InteractionTests(unittest.TestCase):
         path = ROOT.parents[1] / 'docs/training/newcomer/フル版/R8_newcomer_security_view.html'
         self.load(path.read_text(encoding='utf-8'))
         self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n24')))")
-        position = "['.phone24', '.n-switch'].map(s => q('#n24 '+s).getBoundingClientRect().top)"
+        position = """['.phone24', '.phone24 label:has([value=denied])', '.phone24 label:has([value=approved])',
+                       '.question24'].map(s => {
+            const {x, y} = q('#n24 '+s).getBoundingClientRect(); return [x, y];
+        })"""
         start = self.js(position)
         self.assertEqual(self.js("shown('#n24 [data-panel]')"), 0)
         for value, report in [('pending', '承認していません'), ('denied', '拒否しました'),
@@ -167,6 +170,25 @@ class InteractionTests(unittest.TestCase):
         self.assertEqual(self.js("shown('#n24 [data-panel]')"), 0)
         self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
         self.assertEqual(self.js("shown('#n24 [data-panel]')"), 3)
+
+    def test_newcomer_file_demo(self):
+        path = ROOT.parents[1] / 'docs/training/newcomer/フル版/R8_newcomer_security_view.html'
+        self.load(path.read_text(encoding='utf-8'))
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n29')))")
+        phone, email = '000-0000-0001', 'aoki@example.org'
+        for action, visible in [(None, []), ('column', [phone]), ('sheet', [email]),
+                                ('received', []), ('pdf', []), ('paste', [email]),
+                                ('covered', []), ('excel', [])]:
+            with self.subTest(action=action):
+                if action:
+                    self.assertEqual(self.js(f"shown('#n29 input[value={action}]')"), 1)
+                    self.js(f"click('#n29 input[value={action}]')")
+                screen = self.js("q('#n29').innerText")
+                self.assertEqual([item for item in (phone, email) if item in screen], visible)
+        self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
+        handout = self.js("q('#n29').innerText")
+        self.assertIn(phone, handout)
+        self.assertEqual(handout.count(email), 2)
 
     def test_newcomer_handout(self):
         self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
