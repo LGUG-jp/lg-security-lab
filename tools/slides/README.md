@@ -116,6 +116,23 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/slides/check_visual_regression.py --allo
 4. [比較試作](patterns/newcomer_view.html)の管理番号 34 と 35 の問いと解説を、投影・縦表示・印刷で見比べます。問題を解く条件が前のページにそろい、ノートを開かなくても次のページで答え合わせができるかを確認します。
 5. 教材の改訂時は `material_version` と変更履歴を更新し、上の生成・照合・表示検査を実行します。ガイド v1.4 は制作基準の版です。ガイドだけを改訂しても基盤 v1.3.0 や既存教材の版は変えません。
 
+## 新入職員向け研修の3版を生成する
+
+[版別の収録設定](newcomer/course.json)で管理番号を選び、[講師ノート](newcomer/notes.json)の該当版（指定がなければ「共通」）を各項目の先頭に付けます。
+表紙と `patterns` に列挙したページは[比較試作の原稿](patterns/newcomer.src.html)を直接参照します。これらのページを直したら試作と研修の両方を再生成してください。
+それ以外は `newcomer/slides/` の `intro.html`、管理番号ごとの HTML、共通の `refs1.html` 〜 `refs8.html` が正本です。
+各ファイルに固有のスタイルがあれば先頭の `style` に置き、続けて `section.slide` を必要な枚数だけ記述します。`data-note` にはページ固有の進行メモを、`span.slide-num` には空欄を用意します。
+
+```sh
+python3 tools/slides/newcomer/generate.py
+python3 tools/slides/newcomer/generate.py --check
+python3 tools/slides/check_visual_regression.py --strict docs/training/newcomer/*/*.html
+```
+
+作業ディレクトリはリポジトリ直下です。ワイルドカードを展開しないシェルでは、各版の HTML 6 本を列挙してください。
+生成時に選択した原稿を一時ファイルに結合して共通の `build.py` に渡します。`docs/training/newcomer/` の各版には閲覧・編集用 HTML、`guide.txt` から作る案内、出典、変更履歴、ライセンス通知が入ります。固定 PDF は内蔵せず、配布する HTML から印刷します。
+時間は講師用の目安です。改訂時は表紙の章別計画と照合し、問い合わせや演習を含めた実測値と区別してください。
+
 ## 原稿HTML（`*.src.html`）の書き方
 
 独自 DSL は使わず、通常の HTML で記述します。

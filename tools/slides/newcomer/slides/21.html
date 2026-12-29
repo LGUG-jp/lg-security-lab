@@ -1,0 +1,51 @@
+<style>
+  .n21tbl { width:100%; border-collapse:collapse; text-align:left; font-size:28px; line-height:1.36; }
+  .n21tbl :is(th,td) { padding:.43em .55em; border-bottom:2px solid var(--border-subtle); }
+  .n21tbl thead { background:#13344a; color:white; }
+  .n21tbl th:first-child { width:21%; }
+  .n21tbl tbody th { color:#00685f; }
+  .n21tbl tbody tr:nth-child(even) { background:var(--theme-soft); }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) .n21tbl { font-size:1em; }
+    :is([data-view="study"],.no-js) .n21tbl thead { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden; }
+    :is([data-view="study"],.no-js) .n21tbl :is(tbody,tr,th:first-child,td) { display:block; width:100%; }
+    :is([data-view="study"],.no-js) .n21tbl td::before { content:attr(data-label) '：'; font-weight:bold; }
+  }
+</style>
+<section class="slide" id="n21" data-layout="Free" data-title="21｜窓口での書類と端末の扱い｜画面と印刷物" data-note="画面のロック、付箋の管理、印刷物の回収、撮影の順に行動を確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">21　第5章　日常業務での注意点</div>
+    <h2 class="slide-title">窓口での書類と端末の扱い｜画面と印刷物</h2>
+    <p class="slide-lead">来庁者の位置から机を見てみましょう。席を離れた職員の画面や印刷した名簿が見えていませんか。</p>
+  </header>
+  <div class="slide-body">
+    <table class="n21tbl">
+      <thead><tr><th scope="col">場所・物</th><th scope="col">起こり得ること</th><th scope="col">その場で取る行動</th></tr></thead>
+      <tbody>
+        <tr data-step="1"><th scope="row">① 離席中の画面</th><td data-label="起こり得ること">他の人が画面を見たり、操作したりする。</td><td data-label="その場で取る行動">席を離れるときは画面をロックする。Windows では Windows キー＋ L。</td></tr>
+        <tr data-step="2"><th scope="row">② パスワードの付箋</th><td data-label="起こり得ること">他の人が本人になりすましてログインする。</td><td data-label="その場で取る行動">付箋を外し、職場指定の方法で管理する。漏れたおそれがあればすぐに報告する。</td></tr>
+        <tr data-step="3"><th scope="row">③ 複合機の印刷物</th><td data-label="起こり得ること">次の利用者が誤って名簿を持ち帰る。</td><td data-label="その場で取る行動">すぐに回収し、枚数と他の書類の混入を確認する。</td></tr>
+        <tr data-step="4"><th scope="row">④ 私物スマホで撮影</th><td data-label="起こり得ること">写真が個人のクラウドに同期される。</td><td data-label="その場で取る行動">撮影が必要なら、職場が認めた機器と方法を使う。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="slide-foot"><span>総務省ガイドライン（令和8年3月版）PDF 59、66、69 頁を基にした対応例</span><span class="slide-num"></span></footer>
+</section>
+<section class="slide" id="n21-counter" data-layout="Free" data-title="21｜窓口での書類と端末の扱い｜名簿と記録媒体" data-note="一般ごみの名簿を見つけたときは、捨て直すだけでなく報告することを伝えます。">
+  <header class="slide-head">
+    <div class="slide-kicker">21　第5章　日常業務での注意点</div>
+    <h2 class="slide-title">窓口での書類と端末の扱い｜名簿と記録媒体</h2>
+    <p class="slide-lead">書類を捨てるときも、データを渡すときも、誰が情報を見られるかを確認します。</p>
+  </header>
+  <div class="slide-body">
+    <table class="n21tbl">
+      <thead><tr><th scope="col">場所・物</th><th scope="col">起こり得ること</th><th scope="col">その場で取る行動</th></tr></thead>
+      <tbody>
+        <tr data-step="1"><th scope="row">⑤ 一般ごみの書類</th><td data-label="起こり得ること">回収する人が捨てた名簿を読める。</td><td data-label="その場で取る行動">人目に触れないようにして、すぐに報告する。処分は職場の手順に従う。</td></tr>
+        <tr data-step="2"><th scope="row">⑥ 窓口の名簿</th><td data-label="起こり得ること">来庁者に他人の連絡先が見える。</td><td data-label="その場で取る行動">名簿を窓口から見えない場所に移し、使い終えたら閉じる。</td></tr>
+        <tr data-step="3"><th scope="row">⑦ 私物の USB メモリ</th><td data-label="起こり得ること">接続した端末がマルウェアに感染したり、情報が流出したりする。</td><td data-label="その場で取る行動">私物の USB メモリは接続せず、職場指定の方法でデータを受け渡す。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="slide-foot"><span>総務省ガイドライン（令和8年3月版）PDF 59、66、69 頁を基にした対応例</span><span class="slide-num"></span></footer>
+</section>

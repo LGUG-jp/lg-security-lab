@@ -1,0 +1,41 @@
+<style>
+  .n14-desk { display:grid; grid-template-columns:4em repeat(3,minmax(0,1fr)); align-items:center; gap:.35em; text-align:center; color:#13344a; font-size:.91em; }
+  .n14-desk>div { display:flex; align-items:center; justify-content:center; gap:.6em; border-bottom:4px solid #13344a; background:#f1f6f8; padding:.28em; }
+  .n14-desk svg { flex:none; width:3.4em; }
+  .n14-desk strong { display:block; }
+  .n14-desk .n14-pair { grid-column:span 2; }
+  .n14-desk .n14-all { grid-column:span 3; }
+  .n14-desk .n14-job { display:block; color:white; background:#724579; border:none; }
+  .n14-desk .n14-job:nth-child(3) { background:#006860; }
+  .n14-desk .n14-job:nth-child(4) { background:#215c96; }
+  .n14-desk+div { margin-top:.55em; font-size:.9em; }
+  @media screen { :is([data-view="study"],.no-js) .n14-desk { grid-template-columns:1fr; font-size:1em; }
+    :is([data-view="study"],.no-js) .n14-desk>div { grid-column:1; }
+    :is([data-view="study"],.no-js) .n14-desk>b { margin-top:.5em; } }
+</style>
+<section class="slide" id="n14" data-layout="Free" data-title="14｜同じ机で使う三つの業務環境" data-note="業務ごとに列をたどります。2 台の例では会議資料の作成と時刻表の閲覧に同じ端末を使います。">
+  <header class="slide-head">
+    <div class="slide-kicker">14　自治体のネットワーク</div>
+    <h2 class="slide-title">同じ机で使う三つの業務環境</h2>
+    <p class="slide-lead">転入の届出は住民記録の画面で処理します。会議資料は閲覧できる人を確認して保存し、バスの時刻表はバス会社の公式サイトで調べます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n14-desk">
+      <b>業務</b>
+      <div class="n14-job"><strong>1　住民記録</strong>転入の届出</div>
+      <div class="n14-job"><strong>2　庁内文書</strong>会議資料の作成</div>
+      <div class="n14-job"><strong>3　ウェブ閲覧</strong>バスの時刻表の確認</div>
+      <b>2 台</b>
+      <div data-step="1"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-record"/></svg>1　マイナンバー系端末</div>
+      <div class="n14-pair" data-step="1"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-web"/></svg><span><strong>2・3　LGWAN 端末</strong>セキュアブラウザで別の環境のウェブ画面を表示</span></div>
+      <b>3 台</b>
+      <div data-step="2"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-record"/></svg>1　マイナンバー系端末</div>
+      <div data-step="2"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-page"/></svg>2　LGWAN 端末</div>
+      <div data-step="2"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-web"/></svg>3　インターネット端末</div>
+      <b>1 台</b>
+      <div class="n14-all" data-step="3"><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-page"/></svg><span><strong>1・2・3　業務端末で画面を切り替える</strong>同じ端末でも、画面によって保存先が異なる場合があります。</span></div>
+    </div>
+    <div class="n-band">時刻表を見る操作と、PDF を庁内に取り込む操作は別です。庁内文書の画面に PDF が見当たらないときは、職場の受け渡し手順を確認します。</div>
+  </div>
+  <footer class="slide-foot"><span>端末の配置例です。部署によっては、独自の業務システム用に別の端末を使います。</span><span class="slide-num"></span></footer>
+</section>

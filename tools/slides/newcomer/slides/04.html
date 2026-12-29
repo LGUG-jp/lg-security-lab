@@ -1,0 +1,57 @@
+<style>
+  .n04-keys kbd { display:inline-block; padding:0 .32em; border:2px solid #7391a0; border-bottom-width:4px; border-radius:.24em; background:white; color:#13344a; font:bold .95em var(--font-mono); }
+  .n04-keys .n-examples :is(th,td) { padding:.25em; }
+  .n04-keys td { white-space:nowrap; }
+  .n04-keys .n-examples th { font-family:inherit; }
+  .n04-clip { display:grid; grid-template-columns:1fr 1.15fr; gap:1em; align-items:center; }
+  .n04-clip h3 { margin:0; padding:.45em; background:#13344a; color:white; font-size:1em; }
+  .n04-clip .n04-item { padding:.65em; border:2px solid #adc4cd; }
+  @media screen and (max-width: 960px) {
+    :is([data-view="study"], .no-js) .n04-clip { grid-template-columns: minmax(0,1fr); }
+  }
+</style>
+<section class="slide" id="n04" data-layout="Free" data-title="04｜よく使うショートカットキー" data-note="Win ＋ D とロックの違いを確認します。F2 はエクスプローラーで対象を選んだ場合の例です。">
+  <header class="slide-head">
+    <div class="slide-kicker">04　第1章　パソコンの基礎知識</div>
+    <h2 class="slide-title">よく使うショートカットキー</h2>
+    <p class="slide-lead">席を離れるときは Win ＋ L で画面をロックします。Win は Windows ロゴキーです。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n04-keys">
+      <div class="n-band"><strong><kbd>Win</kbd> ＋ <kbd>L</kbd>　画面をロック</strong>　／　<kbd>Win</kbd> ＋ <kbd>D</kbd> はデスクトップを表示するだけです。</div>
+      <div class="n-examples">
+        <table data-step="1"><caption>編集する</caption><tbody>
+          <tr><th scope="row">コピー</th><td><kbd>Ctrl</kbd> ＋ <kbd>C</kbd></td></tr>
+          <tr><th scope="row">貼り付け</th><td><kbd>Ctrl</kbd> ＋ <kbd>V</kbd></td></tr>
+          <tr><th scope="row">切り取り</th><td><kbd>Ctrl</kbd> ＋ <kbd>X</kbd></td></tr>
+          <tr><th scope="row">すべて選択</th><td><kbd>Ctrl</kbd> ＋ <kbd>A</kbd></td></tr>
+          <tr><th scope="row">元に戻す</th><td><kbd>Ctrl</kbd> ＋ <kbd>Z</kbd></td></tr>
+        </tbody></table>
+        <table data-step="2"><caption>検索・保存・表示</caption><tbody>
+          <tr><th scope="row">文字を検索</th><td><kbd>Ctrl</kbd> ＋ <kbd>F</kbd></td></tr>
+          <tr><th scope="row">上書き保存</th><td><kbd>Ctrl</kbd> ＋ <kbd>S</kbd></td></tr>
+          <tr><th scope="row">ファイル名の変更</th><td><kbd>F2</kbd></td></tr>
+          <tr><th scope="row">エクスプローラー</th><td><kbd>Win</kbd> ＋ <kbd>E</kbd></td></tr>
+          <tr><th scope="row">デスクトップを表示</th><td><kbd>Win</kbd> ＋ <kbd>D</kbd></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>アプリや設定で動作が異なります。Ctrl ＋ Z で送信や共有を取り消せるとは限りません。</span><span class="slide-num"></span></footer>
+</section>
+
+<section class="slide" id="n04-clip" data-layout="Free" data-title="04｜コピーした住所が履歴に残ることがあります" data-note="架空の見本を指し、研修中に履歴を有効にしたり、実際の履歴を投影したりしないでください。">
+  <header class="slide-head">
+    <div class="slide-kicker">04　第1章　パソコンの基礎知識</div>
+    <h2 class="slide-title">コピーした住所が履歴に残ることがあります</h2>
+    <p class="slide-lead">クリップボードの履歴が有効な端末では、別の文章をコピーしても前の内容が残ることがあります。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n04-keys n04-clip">
+      <div><h3><kbd>Win</kbd> ＋ <kbd>V</kbd>　履歴の見本</h3><div class="n04-item">今回　市民講座のご案内</div><div class="n04-item">前回　○○町 1-2-3　<b>［…］</b></div></div>
+      <div><div>履歴から項目を選んで貼り付けられます。</div><div class="n-band" data-step="1"><b>不要な住所を個別に消す</b><br>項目の［…］から［削除］を選びます。</div></div>
+    </div>
+    <div class="n-band" data-step="2">PC を再起動しても、ピン留めした項目は残ります。<b>個人情報はピン留めしません。</b></div>
+  </div>
+  <footer class="slide-foot"><span>架空の表示例です。履歴の利用は所属先のルールに従います。</span><span class="slide-num"></span></footer>
+</section>

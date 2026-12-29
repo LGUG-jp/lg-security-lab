@@ -1,0 +1,52 @@
+<style>
+  .n09-incident { text-align:center; padding:.45em; background:#fff1dd; color:#743909; }
+  .n09-events { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6em; padding-top:1em; }
+  .n09-events::before { content:""; position:absolute; top:.4em; left:12%; right:12%; border-top:3px solid #70939e; }
+  .n09-events::after { content:""; position:absolute; left:50%; top:0; height:.4em; border-left:3px solid #70939e; }
+  .n09-events article { position:relative; padding:.5em; background:#edf4f6; }
+  .n09-events article::before { content:""; position:absolute; bottom:100%; left:50%; height:.6em; border-left:3px solid #70939e; }
+  .n09-events h3 { display:flex; gap:.35em; align-items:center; margin:0 0 .3em; color:#13344a; font-size:1em; }
+  .n09-events svg { width:1.35em; height:1.35em; stroke:currentColor; stroke-width:1.7; fill:none; }
+  .n09-events p { margin:0; line-height:1.4; font-size:.94em; }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) .n09-events { grid-template-columns:minmax(0,1fr); }
+    :is([data-view="study"],.no-js) .n09-events::before, :is([data-view="study"],.no-js) .n09-events::after, :is([data-view="study"],.no-js) .n09-events article::before { display:none; }
+  }
+</style>
+<section class="slide" id="n09" data-layout="Free" data-title="09｜申込者名簿をホームページに誤って公開したら" data-note="申込者の不安から窓口や職員、自治体への信頼まで、影響の広がりを示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">09　第2章　情報セキュリティの基本</div>
+    <h2 class="slide-title">申込者名簿をホームページに誤って公開したら</h2>
+    <p class="slide-lead">市民講座の例です。自治体のホームページに、日程表と間違えて申込者名簿を掲載しました。</p>
+  </header>
+  <div class="slide-body">
+    <div>
+      <div class="n09-incident"><b>公開中は誰でも申込者の氏名と電話番号を閲覧できる状態です。</b></div>
+      <div class="n09-events">
+      <article data-step="1"><h3><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7.2" r="3.4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>申込者</h3><p>「私の電話番号を誰が見たのだろう」。知らない人からの着信が気になる。</p></article>
+      <article data-step="2"><h3><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.3 2.1"/></svg>窓口の業務</h3><p>申込者への説明やおわび、問い合わせ対応で、次の講座の準備が遅れる。</p></article>
+      <article data-step="3"><h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7V5h6l2 2h10v13H3zM3 10h18"/></svg>職員・部署</h3><p>原因の調査や再発防止に追われる。職員の心にも負担がかかる。</p></article>
+      <article data-step="4"><h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v5c0 5-3 9-8 12-5-3-8-7-8-12V5zM8.6 12l2.3 2.3 4.9-5"/></svg>自治体への信頼</h3><p>「次も安心して申し込めるだろうか」と、住民が参加をためらう。</p></article>
+      </div>
+    </div>
+    <div class="n-band">公開を止めても、誰が見たか、手元に保存したかまでは分からないことがあります。</div>
+  </div>
+  <footer class="slide-foot"><span>名簿の公開に気づいた時点で、職場で決められた連絡先にすぐ第一報を入れます。</span><span class="slide-num"></span></footer>
+</section>
+
+<section class="slide" id="n09-report" data-layout="Free" data-title="09｜誤公開時の第一報の例" data-note="第一報を声に出して読み、名簿を転送せずに掲載場所を伝えられることを確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">09　第2章　情報セキュリティの基本</div>
+    <h2 class="slide-title">公開停止を依頼する第一報の例</h2>
+    <p class="slide-lead">「日程表」から今も名簿が見えます。公開時期や閲覧人数の調査を待たず、所定の連絡先に伝えます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="file-window">
+      <h3>市民講座のページ　｜　架空の掲載例</h3>
+      <div class="n09-incident">「日程表」　→　申込者名簿（氏名・電話番号）</div>
+    </div>
+    <div class="n-band" data-step="1"><b>掲載場所と、今見えている情報</b><br>「市民講座の『日程表』から、今も申込者の氏名と電話番号が見えます。掲載場所をお伝えします。」</div>
+    <div class="n-band" data-step="2"><b>依頼と、まだ分からないこと</b><br>「公開停止の手配をお願いします。公開時期と閲覧人数は不明です。」</div>
+  </div>
+  <footer class="slide-foot"><span>連絡のために名簿そのものを転送しません。本人への説明や外部への報告は組織が判断します。</span><span class="slide-num"></span></footer>
+</section>

@@ -1,0 +1,41 @@
+<style>
+  .n08-shift { display:grid; grid-template-columns:1.15fr 1fr; gap:1em; align-items:center; }
+  .n08-loop { display:grid; grid-template-columns:1fr 1.3em 1fr; grid-template-rows:auto 1.4em auto; align-items:stretch; }
+  .n08-loop > div { background:#edf4f6; padding:.55em; border:2px solid #adc4cd; }
+  .n08-loop > div:nth-of-type(n+3) { background:#fff1dd; border-color:#c3966a; }
+  .n08-loop > span { place-self:center; font-weight:bold; color:#13344a; }
+  .n08-loop > :nth-child(4) { grid-area:2/3; }
+  .n08-loop > :nth-child(5) { grid-area:3/3; }
+  .n08-loop > :nth-child(6) { grid-area:3/2; }
+  .n08-loop > :nth-child(7) { grid-area:3/1; }
+  .n08-loop > :nth-child(8) { grid-area:2/1; }
+  .n08-shift b { display:block; color:#13344a; }
+  .n08-shift .n-band div + div { border-top:2px solid #adc4cd; margin-top:.35em; padding-top:.35em; }
+  @media screen and (max-width: 960px) {
+    :is([data-view="study"], .no-js) .n08-shift { grid-template-columns: minmax(0,1fr); }
+  }
+</style>
+<section class="slide" id="n08" data-layout="Free" data-title="08｜手順を省くと、それが当たり前になる" data-note="左の矢印をたどり、個人を責めるのではなく、忙しい日にも記録を続けられる工夫を示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">08　第2章　情報セキュリティの基本</div>
+    <h2 class="slide-title">手順を省くと、それが当たり前になる</h2>
+    <p class="slide-lead">交代で対応する仕事の例です。作業を終えたら共有台帳に記録する決まりです。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n08-shift">
+      <div class="n08-loop">
+        <div><b>① 記録を後回しに</b>作業だけ済ませて次へ進む。</div><span aria-hidden="true">→</span>
+        <div><b>② その場では早い</b>記録にかかる時間を省ける。</div><span aria-hidden="true">↓</span>
+        <div><b>③ 記録が抜ける</b>後で書くつもりが、そのままになる。</div><span aria-hidden="true">←</span>
+        <div><b>④ 次も記録を省く</b>記録しないやり方が定着する。</div><span aria-hidden="true">↑</span>
+      </div>
+      <div class="n-band" data-step="1">
+        <div><b>記録までを「完了」にする</b>作業後、その場で一行記録します。</div>
+        <div><b>交代時は共有台帳で引き継ぐ</b>済んだ仕事と、まだの仕事を区別します。</div>
+        <div><b>続けにくければ記録の仕方を見直す</b>引き継ぎに必要な項目を職場で相談します。</div>
+      </div>
+    </div>
+    <div>記録がないと、次の担当者は終わったかどうか判断できず、同じ仕事を二度することがあります。</div>
+  </div>
+  <footer class="slide-foot"><span>手順書と違うときの確認例：「手順書にはここで記録するとありますが、今はいつ記録しますか」</span><span class="slide-num"></span></footer>
+</section>

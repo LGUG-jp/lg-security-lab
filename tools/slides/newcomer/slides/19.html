@@ -1,0 +1,67 @@
+<style>
+  .n19tbl { width:100%; border-collapse:collapse; text-align:left; font-size:25px; line-height:1.36; }
+  .n19tbl :is(th,td) { padding:.43em .55em; border-bottom:2px solid var(--border-subtle); }
+  .n19tbl thead { background:#13344a; color:white; }
+  .n19tbl th:first-child { width:18%; }
+  .n19tbl tbody th { color:#00685f; }
+  .n19tbl tbody tr:nth-child(even) { background:var(--theme-soft); }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) .n19tbl { font-size:1em; }
+    :is([data-view="study"],.no-js) .n19tbl thead { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden; }
+    :is([data-view="study"],.no-js) .n19tbl :is(tbody,tr,th:first-child,td) { display:block; width:100%; }
+    :is([data-view="study"],.no-js) .n19tbl td::before { content:attr(data-label) '：'; font-weight:bold; }
+  }
+  #n19 [data-panel] { padding:0; background:none; border:none; }
+  #n19 [data-exercise] { gap:0; }
+  .n19tbl caption { text-align:left; font-weight:bold; color:#00685f; padding-bottom:.3em; }
+  .n19tbl :is(th,td) { padding:.28em .48em; }
+  @media print {
+    .n19tbl { font-size:19px; line-height:1.22; }
+    .n19tbl :is(th,td) { padding:.16em .42em; }
+  }
+</style>
+<section class="slide" id="n19" data-layout="Free" data-title="19｜情報の分類｜機密性と重要性の区分例" data-note="所属先の方式を選びます。両表を数字や行で対応付けず、重要性 Ⅲ の件数は基準ではないと伝えます。">
+  <header class="slide-head">
+    <div class="slide-kicker">19　第4章　自治体職員が扱う情報</div>
+    <h2 class="slide-title">情報の分類｜機密性と重要性の区分例</h2>
+    <p class="slide-lead">「自治体機密性 1」と「重要性 Ⅰ」は別の分類です。数字だけで共有の可否を判断しないでください。</p>
+  </header>
+  <div class="slide-body">
+    <div data-exercise="switch">
+      <label class="exercise-controls">表示する分類
+        <select data-choice>
+          <option value="confidential">自治体機密性（3A〜1）</option>
+          <option value="importance">重要性（Ⅰ〜Ⅳ）</option>
+        </select>
+      </label>
+      <div class="exercise-results" aria-live="polite" aria-atomic="true">
+        <div data-panel="confidential">
+              <table class="n19tbl">
+                <caption>自治体機密性｜総務省ガイドライン（令和8年3月版）図表22 を基に再構成</caption>
+                <thead><tr><th scope="col">区分</th><th scope="col">区分の考え方</th><th scope="col">具体例（研修用）</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">自治体機密性 3A</th><td data-label="区分の考え方">国の行政文書管理上の秘密文書に相当</td><td data-label="具体例（研修用）">極秘文書や秘文書に相当する文書</td></tr>
+                  <tr><th scope="row">自治体機密性 3B</th><td data-label="区分の考え方">漏えい時に個人の権利利益への影響が大きく、業務の規模や性質から特に慎重な扱いが必要</td><td data-label="具体例（研修用）">住民記録や税務のシステムにある住民の個人情報</td></tr>
+                  <tr><th scope="row">自治体機密性 3C</th><td data-label="区分の考え方">3A、3B 以外で、原則公表せず、業務の規模や性質から慎重な扱いが必要</td><td data-label="具体例（研修用）">非公開の入札予定価格や施設の設計情報</td></tr>
+                  <tr><th scope="row">自治体機密性 2</th><td data-label="区分の考え方">3 以外で、すぐには一般公開しない情報</td><td data-label="具体例（研修用）">政策を検討するための庁内資料</td></tr>
+                  <tr><th scope="row">自治体機密性 1</th><td data-label="区分の考え方">2、3 のいずれにも当たらない情報</td><td data-label="具体例（研修用）">公表予定の白書案、公開済みの講座案内</td></tr>
+                </tbody>
+              </table>
+        </div>
+        <div data-panel="importance">
+              <table class="n19tbl">
+                <caption>重要性分類｜総務省ガイドライン（令和8年3月版）ⅲ-32〜33（注1）を要約</caption>
+                <thead><tr><th scope="col">区分</th><th scope="col">区分の考え方</th><th scope="col">具体例（研修用）</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">重要性 Ⅰ</th><td data-label="区分の考え方">・個人情報<br>・事故で住民の生命や財産などに重大な影響が及ぶ情報</td><td data-label="具体例（研修用）">市民講座の申込者名簿（氏名、電話番号）</td></tr>
+                  <tr><th scope="row">重要性 Ⅱ</th><td data-label="区分の考え方">・公表を予定していない情報<br>・事故で行政事務に重大な支障が出る情報</td><td data-label="具体例（研修用）">非公開の入札予定価格</td></tr>
+                  <tr><th scope="row">重要性 Ⅲ</th><td data-label="区分の考え方">外部に公開する情報のうち、事故が行政事務に「微妙な影響」を及ぼすもの</td><td data-label="具体例（研修用）">公開中の講座案内（影響は問い合わせ数件と仮定）</td></tr>
+                  <tr><th scope="row">重要性 Ⅳ</th><td data-label="区分の考え方">Ⅰ〜Ⅲ のいずれにも当たらない情報</td><td data-label="具体例（研修用）">終了した講座の公開チラシの控え（影響なしと仮定）</td></tr>
+                </tbody>
+              </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>所属先の分類表で区分を確認し、保存先、共有範囲、持出しのルールに従います。</span><span class="slide-num"></span></footer>
+</section>

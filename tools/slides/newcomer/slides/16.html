@@ -1,0 +1,43 @@
+<style>
+  .n16-mail { display:grid; grid-template-columns:1fr auto 1fr; gap:.55em; align-items:center; color:#13344a; font-size:.91em; }
+  .n16-mail article { border:3px solid #215c96; }
+  .n16-mail article:last-child { border-color:#006860; }
+  .n16-mail strong { display:block; background:#215c96; color:white; padding:.22em .6em; }
+  .n16-mail article:last-child strong { background:#006860; }
+  .n16-mail article div { padding:.35em .6em; }
+  .n16-mail article b { display:block; background:#eef5ff; padding:.25em .6em; }
+  .n16-mail article:last-child b { background:#eaf7f4; }
+  .n16-mail>span { font-size:1.6em; }
+  .n16-types { margin-top:.55em; font-size:.88em; }
+  .n16-types>div { display:grid; grid-template-columns:12em 10em 1fr; gap:.5em; padding:.32em; border-top:2px solid #a3c8c4; }
+  .n16-types strong { color:#006860; }
+  @media screen { :is([data-view="study"],.no-js) :is(.n16-mail,.n16-types>div) { grid-template-columns:1fr; font-size:1em; gap:.15em; }
+    :is([data-view="study"],.no-js) .n16-mail>span { transform:rotate(90deg); justify-self:center; } }
+</style>
+<section class="slide" id="n16" data-layout="Free" data-title="16｜メール無害化と添付ファイルの届き方" data-note="送信時のファイル名を示し、受信時の四つの例と比較します。同名でも機能が失われる場合があります。">
+  <header class="slide-head">
+    <div class="slide-kicker">16　自治体のネットワーク</div>
+    <h2 class="slide-title">メール無害化と添付ファイルの届き方</h2>
+    <p class="slide-lead">市民講座の講師が Word 文書を添付した例です。職場の設定によって届き方が変わります。別の画面で受け取るだけでは、ファイルの無害化にはなりません。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n16-mail">
+      <article><strong>講師の送信画面</strong>
+        <div>件名　市民講座の配布資料<br>配布資料を添付します。</div>
+        <b>添付　配布資料.docx</b>
+      </article>
+      <span>→</span>
+      <article><strong>職員の受信画面</strong>
+        <div>件名　市民講座の配布資料<br>配布資料を添付します。</div>
+        <b>添付欄や受取案内の例 ↓</b>
+      </article>
+    </div>
+    <div class="n16-types">
+      <div data-step="1"><b>① 添付ファイルを除去</b><strong>添付なし</strong><span>本文だけが届きます。資料が必要なら、職場の手順を確認します。</span></div>
+      <div data-step="2"><b>② PDF に変換</b><strong>配布資料.pdf</strong><span>Word 文書の代わりに閲覧用の PDF が届きます。</span></div>
+      <div data-step="3"><b>③ 同じ形式に再構築<br>　（CDR）</b><strong>配布資料.docx</strong><span>危険な要素を除いた Word 文書が届きます。一部の機能や埋め込み内容が失われる場合があります。</span></div>
+      <div data-step="4"><b>④ 添付ファイルを分離</b><strong>受取用のリンク</strong><span>案内に従い、職場指定のサービスで受け取ります。</span></div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>無害化しても依頼が本物かは分かりません。心当たりがなければ添付やリンクを開かず、普段の連絡先で相手に確認します。</span><span class="slide-num"></span></footer>
+</section>

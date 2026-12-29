@@ -1,0 +1,65 @@
+<style>
+.n26-view { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: center; }
+.n26-view > * { min-width: 0; overflow-wrap: anywhere; }
+@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n26-view { grid-template-columns: 1fr; } }
+.n26-fields { margin: 0; }
+.n26-fields > div { display: grid; grid-template-columns: 7em 1fr; gap: .8em; padding: .55em; border-bottom: 2px solid var(--border-subtle); }
+.n26-fields dt { font-weight: 700; color: #00685f; }
+.n26-fields dd { margin: 0; }
+@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n26-fields > div { grid-template-columns: 1fr; gap: .2em; } }
+.n26-mail { border: 2px solid #13344a; }
+.n26-mail > * { display: block; padding: .65em; border-bottom: 2px solid var(--border-subtle); }
+.n26-mail b { background: #13344a; color: white; }
+.n26-compare { width: 100%; border-collapse: collapse; text-align: left; }
+.n26-compare :is(th,td) { padding: .45em; border: 2px solid var(--border-subtle); }
+.n26-compare thead { background: #13344a; color: white; }
+.n26-compare tbody tr:last-child { background: var(--theme-soft); }
+@media screen and (max-width: 960px) {
+  :is([data-view="study"],.no-js) .n26-compare :is(tbody,tr,td,th) { display: block; }
+  :is([data-view="study"],.no-js) .n26-compare thead { display: none; }
+  :is([data-view="study"],.no-js) .n26-compare td::before { content: attr(data-label) '：'; font-weight: 700; }
+}
+</style>
+<section class="slide" id="n26" data-layout="Free" data-title="26｜宛先の選択" data-note="それぞれの欄を選んだとき、受信者からどう見えるか予想してもらいます。">
+  <header class="slide-head">
+    <div class="slide-kicker">26　第6章　電子メールとファイル共有</div>
+    <h2 class="slide-title">申込者 3 人のアドレスをどの欄に入れますか？</h2>
+    <p class="slide-lead">互いに面識のない 3 人に、事務局から一斉にメールを送ります。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n26-view">
+    <div class="n26-mail">
+      <b>差出人　事務局　desk@example.org</b>
+      <div>件名　市民講座の日程変更</div>
+      <div>青木さん　aoki@example.net<br>伊藤さん　ito@example.net<br>上田さん　ueda@example.net</div>
+    </div>
+    <dl class="n26-fields">
+      <div data-step="1"><dt>To</dt><dd>主な宛先</dd></div>
+      <div data-step="2"><dt>Cc</dt><dd>情報を共有する相手</dd></div>
+      <div data-step="3"><dt>Bcc</dt><dd>ほかの受信者に宛先を見せずに送る相手</dd></div>
+    </dl>
+    </div>
+    <p class="n-band">青木さんが受け取ったメールには、伊藤さんと上田さんのアドレスも表示されますか？</p>
+  </div>
+  <footer class="slide-foot"><span>架空のメールです。3 人を Cc または Bcc に入れる場合は、To に事務局を入れます。</span><span class="slide-num"></span></footer>
+</section>
+
+<section class="slide" id="n26-view" data-layout="Free" data-title="26｜受信画面の比較" data-note="青木さんの列を縦に読み、ほかの受信者でも同じ関係になることを確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">26　第6章　電子メールとファイル共有</div>
+    <h2 class="slide-title">To と Cc は受信者全員に見えます</h2>
+    <p class="slide-lead">件名「市民講座の日程変更」｜各受信者に見える、自分以外の申込者のアドレスを名前で示します。</p>
+  </header>
+  <div class="slide-body">
+    <table class="n26-compare">
+      <thead><tr><th>3 人を入れた欄</th><th>To 欄</th><th>青木さんの画面</th><th>伊藤さんの画面</th><th>上田さんの画面</th></tr></thead>
+      <tbody>
+        <tr data-step="1"><th scope="row">To</th><td data-label="To 欄">申込者 3 人</td><td data-label="青木さんの画面">伊藤・上田</td><td data-label="伊藤さんの画面">青木・上田</td><td data-label="上田さんの画面">青木・伊藤</td></tr>
+        <tr data-step="2"><th scope="row">Cc</th><td data-label="To 欄">事務局</td><td data-label="青木さんの画面">伊藤・上田</td><td data-label="伊藤さんの画面">青木・上田</td><td data-label="上田さんの画面">青木・伊藤</td></tr>
+        <tr data-step="3"><th scope="row">Bcc</th><td data-label="To 欄">事務局</td><td data-label="青木さんの画面">見えない</td><td data-label="伊藤さんの画面">見えない</td><td data-label="上田さんの画面">見えない</td></tr>
+      </tbody>
+    </table>
+    <p class="n-band" data-step="4"><b>Bcc でも本文と添付ファイルは全員に届きます。</b><br>名簿を添付したり、本文にほかの人のアドレスを書いたりしていないか確認します。</p>
+  </div>
+  <footer class="slide-foot"><span>少人数なら個別送信も検討します。一斉送信には職場のルールに沿って一斉配信システムや Bcc を使います。</span><span class="slide-num"></span></footer>
+</section>

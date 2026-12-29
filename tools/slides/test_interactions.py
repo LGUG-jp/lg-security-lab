@@ -92,6 +92,52 @@ class InteractionTests(unittest.TestCase):
         self.assertEqual(self.js("q('#notes-body').textContent"), '進行メモ')
         self.assertFalse(self.js("!!q('#btn-edit, #p01, template[data-ed-source]')"))
 
+    def test_newcomer_editions(self):
+        # 同じ事例を各版で差し替える。通し番号は版固有、管理番号は全版共通。
+        folder = ROOT.parents[1] / 'docs/training/newcomer'
+        for edition in ('フル版', '短縮版', '要点版'):
+            with self.subTest(edition=edition):
+                self.load((folder / edition / 'R8_newcomer_security.html').read_text(encoding='utf-8'))
+                total = self.js("document.querySelectorAll('.toc-btn').length")
+                self.js('''click('#btn-edit');
+                    go([...document.querySelectorAll('.slide')].indexOf(q('#n37')));
+                    const title = q('#n37 .slide-title');
+                    title.textContent = '身近な例の振り返り';
+                    title.dispatchEvent(new Event('input', {bubbles: true}));''')
+                self.assertEqual(self.js("q('#n37').dataset.title"), '37 身近な例の振り返り')
+                self.assertEqual(self.js("document.querySelectorAll('#n37 dd p[contenteditable]').length"), 4)
+                self.js('''window.selectCase = id => {
+                        click('#ed-structure');
+                        q('#ed-slide').value = id;
+                        q('#ed-slide').dispatchEvent(new Event('change'));
+                    };
+                    selectCase('n37'); click('#ed-case'); click('#ed-visible');
+                    q('#ed-heading').value='非配布の架空事例'; q('#ed-body').value='非配布本文';
+                    q('#ed-note').value='非配布メモ'; click('#ed-apply');
+                    selectCase('n36'); click('#ed-case');
+                    q('#ed-heading').value='架空の電話応対'; q('#ed-body').value='所属先の手順で本人確認';
+                    q('#ed-note').value='見本の問い'; click('#ed-apply')''')
+                saved = self.download('ed-backup')
+                self.assertIn('非配布メモ', saved)
+                self.load(saved)
+                self.js("click('#btn-edit')")
+                public = self.download('ed-publish')
+                self.js('''click('#ed-structure'); q('#ed-slide').value='n37';
+                    q('#ed-slide').dispatchEvent(new Event('change')); click('#ed-visible'); click('#ed-apply')''')
+                self.assertEqual(self.js("q('#n37').dataset.note"), '非配布メモ')
+                self.assertEqual(self.js("document.querySelectorAll('.toc-btn').length"), total)
+                for value in ('非配布', 'data-ed-source', 'data-editor-only'):
+                    self.assertNotIn(value, public, value)
+                self.load(public)
+                self.assertEqual(self.js("document.querySelectorAll('.toc-btn').length"), total - 1)
+                self.assertFalse(self.js("!!q('#n37, #btn-edit')"))
+                self.assertEqual(self.js("q('#n36').dataset.note"), '見本の問い')
+                self.assertIn('所属先の手順で本人確認', self.js("q('#n36').textContent"))
+                self.assertEqual(self.js("q('#n36').nextElementSibling.id"), 'n36-answer')
+                self.assertEqual(self.js("q('#n36-answer').nextElementSibling.id"), 'n38')
+                self.assertEqual(self.js("!!q('#n20 img')"), edition == 'フル版')
+                self.assertEqual(self.js("!!q('#n02')"), edition != '要点版')
+
     def test_newcomer_handout(self):
         self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))
         # 1経路目で別ページに移動しても、縦表示で両方の本文を読めること。

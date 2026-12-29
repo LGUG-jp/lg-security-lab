@@ -1,0 +1,121 @@
+<style>
+.n27-inbox { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; align-items: stretch; }
+.n27-inbox > * { min-width: 0; overflow-wrap: anywhere; }
+@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n27-inbox { grid-template-columns: 1fr; } }
+.n27-read { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1em; align-items: center; }
+.n27-read > * { min-width: 0; overflow-wrap: anywhere; }
+@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n27-read { grid-template-columns: 1fr; } }
+.n27-verify { margin: 0; }
+.n27-verify > div { display: grid; grid-template-columns: 5em 1fr; gap: .8em; padding: .55em; border-bottom: 2px solid var(--border-subtle); }
+.n27-verify dt { font-weight: 700; color: #00685f; }
+.n27-verify dd { margin: 0; }
+@media screen and (max-width: 960px) { :is([data-view="study"],.no-js) .n27-verify > div { grid-template-columns: 1fr; gap: .2em; } }
+.n27-letter { border: 2px solid #13344a; }
+.n27-letter > * { display: block; padding: .45em .65em; border-bottom: 2px solid var(--border-subtle); }
+.n27-letter b { background: #13344a; color: white; }
+.n27-letter div:last-child { background: var(--theme-soft); }
+</style>
+<section class="slide" id="n27" data-layout="Free" data-title="27｜受信トレイ" data-note="3 通について、返信や操作の前に確かめる点を挙げてもらいます。">
+  <header class="slide-head">
+    <div class="slide-kicker">27　第6章　電子メールとファイル共有</div>
+    <h2 class="slide-title">どのメールを、どう確かめますか？</h2>
+    <p class="slide-lead">見本設営の山田さん（yamada@example.org）に会場配置図の確認を依頼しました。見積書は頼んでいません。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n27-inbox">
+    <div class="n27-letter" data-step="1">
+      <b>1　情報システム担当<br>notice@example.net</b>
+      <div>件名　本日中に確認しないと利用停止</div>
+      <div>本日 17 時までに利用登録を更新してください。</div>
+      <div>登録を確認する<br>移動先　login.example.net</div>
+    </div>
+    <div class="n27-letter" data-step="2">
+      <b>2　会場設営会社<br>sales@example.org</b>
+      <div>件名　変更見積書を送付します</div>
+      <div>先ほどの見積書を訂正します。<br>差し替えをお願いします。</div>
+      <div>添付　見積書.pdf.exe</div>
+    </div>
+    <div class="n27-letter" data-step="3">
+      <b>3　見本設営　山田<br>yamada@example.org</b>
+      <div>件名　Re: 【4 月 10 日まで】市民講座の会場配置図のご確認</div>
+      <div>配置図のとおりに机と椅子を設置できます。</div>
+      <div>添付ファイル・リンクなし</div>
+    </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>研修用の架空メールです。差出人、用件、リンクや添付の必要性を確認してください。</span><span class="slide-num"></span></footer>
+</section>
+
+<section class="slide" id="n27-notice" data-layout="Free" data-title="27｜利用停止の通知" data-note="確認に使う連絡先を聞き、操作済みの場合は第一報の例を読み上げます。">
+  <header class="slide-head">
+    <div class="slide-kicker">27　第6章　電子メールとファイル共有</div>
+    <h2 class="slide-title">利用停止の通知は、普段の連絡先で確認する</h2>
+    <p class="slide-lead">差出人の表示名やメールアドレスは偽装できます。一致するだけでは本物と判断できません。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n27-read">
+    <div class="n27-letter">
+      <b>1　情報システム担当<br>notice@example.net</b>
+      <div>件名　本日中に確認しないと利用停止</div>
+      <div>本日 17 時までに利用登録を更新してください。</div>
+      <div>登録を確認する<br>移動先　login.example.net</div>
+    </div>
+    <dl class="n27-verify">
+      <div data-step="1"><dt>差出人</dt><dd>以前から把握している情報システム担当のアドレスと見比べます。</dd></div>
+      <div data-step="2"><dt>用件</dt><dd>期限を切って外部サイトへ誘導しています。リンクは開きません。</dd></div>
+      <div data-step="3"><dt>次の行動</dt><dd>返信せず、庁内の連絡先で情報システム担当に確認します。</dd></div>
+    </dl>
+    </div>
+    <div data-step="4" class="n-band"><b>操作した場合の第一報例</b>　「10 時に『本日中に確認しないと利用停止』というメールを受け取り、リンクを開き、パスワードを入力しました。」</div>
+  </div>
+  <footer class="slide-foot"><span>操作や入力をしたら、時刻、件名、操作内容をすぐに職場の窓口へ報告します。パスワードそのものは伝えません。</span><span class="slide-num"></span></footer>
+</section>
+
+<section class="slide" id="n27-file" data-layout="Free" data-title="27｜予定外の添付" data-note="確認に使う連絡先を聞き、操作済みの場合は第一報の例を読み上げます。">
+  <header class="slide-head">
+    <div class="slide-kicker">27　第6章　電子メールとファイル共有</div>
+    <h2 class="slide-title">「見積書.pdf.exe」の末尾は .exe です</h2>
+    <p class="slide-lead">会場設営会社に見積書を依頼した覚えがありません。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n27-read">
+    <div class="n27-letter">
+      <b>2　会場設営会社<br>sales@example.org</b>
+      <div>件名　変更見積書を送付します</div>
+      <div>先ほどの見積書を訂正します。<br>差し替えをお願いします。</div>
+      <div>添付　見積書.pdf.exe</div>
+    </div>
+    <dl class="n27-verify">
+      <div data-step="1"><dt>差出人</dt><dd>会社名だけで判断せず、以前から把握しているアドレスと見比べます。</dd></div>
+      <div data-step="2"><dt>用件</dt><dd>訂正の依頼ですが、添付は PDF ではなく実行ファイルです。開きません。</dd></div>
+      <div data-step="3"><dt>次の行動</dt><dd>メールに返信せず、以前から使っている電話番号で発注先に照会します。</dd></div>
+    </dl>
+    </div>
+    <div data-step="4" class="n-band"><b>操作した場合の第一報例</b>　「10 時に『変更見積書を送付します』というメールを受け取り、添付ファイルをダブルクリックしました。実行されたかは分かりません。」</div>
+  </div>
+  <footer class="slide-foot"><span>操作や入力をしたら、時刻、件名、操作内容をすぐに職場の窓口へ報告します。パスワードそのものは伝えません。</span><span class="slide-num"></span></footer>
+</section>
+
+<section class="slide" id="n27-reply" data-layout="Free" data-title="27｜会場配置図への返信" data-note="送信済みの依頼と照らし合わせ、通常どおり処理できると判断した根拠を聞きます。">
+  <header class="slide-head">
+    <div class="slide-kicker">27　第6章　電子メールとファイル共有</div>
+    <h2 class="slide-title">送信済みの依頼と返信を照らし合わせる</h2>
+    <p class="slide-lead">見本設営の山田さんに「配置図どおりに机と椅子を設置できるか、4 月 10 日までにお知らせください」と依頼しました。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n27-read">
+    <div class="n27-letter">
+      <b>3　見本設営　山田<br>yamada@example.org</b>
+      <div>件名　Re: 【4 月 10 日まで】市民講座の会場配置図のご確認</div>
+      <div>配置図のとおりに机と椅子を設置できます。</div>
+      <div>添付ファイル・リンクなし</div>
+    </div>
+    <dl class="n27-verify">
+      <div data-step="1"><dt>差出人</dt><dd>依頼先の名前とアドレスが一致しても、内容まで確かめます。</dd></div>
+      <div data-step="2"><dt>用件</dt><dd>設営できるとの回答で、依頼と一致します。新たな操作の要求もありません。</dd></div>
+      <div data-step="3"><dt>次の行動</dt><dd>やり取りに矛盾がなければ通常どおり処理します。違和感があれば、以前から知っている番号に電話します。</dd></div>
+    </dl>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>研修用の架空メールです。疑わしい場合はメールとは別の経路で確認します。</span><span class="slide-num"></span></footer>
+</section>

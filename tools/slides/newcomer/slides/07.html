@@ -1,0 +1,31 @@
+<style>
+  .n07-policy { display:grid; grid-template-columns:6em minmax(0,1fr); gap:.4em; }
+  .n07-policy > strong { display:grid; place-items:center; background:#00685f; color:white; }
+  .n07-policy > strong:first-child { grid-row:span 2; }
+  .n07-policy > strong:last-of-type { background:#13344a; }
+  .n07-rule { display:grid; grid-template-columns:6em minmax(0,1fr); padding:.5em; align-items:center; background:#edf4f6; }
+  .n07-arrow { grid-column:2; text-align:center; color:#00685f; font-weight:bold; }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) :is(.n07-policy,.n07-rule) { grid-template-columns:minmax(0,1fr); }
+    :is([data-view="study"],.no-js) .n07-arrow { grid-column:1; }
+  }
+</style>
+<section class="slide" id="n07" data-layout="Free" data-title="07｜情報セキュリティポリシー" data-note="上の二つと実施手順の違いを示し、所属先の最新版の掲載場所を口頭で案内します。">
+  <header class="slide-head">
+    <div class="slide-kicker">07　第2章　情報セキュリティの基本</div>
+    <h2 class="slide-title">情報セキュリティポリシー</h2>
+    <p class="slide-lead">総務省のガイドラインの例では、基本方針と対策基準がポリシーを構成します。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n07-policy">
+      <strong>ポリシー</strong>
+      <div class="n07-rule"><b>基本方針</b><span>組織として何を守り、どう取り組むか、誰が責任を持つかを定めます。</span></div>
+      <div class="n07-rule" data-step="1"><b>対策基準</b><span>情報の保存・共有や利用権限など、職員や管理者が守るルールを定めます。</span></div>
+      <div class="n07-arrow">↓　基準を日々の操作に具体化</div>
+      <strong>職場の手順</strong>
+      <div class="n07-rule" data-step="2"><b>実施手順</b><span>対策基準に沿って、誰が、いつ、何を、どう確認し、操作するかを定めます。</span></div>
+    </div>
+    <div class="n-band" data-step="3"><b>迷ったら職場の手順を確認します。</b><br>手順を見ても判断できないときは、作業を進める前に上司や担当窓口に相談します。</div>
+  </div>
+  <footer class="slide-foot"><span>職場で使う手順書の名前と、最新版を確認できる場所を確かめましょう。</span><span class="slide-num"></span></footer>
+</section>

@@ -1,0 +1,36 @@
+<style>
+  .n11-link { display:grid; grid-template-columns:1fr auto 2.4fr auto 1.2fr; align-items:center; gap:.5em; text-align:center; color:#13344a; }
+  .n11-link svg { width:3em; vertical-align:middle; }
+  .n11-link b { display:block; padding:.2em 0; }
+  .n11-link strong { display:block; background:#215c96; color:white; padding:.5em; }
+  .n11-link article { border:3px solid #215c96; background:#eef5ff; }
+  .n11-link article div { padding:.6em; }
+  .n11-link article div+div { border-top:2px solid #215c96; }
+  .n11-link aside { grid-column:3; }
+  .n11-link aside b { border:3px solid #13344a; }
+  .n11-link>span { font-size:1.6em; color:#215c96; }
+  @media screen { :is([data-view="study"],.no-js) .n11-link { grid-template-columns:1fr; }
+    :is([data-view="study"],.no-js) .n11-link aside { grid-column:auto; }
+    :is([data-view="study"],.no-js) .n11-link>span { transform:rotate(90deg); justify-self:center; } }
+</style>
+<section class="slide" id="n11" data-layout="Free" data-title="11｜自治体情報セキュリティクラウドの役割" data-note="中央の監視と遮断を説明し、通信の経路と異常の通知先を区別して示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">11　自治体のネットワーク</div>
+    <h2 class="slide-title">自治体情報セキュリティクラウドの役割</h2>
+    <p class="slide-lead">都道府県と市区町村は、各団体の対策に加えてインターネットとの通信を共同で監視し、不審な動きを早く見つけます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n11-link">
+      <div><b><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-hall"/></svg> 県庁</b><b><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-hall"/></svg> 市役所</b><b><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-hall"/></svg> 町役場</b></div>
+      <span>↔</span>
+      <article><strong>自治体情報セキュリティクラウド</strong>
+        <div data-step="1"><b>通信を監視</b>不審な動きを検知</div>
+        <div data-step="2"><b>異常に対応</b>必要に応じて通信を遮断</div>
+      </article>
+      <span>↔</span>
+      <div><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-cloud"/></svg><b>インターネット</b>ウェブ閲覧<br>メールなど</div>
+      <aside data-step="3">クラウドから異常を通知 ↓<b>各団体の担当者</b></aside>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>監視の範囲や異常時の対応は、自治体の構成によって異なります。</span><span class="slide-num"></span></footer>
+</section>

@@ -1,0 +1,36 @@
+<style>
+  .notes-body { white-space: pre-line; overflow-wrap: anywhere; }
+  .arrival { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+  .arrival article { padding: 1em; background: #eaf7f4; border-top: 6px solid #006860; }
+  .arrival article + article { background: #eef5ff; border-color: #215c96; }
+  .arrival h3 { margin: 0 0 .6em; color: #006860; font-size: 1em; }
+  .arrival article + article h3 { color: #215c96; }
+  .arrival b { font-size: 1.2em; line-height: 1.4; }
+  .arrival p { margin: .8em 0 0; }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) .arrival { grid-template-columns: 1fr; }
+  }
+</style>
+<section class="slide" id="intro" data-layout="Free" data-title="序章｜配属初日からできること" data-note="">
+  <header class="slide-head">
+    <div class="slide-kicker">序章　研修の目的</div>
+    <h2 class="slide-title">配属初日からできること</h2>
+    <p class="slide-lead">申請書に書いてもらった住所や連絡先は、仕事のために預かった情報です。二つの場面で、最初に何をするか考えてみましょう。</p>
+  </header>
+  <div class="slide-body">
+    <div class="arrival">
+      <article data-step="1">
+        <h3>情報を渡す前</h3>
+        <b>迷ったら、共有する前に相談する</b>
+        <p>誰に、何のために、どこまで伝えてよいかを確かめます。</p>
+      </article>
+      <article data-step="2">
+        <h3>間違いに気づいたら</h3>
+        <b>分かった範囲で、すぐ報告する</b>
+        <p>すべてを調べ終えるのを待たず、まず職場の連絡先へ知らせます。</p>
+      </article>
+    </div>
+    <p>「$edition」は、$subtitleを扱います。見出しの番号はフル版と共通で、ページ下の通し番号とは異なります。</p>
+  </div>
+  <footer class="slide-foot"><span>職場の具体的な手順や相談先は、配属先で確認しましょう。</span><span class="slide-num"></span></footer>
+</section>
