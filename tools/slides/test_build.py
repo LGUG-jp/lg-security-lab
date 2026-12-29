@@ -18,6 +18,8 @@ STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
 STARTER_OUT = ROOT / "tools/slides/starter/starter_view.html"
 PATTERNS_SRC = ROOT / "tools/slides/patterns/patterns.src.html"
 PATTERNS_OUT = ROOT / "tools/slides/patterns/patterns_view.html"
+NEWCOMER_SRC = ROOT / "tools/slides/patterns/newcomer.src.html"
+NEWCOMER_OUT = ROOT / "tools/slides/patterns/newcomer_view.html"
 PUB_V11_SRC = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html"
 PUB_V11_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html"
 PUB_V11_EDIT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.html"
@@ -57,8 +59,9 @@ class SlideBuilderTests(unittest.TestCase):
         # Generated starter_view.html must match --check
         rc = slide_build.main(["--check", str(STARTER_SRC), "-o", str(STARTER_OUT)])
         self.assertEqual(rc, 0)
-        rc = slide_build.main(["--check", str(PATTERNS_SRC), "-o", str(PATTERNS_OUT)])
-        self.assertEqual(rc, 0)
+        for src, out in ((PATTERNS_SRC, PATTERNS_OUT), (NEWCOMER_SRC, NEWCOMER_OUT)):
+            with self.subTest(src=src):
+                self.assertEqual(slide_build.main(["--check", str(src), "-o", str(out)]), 0)
 
     def test_check_fails_when_output_tampered(self) -> None:
         with tempfile.TemporaryDirectory() as td:

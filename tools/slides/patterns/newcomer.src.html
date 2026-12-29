@@ -1,0 +1,337 @@
+<script type="application/json" id="deck-meta">
+{
+  "title": "新入職員向け ICT・情報セキュリティ基礎研修｜比較用試作版（正式教材ではありません）",
+  "pill": "試作版 v0.1",
+  "theme": "onboarding",
+  "material_version": "v0.1",
+  "reference_date": "2026年12月29日",
+  "license_content": "CC BY 4.0（LG-Security-Lab、原案 yu-k5）",
+  "license_code": "MIT License"
+}
+</script>
+
+<template id="deck-sources">
+  <p>試作版 v0.1（2026年12月29日）。正式教材ではありません。原案（初版企画・制作）：@yu-k5「自治体職員のための ICT・情報セキュリティ基礎研修　全国共通版」<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">Draft PR #146</a>。</p>
+  <p>LG-Security-Lab が <a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/notes.json">講師ノート</a>と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/SOURCES.md">出典一覧</a>（内容基準日：2026年12月27日）から表紙と本編 9 枚を再構成。場面は架空で、図は今回描き起こしました。</p>
+  <p>参照資料（2026年12月29日確認）：02 Microsoft「<a href="https://support.microsoft.com/ja-jp/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows">Windows の一般的なファイル名拡張子</a>」。06・12・13・20・34・35 総務省「<a href="https://www.soumu.go.jp/main_content/001068239.pdf">地方公共団体における情報セキュリティポリシーに関するガイドライン</a>」令和8年3月版（PDF 45、60、66、68、139〜140、146、154、156〜161 頁）。34・35 IPA「<a href="https://www.ipa.go.jp/security/economics/practices_navi/practice228.html">従業員の初動対応の規定</a>」は企業の例です。配置、メール文面、第一報の例、配属時の確認事項は研修用の提案です。所属先の規程を優先してください。</p>
+  <p>Copyright (c) 2026 LGUG-jp and contributors。本文・独自図解：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
+  <details lang="en">
+    <summary>MIT License — Copyright (c) 2026 LGUG-jp and contributors</summary>
+    <p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+    <p>The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.</p>
+    <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</p>
+  </details>
+</template>
+
+<style id="deck-style">
+  .slide-body { font-size: var(--fs-body); line-height: 1.55; }
+  .hero-meta, .hero-eyebrow { font-size: var(--fs-caption); }
+  .hero-meta .slide-num { color: var(--ink-on-dark); }
+  .n-pair { display: grid; grid-template-columns: 2fr 3fr; gap: 3em; align-items: center; }
+  .n-key { color: var(--theme-primary); font-size: 1.45em; font-weight: 800; }
+  .n-band { background: var(--theme-soft); border-inline-start: .25em solid var(--theme-primary); padding: .85em 1em; }
+  .n-lines > div { padding: .8em 0; border-bottom: 2px solid var(--border-subtle); }
+  .n-lines strong { display: block; font-size: 1.18em; color: var(--theme-primary); }
+  .n-file { display: flex; align-items: center; justify-content: center; gap: .5em; font-size: 2.25em; padding: .8em 0; font-weight: 800; background: var(--surface-subtle); }
+  .n-file svg { width: 1.5em; }
+  .n-file b { color: var(--sem-danger); border-bottom: .1em solid; }
+  .n-zones { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .n-zones > div { padding: 1.1em; }
+  .n-zones > div + div { border-inline-start: 3px dashed var(--theme-accent); }
+  .n-zones h3 { font-size: 1em; }
+  .n-zones strong { display: block; font-size: 1.4em; margin-block: .5em; color: var(--theme-primary); }
+  .n-zones p { padding: .65em; border-top: 4px solid var(--theme-primary); background: var(--theme-soft); }
+  .n-model { display: grid; grid-template-columns: .6fr 1fr 1.25fr 1.55fr; align-items: center; font-size: var(--fs-compact); line-height: 1.4; }
+  .n-model em { font-style: normal; font-weight: 700; padding-inline: .18em; border: 2px solid var(--theme-dark); }
+  .n-model mark { color: var(--theme-dark); background: var(--theme-accent-bright); }
+  .n-model > span { padding-inline: .65em; border-inline-start: 2px dashed var(--theme-primary); }
+  .n-model b, .n-mail strong { display: block; }
+  .n-model b { color: var(--theme-primary); }
+  .n-mail { display: grid; grid-template-columns: 1.2fr 2fr; align-items: start; gap: 1em; }
+  .n-mail h3 { border-bottom: 2px solid currentColor; padding-bottom: .35em; margin-bottom: .45em; }
+  .n-mail p + p { margin-top: .5em; }
+  .n-speech { margin: 0; border-radius: 0 1em 1em 1em; padding: .85em 1.15em; background: var(--theme-soft); border: 2px solid var(--theme-primary); font-size: 1.2em; }
+  @media screen {
+    .js-ready[data-view="present"] .n-zones p.is-focus { outline: 4px solid var(--theme-primary); outline-offset: 4px; }
+    .js-ready[data-view="present"] .n-model {
+      grid-template-columns: 1fr 1fr;
+      gap: 1em;
+      padding: 1.2em;
+      text-align: center;
+      font-size: 1.2em;
+    }
+    .js-ready[data-view="present"] .n-model > :is(h3, span:last-child) {
+      grid-column: 1 / -1;
+      border: none;
+      font-size: var(--fs-body);
+    }
+    .js-ready[data-view="present"] .n-model > span:nth-child(2) { border: none; }
+    .js-ready[data-view="present"] .n-model b { margin-bottom: .6em; }
+    .js-ready[data-view="present"] .n-mail { padding: 1.4em; font-size: 1.12em; }
+    :is([data-view="study"], .no-js) .slide-body { --fs-body: 1rem; --fs-compact: .96rem; }
+    :is([data-view="study"], .no-js) :is(.n-pair, .n-zones, .n-model, .n-mail) { grid-template-columns: 1fr; gap: 1em; }
+    :is([data-view="study"], .no-js) .n-zones > div { padding: .75em 0; }
+    :is([data-view="study"], .no-js) .n-zones > div + div { border-inline-start: 0; border-top: 3px dashed var(--theme-accent); }
+    :is([data-view="study"], .no-js) .n-pair svg { max-width: 22em; margin: auto; }
+    :is([data-view="study"], .no-js) .n-file { font-size: 1.35em; flex-wrap: wrap; }
+  }
+</style>
+
+<section class="slide layout-hero is-active" id="n00" data-title="00 表紙｜新入職員向け基礎研修" data-layout="Hero"
+  data-note="比較用の抜粋です。番号はフル版の管理番号です。パソコンの操作を覚えるだけでなく、窓口で預かった情報をどう扱うか、一緒に考えると伝えます。">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">新入職員向け　基礎研修</div>
+      <h1 class="hero-title">ICT と<br>情報セキュリティ</h1>
+      <p class="hero-sub">住民から預かった情報を、窓口からメールの送信までどう守りますか。</p>
+    </div>
+    <svg viewBox="0 0 520 440" width="100%" height="auto" aria-hidden="true">
+      <circle cx="260" cy="220" r="206" fill="var(--theme-soft)" opacity=".13"/>
+      <path d="M68 198L260 52L452 198V364H68Z" fill="var(--theme-dark)" stroke="white" stroke-width="3"/>
+      <rect x="130" y="80" width="260" height="245" rx="12" fill="white"/>
+      <g fill="var(--theme-primary)"><circle cx="201" cy="143" r="24"/><path d="M157 207Q201 132 245 207Z"/></g>
+      <path d="M264 144H356M264 180H335" stroke="var(--theme-primary)" stroke-width="10"/>
+      <path d="M68 198L260 310L452 198V364H68Z" fill="var(--theme-primary)" stroke="white" stroke-width="3"/>
+      <path d="M68 364L220 285M452 364L300 285" stroke="white" stroke-width="3"/>
+      <circle cx="391" cy="327" r="69" fill="var(--theme-accent-bright)"/>
+      <path d="M360 326L382 349L426 303" stroke="var(--theme-dark)" stroke-width="12" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <footer class="hero-meta"><strong>比較用試作版 v0.1</strong><span>正式教材ではありません</span><span>表紙と本編 9 枚を抜粋</span><span class="slide-num">1 / 10</span></footer>
+</section>
+
+<section class="slide" id="n02" data-title="02 添付ファイルの末尾" data-layout="Statement"
+  data-note="会場図を PDF で受け取る予定です。まず見えている範囲だけで判断を聞きます。次に末尾を表示して読み上げてもらい、もう一度進めて、開かずに相談する理由を確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">02　添付ファイル</div>
+    <h2 class="slide-title">開く前に、ファイル名を最後まで読む</h2>
+    <p class="slide-lead">会場図の PDF が届く予定です。メールの添付欄で名前の一部しか見えないとき、書類だと判断できますか。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-file">
+      <svg viewBox="0 0 80 96" width="100%" height="auto" aria-hidden="true">
+        <path d="M9 4H50L71 25V92H9ZM50 4V25H71M23 47H57M23 63H49" fill="none" stroke="var(--theme-primary)" stroke-width="4"/>
+      </svg>
+      <span>会場図.pdf<b data-step="2">.exe</b></span>
+    </div>
+    <p data-step="1">最後の点から後ろが<strong>拡張子</strong>です。ファイルの種類を見分ける手掛かりになります。</p>
+    <div data-step="3" class="n-band">この例は<strong>二重拡張子</strong>です。末尾の .exe はプログラムを実行できる形式です。<br>予定していた PDF とは違うので、開かずに職場の相談先に知らせます。</div>
+  </div>
+  <footer class="slide-foot"><span>拡張子が予定どおりでも、安全とは限りません。</span><span class="slide-num">2 / 10</span></footer>
+</section>
+
+<section class="slide" id="n06" data-title="06 情報セキュリティの三つの観点" data-layout="Split"
+  data-note="定義を読み、図の上から時計回りに三つの観点を指します。同じ名簿でも、誰が見たか、内容が正しいか、必要なときに開けるかで、困る理由が違うことを確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">06　情報セキュリティ</div>
+    <h2 class="slide-title">名簿を守るには、漏らさないだけでは足りない</h2>
+    <p class="slide-lead">許可を受けた人が、正確で欠けのない情報を必要なときに使える状態を保ちます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-pair">
+      <svg viewBox="0 0 500 430" width="100%" height="auto" role="img">
+        <title>講座の名簿に必要な三つの条件。機密性、完全性、可用性。</title>
+        <path d="M250 65L417 352H83Z" fill="var(--theme-soft)" stroke="var(--theme-primary)" stroke-width="3"/>
+        <g fill="var(--theme-primary)"><circle cx="250" cy="73" r="72"/><circle cx="418" cy="352" r="72"/><circle cx="82" cy="352" r="72"/></g>
+        <g fill="white" font-size="32" font-weight="700" text-anchor="middle"><text x="250" y="85">機密性</text><text x="418" y="364">完全性</text><text x="82" y="364">可用性</text><text x="250" y="264" fill="var(--theme-dark)">名簿</text></g>
+      </svg>
+      <div class="n-lines">
+        <div><strong>機密性　誰が見られるか</strong>講座の案内は公開しても、申込者の名簿は担当者だけで扱います。</div>
+        <div><strong>完全性　内容を正しく保てるか</strong>申込者の氏名が書き換えられたり消えたりすると、会場で本人を確認できません。</div>
+        <div><strong>可用性　いつ使えるか</strong>名簿が正しくても、受付開始時に開けないと参加者を待たせます。</div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>市民講座の受付を例にしています。</span><span class="slide-num">3 / 10</span></footer>
+</section>
+
+<section class="slide" id="n12" data-title="12 三層分離の境界" data-layout="Process"
+  data-note="左から業務を一つずつ指し、説明を進めます。特定通信は隣の領域への抜け道ではありません。破線で止まり、ウェブで見た資料を自由に庁内へ移せるかを聞きます。端末が 3 台必要という意味ではありません。">
+  <header class="slide-head">
+    <div class="slide-kicker">12　三層分離</div>
+    <h2 class="slide-title">業務ごとに領域を分け、事故の影響を抑える</h2>
+    <p class="slide-lead">ウェブ閲覧中に問題が起きても、住民記録まで影響が広がりにくいようにします。破線はデータを自由に移せない境界です。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-zones">
+      <div><h3>1　マイナンバー利用事務系</h3><strong>住民記録を扱う</strong><p data-step="1">住基ネットとの通信など、相手や経路、通信方法を限定した「特定通信」だけを認めます。</p></div>
+      <div><h3>2　LGWAN 接続系</h3><strong>庁内文書を作る</strong><p data-step="2">LGWAN は自治体などを結ぶ行政専用のネットワークです。この例ではここで文書を作ります。</p></div>
+      <div><h3>3　インターネット接続系</h3><strong>ウェブを閲覧する</strong><p data-step="3">公開資料が読めても、庁内に取り込むには職場が定めた受け渡しの手順に従います。</p></div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>業務の配置例です。領域の数と端末の台数は別です。</span><span class="slide-num">4 / 10</span></footer>
+</section>
+
+<section class="slide" id="n13" data-title="13 ネットワーク構成の比較" data-layout="Comparison"
+  data-note="住民記録の領域は分けたまま、残りの二つを比べます。α、β、β′の順に主端末と文書管理の位置を追い、α′で接続先の制限を補います。モデル名の暗記より、配属先で使う画面の確認を促します。">
+  <header class="slide-head">
+    <div class="slide-kicker">13　ネットワークの配置例</div>
+    <h2 class="slide-title">普段使う端末と文書管理の場所は、職場によって違う</h2>
+    <p class="slide-lead">住民記録は別の領域に置いたままです。会議資料を作る主な端末（主端末）と、開催通知を決裁する文書管理の位置を比べます。</p>
+  </header>
+  <div class="slide-body">
+    <div data-exercise="switch">
+      <label class="exercise-controls">構成を選ぶ
+        <select data-choice>
+          <option value="alpha">α（アルファ）</option>
+          <option value="alpha-plus">α′（アルファダッシュ）</option>
+          <option value="beta">β（ベータ）</option>
+          <option value="beta-plus">β′（ベータダッシュ）</option>
+        </select>
+      </label>
+      <div class="exercise-results" aria-live="polite" aria-atomic="true">
+        <div data-panel="alpha" class="n-model"><h3>α モデル</h3><span><b>LGWAN 接続系</b><em>主端末</em>・<mark>文書管理</mark></span><span><b>インターネット接続系</b>ウェブ閲覧</span><span>ウェブの画面を主端末に転送して閲覧します。</span></div>
+        <div data-panel="alpha-plus" class="n-model"><h3>α′ モデル</h3><span><b>LGWAN 接続系</b><em>主端末</em>・<mark>文書管理</mark></span><span><b>インターネット接続系</b>ウェブ閲覧</span><span>α に加え、接続先を限定し、主端末から許可されたクラウドを利用します。</span></div>
+        <div data-panel="beta" class="n-model"><h3>β モデル</h3><span><b>LGWAN 接続系</b><mark>文書管理</mark></span><span><b>インターネット接続系</b><em>主端末</em>・ウェブ閲覧</span><span>文書管理の画面を主端末に転送して使います。</span></div>
+        <div data-panel="beta-plus" class="n-model"><h3>β′ モデル</h3><span><b>LGWAN 接続系</b>LGWAN メールなど</span><span><b>インターネット接続系</b><em>主端末</em>・<mark>文書管理</mark>・ウェブ閲覧</span><span>文書管理も主端末と同じ領域です。一般公開はしません。</span></div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>構成の違いで、移行の順番ではありません。配属先で使える端末と接続先を確認しましょう。</span><span class="slide-num">5 / 10</span></footer>
+</section>
+
+<section class="slide" id="n20" data-title="20 窓口の場所探し" data-layout="Free"
+  data-note="架空の窓口です。最初の 20 秒は来庁者の目線で観察し、次に職員の立場で対処を聞きます。挙がった場所を図か一覧で選び、全回答で振り返ります。リセットでやり直せます。">
+  <header class="slide-head">
+    <div class="slide-kicker">20　場所探し｜架空の窓口</div>
+    <h2 class="slide-title">席を離れる前に、どこを片付けますか</h2>
+    <p class="slide-lead">市民講座の受付担当者が席を外しました。来庁者から何が見えますか。机の上のスマートフォンは職員の私物です。</p>
+  </header>
+  <div class="slide-body">
+    <div data-exercise="spots">
+      <div class="exercise-map">
+        <svg viewBox="0 0 720 460" width="100%" height="auto" role="img">
+          <title>無人の窓口。奥に 1 画面の申込者一覧、左手前に 2 受付票、右に 3 私物のスマートフォン。</title>
+          <rect width="720" height="460" rx="16" fill="var(--theme-soft)"/>
+          <path d="M0 236H720V460H0Z" fill="#f5e5ce"/>
+          <path d="M0 236H720M0 437H720" stroke="var(--theme-accent)" stroke-width="3"/>
+          <g stroke="var(--theme-dark)" stroke-width="4" fill="white" stroke-linejoin="round">
+            <path d="M194 213V261H148V276H351V261H305V213Z"/>
+            <rect x="48" y="28" width="403" height="199" rx="16"/>
+            <path d="M70 293H325L364 420H109Z"/>
+            <path d="M480 249L590 229L661 384L550 404Z" fill="var(--theme-dark)"/>
+          </g>
+          <path d="M500 264L582 248L637 367L555 383Z" fill="var(--theme-soft)"/>
+          <path d="M79 113H277M79 146H239M79 179H289M118 365H211M126 388H188" stroke="var(--theme-primary)" stroke-width="8"/>
+          <g font-size="30" font-weight="700" fill="var(--theme-dark)"><text x="78" y="79">1 画面｜申込者一覧</text><text x="102" y="338">2 受付票</text><text x="485" y="193">3 私物スマホ</text></g>
+        </svg>
+        <button type="button" data-spot="1" style="left:52%;top:32%" aria-label="1 画面">1</button>
+        <button type="button" data-spot="2" style="left:40%;top:78%" aria-label="2 受付票">2</button>
+        <button type="button" data-spot="3" style="left:79%;top:69%" aria-label="3 私物スマホ">3</button>
+      </div>
+      <div>
+        <div class="exercise-controls" role="group" aria-label="確認する場所">
+          <button type="button" data-spot="1">1 画面</button>
+          <button type="button" data-spot="2">2 受付票</button>
+          <button type="button" data-spot="3">3 私物スマホ</button>
+        </div>
+        <div class="exercise-controls">
+          <button type="button" data-action="hint">ヒント</button>
+          <button type="button" data-action="all">全回答</button>
+          <button type="button" data-action="reset">リセット</button>
+        </div>
+        <div class="exercise-results" aria-live="polite" aria-atomic="true">
+          <p data-prompt>図か一覧の番号を選ぶと、理由と対処を確認できます。</p>
+          <p data-hint>ヒント：読めてしまう情報のほか、撮影できる機器にも注目します。</p>
+          <p data-answer="1"><strong>1 画面</strong>　申込者の一覧が見えます。席を離れる前に画面をロックします。</p>
+          <p data-answer="2"><strong>2 受付票</strong>　窓口から記入内容が読めます。指定の場所にしまいます。</p>
+          <p data-answer="3"><strong>3 私物スマホ</strong>　受付票を撮影せず、私物は職場のルールに従って保管します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>次に席を離れるとき、自分の机を来庁者の側から見てみましょう。</span><span class="slide-num">6 / 10</span></footer>
+</section>
+
+<section class="slide" id="n25" data-title="25 依頼メールの改善前後" data-layout="Comparison"
+  data-note="まず設営業者の立場で、何を確認していつ返せばよいか聞きます。改善後に切り替え、件名、依頼内容、返信期限の順に指します。外部の人は庁内の事情を知らないことを伝えます。">
+  <header class="slide-head">
+    <div class="slide-kicker">25　業務メール｜架空の依頼</div>
+    <h2 class="slide-title">何を確認して、いつまでに返信してほしいかを書く</h2>
+    <p class="slide-lead">講座の会場設営を事業者に頼みます。依頼を受けた人は、このメールだけで次の作業が分かるでしょうか。</p>
+  </header>
+  <div class="slide-body">
+    <div data-exercise="switch">
+      <label class="exercise-controls">依頼メールを切り替える
+        <select data-choice><option value="before">改善前</option><option value="after">改善後</option></select>
+      </label>
+      <div class="exercise-results" aria-live="polite" aria-atomic="true">
+        <div data-panel="before" class="n-mail">
+          <h3>改善前｜件名：確認お願いします</h3>
+          <div><p>配置図を添付します。<br>これで大丈夫ですか？　急ぎでお願いします。</p></div>
+        </div>
+        <div data-panel="after" class="n-mail">
+          <h3>改善後｜件名：市民講座の机と椅子の配置確認（4 月 10 日まで）</h3>
+          <div><p>見本設営　ご担当者様<br>見本町の市民講座担当です。</p><p>添付の配置図どおりに机と椅子を並べられるか、<strong>4 月 10 日 15 時までにこのメールにご返信ください。</strong></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>送信前に、宛先と添付した配置図の中身も確認します。</span><span class="slide-num">7 / 10</span></footer>
+</section>
+
+<section class="slide" id="n34" data-title="34 演習｜送信後に気づいたら" data-layout="Scenario"
+  data-note="ここで進行を止めます。個人で考えてから、隣の人と最初の行動と第一報を練習してもらいます。全展開や印刷でも、このページで発話を終えるまで次を見ないよう案内します。">
+  <header class="slide-head">
+    <div class="slide-kicker">34　初動を考える｜架空の場面</div>
+    <h2 class="slide-title">送った案内に、別のファイルが付いていました</h2>
+    <p class="slide-lead">午前 9 時ごろ、市民講座の参加者に案内をメールで送りました。次のグループに送る直前、送信済みのメールを見返しました。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-pair">
+      <div class="n-lines">
+        <div>送る予定だったもの<strong>会場の配置図</strong></div>
+        <div>実際に添付したもの<strong>申込者の名簿</strong>8 人分の氏名と電話番号</div>
+      </div>
+      <div>
+        <p>何件の宛先に送ったかは、まだ確認できていません。誰かが名簿を開いたかも分かりません。</p>
+        <p class="n-key">まず、何をしますか。<br>誰に、どう伝えますか。</p>
+        <p>市民講座の担当者として、最初の行動を決めてください。次のページを見る前に、職場への第一報を声に出してみましょう。</p>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>二人で練習するときは、職員役と受付役に分かれます。一人でも声に出して練習できます。</span><span class="slide-num">8 / 10</span></footer>
+</section>
+
+<section class="slide" id="n35" data-title="35 演習｜第一報を伝える" data-layout="Explanation" data-step-start="0"
+  data-note="職員役が第一報を伝えるまで進めません。受付役は『知らせてくれてありがとう。今分かっていることから聞かせてください』と返します。次へで発話例、さらに次へで解説を示します。職場の連絡先と不在時の経路を案内します。">
+  <header class="slide-head">
+    <div class="slide-kicker">35　第一報の練習｜架空の場面</div>
+    <h2 class="slide-title">自分の第一報と例を比べましょう</h2>
+    <p class="slide-lead">受付役の立場で、何が起きたか、どこまで対応したかが伝わったかを振り返ります。</p>
+  </header>
+  <div class="slide-body">
+    <p class="n-key">送信先の件数が分かるまで、連絡を待ちますか。</p>
+    <blockquote class="n-speech" data-step="1"><strong>第一報の例</strong><br>「市民講座の担当です。午前 9 時ごろ、参加者に配置図の代わりに 8 人分の氏名と電話番号が載った名簿を送りました。送信先の件数と閲覧の有無は確認中です。追加の送信を止め、送信済みメールは残しています。」</blockquote>
+    <div data-step="2"><strong>8 人は名簿に載った人数で、送信先の件数ではありません。</strong><br>不明な点があっても、分かった事実と取った対応をすぐに伝えます。名簿は添付し直さず、新しく分かったことを後から補います。</div>
+  </div>
+  <footer class="slide-foot"><span>職場で定めた上司や事故受付窓口への第一報です。組織が判断する外部報告とは別です。</span><span class="slide-num">9 / 10</span></footer>
+</section>
+
+<section class="slide" id="n38" data-title="38 まとめ｜配属先で確認すること" data-layout="Statement"
+  data-note="急いで名簿を送るよう頼まれた場面に戻ります。人数だけで足りる場合もあります。所属先の規程で共有方法と承認手順を確認し、相談先、第一報先、不在時の経路をどこで調べるか聞いて締めます。">
+  <header class="slide-head">
+    <div class="slide-kicker">38　配属初日に</div>
+    <h2 class="slide-title">「急いで名簿を送って」と頼まれたら</h2>
+  </header>
+  <div class="slide-body">
+    <div class="n-lines">
+      <div><strong>送る前に、いったん手を止める</strong>相手に必要なのが人数だけなら、名簿は送りません。宛先、添付の中身、必要な承認を確認します。</div>
+      <div><strong>迷ったら相談する。誤送信を疑ったら、すぐに知らせる</strong>送信済みの記録を残し、不明なことは「確認中」と伝えます。</div>
+    </div>
+    <div class="n-band"><p class="n-key">配属先で、連絡先を確認しましょう。</p>共有前の相談先、事故の第一報先、担当者が不在のときの連絡方法の三つです。</div>
+  </div>
+  <footer class="slide-foot"><span>所属先の最新の情報セキュリティポリシーと事故対応手順で確認してください。</span><span class="slide-num">10 / 10</span></footer>
+</section>

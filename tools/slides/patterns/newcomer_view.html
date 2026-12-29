@@ -1,0 +1,3577 @@
+<!DOCTYPE html>
+<!--
+  GENERATED FILE — DO NOT EDIT DIRECTLY.
+  Source: tools/slides/patterns/newcomer.src.html
+  Material Version: v0.1
+  Slide Foundation Version: 1.3.0
+  Build: python3 tools/slides/build.py tools/slides/patterns/newcomer.src.html -o <output.html>
+-->
+<html lang="ja" class="no-js" data-theme="onboarding" data-view="study" data-show-layout-labels="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="lgsl-material-version" content="v0.1">
+<meta name="lgsl-foundation-version" content="1.3.0">
+<title>新入職員向け ICT・情報セキュリティ基礎研修｜比較用試作版（正式教材ではありません）</title>
+<style>
+@layer tokens, base, layouts, components, deck, modes, print;
+
+/* LG-Security-Lab Common Slide Foundation — Design Tokens */
+@layer tokens {
+  :root {
+    /* Neutral Surfaces & Ink */
+    --surface-page: #f4f6f9;
+    --surface-slide: #ffffff;
+    --surface-subtle: #f8fafc;
+    --surface-muted: #eef2f7;
+    --ink-primary: #102033;
+    --ink-secondary: #3b4e63;
+    --ink-muted: #5a6d82;
+    --ink-on-dark: #ffffff;
+    --ink-on-dark-muted: rgba(255, 255, 255, 0.84);
+    --border-subtle: #d6e0ea;
+    --border-strong: #9fb2c7;
+
+    /* Semantic Status Colors (color + label/icon required) */
+    --sem-danger: #b91c1c;
+    --sem-danger-bg: #fdecec;
+    --sem-danger-bd: #f5c2c2;
+    --sem-warn: #b45309;
+    --sem-warn-bg: #fef4e6;
+    --sem-warn-bd: #f5d3a3;
+    --sem-ok: #157347;
+    --sem-ok-bg: #eaf7ef;
+    --sem-ok-bd: #b7e3c8;
+    --sem-info: #1d4ed8;
+    --sem-info-bg: #ecf3ff;
+    --sem-info-bd: #bfd5ff;
+
+    /* Theme Defaults (overridden by themes.css) */
+    --theme-dark: #13263e;
+    --theme-primary: #1d4673;
+    --theme-accent: #0f766e;
+    --theme-accent-bright: #7ee2d8;
+    --theme-soft: #e6f5f3;
+
+    /* Stage & Scale */
+    --stage-w: 1600px;
+    --stage-h: 900px;
+    --stage-scale: 1;
+    --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Type Scale (Presentation 1600x900 base) */
+    --fs-hero: 64px;
+    --fs-title: 40px;
+    --fs-lead: 23px;
+    --fs-body: 26px;
+    --fs-compact: 21px;
+    --fs-caption: 18px;
+    --fs-kpi: 62px;
+
+    /* Type Scale (Self-Study / Mobile Vertical Scroll) */
+    --fs-study-kicker: 0.875rem;
+    --fs-study-title: clamp(1.3rem, 1.1rem + 1.2vw, 1.85rem);
+    --fs-study-lead: clamp(0.95rem, 0.9rem + 0.35vw, 1.125rem);
+    --fs-study-h3: 1.1rem;
+    --fs-study-body: 0.96rem;
+    --fs-study-small: 0.85rem;
+
+    /* Radius & Shadows */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --shadow-card: 0 2px 10px rgba(16, 32, 51, 0.06);
+    --shadow-stage: 0 24px 64px rgba(10, 22, 38, 0.28);
+
+    /* Motion */
+    --t-fast: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    --t-med: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — Theme Presets */
+@layer tokens {
+  [data-theme="ai-vuln"] {
+    --theme-dark: #13263e;
+    --theme-primary: #1d4673;
+    --theme-accent: #0f766e;
+    --theme-accent-bright: #7ee2d8;
+    --theme-soft: #e6f5f3;
+  }
+
+  [data-theme="general"] {
+    --theme-dark: #0b1e3a;
+    --theme-primary: #1557a0;
+    --theme-accent: #0369a1;
+    --theme-accent-bright: #7dd3fc;
+    --theme-soft: #ebf5ff;
+  }
+
+  [data-theme="management"] {
+    --theme-dark: #361425;
+    --theme-primary: #7a2044;
+    --theme-accent: #9f2854;
+    --theme-accent-bright: #f9a8d4;
+    --theme-soft: #fdf2f6;
+  }
+
+  [data-theme="onboarding"] {
+    --theme-dark: #1b3040;
+    --theme-primary: #156e55;
+    --theme-accent: #b45309;
+    --theme-accent-bright: #fcd34d;
+    --theme-soft: #eaf7f2;
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — Base & Accessibility */
+@layer base {
+  /* 印刷・縦表示の全展開でも、構成から外したページは表示しない。 */
+  .slide[data-omitted] { display: none !important; }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, p, ul, ol, dl, figure {
+    margin: 0;
+  }
+
+  ul, ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  svg {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  button, select {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  a {
+    color: var(--theme-primary);
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--theme-accent);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — 9 Slide Layouts */
+@layer layouts {
+  .slide {
+    background: var(--surface-slide);
+    color: var(--ink-primary);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 46px 64px 34px;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide-body {
+    display: grid;
+    align-content: center;
+    gap: 22px;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  /* 1. HERO (Cover / Chapter Divider) */
+  .slide.layout-hero {
+    background: linear-gradient(135deg, var(--theme-dark) 0%, var(--theme-primary) 58%, var(--theme-accent) 135%);
+    color: var(--ink-on-dark);
+    grid-template-rows: 1fr auto;
+    padding: 68px 80px 44px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-block-end: 24px;
+  }
+
+  .hero-title {
+    font-size: var(--fs-hero);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-block-end: 20px;
+  }
+
+  .hero-title .accent-line {
+    color: var(--theme-accent-bright);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 25px;
+    color: var(--ink-on-dark-muted);
+    line-height: 1.55;
+    max-inline-size: 32em;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    padding-block-start: 22px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 16px;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .hero-meta strong {
+    color: #ffffff;
+    font-weight: 700;
+    margin-inline-end: 6px;
+  }
+
+  /* 2. STATEMENT (Core Message + 3-Point Strip) */
+  .statement-banner {
+    padding: 28px 34px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(90deg, var(--theme-soft) 0%, #ffffff 100%);
+    border: 2px solid var(--theme-primary);
+    display: grid;
+    gap: 10px;
+  }
+
+  .statement-banner .big-claim {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--theme-dark);
+    line-height: 1.32;
+  }
+
+  .statement-banner p {
+    font-size: 21px;
+    color: var(--ink-secondary);
+  }
+
+  .strip-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .strip-item {
+    padding: 20px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 4px solid var(--theme-accent);
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .strip-item .eyebrow {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--theme-accent);
+  }
+
+  .strip-item h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .strip-item p {
+    font-size: 20px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+
+  /* 3. SPLIT (2-Column Text + Diagram/KPI) */
+  .split-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 36px;
+    align-items: stretch;
+  }
+
+  .split-grid > .layer-stack,
+  .split-grid > .q-list {
+    display: grid;
+    align-content: stretch;
+  }
+
+  .split-grid > .pane-stack {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 14px;
+    align-content: stretch;
+  }
+
+  .split-grid > .pane-stack.is-tco {
+    grid-template-rows: auto 1fr;
+  }
+
+  .split-grid > .pane-stack > .tco-list {
+    display: grid;
+    align-content: stretch;
+  }
+
+  .split-grid > .side-brief,
+  .split-grid > .tco-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .split-grid.is-42-58 { grid-template-columns: 0.84fr 1.16fr; }
+  .split-grid.is-48-52 { grid-template-columns: 0.96fr 1.04fr; }
+
+  .layer-stack {
+    display: grid;
+    gap: 14px;
+  }
+
+  .layer-item {
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-primary);
+    transition: opacity var(--t-fast), transform var(--t-fast), border-color var(--t-fast), background var(--t-fast);
+  }
+
+  .layer-item.is-focus {
+    background: var(--theme-soft);
+    border-color: var(--theme-accent);
+    border-inline-start-color: var(--theme-accent);
+  }
+
+  .layer-item .tag {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--theme-accent);
+    margin-block-end: 4px;
+    display: block;
+  }
+
+  .layer-item h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-block-end: 6px;
+  }
+
+  .layer-item p {
+    font-size: 20px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  .diagram-panel {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    display: grid;
+    place-items: center;
+  }
+
+  .svg-layer {
+    transition: opacity var(--t-med), filter var(--t-med);
+  }
+
+  .svg-layer.is-dim {
+    opacity: 0.22;
+  }
+
+  .svg-layer.is-lit {
+    opacity: 1;
+    filter: drop-shadow(0 4px 10px rgba(15, 118, 110, 0.25));
+  }
+
+  /* 4. COMPARISON (Multi-Axis Rows) */
+  .axis-matrix {
+    display: grid;
+    gap: 16px;
+  }
+
+  .axis-row {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 26px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-primary);
+    box-shadow: var(--shadow-card);
+  }
+
+  .axis-head .num {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--theme-accent);
+    letter-spacing: 0.08em;
+  }
+
+  .axis-head h3 {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .axis-head p {
+    font-size: 16px;
+    color: var(--ink-muted);
+    margin-block-start: 2px;
+  }
+
+  .axis-body {
+    display: grid;
+    gap: 10px;
+    font-size: 21px;
+    color: var(--ink-secondary);
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* 5. PROCESS (Phase Bar + Step Rail) */
+  .process-rail {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .process-rail.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .process-rail.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .phase-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr;
+    gap: 14px;
+    margin-block-end: 6px;
+  }
+
+  .phase-pill {
+    text-align: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .proc-node {
+    padding: 18px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 8px;
+    position: relative;
+  }
+
+  .proc-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .proc-num {
+    inline-size: 34px;
+    block-size: 34px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .proc-node h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.3;
+  }
+
+  .proc-node p {
+    font-size: 16.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  /* 6. SCENARIO (Case / Workshop Setup — Exercise separate from Answer) */
+  .scenario-card {
+    padding: 22px 26px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-primary);
+    display: grid;
+    gap: 10px;
+  }
+
+  .scenario-card h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .scenario-card p,
+  .scenario-card li {
+    font-size: 19px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .prompt-list {
+    display: grid;
+    gap: 8px;
+    font-size: 19px;
+    color: var(--ink-primary);
+  }
+
+  /* 7. EXPLANATION (Answer / Breakdown / Structured Table) */
+  .explain-grid {
+    display: grid;
+    gap: 18px;
+  }
+
+  /* 8. REFERENCE (Glossary / Resource Directory) */
+  .glossary-cats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 24px;
+  }
+
+  .gloss-group {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .gloss-cat-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--theme-primary);
+    padding-block-end: 4px;
+    border-block-end: 2px solid var(--theme-accent);
+  }
+
+  .gloss-dl { display: grid; gap: 8px; }
+
+  .gloss-row {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .gloss-row dt {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    margin-block-end: 2px;
+  }
+
+  .gloss-row dd {
+    margin: 0;
+    font-size: 16.5px;
+    color: var(--ink-secondary);
+    line-height: 1.38;
+  }
+
+  /* 9. FREE (Custom Canvas with Standard Header/Footer Chrome) */
+  .free-canvas {
+    display: grid;
+    gap: 18px;
+    align-content: center;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  /* Chapter Divider & Closing Dark Slide (Hero variant) */
+  .slide.layout-divider {
+    background: linear-gradient(135deg, var(--theme-dark) 0%, var(--theme-primary) 72%, var(--theme-accent) 145%);
+    color: var(--ink-on-dark);
+    grid-template-rows: 1fr auto;
+    padding: 64px 80px 44px;
+  }
+
+  .divider-center {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 20px;
+    max-inline-size: 1120px;
+  }
+
+  .divider-center .hero-title {
+    font-size: 52px;
+    margin-block-end: 6px;
+  }
+
+  /* 2-Column Semantic Comparison (Strengths vs Limits / Risk vs Action) */
+  .compare-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .compare-panel {
+    padding: 24px 26px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 5px solid var(--theme-primary);
+    display: grid;
+    align-content: start;
+    gap: 14px;
+  }
+
+  .compare-panel.is-accent { border-block-start-color: var(--theme-accent); }
+  .compare-panel.is-warn { border-block-start-color: var(--sem-warn); background: var(--sem-warn-bg); border-color: var(--sem-warn-bd); }
+  .compare-panel.is-danger { border-block-start-color: var(--sem-danger); background: var(--sem-danger-bg); border-color: var(--sem-danger-bd); }
+
+  .compare-panel h3 {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .bullet-list {
+    display: grid;
+    gap: 11px;
+    font-size: 20.5px;
+    color: var(--ink-secondary);
+    line-height: 1.48;
+  }
+
+  .bullet-list li {
+    padding-inline-start: 18px;
+    position: relative;
+  }
+
+  .bullet-list li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.62em;
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 999px;
+    background: var(--theme-accent);
+  }
+
+  .compare-panel.is-warn .bullet-list li::before { background: var(--sem-warn); }
+  .compare-panel.is-danger .bullet-list li::before { background: var(--sem-danger); }
+
+  /* 2x2 Matrix & 3x2 Structured Grid */
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .grid-3x2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .cell-card {
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 5px solid var(--theme-primary);
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+
+  .cell-card.is-dark {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.24);
+    border-inline-start-color: var(--theme-accent-bright);
+    color: var(--ink-on-dark);
+  }
+
+  .cell-card.is-dark h3 { color: #ffffff; }
+  .cell-card.is-dark p { color: var(--ink-on-dark-muted); }
+
+  .cell-card .cell-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cell-card h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.3;
+  }
+
+  .cell-card p {
+    font-size: 17.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  /* Structured Reference List (Slide 23) */
+  .ref-list {
+    display: grid;
+    gap: 8px;
+    font-size: 16.5px;
+    line-height: 1.45;
+  }
+
+  .ref-list li {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-secondary);
+  }
+
+  .ref-list li strong {
+    color: var(--ink-primary);
+    margin-inline-end: 8px;
+  }
+
+  .ref-list .ref-url {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--theme-primary);
+    word-break: break-all;
+  }
+
+  /* Layout Label Visibility (hidden by default for published/pilot decks) */
+  html:not([data-show-layout-labels="true"]) .layout-tag {
+    display: none;
+  }
+
+  /* Process Rail Directional Connectors (16:9 Presentation & Print) */
+  .process-rail {
+    gap: 24px;
+  }
+
+  .process-rail .proc-node:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    inset-inline-end: -21px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--theme-accent);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* Spatial Composition System (center / fill / focus / top)
+     Separates spatial allocation from content density (data-density) */
+  .slide[data-compose="center"] .slide-body {
+    align-content: center;
+  }
+
+  .slide[data-compose="focus"] .slide-body {
+    align-content: center;
+    justify-items: stretch;
+  }
+
+  .slide[data-compose="top"] .slide-body {
+    align-content: start;
+  }
+
+  .slide[data-compose="fill"] .slide-body {
+    display: grid;
+    align-content: center;
+    gap: 24px;
+  }
+
+  .slide[data-compose="fill"] .compare-cols,
+  .slide[data-compose="fill"] .grid-2x2,
+  .slide[data-compose="fill"] .grid-3x2,
+  .slide[data-compose="fill"] .process-rail {
+    align-items: stretch;
+  }
+
+  .slide[data-compose="fill"] .compare-panel,
+  .slide[data-compose="fill"] .cell-card {
+    align-content: start;
+  }
+
+  /* 3-Tier Content Density System (spacious / standard / compact)
+     Upgrades projection typography (1600x900) without adding filler text */
+  .slide[data-density="spacious"] {
+    padding: 46px 68px 34px;
+    gap: 24px;
+  }
+
+  .slide[data-density="spacious"] .slide-title {
+    font-size: 44px;
+  }
+
+  .slide[data-density="spacious"] .slide-lead {
+    font-size: 25px;
+  }
+
+  .slide[data-density="spacious"] .slide-body {
+    gap: 24px;
+  }
+
+  .slide[data-density="spacious"] .compare-cols {
+    gap: 28px;
+  }
+
+  .slide[data-density="spacious"] .compare-panel {
+    padding: 32px 38px;
+    gap: 20px;
+  }
+
+  .slide[data-density="spacious"] .compare-panel h3 {
+    font-size: 30px;
+  }
+
+  .slide[data-density="spacious"] .bullet-list {
+    gap: 18px;
+    font-size: 25px;
+    line-height: 1.54;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 {
+    gap: 24px;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 .cell-card {
+    padding: 28px 34px;
+    gap: 14px;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 .cell-card h3 {
+    font-size: 28px;
+  }
+
+  .slide[data-density="spacious"] .grid-2x2 .cell-card p {
+    font-size: 24px;
+    line-height: 1.52;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 {
+    gap: 22px;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 .cell-card {
+    padding: 24px 26px;
+    gap: 12px;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 .cell-card h3 {
+    font-size: 25px;
+  }
+
+  .slide[data-density="spacious"] .grid-3x2 .cell-card p {
+    font-size: 22px;
+    line-height: 1.48;
+  }
+
+  .slide[data-density="spacious"] .phase-bar {
+    gap: 24px;
+    margin-block-end: 0;
+  }
+
+  .slide[data-density="spacious"] .phase-pill {
+    padding: 10px 14px;
+    font-size: 16.5px;
+  }
+
+  .slide[data-density="spacious"] .proc-node {
+    padding: 26px 20px;
+    gap: 14px;
+  }
+
+  .slide[data-density="spacious"] .proc-num {
+    inline-size: 44px;
+    block-size: 44px;
+    font-size: 20px;
+  }
+
+  .slide[data-density="spacious"] .proc-node h3 {
+    font-size: 24px;
+  }
+
+  .slide[data-density="spacious"] .proc-node p {
+    font-size: 20.5px;
+    line-height: 1.52;
+  }
+
+  .slide[data-density="spacious"] .callout {
+    padding: 18px 26px;
+    font-size: 22px;
+  }
+
+  .slide[data-density="compact"] {
+    padding: 36px 58px 28px;
+    gap: 16px;
+  }
+
+  .slide[data-density="compact"] .slide-title {
+    font-size: 36px;
+  }
+
+  .slide[data-density="compact"] .slide-lead {
+    font-size: 20px;
+  }
+
+  .slide[data-density="compact"] .slide-body {
+    gap: 14px;
+  }
+
+  .slide[data-density="compact"] .q-list {
+    gap: 10px;
+  }
+
+  .slide[data-density="compact"] .q-item {
+    padding: 11px 16px;
+  }
+
+  .slide[data-density="compact"] .q-item h3 {
+    font-size: 19px;
+  }
+
+  .slide[data-density="compact"] .q-item p {
+    font-size: 16.5px;
+    line-height: 1.4;
+  }
+
+  .slide[data-density="compact"] .callout {
+    padding: 11px 16px;
+    font-size: 17px;
+  }
+
+  /* Pyramid-aligned 3-layer stack (bottom=1st layer in 16:9 & print, natural 1->3 order in study) */
+  .split-grid > .layer-stack.is-pyramid {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 14px;
+  }
+  .layer-stack.is-pyramid > .layer-item {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Accessible inline reveal / demo toggle button & answer box */
+  .toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--theme-primary);
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    transition: background var(--t-fast), transform var(--t-fast), border-color var(--t-fast);
+  }
+  .toggle-btn:hover {
+    background: var(--theme-dark);
+    border-color: var(--theme-dark);
+  }
+  .toggle-btn[aria-expanded="true"] {
+    background: var(--surface-slide);
+    color: var(--theme-primary);
+  }
+  .reveal-box {
+    margin-block-start: 10px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--theme-soft);
+    border: 1.5px solid var(--theme-primary);
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink-primary);
+  }
+  .reveal-box[hidden] {
+    display: none;
+  }
+
+}
+
+/* LG-Security-Lab Common Slide Foundation — UI & Content Components */
+@layer components {
+  /* Top Toolbar */
+  .toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 10px;
+    padding: 8px 14px;
+    background: var(--theme-dark);
+    color: var(--ink-on-dark);
+    border-block-end: 2px solid var(--theme-accent);
+    font-size: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    flex: 0 0 auto;
+  }
+
+  .toolbar-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+    justify-self: start;
+  }
+
+  .toolbar-nav {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    justify-self: center;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-inline-size: 0;
+    justify-self: end;
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-inline-size: 0;
+  }
+
+  .tb-menu-toggle {
+    display: none;
+  }
+
+  .toolbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toolbar-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tb-btn, .tb-select {
+    min-block-size: 34px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    transition: background var(--t-fast), border-color var(--t-fast);
+  }
+
+  .tb-select {
+    max-inline-size: 100%;
+  }
+
+  .tb-select option {
+    color: #102033;
+    background: #ffffff;
+  }
+
+  .tb-btn:hover, .tb-select:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .tb-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .tb-btn[aria-pressed="true"] {
+    background: var(--theme-accent);
+    border-color: #ffffff;
+  }
+
+  .tb-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    padding-inline: 6px;
+    inline-size: 76px;
+    min-inline-size: 76px;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    text-align: center;
+  }
+
+  .tb-step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--ink-on-dark-muted);
+    font-variant-numeric: tabular-nums;
+    inline-size: 84px;
+    min-inline-size: 84px;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 769px) {
+    .js-ready[data-view="present"] .tb-step-badge[hidden] {
+      display: inline-flex;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  @media screen and (max-width: 1400px) and (min-width: 769px) {
+    .toolbar {
+      padding-inline: 10px;
+      gap: 6px 8px;
+    }
+    .tb-btn {
+      padding: 5px 8px;
+      font-size: 12.5px;
+    }
+    .tb-step-badge {
+      inline-size: 76px;
+      min-inline-size: 76px;
+      padding: 3px 6px;
+    }
+    .toolbar-controls,
+    .toolbar-group {
+      gap: 5px;
+    }
+  }
+
+  @media screen and (max-width: 1120px) and (min-width: 769px) {
+    .toolbar {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .toolbar-nav {
+      grid-column: 1 / -1;
+      order: 2;
+      justify-self: center;
+    }
+  }
+
+  .no-js .js-only { display: none !important; }
+
+  @media screen and (max-width: 768px) {
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      gap: 8px;
+    }
+    .toolbar-primary {
+      inline-size: 100%;
+      justify-content: space-between;
+    }
+    .toolbar-pill {
+      display: none;
+    }
+    .toolbar-brand {
+      font-size: 12.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .toolbar-primary .toolbar-group {
+      flex-wrap: nowrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .toolbar-primary .tb-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .tb-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .toolbar-nav {
+      display: none;
+      inline-size: 100%;
+      justify-content: center;
+      padding-block-start: 8px;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .toolbar.is-menu-open .toolbar-nav {
+      display: flex;
+    }
+    .toolbar-controls {
+      display: none;
+      inline-size: 100%;
+      padding-block-start: 8px;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.16);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .toolbar.is-menu-open .toolbar-controls {
+      display: flex;
+    }
+    .toolbar-controls .toolbar-group {
+      inline-size: 100%;
+      justify-content: flex-start;
+    }
+    .toolbar-controls .tb-select {
+      inline-size: 100%;
+    }
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    block-size: 4px;
+    background: rgba(16, 32, 51, 0.14);
+    inline-size: 100%;
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 35;
+  }
+
+  .progress-fill {
+    block-size: 100%;
+    inline-size: 10%;
+    background: var(--theme-accent);
+    transition: inline-size var(--t-fast);
+  }
+
+  /* Slide Header & Footer */
+  .slide-head {
+    display: grid;
+    gap: 10px;
+  }
+
+  .slide-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--theme-accent);
+  }
+
+  .slide-kicker .layout-tag {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--theme-soft);
+    color: var(--theme-primary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .slide-title {
+    font-size: var(--fs-title);
+    font-weight: 800;
+    color: var(--ink-primary);
+    line-height: 1.25;
+  }
+
+  .slide-lead {
+    font-size: var(--fs-lead);
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+
+  .slide-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block-start: 14px;
+    border-block-start: 1px solid var(--border-subtle);
+    font-size: var(--fs-caption);
+    color: var(--ink-muted);
+  }
+
+  .slide-num {
+    font-weight: 800;
+    color: var(--theme-primary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Callout */
+  .callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 6px solid var(--theme-accent);
+    background: var(--theme-soft);
+    font-size: var(--fs-compact);
+    color: var(--ink-primary);
+  }
+
+  .callout.is-danger {
+    background: var(--sem-danger-bg);
+    border-color: var(--sem-danger-bd);
+    border-inline-start-color: var(--sem-danger);
+  }
+
+  .callout.is-warn {
+    background: var(--sem-warn-bg);
+    border-color: var(--sem-warn-bd);
+    border-inline-start-color: var(--sem-warn);
+  }
+
+  .callout.is-ok {
+    background: var(--sem-ok-bg);
+    border-color: var(--sem-ok-bd);
+    border-inline-start-color: var(--sem-ok);
+  }
+
+  .callout-label {
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .callout.is-danger .callout-label { color: var(--sem-danger); }
+  .callout.is-warn .callout-label { color: var(--sem-warn); }
+  .callout.is-ok .callout-label { color: var(--sem-ok); }
+
+  /* Badges & Chips */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .badge-danger { background: var(--sem-danger-bg); color: var(--sem-danger); border-color: var(--sem-danger-bd); }
+  .badge-warn { background: var(--sem-warn-bg); color: var(--sem-warn); border-color: var(--sem-warn-bd); }
+  .badge-ok { background: var(--sem-ok-bg); color: var(--sem-ok); border-color: var(--sem-ok-bd); }
+  .badge-info { background: var(--sem-info-bg); color: var(--sem-info); border-color: var(--sem-info-bd); }
+  .badge-theme { background: var(--theme-soft); color: var(--theme-primary); border-color: var(--border-subtle); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-subtle);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  /* Side Brief, Numbered Checklist & KPI Box */
+  .side-brief {
+    padding: 28px 30px;
+    border-radius: var(--radius-lg);
+    background: var(--theme-dark);
+    color: var(--ink-on-dark);
+    display: grid;
+    gap: 16px;
+  }
+
+  .side-brief .brief-kpi {
+    font-size: 54px;
+    font-weight: 900;
+    color: var(--theme-accent-bright);
+    line-height: 1.05;
+  }
+
+  .side-brief h3 {
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .side-brief p {
+    font-size: 18px;
+    color: var(--ink-on-dark-muted);
+    line-height: 1.5;
+  }
+
+  .q-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .q-item {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .q-num {
+    inline-size: 40px;
+    block-size: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--theme-primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  .q-item h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-block-end: 2px;
+  }
+
+  .q-item p {
+    font-size: 17.5px;
+    color: var(--ink-secondary);
+    line-height: 1.42;
+  }
+
+  .tco-box {
+    padding: 26px 28px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 18px;
+  }
+
+  .kpi-figure {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .kpi-figure .big {
+    font-size: var(--fs-kpi);
+    font-weight: 900;
+    color: var(--theme-dark);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .kpi-figure .unit {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--theme-primary);
+  }
+
+  .tco-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .tco-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: 20px;
+  }
+
+  .tco-list li.is-extra {
+    background: var(--sem-warn-bg);
+    border-color: var(--sem-warn-bd);
+  }
+
+  /* Data Table */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .data-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 20px;
+    background: #ffffff;
+  }
+
+  .data-table th {
+    background: var(--theme-dark);
+    color: #ffffff;
+    text-align: start;
+    padding: 16px 18px;
+    font-weight: 800;
+    font-size: 18.5px;
+  }
+
+  .data-table td {
+    padding: 18px 18px;
+    border-block-start: 1px solid var(--border-subtle);
+    vertical-align: middle;
+    line-height: 1.5;
+  }
+
+  .data-table tbody tr.row-urgent {
+    background: var(--sem-danger-bg);
+  }
+
+  /* Reduced-Motion Once Notice */
+  .rm-notice {
+    position: fixed;
+    inset-block-start: 62px;
+    inset-inline-end: 16px;
+    max-inline-size: min(560px, calc(100vw - 32px));
+    z-index: 44;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: #102033;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-inline-start: 4px solid var(--theme-accent-bright);
+    box-shadow: 0 12px 30px rgba(10, 22, 38, 0.28);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .rm-notice[hidden] { display: none; }
+
+  .rm-notice-text {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .rm-notice-close {
+    min-block-size: 30px;
+    padding: 3px 10px;
+    flex-shrink: 0;
+  }
+
+  /* Print Format Selection Dialog */
+  .print-dialog-lead {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 14.5px;
+  }
+
+  .print-format-list {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .print-format-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border-subtle);
+    background: var(--surface-subtle);
+    cursor: pointer;
+    transition: border-color var(--t-fast), background var(--t-fast);
+  }
+
+  .print-format-option:hover {
+    border-color: var(--theme-accent);
+    background: var(--theme-soft);
+  }
+
+  .print-format-option:has(input:checked) {
+    border-color: var(--theme-primary);
+    background: var(--theme-soft);
+    box-shadow: 0 0 0 1px var(--theme-primary);
+  }
+
+  .print-format-option input[type="radio"] {
+    margin-block-start: 3px;
+    inline-size: 18px;
+    block-size: 18px;
+    accent-color: var(--theme-primary);
+    flex-shrink: 0;
+  }
+
+  .print-format-copy {
+    display: grid;
+    gap: 3px;
+  }
+
+  .print-format-copy strong {
+    font-size: 15.5px;
+    color: var(--ink-primary);
+  }
+
+  .print-format-copy span {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .print-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-block-start: 4px;
+  }
+
+  .print-btn-cancel {
+    background: var(--surface-muted);
+    color: var(--ink-primary);
+    border-color: var(--border-strong);
+  }
+
+  .print-btn-cancel:hover {
+    background: var(--border-subtle);
+  }
+
+  .print-btn-exec {
+    background: var(--theme-primary);
+    color: #ffffff;
+    border-color: var(--theme-primary);
+  }
+
+  .print-btn-exec:hover {
+    background: var(--theme-dark);
+  }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed;
+    inset-block-end: 16px;
+    inset-inline-end: 16px;
+    inline-size: min(460px, calc(100vw - 32px));
+    max-block-size: 42vh;
+    overflow: auto;
+    background: #102033;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    z-index: 45;
+  }
+
+  .notes-drawer[hidden] { display: none; }
+
+  .notes-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: 10px;
+    padding-block-end: 8px;
+    border-block-end: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .notes-body {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Native Dialog Modals */
+  dialog.deck-dialog {
+    inline-size: min(720px, calc(100vw - 32px));
+    max-block-size: 84vh;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 0;
+    background: #ffffff;
+    color: var(--ink-primary);
+    box-shadow: 0 24px 60px rgba(10, 22, 38, 0.34);
+  }
+
+  dialog.deck-dialog::backdrop {
+    background: rgba(10, 22, 38, 0.56);
+    backdrop-filter: blur(2px);
+  }
+
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px;
+    background: var(--theme-dark);
+    color: #ffffff;
+  }
+
+  .dialog-head h2 {
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .dialog-body {
+    padding: 18px 22px 22px;
+    overflow: auto;
+    max-block-size: calc(84vh - 64px);
+    display: grid;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .toc-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .toc-btn {
+    inline-size: 100%;
+    text-align: start;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-subtle);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .toc-btn:hover {
+    background: var(--theme-soft);
+    border-color: var(--theme-accent);
+  }
+
+  .toc-btn[aria-current="true"] {
+    background: var(--theme-primary);
+    border-color: var(--theme-primary);
+    color: #ffffff;
+  }
+
+  .toc-btn[aria-current="true"] .badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  /* High-contrast header/footer on dark divider & closing slides */
+  .slide.layout-divider .slide-kicker { color: var(--theme-accent-bright); }
+  .slide.layout-divider .slide-title { color: #ffffff; }
+  .slide.layout-divider .slide-lead { color: rgba(255, 255, 255, 0.86); }
+  .slide.layout-divider .slide-foot {
+    color: rgba(255, 255, 255, 0.78);
+    border-block-start-color: rgba(255, 255, 255, 0.22);
+  }
+  .slide.layout-divider .slide-num { color: var(--theme-accent-bright); }
+}
+
+/* LG-Security-Lab Common Slide Foundation — Presentation & Self-Study Modes */
+@layer modes {
+  @media screen {
+    /* Step Reveal in Presentation Mode */
+    .js-ready[data-view="present"] [data-step] {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity var(--t-fast), transform var(--t-fast);
+    }
+
+    .js-ready[data-view="present"] [data-step].is-visible {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .js-ready[data-view="present"][data-reveal-all="true"] [data-step] {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    /* PRESENTATION MODE (Fixed 16:9 Stage, Centered & Scaled to Actual Viewport) */
+    .js-ready[data-view="present"] body {
+      display: flex;
+      flex-direction: column;
+      block-size: 100dvh;
+      overflow: hidden;
+      background: #1a2433;
+    }
+
+    .js-ready[data-view="present"] .toolbar {
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .js-ready[data-view="present"] .deck-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-block-size: 0;
+      inline-size: 100%;
+      overflow: hidden;
+      padding-block-end: 4px;
+    }
+
+    .js-ready[data-view="present"] .stage {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      inline-size: var(--stage-w);
+      block-size: var(--stage-h);
+      transform: translate(-50%, -50%) scale(var(--stage-scale));
+      transform-origin: center center;
+      box-shadow: var(--shadow-stage);
+      border-radius: 6px;
+      overflow: clip;
+    }
+
+    .js-ready[data-view="present"] .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+
+    .js-ready[data-view="present"] .slide.is-active {
+      display: grid;
+    }
+
+    /* SELF-STUDY MODE (Variable-Width Vertical Scroll, All Steps Revealed, Screen-Only) */
+    [data-view="study"] body {
+      overflow-x: clip;
+    }
+
+    [data-view="study"] .progress-track {
+      display: none;
+    }
+
+    [data-view="study"] .deck-viewport {
+      padding: clamp(12px, 3vw, 20px) clamp(10px, 3vw, 16px) 56px;
+      max-inline-size: 100%;
+    }
+
+    [data-view="study"] .stage {
+      max-inline-size: 980px;
+      inline-size: 100%;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      min-inline-size: 0;
+    }
+
+    [data-view="study"] .slide {
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      padding: clamp(16px, 3.5vw, 38px);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      min-block-size: auto;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      overflow: visible;
+    }
+
+    [data-view="study"] .slide > *,
+    [data-view="study"] .hero-grid > *,
+    [data-view="study"] .split-grid > *,
+    [data-view="study"] .strip-item,
+    [data-view="study"] .layer-item,
+    [data-view="study"] .axis-row,
+    [data-view="study"] .axis-row > *,
+    [data-view="study"] .proc-node,
+    [data-view="study"] .q-item,
+    [data-view="study"] .scenario-card,
+    [data-view="study"] .diagram-panel,
+    [data-view="study"] .tco-box,
+    [data-view="study"] .table-wrap,
+    [data-view="study"] .gloss-group {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+
+    [data-view="study"] .slide.layout-hero {
+      padding: clamp(20px, 4vw, 48px);
+    }
+
+    [data-view="study"] .slide-kicker {
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    [data-view="study"] .slide-title { font-size: clamp(1.25rem, 1.05rem + 1.2vw, 1.85rem); overflow-wrap: anywhere; }
+    [data-view="study"] .slide-lead { font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.125rem); }
+    [data-view="study"] .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      line-height: 1.35;
+      padding: 5px 12px;
+      max-inline-size: 100%;
+      white-space: normal;
+      border-radius: 12px;
+    }
+    [data-view="study"] .hero-title { font-size: clamp(1.6rem, 1.15rem + 2.2vw, 2.75rem); overflow-wrap: anywhere; }
+    [data-view="study"] .hero-sub { font-size: clamp(0.96rem, 0.9rem + 0.4vw, 1.2rem); }
+
+    [data-view="study"] .hero-meta,
+    [data-view="study"] .slide-foot,
+    [data-view="study"] .callout,
+    [data-view="study"] .strip-item p,
+    [data-view="study"] .layer-item p,
+    [data-view="study"] .axis-body,
+    [data-view="study"] .proc-node p,
+    [data-view="study"] .q-item p,
+    [data-view="study"] .scenario-card p,
+    [data-view="study"] .scenario-card li,
+    [data-view="study"] .prompt-list,
+    [data-view="study"] .tco-list li,
+    [data-view="study"] .side-brief p { font-size: 0.95rem; overflow-wrap: anywhere; }
+
+    [data-view="study"] .slide-foot { flex-wrap: wrap; gap: 8px; }
+    [data-view="study"] .callout-label { white-space: normal; }
+
+    [data-view="study"] .strip-item h3,
+    [data-view="study"] .layer-item h3,
+    [data-view="study"] .axis-head h3,
+    [data-view="study"] .proc-node h3,
+    [data-view="study"] .q-item h3,
+    [data-view="study"] .scenario-card h3,
+    [data-view="study"] .side-brief h3 { font-size: 1.1rem; }
+
+    [data-view="study"] .statement-banner { padding: 18px; }
+    [data-view="study"] .statement-banner .big-claim { font-size: clamp(1.15rem, 1rem + 0.8vw, 1.55rem); }
+    [data-view="study"] .statement-banner p { font-size: 0.96rem; }
+    [data-view="study"] .kpi-figure .big { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+    [data-view="study"] .kpi-figure .unit { font-size: 1.05rem; }
+    [data-view="study"] .side-brief { padding: 20px; }
+    [data-view="study"] .side-brief .brief-kpi { font-size: 2rem; }
+    [data-view="study"] .chip,
+    [data-view="study"] .badge { font-size: 0.84rem; max-inline-size: 100%; white-space: normal; }
+    [data-view="study"] .data-table { font-size: 0.88rem; }
+    [data-view="study"] .data-table th { font-size: 0.86rem; padding: 10px 12px; }
+    [data-view="study"] .data-table td { padding: 10px 12px; }
+    [data-view="study"] .gloss-row dt { font-size: 0.95rem; }
+    [data-view="study"] .gloss-row dd { font-size: 0.88rem; }
+    [data-view="study"] .tco-box { padding: 18px; }
+    [data-view="study"] .diagram-panel { padding: 12px; }
+
+    [data-view="study"] .hero-grid,
+    [data-view="study"] .split-grid,
+    [data-view="study"] .split-grid.is-42-58,
+    [data-view="study"] .split-grid.is-48-52,
+    [data-view="study"] .glossary-cats {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    [data-view="study"] .slide.layout-divider { padding: clamp(24px, 4vw, 48px); }
+    [data-view="study"] .divider-center .hero-title { font-size: clamp(1.5rem, 1.1rem + 2vw, 2.4rem); }
+    [data-view="study"] .compare-cols,
+    [data-view="study"] .grid-2x2,
+    [data-view="study"] .grid-3x2 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    [data-view="study"] .compare-panel,
+    [data-view="study"] .cell-card,
+    [data-view="study"] .ref-list li { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+    [data-view="study"] .compare-panel h3,
+    [data-view="study"] .cell-card h3 { font-size: 1.08rem; }
+    [data-view="study"] .bullet-list,
+    [data-view="study"] .cell-card p,
+    [data-view="study"] .ref-list { font-size: 0.94rem; }
+    [data-view="study"] .strip-list { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .axis-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px; }
+    [data-view="study"] .process-rail,
+    [data-view="study"] .process-rail.cols-3,
+    [data-view="study"] .process-rail.cols-4 { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .phase-bar { grid-template-columns: minmax(0, 1fr); }
+    [data-view="study"] .callout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
+    [data-view="study"] .svg-layer.is-dim { opacity: 1; }
+    [data-view="study"] .process-rail .proc-node::after { display: none; }
+    [data-view="study"] .slide[data-compose="fill"] .slide-body {
+      align-content: start;
+    }
+    [data-view="study"] .slide[data-density="spacious"] .compare-panel,
+    [data-view="study"] .slide[data-density="spacious"] .grid-2x2 .cell-card,
+    [data-view="study"] .slide[data-density="spacious"] .grid-3x2 .cell-card,
+    [data-view="study"] .slide[data-density="spacious"] .proc-node {
+      padding: 16px;
+    }
+
+    @media (min-width: 720px) {
+      [data-view="study"] .strip-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      [data-view="study"] .glossary-cats,
+      [data-view="study"] .compare-cols,
+      [data-view="study"] .grid-2x2,
+      [data-view="study"] .grid-3x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    [data-view="study"] .split-grid > .layer-stack.is-pyramid {
+      flex-direction: column;
+    }
+    [data-view="study"] .layer-stack.is-pyramid > .layer-item {
+      flex: 0 0 auto;
+    }
+    [data-view="study"] .toggle-btn {
+      font-size: 0.9rem;
+      padding: 8px 14px;
+    }
+    [data-view="study"] .reveal-box {
+      font-size: var(--fs-study-body);
+      padding: 12px 14px;
+    }
+  }
+
+  /* Screen-Only Presentation Motion (static in print & prefers-reduced-motion: reduce) */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes lgsl-fade-up {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lgsl-pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 2px var(--sem-danger), 0 0 0 5px rgba(185, 28, 28, 0.14); }
+      50% { box-shadow: 0 0 0 2px var(--sem-danger), 0 0 0 10px rgba(185, 28, 28, 0.28); }
+    }
+    .js-ready[data-view="present"] .slide.is-active [data-motion="rise"] {
+      animation: lgsl-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .js-ready[data-view="present"] .slide.is-active [data-motion="pulse"] {
+      animation: lgsl-pulse-ring 2.4s ease-in-out infinite;
+    }
+  }
+
+  /* Reduced Motion & High Contrast */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .js-ready[data-view="present"] [data-step] {
+      opacity: 1 !important;
+      transform: none !important;
+      pointer-events: auto !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .slide, .strip-item, .layer-item, .axis-row, .proc-node, .q-item, .scenario-card, .callout, .badge, .chip {
+      border: 1px solid CanvasText !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* LG-Security-Lab Common Slide Foundation — Print & PDF Export (16:9 / A4 Landscape) */
+@layer print {
+  .print-rights-sheet {
+    display: none;
+  }
+
+  @media print {
+    html, body {
+      background: #ffffff !important;
+      overflow: visible !important;
+      block-size: auto !important;
+      display: block !important;
+    }
+
+    .toolbar, .progress-track, .notes-drawer, .rm-notice, dialog {
+      display: none !important;
+    }
+
+    .deck-viewport {
+      position: static !important;
+      padding: 0 !important;
+      display: block !important;
+      overflow: visible !important;
+    }
+
+    .stage {
+      position: static !important;
+      transform: none !important;
+      inline-size: auto !important;
+      max-inline-size: none !important;
+      block-size: auto !important;
+      box-shadow: none !important;
+      display: block !important;
+    }
+
+    .slide {
+      display: grid !important;
+      position: relative !important;
+      inline-size: 1600px !important;
+      block-size: 900px !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: hidden !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: page;
+      page-break-after: always;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+      zoom: 0.8;
+    }
+
+    .slide:last-of-type {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .print-rights-sheet {
+      display: grid !important;
+      grid-template-rows: auto 1fr auto;
+      gap: 24px;
+      position: relative;
+      inline-size: 1600px !important;
+      block-size: 900px !important;
+      padding: 48px 64px 36px !important;
+      margin: 0 !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: none !important;
+      overflow: hidden !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: auto;
+      page-break-after: auto;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+      zoom: 0.8;
+    }
+
+    html[data-print-format="a4"] .slide,
+    html[data-print-format="a4"] .print-rights-sheet {
+      zoom: 0.66;
+      margin: 150px auto 0 !important;
+      box-shadow: 0 0 0 1px #cbd5e1 !important;
+    }
+    .prs-head {
+      padding-block-end: 16px;
+      border-block-end: 3px solid var(--theme-primary);
+    }
+    .prs-kicker {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--theme-primary);
+      letter-spacing: 0.04em;
+      margin-block-end: 8px;
+    }
+    .prs-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .prs-body {
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+    .prs-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+    }
+    .prs-meta strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #475569;
+      margin-block-end: 4px;
+    }
+    .prs-meta span {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .prs-license {
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: var(--theme-soft);
+      border-inline-start: 6px solid var(--theme-primary);
+      display: grid;
+      gap: 8px;
+      font-size: 19px;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+    .prs-sources {
+      display: grid;
+      gap: 10px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+    .prs-sources h3 {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--theme-primary);
+    }
+    .prs-sources code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16.5px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .print-rights-sheet [data-change]:empty {
+      display: none;
+    }
+    .print-rights-sheet [data-change]:not(:empty) {
+      margin-block-start: 6px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-inline-start: 6px solid #b45309;
+      color: #78350f;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .prs-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block-start: 14px;
+      border-block-start: 1px solid #cbd5e1;
+      font-size: 15px;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    [data-step], .svg-layer.is-dim, .svg-layer.is-lit {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+
+    .layer-item.is-focus {
+      background: var(--surface-subtle) !important;
+      border-color: var(--border-subtle) !important;
+      border-inline-start-color: var(--theme-primary) !important;
+    }
+
+    button[data-toggle-target] {
+      display: none !important;
+    }
+
+    .reveal-box[hidden] {
+      display: block !important;
+    }
+  }
+}
+
+@layer modes {
+  [data-exercise] {
+    display: grid;
+    gap: 24px;
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+  [data-exercise="spots"] {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+  }
+  .exercise-map { position: relative; }
+  .exercise-map svg { display: block; width: 100%; height: auto; }
+  .exercise-results { display: grid; gap: 16px; }
+  .exercise-results p, .exercise-results h3 { margin: 0; }
+  .exercise-results h3 { font-size: 1em; color: var(--theme-primary); }
+  [data-answer], [data-panel], [data-hint], [data-prompt] {
+    padding: .5em .8em;
+    border-inline-start: 5px solid var(--theme-primary);
+    background: var(--theme-soft);
+  }
+  [data-answer], [data-hint], [data-prompt] { font-size: var(--fs-compact); }
+  .exercise-controls, .exercise-map button, [data-exercise] [data-prompt] { display: none; }
+
+  @media screen {
+    [data-view="study"] [data-exercise="spots"], .no-js [data-exercise="spots"] { grid-template-columns: 1fr; }
+    .js-ready[data-view="present"] [data-exercise-ready] .exercise-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    [data-exercise] :is(button, select) {
+      font: inherit;
+      font-size: var(--fs-compact);
+      font-weight: 700;
+      color: var(--theme-primary);
+      background: var(--surface-slide);
+      border: 3px solid currentColor;
+      border-radius: 12px;
+      min-height: 68px;
+      padding: .25em .6em;
+      cursor: pointer;
+    }
+    [data-exercise] button[aria-pressed="true"] {
+      background: var(--theme-primary);
+      color: var(--surface-slide);
+      text-decoration: underline;
+    }
+    [data-exercise] :is(button, select):focus-visible { outline: 4px solid var(--ink-primary); outline-offset: 3px; }
+    .js-ready[data-view="present"] [data-exercise-ready] .exercise-map button {
+      display: block;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      font-size: var(--fs-body);
+    }
+    .js-ready[data-view="present"] [data-exercise-ready] [data-prompt] { display: block; }
+    .js-ready[data-view="present"] [data-exercise-ready] [data-concealed] { display: none; }
+  }
+}
+
+/* ===== deck-style ===== */
+@layer deck {
+.slide-body { font-size: var(--fs-body); line-height: 1.55; }
+  .hero-meta, .hero-eyebrow { font-size: var(--fs-caption); }
+  .hero-meta .slide-num { color: var(--ink-on-dark); }
+  .n-pair { display: grid; grid-template-columns: 2fr 3fr; gap: 3em; align-items: center; }
+  .n-key { color: var(--theme-primary); font-size: 1.45em; font-weight: 800; }
+  .n-band { background: var(--theme-soft); border-inline-start: .25em solid var(--theme-primary); padding: .85em 1em; }
+  .n-lines > div { padding: .8em 0; border-bottom: 2px solid var(--border-subtle); }
+  .n-lines strong { display: block; font-size: 1.18em; color: var(--theme-primary); }
+  .n-file { display: flex; align-items: center; justify-content: center; gap: .5em; font-size: 2.25em; padding: .8em 0; font-weight: 800; background: var(--surface-subtle); }
+  .n-file svg { width: 1.5em; }
+  .n-file b { color: var(--sem-danger); border-bottom: .1em solid; }
+  .n-zones { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .n-zones > div { padding: 1.1em; }
+  .n-zones > div + div { border-inline-start: 3px dashed var(--theme-accent); }
+  .n-zones h3 { font-size: 1em; }
+  .n-zones strong { display: block; font-size: 1.4em; margin-block: .5em; color: var(--theme-primary); }
+  .n-zones p { padding: .65em; border-top: 4px solid var(--theme-primary); background: var(--theme-soft); }
+  .n-model { display: grid; grid-template-columns: .6fr 1fr 1.25fr 1.55fr; align-items: center; font-size: var(--fs-compact); line-height: 1.4; }
+  .n-model em { font-style: normal; font-weight: 700; padding-inline: .18em; border: 2px solid var(--theme-dark); }
+  .n-model mark { color: var(--theme-dark); background: var(--theme-accent-bright); }
+  .n-model > span { padding-inline: .65em; border-inline-start: 2px dashed var(--theme-primary); }
+  .n-model b, .n-mail strong { display: block; }
+  .n-model b { color: var(--theme-primary); }
+  .n-mail { display: grid; grid-template-columns: 1.2fr 2fr; align-items: start; gap: 1em; }
+  .n-mail h3 { border-bottom: 2px solid currentColor; padding-bottom: .35em; margin-bottom: .45em; }
+  .n-mail p + p { margin-top: .5em; }
+  .n-speech { margin: 0; border-radius: 0 1em 1em 1em; padding: .85em 1.15em; background: var(--theme-soft); border: 2px solid var(--theme-primary); font-size: 1.2em; }
+  @media screen {
+    .js-ready[data-view="present"] .n-zones p.is-focus { outline: 4px solid var(--theme-primary); outline-offset: 4px; }
+    .js-ready[data-view="present"] .n-model {
+      grid-template-columns: 1fr 1fr;
+      gap: 1em;
+      padding: 1.2em;
+      text-align: center;
+      font-size: 1.2em;
+    }
+    .js-ready[data-view="present"] .n-model > :is(h3, span:last-child) {
+      grid-column: 1 / -1;
+      border: none;
+      font-size: var(--fs-body);
+    }
+    .js-ready[data-view="present"] .n-model > span:nth-child(2) { border: none; }
+    .js-ready[data-view="present"] .n-model b { margin-bottom: .6em; }
+    .js-ready[data-view="present"] .n-mail { padding: 1.4em; font-size: 1.12em; }
+    :is([data-view="study"], .no-js) .slide-body { --fs-body: 1rem; --fs-compact: .96rem; }
+    :is([data-view="study"], .no-js) :is(.n-pair, .n-zones, .n-model, .n-mail) { grid-template-columns: 1fr; gap: 1em; }
+    :is([data-view="study"], .no-js) .n-zones > div { padding: .75em 0; }
+    :is([data-view="study"], .no-js) .n-zones > div + div { border-inline-start: 0; border-top: 3px dashed var(--theme-accent); }
+    :is([data-view="study"], .no-js) .n-pair svg { max-width: 22em; margin: auto; }
+    :is([data-view="study"], .no-js) .n-file { font-size: 1.35em; flex-wrap: wrap; }
+  }
+}
+</style><style id="print-page-style">@page { size: 338.667mm 190.5mm; margin: 0; }</style>
+</head>
+<body>
+  <header class="toolbar" id="toolbar" role="banner">
+    <div class="toolbar-primary">
+      <span class="toolbar-brand">
+        LG-Security-Lab
+        <span class="toolbar-pill">試作版 v0.1</span>
+      </span>
+      <div class="toolbar-group js-only">
+        <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false" title="全スライドを縦に並べて閲覧（スマホ・復習向け）">縦スクロール表示へ</button>
+        <button type="button" id="btn-menu-toggle" class="tb-btn tb-menu-toggle" aria-expanded="false" aria-controls="toolbar-controls">メニュー ▾</button>
+      </div>
+    </div>
+
+    <div class="toolbar-nav js-only" role="navigation" aria-label="スライド操作">
+      <button type="button" id="btn-prev" class="tb-btn" aria-label="前へ">← 前へ</button>
+      <span id="counter" class="tb-counter" aria-live="polite">1 / 10</span>
+      <button type="button" id="btn-next" class="tb-btn" aria-label="次へ">次へ →</button>
+    </div>
+
+    <div class="toolbar-controls js-only" id="toolbar-controls">
+
+      <div class="toolbar-group" role="group" aria-label="表示・補助操作">
+        <span id="step-badge" class="tb-step-badge" hidden>Step 0/0</span>
+        <button type="button" id="btn-reveal" class="tb-btn" aria-pressed="true" title="図や文章を順番に表示する機能です">段階表示：ON</button>
+        <button type="button" id="btn-toc" class="tb-btn">目次</button>
+        <button type="button" id="btn-notes" class="tb-btn" aria-pressed="false">ノート</button>
+        <button type="button" id="btn-fs" class="tb-btn">全画面</button>
+        <button type="button" id="btn-print" class="tb-btn">印刷</button>
+        <button type="button" id="btn-sources" class="tb-btn">出典・権利</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="deck-viewport" id="main-content">
+    <div class="stage" id="stage">
+<section class="slide layout-hero is-active" id="n00" data-title="00 表紙｜新入職員向け基礎研修" data-layout="Hero"
+  data-note="比較用の抜粋です。番号はフル版の管理番号です。パソコンの操作を覚えるだけでなく、窓口で預かった情報をどう扱うか、一緒に考えると伝えます。">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">新入職員向け　基礎研修</div>
+      <h1 class="hero-title">ICT と<br>情報セキュリティ</h1>
+      <p class="hero-sub">住民から預かった情報を、窓口からメールの送信までどう守りますか。</p>
+    </div>
+    <svg viewBox="0 0 520 440" width="100%" height="auto" aria-hidden="true">
+      <circle cx="260" cy="220" r="206" fill="var(--theme-soft)" opacity=".13"/>
+      <path d="M68 198L260 52L452 198V364H68Z" fill="var(--theme-dark)" stroke="white" stroke-width="3"/>
+      <rect x="130" y="80" width="260" height="245" rx="12" fill="white"/>
+      <g fill="var(--theme-primary)"><circle cx="201" cy="143" r="24"/><path d="M157 207Q201 132 245 207Z"/></g>
+      <path d="M264 144H356M264 180H335" stroke="var(--theme-primary)" stroke-width="10"/>
+      <path d="M68 198L260 310L452 198V364H68Z" fill="var(--theme-primary)" stroke="white" stroke-width="3"/>
+      <path d="M68 364L220 285M452 364L300 285" stroke="white" stroke-width="3"/>
+      <circle cx="391" cy="327" r="69" fill="var(--theme-accent-bright)"/>
+      <path d="M360 326L382 349L426 303" stroke="var(--theme-dark)" stroke-width="12" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <footer class="hero-meta"><strong>比較用試作版 v0.1</strong><span>正式教材ではありません</span><span>表紙と本編 9 枚を抜粋</span><span class="slide-num">1 / 10</span></footer>
+</section>
+
+<section class="slide" id="n02" data-title="02 添付ファイルの末尾" data-layout="Statement"
+  data-note="会場図を PDF で受け取る予定です。まず見えている範囲だけで判断を聞きます。次に末尾を表示して読み上げてもらい、もう一度進めて、開かずに相談する理由を確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">02　添付ファイル</div>
+    <h2 class="slide-title">開く前に、ファイル名を最後まで読む</h2>
+    <p class="slide-lead">会場図の PDF が届く予定です。メールの添付欄で名前の一部しか見えないとき、書類だと判断できますか。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-file">
+      <svg viewBox="0 0 80 96" width="100%" height="auto" aria-hidden="true">
+        <path d="M9 4H50L71 25V92H9ZM50 4V25H71M23 47H57M23 63H49" fill="none" stroke="var(--theme-primary)" stroke-width="4"/>
+      </svg>
+      <span>会場図.pdf<b data-step="2">.exe</b></span>
+    </div>
+    <p data-step="1">最後の点から後ろが<strong>拡張子</strong>です。ファイルの種類を見分ける手掛かりになります。</p>
+    <div data-step="3" class="n-band">この例は<strong>二重拡張子</strong>です。末尾の .exe はプログラムを実行できる形式です。<br>予定していた PDF とは違うので、開かずに職場の相談先に知らせます。</div>
+  </div>
+  <footer class="slide-foot"><span>拡張子が予定どおりでも、安全とは限りません。</span><span class="slide-num">2 / 10</span></footer>
+</section>
+
+<section class="slide" id="n06" data-title="06 情報セキュリティの三つの観点" data-layout="Split"
+  data-note="定義を読み、図の上から時計回りに三つの観点を指します。同じ名簿でも、誰が見たか、内容が正しいか、必要なときに開けるかで、困る理由が違うことを確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">06　情報セキュリティ</div>
+    <h2 class="slide-title">名簿を守るには、漏らさないだけでは足りない</h2>
+    <p class="slide-lead">許可を受けた人が、正確で欠けのない情報を必要なときに使える状態を保ちます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-pair">
+      <svg viewBox="0 0 500 430" width="100%" height="auto" role="img">
+        <title>講座の名簿に必要な三つの条件。機密性、完全性、可用性。</title>
+        <path d="M250 65L417 352H83Z" fill="var(--theme-soft)" stroke="var(--theme-primary)" stroke-width="3"/>
+        <g fill="var(--theme-primary)"><circle cx="250" cy="73" r="72"/><circle cx="418" cy="352" r="72"/><circle cx="82" cy="352" r="72"/></g>
+        <g fill="white" font-size="32" font-weight="700" text-anchor="middle"><text x="250" y="85">機密性</text><text x="418" y="364">完全性</text><text x="82" y="364">可用性</text><text x="250" y="264" fill="var(--theme-dark)">名簿</text></g>
+      </svg>
+      <div class="n-lines">
+        <div><strong>機密性　誰が見られるか</strong>講座の案内は公開しても、申込者の名簿は担当者だけで扱います。</div>
+        <div><strong>完全性　内容を正しく保てるか</strong>申込者の氏名が書き換えられたり消えたりすると、会場で本人を確認できません。</div>
+        <div><strong>可用性　いつ使えるか</strong>名簿が正しくても、受付開始時に開けないと参加者を待たせます。</div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>市民講座の受付を例にしています。</span><span class="slide-num">3 / 10</span></footer>
+</section>
+
+<section class="slide" id="n12" data-title="12 三層分離の境界" data-layout="Process"
+  data-note="左から業務を一つずつ指し、説明を進めます。特定通信は隣の領域への抜け道ではありません。破線で止まり、ウェブで見た資料を自由に庁内へ移せるかを聞きます。端末が 3 台必要という意味ではありません。">
+  <header class="slide-head">
+    <div class="slide-kicker">12　三層分離</div>
+    <h2 class="slide-title">業務ごとに領域を分け、事故の影響を抑える</h2>
+    <p class="slide-lead">ウェブ閲覧中に問題が起きても、住民記録まで影響が広がりにくいようにします。破線はデータを自由に移せない境界です。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-zones">
+      <div><h3>1　マイナンバー利用事務系</h3><strong>住民記録を扱う</strong><p data-step="1">住基ネットとの通信など、相手や経路、通信方法を限定した「特定通信」だけを認めます。</p></div>
+      <div><h3>2　LGWAN 接続系</h3><strong>庁内文書を作る</strong><p data-step="2">LGWAN は自治体などを結ぶ行政専用のネットワークです。この例ではここで文書を作ります。</p></div>
+      <div><h3>3　インターネット接続系</h3><strong>ウェブを閲覧する</strong><p data-step="3">公開資料が読めても、庁内に取り込むには職場が定めた受け渡しの手順に従います。</p></div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>業務の配置例です。領域の数と端末の台数は別です。</span><span class="slide-num">4 / 10</span></footer>
+</section>
+
+<section class="slide" id="n13" data-title="13 ネットワーク構成の比較" data-layout="Comparison"
+  data-note="住民記録の領域は分けたまま、残りの二つを比べます。α、β、β′の順に主端末と文書管理の位置を追い、α′で接続先の制限を補います。モデル名の暗記より、配属先で使う画面の確認を促します。">
+  <header class="slide-head">
+    <div class="slide-kicker">13　ネットワークの配置例</div>
+    <h2 class="slide-title">普段使う端末と文書管理の場所は、職場によって違う</h2>
+    <p class="slide-lead">住民記録は別の領域に置いたままです。会議資料を作る主な端末（主端末）と、開催通知を決裁する文書管理の位置を比べます。</p>
+  </header>
+  <div class="slide-body">
+    <div data-exercise="switch">
+      <label class="exercise-controls">構成を選ぶ
+        <select data-choice>
+          <option value="alpha">α（アルファ）</option>
+          <option value="alpha-plus">α′（アルファダッシュ）</option>
+          <option value="beta">β（ベータ）</option>
+          <option value="beta-plus">β′（ベータダッシュ）</option>
+        </select>
+      </label>
+      <div class="exercise-results" aria-live="polite" aria-atomic="true">
+        <div data-panel="alpha" class="n-model"><h3>α モデル</h3><span><b>LGWAN 接続系</b><em>主端末</em>・<mark>文書管理</mark></span><span><b>インターネット接続系</b>ウェブ閲覧</span><span>ウェブの画面を主端末に転送して閲覧します。</span></div>
+        <div data-panel="alpha-plus" class="n-model"><h3>α′ モデル</h3><span><b>LGWAN 接続系</b><em>主端末</em>・<mark>文書管理</mark></span><span><b>インターネット接続系</b>ウェブ閲覧</span><span>α に加え、接続先を限定し、主端末から許可されたクラウドを利用します。</span></div>
+        <div data-panel="beta" class="n-model"><h3>β モデル</h3><span><b>LGWAN 接続系</b><mark>文書管理</mark></span><span><b>インターネット接続系</b><em>主端末</em>・ウェブ閲覧</span><span>文書管理の画面を主端末に転送して使います。</span></div>
+        <div data-panel="beta-plus" class="n-model"><h3>β′ モデル</h3><span><b>LGWAN 接続系</b>LGWAN メールなど</span><span><b>インターネット接続系</b><em>主端末</em>・<mark>文書管理</mark>・ウェブ閲覧</span><span>文書管理も主端末と同じ領域です。一般公開はしません。</span></div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>構成の違いで、移行の順番ではありません。配属先で使える端末と接続先を確認しましょう。</span><span class="slide-num">5 / 10</span></footer>
+</section>
+
+<section class="slide" id="n20" data-title="20 窓口の場所探し" data-layout="Free"
+  data-note="架空の窓口です。最初の 20 秒は来庁者の目線で観察し、次に職員の立場で対処を聞きます。挙がった場所を図か一覧で選び、全回答で振り返ります。リセットでやり直せます。">
+  <header class="slide-head">
+    <div class="slide-kicker">20　場所探し｜架空の窓口</div>
+    <h2 class="slide-title">席を離れる前に、どこを片付けますか</h2>
+    <p class="slide-lead">市民講座の受付担当者が席を外しました。来庁者から何が見えますか。机の上のスマートフォンは職員の私物です。</p>
+  </header>
+  <div class="slide-body">
+    <div data-exercise="spots">
+      <div class="exercise-map">
+        <svg viewBox="0 0 720 460" width="100%" height="auto" role="img">
+          <title>無人の窓口。奥に 1 画面の申込者一覧、左手前に 2 受付票、右に 3 私物のスマートフォン。</title>
+          <rect width="720" height="460" rx="16" fill="var(--theme-soft)"/>
+          <path d="M0 236H720V460H0Z" fill="#f5e5ce"/>
+          <path d="M0 236H720M0 437H720" stroke="var(--theme-accent)" stroke-width="3"/>
+          <g stroke="var(--theme-dark)" stroke-width="4" fill="white" stroke-linejoin="round">
+            <path d="M194 213V261H148V276H351V261H305V213Z"/>
+            <rect x="48" y="28" width="403" height="199" rx="16"/>
+            <path d="M70 293H325L364 420H109Z"/>
+            <path d="M480 249L590 229L661 384L550 404Z" fill="var(--theme-dark)"/>
+          </g>
+          <path d="M500 264L582 248L637 367L555 383Z" fill="var(--theme-soft)"/>
+          <path d="M79 113H277M79 146H239M79 179H289M118 365H211M126 388H188" stroke="var(--theme-primary)" stroke-width="8"/>
+          <g font-size="30" font-weight="700" fill="var(--theme-dark)"><text x="78" y="79">1 画面｜申込者一覧</text><text x="102" y="338">2 受付票</text><text x="485" y="193">3 私物スマホ</text></g>
+        </svg>
+        <button type="button" data-spot="1" style="left:52%;top:32%" aria-label="1 画面">1</button>
+        <button type="button" data-spot="2" style="left:40%;top:78%" aria-label="2 受付票">2</button>
+        <button type="button" data-spot="3" style="left:79%;top:69%" aria-label="3 私物スマホ">3</button>
+      </div>
+      <div>
+        <div class="exercise-controls" role="group" aria-label="確認する場所">
+          <button type="button" data-spot="1">1 画面</button>
+          <button type="button" data-spot="2">2 受付票</button>
+          <button type="button" data-spot="3">3 私物スマホ</button>
+        </div>
+        <div class="exercise-controls">
+          <button type="button" data-action="hint">ヒント</button>
+          <button type="button" data-action="all">全回答</button>
+          <button type="button" data-action="reset">リセット</button>
+        </div>
+        <div class="exercise-results" aria-live="polite" aria-atomic="true">
+          <p data-prompt>図か一覧の番号を選ぶと、理由と対処を確認できます。</p>
+          <p data-hint>ヒント：読めてしまう情報のほか、撮影できる機器にも注目します。</p>
+          <p data-answer="1"><strong>1 画面</strong>　申込者の一覧が見えます。席を離れる前に画面をロックします。</p>
+          <p data-answer="2"><strong>2 受付票</strong>　窓口から記入内容が読めます。指定の場所にしまいます。</p>
+          <p data-answer="3"><strong>3 私物スマホ</strong>　受付票を撮影せず、私物は職場のルールに従って保管します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>次に席を離れるとき、自分の机を来庁者の側から見てみましょう。</span><span class="slide-num">6 / 10</span></footer>
+</section>
+
+<section class="slide" id="n25" data-title="25 依頼メールの改善前後" data-layout="Comparison"
+  data-note="まず設営業者の立場で、何を確認していつ返せばよいか聞きます。改善後に切り替え、件名、依頼内容、返信期限の順に指します。外部の人は庁内の事情を知らないことを伝えます。">
+  <header class="slide-head">
+    <div class="slide-kicker">25　業務メール｜架空の依頼</div>
+    <h2 class="slide-title">何を確認して、いつまでに返信してほしいかを書く</h2>
+    <p class="slide-lead">講座の会場設営を事業者に頼みます。依頼を受けた人は、このメールだけで次の作業が分かるでしょうか。</p>
+  </header>
+  <div class="slide-body">
+    <div data-exercise="switch">
+      <label class="exercise-controls">依頼メールを切り替える
+        <select data-choice><option value="before">改善前</option><option value="after">改善後</option></select>
+      </label>
+      <div class="exercise-results" aria-live="polite" aria-atomic="true">
+        <div data-panel="before" class="n-mail">
+          <h3>改善前｜件名：確認お願いします</h3>
+          <div><p>配置図を添付します。<br>これで大丈夫ですか？　急ぎでお願いします。</p></div>
+        </div>
+        <div data-panel="after" class="n-mail">
+          <h3>改善後｜件名：市民講座の机と椅子の配置確認（4 月 10 日まで）</h3>
+          <div><p>見本設営　ご担当者様<br>見本町の市民講座担当です。</p><p>添付の配置図どおりに机と椅子を並べられるか、<strong>4 月 10 日 15 時までにこのメールにご返信ください。</strong></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>送信前に、宛先と添付した配置図の中身も確認します。</span><span class="slide-num">7 / 10</span></footer>
+</section>
+
+<section class="slide" id="n34" data-title="34 演習｜送信後に気づいたら" data-layout="Scenario"
+  data-note="ここで進行を止めます。個人で考えてから、隣の人と最初の行動と第一報を練習してもらいます。全展開や印刷でも、このページで発話を終えるまで次を見ないよう案内します。">
+  <header class="slide-head">
+    <div class="slide-kicker">34　初動を考える｜架空の場面</div>
+    <h2 class="slide-title">送った案内に、別のファイルが付いていました</h2>
+    <p class="slide-lead">午前 9 時ごろ、市民講座の参加者に案内をメールで送りました。次のグループに送る直前、送信済みのメールを見返しました。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-pair">
+      <div class="n-lines">
+        <div>送る予定だったもの<strong>会場の配置図</strong></div>
+        <div>実際に添付したもの<strong>申込者の名簿</strong>8 人分の氏名と電話番号</div>
+      </div>
+      <div>
+        <p>何件の宛先に送ったかは、まだ確認できていません。誰かが名簿を開いたかも分かりません。</p>
+        <p class="n-key">まず、何をしますか。<br>誰に、どう伝えますか。</p>
+        <p>市民講座の担当者として、最初の行動を決めてください。次のページを見る前に、職場への第一報を声に出してみましょう。</p>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>二人で練習するときは、職員役と受付役に分かれます。一人でも声に出して練習できます。</span><span class="slide-num">8 / 10</span></footer>
+</section>
+
+<section class="slide" id="n35" data-title="35 演習｜第一報を伝える" data-layout="Explanation" data-step-start="0"
+  data-note="職員役が第一報を伝えるまで進めません。受付役は『知らせてくれてありがとう。今分かっていることから聞かせてください』と返します。次へで発話例、さらに次へで解説を示します。職場の連絡先と不在時の経路を案内します。">
+  <header class="slide-head">
+    <div class="slide-kicker">35　第一報の練習｜架空の場面</div>
+    <h2 class="slide-title">自分の第一報と例を比べましょう</h2>
+    <p class="slide-lead">受付役の立場で、何が起きたか、どこまで対応したかが伝わったかを振り返ります。</p>
+  </header>
+  <div class="slide-body">
+    <p class="n-key">送信先の件数が分かるまで、連絡を待ちますか。</p>
+    <blockquote class="n-speech" data-step="1"><strong>第一報の例</strong><br>「市民講座の担当です。午前 9 時ごろ、参加者に配置図の代わりに 8 人分の氏名と電話番号が載った名簿を送りました。送信先の件数と閲覧の有無は確認中です。追加の送信を止め、送信済みメールは残しています。」</blockquote>
+    <div data-step="2"><strong>8 人は名簿に載った人数で、送信先の件数ではありません。</strong><br>不明な点があっても、分かった事実と取った対応をすぐに伝えます。名簿は添付し直さず、新しく分かったことを後から補います。</div>
+  </div>
+  <footer class="slide-foot"><span>職場で定めた上司や事故受付窓口への第一報です。組織が判断する外部報告とは別です。</span><span class="slide-num">9 / 10</span></footer>
+</section>
+
+<section class="slide" id="n38" data-title="38 まとめ｜配属先で確認すること" data-layout="Statement"
+  data-note="急いで名簿を送るよう頼まれた場面に戻ります。人数だけで足りる場合もあります。所属先の規程で共有方法と承認手順を確認し、相談先、第一報先、不在時の経路をどこで調べるか聞いて締めます。">
+  <header class="slide-head">
+    <div class="slide-kicker">38　配属初日に</div>
+    <h2 class="slide-title">「急いで名簿を送って」と頼まれたら</h2>
+  </header>
+  <div class="slide-body">
+    <div class="n-lines">
+      <div><strong>送る前に、いったん手を止める</strong>相手に必要なのが人数だけなら、名簿は送りません。宛先、添付の中身、必要な承認を確認します。</div>
+      <div><strong>迷ったら相談する。誤送信を疑ったら、すぐに知らせる</strong>送信済みの記録を残し、不明なことは「確認中」と伝えます。</div>
+    </div>
+    <div class="n-band"><p class="n-key">配属先で、連絡先を確認しましょう。</p>共有前の相談先、事故の第一報先、担当者が不在のときの連絡方法の三つです。</div>
+  </div>
+  <footer class="slide-foot"><span>所属先の最新の情報セキュリティポリシーと事故対応手順で確認してください。</span><span class="slide-num">10 / 10</span></footer>
+</section>
+      <section class="print-rights-sheet" aria-label="出典・ライセンス・版情報">
+        <header class="prs-head">
+          <div class="prs-kicker">出典・ライセンス・権利表示（印刷・配布用付録）</div>
+          <h2 class="prs-title">新入職員向け ICT・情報セキュリティ基礎研修｜比較用試作版（正式教材ではありません）</h2>
+        </header>
+        <div class="prs-body">
+          <div class="prs-meta">
+            <div><strong>配布元</strong><span>LG-Security-Lab</span></div>
+            <div><strong>教材版</strong><span>v0.1</span></div>
+            <div><strong>基準日</strong><span>2026年12月29日</span></div>
+            <div><strong>スライド基盤</strong><span>v1.3.0</span></div>
+          </div>
+          <div class="prs-license">
+            <p><strong>ライセンス：</strong>本文・オリジナル図解 CC BY 4.0（LG-Security-Lab、原案 yu-k5） ／ HTML・CSS・JS 実装 MIT License</p>
+            <p>改変・再配布時は、配布元・初版制作クレジット・版情報・ライセンス表記および変更履歴を保持してください。</p>
+          </div>
+          <div class="prs-sources">
+            <h3>出典・配布情報</h3>
+<p>試作版 v0.1（2026年12月29日）。正式教材ではありません。原案（初版企画・制作）：@yu-k5「自治体職員のための ICT・情報セキュリティ基礎研修　全国共通版」<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">Draft PR #146</a>。</p>
+  <p>LG-Security-Lab が <a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/notes.json">講師ノート</a>と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/SOURCES.md">出典一覧</a>（内容基準日：2026年12月27日）から表紙と本編 9 枚を再構成。場面は架空で、図は今回描き起こしました。</p>
+  <p>参照資料（2026年12月29日確認）：02 Microsoft「<a href="https://support.microsoft.com/ja-jp/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows">Windows の一般的なファイル名拡張子</a>」。06・12・13・20・34・35 総務省「<a href="https://www.soumu.go.jp/main_content/001068239.pdf">地方公共団体における情報セキュリティポリシーに関するガイドライン</a>」令和8年3月版（PDF 45、60、66、68、139〜140、146、154、156〜161 頁）。34・35 IPA「<a href="https://www.ipa.go.jp/security/economics/practices_navi/practice228.html">従業員の初動対応の規定</a>」は企業の例です。配置、メール文面、第一報の例、配属時の確認事項は研修用の提案です。所属先の規程を優先してください。</p>
+  <p>Copyright (c) 2026 LGUG-jp and contributors。本文・独自図解：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
+  <details lang="en">
+    <summary>MIT License — Copyright (c) 2026 LGUG-jp and contributors</summary>
+    <p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+    <p>The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.</p>
+    <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</p>
+  </details>
+          </div>
+        </div>
+        <footer class="prs-foot">
+          <span>※ 本ページは印刷・PDF配布時の権利表示・出典案内ページです（画面投影時は非表示）。</span>
+          <span>出典・権利</span>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <aside class="rm-notice js-only" id="reduced-motion-notice" role="status" aria-live="polite" hidden>
+    <p class="rm-notice-text">端末の「動きを減らす」設定が有効なため、段階表示を省略してすべて表示しています（設定を変えずにそのまま閲覧できます）。</p>
+    <button type="button" class="tb-btn rm-notice-close" id="btn-rm-notice-close" aria-label="案内を閉じる">閉じる</button>
+  </aside>
+
+  <aside class="notes-drawer" id="notes-drawer" hidden aria-label="発表者ノート">
+    <div class="notes-head">
+      <span id="notes-title">発表者ノート</span>
+      <button type="button" class="tb-btn" id="btn-notes-close" style="min-block-size:28px; padding:2px 10px;">閉じる</button>
+    </div>
+    <p class="notes-body" id="notes-body"></p>
+  </aside>
+
+  <dialog class="deck-dialog" id="toc-dialog" aria-labelledby="toc-heading">
+    <div class="dialog-head">
+      <h2 id="toc-heading">スライド目次（全10枚）</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <ul class="toc-list" id="toc-list"></ul>
+    </div>
+  </dialog>
+
+  <dialog class="deck-dialog" id="print-dialog" aria-labelledby="print-heading">
+    <div class="dialog-head">
+      <h2 id="print-heading">印刷・PDF保存の形式を選択</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <p class="print-dialog-lead">形式を選んで「印刷プレビューを開く」を押します。ブラウザの印刷画面で送信先に「PDF に保存」またはプリンターを選び、「背景のグラフィック」を有効にしてください。</p>
+      <fieldset class="print-format-list">
+        <legend class="sr-only">印刷・PDF保存形式</legend>
+        <label class="print-format-option">
+          <input type="radio" name="print-format" value="16-9" checked>
+          <span class="print-format-copy">
+            <strong>PDF保存用（16:9・余白なし）</strong>
+            <span>画面閲覧・庁内配布用 PDF 向け。スライドと同じ 16:9 比率で余白なく出力します（推奨）。</span>
+          </span>
+        </label>
+        <label class="print-format-option">
+          <input type="radio" name="print-format" value="a4">
+          <span class="print-format-copy">
+            <strong>紙印刷用（A4横・中央配置）</strong>
+            <span>プリンターでの紙印刷向け。A4 横用紙の上下中央に余白を取って配置します。</span>
+          </span>
+        </label>
+      </fieldset>
+      <div class="print-dialog-actions">
+        <button type="button" class="tb-btn print-btn-cancel" data-close-dialog>キャンセル</button>
+        <button type="button" class="tb-btn print-btn-exec" id="btn-print-exec">印刷プレビューを開く</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="deck-dialog" id="sources-dialog" aria-labelledby="sources-heading">
+    <div class="dialog-head">
+      <h2 id="sources-heading">出典・ライセンス・版情報</h2>
+      <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <p><strong>教材版:</strong> v0.1 / <strong>基準日:</strong> 2026年12月29日 / <strong>スライド基盤版:</strong> v1.3.0</p>
+      <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab、原案 yu-k5） ／ HTML・CSS・JS 実装 MIT License</p>
+<p>試作版 v0.1（2026年12月29日）。正式教材ではありません。原案（初版企画・制作）：@yu-k5「自治体職員のための ICT・情報セキュリティ基礎研修　全国共通版」<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">Draft PR #146</a>。</p>
+  <p>LG-Security-Lab が <a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/notes.json">講師ノート</a>と<a href="https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/SOURCES.md">出典一覧</a>（内容基準日：2026年12月27日）から表紙と本編 9 枚を再構成。場面は架空で、図は今回描き起こしました。</p>
+  <p>参照資料（2026年12月29日確認）：02 Microsoft「<a href="https://support.microsoft.com/ja-jp/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows">Windows の一般的なファイル名拡張子</a>」。06・12・13・20・34・35 総務省「<a href="https://www.soumu.go.jp/main_content/001068239.pdf">地方公共団体における情報セキュリティポリシーに関するガイドライン</a>」令和8年3月版（PDF 45、60、66、68、139〜140、146、154、156〜161 頁）。34・35 IPA「<a href="https://www.ipa.go.jp/security/economics/practices_navi/practice228.html">従業員の初動対応の規定</a>」は企業の例です。配置、メール文面、第一報の例、配属時の確認事項は研修用の提案です。所属先の規程を優先してください。</p>
+  <p>Copyright (c) 2026 LGUG-jp and contributors。本文・独自図解：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
+  <details lang="en">
+    <summary>MIT License — Copyright (c) 2026 LGUG-jp and contributors</summary>
+    <p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+    <p>The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.</p>
+    <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</p>
+  </details>
+    </div>
+  </dialog>
+
+<script>
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  root.classList.remove("no-js");
+  root.classList.add("js-ready");
+
+  const visibleSlides = () => Array.from(document.querySelectorAll("#stage section.slide:not([data-omitted])"));
+  let slides = visibleSlides();
+  if (slides.length === 0) return;
+
+  const toolbar = document.getElementById("toolbar");
+  const viewport = document.getElementById("main-content");
+  const counter = document.getElementById("counter");
+  const stepBadge = document.getElementById("step-badge");
+  const progressFill = document.getElementById("progress-fill");
+  const themeSelect = document.getElementById("theme-select");
+  const btnMode = document.getElementById("btn-mode");
+  const btnMenuToggle = document.getElementById("btn-menu-toggle");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnReveal = document.getElementById("btn-reveal");
+  const btnToc = document.getElementById("btn-toc");
+  const btnNotes = document.getElementById("btn-notes");
+  const btnNotesClose = document.getElementById("btn-notes-close");
+  const btnFs = document.getElementById("btn-fs");
+  const btnPrint = document.getElementById("btn-print");
+  const btnSources = document.getElementById("btn-sources");
+  const tocDialog = document.getElementById("toc-dialog");
+  const tocList = document.getElementById("toc-list");
+  const printDialog = document.getElementById("print-dialog");
+  const btnPrintExec = document.getElementById("btn-print-exec");
+  const printPageStyle = document.getElementById("print-page-style");
+  const rmNotice = document.getElementById("reduced-motion-notice");
+  const btnRmNoticeClose = document.getElementById("btn-rm-notice-close");
+  const sourcesDialog = document.getElementById("sources-dialog");
+  const notesDrawer = document.getElementById("notes-drawer");
+  const notesTitle = document.getElementById("notes-title");
+  const notesBody = document.getElementById("notes-body");
+
+  const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefersReduced = () => reducedMotionMq.matches;
+  const shouldAutoStudy = () => window.innerWidth <= 768 || window.innerHeight < 520;
+  const showLayoutLabels = root.dataset.showLayoutLabels === "true";
+
+  let current = 0;
+  let currentStep = 0;
+  let manualMode = null;
+  let revealAll = false;
+  let printSnapshot = null;
+  let rmNoticeDismissed = false;
+  let printFormat = "16-9";
+
+  let hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
+
+  function syncRevealButton() {
+    if (!btnReveal) return;
+    if (prefersReduced()) {
+      btnReveal.textContent = "段階表示：OFF（端末設定）";
+      btnReveal.removeAttribute("aria-pressed");
+      btnReveal.title = "端末の「動きを減らす」設定により段階表示が無効になっています（クリックで案内を表示）";
+    } else if (revealAll) {
+      btnReveal.textContent = "段階表示：OFF";
+      btnReveal.setAttribute("aria-pressed", "false");
+      btnReveal.title = "図や文章を順番に表示する機能です（クリックで段階表示に戻す）";
+    } else {
+      btnReveal.textContent = "段階表示：ON";
+      btnReveal.setAttribute("aria-pressed", "true");
+      btnReveal.title = "図や文章を順番に表示する機能です（クリックで一括表示に切替）";
+    }
+  }
+
+  function syncReducedMotionNotice() {
+    if (!rmNotice) return;
+    if (prefersReduced() && hasStepSlides && !rmNoticeDismissed) {
+      rmNotice.hidden = false;
+    } else {
+      rmNotice.hidden = true;
+    }
+    syncRevealButton();
+  }
+
+  function applyPrintFormat(fmt) {
+    printFormat = fmt === "a4" ? "a4" : "16-9";
+    root.dataset.printFormat = printFormat;
+    if (printPageStyle) {
+      printPageStyle.textContent = printFormat === "a4"
+        ? "@page { size: A4 landscape; margin: 0; }"
+        : "@page { size: 338.667mm 190.5mm; margin: 0; }";
+    }
+    if (printDialog) {
+      printDialog.querySelectorAll('input[name="print-format"]').forEach((inp) => {
+        inp.checked = inp.value === printFormat;
+      });
+    }
+  }
+
+  function getMaxStep(slide) {
+    let max = 0;
+    slide.querySelectorAll("[data-step]").forEach((el) => {
+      const n = Number(el.dataset.step) || 0;
+      if (n > max) max = n;
+    });
+    return max;
+  }
+
+  function getInitialStep(slide) {
+    const maxStep = getMaxStep(slide);
+    if (maxStep === 0) return 0;
+    if (slide.dataset.stepStart !== undefined) {
+      const parsed = Number(slide.dataset.stepStart);
+      if (!Number.isNaN(parsed)) return Math.max(0, Math.min(maxStep, parsed));
+    }
+    return 1;
+  }
+
+  function applyScale() {
+    if (root.dataset.view !== "present" || !viewport) {
+      root.style.setProperty("--stage-scale", "1");
+      return;
+    }
+    const rect = viewport.getBoundingClientRect();
+    const availW = Math.max(160, rect.width - 24);
+    const availH = Math.max(90, rect.height - 24);
+    const s = Math.max(0.1, Math.min(availW / 1600, availH / 900, 1.35));
+    root.style.setProperty("--stage-scale", s.toFixed(4));
+  }
+
+  function syncSteps(slide) {
+    const maxStep = getMaxStep(slide);
+    const full = revealAll || prefersReduced() || root.dataset.view === "study";
+    const effStep = full ? maxStep : currentStep;
+
+    slide.querySelectorAll("[data-step]").forEach((el) => {
+      const n = Number(el.dataset.step) || 0;
+      const visible = n <= effStep;
+      el.classList.toggle("is-visible", visible);
+      el.classList.toggle("is-focus", !full && maxStep > 0 && n === effStep);
+      el.inert = !visible;
+    });
+
+    if (slide.dataset.svgSync === "layers") {
+      slide.querySelectorAll("[data-svg-layer]").forEach((g) => {
+        const lid = Number(g.dataset.svgLayer) || 0;
+        const dim = !full && effStep > 0 && lid !== effStep;
+        const lit = !full && effStep > 0 && lid === effStep;
+        g.classList.toggle("is-dim", dim);
+        g.classList.toggle("is-lit", lit);
+      });
+    }
+
+    if (stepBadge) {
+      if (root.dataset.view === "present" && maxStep > 0 && !full) {
+        stepBadge.hidden = false;
+        stepBadge.textContent = `Step ${effStep}/${maxStep}`;
+      } else {
+        stepBadge.hidden = true;
+      }
+    }
+  }
+
+  function renderSlide() {
+    slides.forEach((s, idx) => {
+      s.classList.toggle("is-active", idx === current);
+    });
+    const slide = slides[current];
+    syncSteps(slide);
+
+    if (root.dataset.view === "present") {
+      document.querySelectorAll("button[data-toggle-target]").forEach((btn) => {
+        if (!slide.contains(btn)) setToggleState(btn, false);
+      });
+    }
+
+    if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+    if (progressFill) progressFill.style.inlineSize = `${((current + 1) / slides.length) * 100}%`;
+
+    const maxStep = getMaxStep(slide);
+    const initialStep = getInitialStep(slide);
+    const isStudy = root.dataset.view === "study";
+    if (btnPrev) btnPrev.disabled = isStudy ? current === 0 : (current === 0 && currentStep <= initialStep);
+    const atEnd = isStudy
+      ? current === slides.length - 1
+      : (current === slides.length - 1 && (revealAll || prefersReduced() || currentStep >= maxStep));
+    if (btnNext) btnNext.disabled = atEnd;
+
+    if (notesTitle) {
+      const layoutLabel = (showLayoutLabels && slide.dataset.layout) ? `：${slide.dataset.layout}` : "";
+      notesTitle.textContent = `発表者ノート（${current + 1} / ${slides.length}${layoutLabel}）`;
+    }
+    if (notesBody) {
+      notesBody.textContent = slide.dataset.note || "（このスライドの発表者ノートはありません）";
+    }
+
+    if (tocList) {
+      tocList.querySelectorAll(".toc-btn").forEach((b, idx) => {
+        b.setAttribute("aria-current", idx === current ? "true" : "false");
+      });
+    }
+  }
+
+  function closeMobileMenu() {
+    if (!toolbar || !btnMenuToggle) return;
+    toolbar.classList.remove("is-menu-open");
+    btnMenuToggle.setAttribute("aria-expanded", "false");
+    btnMenuToggle.textContent = "メニュー ▾";
+  }
+
+  function setMode(mode, isManual = false) {
+    if (isManual) manualMode = mode;
+    root.dataset.view = mode;
+    const isStudy = mode === "study";
+    if (btnMode) {
+      btnMode.setAttribute("aria-pressed", String(isStudy));
+      btnMode.textContent = isStudy ? "スライド表示へ" : "縦スクロール表示へ";
+      btnMode.title = isStudy ? "1枚ずつ切り替えるプレゼン表示へ戻る" : "全スライドを縦に並べて閲覧（スマホ・復習向け）";
+    }
+    if (btnReveal) btnReveal.hidden = isStudy;
+    if (btnFs) btnFs.hidden = isStudy;
+    closeMobileMenu();
+    applyScale();
+    requestAnimationFrame(applyScale);
+    renderSlide();
+    if (isStudy && slides[current]) {
+      slides[current].scrollIntoView({ block: "start" });
+    }
+  }
+
+  function goToSlide(index, stepMode = "initial") {
+    const nextIdx = Math.max(0, Math.min(slides.length - 1, index));
+    current = nextIdx;
+    const maxStep = getMaxStep(slides[current]);
+    currentStep = stepMode === "full" ? maxStep : getInitialStep(slides[current]);
+    renderSlide();
+    if (root.dataset.view === "study") {
+      slides[current].scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function nextAction() {
+    if (root.dataset.view === "study") {
+      goToSlide(current + 1, "initial");
+      return;
+    }
+    const maxStep = getMaxStep(slides[current]);
+    if (!revealAll && !prefersReduced() && currentStep < maxStep) {
+      currentStep += 1;
+      renderSlide();
+    } else if (current < slides.length - 1) {
+      goToSlide(current + 1, "initial");
+    }
+  }
+
+  function prevAction() {
+    if (root.dataset.view === "study") {
+      goToSlide(current - 1, "initial");
+      return;
+    }
+    const initialStep = getInitialStep(slides[current]);
+    if (!revealAll && !prefersReduced() && currentStep > initialStep) {
+      currentStep -= 1;
+      renderSlide();
+    } else if (current > 0) {
+      goToSlide(current - 1, "full");
+    }
+  }
+
+  /* Generic accessible reveal/demo toggles (data-toggle-target / data-toggle-class) */
+  function setToggleState(btn, open) {
+    const targetId = btn.dataset.toggleTarget;
+    const target = targetId ? document.getElementById(targetId) : null;
+    if (!target) return;
+    btn.setAttribute("aria-expanded", String(open));
+    const cls = btn.dataset.toggleClass;
+    if (cls) {
+      target.classList.toggle(cls, open);
+    } else {
+      target.hidden = !open;
+    }
+    const labelEl = btn.querySelector("[data-toggle-label]") || btn;
+    const openLabel = btn.dataset.labelOpen;
+    const closeLabel = btn.dataset.labelClose;
+    if (openLabel && closeLabel) {
+      labelEl.textContent = open ? closeLabel : openLabel;
+    }
+  }
+
+  viewport?.addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-toggle-target]");
+    if (btn) setToggleState(btn, btn.getAttribute("aria-expanded") !== "true");
+  });
+
+  function populateToc() {
+    if (!tocList) return;
+    tocList.replaceChildren();
+    document.getElementById("toc-heading").textContent = `スライド目次（全${slides.length}枚）`;
+    slides.forEach((s, idx) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toc-btn";
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "num";
+      numSpan.style.minInlineSize = "28px";
+      numSpan.style.fontWeight = "800";
+      numSpan.textContent = String(idx + 1).padStart(2, "0");
+
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = s.dataset.title || `スライド ${idx + 1}`;
+
+      btn.appendChild(numSpan);
+      btn.appendChild(titleSpan);
+
+      if (showLayoutLabels && s.dataset.layout) {
+        const badgeSpan = document.createElement("span");
+        badgeSpan.className = "badge badge-theme";
+        badgeSpan.style.marginInlineStart = "auto";
+        badgeSpan.style.fontSize = "12px";
+        badgeSpan.textContent = s.dataset.layout;
+        btn.appendChild(badgeSpan);
+      }
+
+      btn.addEventListener("click", () => {
+        tocDialog?.close();
+        goToSlide(idx, "initial");
+        const destination = slides[idx];
+        destination.tabIndex = -1;
+        destination.focus({ preventScroll: true });
+      });
+      li.appendChild(btn);
+      tocList.appendChild(li);
+    });
+  }
+  populateToc();
+
+  document.addEventListener("deck:refresh", () => {
+    const previous = slides[current];
+    previous.classList.remove("is-active");
+    slides = visibleSlides();
+    slides.forEach((slide, i) => {
+      const number = slide.querySelector(".slide-num");
+      if (number) number.textContent = `${String(i + 1).padStart(2, "0")} / ${slides.length}`;
+    });
+    hasStepSlides = slides.some((s) => s.querySelector("[data-step]") !== null);
+    syncReducedMotionNotice();
+    populateToc();
+    observeSlides();
+    const index = slides.findIndex((s) => s === previous || (s.id && s.id === previous.id));
+    goToSlide(index < 0 ? current : index);
+  });
+
+  /* Controls */
+  themeSelect?.addEventListener("change", (e) => {
+    root.dataset.theme = e.target.value;
+  });
+
+  btnMode?.addEventListener("click", () => {
+    setMode(root.dataset.view === "present" ? "study" : "present", true);
+  });
+
+  btnMenuToggle?.addEventListener("click", () => {
+    const open = toolbar.classList.toggle("is-menu-open");
+    btnMenuToggle.setAttribute("aria-expanded", String(open));
+    btnMenuToggle.textContent = open ? "メニュー ▴" : "メニュー ▾";
+    requestAnimationFrame(applyScale);
+  });
+
+  btnNext?.addEventListener("click", nextAction);
+  btnPrev?.addEventListener("click", prevAction);
+
+  btnReveal?.addEventListener("click", () => {
+    if (prefersReduced()) {
+      if (rmNotice) {
+        rmNoticeDismissed = false;
+        rmNotice.hidden = false;
+      }
+      syncRevealButton();
+      return;
+    }
+    revealAll = !revealAll;
+    root.dataset.revealAll = String(revealAll);
+    syncRevealButton();
+    renderSlide();
+  });
+
+  btnToc?.addEventListener("click", () => {
+    closeMobileMenu();
+    tocDialog?.showModal();
+  });
+
+  btnSources?.addEventListener("click", () => {
+    closeMobileMenu();
+    sourcesDialog?.showModal();
+  });
+
+  btnNotes?.addEventListener("click", () => {
+    if (!notesDrawer) return;
+    const open = notesDrawer.hidden;
+    notesDrawer.hidden = !open;
+    btnNotes.setAttribute("aria-pressed", String(open));
+  });
+
+  btnNotesClose?.addEventListener("click", () => {
+    if (!notesDrawer || !btnNotes) return;
+    notesDrawer.hidden = true;
+    btnNotes.setAttribute("aria-pressed", "false");
+    btnNotes.focus();
+  });
+
+  btnFs?.addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  btnRmNoticeClose?.addEventListener("click", () => {
+    rmNoticeDismissed = true;
+    if (rmNotice) rmNotice.hidden = true;
+  });
+
+  btnPrint?.addEventListener("click", () => {
+    closeMobileMenu();
+    if (printDialog?.showModal) {
+      applyPrintFormat(printFormat);
+      printDialog.showModal();
+    } else {
+      applyPrintFormat(printFormat);
+      window.print();
+    }
+  });
+
+  btnPrintExec?.addEventListener("click", () => {
+    const chosen = printDialog?.querySelector('input[name="print-format"]:checked')?.value || "16-9";
+    applyPrintFormat(chosen);
+    printDialog?.close();
+    requestAnimationFrame(() => window.print());
+  });
+
+  document.querySelectorAll("[data-close-dialog]").forEach((b) => {
+    b.addEventListener("click", () => b.closest("dialog")?.close());
+  });
+
+  [tocDialog, printDialog, sourcesDialog].filter(Boolean).forEach((d) => {
+    d.addEventListener("click", (e) => {
+      if (e.target === d) d.close();
+    });
+  });
+
+  /* Keyboard navigation (respecting focused interactive controls & modifiers) */
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || document.querySelector("dialog[open]")) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const target = e.target instanceof Element ? e.target : null;
+    if (target?.closest("select, input, textarea, [contenteditable='true']")) return;
+    const isInteractive = Boolean(target?.closest("button, a, summary, [role='button']"));
+
+    if (e.key === " ") {
+      if (isInteractive) return;
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        nextAction();
+      }
+    } else if (e.key === "ArrowRight" || e.key === "PageDown") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        nextAction();
+      }
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        prevAction();
+      }
+    } else if (e.key === "Home") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        goToSlide(0, "initial");
+      }
+    } else if (e.key === "End") {
+      if (root.dataset.view === "present") {
+        e.preventDefault();
+        goToSlide(slides.length - 1, "initial");
+      }
+    }
+  });
+
+  /* Touch swipe navigation in Presentation mode */
+  let touchStartX = null;
+  let touchStartY = null;
+  viewport?.addEventListener("touchstart", (e) => {
+    touchStartX = null;
+    if (root.dataset.view !== "present" || e.touches.length !== 1 ||
+        e.target.closest("button, select, input, textarea, [contenteditable='true']")) return;
+    const t = e.touches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+  }, { passive: true });
+
+  viewport?.addEventListener("touchend", (e) => {
+    if (root.dataset.view !== "present" || touchStartX === null || e.changedTouches.length !== 1) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (dx < 0) nextAction();
+      else prevAction();
+    }
+  }, { passive: true });
+
+  /* Print state preservation */
+  window.addEventListener("beforeprint", () => {
+    printSnapshot = {
+      view: root.dataset.view,
+      current,
+      currentStep,
+      revealAll,
+      notesHidden: notesDrawer ? notesDrawer.hidden : true,
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    };
+  });
+
+  window.addEventListener("afterprint", () => {
+    if (!printSnapshot) return;
+    const snap = printSnapshot;
+    printSnapshot = null;
+    root.dataset.view = snap.view;
+    current = snap.current;
+    currentStep = snap.currentStep;
+    revealAll = snap.revealAll;
+    root.dataset.revealAll = String(revealAll);
+    if (notesDrawer) notesDrawer.hidden = snap.notesHidden;
+    applyScale();
+    renderSlide();
+    requestAnimationFrame(() => {
+      applyScale();
+      if (snap.view === "study") {
+        window.scrollTo({ left: snap.scrollX, top: snap.scrollY, behavior: "instant" });
+      }
+    });
+  });
+
+  /* Track current slide while scrolling in Study mode */
+  let io;
+  function observeSlides() {
+    if (!("IntersectionObserver" in window)) return;
+    io?.disconnect();
+    io = new IntersectionObserver((entries) => {
+      if (root.dataset.view !== "study") return;
+      let best = null;
+      for (const ent of entries) {
+        if (ent.isIntersecting && (!best || ent.intersectionRatio > best.intersectionRatio)) {
+          best = ent;
+        }
+      }
+      if (best) {
+        const idx = slides.indexOf(best.target);
+        if (idx >= 0 && idx !== current) {
+          current = idx;
+          renderSlide();
+        }
+      }
+    }, { threshold: [0.35, 0.6] });
+    slides.forEach((s) => io.observe(s));
+  }
+  observeSlides();
+
+  /* Observe viewport resize & reduced-motion preference changes */
+  if ("ResizeObserver" in window && viewport) {
+    new ResizeObserver(() => applyScale()).observe(viewport);
+  }
+
+  reducedMotionMq.addEventListener?.("change", () => {
+    syncReducedMotionNotice();
+    renderSlide();
+  });
+
+  window.addEventListener("resize", () => {
+    if (!manualMode) {
+      const target = shouldAutoStudy() ? "study" : "present";
+      if (root.dataset.view !== target) setMode(target, false);
+    }
+    applyScale();
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    requestAnimationFrame(applyScale);
+  });
+
+  applyPrintFormat("16-9");
+  currentStep = getInitialStep(slides[0]);
+  setMode(shouldAutoStudy() ? "study" : "present", false);
+  syncReducedMotionNotice();
+})();
+
+(() => {
+  "use strict";
+
+  function setupSwitch(root, choice) {
+    const panels = root.querySelectorAll("[data-panel]");
+    function select() {
+      panels.forEach((panel) => panel.toggleAttribute("data-concealed", panel.dataset.panel !== choice.value));
+    }
+    choice.selectedIndex = 0;
+    choice.addEventListener("change", select);
+    select();
+  }
+
+  function setupSpots(root) {
+    const spots = root.querySelectorAll("button[data-spot]");
+    const answers = root.querySelectorAll("[data-answer]");
+    const hint = root.querySelector("[data-hint]");
+    const prompt = root.querySelector("[data-prompt]");
+    function show(action, spot) {
+      const all = action === "all";
+      spots.forEach((button) => button.setAttribute("aria-pressed", String(all || button.dataset.spot === spot)));
+      answers.forEach((answer) => answer.toggleAttribute("data-concealed", !all && answer.dataset.answer !== spot));
+      hint?.toggleAttribute("data-concealed", action !== "hint");
+      prompt?.toggleAttribute("data-concealed", action !== "reset");
+    }
+    root.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-spot], button[data-action]");
+      if (button) show(button.dataset.action, button.dataset.spot);
+    });
+    show("reset");
+  }
+
+  function initialize() {
+    document.querySelectorAll("[data-exercise]:not([data-exercise-ready])").forEach((root) => {
+      if (root.dataset.exercise === "switch") {
+        const choice = root.querySelector("select[data-choice]");
+        if (!choice) return;
+        setupSwitch(root, choice);
+      } else if (root.dataset.exercise === "spots") {
+        setupSpots(root);
+      } else {
+        return;
+      }
+      root.setAttribute("data-exercise-ready", "");
+    });
+  }
+
+  document.addEventListener("deck:refresh", initialize);
+  document.addEventListener("deck:serialize", ({ detail }) => {
+    detail.querySelectorAll("[data-exercise-ready]").forEach((root) => {
+      root.removeAttribute("data-exercise-ready");
+      const choice = root.querySelector("select[data-choice]");
+      if (choice) choice.selectedIndex = 0;
+      root.querySelectorAll("[data-concealed]").forEach((el) => el.removeAttribute("data-concealed"));
+      root.querySelectorAll("button[data-spot]").forEach((el) => el.removeAttribute("aria-pressed"));
+    });
+  });
+  initialize();
+})();
+</script>
+</body>
+</html>
