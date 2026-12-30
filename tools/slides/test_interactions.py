@@ -11,6 +11,7 @@ import build
 import check_visual_regression as vr
 
 ROOT = Path(__file__).resolve().parent
+NEWCOMER = ROOT.parents[1] / 'docs/training/newcomer/2026'
 
 
 class InteractionTests(unittest.TestCase):
@@ -91,6 +92,132 @@ class InteractionTests(unittest.TestCase):
         self.assertEqual(self.js("q('#counter').textContent"), f'1 / {total - 1}')
         self.assertEqual(self.js("q('#notes-body').textContent"), '進行メモ')
         self.assertFalse(self.js("!!q('#btn-edit, #p01, template[data-ed-source]')"))
+
+    def test_newcomer_editions(self):
+        # 同じ事例を各版で差し替える。通し番号は版固有、管理番号は全版共通。
+        for edition in ('full', 'short', 'essentials'):
+            with self.subTest(edition=edition):
+                self.load((NEWCOMER / edition / 'R8_newcomer_security.html').read_text(encoding='utf-8'))
+                total = self.js("document.querySelectorAll('.toc-btn').length")
+                self.js('''click('#btn-edit');
+                    go([...document.querySelectorAll('.slide')].indexOf(q('#n37')));
+                    const title = q('#n37 .slide-title');
+                    title.textContent = '身近な例の振り返り';
+                    title.dispatchEvent(new Event('input', {bubbles: true}));''')
+                self.assertEqual(self.js("q('#n37').dataset.title"), '37 身近な例の振り返り')
+                self.assertEqual(self.js("""[...q('#n37').querySelectorAll('dd')].filter(row =>
+                    row.firstElementChild.isContentEditable && row.lastElementChild.isContentEditable).length"""), 4)
+                self.js('''window.selectCase = id => {
+                        click('#ed-structure');
+                        q('#ed-slide').value = id;
+                        q('#ed-slide').dispatchEvent(new Event('change'));
+                    };
+                    selectCase('n37'); click('#ed-case'); click('#ed-visible');
+                    q('#ed-heading').value='非配布の架空事例'; q('#ed-body').value='非配布本文';
+                    q('#ed-note').value='非配布メモ'; click('#ed-apply');
+                    selectCase('n36'); click('#ed-case');
+                    q('#ed-heading').value='架空の電話応対'; q('#ed-body').value='所属先の手順で本人確認';
+                    q('#ed-note').value='見本の問い'; click('#ed-apply')''')
+                saved = self.download('ed-backup')
+                self.assertIn('非配布メモ', saved)
+                self.load(saved)
+                self.js("click('#btn-edit')")
+                public = self.download('ed-publish')
+                self.js('''click('#ed-structure'); q('#ed-slide').value='n37';
+                    q('#ed-slide').dispatchEvent(new Event('change')); click('#ed-visible'); click('#ed-apply')''')
+                self.assertEqual(self.js("q('#n37').dataset.note"), '非配布メモ')
+                self.assertEqual(self.js("document.querySelectorAll('.toc-btn').length"), total)
+                for value in ('非配布', 'data-ed-source', 'data-editor-only'):
+                    self.assertNotIn(value, public, value)
+                self.load(public)
+                self.assertEqual(self.js("document.querySelectorAll('.toc-btn').length"), total - 1)
+                self.assertFalse(self.js("!!q('#n37, #btn-edit')"))
+                self.assertEqual(self.js("q('#n36').dataset.note"), '見本の問い')
+                self.assertIn('所属先の手順で本人確認', self.js("q('#n36').textContent"))
+                self.assertEqual(self.js("q('#n36').nextElementSibling.id"), 'n38')
+                # 配布版の初回投影では、宛先の比較を始めるまで受信画面を見せない。
+                self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n26')))")
+                self.assertEqual(self.js("shown('#n26 [data-panel]')"), 0)
+                self.js("click('#n26 input[value=bcc]')")
+                inbox = '#n26 .n26-window:nth-child(3)'
+                self.assertIn('アドレスは見えません', self.js(f"q('{inbox}').innerText"))
+                self.assertNotIn('ito@example.net', self.js(f"q('{inbox}').innerText"))
+                self.js("click('#n26 input[value=cc]')")
+                self.assertIn('ito@example.net', self.js(f"q('{inbox}').innerText"))
+                self.js("click('#btn-mode')")
+                self.assertIn('アドレスは見えません', self.js(f"q('{inbox}').innerText"))
+                self.assertIn('ito@example.net', self.js(f"q('{inbox}').innerText"))
+                self.assertEqual(self.js("!!q('#n20 img')"), edition == 'full')
+                self.assertEqual(self.js("!!q('#n02')"), edition != 'essentials')
+
+    def test_newcomer_notification(self):
+        path = NEWCOMER / 'full/R8_newcomer_security_view.html'
+        self.load(path.read_text(encoding='utf-8'))
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n24')))")
+        position = """['.phone24', '.phone24 label:has([value=denied])', '.phone24 label:has([value=approved])',
+                       '.question24'].map(s => {
+            const {x, y} = q('#n24 '+s).getBoundingClientRect(); return [x, y];
+        })"""
+        start = self.js(position)
+        self.assertEqual(self.js("shown('#n24 [data-panel]')"), 0)
+        for value, report in [('pending', '承認していません'), ('denied', '拒否しました'),
+                              ('approved', '承認を押しました')]:
+            self.js(f"click('#n24 input[value={value}]')")
+            self.assertEqual(self.js(position), start)
+            self.assertIn(report, self.js("q('#n24').innerText"))
+            self.assertEqual(self.js("shown('#n24 [data-panel]')"), 1)
+        self.js("click('#n24 input[value=think]')")
+        self.assertEqual(self.js("shown('#n24 [data-panel]')"), 0)
+        self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
+        self.assertEqual(self.js("shown('#n24 [data-panel]')"), 3)
+
+    def test_newcomer_pdf_preview(self):
+        path = NEWCOMER / 'short/R8_newcomer_security.html'
+        self.load(path.read_text(encoding='utf-8'))
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n15'))); click('#btn-next')")
+        self.js("q('#n15 input').focus()")
+        self.cdp.call('Input.insertText', {'text': '架空の入力見本'})
+        self.assertEqual(self.js("q('#n15 input').value"), '架空の入力見本')
+        self.js("click('#n15 .n15-form button')")
+        self.assertIn('見本 太郎', self.js("q('#n15 dialog:modal').innerText"))
+        # 記入例の上を横に払っても、背後のスライドに移動しない。
+        self.cdp.call('Emulation.setTouchEmulationEnabled', {'enabled': True})
+        for action, points in [('touchStart', [{'x': 655, 'y': 382}]),
+                               ('touchMove', [{'x': 480, 'y': 372}]), ('touchEnd', [])]:
+            self.cdp.call('Input.dispatchTouchEvent', {'type': action, 'touchPoints': points})
+        self.assertTrue(self.js("q('#n15').offsetWidth > 0 && !!q('#n15 dialog:modal')"))
+        self.js("click('#n15 dialog button')")
+        self.assertFalse(self.js("!!q('#n15 dialog[open]')"))
+        self.assertEqual(self.js("q('#n15 input').value"), '架空の入力見本')
+        self.assertEqual(self.js("shown('#n15 .n15-form :is(input,button,a)')"), 2)
+        self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
+        self.assertEqual(self.js("shown('#n15 input')"), 0)
+        self.cdp.call('Emulation.setEmulatedMedia', {'media': 'screen'})
+        self.js("click('#btn-edit')")
+        self.assertEqual(self.js("shown('#n15 input')"), 0)
+        self.js("click('#ed-preview')")
+        self.assertEqual(self.js("shown('#n15 input')"), 1)
+        self.js("click('#ed-preview')")
+        for button in ('ed-backup', 'ed-publish'):
+            self.assertNotIn('架空の入力見本', self.download(button))
+    def test_newcomer_file_demo(self):
+        path = NEWCOMER / 'full/R8_newcomer_security_view.html'
+        self.load(path.read_text(encoding='utf-8'))
+        self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n29')))")
+        phone, email = '000-0000-0001', 'aoki@example.org'
+        for action, visible in [(None, []), ('column', [phone]), ('sheet', [email]),
+                                ('received', []), ('pdf', []), ('paste', [email]),
+                                ('covered', []), ('excel', [])]:
+            with self.subTest(action=action):
+                if action:
+                    self.assertEqual(self.js(f"shown('#n29 input[value={action}]')"), 1)
+                    self.js(f"click('#n29 input[value={action}]')")
+                screen = self.js("q('#n29').innerText")
+                self.assertEqual([item for item in (phone, email) if item in screen], visible)
+        self.cdp.call('Emulation.setEmulatedMedia', {'media': 'print'})
+        handout = self.js("q('#n29').innerText")
+        self.assertIn(phone, handout)
+        self.assertEqual(handout.count(email), 2)
 
     def test_newcomer_handout(self):
         self.load(build.build_deck(ROOT / 'patterns/newcomer.src.html'))

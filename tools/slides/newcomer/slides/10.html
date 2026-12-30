@@ -1,0 +1,38 @@
+<style>
+  .n10-paths { display:grid; grid-template-columns:1fr 1fr; gap:1em; margin-bottom:.7em; }
+  .n10-paths article { color:#006860; text-align:center; }
+  .n10-paths article+article { color:#215c96; border-left:4px dashed #a24d12; padding-left:1em; }
+  .n10-paths strong { display:block; border:3px solid; border-radius:2em; padding:.35em; }
+  .n10-paths b { display:flex; align-items:center; justify-content:center; gap:.55em; color:#13344a; }
+  .n10-paths svg { width:3.2em; }
+  .n10-paths span { display:block; line-height:1.45; }
+  @media screen { :is([data-view="study"],.no-js) .n10-paths { grid-template-columns:1fr; }
+    :is([data-view="study"],.no-js) .n10-paths article+article { border:0; border-top:3px dashed #a24d12; padding:1em 0 0; } }
+</style>
+<section class="slide" id="n10" data-layout="Free" data-title="10｜LGWAN は自治体同士をつなぐ行政専用のネットワーク" data-note="自治体が情報を交換する経路と、住民も公式ホームページを見られる経路を上から順にたどります。">
+  <header class="slide-head">
+    <div class="slide-kicker">10　自治体のネットワーク</div>
+    <h2 class="slide-title">LGWAN は自治体同士をつなぐ行政専用のネットワーク</h2>
+    <p class="slide-lead">総合行政ネットワーク（LGWAN、エルジーワン）は、国の機関との情報交換にも使います。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n10-paths">
+      <article data-step="1">
+        <b><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-hall"/></svg>市役所・町役場・県庁</b>
+        <span>↕　行政の情報交換</span>
+        <strong>LGWAN（行政専用）</strong>
+        <span>↕　相互接続</span>
+        <b><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-hall"/></svg>政府共通ネットワーク<br>国の機関</b>
+      </article>
+      <article data-step="2">
+        <b><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-pc"/><use href="#r5-web"/></svg>ウェブ閲覧用の環境</b>
+        <span>↕　ウェブ閲覧</span>
+        <strong>インターネット</strong>
+        <span>↕　公開ページを表示</span>
+        <b><svg viewBox="0 0 170 132" aria-hidden="true"><use href="#r5-cloud"/></svg>自治体の公式ホームページ</b>
+      </article>
+    </div>
+    <div class="n-band" data-step="3">担当職員はホームページを管理するシステム（CMS）で申請書などを掲載します。<br>住民もインターネットから公開された申請書を閲覧できます。</div>
+  </div>
+  <footer class="slide-foot"><span>行政機関同士の情報交換と、一般のウェブ閲覧の例</span><span class="slide-num"></span></footer>
+</section>

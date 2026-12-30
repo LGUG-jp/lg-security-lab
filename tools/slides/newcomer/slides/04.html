@@ -1,0 +1,112 @@
+<style>
+  .n04-keys kbd { display:inline-block; padding:0 .32em; border:2px solid #7391a0; border-bottom-width:4px; border-radius:.24em; background:white; color:#13344a; font:bold .95em var(--font-mono); }
+  .n04-keys { font-size:26px; line-height:1.45; }
+  .n04-keys kbd { min-width:1.7em; text-align:center; line-height:1.4; }
+  .n04-lock, .n04-clip { display:grid; grid-template-columns:1fr 1fr; gap:1em; }
+  .n04-lock { margin-bottom:.75em; }
+  .n04-lock > div { display:flex; gap:.7em; align-items:center; background:var(--theme-soft); padding:.75em; }
+  .n04-lock > div + div { background:var(--sem-warn-bg); }
+  .n04-lock svg { width:6em; height:auto; flex:none; }
+  .n04-lock strong { display:block; margin-bottom:.32em; font-size:1.12em; }
+  .n04-keys .n-examples { display:grid; grid-template-columns:1fr 1fr; gap:1em; }
+  .n04-keys .n-examples table { width:100%; border-collapse:collapse; font-size:1em; }
+  .n04-keys .n-examples :is(th,td) { padding:.36em .6em; border-bottom:2px solid #adc4cd; }
+  .n04-keys td { white-space:nowrap; }
+  .n04-keys .n-examples th { font-family:inherit; text-align:left; }
+  .n04-clip h3, .n04-keys .n-examples caption { margin:0; padding:.4em .7em; background:#13344a; color:white; font-size:1em; text-align:left; }
+  .n04-clip > div { border:2px solid #adc4cd; background:#eef4f7; }
+  .n04-clip h3 { display:flex; align-items:center; min-height:2.6em; flex-wrap:wrap; }
+  .n04-item { margin:.65em; padding:.55em .75em; background:white; border:2px solid #adc4cd; border-radius:.35em; }
+  .n04-item b { display:flex; justify-content:space-between; font-size:1.16em; }
+  .n04-item span { font-size:.85em; color:var(--ink-secondary); }
+  .n04-clip .n04-wrong { border-color:var(--sem-danger); color:var(--sem-danger); background:var(--sem-danger-bg); }
+  .n04-clip .n04-wrong b { border-left:.15em solid; padding-left:.4em; }
+  .n04-clip p { margin:.6em .8em; }
+  @media screen and (max-width: 960px) {
+    :is([data-view="study"],.no-js) .n04-keys { font-size:1rem; }
+    :is([data-view="study"],.no-js) :is(.n04-lock,.n04-clip,.n04-keys .n-examples) { grid-template-columns:minmax(0,1fr); }
+    :is([data-view="study"],.no-js) .n04-lock > div { flex-wrap:wrap; }
+    :is([data-view="study"],.no-js) .n04-keys .n-examples :is(th,td) { padding:.4em .15em; }
+  }
+</style>
+<section class="slide" id="n04" data-layout="Free" data-title="04｜よく使うショートカットキー" data-note="Win ＋ D とロックの違いを確認します。F2 はエクスプローラーで対象を選んだ場合の例です。">
+  <header class="slide-head">
+    <div class="slide-kicker">04　第1章　パソコンの基礎知識</div>
+    <h2 class="slide-title">よく使うショートカットキー</h2>
+    <p class="slide-lead">席を離れるときは Win ＋ L で画面をロックします。Win は Windows ロゴキーです。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n04-keys">
+      <div class="n04-lock">
+        <div>
+          <svg viewBox="0 0 156 114" aria-hidden="true">
+            <rect x="3" y="3" width="150" height="90" rx="8" fill="#13344a"/>
+            <path d="M78 93v16M49 109h58" stroke="#13344a" stroke-width="7"/>
+            <path d="M62 45V33a16 16 0 0 1 32 0v12" stroke="white" stroke-width="6" fill="none"/>
+            <rect x="53" y="41" width="50" height="36" rx="6" fill="white"/>
+            <path d="M78 54v10" stroke="#13344a" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <div><strong><kbd>Win</kbd> ＋ <kbd>L</kbd>　画面をロック</strong>席を離れる前にロックを確認します。</div>
+        </div>
+        <div>
+          <svg viewBox="0 0 156 114" aria-hidden="true">
+            <rect x="3" y="3" width="150" height="90" rx="8" fill="#13344a"/>
+            <path d="M78 93v16M49 109h58" stroke="#13344a" stroke-width="7"/>
+            <path d="M9 9h138v63H9z" fill="#d8e9f3"/>
+            <path d="M17 17h11l4 4h9v14H17zM17 42h11l4 4h9v14H17z" fill="#ffcb65" stroke="#864500" stroke-width="2"/>
+            <path d="M17 82h12m8 0h12m8 0h12" stroke="white" stroke-width="6"/>
+            <path d="M50 55l28 18-13 2-7 11z" fill="white" stroke="#13344a" stroke-width="2"/>
+          </svg>
+          <div><strong><kbd>Win</kbd> ＋ <kbd>D</kbd>　ロックなし</strong>デスクトップを表示するだけで、ほかの人が名簿の画面を戻せます。</div>
+        </div>
+      </div>
+      <div class="n-examples">
+        <table><caption>編集する</caption><tbody>
+          <tr><th scope="row">コピー</th><td><kbd>Ctrl</kbd> ＋ <kbd>C</kbd></td></tr>
+          <tr><th scope="row">貼り付け</th><td><kbd>Ctrl</kbd> ＋ <kbd>V</kbd></td></tr>
+          <tr><th scope="row">クリップボードの履歴</th><td><kbd>Win</kbd> ＋ <kbd>V</kbd></td></tr>
+          <tr><th scope="row">切り取り</th><td><kbd>Ctrl</kbd> ＋ <kbd>X</kbd></td></tr>
+          <tr><th scope="row">すべて選択</th><td><kbd>Ctrl</kbd> ＋ <kbd>A</kbd></td></tr>
+          <tr><th scope="row">元に戻す</th><td><kbd>Ctrl</kbd> ＋ <kbd>Z</kbd></td></tr>
+        </tbody></table>
+        <table><caption>検索・保存・表示</caption><tbody>
+          <tr><th scope="row">文字を検索</th><td><kbd>Ctrl</kbd> ＋ <kbd>F</kbd></td></tr>
+          <tr><th scope="row">上書き保存</th><td><kbd>Ctrl</kbd> ＋ <kbd>S</kbd></td></tr>
+          <tr><th scope="row">ファイル名の変更</th><td><kbd>F2</kbd></td></tr>
+          <tr><th scope="row">エクスプローラー</th><td><kbd>Win</kbd> ＋ <kbd>E</kbd></td></tr>
+          <tr><th scope="row">デスクトップを表示</th><td><kbd>Win</kbd> ＋ <kbd>D</kbd></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>アプリや設定で動作が異なります。Ctrl ＋ Z で送信や共有を取り消せるとは限りません。</span><span class="slide-num"></span></footer>
+</section>
+
+<section class="slide" id="n04-clip" data-layout="Free" data-title="04｜コピーした住所が履歴に残ることがあります" data-note="架空の見本を指し、研修中に履歴を有効にしたり、実際の履歴を投影したりしないでください。">
+  <header class="slide-head">
+    <div class="slide-kicker">04　第1章　パソコンの基礎知識</div>
+    <h2 class="slide-title">コピーした住所が履歴に残ることがあります</h2>
+    <p class="slide-lead">クリップボードの履歴が有効な端末では、別の文章をコピーしても前の内容が残ることがあります。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n04-keys n04-clip">
+      <div>
+        <h3><kbd>Win</kbd> ＋ <kbd>V</kbd>　クリップボードの履歴</h3>
+        <div class="n04-item"><span>直前にコピーした件名</span><b>市民講座のご案内<span>［…］</span></b></div>
+        <div class="n04-item"><span>前に申請書に貼り付けた住所</span><b>○○町 1-2-3<span>［…］</span></b></div>
+        <p>職場で利用が認められていれば、公開済みの代表電話番号をピン留めして繰り返し貼り付けられます。</p>
+      </div>
+      <div data-step="1">
+        <h3>メールの下書き　｜　件名欄に貼り付ける</h3>
+        <div class="n04-item"><span>Ctrl ＋ V で直前の内容を貼り付けた場合</span><b>市民講座のご案内</b></div>
+        <div class="n04-item n04-wrong"><span>誤って履歴から住所を選んだ場合</span><b>○○町 1-2-3</b></div>
+        <p>送信せず、件名欄の住所を消して直します。</p>
+      </div>
+    </div>
+    <div class="n-band" data-step="2">
+      <b>履歴からも不要な住所を消す</b>　住所の横の［…］から［削除］を選びます。<br>
+      ピン留めした項目は PC を再起動しても残るため、個人情報はピン留めしません。
+    </div>
+  </div>
+  <footer class="slide-foot"><span>架空の表示例です。履歴の利用は所属先のルールに従います。</span><span class="slide-num"></span></footer>
+</section>

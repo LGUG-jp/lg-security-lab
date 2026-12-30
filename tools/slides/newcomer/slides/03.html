@@ -1,0 +1,82 @@
+<style>
+  .n03-csv { display:grid; grid-template-columns:1fr 1fr; gap:1em; }
+  .n03-csv h3 { background:#13344a; color:white; font-size:1em; margin:0; padding:.4em .7em; }
+  #n03 .n03-csv { font-size:30px; }
+  #n03 .n03-csv > div { border:2px solid #adc4cd; }
+  #n03 .n03-csv h3 { display:flex; justify-content:space-between; gap:.4em; flex-wrap:wrap; }
+  #n03 .n03-csv h3 span { font-weight:500; }
+  #n03 .n03-csv [data-step] h3 { background:var(--theme-primary); }
+  .n03-lines { font-family:var(--font-mono); }
+  .n03-lines div { line-height:2.25; padding-left:.8em; }
+  .n03-lines b { background:#ffebd4; color:#863800; padding:0 .12em; border-bottom:3px solid; }
+  #n03 .n03-csv table { border-style:hidden; }
+  #n03 .n03-csv :is(td,th) { padding:0 .4em; line-height:2.2; }
+  #n03 .n03-csv :is(thead th,tbody th,.n03-menu) { background:#eef4f7; color:#3f5166; font-size:.8em; line-height:2; text-align:center; }
+  #n03 .n03-csv .n03-menu { text-align:left; padding-left:1em; }
+  #n03 .n03-csv tbody td:not(:nth-child(3)) { text-align:right; }
+  #n03 .n03-csv tbody td:nth-child(3) { border-inline:4px solid #a15c07; }
+  #n03 .n03-csv tbody tr:nth-child(2) td, .n03-lines div:nth-child(2) { background:var(--theme-soft); color:#005953; font-weight:bold; }
+  .n03-match { padding:.45em .8em; background:var(--theme-soft); color:#005953; font-size:.88em; }
+  .n03-csv table { width:100%; border-collapse:collapse; text-align:left; font-size:1em; }
+  .n03-csv :is(td,th) { padding:.35em; border:2px solid #adc4cd; }
+  .n03-csv th { background:var(--theme-soft); }
+  @media screen and (max-width: 960px) {
+    :is([data-view="study"], .no-js) .n03-csv { grid-template-columns: minmax(0,1fr); }
+    :is([data-view="study"],.no-js) #n03 .n03-csv { font-size:1rem; }
+  }
+</style>
+<section class="slide" id="n03" data-layout="Free" data-title="03｜同じ CSV でも、開くアプリで見え方が変わる" data-note="書道の行を両方でたどり、カンマの位置と列の境目を照合します。">
+  <header class="slide-head">
+    <div class="slide-kicker">03　第1章　パソコンの基礎知識</div>
+    <h2 class="slide-title">同じ CSV でも、開くアプリで見え方が変わる</h2>
+    <p class="slide-lead">市民講座の受付表です。Excel ではカンマの位置で列が分かれます。開いても形式は CSV のままです。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n03-csv">
+      <div>
+        <h3>メモ帳<span>受付表.csv</span></h3>
+        <div class="n03-menu">ファイル　編集　表示</div>
+        <div class="n03-lines">
+          <div>受付番号<b>,</b>講座名<b>,</b>人数</div>
+          <div>101<b>,</b>書道<b>,</b>2</div>
+          <div>102<b>,</b>陶芸<b>,</b>3</div>
+        </div>
+        <div class="n03-match">2 行目のカンマで囲んだ部分が「書道」</div>
+      </div>
+      <div data-step="1">
+        <h3>Excel<span>受付表.csv</span></h3>
+        <table aria-label="受付表の表示例">
+          <thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>受付番号</td><td>講座名</td><td>人数</td></tr>
+            <tr><th scope="row">2</th><td>101</td><td>書道</td><td>2</td></tr>
+            <tr><th scope="row">3</th><td>102</td><td>陶芸</td><td>3</td></tr>
+          </tbody>
+        </table>
+        <div class="n03-match">B 列の 2 行目に「書道」</div>
+      </div>
+    </div>
+    <div class="n-band" data-step="2"><b>受付番号が「001」なら</b>　数値の「1」に変わることがあります。<br>先頭のゼロを残すには、元の CSV から取り込むときに番号の列を文字列に指定します。</div>
+  </div>
+  <footer class="slide-foot"><span>架空の受付表です。自動変換の動作は Excel の設定などによって異なります。</span><span class="slide-num"></span></footer>
+</section>
+
+<section class="slide" id="n03-save" data-layout="Free" data-title="03｜集計を続けるなら Excel ブックで保存する" data-note="集計シートを選んで CSV に保存した場合、元の一覧と式が残らないことを示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">03　第1章　パソコンの基礎知識</div>
+    <h2 class="slide-title">集計を続けるなら Excel ブックで保存する</h2>
+    <p class="slide-lead">受付表に集計シートを追加して、合計を数式で求めた例です。保存したファイルを開き直して比べます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n03-csv">
+      <div><h3>編集時　｜　集計シート</h3><table><tbody><tr><th>書道</th><td>2 人</td></tr><tr><th>陶芸</th><td>3 人</td></tr><tr><th>合計（数式）</th><td>5 人</td></tr></tbody></table></div>
+      <div data-step="1"><h3>集計だけを CSV で保存した後</h3><table><tbody><tr><th>書道を訂正</th><td>4 人</td></tr><tr><th>陶芸</th><td>3 人</td></tr><tr><th>合計（値）</th><td><b>5 人のまま</b></td></tr></tbody></table></div>
+    </div>
+    <div class="newcomer-caution" data-step="2">
+      <b>シートを追加したり、セルに色を付けたりしたら、Excel ブック（.xlsx）で保存</b>
+      CSV に残るのは選択中のシート 1 枚分の値です。ほかのシートやセルの色は残りません。数式も計算結果だけになるため、人数を直しても合計は変わりません。
+    </div>
+    <div>元の CSV は上書きせず、編集前に［名前を付けて保存］で作業用のブックを作ります。</div>
+  </div>
+  <footer class="slide-foot"><span>作業用のブックと提出用の CSV を区別し、提出先が指定した形式を確認します。</span><span class="slide-num"></span></footer>
+</section>

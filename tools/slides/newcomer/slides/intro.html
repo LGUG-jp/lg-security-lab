@@ -1,0 +1,69 @@
+<style>
+  .notes-body { white-space: pre-line; overflow-wrap: anywhere; }
+  .newcomer-caution { border-inline-start: .26em solid #bc5100; padding: .5em .8em; background: #fff2da; }
+  .newcomer-caution > b { display: block; color: #903800; }
+  #n12 .slide-lead { color: #703408; background: #fff2da; font-size: 25px; font-weight: 700; padding: .32em .7em; border-inline-start: .25em dashed #b44900; }
+  #n38 .slide-lead { display: inline-block; padding: .15em .7em; background: #123e3a; color: #fff; border-inline-start: .28em solid #ffc15a; font-size: 1.9em; text-align: center; }
+  @media screen {
+    :is([data-view="study"],.no-js) #n38 .slide-lead { font-size: 1.25em; }
+  }
+  .arrival { display:grid; grid-template-columns:35% 1fr; align-items:center; gap:1.8em; }
+  .arrival figure { margin:0; padding:.85em; background:#eaf3f8; border-radius:1em; }
+  .arrival figcaption { margin-bottom:.5em; font-weight:700; color:#163e56; text-align:center; }
+  .arrival-form { background:white; padding:.75em; border:2px solid #476681; box-shadow:6px 6px #b7cdda; }
+  .arrival-form strong { display:block; padding-bottom:.4em; color:#00685f; text-align:center; border-bottom:4px double; }
+  .arrival-form p { margin:0; padding:.5em 0; border-bottom:2px solid #b7cdda; }
+  .arrival-form b { display:inline-block; min-width:4em; color:#254e68; }
+  .arrival small { display:block; margin-top:.65em; color:#325369; }
+  .arrival article { display:grid; grid-template-columns:4.5em 1fr; align-items:center; gap:.9em; }
+  .arrival article + article { border-top:2px solid #b7cdda; padding-top:.8em; margin-top:.8em; }
+  .arrival svg { width:100%; }
+  .arrival h3 { margin:0; font-size:1.08em; color:#13344a; }
+  .arrival article p { margin:.3em 0 0; padding:.38em .65em; background:#e6f5f1; border-left:6px solid #00685f; }
+  .arrival article b { display:block; color:#00685f; }
+  .arrival article + article p { background:#fff2da; border-color:#a34400; }
+  .arrival article + article b { color:#8a3a00; }
+  #intro .arrival-course { margin:0; font-size:.86em; color:#304e65; }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) :is(.arrival,.arrival article) { grid-template-columns:1fr; gap:.6em; }
+    :is([data-view="study"],.no-js) .arrival svg { width:5em; }
+    :is([data-view="study"],.no-js) .arrival-form { overflow-wrap:anywhere; }
+  }
+</style>
+<section class="slide" id="intro" data-layout="Free" data-step-start="0" data-title="序章｜配属初日からできること" data-note="申込書を指し、設営会社に渡す情報と、宛先を間違えたときの第一声を尋ねます。次へ進めると相談と報告の例が順に現れます。">
+  <header class="slide-head">
+    <div class="slide-kicker">序章　研修の目的</div>
+    <h2 class="slide-title">配属初日、市民講座の申込書を預かりました</h2>
+    <p class="slide-lead">連絡先は講座の運営のために預かった情報です。次の二つの場面で、最初に何をしますか？</p>
+  </header>
+  <div class="slide-body">
+    <div class="arrival">
+      <figure>
+        <figcaption>窓口で受け取った 1 枚</figcaption>
+        <div class="arrival-form">
+          <strong>市民講座　参加申込書</strong>
+          <p><b>氏名</b>青木 花</p>
+          <p><b>住所</b>○○町 1-2-3</p>
+          <p><b>連絡先</b>000-0000-0001</p>
+          <small>研修用の架空の申込書です。</small>
+        </div>
+      </figure>
+      <div>
+        <article>
+          <svg viewBox="0 0 120 118" aria-hidden="true"><circle cx="60" cy="59" r="57" fill="#e6f5f1"/><g stroke="#095e58" stroke-width="4" stroke-linejoin="round" fill="white"><path d="M54 23h44v46H54zM54 69h51v10H54zM60 79v13m38-13v13"/><path d="M22 33h45v46H22zM16 79h57v11H16zM23 90v12m44-12v12" fill="#ffd990"/></g></svg>
+          <div><h3>設営会社から「椅子は何脚必要ですか？」</h3>
+            <p data-step="1"><b>渡す前に迷ったら、まず相談</b>「人数だけ伝えればよいですか？　名簿は渡さずに済みます」</p>
+          </div>
+        </article>
+        <article>
+          <svg viewBox="0 0 120 118" aria-hidden="true"><circle cx="60" cy="59" r="57" fill="#fff2da"/><g stroke="#173e56" stroke-width="4" stroke-linejoin="round"><rect x="13" y="29" width="85" height="60" rx="5" fill="white"/><path d="m15 33 40 29 41-29M15 85l30-29m51 29L66 56" fill="none"/></g><circle cx="89" cy="79" r="24" fill="#a23c09"/><path d="M89 66v14m0 9v2" stroke="white" stroke-width="6" stroke-linecap="round"/></svg>
+          <div><h3>名簿を送った後で、宛先の間違いに気づいたら？</h3>
+            <p data-step="2"><b>全てを調べ終える前に、すぐ報告</b>「今、申込者名簿を別の会社に送ってしまいました。氏名と連絡先が入っています」</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <p class="arrival-course">$edition｜$subtitle。見出しの番号はフル版と共通で、ページ下の通し番号とは異なります。</p>
+  </div>
+  <footer class="slide-foot"><span>職場の具体的な手順や相談先は、配属先で確認しましょう。</span><span class="slide-num"></span></footer>
+</section>

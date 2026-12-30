@@ -1,0 +1,124 @@
+<style>
+.n32-route { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:18px; align-items:center; text-align:center; }
+.n32-arrow { color:#00685f; font-size:1.8em; font-weight:700; }
+.n32-search,.n32-web { border:3px solid #54788a; border-radius:12px; padding:10px; background:#eef5f8; }
+.n32-query { display:flex; align-items:center; gap:.5em; padding:4px 16px; border:2px solid #54788a; border-radius:2em; background:white; }
+.n32-query svg { width:1em; height:1em; color:#00685f; }
+.n32-route .n32-art { width:100%; height:100px; display:block; }
+.n32-flyer { background:#fff8ea; border:6px double #98532d; padding:8px; margin:auto; width:85%; box-shadow:5px 5px #d5dfe9; }
+.n32-flyer b { color:#853055; }
+.n32-web > b { display:block; background:#13344a; color:white; }
+.n32-web span { display:block; background:white; color:#00534b; border:2px solid #00685f; }
+.n32-terms { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:10px; }
+.n32-terms > div { border-top:4px solid #00685f; padding:6px 10px; background:#eef5f8; }
+.n32-terms b { display:block; color:#00534b; }
+.n32-web { border-color:#a63d16; }
+@media screen {
+  .js-ready[data-view="present"] #n32:has([data-step="3"]:not(.is-visible)) .n32-web { border-color:#54788a; }
+  :is([data-view="study"],.no-js) :is(.n32-route,.n32-terms) { grid-template-columns:1fr; }
+  :is([data-view="study"],.no-js) .n32-arrow { transform:rotate(90deg); justify-self:center; }
+}
+.n32-alert { padding:6px 12px; margin-bottom:8px; background:#fff0d9; color:#772d00; }
+.service32 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1em; }
+.service32 figure { margin:0; border:2px solid #6b879a; border-radius:12px; background:#eef5f8; }
+.service32 figcaption { display:flex; gap:.5em; align-items:center; background:#13344a; color:white; padding:.35em .6em; border-radius:9px 9px 0 0; font-weight:bold; }
+.service32 svg { width:1.5em; height:1.5em; stroke:currentColor; fill:none; stroke-width:2; stroke-linejoin:round; }
+.service32-sample { display:grid; gap:.3em; padding:.5em; }
+.service32-sample span { display:block; background:white; border:2px solid #9ab1bf; padding:.23em .5em; }
+.service32 p { margin:0; padding:.45em .65em; border-top:3px dashed #a74d0a; color:#773000; background:#fff2dc; font-weight:bold; }
+.n32-ask { border-left:7px solid #00685f; background:#e9f7f4; padding:.55em .8em; }
+.n32-ask strong { color:#00685f; }
+.n32-ask p { margin:.2em 0 0; }
+@media screen and (max-width:960px) {
+  :is([data-view="study"],.no-js) .service32 { grid-template-columns:1fr; }
+}
+</style>
+<section class="slide" id="n32" data-step-start="0" data-layout="Free" data-title="32｜桜の絵の利用条件" data-note="館内掲示とウェブ掲載の違いを尋ねてから「次へ」で配布元の探し方、利用条件、ウェブ掲載の可否を順に示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">32　第7章　生成 AI・SNS・著作権</div>
+    <h2 class="slide-title">館内に掲示した桜の絵をウェブにも載せられますか？</h2>
+    <p class="slide-lead">市民講座の募集ページに同じ絵を載せる前に、どこで何を確かめますか？</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-demo">
+      <div class="n32-route">
+        <div class="n32-search">
+          <b>画像検索（架空の事例）</b>
+          <div class="n32-query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M14 14L22 22"/></svg>無料　桜の絵</div>
+          <svg class="n32-art" viewBox="0 0 360 112" role="img">
+            <title>検索結果のうち、中央の桜の枝の絵を選んだ</title>
+            <path fill="#d4eaff" d="M0 9H98V105H0Z"/><path fill="#b3dfce" d="M262 9H360V105H262Z"/>
+            <path d="M49 100V49M308 100V46M308 74L330 49" stroke="#6a473b" stroke-width="8"/>
+            <g fill="#ed9bbb"><circle cx="33" cy="52" r="26"/><circle cx="62" cy="48" r="27"/><circle cx="46" cy="34" r="22"/><circle cx="306" cy="39" r="25"/><circle cx="330" cy="53" r="21"/></g>
+            <rect x="108" y="6" width="144" height="100" rx="6" fill="white" stroke="#00685f" stroke-width="5"/>
+            <g id="n32-blossoms">
+              <path d="M118 95Q181 78 234 19M174 72L154 31M198 55L237 57" fill="none" stroke="#754339" stroke-width="5"/>
+              <path d="M164 78Q138 82 131 60Q153 58 164 78M200 52Q185 34 200 14Q213 33 200 52" fill="#498366"/>
+              <defs><g id="n32-bloom" fill="#ffb6cf" stroke="#bd436e" stroke-width="1.5">
+                <path d="M-6-7Q-14-23-3-24L0-19L4-24Q15-21 6-7Q20-18 24-6L19-4L24 0Q22 9 9 4Q23 16 12 22L8 17L6 23Q-2 21 0 8Q-6 25-16 18L-13 13L-19 14Q-24 6-9 2Q-26 4-23-8L-17-7L-20-13Q-14-19-6-7Z"/>
+                <circle r="5" fill="#ffcf4b"/>
+              </g></defs>
+              <use href="#n32-bloom" transform="translate(155 34) scale(.9)"/>
+              <use href="#n32-bloom" transform="translate(221 34) scale(.82)"/>
+              <use href="#n32-bloom" transform="translate(194 71)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="n32-arrow" aria-hidden="true">→</div>
+        <div class="n32-flyer">
+          館内掲示用のチラシ
+          <svg class="n32-art" viewBox="108 0 144 112" aria-hidden="true"><use href="#n32-blossoms"/></svg>
+          <b>春の市民講座　参加者募集</b>
+        </div>
+        <div class="n32-arrow" aria-hidden="true">→</div>
+        <div class="n32-web">
+          <b>市公式サイト　／　市民講座</b>
+          <svg class="n32-art" viewBox="108 0 144 112" aria-hidden="true"><use href="#n32-blossoms"/></svg>
+          <span>募集ページにも掲載？</span>
+        </div>
+      </div>
+      <div aria-live="polite">
+        <div class="n32-terms">
+          <div data-step="1"><b>① 検索結果から直接使わない</b>「無料」で検索しても有料の絵が出ます。配布サイトにも無料と誤解しやすい表示があります。</div>
+          <div data-step="2"><b>② 担当職員が絵ごとに確認</b>配布元で購入や契約の要否、チラシへの掲載、切り抜き、作者名の表示条件を確認します。</div>
+          <div data-step="3"><b>③ 用途が変わったら再確認</b>ウェブにも載せてよいか、掲載前に利用条件を読み直します。不明なら別の素材を選びます。</div>
+        </div>
+        <div class="n32-alert" data-step="3"><b>この例では、ウェブ掲載には別の許可が必要でした。</b>担当職員が気づいたのは掲載後でした。</div>
+        <div data-step="3">生成 AI の画像も、利用規約や既存作品との類似を確かめ、迷ったら公開前に相談します。</div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>著作権を侵害すると損害賠償を請求されることがあります。</span><span class="slide-num"></span></footer>
+</section>
+
+<section class="slide" id="n32-services" data-layout="Free" data-title="32｜外部サービスの利用相談" data-note="目的、扱う情報、職場で使える方法の順で相談例を読み、翻訳やファイル転送に置き換えて話してもらいます。">
+  <header class="slide-head">
+    <div class="slide-kicker">32　第7章　生成 AI・SNS・著作権</div>
+    <h2 class="slide-title">外部サービスに入力する前に、何を相談しますか？</h2>
+    <p class="slide-lead">職場が把握・許可していないサービスや機器を業務で使うことを「シャドー IT」と呼びます。登録や入力の前に相談します。</p>
+  </header>
+  <div class="slide-body">
+    <div class="service32">
+      <figure>
+        <figcaption><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="25" rx="2"/><path d="M10 11h12m-12 6h12m-12 6h6"/></svg>無料フォームで参加受付</figcaption>
+        <div class="service32-sample"><span>氏名　青木 花</span><span>連絡先　000-0000-0001</span></div>
+        <p data-step="1">申込者の情報はどこに保存され、誰が見られますか？</p>
+      </figure>
+      <figure>
+        <figcaption><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 6h20v14H12l-6 5v-5H3zM23 12h6v14h-4v4l-6-4h-7"/><path d="M8 11h10m-10 5h6"/></svg>相談記録をオンライン翻訳</figcaption>
+        <div class="service32-sample"><span>原文　住民からの問い合わせ</span><span>翻訳先　英語</span></div>
+        <p data-step="2">相談内容を入力してよいですか？　入力後のデータは残りますか？</p>
+      </figure>
+      <figure>
+        <figcaption><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 23V3M8 11l8-8 8 8M4 19v10h24V19"/></svg>写真をファイル転送</figcaption>
+        <div class="service32-sample"><span>ファイル　講座の様子.jpg</span><span>公開範囲　リンクを知る全員</span></div>
+        <p data-step="3">相手を限定できますか？　公開期限や削除方法は分かりますか？</p>
+      </figure>
+    </div>
+    <div class="n32-ask" data-step="4">
+      <strong>相談の例｜何をしたいか、どの情報を扱うか、職場で使える方法は何か</strong>
+      <p>「市民講座の参加申込を受け付けます。氏名と連絡先を集めたいのですが、庁内で使える申込フォームはありますか？」</p>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>架空の操作例｜職場の管理外にデータを置くと、異動や退職の後も個人のアカウントに残るおそれがあります。</span><span class="slide-num"></span></footer>
+</section>

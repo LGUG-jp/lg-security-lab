@@ -1,0 +1,101 @@
+<style>
+  .n09-scene { display:grid; grid-template-columns: .88fr 1.12fr; align-items:center; gap:1.9em; line-height:1.4; font-size:1.04em; }
+  .n09-screen { border:4px solid #13344a; border-radius:14px; overflow:hidden; }
+  .n09-bar { background:#13344a; color:white; padding:.4em .7em; display:flex; align-items:center; justify-content:space-between; }
+  .n09-bar svg { width:2.2em; }
+  .n09-link { background:#edf4f6; padding:.55em .7em; }
+  .n09-link b { color:#1557a0; text-decoration:underline; text-underline-offset:.15em; }
+  .n09-list { margin:.7em; border:3px solid #a15c07; text-align:center; }
+  .n09-list > b { display:block; background:#fff1dd; color:#743909; padding:.35em; }
+  .n09-list > div { display:grid; grid-template-columns:1fr 1.25fr; border-top:2px solid #adc4cd; }
+  .n09-list span { padding:.3em 0; }
+  .n09-list span + span { border-left:2px solid #adc4cd; }
+  .n09-public { margin-top:.6em; color:#743909; font-weight:bold; }
+  .n09-events { position:relative; padding-left:1.1em; }
+  .n09-events::before { content:""; position:absolute; left:-1em; top:50%; width:1em; border-top:3px solid #70939e; }
+  .n09-events article { position:relative; padding:.4em 0; }
+  .n09-events article::before { content:""; position:absolute; left:-1.18em; top:0; bottom:0; width:1em; border-left:3px solid #70939e; }
+  .n09-events article:first-child::before { top:50%; }
+  .n09-events article:last-child::before { bottom:50%; }
+  .n09-events article::after { content:""; position:absolute; left:-1.18em; top:50%; width:.9em; border-top:3px solid #70939e; }
+  .n09-events b { display:block; color:#00685f; }
+  .n09-stop { margin-top:.6em; background:#fff1dd; border-left:7px solid #a15c07; padding:.55em .75em; line-height:1.4; }
+  .n09-phone { display:flex; align-items:center; gap:.65em; color:#00685f; font-weight:bold; }
+  .n09-phone svg { width:2.4em; flex:none; }
+  .n09-voice { padding:.55em .8em; margin-top:.55em; background:#e6f5f3; border-radius:0 18px 18px; }
+  .n09-voice b { display:block; margin-bottom:.2em; color:#00685f; }
+  .n09-voice:last-child { margin-left:2em; background:#edf4f6; border-radius:18px 0 18px 18px; }
+  .n09-voice:last-child b { color:#13344a; }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) .n09-scene { grid-template-columns:minmax(0,1fr); gap:1em; font-size:1rem; }
+    :is([data-view="study"],.no-js) .n09-events::before { display:none; }
+    :is([data-view="study"],.no-js) .n09-list { margin:.3em; }
+  }
+</style>
+<section class="slide" id="n09" data-layout="Free" data-title="09｜申込者名簿をホームページに誤って公開したら" data-note="申込者の不安から窓口や職員、自治体への信頼まで、影響の広がりを示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">09　第2章　情報セキュリティの基本</div>
+    <h2 class="slide-title">申込者名簿をホームページに誤って公開したら</h2>
+    <p class="slide-lead">市民講座の架空の例です。日程表と間違えて申込者名簿を掲載すると、どんな影響が考えられますか。</p>
+  </header>
+  <div class="slide-body">
+    <div>
+      <div class="n09-scene">
+        <div>
+          <div class="n09-screen">
+            <div class="n09-bar">自治体のホームページ<svg viewBox="0 0 90 24" aria-hidden="true"><path d="M2 20h18 M36 4h16v16H36z M70 4l16 16M86 4L70 20" stroke="currentColor" stroke-width="3" fill="none"/></svg></div>
+            <div class="n09-link">市民講座　›　<b>日程表</b>　↓ 開くと</div>
+            <div class="n09-list">
+              <b>申込者名簿</b>
+              <div><span>氏名</span><span>電話番号</span></div>
+              <div><span>見本 太郎</span><span>○○○-○○○○</span></div>
+            </div>
+          </div>
+          <div class="n09-public">公開中は誰でも全員分の氏名と電話番号を閲覧できます。</div>
+        </div>
+        <div class="n09-events">
+          <article data-step="1"><b>申込者「誰が私の番号を見たの？」</b>知らない番号からの着信が気になる。</article>
+          <article data-step="2"><b>窓口の業務</b>申込者への説明やおわび、問い合わせへの対応で、次の講座の準備が遅れる。</article>
+          <article data-step="3"><b>職員・部署</b>通常業務に加え、原因を調べ、再発防止策を検討する。</article>
+          <article data-step="4"><b>自治体への信頼</b>「次も安心して申し込めるだろうか」と、住民が参加をためらう。</article>
+        </div>
+      </div>
+      <div class="n09-stop">公開を止めても、誰が名簿を見たか、手元に保存したかまでは分からないことがあります。</div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>名簿の公開に気づいた時点で、職場で決められた連絡先にすぐ第一報を入れます。</span><span class="slide-num"></span></footer>
+</section>
+
+<section class="slide" id="n09-report" data-layout="Free" data-title="09｜誤公開時の第一報の例" data-note="第一報を声に出して読み、名簿を転送せずに掲載場所を伝えられることを確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">09　第2章　情報セキュリティの基本</div>
+    <h2 class="slide-title">公開停止を依頼する第一報の例</h2>
+    <p class="slide-lead">「日程表」から今も名簿が見えます。公開時期や閲覧人数の調査を待たず、所定の連絡先に伝えます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n09-scene">
+      <div>
+        <div class="n09-screen">
+          <div class="n09-bar">自治体のホームページ（架空）</div>
+          <div class="n09-link">① 市民講座　›　<b>日程表</b>　↓</div>
+          <div class="n09-list">
+            <b>② 申込者名簿</b>
+            <div><span>氏名</span><span>電話番号</span></div>
+            <div><span>見本 太郎</span><span>○○○-○○○○</span></div>
+          </div>
+        </div>
+        <div class="n09-public">名簿は転送せず、ページ名とリンク名を伝えます。</div>
+      </div>
+      <div>
+        <div class="n09-phone">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="35" fill="#00685f"/><path d="M16 22L24 15L34 28L28 34Q31 40 39 44L45 38L58 48L50 57Q23 51 16 22Z" fill="white"/><path d="M40 15Q55 17 57 32M40 22Q48 23 50 32" stroke="white" stroke-width="3" fill="none"/></svg>
+          発見した職員　→　職場で決めた連絡先
+        </div>
+        <div class="n09-voice" data-step="1"><b>職員　① 掲載場所と ② 見えている情報</b>「市民講座のページで『日程表』を開くと、今も申込者の氏名と電話番号が見えます。公開停止の手配をお願いします」</div>
+        <div class="n09-voice" data-step="2"><b>職員　まだ分からないこと</b>「いつから公開されていたか、何人が見たかは分かりません」</div>
+        <div class="n09-voice" data-step="3"><b>連絡を受けた担当者</b>「市民講座の『日程表』ですね。すぐに公開停止の手配をします」</div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>担当者は掲載履歴やアクセス記録を確認します。本人への説明や外部への報告は組織が判断します。</span><span class="slide-num"></span></footer>
+</section>
