@@ -1,3 +1,9 @@
+/* 小型端末の縦表示では、拡張子一覧と経路図の凡例を画面内に収める。 */
+@media screen and (max-width: 380px) {
+  :is([data-view="study"], .no-js) :is(.n-examples, .model-legend) { font-size:1rem; }
+  :is([data-view="study"], .no-js) .model-legend :is(b, mark) { display:block; width:fit-content; margin:.25em auto; }
+}
+
 /* 投影以外は、選択状態にかかわらず図と解説をすべて表示する。 */
 .n-demo { display:grid; gap:14px; width:100%; font-size:26px; line-height:1.4; }
 .n-demo > * { min-width:0; }

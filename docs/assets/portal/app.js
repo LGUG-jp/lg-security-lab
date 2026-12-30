@@ -248,14 +248,6 @@ function bindEventsOnce() {
   document.getElementById("go-all-from-purpose")?.addEventListener("click", () => goToCatalog({}));
   document.getElementById("go-all-from-new")?.addEventListener("click", () => goToCatalog({ purpose: "learn", type: "training" }));
 
-  const newcomerBtn = document.getElementById("audience-newcomer-btn");
-  if (newcomerBtn) {
-    newcomerBtn.addEventListener("click", () => {
-      goToHome("roadmap-section");
-      showToast("新人向け教材（#39・#40）は開発ロードマップで整備中です");
-    });
-  }
-
   document.querySelectorAll("[data-nav]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const nav = btn.getAttribute("data-nav");
