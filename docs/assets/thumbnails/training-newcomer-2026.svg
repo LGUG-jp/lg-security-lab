@@ -45,6 +45,6 @@
     <text x="34" y="218" fill="#e7ffe4" font-size="18">～住民の情報を預かるということ～</text>
     <path d="M34 286H606" stroke="white" stroke-opacity=".22"/>
     <text x="34" y="310" fill="#e7ffe4" font-size="12">新入職員向け　　　全国共通版 v1.0　　　講義 約120分（目安）</text>
-    <text x="34" y="334" fill="#b2f3bf" font-size="10">LG-Security-Lab ／ 初版企画・制作：@yu-k5 ／ 本文 CC BY 4.0・コード MIT</text>
+    <text x="34" y="334" fill="#b2f3bf" font-size="10">LG-Security-Lab ／ 本文 CC BY 4.0・コード MIT ／ 共通基盤 v1.3.0</text>
   </g>
 </svg>
