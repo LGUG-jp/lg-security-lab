@@ -2719,6 +2719,9 @@
   .n04-clip .n04-wrong { border-color:var(--sem-danger); color:var(--sem-danger); background:var(--sem-danger-bg); }
   .n04-clip .n04-wrong b { border-left:.15em solid; padding-left:.4em; }
   .n04-clip p { margin:.6em .8em; }
+  @media print {
+    #n04 .n04-keys { font-size:24px; }
+  }
   @media screen and (max-width: 960px) {
     :is([data-view="study"],.no-js) .n04-keys { font-size:1rem; }
     :is([data-view="study"],.no-js) :is(.n04-lock,.n04-clip,.n04-keys .n-examples) { grid-template-columns:minmax(0,1fr); }
