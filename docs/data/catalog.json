@@ -4,7 +4,7 @@
     "title": "LG-Security-Lab",
     "subtitle": "自治体職員のための情報セキュリティ対策支援ポータル",
     "repository_url": "https://github.com/LGUG-jp/lg-security-lab",
-    "updated_at": "2026-12-25"
+    "updated_at": "2026-12-30"
   },
   "taxonomies": {
     "purposes": [
@@ -172,11 +172,11 @@
         "newcomer"
       ],
       "theme": "governance",
-      "version": "v1.2",
+      "version": "v1.3",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-20",
-      "reference_date": "2026-12-20",
+      "updated_at": "2026-12-30",
+      "reference_date": "2026-12-28",
       "published": true,
       "featured": true,
       "cover": {
@@ -1716,6 +1716,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-30",
+      "label": "研修資料",
+      "title": "一般職員向け研修 v1.3：個人情報の漏えい・紛失事故の統計を更新",
+      "summary": "東京商工リサーチの12月28日公表資料に合わせ、上場企業とその子会社の事故公表件数を2026年11月まで反映しました（10月112件、11月369件）。",
+      "item_id": "training-general-2026"
+    },
     {
       "date": "2026-12-28",
       "label": "研究・実務ガイド",
