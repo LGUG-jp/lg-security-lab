@@ -380,6 +380,42 @@
           "label": "利用手順（README_JA.txt）",
           "sub": "収録内容・操作・配布ガイド",
           "href": "training/newcomer/2026/full/README_JA.txt"
+        },
+        {
+          "label": "出典・確認状況",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/full/SOURCES.md",
+          "download": "SOURCES.md"
+        },
+        {
+          "label": "変更履歴",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/full/CHANGELOG.md",
+          "download": "CHANGELOG.md"
+        },
+        {
+          "label": "ライセンス通知 1/4（共通基盤・MIT）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/full/licenses/foundation_MIT_LICENSE.txt",
+          "download": "foundation_MIT_LICENSE.txt"
+        },
+        {
+          "label": "ライセンス通知 2/4（DejaVu）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/full/licenses/DejaVu.txt",
+          "download": "DejaVu.txt"
+        },
+        {
+          "label": "ライセンス通知 3/4（Liberation）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/full/licenses/Liberation.txt",
+          "download": "Liberation.txt"
+        },
+        {
+          "label": "ライセンス通知 4/4（Noto CJK）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/full/licenses/Noto-CJK.txt",
+          "download": "Noto-CJK.txt"
         }
       ],
       "keywords": [
@@ -459,6 +495,42 @@
           "label": "利用手順（README_JA.txt）",
           "sub": "収録内容・操作・配布ガイド",
           "href": "training/newcomer/2026/short/README_JA.txt"
+        },
+        {
+          "label": "出典・確認状況",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/short/SOURCES.md",
+          "download": "SOURCES.md"
+        },
+        {
+          "label": "変更履歴",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/short/CHANGELOG.md",
+          "download": "CHANGELOG.md"
+        },
+        {
+          "label": "ライセンス通知 1/4（共通基盤・MIT）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/short/licenses/foundation_MIT_LICENSE.txt",
+          "download": "foundation_MIT_LICENSE.txt"
+        },
+        {
+          "label": "ライセンス通知 2/4（DejaVu）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/short/licenses/DejaVu.txt",
+          "download": "DejaVu.txt"
+        },
+        {
+          "label": "ライセンス通知 3/4（Liberation）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/short/licenses/Liberation.txt",
+          "download": "Liberation.txt"
+        },
+        {
+          "label": "ライセンス通知 4/4（Noto CJK）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/short/licenses/Noto-CJK.txt",
+          "download": "Noto-CJK.txt"
         }
       ],
       "keywords": [
@@ -537,6 +609,42 @@
           "label": "利用手順（README_JA.txt）",
           "sub": "収録内容・操作・配布ガイド",
           "href": "training/newcomer/2026/essentials/README_JA.txt"
+        },
+        {
+          "label": "出典・確認状況",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/essentials/SOURCES.md",
+          "download": "SOURCES.md"
+        },
+        {
+          "label": "変更履歴",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/essentials/CHANGELOG.md",
+          "download": "CHANGELOG.md"
+        },
+        {
+          "label": "ライセンス通知 1/4（共通基盤・MIT）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/essentials/licenses/foundation_MIT_LICENSE.txt",
+          "download": "foundation_MIT_LICENSE.txt"
+        },
+        {
+          "label": "ライセンス通知 2/4（DejaVu）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/essentials/licenses/DejaVu.txt",
+          "download": "DejaVu.txt"
+        },
+        {
+          "label": "ライセンス通知 3/4（Liberation）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/essentials/licenses/Liberation.txt",
+          "download": "Liberation.txt"
+        },
+        {
+          "label": "ライセンス通知 4/4（Noto CJK）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/essentials/licenses/Noto-CJK.txt",
+          "download": "Noto-CJK.txt"
         }
       ],
       "keywords": [

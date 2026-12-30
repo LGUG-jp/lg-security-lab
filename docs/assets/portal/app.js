@@ -101,6 +101,7 @@ function openDetailModal(itemId, triggerEl) {
   } else {
     el.dialog.setAttribute("open", "");
   }
+  el.dialogBody.scrollTop = 0;
 }
 
 function restoreDialogFocus() {
