@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="令和8年度 自治体職員向け情報セキュリティ研修 表紙（全国自治体共通版 v1.2）">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="令和8年度 自治体職員向け情報セキュリティ研修 表紙（全国自治体共通版 v1.3）">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b1e3a"/>
@@ -45,9 +45,9 @@
     <line x1="34" y1="286" x2="606" y2="286" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/>
     <g font-size="10.5" fill="#e0f2fe">
       <text x="34" y="310"><tspan fill="#7dd3fc" font-weight="700">対象 </tspan>全職員（会計年度任用職員含む）</text>
-      <text x="234" y="310"><tspan fill="#7dd3fc" font-weight="700">版数 </tspan>全国自治体共通版 v1.2</text>
+      <text x="234" y="310"><tspan fill="#7dd3fc" font-weight="700">版数 </tspan>全国自治体共通版 v1.3</text>
       <text x="394" y="310"><tspan fill="#7dd3fc" font-weight="700">所要時間 </tspan>個人 25〜35分／実演込み 約45分</text>
     </g>
-    <text x="34" y="334" fill="#93c5fd" font-size="10">LG-Security-Lab ／ 本文 CC BY 4.0・コード MIT ／ 共通基盤 v1.2.0</text>
+    <text x="34" y="334" fill="#93c5fd" font-size="10">LG-Security-Lab ／ 本文 CC BY 4.0・コード MIT ／ 共通基盤 v1.3.0</text>
   </g>
 </svg>
