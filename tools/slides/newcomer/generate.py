@@ -64,7 +64,7 @@ def assemble(course, notes, edition, profile, pattern):
     version = course['version']
     label = f'{edition} {version}'
     title = course['title']
-    meta = dict(meta, title=f'{title}｜{label}（共同レビュー用）', pill=label,
+    meta = dict(meta, title=f'{title}｜{label}', pill=label,
                 material_version=version, reference_date=course['reference_date'])
     minutes = profile['minutes']
     styles = [css]
@@ -123,7 +123,7 @@ def assemble(course, notes, edition, profile, pattern):
     ])
     guide = Template(read('guide.txt')).substitute(
         title=title, edition=edition, version=version, subtitle=profile['subtitle'],
-        minutes=minutes, units=len(include), pages=total, contents='\n'.join(contents))
+        directory=profile['directory'], minutes=minutes, units=len(include), pages=total, contents='\n'.join(contents))
     return source, guide
 
 
