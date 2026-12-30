@@ -5,6 +5,7 @@
   "reference_date": "2026年12月27日",
   "profiles": {
     "フル版": {
+      "directory": "full",
       "minutes": 120,
       "subtitle": "パソコンの基本操作から自治体ネットワーク、インシデント対応まで",
       "include": [
@@ -49,6 +50,7 @@
       ]
     },
     "短縮版": {
+      "directory": "short",
       "minutes": 60,
       "subtitle": "ファイルの安全な扱いから自治体ネットワーク、インシデント対応まで",
       "include": [
@@ -83,6 +85,7 @@
       ]
     },
     "要点版": {
+      "directory": "essentials",
       "minutes": 30,
       "subtitle": "自治体で情報を扱うときの判断と、インシデント対応の基本",
       "include": [

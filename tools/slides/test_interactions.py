@@ -11,6 +11,7 @@ import build
 import check_visual_regression as vr
 
 ROOT = Path(__file__).resolve().parent
+NEWCOMER = ROOT.parents[1] / 'docs/training/newcomer/2026'
 
 
 class InteractionTests(unittest.TestCase):
@@ -94,10 +95,9 @@ class InteractionTests(unittest.TestCase):
 
     def test_newcomer_editions(self):
         # 同じ事例を各版で差し替える。通し番号は版固有、管理番号は全版共通。
-        folder = ROOT.parents[1] / 'docs/training/newcomer'
-        for edition in ('フル版', '短縮版', '要点版'):
+        for edition in ('full', 'short', 'essentials'):
             with self.subTest(edition=edition):
-                self.load((folder / edition / 'R8_newcomer_security.html').read_text(encoding='utf-8'))
+                self.load((NEWCOMER / edition / 'R8_newcomer_security.html').read_text(encoding='utf-8'))
                 total = self.js("document.querySelectorAll('.toc-btn').length")
                 self.js('''click('#btn-edit');
                     go([...document.querySelectorAll('.slide')].indexOf(q('#n37')));
@@ -147,11 +147,11 @@ class InteractionTests(unittest.TestCase):
                 self.js("click('#btn-mode')")
                 self.assertIn('アドレスは見えません', self.js(f"q('{inbox}').innerText"))
                 self.assertIn('ito@example.net', self.js(f"q('{inbox}').innerText"))
-                self.assertEqual(self.js("!!q('#n20 img')"), edition == 'フル版')
-                self.assertEqual(self.js("!!q('#n02')"), edition != '要点版')
+                self.assertEqual(self.js("!!q('#n20 img')"), edition == 'full')
+                self.assertEqual(self.js("!!q('#n02')"), edition != 'essentials')
 
     def test_newcomer_notification(self):
-        path = ROOT.parents[1] / 'docs/training/newcomer/フル版/R8_newcomer_security_view.html'
+        path = NEWCOMER / 'full/R8_newcomer_security_view.html'
         self.load(path.read_text(encoding='utf-8'))
         self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n24')))")
         position = """['.phone24', '.phone24 label:has([value=denied])', '.phone24 label:has([value=approved])',
@@ -172,7 +172,7 @@ class InteractionTests(unittest.TestCase):
         self.assertEqual(self.js("shown('#n24 [data-panel]')"), 3)
 
     def test_newcomer_pdf_preview(self):
-        path = ROOT.parents[1] / 'docs/training/newcomer/短縮版/R8_newcomer_security.html'
+        path = NEWCOMER / 'short/R8_newcomer_security.html'
         self.load(path.read_text(encoding='utf-8'))
         self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n15'))); click('#btn-next')")
         self.js("q('#n15 input').focus()")
@@ -201,7 +201,7 @@ class InteractionTests(unittest.TestCase):
         for button in ('ed-backup', 'ed-publish'):
             self.assertNotIn('架空の入力見本', self.download(button))
     def test_newcomer_file_demo(self):
-        path = ROOT.parents[1] / 'docs/training/newcomer/フル版/R8_newcomer_security_view.html'
+        path = NEWCOMER / 'full/R8_newcomer_security_view.html'
         self.load(path.read_text(encoding='utf-8'))
         self.js("go([...document.querySelectorAll('.slide')].indexOf(q('#n29')))")
         phone, email = '000-0000-0001', 'aoki@example.org'

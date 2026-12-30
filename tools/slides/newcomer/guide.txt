@@ -40,5 +40,7 @@ $contents
 原案：https://github.com/LGUG-jp/lg-security-lab/pull/146
 Copyright (c) 2026 LGUG-jp and contributors
 本文・講師ノート・図解・画像のうち許諾できる部分：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
-実装：MIT License。第三者資料、フォントや追加した内容にはそれぞれの条件が適用されます。「出典・権利」、SOURCES.md、CHANGELOG.md、ライセンスフォルダーの通知（原案のPDF関連を含む）も確認してください。再配布時は著作者・出典・利用条件と既存の変更表示、著作権表示・許諾文を残し、変更者・日付・変更点、追加素材の出典と条件を記録します。PDFに埋め込むフォントの利用条件も確認してください。
+実装：MIT License（licenses/foundation_MIT_LICENSE.txt）。第三者資料、フォントや追加した内容にはそれぞれの条件が適用されます。
+この版だけを配る場合も、SOURCES.md、CHANGELOG.md、licenses フォルダーの通知（原案のPDF関連を含む）を一緒に配ってください。
+再配布時は「出典・権利」を確認し、著作者・出典・利用条件と既存の変更表示、著作権表示・許諾文を残してください。変更者・日付・変更点、追加素材の出典と条件を記録します。PDFに埋め込むフォントの利用条件も確認してください。
 標準事例は業務・人数・会話等を組み替えた架空の例です。団体の特定を避けるため個別の出典は掲載せず、原資料との個別照合はできません。

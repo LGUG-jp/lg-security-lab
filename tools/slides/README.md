@@ -126,11 +126,13 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/slides/check_visual_regression.py --allo
 ```sh
 python3 tools/slides/newcomer/generate.py
 python3 tools/slides/newcomer/generate.py --check
-python3 tools/slides/check_visual_regression.py --strict docs/training/newcomer/*/*.html
+python3 tools/slides/check_visual_regression.py --strict docs/training/newcomer/2026/*/*.html
 ```
 
 作業ディレクトリはリポジトリ直下です。ワイルドカードを展開しないシェルでは、各版の HTML 6 本を列挙してください。
-生成時に選択した原稿を一時ファイルに結合して共通の `build.py` に渡します。`docs/training/newcomer/` の各版には閲覧・編集用 HTML、`guide.txt` から作る案内、出典、変更履歴、ライセンス通知が入ります。固定 PDF は内蔵せず、配布する HTML から印刷します。
+生成時に選択した原稿を一時ファイルに結合して共通の `build.py` に渡します。固定 PDF は内蔵せず、配布する HTML から印刷します。
+
+`docs/training/newcomer/2026/` の `full`（フル版）、`short`（短縮版）、`essentials`（要点版）は、それぞれフォルダー単位で配布できます。閲覧・編集用 HTML と `guide.txt` から作る案内は版ごとに異なります。出典、変更履歴、ライセンス通知は `tools/slides/newcomer/` の `SOURCES.md`、`CHANGELOG.md`、`licenses/` だけを編集してください。生成時に各版に同じ内容をコピーします。
 新入職員向けの問いと解説は「次へ」で順に示します（`data-step-start="0"` で問いから開始）。操作を比べる実演では、投影時に場面のボタンを直接押すか、Tab で移動して矢印キーで切り替えます。`.n-demo` 内の `.n-switch` にラジオボタンを並べ、`name` はページ ID から始まる操作グループ固有の名前にします。図を切り替える `value` は対応する `data-panel` と同じ英小文字にし、各グループの初期状態に `checked` を指定します。縦表示、印刷、JavaScript 無効時や `:has()` 非対応の環境では、比較対象と解説をまとめて表示します。第一報の演習は、先に問題だけを渡せるように 34 と 35 を別のページにします。
 時間は講師用の目安です。改訂時は表紙の章別計画と照合し、問い合わせや演習を含めた実測値と区別してください。
 

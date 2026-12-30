@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 SLIDES = HERE.parent
-OUT = SLIDES.parents[1] / 'docs/training/newcomer'
+OUT = SLIDES.parents[1] / 'docs/training/newcomer/2026'
 PATTERN = SLIDES / 'patterns/newcomer.src.html'
 STEM = 'R8_newcomer_security'
 sys.path.insert(0, str(SLIDES))
@@ -133,9 +133,9 @@ def outputs():
     pattern = build.parse_manuscript(PATTERN)
     with TemporaryDirectory() as tmp:
         for edition, profile in course['profiles'].items():
-            root = OUT / edition
+            root = OUT / profile['directory']
             manuscript, guide = assemble(course, notes, edition, profile, pattern)
-            source = Path(tmp) / f'{edition}.src.html'
+            source = Path(tmp) / f'{root.name}.src.html'
             source.write_text(manuscript, encoding='utf-8', newline='\n')
             for editable, suffix in [(False, '_view'), (True, '')]:
                 deck = build.build_deck(source, editable=editable)
@@ -147,7 +147,7 @@ def outputs():
             for name in ('SOURCES.md', 'CHANGELOG.md'):
                 yield root / name, read(name)
             for path in sorted((HERE / 'licenses').glob('*.txt')):
-                yield root / 'ライセンス' / path.name, path.read_text(encoding='utf-8')
+                yield root / 'licenses' / path.name, path.read_text(encoding='utf-8')
 
 
 def main() -> int:
