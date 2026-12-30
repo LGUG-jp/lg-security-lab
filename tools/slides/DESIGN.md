@@ -1,7 +1,7 @@
 # LG-Security-Lab 研修HTMLスライド 共通デザインガイド（v1.4）
 
 - **対象基盤**: v1.3.0（教材の版とは別に管理）
-- **版の区別**: 制作基準はこのガイド、操作や生成仕様は共通基盤、内容や構成は教材ごとに版を付ける。例えば[表現パターン集](patterns/patterns_view.html)は見本 v1.2、[新入職員向けの比較試作](patterns/newcomer_view.html)は試作 v0.6。ガイドの改訂だけで既存教材を再発行しない。
+- **版の区別**: 制作基準はこのガイド、操作や生成仕様は共通基盤、内容や構成は教材ごとに版を付ける。例えば[表現パターン集](patterns/patterns_view.html)は見本 v1.2、[新入職員向けの比較試作](patterns/newcomer_view.html)は試作 v0.7。ガイドの改訂だけで既存教材を再発行しない。
 - **正本パス**: `tools/slides/DESIGN.md`
 - **公開適用リファレンス**:
   - AI脆弱性診断実践研修（25枚・閲覧版）: `docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html`
@@ -265,11 +265,11 @@ HTMLルートまたはステージの `data-theme` 属性で切り替える。�
 ## 新入職員向けの比較試作（v1.4）
 
 [フル版の原稿とノート](https://github.com/LGUG-jp/lg-security-lab/tree/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer)のうち、下表の管理番号を[試作の原稿](patterns/newcomer.src.html)と[閲覧版](patterns/newcomer_view.html)で比較できる。
-試作 v0.6 は、[v0.3 の10枚](https://github.com/LGUG-jp/lg-security-lab/blob/8524a28e3a4978393a3c3970ed851cb1d29ecf2c/tools/slides/patterns/newcomer_view.html)と同じ範囲を、表紙とまとめを含めて21枚に分けた。原案の管理番号は目次と各ページの見出しに、試作の通し番号は下端に示す。
+試作 v0.7 は、[v0.3 の10枚](https://github.com/LGUG-jp/lg-security-lab/blob/8524a28e3a4978393a3c3970ed851cb1d29ecf2c/tools/slides/patterns/newcomer_view.html)と同じ範囲を、表紙とまとめを含めて21枚に分けた。原案の管理番号は目次と各ページの見出しに、試作の通し番号は下端に示す。
 
 一般・管理職は冒頭の公開教材の本編番号、AI は表紙を 1 とした通し番号で示す。比較するのは説明の順序と図の読み取り方で、受講者の理解度を測った結果ではない。
 
-| 管理番号 | 原案と v0.3 の違い | v0.6 の投影で試すこと | 配布時に確かめること |
+| 管理番号 | 原案と v0.3 の違い | v0.7 の投影で試すこと | 配布時に確かめること |
 | --- | --- | --- | --- |
 | 02 | 表示切替が一方向の段階送りになった | 一般16の実演のように、二つのファイルの末尾を隠す・表示する操作を繰り返す | 末尾が分かる完全な名前、表示手順、次ページの10種類の早見表が読める |
 | 06 | 三つの事故例を一つの三角形にまとめた | 管理職05とAI04を参考に、用語と図を連動させ、次のページで三つの業務場面をたどる | 名簿の誤公開、接種日の誤掲載、証明書の発行停止をそれぞれ用語と結び付けられる |
