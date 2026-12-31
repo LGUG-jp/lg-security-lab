@@ -1652,7 +1652,7 @@
         "manager"
       ],
       "theme": "elearning",
-      "version": "v1.1",
+      "version": "v1.2",
       "fiscal_year": "R8",
       "year": "2026",
       "updated_at": "2026-12-31",
@@ -2056,6 +2056,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "理解度テスト",
+      "title": "理解度テスト v1.2：学習目標の偏りを抑えて出題",
+      "summary": "同じ優先順位の問題から、異なる判断を練習できるように選びます。作問時に類似候補と対象者別の収録状況を確認できます。",
+      "item_id": "quiz-security-basics"
+    },
     {
       "date": "2026-12-31",
       "label": "理解度テスト",

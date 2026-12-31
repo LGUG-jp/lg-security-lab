@@ -60,7 +60,7 @@ test("selectQuestionsForExport enforces 50-question upper cap and reports shortf
   // displayOptions が含まれていない（配布先で毎回シャッフルされる）こと
   assert.ok(cappedRes.questions.every((q) => !("displayOptions" in q)));
 
-  // 実問題バンク（20問）で50問指定 → 一致件数20問で出力し shortfall: true となること
+  // 指定数に満たない場合は全問を出力する
   const shortfallRes = selectQuestionsForExport(questions, {
     count: 50,
     rng: makeSeededRng(12),
@@ -68,6 +68,21 @@ test("selectQuestionsForExport enforces 50-question upper cap and reports shortf
   assert.equal(shortfallRes.actualCount, questions.length);
   assert.equal(shortfallRes.shortfall, true);
   assert.equal(shortfallRes.capped, false);
+});
+
+test("配布用の抽出ではテーマが違っても同じ目標を避け、全件指定なら重複する目標も残す", () => {
+  const pool = [
+    ["管理", "報告"], ["管理", "確認"], ["運用", "報告"], ["運用", "報告"],
+  ].map(([genre, goal], i) => ({
+    id: `q${i}`, status: "approved", genre, learning: { theme: genre, goal },
+  }));
+  const sample = selectQuestionsForExport(pool, { count: 2, rng: () => 0.99 });
+  assert.deepEqual(sample.questions.map((q) => q.genre).sort(), ["管理", "運用"]);
+  assert.deepEqual(sample.questions.map((q) => q.learning.goal).sort(), ["報告", "確認"]);
+
+  const all = selectQuestionsForExport(pool, { count: pool.length, rng: makeSeededRng() });
+  assert.deepEqual(all.questions.map((q) => q.id).sort(), ["q0", "q1", "q2", "q3"]);
+  assert.equal(all.shortfall, false);
 });
 
 test("escapeJsonForInlineScript neutralizes script-closing tags, HTML comments, and line separators", () => {

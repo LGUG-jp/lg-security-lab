@@ -5,6 +5,8 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -110,6 +112,22 @@ def compute_genre_counts(
     return matrix
 
 
+def _normalize_text(text: str) -> str:
+    return re.sub(r"[\s、。,.!?]+", "", unicodedata.normalize("NFKC", text).casefold())
+
+
+def _print_coverage(summary: dict[str, Any]) -> None:
+    print("対象者\tテーマ\t問題数\t学習目標: 問題ID（検証対象の全問）")
+    for audience, themes in summary["coverage"].items():
+        for theme in summary["themes"]:
+            goals = themes.get(theme, {})
+            count = sum(map(len, goals.values()))
+            details = " / ".join(
+                f"{goal}: {', '.join(sorted(ids))}" for goal, ids in sorted(goals.items())
+            )
+            print(f"{audience}\t{theme}\t{count}\t{details}")
+
+
 def validate_bank(
     data_dir: Path,
     *,
@@ -155,6 +173,9 @@ def validate_bank(
     genre_counts: dict[str, dict[str, dict[str, int]]] = {}
     total_questions = 0
     approved_questions = 0
+    themes: set[str] = set()
+    coverage: dict[str, dict[str, dict[str, list[str]]]] = {aud: {} for aud in audience_id_list}
+    candidates: dict[tuple[str, ...], list[str]] = defaultdict(list)
 
     for g_idx, g_entry in enumerate(genres):
         g_ctx = f"manifest.genres[{g_idx}]"
@@ -235,7 +256,16 @@ def validate_bank(
             if q_type not in type_ids:
                 raise QuizValidationError(f"{q_ctx}.type が未定義です: {q_type!r}")
 
-            _require_str(q, "prompt", q_ctx)
+            learning = q.get("learning")
+            if not isinstance(learning, dict):
+                raise QuizValidationError(f"{q_ctx}.learning はオブジェクトである必要があります")
+            learning_ctx = f"{q_ctx}.learning"
+            theme = _require_str(learning, "theme", learning_ctx)
+            goal = _require_str(learning, "goal", learning_ctx)
+            scene = _require_str(learning, "scene", learning_ctx)
+            _require_str(learning, "mistake", learning_ctx)
+
+            prompt = _require_str(q, "prompt", q_ctx)
             if q_type == "case_study":
                 _require_str(q, "scenario", q_ctx)
             elif "scenario" in q and q["scenario"] is not None:
@@ -329,6 +359,16 @@ def validate_bank(
                 _require_str(rel, "label", r_ctx)
                 _validate_related_href(rel.get("href"), resolved_quiz_dir, resolved_docs_dir, f"{r_ctx}.href")
 
+            themes.add(theme)
+            for aud in audiences:
+                goals = coverage[aud].setdefault(theme, {})
+                goals.setdefault(goal, []).append(qid)
+
+            candidates["学習目標が同じ", goal].append(qid)
+            candidates["テーマと場面が同じ", theme, scene].append(qid)
+            scenario = _normalize_text(q.get("scenario") or "")
+            candidates["問題文（状況を含む）が同じ", scenario, _normalize_text(prompt)].append(qid)
+
             total_questions += 1
             if status == "approved":
                 approved_questions += 1
@@ -356,6 +396,12 @@ def validate_bank(
         "by_type": by_type,
         "by_difficulty": by_difficulty,
         "genre_counts": genre_counts,
+        "themes": sorted(themes),
+        "coverage": coverage,
+        "warnings": sorted(
+            f"類似候補（{key[0]}）: {', '.join(sorted(ids))}"
+            for key, ids in candidates.items() if len(ids) > 1
+        ),
     }
 
 
@@ -400,21 +446,13 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="manifest.json の各ジャンル counts を実問題データから自動同期する",
     )
+    parser.add_argument(
+        "--coverage", action="store_true", help="対象者・テーマ別の件数と学習目標、問題IDを表示する",
+    )
     args = parser.parse_args(argv)
     try:
-        if args.sync_counts:
-            summary = sync_manifest_counts(
-                args.data_dir,
-                quiz_dir=args.data_dir.parent,
-                docs_dir=args.docs_dir,
-                require_approved_only=not args.allow_non_approved,
-            )
-            print(
-                f"SYNCED: {summary['genres']} genres, {summary['total_questions']} questions "
-                f"(approved={summary['approved_questions']}, by_genre={summary['by_genre']})"
-            )
-            return 0
-        summary = validate_bank(
+        validate = sync_manifest_counts if args.sync_counts else validate_bank
+        summary = validate(
             args.data_dir,
             quiz_dir=args.data_dir.parent,
             docs_dir=args.docs_dir,
@@ -423,8 +461,13 @@ def main(argv: list[str] | None = None) -> int:
     except QuizValidationError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
+    for warning in summary["warnings"]:
+        print(f"WARNING: {warning}", file=sys.stderr)
+    if args.coverage:
+        _print_coverage(summary)
+    result = "SYNCED" if args.sync_counts else "OK"
     print(
-        f"OK: {summary['genres']} genres, {summary['total_questions']} questions "
+        f"{result}: {summary['genres']} genres, {summary['total_questions']} questions "
         f"(approved={summary['approved_questions']}, by_genre={summary['by_genre']})"
     )
     return 0

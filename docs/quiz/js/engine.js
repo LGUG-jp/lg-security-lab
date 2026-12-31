@@ -48,6 +48,73 @@ export function prepareDisplayQuestion(question, rng = Math.random) {
   };
 }
 
+function selectBalancedQuestions(pool, count, history, rng) {
+  const genres = new Map();
+  for (const q of pool) {
+    if (!genres.has(q.genre)) genres.set(q.genre, { buckets: [[], [], []], size: 0, quota: 0 });
+    const group = genres.get(q.genre);
+    group.buckets[getQuestionPriorityBucket(q, history)].push(q);
+    group.size += 1;
+  }
+
+  // 端数を受け取るジャンルを無作為にし、候補が尽きた分は他のジャンルに回す。
+  const groups = shuffleArray(genres.values(), rng);
+  let remaining = count;
+  while (remaining > 0) {
+    for (const group of groups) {
+      if (group.quota === group.size) continue;
+      group.quota += 1;
+      remaining -= 1;
+      if (remaining <= 0) break;
+    }
+  }
+
+  const selected = [];
+  const goalCounts = new Map();
+  const choices = [];
+  function select(q) {
+    selected.push(q);
+    const goal = q.learning?.goal;
+    if (goal) goalCounts.set(goal, (goalCounts.get(goal) ?? 0) + 1);
+  }
+
+  // ジャンル枠と履歴で確定する問題は、他ジャンルの候補を選ぶ前に数える。
+  for (const group of groups) {
+    for (const bucket of group.buckets) {
+      if (!group.quota) break;
+      if (bucket.length <= group.quota) {
+        bucket.forEach(select);
+        group.quota -= bucket.length;
+      } else {
+        const candidates = shuffleArray(bucket, rng);
+        const goals = new Set(candidates.map((q) => q.learning?.goal || q));
+        choices.push({ candidates, quota: group.quota, goalCount: goals.size });
+        break;
+      }
+    }
+  }
+
+  // 選べる目標が少ないジャンルから、同じ履歴順位の中で出題数の少ない目標を優先する。
+  choices.sort((a, b) => a.goalCount - b.goalCount);
+  for (const { candidates, quota } of choices) {
+    for (let i = 0; i < quota; i += 1) {
+      let best = i;
+      let min = Infinity;
+      for (let j = i; j < candidates.length; j += 1) {
+        const used = goalCounts.get(candidates[j].learning?.goal) ?? 0;
+        if (used < min) {
+          best = j;
+          min = used;
+          if (min === 0) break;
+        }
+      }
+      select(candidates[best]);
+      candidates[best] = candidates[i];
+    }
+  }
+  return selected;
+}
+
 export function buildSessionQuestions(
   pool,
   { count = 10, priorityMode = "weak_first", history = null, rng = Math.random } = {}
@@ -72,52 +139,9 @@ export function buildSessionQuestions(
 
   const actualCount = Math.min(requestedCount, uniquePool.length);
 
-  // 仕様: 複数ジャンル選択時はジャンル均等出題を優先し、各ジャンル内で「未出題（改訂後含む）→前回誤答→前回正答」の順に優先抽出する
-  const groups = new Map();
-  for (const q of uniquePool) {
-    if (!groups.has(q.genre)) groups.set(q.genre, []);
-    groups.get(q.genre).push(q);
-  }
-
-  const orderedByGenre = new Map();
-  for (const [genreId, list] of groups.entries()) {
-    if (priorityMode === "weak_first" && history) {
-      const b0 = [];
-      const b1 = [];
-      const b2 = [];
-      for (const q of list) {
-        const bucket = getQuestionPriorityBucket(q, history);
-        if (bucket === 0) b0.push(q);
-        else if (bucket === 1) b1.push(q);
-        else b2.push(q);
-      }
-      orderedByGenre.set(genreId, [
-        ...shuffleArray(b0, rng),
-        ...shuffleArray(b1, rng),
-        ...shuffleArray(b2, rng),
-      ]);
-    } else {
-      orderedByGenre.set(genreId, shuffleArray(list, rng));
-    }
-  }
-
-  // 複数ジャンルから偏りなくラウンドロビン抽出（各ラウンドでジャンル順をシャッフル）
-  const selected = [];
-  const genreKeys = Array.from(orderedByGenre.keys());
-  const cursors = new Map(genreKeys.map((g) => [g, 0]));
-
-  while (selected.length < actualCount) {
-    const activeGenres = genreKeys.filter((g) => cursors.get(g) < orderedByGenre.get(g).length);
-    if (activeGenres.length === 0) break;
-    const roundOrder = shuffleArray(activeGenres, rng);
-    for (const g of roundOrder) {
-      if (selected.length >= actualCount) break;
-      const idx = cursors.get(g);
-      selected.push(orderedByGenre.get(g)[idx]);
-      cursors.set(g, idx + 1);
-    }
-  }
-
+  const selected = actualCount === uniquePool.length
+    ? uniquePool
+    : selectBalancedQuestions(uniquePool, actualCount, priorityMode === "weak_first" ? history : null, rng);
   const finalQuestions = shuffleArray(selected, rng).map((q) => prepareDisplayQuestion(q, rng));
 
   return {

@@ -9,6 +9,12 @@
       "status": "approved",
       "audiences": ["general", "it_staff", "manager"],
       "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク",
+        "goal": "業務に応じた接続領域を見分ける",
+        "scene": "業務環境の選択",
+        "mistake": "三つの領域の用途を混同する"
+      },
       "difficulty": "basic",
       "type": "single_choice",
       "prompt": "自治体の情報セキュリティ対策における「三層の対策」を構成する3つのセグメントの組み合わせとして、正しいものはどれか。",
@@ -65,6 +71,12 @@
       "status": "approved",
       "audiences": ["it_staff", "manager"],
       "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク",
+        "goal": "境界対策と利用者・端末の対策を組み合わせる",
+        "scene": "アクセス設計",
+        "mistake": "境界の内側を無条件で信頼する"
+      },
       "difficulty": "applied",
       "type": "true_false",
       "prompt": "三層の対策における「α'モデル」や「β'モデル」を採用した場合、クラウドサービスへのアクセスを許容する代わりに、端末・認証・通信の監視や多要素認証などの追加対策を適切に講じる必要がある。",
@@ -111,6 +123,12 @@
       "status": "approved",
       "audiences": ["it_staff"],
       "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク",
+        "goal": "持ち込み経路と無害化後の確認を選ぶ",
+        "scene": "ファイルの取り込み",
+        "mistake": "無害化だけで安全とみなす"
+      },
       "difficulty": "applied",
       "type": "multi_choice",
       "prompt": "インターネット接続系からLGWAN接続系へファイルを持ち込む際（無害化処理）の考え方として、適切なものをすべて選べ。",
@@ -167,6 +185,12 @@
       "status": "approved",
       "audiences": ["general", "it_staff"],
       "genre": "architecture",
+      "learning": {
+        "theme": "情報管理",
+        "goal": "情報区分に応じて取扱方法を決める",
+        "scene": "保管と利用",
+        "mistake": "区分に関係なく一律に扱う"
+      },
       "difficulty": "basic",
       "type": "single_choice",
       "prompt": "自治体で取り扱う情報資産を重要度に応じて分類し、保護レベルを決める際の基本姿勢として、最も適切なものはどれか。",
@@ -223,6 +247,12 @@
       "status": "approved",
       "audiences": ["it_staff", "manager"],
       "genre": "architecture",
+      "learning": {
+        "theme": "委託管理",
+        "goal": "クラウド移行後の運用責任を明確にする",
+        "scene": "移行計画",
+        "mistake": "運用をすべて事業者任せにする"
+      },
       "difficulty": "practical",
       "type": "case_study",
       "scenario": "基幹業務システムの標準化・ガバメントクラウド移行に伴い、職員端末からの接続経路と運用監視の見直しを検討している。原課からは「利便性向上のため、制限をすべて外してほしい」という要望が出ている。",

@@ -9,6 +9,12 @@
       "status": "approved",
       "audiences": ["general", "it_staff", "manager"],
       "genre": "global-threats",
+      "learning": {
+        "theme": "事故対応",
+        "goal": "二重恐喝の二つの被害を区別する",
+        "scene": "被害の想定",
+        "mistake": "暗号化だけを想定する"
+      },
       "difficulty": "basic",
       "type": "single_choice",
       "prompt": "近年、自治体や医療機関など公共分野で深刻化しているランサムウェア攻撃の特徴として、最も適切な記述はどれか。",
@@ -64,6 +70,12 @@
       "status": "approved",
       "audiences": ["general", "manager"],
       "genre": "global-threats",
+      "learning": {
+        "theme": "なりすまし",
+        "goal": "既知の別経路で依頼者を確かめる",
+        "scene": "メールの受信",
+        "mistake": "自然な文面だけで信用する"
+      },
       "difficulty": "basic",
       "type": "true_false",
       "prompt": "生成AIの普及により、自然な日本語のフィッシングメールやなりすまし文面を短時間で作成できるようになったため、文章の不自然さだけで不審メールを見分けることは難しくなっている。",
@@ -110,6 +122,12 @@
       "status": "approved",
       "audiences": ["it_staff", "manager"],
       "genre": "global-threats",
+      "learning": {
+        "theme": "生成AI",
+        "goal": "AIを組み込んだサービスの確認範囲を決める",
+        "scene": "システムの点検",
+        "mistake": "AI部分しか点検しない"
+      },
       "difficulty": "applied",
       "type": "multi_choice",
       "prompt": "自治体が業務システムやWebサービスへ生成AI（LLM）を組み込む際に、OWASP等の国際ガイドラインを踏まえて考慮すべきリスクをすべて選べ。",
@@ -166,6 +184,12 @@
       "status": "approved",
       "audiences": ["it_staff"],
       "genre": "global-threats",
+      "learning": {
+        "theme": "脆弱性対応",
+        "goal": "悪用状況と利用環境から更新の優先度を決める",
+        "scene": "更新判断",
+        "mistake": "評価値だけで判断する"
+      },
       "difficulty": "applied",
       "type": "single_choice",
       "prompt": "国際的な脆弱性対応の優先順位付けにおいて、CISAのKEV（Known Exploited Vulnerabilities）カタログ等を参照する主な目的はどれか。",
@@ -222,6 +246,12 @@
       "status": "approved",
       "audiences": ["manager", "it_staff"],
       "genre": "global-threats",
+      "learning": {
+        "theme": "委託管理",
+        "goal": "委託先の事故による影響範囲を確認する",
+        "scene": "事故の連絡受領",
+        "mistake": "委託先だけで対応すると考える"
+      },
       "difficulty": "practical",
       "type": "case_study",
       "scenario": "自治体の印刷業務やアンケート集計を委託している外部事業者から「自社サーバーがランサムウェアに感染し、自治体から預かっていたデータに影響があるか調査中」との第一報が入った。",

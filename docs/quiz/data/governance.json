@@ -9,6 +9,12 @@
       "status": "approved",
       "audiences": ["general", "manager", "it_staff"],
       "genre": "governance",
+      "learning": {
+        "theme": "資料の公開",
+        "goal": "公開用PDFから元の文字情報を除く",
+        "scene": "墨消し",
+        "mistake": "黒い図形を重ねて済ませる"
+      },
       "difficulty": "basic",
       "type": "true_false",
       "prompt": "PDFファイルの個人情報を隠す場合、PDF編集ソフトやWordの図形ツールで文字の上に黒い四角形を重ねて保存すれば、元の文字情報は完全に消去される。",
@@ -55,6 +61,12 @@
       "status": "approved",
       "audiences": ["general", "manager"],
       "genre": "governance",
+      "learning": {
+        "theme": "事故対応",
+        "goal": "添付を開いた後の異常をすぐに報告する",
+        "scene": "不審な添付の開封後",
+        "mistake": "添付を開き直す"
+      },
       "difficulty": "basic",
       "type": "single_choice",
       "prompt": "業務中に不審なメールの添付ファイルを開いてしまい、端末の挙動に違和感がある場合の初動として、最も適切な行動はどれか。",
@@ -111,6 +123,12 @@
       "status": "approved",
       "audiences": ["manager", "it_staff"],
       "genre": "governance",
+      "learning": {
+        "theme": "管理体制",
+        "goal": "方針に基づく取組を選ぶ",
+        "scene": "方針の実施",
+        "mistake": "方針を作るだけで終える"
+      },
       "difficulty": "applied",
       "type": "multi_choice",
       "prompt": "改正地方自治法および同法施行規則（第16条の3）に基づく自治体のサイバーセキュリティ確保の取組として、適切なものをすべて選べ。",
@@ -167,6 +185,12 @@
       "status": "approved",
       "audiences": ["manager"],
       "genre": "governance",
+      "learning": {
+        "theme": "委託管理",
+        "goal": "契約終了後の資産と作業結果を確認する",
+        "scene": "サイトの閉鎖",
+        "mistake": "閉鎖作業を任せたままにする"
+      },
       "difficulty": "practical",
       "type": "case_study",
       "scenario": "ある課で、観光イベント用に外部業者へ委託して作成した特設サイトの公開期間が終了した。担当職員から「イベントも終わったので、業者の保守契約を今月末で終了します」と口頭で報告があった。",
@@ -228,6 +252,12 @@
       "status": "approved",
       "audiences": ["general", "it_staff"],
       "genre": "governance",
+      "learning": {
+        "theme": "認証・権限",
+        "goal": "担当業務に合わせて個人別の権限を管理する",
+        "scene": "アカウント管理",
+        "mistake": "共用IDを使い続ける"
+      },
       "difficulty": "applied",
       "type": "single_choice",
       "prompt": "共用IDの運用やアカウント管理に関する記述として、最も適切なものはどれか。",

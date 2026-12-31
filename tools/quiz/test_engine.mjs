@@ -92,6 +92,45 @@ test("buildSessionQuestions draws balanced questions across genres without dupli
   assert.deepEqual(Object.values(perGenre).sort(), [2, 2, 2, 2]);
 });
 
+function goalQuestion(id, genre, goal) {
+  return { id, genre, status: "approved", version: "1", learning: { theme: genre, goal } };
+}
+
+test("履歴なしでも同じ目標を繰り返す前に他の目標を選び、重複が必要なら回数を均す", () => {
+  const pool = ["報告", "報告", "報告", "確認", "確認"].map((goal, i) => goalQuestion(`q${i}`, "管理", goal));
+  const { questions } = buildSessionQuestions(pool, { count: 4, rng: () => 0.99 });
+  assert.deepEqual(questions.map((q) => q.learning.goal).sort(), ["報告", "報告", "確認", "確認"]);
+  assert.equal(new Set(questions.map((q) => q.id)).size, 4);
+});
+
+test("未出題と前回誤答を優先し、同じ順位では他ジャンルの確定分も含めて目標を分散する", () => {
+  const pool = [
+    goalQuestion("a", "管理", "報告"),
+    goalQuestion("b", "管理", "報告"),
+    goalQuestion("c", "管理", "確認"),
+    goalQuestion("d", "管理", "記録"),
+    goalQuestion("e", "運用", "報告"),
+    goalQuestion("f", "運用", "報告"),
+  ];
+  const history = { questions: {
+    b: { version: "1", lastCorrect: false },
+    c: { version: "1", lastCorrect: false },
+    d: { version: "1", lastCorrect: true },
+  } };
+  const { questions } = buildSessionQuestions(pool, { count: 4, history, rng: () => 0.99 });
+  assert.deepEqual(questions.map((q) => q.id).sort(), ["a", "c", "e", "f"]);
+});
+
+test("目標のない旧問題は互いに別の目標として扱う", () => {
+  const pool = [
+    { id: "old1", genre: "管理", status: "approved" },
+    { id: "old2", genre: "管理", status: "approved" },
+    goalQuestion("new", "管理", "確認"),
+  ];
+  const { questions } = buildSessionQuestions(pool, { count: 2, rng: () => 0.99 });
+  assert.deepEqual(questions.map((q) => q.id).sort(), ["old1", "old2"]);
+});
+
 test("buildSessionQuestions caps count and marks shortfall when pool is smaller than requested", () => {
   const { questions } = loadAllProductionQuestions();
   const govOnly = filterQuestions(questions, {
