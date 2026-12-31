@@ -25,8 +25,7 @@ export function resolveTopicHref(href, rootPrefix = "../../") {
   return `${rootPrefix}${href}`;
 }
 
-export function computeTopicCounts(items, themeId) {
-  const matched = items.filter((item) => item.themeId === themeId);
+function tallyByType(matched) {
   const byType = {
     total: matched.length,
     guide: 0,
@@ -42,6 +41,25 @@ export function computeTopicCounts(items, themeId) {
     }
   }
   return { items: matched, counts: byType };
+}
+
+export function computeTopicCounts(items, themeId) {
+  const matched = items.filter((item) => item.themeId === themeId);
+  return tallyByType(matched);
+}
+
+export function computeCollectionCounts(items, collections, collectionId) {
+  const col = (collections || []).find((c) => c && c.id === collectionId);
+  if (!col || !Array.isArray(col.item_ids)) {
+    return tallyByType([]);
+  }
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const matched = [];
+  for (const id of col.item_ids) {
+    const found = byId.get(id);
+    if (found) matched.push(found);
+  }
+  return tallyByType(matched);
 }
 
 function isSelfTopicHref(href, currentThemeId) {
@@ -117,7 +135,9 @@ export function renderHubIndexRow(item, rootPrefix = "../../", anchorId = null, 
     ? '<span class="index-pill index-pill-tool">Webツール</span>'
     : item.type === "training"
       ? '<span class="index-pill index-pill-training">研修スライド</span>'
-      : "";
+      : item.type === "research"
+        ? '<span class="index-pill">研究レポート</span>'
+        : "";
   const dateLabel = item.referenceDate
     ? `基準日 ${item.referenceDate}`
     : item.updatedAt;
@@ -275,14 +295,17 @@ export async function syncTopicPage(doc = document, fetchImpl = fetch) {
   const body = doc.body;
   if (!body) return false;
   const themeId = body.dataset.topicTheme;
-  if (!themeId) return false;
+  const collectionId = body.dataset.topicCollection;
+  if (!themeId && !collectionId) return false;
 
   const rootPrefix = body.dataset.topicRoot || "../../";
   const catalogUrl = `${rootPrefix}data/catalog.json`;
 
   try {
     const loaded = await fetchCatalog(catalogUrl, fetchImpl);
-    const { items, counts } = computeTopicCounts(loaded.items, themeId);
+    const { items, counts } = collectionId
+      ? computeCollectionCounts(loaded.items, loaded.collections, collectionId)
+      : computeTopicCounts(loaded.items, themeId);
     const itemById = new Map(items.map((item) => [item.id, item]));
 
     for (const el of doc.querySelectorAll("[data-topic-count]")) {

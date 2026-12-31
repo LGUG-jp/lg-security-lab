@@ -406,3 +406,39 @@ test("renderHomeFeatured outputs grid-compatible featured-row markup matching po
   assert.ok(!html.includes("featured-row-head"), "featured-row-head wrapper collapses the 2-column grid");
   assert.ok(!html.includes("btn-detail-link"), "undefined btn-detail-link class breaks button styling");
 });
+
+test("topic-sync resolves cross-theme collection hub (course-emergency-package)", async () => {
+  const { items, collections, updates } = catalogMod.normalizeCatalog(prodRaw);
+  const topic = prodRaw.taxonomies.themes.find((t) => t.id === "emergency-package");
+  const news = updates.find((u) => u.theme === topic.label && !u.itemId);
+  assert.equal(news.topicHref, "topics/emergency-package/index.html");
+  const res = topicSyncMod.computeCollectionCounts(items, collections, "course-emergency-package");
+  assert.ok(res.counts.total >= 10);
+  assert.ok(res.counts.guide >= 1);
+  assert.ok(res.counts.research >= 1);
+  assert.ok(res.counts.tool >= 1);
+  assert.ok(res.counts.training >= 1);
+
+  const countEl = { dataset: { topicCount: "total", topicFmt: "全{n}点" }, textContent: "" };
+  const listEl = {
+    dataset: { topicList: "research", topicListStyle: "hub-index" },
+    innerHTML: "",
+    querySelectorAll: () => [],
+  };
+  const fakeDoc = {
+    body: { dataset: { topicTheme: "emergency-package", topicCollection: "course-emergency-package", topicRoot: "../../" } },
+    querySelectorAll(selector) {
+      if (selector === "[data-topic-count]") return [countEl];
+      if (selector === "[data-topic-list]") return [listEl];
+      return [];
+    },
+  };
+  const ok = await topicSyncMod.syncTopicPage(fakeDoc, async () => ({
+    ok: true,
+    status: 200,
+    json: async () => prodRaw,
+  }));
+  assert.equal(ok, true);
+  assert.equal(countEl.textContent, `全${res.counts.total}点`);
+  assert.ok(listEl.innerHTML.includes("研究レポート"));
+});

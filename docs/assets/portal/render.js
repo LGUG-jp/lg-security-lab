@@ -67,7 +67,7 @@ export function populateFilterOptions(el, items, taxonomies, yearLabelMap) {
   replaceOptions(el.filterYear, yearEntries);
 }
 
-export function renderDynamicCounts(items, updates) {
+export function renderDynamicCounts(items, updates, collections = []) {
   for (const btn of document.querySelectorAll("[data-jump-type]")) {
     const cnt = btn.querySelector(".purpose-count");
     if (cnt) cnt.textContent = `公開中 ${items.filter((x) => x.type === btn.dataset.jumpType).length}件`;
@@ -84,6 +84,16 @@ export function renderDynamicCounts(items, updates) {
     const label = card.dataset.themeLabel || card.dataset.jumpTheme;
     const badge = card.querySelector(".pill-sub");
     if (badge && label) badge.textContent = `${items.filter((x) => x.themes.includes(label)).length}件`;
+  }
+  const itemIds = new Set(items.map((x) => x.id));
+  for (const card of document.querySelectorAll(".theme-card[data-collection-id]")) {
+    const colId = card.dataset.collectionId;
+    const badge = card.querySelector(".pill-sub");
+    const col = (collections || []).find((c) => c && c.id === colId);
+    if (badge && col && Array.isArray(col.item_ids)) {
+      const cnt = col.item_ids.filter((id) => itemIds.has(id)).length;
+      badge.textContent = `${cnt}件`;
+    }
   }
 
   const aiItems = items.filter((x) => x.themeId === "ai-vulnerability" || x.themes.includes("AI脆弱性診断"));
@@ -154,7 +164,9 @@ export function renderUpdates(el, updates, showAllUpdates) {
     <li class="timeline-item">
       <time class="timeline-date tabular" datetime="${escapeHtml(u.date)}">${escapeHtml(u.date)}</time>
       <div class="timeline-body">
-        <button type="button" class="timeline-link" data-update-idx="${idx}">${escapeHtml(u.title)}</button>
+        ${u.topicHref
+          ? `<a class="timeline-link" href="${escapeHtml(u.topicHref)}">${escapeHtml(u.title)}</a>`
+          : `<button type="button" class="timeline-link" data-update-idx="${idx}">${escapeHtml(u.title)}</button>`}
         <span class="timeline-note">${escapeHtml(u.note)}</span>
       </div>
     </li>
