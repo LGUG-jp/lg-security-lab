@@ -171,3 +171,21 @@ test("buildStandaloneHtml rejects empty or >50 question sets", () => {
   const over50 = Array.from({ length: 51 }, (_, i) => ({ ...questions[0], id: `q-${i}` }));
   assert.throws(() => buildStandaloneHtml({ manifest, questions: over50 }));
 });
+
+
+test("1ジャンルだけ配布しても選択外を未測定と表示できるよう全ジャンルの名称を収録する", () => {
+  const { manifest, questions } = loadProductionBank();
+  const selected = questions.filter(q => q.genre === "governance").slice(0, 5);
+  const html = buildStandaloneHtml({
+    manifest, questions: selected,
+    config: { genres: ["governance"], mode: "test" },
+  });
+  const script = html.match(/window\.__LG_QUIZ_STANDALONE__ = (.*?);\s*<\/script>/s);
+  assert.ok(script);
+  const payload = JSON.parse(script[1]);
+  assert.deepEqual(payload.manifest.genres.map(g => g.id), manifest.genres.map(g => g.id));
+  assert.deepEqual(payload.config.genres, ["governance"]);
+  assert.equal(payload.questions.length, 5);
+  assert.ok(payload.questions.every(q => q.genre === "governance"));
+  assert.match(html, /id="genre-radar"/);
+});

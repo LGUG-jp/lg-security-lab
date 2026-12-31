@@ -139,8 +139,8 @@ export function buildStandaloneHtml({
     audiences: manifest.audiences || [],
     difficulties: manifest.difficulties || [],
     question_types: manifest.question_types || [],
+    // 出題条件は config.genres に保持し、結果の未測定軸には全ジャンルの名称を使う。
     genres: (manifest.genres || [])
-      .filter((g) => genreIds.includes(g.id))
       .map((g) => ({
         id: g.id,
         label: g.label,
@@ -334,6 +334,8 @@ ${inlineCss}
 
         <section class="card result-section" aria-labelledby="genre-stats-heading">
           <h3 id="genre-stats-heading">ジャンル別正答率</h3>
+          <div id="genre-radar" class="genre-radar" hidden></div>
+          <p class="genre-stats-note">出題がなかったジャンルは「未測定」と表示します。出題数が少ない場合の正答率は参考としてご覧ください。</p>
           <div class="table-wrap">
             <table class="stats-table">
               <thead>
