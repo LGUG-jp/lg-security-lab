@@ -139,7 +139,7 @@
       {
         "id": "elearning",
         "label": "eラーニング・理解度テスト",
-        "description": "一般職員・情シス・管理職向けの自己学習・理解度テスト共通基盤（4分野横断・初期20問）。",
+        "description": "一般職員・情シス・管理職向けの自己学習・理解度テスト共通基盤（4分野横断・全110問）。",
         "topic_href": "quiz/index.html"
       },
       {
@@ -178,11 +178,11 @@
         "newcomer"
       ],
       "theme": "governance",
-      "version": "v1.2",
+      "version": "v1.4",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-20",
-      "reference_date": "2026-12-20",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-28",
       "published": true,
       "featured": true,
       "cover": {
@@ -250,7 +250,7 @@
       "id": "training-management-2026",
       "title": "令和8年度 管理職向け情報セキュリティ研修",
       "short_note": "全21枚・個人受講20〜30分",
-      "summary": "部長級・課長級等を対象に、日頃の指示や完了確認、事故時の初動判断を架空事例で学ぶ全国自治体共通版の研修スライド。編集可能版で自団体の報告先や役割分担に合わせて調整可能。",
+      "summary": "部長級・課長級等が、無料フォームの利用相談、異動後の権限点検、誤送信の第一報を例に、部下への指示と完了確認を練習します。編集可能版では自団体の報告先や役割分担に合わせて調整できます。",
       "purpose": "learn",
       "management_category": "training",
       "type": "training",
@@ -258,10 +258,10 @@
         "manager"
       ],
       "theme": "governance",
-      "version": "v1.1",
+      "version": "v1.2",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-20",
+      "updated_at": "2026-12-31",
       "reference_date": "2026-12-19",
       "published": true,
       "featured": true,
@@ -325,10 +325,357 @@
       ]
     },
     {
+      "id": "training-newcomer-full-2026",
+      "title": "令和8年度 新入職員向けICT・情報セキュリティ基礎研修（フル版）",
+      "short_note": "全65枚・講義約120分（目安）",
+      "summary": "パソコンの基本操作や自治体ネットワークの仕組みから、執務室の間違い探し、誤送信時の第一報までを学びます。全65枚（巻末資料を含む）。講義時間は約120分が目安です（実測前）。",
+      "purpose": "learn",
+      "management_category": "training",
+      "type": "training",
+      "audiences": [
+        "newcomer"
+      ],
+      "theme": "governance",
+      "version": "v1.1",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-27",
+      "published": true,
+      "featured": true,
+      "cover": {
+        "style": "general",
+        "role": "新入職員向け",
+        "caption": "ICT",
+        "image": "assets/thumbnails/training-newcomer-2026.svg"
+      },
+      "format_label": "HTMLスライド（閲覧版・編集可能版）",
+      "shortcuts": "← → / Space ステップ・移動 ／ 目次・ノート・縦スクロール表示・印刷・編集（編集可能版）",
+      "meta": {
+        "slides": 65,
+        "duration": "講義約120分（目安・実測前）",
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "html-edit"
+      ],
+      "primary_action": {
+        "label": "スライドを開く",
+        "href": "training/newcomer/2026/full/R8_newcomer_security_view.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "閲覧用HTMLをダウンロード",
+          "sub": "フル版・オフライン投影・配布用",
+          "href": "training/newcomer/2026/full/R8_newcomer_security_view.html",
+          "download": "R8_newcomer_security_full_view.html"
+        },
+        {
+          "label": "編集可能版を開く",
+          "sub": "第8章の事例や講師ノートを自団体向けに編集",
+          "href": "training/newcomer/2026/full/R8_newcomer_security.html"
+        },
+        {
+          "label": "編集可能版をダウンロード",
+          "sub": "フル版・再編集用",
+          "href": "training/newcomer/2026/full/R8_newcomer_security.html",
+          "download": "R8_newcomer_security_full.html"
+        },
+        {
+          "label": "利用手順（README_JA.txt）",
+          "sub": "収録内容・操作・配布ガイド",
+          "href": "training/newcomer/2026/full/README_JA.txt"
+        },
+        {
+          "label": "出典・確認状況",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/full/SOURCES.md",
+          "download": "SOURCES.md"
+        },
+        {
+          "label": "変更履歴",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/full/CHANGELOG.md",
+          "download": "CHANGELOG.md"
+        },
+        {
+          "label": "ライセンス通知 1/4（共通基盤・MIT）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/full/licenses/foundation_MIT_LICENSE.txt",
+          "download": "foundation_MIT_LICENSE.txt"
+        },
+        {
+          "label": "ライセンス通知 2/4（DejaVu）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/full/licenses/DejaVu.txt",
+          "download": "DejaVu.txt"
+        },
+        {
+          "label": "ライセンス通知 3/4（Liberation）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/full/licenses/Liberation.txt",
+          "download": "Liberation.txt"
+        },
+        {
+          "label": "ライセンス通知 4/4（Noto CJK）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/full/licenses/Noto-CJK.txt",
+          "download": "Noto-CJK.txt"
+        }
+      ],
+      "keywords": [
+        "新入職員",
+        "新人職員",
+        "新規採用",
+        "新人研修",
+        "住民の情報",
+        "誤送信",
+        "第一報",
+        "共有前の相談",
+        "三層分離",
+        "フル版",
+        "120分",
+        "自治体ネットワーク",
+        "間違い探し",
+        "ショートカットキー"
+      ],
+      "related_issues": [
+        39,
+        157
+      ]
+    },
+    {
+      "id": "training-newcomer-short-2026",
+      "title": "令和8年度 新入職員向けICT・情報セキュリティ基礎研修（短縮版）",
+      "short_note": "全46枚・講義約60分（目安）",
+      "summary": "添付ファイルやメールの扱い、自治体ネットワークの基本を学び、事故に気づいたときの第一報を練習します。全46枚（巻末資料を含む）。講義時間は約60分が目安です（実測前）。",
+      "purpose": "learn",
+      "management_category": "training",
+      "type": "training",
+      "audiences": [
+        "newcomer"
+      ],
+      "theme": "governance",
+      "version": "v1.1",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-27",
+      "published": true,
+      "featured": false,
+      "format_label": "HTMLスライド（閲覧版・編集可能版）",
+      "shortcuts": "← → / Space ステップ・移動 ／ 目次・ノート・縦スクロール表示・印刷・編集（編集可能版）",
+      "meta": {
+        "slides": 46,
+        "duration": "講義約60分（目安・実測前）",
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "html-edit"
+      ],
+      "primary_action": {
+        "label": "スライドを開く",
+        "href": "training/newcomer/2026/short/R8_newcomer_security_view.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "閲覧用HTMLをダウンロード",
+          "sub": "短縮版・オフライン投影・配布用",
+          "href": "training/newcomer/2026/short/R8_newcomer_security_view.html",
+          "download": "R8_newcomer_security_short_view.html"
+        },
+        {
+          "label": "編集可能版を開く",
+          "sub": "第8章の事例や講師ノートを自団体向けに編集",
+          "href": "training/newcomer/2026/short/R8_newcomer_security.html"
+        },
+        {
+          "label": "編集可能版をダウンロード",
+          "sub": "短縮版・再編集用",
+          "href": "training/newcomer/2026/short/R8_newcomer_security.html",
+          "download": "R8_newcomer_security_short.html"
+        },
+        {
+          "label": "利用手順（README_JA.txt）",
+          "sub": "収録内容・操作・配布ガイド",
+          "href": "training/newcomer/2026/short/README_JA.txt"
+        },
+        {
+          "label": "出典・確認状況",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/short/SOURCES.md",
+          "download": "SOURCES.md"
+        },
+        {
+          "label": "変更履歴",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/short/CHANGELOG.md",
+          "download": "CHANGELOG.md"
+        },
+        {
+          "label": "ライセンス通知 1/4（共通基盤・MIT）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/short/licenses/foundation_MIT_LICENSE.txt",
+          "download": "foundation_MIT_LICENSE.txt"
+        },
+        {
+          "label": "ライセンス通知 2/4（DejaVu）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/short/licenses/DejaVu.txt",
+          "download": "DejaVu.txt"
+        },
+        {
+          "label": "ライセンス通知 3/4（Liberation）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/short/licenses/Liberation.txt",
+          "download": "Liberation.txt"
+        },
+        {
+          "label": "ライセンス通知 4/4（Noto CJK）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/short/licenses/Noto-CJK.txt",
+          "download": "Noto-CJK.txt"
+        }
+      ],
+      "keywords": [
+        "新入職員",
+        "新人職員",
+        "新規採用",
+        "新人研修",
+        "住民の情報",
+        "誤送信",
+        "第一報",
+        "共有前の相談",
+        "三層分離",
+        "短縮版",
+        "60分",
+        "自治体ネットワーク",
+        "添付ファイル"
+      ],
+      "related_issues": [
+        39,
+        157
+      ]
+    },
+    {
+      "id": "training-newcomer-essentials-2026",
+      "title": "令和8年度 新入職員向けICT・情報セキュリティ基礎研修（要点版）",
+      "short_note": "全33枚・講義約30分（目安）",
+      "summary": "名簿の公開やメールの誤送信を例に、共有前に相談する場面と、事故に気づいたときにまず伝える内容を確認します。全33枚（巻末資料を含む）。講義時間は約30分が目安です（実測前）。",
+      "purpose": "learn",
+      "management_category": "training",
+      "type": "training",
+      "audiences": [
+        "newcomer"
+      ],
+      "theme": "governance",
+      "version": "v1.1",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-27",
+      "published": true,
+      "featured": false,
+      "format_label": "HTMLスライド（閲覧版・編集可能版）",
+      "shortcuts": "← → / Space ステップ・移動 ／ 目次・ノート・縦スクロール表示・印刷・編集（編集可能版）",
+      "meta": {
+        "slides": 33,
+        "duration": "講義約30分（目安・実測前）",
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "html-edit"
+      ],
+      "primary_action": {
+        "label": "スライドを開く",
+        "href": "training/newcomer/2026/essentials/R8_newcomer_security_view.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "閲覧用HTMLをダウンロード",
+          "sub": "要点版・オフライン投影・配布用",
+          "href": "training/newcomer/2026/essentials/R8_newcomer_security_view.html",
+          "download": "R8_newcomer_security_essentials_view.html"
+        },
+        {
+          "label": "編集可能版を開く",
+          "sub": "第8章の事例や講師ノートを自団体向けに編集",
+          "href": "training/newcomer/2026/essentials/R8_newcomer_security.html"
+        },
+        {
+          "label": "編集可能版をダウンロード",
+          "sub": "要点版・再編集用",
+          "href": "training/newcomer/2026/essentials/R8_newcomer_security.html",
+          "download": "R8_newcomer_security_essentials.html"
+        },
+        {
+          "label": "利用手順（README_JA.txt）",
+          "sub": "収録内容・操作・配布ガイド",
+          "href": "training/newcomer/2026/essentials/README_JA.txt"
+        },
+        {
+          "label": "出典・確認状況",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/essentials/SOURCES.md",
+          "download": "SOURCES.md"
+        },
+        {
+          "label": "変更履歴",
+          "sub": "再配布用（Markdown）",
+          "href": "training/newcomer/2026/essentials/CHANGELOG.md",
+          "download": "CHANGELOG.md"
+        },
+        {
+          "label": "ライセンス通知 1/4（共通基盤・MIT）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/essentials/licenses/foundation_MIT_LICENSE.txt",
+          "download": "foundation_MIT_LICENSE.txt"
+        },
+        {
+          "label": "ライセンス通知 2/4（DejaVu）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/essentials/licenses/DejaVu.txt",
+          "download": "DejaVu.txt"
+        },
+        {
+          "label": "ライセンス通知 3/4（Liberation）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/essentials/licenses/Liberation.txt",
+          "download": "Liberation.txt"
+        },
+        {
+          "label": "ライセンス通知 4/4（Noto CJK）",
+          "sub": "再配布用（テキスト）",
+          "href": "training/newcomer/2026/essentials/licenses/Noto-CJK.txt",
+          "download": "Noto-CJK.txt"
+        }
+      ],
+      "keywords": [
+        "新入職員",
+        "新人職員",
+        "新規採用",
+        "新人研修",
+        "住民の情報",
+        "誤送信",
+        "第一報",
+        "共有前の相談",
+        "三層分離",
+        "要点版",
+        "30分"
+      ],
+      "related_issues": [
+        39,
+        157
+      ]
+    },
+    {
       "id": "training-ai-vuln-2026",
       "title": "自治体のためのAI脆弱性診断 実践研修スライド",
       "short_note": "全25枚（本編23枚＋用語解説2枚）",
-      "summary": "自治体支援アドバイザー・情報システム担当・管理職向けに、AI脆弱性診断の仕組み、優先順位付け、契約・TCO、A市ケーススタディ演習、専門用語解説までをまとめたオフライン動作の標準教材。",
+      "summary": "自治体支援アドバイザー・情報システム担当・管理職向けのオフライン教材。架空のA市からの相談を受け、対応の優先順位、担当、費用、管理職に承認を求める内容を5行のメモにまとめます。",
       "purpose": "learn",
       "management_category": "training",
       "type": "training",
@@ -338,10 +685,10 @@
         "advisor"
       ],
       "theme": "ai-vulnerability",
-      "version": "v1.1",
+      "version": "v1.2",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-19",
+      "updated_at": "2026-12-31",
       "reference_date": "2026-12-19",
       "published": true,
       "featured": true,
@@ -1300,7 +1647,7 @@
     {
       "id": "quiz-security-basics",
       "title": "自治体情報セキュリティ 理解度テスト（eラーニング共通基盤）",
-      "short_note": "4ジャンル・20問（初期版）・学習／テストモード切替・オフライン対応",
+      "short_note": "4ジャンル・全110問（1回最大50問）・図解付きの復習・学習／テストモード切替・オフライン対応",
       "summary": "一般職員・情報システム担当・管理職向けに、法制度・自治体ネットワーク・AI脆弱性診断・国際脅威動向の理解度を確認できる自己学習テスト。学習モード（1問ずつ解説）とテストモード（一括採点）、誤答のみ再出題、A4印刷、オプトイン学習履歴保存に対応。",
       "purpose": "learn",
       "management_category": "training",
@@ -1311,10 +1658,10 @@
         "manager"
       ],
       "theme": "elearning",
-      "version": "v1.0",
+      "version": "v1.4",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-21",
+      "updated_at": "2026-12-31",
       "reference_date": "2026-12-21",
       "published": true,
       "featured": false,
@@ -1712,13 +2059,6 @@
   ],
   "roadmap": [
     {
-      "id": "rm-newcomer-training",
-      "title": "新人職員向け情報セキュリティ入門教材",
-      "purpose": "learn",
-      "status": "planned",
-      "issue": 39
-    },
-    {
       "id": "rm-newcomer-it",
       "title": "新人情シス向け 自治体情報システム・セキュリティ入門",
       "purpose": "learn",
@@ -1754,6 +2094,76 @@
       "title": "サイバーセキュリティ緊急対策パッケージ対応 特集ハブを公開",
       "summary": "国のサイバーセキュリティ緊急対策パッケージ（令和8年11月6日関係閣僚会議決定）に基づく自治体側の不足対策を、法制度・AI脆弱性診断・三層分離と閉域運用・最新脅威動向の4ステップと立場別ルートで横断案内する特集ページおよびコレクション（全15点）を公開しました（#181）。",
       "theme": "emergency-package"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "理解度テスト",
+      "title": "理解度テスト v1.4：情報システム担当向けに30問を追加し、全110問に拡充",
+      "summary": "通信障害の切り分け、閉域環境での更新、委託先の報告を受けたときの判断を練習できます。情報システム担当向けは既存問題を含めて47問です。",
+      "item_id": "quiz-security-basics"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "理解度テスト",
+      "title": "理解度テスト v1.3：管理職向けに30問を追加し、全80問に拡充",
+      "summary": "部下からの相談への返答、委託先への指示、事故時の役割分担を練習できます。管理職向けは既存問題を含めて45問です。",
+      "item_id": "quiz-security-basics"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "理解度テスト",
+      "title": "理解度テスト v1.2：一般職員向けに30問を追加し、全50問に拡充",
+      "summary": "メール送信、窓口対応、生成AIの利用など、日常業務での判断を図解付きで復習できます。同じ優先順位の問題から、学習目標が偏らないように選びます。",
+      "item_id": "quiz-security-basics"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "理解度テスト",
+      "title": "理解度テスト v1.1：20問の解説に手順図と比較図を追加",
+      "summary": "問題と選択肢を見分けやすくし、回答の確定、次の問題への移動、採点のボタンを整理しました。",
+      "item_id": "quiz-security-basics"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "研修資料",
+      "title": "新入職員向け研修 v1.1：配属先での相談と第一報を練習",
+      "summary": "フル版・短縮版・要点版で、窓口での対応、外部サービスを使う前の相談、電話で住所を答えてしまった後の報告を練習できます。",
+      "item_id": "training-newcomer-full-2026"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "研修資料",
+      "title": "AI脆弱性診断 実践研修 v1.2：相談から管理職への報告までを練習",
+      "summary": "初回の質問を考え、架空のA市への提案を5行のメモにまとめて報告例と比べます。",
+      "item_id": "training-ai-vuln-2026"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "研修資料",
+      "title": "管理職向け研修 v1.2：部下への指示と完了確認を練習する演習に改訂",
+      "summary": "無料フォームの相談、異動後の権限点検、誤送信の第一報にどう答えるかを考えます。誤送信の問いと返答例は別々の紙で配れます。",
+      "item_id": "training-management-2026"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "研修資料",
+      "title": "一般職員向け研修 v1.4：異動・認証通知・第一報を考える演習を追加",
+      "summary": "3場面の問いに答えてから対応例を確認できます。縦表示と印刷では問いと答えを一緒に読めます。",
+      "item_id": "training-general-2026"
+    },
+    {
+      "date": "2026-12-30",
+      "label": "研修資料",
+      "title": "新入職員向けICT・情報セキュリティ基礎研修 v1.0 を正式公開",
+      "summary": "フル版・短縮版・要点版の閲覧版と編集可能版を公開しました。講義時間の目安は順に120分・60分・30分です（実測前）。研修一覧で「新入職員向け」を検索すると3版を比較できます。",
+      "item_id": "training-newcomer-full-2026"
+    },
+    {
+      "date": "2026-12-30",
+      "label": "研修資料",
+      "title": "一般職員向け研修 v1.3：個人情報の漏えい・紛失事故の統計を更新",
+      "summary": "東京商工リサーチの12月28日公表資料に合わせ、上場企業とその子会社の事故公表件数を2026年11月まで反映しました（10月112件、11月369件）。",
+      "item_id": "training-general-2026"
     },
     {
       "date": "2026-12-28",

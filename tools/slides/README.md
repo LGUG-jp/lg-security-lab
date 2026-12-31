@@ -4,11 +4,15 @@
 
 デザイン原則・トークン・レイアウト分類・色設計の正本は [`DESIGN.md`](./DESIGN.md) を参照してください。
 
+[新入職員向けの棚卸し](INVENTORY.md)から表現を選び、[研修イラスト集の利用手順](assets/README.md)に沿って必要な図だけを原稿に入れます。
+
 ## ディレクトリ構成
 
 ```text
 tools/slides/
-├── DESIGN.md                 # デザインガイド正本（v1.3）
+├── DESIGN.md                 # デザインガイド正本（v1.5）
+├── INVENTORY.md              # 新入職員向け正式版3コースのページ対応
+├── assets/                   # 共通SVGと単体カタログ（v1.0）
 ├── README.md                 # 本ドキュメント（使い方・運用ルール）
 ├── build.py                  # 単体HTMLビルダー（Python標準ライブラリのみ / --check / --editable 対応）
 ├── check_visual_regression.py # Headless Chromium による表示回帰チェッカー（はみ出し・段階表示・スマホ・印刷）
@@ -30,8 +34,10 @@ tools/slides/
 │   ├── exercises.js          # 演習を使う教材だけに埋め込む操作処理
 │   └── editor.js             # 編集版制御（葉ノード限定編集・Undo/Redo・配布用HTML出力）
 ├── patterns/
-│   ├── patterns.src.html     # 表現パターン集（実装見本9型・原稿）
-│   └── patterns_view.html    # 表現パターン集の生成物（テーマ切替・3モード確認可）
+│   ├── patterns.src.html     # 表現パターン集（12型の原稿）
+│   ├── patterns_view.html    # 表現パターン集の閲覧版
+│   ├── newcomer.src.html     # 新入職員向けの比較試作（6テーマの原稿）
+│   └── newcomer_view.html    # 比較試作の閲覧版（研修配布用ではない）
 └── starter/
     ├── deck.src.html         # 新規教材用スターター原稿
     └── starter_view.html     # スターター原稿からの生成物
@@ -47,6 +53,7 @@ tools/slides/
 # 閲覧版（*_view.html）
 python3 tools/slides/build.py tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
 python3 tools/slides/build.py tools/slides/patterns/patterns.src.html -o tools/slides/patterns/patterns_view.html
+python3 tools/slides/build.py tools/slides/patterns/newcomer.src.html -o tools/slides/patterns/newcomer_view.html
 python3 tools/slides/build.py docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html
 python3 tools/slides/build.py docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management_view.html
 python3 tools/slides/build.py docs/training/general/2026/R8_security_common.src.html -o docs/training/general/2026/R8_security_common_view.html
@@ -61,6 +68,8 @@ python3 tools/slides/build.py --editable docs/training/topics/ai-vulnerability/2
 
 ```sh
 python3 tools/slides/build.py --check tools/slides/starter/deck.src.html -o tools/slides/starter/starter_view.html
+python3 tools/slides/build.py --check tools/slides/patterns/patterns.src.html -o tools/slides/patterns/patterns_view.html
+python3 tools/slides/build.py --check tools/slides/patterns/newcomer.src.html -o tools/slides/patterns/newcomer_view.html
 python3 tools/slides/build.py --check docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html -o docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html
 python3 tools/slides/build.py --check docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management_view.html
 python3 tools/slides/build.py --check --editable docs/training/management/2026/R8_management.src.html -o docs/training/management/2026/R8_management.html
@@ -96,6 +105,41 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/slides/check_visual_regression.py --allo
 > - Chromium のサンドボックスは原則有効・専用一時プロファイルで起動し、CDP `Fetch` により外部ネットワーク通信および対象HTML以外の `file://` 参照を検出・遮断します（コンテナ等で必要な場合のみ `--allow-no-sandbox` を明示指定）。
 > - 印刷検査は `@media print` の CSS エミュレーション（全スライド表示・ツールバー非表示・`.print-rights-sheet` の描画）に限定しており、実際の PDF ページ数や改ページ分割の解析は対象外です。
 
+## 見本から教材を作る手順
+
+原稿は投影用・配布用に分けません。例えば試作 25 は、依頼文を短くする代わりに、下書きと改善した全文を別ページに置きます。
+図や会話は「次へ」で進め、13 の4モデルは「前へ」「次へ」で比較します。続く業務システムの図は「次へ」で LGWAN とインターネットの経路を順にたどります。12・13 の原稿を移すときは、表紙の前にある共通の図形定義も含めてください。
+20 の答え合わせは、比較試作では 20 の次のページ、研修のフル版では 21 の窓口図と対処の一覧にあります。20 は絵か一覧の番号を選ぶか、Tab で場所を移動し、スペースで選択・解除します。「リセット」で最初からやり直せます。
+縦表示・印刷では、選択にかかわらず比較する図と探す場所の番号をすべて表示します。
+
+版ごとに原稿をコピーせず、旧版との比較には [ガイド](DESIGN.md)の「新入職員向けの比較試作」から Git 履歴を参照してください。
+
+1. [表現パターン集](patterns/patterns_view.html)を保存してブラウザーで開きます。説明を順に見せるなら「説明×図解連動」、受講者に判断を促すなら「会話」から次ページの改善例までを見比べます。
+2. [原稿](patterns/patterns.src.html)から必要な `section` と固有のスタイルを移し、ID、目次、本文、図のラベル、ノート、出典を教材に合わせます。操作・文字階層・余白・意味色は共通のまま、テーマ色や場面を対象者に合わせます。
+3. [ガイドの目安](DESIGN.md#投影時の情報量)で初期表示を点検します。講師が順に説明する箇所だけを段階表示にし、全展開後も、何をどの順に読めばよいか確かめます。例えば「第一報をどう伝えるか」は、受講者が話すまで模範例のページに進みません。
+4. [比較試作](patterns/newcomer_view.html)の管理番号 34 と 35 の問いと解説を、投影・縦表示・印刷で見比べます。問題を解く条件が前のページにそろい、ノートを開かなくても次のページで答え合わせができるかを確認します。
+5. 教材の改訂時は `material_version` と変更履歴を更新し、上の生成・照合・表示検査を実行します。ガイド v1.5 は制作基準の版です。ガイドだけを改訂しても基盤 v1.3.0 や既存教材の版は変えません。
+
+## 新入職員向け研修の3版を生成する
+
+[版別の収録設定](newcomer/course.json)で管理番号を選び、[講師ノート](newcomer/notes.json)の該当版（指定がなければ「共通」）を各項目の先頭に付けます。
+`patterns` に列挙したページは[比較試作の原稿](patterns/newcomer.src.html)を直接参照します。これらのページを直したら試作と研修の両方を再生成してください。
+それ以外は `newcomer/slides/` の `cover.html`（表紙）、`intro.html`（目的）、管理番号ごとの HTML、共通の `refs.html`（参考資料・権利表示） が正本です。
+各ファイルに固有のスタイルがあれば先頭の `style` に置き、続けて `section.slide` を必要な枚数だけ記述します。`data-note` にはページ固有の進行メモを、`span.slide-num` には空欄を用意します。
+
+```sh
+python3 tools/slides/newcomer/generate.py
+python3 tools/slides/newcomer/generate.py --check
+python3 tools/slides/check_visual_regression.py --strict docs/training/newcomer/2026/*/*.html
+```
+
+作業ディレクトリはリポジトリ直下です。ワイルドカードを展開しないシェルでは、各版の HTML 6 本を列挙してください。
+生成時に選択した原稿を一時ファイルに結合して共通の `build.py` に渡します。固定 PDF は内蔵せず、配布する HTML から印刷します。
+
+`docs/training/newcomer/2026/` の `full`（フル版）、`short`（短縮版）、`essentials`（要点版）は、それぞれフォルダー単位で配布できます。閲覧・編集用 HTML と `guide.txt` から作る案内は版ごとに異なります。出典、変更履歴、ライセンス通知は `tools/slides/newcomer/` の `SOURCES.md`、`CHANGELOG.md`、`licenses/` だけを編集してください。生成時に各版に同じ内容をコピーします。
+新入職員向けの問いと解説は「次へ」で順に示します（`data-step-start="0"` で問いから開始）。操作を比べる実演では、投影時に場面のボタンを直接押すか、Tab で移動して矢印キーで切り替えます。`.n-demo` 内の `.n-switch` にラジオボタンを並べ、`name` はページ ID から始まる操作グループ固有の名前にします。図を切り替える `value` は対応する `data-panel` と同じ英小文字にし、各グループの初期状態に `checked` を指定します。縦表示、印刷、JavaScript 無効時や `:has()` 非対応の環境では、比較対象と解説をまとめて表示します。第一報の演習は、先に問題だけを渡せるように 34 と 35 を別のページにします。
+時間は講師用の目安です。改訂時は表紙の章別計画と照合し、問い合わせや演習を含めた実測値と区別してください。
+
 ## 原稿HTML（`*.src.html`）の書き方
 
 独自 DSL は使わず、通常の HTML で記述します。
@@ -127,7 +171,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/slides/check_visual_regression.py --allo
 
 ## 図解を操作する演習
 
-[見本の原稿](patterns/patterns.src.html)の末尾 2 枚を参考に、`data-exercise` を付けた要素の中に図と解説を書きます。
+[見本の原稿](patterns/patterns.src.html)の `p09` と `p10` を参考に、`data-exercise` を付けた要素の中に図と解説を書きます。
 教材ごとの JavaScript は不要です。
 講師が順に見せる内容には従来の `data-step` を使い、参加者が見る順番を選ぶときに次の部品を使います。
 

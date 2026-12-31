@@ -1,0 +1,147 @@
+<style>
+.n29-files { display:grid; grid-template-columns:1fr 1fr; gap:1em; font-size:21px; line-height:1.3; }
+.n29-files > div, .n29-window { min-width:0; overflow-wrap:anywhere; }
+.n29-window, .n29-controls { border:2px solid #79929e; background:#edf2f6; }
+.n29-bar { background:#075849; color:white; font-weight:700; padding:.28em .7em; }
+.n29-pdf .n29-bar, .n29-controls .n29-bar { background:#173e59; }
+.n29-files table { width:100%; border-collapse:collapse; text-align:center; background:white; font-size:inherit; line-height:1.25; }
+.n29-files :is(th,td) { border:1px solid #94a6ba; padding:.04em .18em; }
+.n29-files th { background:#e1eaf0; }
+.n29-files .n29-found, .n29-paste mark { background:#ffe0aa; color:#742d00; font-weight:700; }
+.n29-tabs { padding-left:.5em; background:#e1eaf0; }
+.n29-tabs b { display:inline-block; background:white; color:#075849; padding:.08em .7em; border-bottom:3px solid #075849; }
+.n29-caption { padding:.18em .5em; font-weight:700; color:#803900; }
+.n29-paper { margin:.5em 1em; background:white; border:1px solid #94a6ba; padding:.4em 1em; line-height:1.55; }
+.n29-paper b { display:block; text-align:center; border-bottom:1px solid #94a6ba; }
+.n29-mask { display:inline-block; vertical-align:middle; width:9em; max-width:100%; border-top:1.2em solid black; }
+.n29-paste { margin:.5em 1em; border:2px solid #94a6ba; padding:.35em .7em; background:white; }
+.n29-paste mark { border-right:2px solid #13344a; }
+.n29-fix { margin-top:.5em; border-left:5px solid #075849; padding:.35em .65em; background:var(--theme-soft); }
+.n29-fix b { color:#075849; }
+.n29-controls { display:none; }
+@media screen {
+  :is([data-view="study"],.no-js) .n29-files { grid-template-columns:1fr; font-size:1em; }
+  @supports selector(:has(*)) {
+    .js-ready[data-view="present"] #n29 .n29-files { grid-template-columns:1fr; font-size:26px; }
+    .js-ready[data-view="present"] #n29 .n29-stage { display:grid; grid-template-columns:1.45fr 1fr; gap:24px; height:338px; }
+    .js-ready[data-view="present"] #n29 .n29-controls { display:block; background:#f4f7fa; }
+    .js-ready[data-view="present"] #n29 .n29-controls .n-switch { display:grid; justify-content:stretch; margin:12px 18px; gap:9px; }
+    #n29 .n29-controls label { min-height:52px; justify-content:flex-start; }
+    #n29 .n29-feedback { margin:0 18px; padding:.25em .55em; border-left:5px solid #a15c07; background:#fff0db; color:#763500; font-size:24px; }
+    .js-ready[data-view="present"] #n29 .n29-caption,
+    .js-ready[data-view="present"] #n29:not(:has([value="received"]:checked)) .n29-received,
+    .js-ready[data-view="present"] #n29:not(:has([value="column"]:checked)) .n29-column,
+    .js-ready[data-view="present"] #n29:not(:has([value="sheet"]:checked)) .n29-sheet,
+    .js-ready[data-view="present"] #n29:not(:has([value="covered"]:checked)) .n29-covered,
+    .js-ready[data-view="present"] #n29:has([value="sheet"]:checked) .n29-reception,
+    .js-ready[data-view="present"] #n29:not(:has([value="sheet"]:checked)) .n29-contacts,
+    .js-ready[data-view="present"] #n29:not(:has([value="column"]:checked)) .n29-reception .n29-found,
+    .js-ready[data-view="present"] #n29:not(:has([value="paste"]:checked)) :is(.n29-paste,.n29-result) { display:none; }
+    .js-ready[data-view="present"] #n29:not(:has([value="column"]:checked)) .n29-reception tr > :nth-child(3) { border-right:6px double #536979; }
+    .js-ready[data-view="present"] #n29:has([value="paste"]:checked) .n29-source { background:#cce4ff; outline:2px solid #1557a0; }
+    .js-ready[data-view="present"] #n29 :is(th,td) { padding:.25em .18em; }
+    .js-ready[data-view="present"] #n29 .n29-tabs { padding:.22em .5em; }
+    .js-ready[data-view="present"] #n29 .n29-paper { margin:.4em 1em; padding:.25em 1em; }
+    .js-ready[data-view="present"] #n29 .n29-methods { display:grid; grid-template-columns:1fr 1fr; gap:24px; font-size:24px; }
+  }
+}
+@media screen and (max-width:960px) {
+  :is([data-view="study"],.no-js) .n29-paper, :is([data-view="study"],.no-js) .n29-paste { padding:.35em; margin:.35em; }
+  :is([data-view="study"],.no-js) .n29-files :is(th,td) { padding:.1em; }
+}
+</style>
+<section class="slide" id="n29" data-compose="top" data-layout="Free" data-title="29｜受付用ファイルの点検" data-note="Excel の列記号が B から D に飛ぶ箇所を示し、列とシートを順に再表示します。PDF に切り替え、黒い帯の下の文字をコピーして貼り付ける例を示します。最後に、検索できない画像の文字も目視で確認するよう伝えます。">
+  <header class="slide-head">
+    <div class="slide-kicker">29　第6章　電子メールとファイル共有</div>
+    <h2 class="slide-title">連絡先を隠しても、ファイルには情報が残ります</h2>
+    <p class="slide-lead">市民講座の受付係に渡す名簿です。受け取った人の画面で、何が読めるか確かめます（架空の名簿を使った模擬操作）。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-demo">
+      <div class="n-switch" role="group" aria-label="受け取ったファイル">
+        <label><input type="radio" name="n29" value="excel" checked>Excel</label>
+        <label><input type="radio" name="n29" value="pdf">PDF</label>
+      </div>
+      <div class="n29-files">
+        <div data-panel="excel">
+          <div class="n29-stage">
+            <div class="n29-window">
+              <div class="n29-bar">市民講座_受付.xlsx</div>
+              <div class="n29-reception">
+                <div class="n29-caption">受取時の列は A・B・D → C 列を再表示すると電話番号が見える</div>
+                <table aria-label="受付シートの抜粋">
+                  <thead><tr><th></th><th>A</th><th>B</th><th class="n29-found">C</th><th>D</th></tr></thead>
+                  <tbody>
+                    <tr><th>1</th><td>受付番号</td><td>氏名</td><td class="n29-found">電話番号</td><td>出席欄</td></tr>
+                    <tr><th>2</th><td>001</td><td>青木 花</td><td class="n29-found">000-0000-0001</td><td>□</td></tr>
+                    <tr><th>3</th><td>002</td><td>伊藤 空</td><td class="n29-found">000-0000-0002</td><td>□</td></tr>
+                    <tr><th>4</th><td>003</td><td>上田 海</td><td class="n29-found">000-0000-0003</td><td>□</td></tr>
+                  </tbody>
+                </table>
+                <div class="n29-tabs"><b>受付</b></div>
+              </div>
+              <div class="n29-contacts">
+                <div class="n29-caption">非表示のシートを再表示 → 連絡先一覧も読める</div>
+                <table aria-label="連絡先一覧シートの抜粋">
+                  <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+                  <tbody>
+                    <tr><th>1</th><td>氏名</td><td class="n29-found">メールアドレス</td></tr>
+                    <tr><th>2</th><td>青木 花</td><td class="n29-found">aoki@example.org</td></tr>
+                    <tr><th>3</th><td>伊藤 空</td><td class="n29-found">ito@example.org</td></tr>
+                    <tr><th>4</th><td>上田 海</td><td class="n29-found">ueda@example.org</td></tr>
+                  </tbody>
+                </table>
+                <div class="n29-tabs">受付　<b>連絡先一覧</b></div>
+              </div>
+            </div>
+            <div class="n29-controls">
+              <div class="n29-bar">受け取った人の操作</div>
+              <div class="n-switch" role="group" aria-label="Excel の模擬操作">
+                <label><input type="radio" name="n29book" value="received" checked>受付シートの最初の状態に戻す</label>
+                <label><input type="radio" name="n29book" value="column">非表示の列を再表示</label>
+                <label><input type="radio" name="n29book" value="sheet">非表示のシートを再表示</label>
+              </div>
+              <div class="n29-feedback" aria-live="polite">
+                <div class="n29-received">列の記号が B から D に飛んでいます。間の C 列には何があるでしょうか。</div>
+                <div class="n29-column">C 列に、受付には不要な電話番号が残っていました。</div>
+                <div class="n29-sheet">ブックごと渡したので、別のシートにあるメールアドレスも読めます。</div>
+              </div>
+            </div>
+          </div>
+          <div class="n29-fix"><b>Excel を渡す前に</b>　必要な項目だけを新しいファイルに移します。<br>渡すファイルを開き直し、受付番号、氏名、出席欄だけか確認します。</div>
+        </div>
+        <div data-panel="pdf" class="n29-pdf">
+          <div class="n29-stage">
+            <div class="n29-window">
+              <div class="n29-bar">市民講座_受付.pdf</div>
+              <div class="n29-paper">
+                <b>市民講座　受付一覧（抜粋）</b>
+                受付番号　001　　青木 花<br>
+                <span class="n29-source">連絡先　<span class="n29-mask" role="img" aria-label="黒い図形"></span></span><br>
+                出席欄　□
+              </div>
+              <div class="n29-caption">黒い図形を重ねた行をコピー → 別の文書に貼り付ける</div>
+              <div class="n29-paste">貼り付け先　連絡先　<mark>aoki@example.org</mark></div>
+            </div>
+            <div class="n29-controls">
+              <div class="n29-bar">受け取った人の操作</div>
+              <div class="n-switch" role="group" aria-label="PDF の模擬操作">
+                <label><input type="radio" name="n29paper" value="covered" checked>貼り付け前に戻す</label>
+                <label><input type="radio" name="n29paper" value="paste">文字をコピーして貼り付ける</label>
+              </div>
+              <div class="n29-feedback" aria-live="polite">
+                <div class="n29-covered">連絡先には黒い図形を重ねました。この行を別の文書に貼り付けると、何が読めるでしょうか。</div>
+                <div class="n29-result">この PDF では、黒い図形の下にメールアドレスが文字として残っていました。</div>
+              </div>
+            </div>
+          </div>
+          <div class="n29-methods">
+            <div class="n29-fix"><b>方法 1　紙に印刷してスキャン</b><br>黒塗りした紙に文字の透けや隠し漏れがないか確かめ、スキャンして新しい PDF を作ります。</div>
+            <div class="n29-fix"><b>方法 2　墨消し機能</b><br>墨消しを適用して文字を削除し、非表示の情報も確認・削除して別名で保存します。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>渡す PDF を開き直して全ページを目視し、画像も拡大します。検索やコピーでも元の文字が残っていないか確認します。</span><span class="slide-num"></span></footer>
+</section>

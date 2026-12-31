@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>名札を着けた職員</title>
+<path d="M13 92V81Q13 60 44 59H56Q87 60 87 81V92Z" fill="#39c6b1"/>
+<path d="M29 92V82M71 92V82M39 61L50 74L61 61" fill="#ffffff"/>
+<rect x="42" y="49" width="16" height="16" rx="6" fill="#ffcf9f"/>
+<rect x="28" y="14" width="44" height="44" rx="19" fill="#ffcf9f"/>
+<path d="M28 34Q15 12 42 9L64 5L62 11Q79 12 71 34L61 23Q47 29 34 25Z" fill="#173451"/>
+<g stroke="none">
+<circle cx="41" cy="38" r="2" fill="#173451"/>
+<circle cx="59" cy="38" r="2" fill="#173451"/>
+</g>
+<path d="M46 48Q50 51 54 48" fill="none"/>
+<rect x="56" y="74" width="19" height="12" rx="2" fill="#ffffff"/>
+<path d="M61 80H69" fill="none"/>
+</svg>

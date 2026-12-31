@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>手提げの肩ひもを掛けた人</title>
+<path d="M13 92V81Q13 60 44 59H56Q87 60 87 81V92Z" fill="#ffbc57"/>
+<path d="M29 92V82M71 92V82M39 61L50 74L61 61" fill="#ffffff"/>
+<rect x="42" y="49" width="16" height="16" rx="6" fill="#e9a677"/>
+<rect x="28" y="14" width="44" height="44" rx="19" fill="#e9a677"/>
+<circle cx="65" cy="14" r="11" fill="#173451"/>
+<path d="M28 51Q17 48 24 26Q29 5 51 7Q80 6 77 51H71V32Q58 30 48 20Q42 30 29 32Z" fill="#173451"/>
+<g stroke="none">
+<circle cx="41" cy="38" r="2" fill="#173451"/>
+<circle cx="59" cy="38" r="2" fill="#173451"/>
+</g>
+<path d="M46 48Q50 51 54 48" fill="none"/>
+<path d="M21 69L48 92H60L28 65Z" fill="#ffffff"/>
+</svg>

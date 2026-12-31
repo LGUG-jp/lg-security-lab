@@ -1,0 +1,84 @@
+<style>
+  .n18tbl { width:100%; border-collapse:collapse; text-align:left; font-size:27px; line-height:1.4; }
+  .n18tbl :is(th,td) { padding:.55em; border-bottom:2px solid var(--border-subtle); }
+  .n18tbl thead { background:#13344a; color:white; }
+  .n18tbl th:first-child { width:21%; }
+  .n18tbl tbody th { color:#00685f; }
+  #n18-terms .slide-body { font-size:27px; }
+  .join18 { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1em; font-size:29px; }
+  .join18 table { width:100%; border-collapse:collapse; font-size:inherit; text-align:left; }
+  .join18 :is(caption,th,td) { padding:.25em .55em; border-bottom:2px solid var(--border-subtle); }
+  .join18 caption { background:#13344a; color:white; font-weight:bold; }
+  .join18 .match18 { background:#fff0c7; font-weight:bold; }
+  .join18 strong { text-align:center; color:#00685f; }
+  .join18 + .n-band { margin-top:1em; font-size:.92em; }
+  #n18 .join18 { grid-template-columns:1fr 1fr; gap:2em; }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) #n18-terms :is(.slide-body,.n18tbl) { font-size:1rem; }
+    :is([data-view="study"],.no-js) .n18tbl thead { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden; }
+    :is([data-view="study"],.no-js) .n18tbl :is(tbody,tr,th:first-child,td) { display:block; width:100%; }
+    :is([data-view="study"],.no-js) .n18tbl td::before { content:attr(data-label) '：'; font-weight:bold; }
+    :is([data-view="study"],.no-js) :is(#n18,#n18-answer) .join18 { grid-template-columns:1fr; font-size:1em; gap:.5em; }
+  }
+</style>
+<section class="slide" id="n18" data-layout="Free" data-title="18｜氏名がない受付一覧は、共有してよいですか" data-note="受付番号自体を個人識別符号と決めつけず、照合できる条件に注目してもらいます。">
+  <header class="slide-head">
+    <div class="slide-kicker">18　第4章　自治体職員が扱う情報</div>
+    <h2 class="slide-title">氏名がない受付一覧は、共有してよいですか</h2>
+    <p class="slide-lead">この職場では、受付番号と氏名の対応表を普段の業務ですぐに参照できます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="join18">
+      <table><caption>市民講座の受付一覧</caption>
+        <thead><tr><th scope="col">受付番号</th><th scope="col">受付状況</th></tr></thead>
+        <tbody><tr><th scope="row">A-011</th><td>受付済み</td></tr><tr class="match18"><th scope="row">A-012</th><td>キャンセル待ち</td></tr><tr><th scope="row">A-013</th><td>受付済み</td></tr></tbody>
+      </table>
+      <div><strong>A-012 はキャンセル待ちです。</strong><br>受付一覧に氏名はありません。<br>この職場の担当者は、どうすれば申込者を確認できるでしょうか。</div>
+    </div>
+    <div class="n-band"><strong>個人情報</strong>とは、生存する個人に関する情報で、特定の個人を識別できるもの（他の情報と容易に照合して分かる場合も含む）や、法令で定める個人識別符号を含むものです。</div>
+  </div>
+  <footer class="slide-foot"><span>架空の例｜個人情報保護委員会「個人情報保護法ガイドライン（行政機関等編）」4-2-1</span><span class="slide-num"></span></footer>
+</section>
+<section class="slide" id="n18-answer" data-layout="Free" data-title="18｜受付一覧の解説" data-note="表の並び順が違うので、番号を手掛かりに A-012 の行を左右でたどります。">
+  <header class="slide-head">
+    <div class="slide-kicker">18　第4章　自治体職員が扱う情報</div>
+    <h2 class="slide-title">同じ受付番号で照合すると、本人が分かります</h2>
+    <p class="slide-lead">この職場では、例示 花子さんがキャンセル待ちだと容易に分かるため、受付一覧も個人情報です。</p>
+  </header>
+  <div class="slide-body">
+    <div class="join18">
+      <table><caption>市民講座の受付一覧</caption>
+        <thead><tr><th scope="col">受付番号</th><th scope="col">受付状況</th></tr></thead>
+        <tbody><tr><th scope="row">A-011</th><td>受付済み</td></tr><tr class="match18"><th scope="row">A-012</th><td>キャンセル待ち</td></tr><tr><th scope="row">A-013</th><td>受付済み</td></tr></tbody>
+      </table>
+      <strong>同じ番号で照合</strong>
+      <div data-step="2">
+      <table><caption>職場の対応表</caption>
+        <thead><tr><th scope="col">受付番号</th><th scope="col">氏名</th></tr></thead>
+        <tbody><tr><th scope="row">A-013</th><td>見本 一郎</td></tr><tr><th scope="row">A-011</th><td>架空 美咲</td></tr><tr class="match18"><th scope="row">A-012</th><td>例示 花子</td></tr></tbody>
+      </table>
+      </div>
+    </div>
+    <div class="n-band" data-step="3"><strong>氏名を消しただけで、共有してよいとは判断できません。</strong><br>誰と何のために共有するのかを確認し、迷ったら共有前に相談しましょう。</div>
+  </div>
+  <footer class="slide-foot"><span>架空の例｜相手が対応表を持っていなくても、この職場で容易に照合できることは変わりません。</span><span class="slide-num"></span></footer>
+</section>
+<section class="slide" id="n18-terms" data-layout="Free" data-title="18｜病歴や個人番号を含む場合の取扱い" data-note="病歴と個人番号を例に違いを示し、関連用語は名前だけ紹介します。">
+  <header class="slide-head">
+    <div class="slide-kicker">18　第4章　自治体職員が扱う情報</div>
+    <h2 class="slide-title">病歴や個人番号を含む場合の取扱い</h2>
+    <p class="slide-lead">一つの届出書の情報が、両方に当てはまることもあります。</p>
+  </header>
+  <div class="slide-body">
+    <table class="n18tbl">
+      <thead><tr><th scope="col">用語</th><th scope="col">どんな情報か</th><th scope="col">例</th></tr></thead>
+      <tbody>
+        <tr data-step="1"><th scope="row">要配慮個人情報</th><td data-label="どんな情報か">本人への不当な差別や偏見などを防ぐため、取扱いに特に配慮が必要な個人情報</td><td data-label="例">病歴や障害に関する情報</td></tr>
+        <tr data-step="2"><th scope="row">特定個人情報</th><td data-label="どんな情報か">個人番号（マイナンバー）を含む個人情報</td><td data-label="例">個人番号を記入した届出書の情報</td></tr>
+      </tbody>
+    </table>
+    <p class="n-band">実際の取扱いは職場の手順を確認し、分からなければ共有や公開の前に相談します。</p>
+    <div>関連用語：保有個人情報、仮名加工情報、匿名加工情報、行政機関等匿名加工情報、個人関連情報</div>
+  </div>
+  <footer class="slide-foot"><span>個人情報保護委員会｜個人情報保護法、特定個人情報の適正な取扱いに関する各ガイドライン（行政機関等編）</span><span class="slide-num"></span></footer>
+</section>
