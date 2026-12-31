@@ -902,30 +902,90 @@
     color: var(--theme-accent);
   }
 
-  .m-access {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    font-size: 20px;
-    line-height: 1.4;
+  .m-gates, .m-access, .m-command {
+    display: grid;
+    align-items: center;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.45;
   }
-  .m-access th, .m-access td {
-    border: 1px solid var(--border-subtle);
-    padding: 9px 16px;
+  .m-gates { grid-template-columns: 1fr 5% 1fr 5% 1fr; }
+  .m-gates article {
+    --gate: #6b1d35;
+    align-self: stretch;
+    border: 2px solid var(--gate);
+    border-radius: 18px;
+    background: #f8fafc;
   }
-  .m-access thead { background: var(--theme-soft); color: var(--theme-dark); }
-  .m-access tbody th { color: var(--theme-primary); }
+  .m-gates article:nth-of-type(2) { --gate: #9f2854; background: #fff5f7; }
+  .m-gates article:last-child { --gate: #1e293b; }
+  .m-gates h3, .m-command h3 {
+    background: var(--gate, var(--theme-dark));
+    color: white;
+    border-radius: 15px 15px 0 0;
+    padding: 12px;
+    font-size: 1em;
+  }
+  .m-gates p { margin: 16px 20px; text-align: left; line-height: 1.6; }
+  .m-gates .m-inset {
+    background: white;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 9px 12px;
+    line-height: 1.35;
+    font-size: .92em;
+  }
+  .m-gates article:first-child .m-inset { text-align: center; color: var(--gate); }
+  .m-gates article:last-child .m-inset { text-align: center; background: #fff1f2; border-color: #fda4af; color: #be123c; }
+  .m-gates strong { display: block; color: var(--gate); font-size: .92em; }
+  .m-gates > span { font-size: 2em; color: #9f2854; }
+
+  .m-access { grid-template-columns: 1fr .75fr 1fr .75fr 1fr; gap: 12px; }
+  .m-access div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    border: 2px solid var(--border-subtle);
+    background: #f8fafc;
+    border-radius: var(--radius-md);
+    padding: 20px 8px;
+  }
+  .m-access svg { width: 56px; height: 56px; }
+  .m-access strong { display: block; font-size: 1.2em; }
+  .m-access .m-register { color: white; background: var(--theme-dark); }
+  .m-access > span { color: var(--theme-primary); }
+  .m-access > span::after {
+    content: "";
+    display: block;
+    height: 24px;
+    background: currentColor;
+    clip-path: polygon(0 40%, 88% 40%, 88% 0, 100% 50%, 88% 100%, 88% 60%, 0 60%);
+  }
+  .m-access > span:last-of-type::after { transform: rotate(180deg); }
+
+  .m-command { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .m-command article {
+    align-self: stretch;
+    border-radius: 16px;
+    background: var(--theme-soft);
+    border: 2px solid var(--theme-primary);
+  }
+  .m-command p { padding: 12px 22px; text-align: left; font-weight: 500; }
+  .m-command article:first-child { grid-column: 1 / -1; justify-self: center; max-width: 94%; }
+  .m-command article:first-child h3 { --gate: var(--theme-primary); }
+  .m-command svg { grid-column: 1 / -1; width: 100%; height: 54px; color: var(--theme-primary); }
 
   @media screen and (min-width: 961px), print {
     :is(#m08, #m12, #m18) .m-body { gap: 26px; }
-    :is(#m08, #m12, #m18) .m-strip-card { padding: 24px; gap: 14px; }
-    :is(#m08, #m12, #m18) .m-strip-card h3 { font-size: 25px; }
-    :is(#m08, #m12, #m18) .m-strip-card p,
+    #m12 .m-strip-card { padding: 24px; gap: 14px; }
+    #m12 .m-strip-card h3 { font-size: 25px; }
+    #m12 .m-strip-card p,
     :is(#m12, #m18) .callout { font-size: 22px; }
     .m-dialog-card { padding: 24px; gap: 12px; }
     .m-dialog-card .who, .m-case-time { font-size: 19px; }
-    .m-dialog-card p, .m-case-answer p, .m-access { font-size: 25px; }
-    .m-access :is(th, td) { padding: 12px 20px; }
+    .m-dialog-card p, .m-case-answer p { font-size: 25px; }
     #m17 .m-body { gap: 32px; }
     .m-case-stage { gap: 28px; padding: 38px; }
     .m-speech { font-size: 34px; padding: 32px; }
@@ -1127,8 +1187,17 @@
     [data-view="study"] .m-dialog-arrow {
       display: none;
     }
-    :is(.no-js, [data-view="study"]) .m-access { font-size: 1rem; }
-    :is(.no-js, [data-view="study"]) .m-access :is(th, td) { padding: 8px 5px; }
+    [data-view="study"] :is(.m-gates, .m-access, .m-command) {
+      grid-template-columns: 1fr;
+      font-size: 1rem;
+      gap: 10px;
+    }
+    [data-view="study"] .m-gates > span { transform: rotate(90deg); line-height: 1; }
+    [data-view="study"] .m-access > span { display: flex; justify-content: center; align-items: center; }
+    [data-view="study"] .m-access > span::after { width: 42px; transform: rotate(90deg); }
+    [data-view="study"] .m-access > span:last-of-type::after { transform: rotate(-90deg); }
+    [data-view="study"] .m-command article:first-child { max-width: 100%; }
+    [data-view="study"] .m-command svg { display: none; }
     :is(.no-js, [data-view="study"]) .m-dialog-card svg { max-width: 220px; }
     /* スマホ縦スクロール閲覧時の文字サイズ最適化（PC投影・印刷には影響しない） */
     [data-view="study"] .slide-kicker { font-size: 13.5px; }
@@ -1713,18 +1782,23 @@
         <p>「相談してくれてありがとう。登録は待ってください。今の申込システムで受け付けられるか、一緒に確認しましょう」</p>
       </div>
     </div>
-    <div class="m-tri-strip" data-step="2">
-      <article class="m-strip-card">
-        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>目的を聞く</h3></div>
-        <p>電話番号は何の連絡に使いますか。必要な項目だけに絞り、庁内で使える仕組みを探します。</p>
+    <div class="m-gates" data-step="2">
+      <article>
+        <h3>GATE 01｜まず目的を聞く</h3>
+        <p>・何を集めますか？<br>・氏名や連絡先は必要ですか？</p>
+        <p class="m-inset">すでに利用できる庁内の仕組みは<br>ありませんか？</p>
       </article>
-      <article class="m-strip-card is-accent">
-        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>導入前に相談する</h3></div>
-        <p>無料でも登録・試用の前に情報システム担当に相談します。有料なら予算要求や仕様書の作成前に相談します。</p>
+      <span aria-hidden="true">→</span>
+      <article>
+        <h3>GATE 02｜導入前に相談する</h3>
+        <p class="m-inset"><strong>無料サービスの場合</strong>登録・試用の前に情シスへ相談</p>
+        <p class="m-inset"><strong>有料サービスの場合</strong>予算要求や仕様書作成の前に相談</p>
       </article>
-      <article class="m-strip-card">
-        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>利用条件を確かめる</h3></div>
-        <p>データの保存先、閲覧できる人、削除方法を確認します。生成AIにも許可なく住民情報を入力させません。</p>
+      <span aria-hidden="true">→</span>
+      <article>
+        <h3>GATE 03｜利用条件を確かめる</h3>
+        <p>・データの保存先<br>・閲覧できる人／削除方法</p>
+        <p class="m-inset">生成AIにも、許可のない<br>住民情報を入力させない</p>
       </article>
     </div>
   </div>
@@ -1967,13 +2041,22 @@
     <p class="slide-lead">「後任が名簿を開けました」と報告を受けました。前任者は講座の担当を離れています。誰に何を頼みますか？</p>
   </header>
   <div class="slide-body m-body">
-    <table class="m-access" aria-label="異動後の市民講座の受講者名簿の閲覧権限（架空）">
-      <thead><tr><th scope="col">利用者（架空）</th><th scope="col">異動後の担当</th><th scope="col">受講者名簿の閲覧</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">前任者</th><td>別の課に異動</td><td>できる</td></tr>
-        <tr><th scope="row">後任者</th><td>市民講座</td><td>できる</td></tr>
-      </tbody>
-    </table>
+    <div class="m-access" role="group" aria-label="異動後も前任者と後任者の両方が市民講座の受講者名簿を閲覧できる例">
+      <div>
+        <svg aria-hidden="true" viewBox="0 0 56 56" fill="#64748b"><circle cx="28" cy="15" r="12"/><path d="M5 52a23 23 0 0 1 46 0Z"/></svg>
+        <p><strong>前任者</strong>別の課に異動</p>
+      </div>
+      <span>まだ見られる</span>
+      <div class="m-register">
+        <svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="4"><rect x="7" y="4" width="42" height="48" rx="5"/><path d="M15 17h5m5 0h16M15 28h5m5 0h16M15 39h5m5 0h16"/></svg>
+        <p>市民講座の<strong>受講者名簿</strong></p>
+      </div>
+      <span>見られる</span>
+      <div>
+        <svg aria-hidden="true" viewBox="0 0 56 56" fill="currentColor"><circle cx="28" cy="15" r="12"/><path d="M5 52a23 23 0 0 1 46 0Z"/></svg>
+        <p><strong>後任者</strong>市民講座を担当</p>
+      </div>
+    </div>
     <div class="m-tri-strip">
       <article class="m-strip-card" data-step="1">
         <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>異動前</h3></div>
@@ -2264,7 +2347,7 @@
 </section>
 
 <!-- SLIDE 18: 17 返答例と並行して進める初動 -->
-<section class="slide" id="m18" data-title="17 第一報の後、誰に何を任せますか？" data-layout="Comparison" data-step-start="0" data-note="前のページで受講者が話した言葉と、返答例を比べます。確認が終わるまで庁内の第一報を遅らせていないか、送信記録を残すよう伝えたかを確認します。次へで同時に進める3役を示します。分担は一例です。法定手続は個人情報保護委員会『事務対応ガイド（行政機関等向け）』4-4・4-8-11を参照してください。">
+<section class="slide" id="m18" data-title="17 第一報の後、誰に何を任せますか？" data-layout="Process" data-step-start="0" data-note="前のページで受講者が話した言葉と、返答例を比べます。次へで管理職から送信者と記録担当への指示を示します。管理職は確認を待たずに庁内の緊急窓口へ連絡し、送信時刻、宛先、情報の種類、対象人数について判明した事実と未確認の点を分けて伝えます。所管部署と法定手続を確認し、公表の要否は別に検討します。分担は一例です。法定手続は個人情報保護委員会『事務対応ガイド（行政機関等向け）』4-4・4-8-11を参照してください。">
   <header class="slide-head">
     <div class="slide-kicker">17｜事故の初動・報告しやすい職場</div>
     <h2 class="slide-title">第一報の後、誰に何を任せますか？</h2>
@@ -2275,18 +2358,22 @@
       <h3>上司の返答例</h3>
       <p>「知らせてくれてありがとう。私からすぐに緊急窓口へ連絡します。送信済みのメールは消さずに、宛先と添付ファイルを確認してください。分かったことから教えてください」</p>
     </div>
-    <div class="m-tri-strip" data-step="1">
-      <article class="m-strip-card">
-        <div class="m-strip-head"><span class="m-strip-badge">01</span><h3>連絡役（庁内）</h3></div>
-        <p>所定の窓口に送信時刻、宛先、情報の種類、対象人数を伝えます。未確認の点を区別し、判明したら続報を入れます。</p>
+    <div class="m-command" data-step="1">
+      <article>
+        <h3>管理職｜緊急窓口に第一報を入れ、二人に指示する</h3>
+        <p>未確認の点を区別して伝え、専門部署と被害拡大を防ぐ措置を相談します。次の報告時刻も決めます。</p>
       </article>
-      <article class="m-strip-card is-accent">
-        <div class="m-strip-head"><span class="m-strip-badge">02</span><h3>管理職</h3></div>
-        <p>被害拡大を防ぐ措置を専門部署と調整し、次の報告時刻を決めます。所管部署と法定手続を確認し、公表の要否は別に検討します。</p>
+      <svg aria-hidden="true" viewBox="0 0 1480 54" preserveAspectRatio="none">
+        <path d="M740 0V20M360 42V20H1120V42" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="M348 36h24l-12 18ZM1108 36h24l-12 18Z" fill="currentColor"/>
+      </svg>
+      <article>
+        <h3>送信者へ｜送信内容を確認</h3>
+        <p>「メールと添付ファイルは残して、送信時刻、宛先、情報の種類と人数を確認し、分かったことから私に報告してください」</p>
       </article>
-      <article class="m-strip-card">
-        <div class="m-strip-head"><span class="m-strip-badge">03</span><h3>確認・記録役</h3></div>
-        <p>送信記録やファイルを消さずに保全します。確認した事実、指示、対応の時刻を順に記録します。</p>
+      <article>
+        <h3>記録担当へ｜対応の経過を記録</h3>
+        <p>「確認できた事実と、誰が何を指示し、どう対応したかを、時刻と一緒に記録してください」</p>
       </article>
     </div>
     <div class="callout is-warn" data-step="1">
