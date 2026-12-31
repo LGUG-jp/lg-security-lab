@@ -4,7 +4,7 @@
     "title": "LG-Security-Lab",
     "subtitle": "自治体職員のための情報セキュリティ対策支援ポータル",
     "repository_url": "https://github.com/LGUG-jp/lg-security-lab",
-    "updated_at": "2026-12-25"
+    "updated_at": "2026-12-31"
   },
   "taxonomies": {
     "purposes": [
@@ -714,6 +714,62 @@
       "related_issues": [
         12,
         79
+      ]
+    },
+    {
+      "id": "guide-14-csirt-ict-bcp-local-asm",
+      "title": "自治体CSIRT体制・ICT-BCP策定および地方版ASM運用 実務ガイド",
+      "short_note": "兼務CSIRT・サイバー型ICT-BCP・地方版ASM運用の実践手順",
+      "summary": "少人数・兼務体制の自治体向けに、自治体CSIRTの役割分担と初動トリアージ、サイバー攻撃を想定したICT-BCP（RTO/RPO・隔離バックアップ・紙代替と二重登録防止・机上訓練）、および国が整備を進める地方版ASMの検出結果トリアージ・シャドーIT照会・AI脆弱性診断との役割分担を1本に整理した実務ガイドです。",
+      "purpose": "research",
+      "management_category": "guides",
+      "type": "guide",
+      "theme": "governance",
+      "audiences": [
+        "manager",
+        "it_staff",
+        "advisor"
+      ],
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "format_label": "HTML・Markdown（A4印刷対応）",
+      "version": "第1.0版",
+      "fiscal_year": "令和8年度",
+      "year": "2026",
+      "reference_date": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "published": true,
+      "featured": false,
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "guides/governance/14_csirt-ict-bcp-and-local-asm-practical-guide.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdown",
+          "sub": "Markdown原本（改変・再利用向け）",
+          "href": "guides/governance/14_csirt-ict-bcp-and-local-asm-practical-guide.md",
+          "download": "14_csirt-ict-bcp-and-local-asm-practical-guide.md"
+        }
+      ],
+      "keywords": [
+        "CSIRT",
+        "自治体CSIRT",
+        "ICT-BCP",
+        "業務継続計画",
+        "RTO",
+        "RPO",
+        "ランサムウェア",
+        "紙代替運用",
+        "地方版ASM",
+        "ASM",
+        "シャドーIT",
+        "初動対応"
+      ],
+      "related_issues": [
+        182
       ]
     },
     {
@@ -1716,6 +1772,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "実務ガイド",
+      "title": "自治体CSIRT体制・ICT-BCP策定および地方版ASM運用 実務ガイド（14）を公開",
+      "summary": "少人数・兼務体制の自治体向けに、CSIRT体制・初動トリアージ、サイバー攻撃を想定したICT-BCP（RTO/RPO・隔離バックアップ・紙代替と二重登録防止・机上訓練）、地方版ASMの検出結果トリアージとAI脆弱性診断との役割分担をまとめたガイド14（HTML/Markdown）を公開しました（#182）。",
+      "item_id": "guide-14-csirt-ict-bcp-local-asm"
+    },
     {
       "date": "2026-12-28",
       "label": "研究・実務ガイド",
