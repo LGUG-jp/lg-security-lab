@@ -172,10 +172,10 @@
         "newcomer"
       ],
       "theme": "governance",
-      "version": "v1.3",
+      "version": "v1.4",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-30",
+      "updated_at": "2026-12-31",
       "reference_date": "2026-12-28",
       "published": true,
       "featured": true,
@@ -2056,6 +2056,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "研修資料",
+      "title": "一般職員向け研修 v1.4：異動・認証通知・第一報を考える演習を追加",
+      "summary": "3場面の問いに答えてから対応例を確認できます。縦表示と印刷では問いと答えを一緒に読めます。",
+      "item_id": "training-general-2026"
+    },
     {
       "date": "2026-12-30",
       "label": "研修資料",
