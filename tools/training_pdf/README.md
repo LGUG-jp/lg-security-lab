@@ -9,6 +9,7 @@
 ```sh
 python -m pip install playwright==1.57.0 pypdf==6.21.4
 python -m playwright install --with-deps chromium
+export FONTCONFIG_FILE="$PWD/tools/training_pdf/fonts.conf"
 PUBLIC_DOCS="$PWD/docs" python -m unittest discover -s tools/training_pdf -v
 python tools/training_pdf/stage.py ../site
 ```
