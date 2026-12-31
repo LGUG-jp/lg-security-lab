@@ -113,12 +113,12 @@ a:hover {
   flex-wrap: wrap;
 }
 
-.quiz-brand {
+.offline-band .quiz-brand {
   position: relative;
   padding-left: 60px;
 }
 
-.quiz-brand::before {
+.offline-band .quiz-brand::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -1655,11 +1655,11 @@ main {
     gap: 8px;
   }
 
-  .quiz-brand {
+  .offline-band .quiz-brand {
     padding-left: 44px;
   }
 
-  .quiz-brand::before {
+  .offline-band .quiz-brand::before {
     width: 36px;
   }
 
