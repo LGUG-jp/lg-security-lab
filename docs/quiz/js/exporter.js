@@ -258,7 +258,7 @@ ${inlineCss}
           </form>
 
           <section class="card quiz-contents" aria-labelledby="contents-heading">
-            <h3 id="contents-heading">出題内容</h3>
+            <h3 id="contents-heading">このファイルの出題内容</h3>
             <ul class="genre-counts tabular">${breakdown}</ul>
             <dl class="offline-facts">
               <div><dt>対象者</dt><dd>${escapeHtml(audienceLabel)}</dd></div>
@@ -267,6 +267,7 @@ ${inlineCss}
             </dl>
           </section>
         </div>
+        <p class="offline-note">配布版は収録された問題で復習します。対象者・ジャンル・難易度・出題数を選ぶには、Web版の「出題条件の設定」を使ってください。</p>
         <p class="offline-note">自己学習・研修後の復習用です。外部通信は行わず、ブラウザに学習履歴を保存しません。</p>
       </section>
 

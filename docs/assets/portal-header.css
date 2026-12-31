@@ -196,6 +196,19 @@ html {
   width: 100%;
 }
 
+/* タブレットでもリンクの文字サイズを保ち、横の余白だけを詰める。 */
+@media (max-width: 900px) {
+  .site-header .header-inner {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+
+  .site-header .main-nav .nav-btn,
+  .site-header .github-link {
+    padding-inline: 6px;
+  }
+}
+
 @media (max-width: 760px) {
   .site-header .main-nav,
   .site-header .github-link {

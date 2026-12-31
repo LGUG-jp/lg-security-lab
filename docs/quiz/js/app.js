@@ -620,7 +620,8 @@ function appendExplanation(parent, question) {
   if (diagram) {
     const figure = createEl("figure", `quiz-diagram diagram-${diagram.kind}`);
     const caption = createEl("figcaption", `symbol-${diagram.icon}`, diagram.title);
-    const items = createEl(diagram.kind === "flow" ? "ol" : "ul");
+    const ordered = diagram.kind === "flow" || diagram.kind === "timeline";
+    const items = createEl(ordered ? "ol" : "ul");
     for (const [label, detail] of diagram.items) {
       const item = createEl("li");
       item.append(createEl("strong", "", label), createEl("span", "", detail));

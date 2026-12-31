@@ -1078,9 +1078,7 @@ main {
 
 .quiz-diagram :is(ol, ul) {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 24px;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1088,15 +1086,180 @@ main {
 
 .quiz-diagram li {
   position: relative;
-  padding: 10px 12px;
-  border-top: 3px solid #137770;
-  background: #eef8f6;
   overflow-wrap: anywhere;
+  padding: 9px 12px;
 }
 
 .quiz-diagram strong {
   display: block;
   color: #005750;
+}
+
+:is(.diagram-flow, .diagram-sum, .diagram-zones) :is(ol, ul) {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 26px;
+}
+
+.diagram-flow li {
+  border-top: 3px solid #137770;
+  background: #eef8f6;
+}
+
+.diagram-sum li {
+  border: 1px solid #78b6b0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.diagram-sum li + li::before {
+  content: "+";
+  position: absolute;
+  left: -27px;
+  width: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  color: #005750;
+}
+
+.diagram-zones ul {
+  gap: 0;
+  border: 1px solid #7193aa;
+}
+
+.diagram-zones li {
+  background: #edf6ff;
+}
+
+.diagram-zones li:nth-child(2) {
+  background: #e0f5ef;
+}
+
+.diagram-zones li + li {
+  border-left: 2px dashed #52728d;
+}
+
+:is(.diagram-compare, .diagram-roles, .diagram-checklist, .diagram-report) li {
+  display: grid;
+  grid-template-columns: minmax(9em, 32%) 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.diagram-compare li {
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.diagram-compare strong {
+  background: #e9f3fa;
+  color: #16486b;
+  padding: 10px;
+  align-self: stretch;
+}
+
+.diagram-roles strong {
+  border-radius: 2em;
+  text-align: center;
+  border: 1px solid #6ba89e;
+  background: #eef8f6;
+  padding: 4px 8px;
+}
+
+.diagram-checklist li {
+  padding-left: 32px;
+  border-bottom: 1px dotted #7193aa;
+}
+
+.diagram-checklist li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 15px;
+  width: 12px;
+  height: 6px;
+  transform: rotate(-45deg);
+  border: solid #137770;
+  border-width: 0 0 3px 3px;
+}
+
+.diagram-report ul {
+  background: #eef8f6;
+  border: 1px solid #78b6b0;
+  border-radius: 0 20px 20px;
+  margin-left: 12px;
+}
+
+.diagram-timeline ol {
+  counter-reset: stage;
+}
+
+.diagram-timeline li {
+  padding-left: 46px;
+  counter-increment: stage;
+}
+
+.diagram-timeline li::before {
+  content: counter(stage);
+  position: absolute;
+  left: 0;
+  width: 30px;
+  line-height: 30px;
+  border-radius: 50%;
+  border: 1px solid #137770;
+  background: #eef8f6;
+  color: #005750;
+  text-align: center;
+  font-weight: 700;
+}
+
+.diagram-timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 41px;
+  bottom: -9px;
+  border-left: 2px solid #137770;
+}
+
+.diagram-branch ul {
+  margin-left: 16px;
+}
+
+.diagram-branch li {
+  margin-left: 22px;
+  border-left: 4px solid #ad5811;
+  background: #fff5e9;
+}
+
+.diagram-branch li + li {
+  margin-top: 10px;
+  border-color: #126599;
+  background: #edf6ff;
+}
+
+.diagram-branch li::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: -10px;
+  bottom: 0;
+  width: 22px;
+  border-left: 2px solid #526e82;
+}
+
+.diagram-branch li:last-child::before {
+  bottom: 50%;
+}
+
+.diagram-branch li::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -26px;
+  width: 22px;
+  border-top: 2px solid #526e82;
 }
 
 .diagram-flow li + li::before {
@@ -1136,13 +1299,36 @@ main {
     margin-top: 6px;
   }
 
-  .quiz-diagram :is(ol, ul) {
+  :is(.diagram-flow, .diagram-zones, .diagram-sum) :is(ol, ul) {
     grid-auto-flow: row;
-    gap: 8px;
   }
 
   .diagram-flow ol {
     gap: 20px;
+  }
+
+  .diagram-zones li + li {
+    border-left: 0;
+    border-top: 2px dashed #52728d;
+  }
+
+  .diagram-sum li + li::before {
+    left: calc(50% - 13px);
+    top: -14px;
+  }
+
+  :is(.diagram-compare, .diagram-roles, .diagram-checklist, .diagram-report) li {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .diagram-compare span {
+    padding: 5px 10px;
+  }
+
+  .diagram-roles strong {
+    justify-self: start;
+    padding-inline: 16px;
   }
 
   .diagram-flow li + li::before {

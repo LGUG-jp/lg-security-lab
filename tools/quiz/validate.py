@@ -297,8 +297,10 @@ def validate_bank(
             _require_str(q, "explanation", q_ctx)
             if "diagram" in q:
                 diagram = q["diagram"]
-                if not isinstance(diagram, dict) or diagram.get("kind") not in ("flow", "compare"):
-                    raise QuizValidationError(f"{q_ctx}.diagram は flow または compare の図を指定してください")
+                if not isinstance(diagram, dict) or diagram.get("kind") not in (
+                    "flow", "timeline", "compare", "roles", "checklist", "branch", "sum", "report", "zones",
+                ):
+                    raise QuizValidationError(f"{q_ctx}.diagram.kind が不正です")
                 _require_str(diagram, "title", f"{q_ctx}.diagram")
                 if diagram.get("icon") not in ("list", "folder", "key", "alert", "mail", "phone", "redaction"):
                     raise QuizValidationError(f"{q_ctx}.diagram.icon が不正です")

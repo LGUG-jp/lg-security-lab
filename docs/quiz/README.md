@@ -38,7 +38,15 @@ python3 -m http.server 8000
 ## 問題バンクの構成と自動検証
 
 問題バンクは `docs/quiz/data/` を単一正本として管理します（`manifest.json` + ジャンル別JSON）。
-図解を添える場合は、問題ごとの `diagram` に `title`（表題）、`kind`（手順は `flow`、並列・比較は `compare`）、`icon`（`list`、`folder`、`key`、`alert`、`mail`、`phone`、`redaction`）、`items`（見出しと説明の組を2〜3件）を指定します。
+図解を添える場合は、問題ごとの `diagram` に `title`（表題）、`kind`（下記の形式）、`icon`（`list`、`folder`、`key`、`alert`、`mail`、`phone`、`redaction`）、`items`（見出しと説明の組を2〜3件）を指定します。
+
+| 表したい関係 | `kind` |
+|---|---|
+| 手順・時間の経過 | `flow`（矢印）、`timeline`（時系列） |
+| 違い・役割・確認事項 | `compare`（対照表）、`roles`（担当と役割）、`checklist`（点検項目） |
+| 一つの原因から生じる影響・費用の合算 | `branch`（分岐）、`sum`（足し合わせ） |
+| 報告する言葉・ネットワークの区分 | `report`（発言例）、`zones`（領域の境界） |
+
 図は本文と同じ内容を補足し、図がなくても解説だけで読めるようにします。図の素材は[研修イラスト集 v1.0](../../tools/slides/assets/)（© 2026 LGUG-jp and contributors、CC BY 4.0）を使用しています。
 
 ```bash
