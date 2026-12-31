@@ -79,6 +79,8 @@ jobs:
           export FONTCONFIG_FILE="$PWD/tools/training_pdf/fonts.conf"
           echo "FONTCONFIG_FILE=$FONTCONFIG_FILE" >> "$GITHUB_ENV"
           fc-match -f '%{family}' 'sans-serif:lang=ja:charset=65e5' | grep -F 'Noto Sans CJK JP'
+      - name: Test zero, partial and full PDF availability
+        run: python -m unittest discover -s tools/training_pdf -p 'test_build.py' -k TestStaging -b -v
       - name: Generate five editions, inspect and stage Pages
         run: python tools/training_pdf/stage.py "$RUNNER_TEMP/site"
       - name: Save PDF proofs for review

@@ -51,6 +51,7 @@ def prepare(docs, site, generated, reports):
     data = json.loads((generated / "manifest.json").read_bytes())
     ok, failed = data["verified"], set(data["failed"])
     require(set(ok) | failed == set(TARGETS) and not failed.intersection(ok), "incomplete batch")
+    require(ok, "no verified training PDFs; deployment stopped")
     catalog = site / "data/catalog.json"
     require(digest(catalog.read_bytes()) == data["catalog_sha256"], "catalog changed")
     content = json.loads(catalog.read_bytes())
@@ -76,8 +77,7 @@ def prepare(docs, site, generated, reports):
         })
     catalog.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     scan(site)
-    if ok:
-        scan(reports)
+    scan(reports)
     for record in ok.values():
         name = record["file"]
         shutil.copyfile(generated / name, output / name)
@@ -113,6 +113,8 @@ def stage(site, chromium):
             else:
                 lines.append(f"- {key}　除外　{data['reasons'][key]}")
                 print(f"::warning::{key} excluded")
+        if not data["verified"]:
+            lines.append("\n**全版のPDF生成・検証に失敗したため、配備を停止します。直前の公開版を維持します。**")
         try:
             prepare(docs, work / "site", generated, work / "reports")
         finally:

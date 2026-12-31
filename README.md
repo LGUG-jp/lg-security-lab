@@ -44,6 +44,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 - [出典・確認状況](docs/training/newcomer/2026/full/SOURCES.md) ／ [変更履歴](docs/training/newcomer/2026/full/CHANGELOG.md) ／ [ライセンス通知](docs/training/newcomer/2026/full/licenses/) は3版共通です。再配布時は各版に同梱の通知を添えてください。
 - 一般職員・管理職・新入職員向けの標準版PDF（16:9）は、ポータルの各教材の「詳細・配布物」→「PDFをダウンロード」から取得できます。リンクがない場合や編集後は、閲覧版の「印刷」から保存してください。
+- PDFのURLは再公開時に変わることがあります。共有するときは、[研修一覧](https://lgug-jp.github.io/lg-security-lab/#catalog?type=training)のURLと教材名・版（新入職員向けは所要時間も）をお知らせください。
 
 #### セキュリティ研修　テーマ別（AI脆弱性診断・公開版 v1.1）
 
