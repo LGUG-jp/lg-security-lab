@@ -4,7 +4,7 @@
     "title": "LG-Security-Lab",
     "subtitle": "自治体職員のための情報セキュリティ対策支援ポータル",
     "repository_url": "https://github.com/LGUG-jp/lg-security-lab",
-    "updated_at": "2026-12-30"
+    "updated_at": "2026-12-31"
   },
   "taxonomies": {
     "purposes": [
@@ -1064,6 +1064,59 @@
       ]
     },
     {
+      "id": "guide-18-local-asm",
+      "title": "地方版ASM 活用・運用 実務ガイド",
+      "short_note": "地方版ASMと商用ASMの違い・検出結果トリアージ・シャドーIT照会実務",
+      "summary": "国が一括構築し令和9年度にJ-LISで本格運用予定の地方版ASMシステムについて、一般的な商用ASMとの違い、lg.jp外ドメインや委託先放置サイト等の自治体特有の盲点、検出結果の4分類トリアージと照会文例、AI脆弱性診断やCSIRTとの役割分担を整理した実務ガイドです。",
+      "purpose": "research",
+      "management_category": "guides",
+      "type": "guide",
+      "theme": "governance",
+      "audiences": [
+        "manager",
+        "it_staff",
+        "procurement",
+        "advisor"
+      ],
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "format_label": "HTML・Markdown（A4印刷対応）",
+      "version": "第1.0版",
+      "fiscal_year": "令和8年度",
+      "year": "2026",
+      "reference_date": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "published": true,
+      "featured": false,
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "guides/governance/18_local-asm-operation-guide.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdown",
+          "sub": "Markdown原本（改変・再利用向け）",
+          "href": "guides/governance/18_local-asm-operation-guide.md",
+          "download": "18_local-asm-operation-guide.md"
+        }
+      ],
+      "keywords": [
+        "地方版ASM",
+        "ASM",
+        "アタックサーフェスマネジメント",
+        "外部公開資産",
+        "シャドーIT",
+        "トリアージ",
+        "脆弱性管理",
+        "J-LIS"
+      ],
+      "meta": {
+        "offline": true
+      }
+    },
+    {
       "id": "guide-07-architecture",
       "title": "自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド",
       "short_note": "自治体ネットワーク",
@@ -1988,6 +2041,181 @@
       "related_issues": [
         118
       ]
+    },
+    {
+      "id": "guide-14-municipal-csirt",
+      "title": "自治体CSIRT 立ち上げ・運用 実務ガイド",
+      "short_note": "立ち上げの必要性・少人数兼務の最小構成・形骸化を防ぐ運用ポイント",
+      "summary": "少人数・兼務体制の自治体向けに、なぜCSIRTの立ち上げが必要か（都度対応の限界と制度根拠）、3役割＋有事招集の最小構成、CISO不在時の遮断判断基準と事前NDA、常に最新化する平時4点セット・年間サイクル・緊急連絡カード様式をまとめた実務ガイドです。",
+      "purpose": "research",
+      "management_category": "guides",
+      "type": "guide",
+      "theme": "governance",
+      "audiences": [
+        "manager",
+        "it_staff",
+        "advisor"
+      ],
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "format_label": "HTML・Markdown（A4印刷対応）",
+      "version": "第1.0版",
+      "fiscal_year": "令和8年度",
+      "year": "2026",
+      "reference_date": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "published": true,
+      "featured": false,
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "guides/governance/14_municipal-csirt-setup-and-operation-guide.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdown",
+          "sub": "Markdown原本（改変・再利用向け）",
+          "href": "guides/governance/14_municipal-csirt-setup-and-operation-guide.md",
+          "download": "14_municipal-csirt-setup-and-operation-guide.md"
+        }
+      ],
+      "keywords": [
+        "CSIRT",
+        "自治体CSIRT",
+        "兼務体制",
+        "最小構成",
+        "PoC",
+        "初動トリアージ",
+        "事前NDA",
+        "緊急連絡カード",
+        "インシデント対応"
+      ],
+      "meta": {
+        "offline": true
+      }
+    },
+    {
+      "id": "guide-17-cyber-ict-bcp",
+      "title": "サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド",
+      "short_note": "災害BCPとの違い・最小構成の具体例・そのまま使えるひな型と台帳CSV",
+      "summary": "ランサムウェア等のサイバー攻撃を想定し、総務省ICT-BCPガイドライン（3部・20ステップ）を踏まえた少人数自治体の最小構成具体例（RTO/RPO・隔離バックアップ・クリーン復旧・紙代替運用と二重登録防止）と、そのまま編集して使えるひな型・台帳CSVを収録した実務ガイドです。",
+      "purpose": "research",
+      "management_category": "guides",
+      "type": "guide",
+      "theme": "governance",
+      "audiences": [
+        "manager",
+        "it_staff",
+        "advisor"
+      ],
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "format_label": "HTML・Markdown（ひな型・CSVつき）",
+      "version": "第1.0版",
+      "fiscal_year": "令和8年度",
+      "year": "2026",
+      "reference_date": "2026-12-31",
+      "updated_at": "2026-12-31",
+      "published": true,
+      "featured": false,
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdown",
+          "sub": "Markdown原本（改変・再利用向け）",
+          "href": "guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.md",
+          "download": "17_cyber-ict-bcp-minimum-and-template-guide.md"
+        },
+        {
+          "label": "ICT-BCPひな型（MD）",
+          "sub": "最小構成ひな型（01）",
+          "href": "templates/ict-bcp/01_cyber-ict-bcp-minimum-template.md",
+          "download": "01_cyber-ict-bcp-minimum-template.md"
+        },
+        {
+          "label": "RTO/RPO台帳（CSV）",
+          "sub": "重要システム台帳テンプレート（02）",
+          "href": "templates/ict-bcp/02_critical-systems-rto-rpo-ledger.csv",
+          "download": "02_critical-systems-rto-rpo-ledger.csv"
+        }
+      ],
+      "keywords": [
+        "ICT-BCP",
+        "業務継続計画",
+        "RTO",
+        "RPO",
+        "ランサムウェア",
+        "隔離バックアップ",
+        "クリーン復旧",
+        "紙代替運用",
+        "ひな型"
+      ],
+      "meta": {
+        "offline": true
+      }
+    },
+    {
+      "id": "template-ict-bcp-minimum",
+      "title": "サイバー攻撃想定 ICT-BCP 最小構成ひな型・台帳セット",
+      "short_note": "少人数自治体向けICT-BCP本紙ひな型（MD）と重要システムRTO/RPO台帳（CSV）",
+      "summary": "ランサムウェア等のサイバー攻撃を想定した最小構成ICT-BCPを短期間で策定できるよう、[自団体で設定]箇所を埋めて使える本紙ひな型（Markdown）と、重要業務システム別のRTO/RPO・隔離バックアップ・紙代替運用を整理する台帳テンプレート（CSV・架空記入例つき）をセットにした様式集です。",
+      "purpose": "practice",
+      "management_category": "templates",
+      "type": "checklist",
+      "theme": "governance",
+      "audiences": [
+        "manager",
+        "it_staff",
+        "advisor"
+      ],
+      "version": "第1.0版",
+      "fiscal_year": "令和8年度",
+      "year": "2026",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-31",
+      "published": true,
+      "featured": false,
+      "format_label": "Markdown / CSV（ひな型・台帳セット全2点）",
+      "meta": {
+        "offline": true
+      },
+      "formats": [
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "様式セット一覧を見る",
+        "href": "templates/ict-bcp/README.md"
+      },
+      "secondary_actions": [
+        {
+          "label": "ICT-BCP最小構成ひな型（01）",
+          "sub": "01_cyber-ict-bcp-minimum-template.md",
+          "href": "templates/ict-bcp/01_cyber-ict-bcp-minimum-template.md",
+          "download": "01_cyber-ict-bcp-minimum-template.md"
+        },
+        {
+          "label": "重要システムRTO/RPO台帳 CSV（02）",
+          "sub": "02_critical-systems-rto-rpo-ledger.csv",
+          "href": "templates/ict-bcp/02_critical-systems-rto-rpo-ledger.csv",
+          "download": "02_critical-systems-rto-rpo-ledger.csv"
+        }
+      ],
+      "keywords": [
+        "ICT-BCP",
+        "ひな型",
+        "テンプレート",
+        "RTO",
+        "RPO",
+        "紙代替運用",
+        "クリーン復旧",
+        "台帳CSV"
+      ]
     }
   ],
   "collections": [
@@ -2056,6 +2284,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "実務ガイド・様式",
+      "title": "自治体CSIRT（14）・サイバー攻撃想定ICT-BCP（17・ひな型セット）・地方版ASM（18）の実務ガイド3本を公開",
+      "summary": "少人数・兼務体制の自治体向けに、自治体CSIRTの立ち上げと運用ポイント（ガイド14）、サイバー攻撃想定ICT-BCPの最小構成具体例と編集可能なひな型・台帳CSV（ガイド17・様式セット）、地方版ASMと商用ASMの違い・検出結果トリアージ・シャドーIT照会実務（ガイド18）を3本の独立ガイドとして公開しました（#182）。",
+      "item_id": "guide-14-municipal-csirt"
+    },
     {
       "date": "2026-12-31",
       "label": "実務ガイド",

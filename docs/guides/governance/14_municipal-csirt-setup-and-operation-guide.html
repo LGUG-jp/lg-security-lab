@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>自治体CSIRT 立ち上げ・運用 実務ガイド（第1.0版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+body > header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #f6f9fc; border-left: 3px solid #8ca6c0; border-radius: 0 .45rem .45rem 0; padding: .55rem 1rem; font-size: .92em; color: #243b53 }
+blockquote > :first-child { margin-top: 0 }
+blockquote > :last-child { margin-bottom: 0 }
+.doc-meta { margin: .75rem 0 1.25rem; padding: .7rem .95rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .55rem; font-size: .84rem; line-height: 1.55; color: #475569 }
+.doc-meta blockquote { margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; font-size: inherit; color: inherit }
+.doc-meta > * + * { margin-top: .55rem; padding-top: .55rem; border-top: 1px solid #e2e8f0 }
+.doc-meta ul { margin: 0; padding-left: 1.2rem }
+.doc-meta li { margin: .2rem 0 }
+.doc-meta p { margin: 0 }
+.doc-meta p + p { margin-top: .4rem }
+.lead-summary { container-type: inline-size; container-name: lead-summary; margin: 1.4rem 0 2rem; padding: clamp(1rem, 2.6vw, 1.45rem); background: linear-gradient(180deg, #f8fbff 0%, #eff5fb 100%); border: 1px solid #c5d6e8; border-radius: .85rem }
+.lead-summary-header { margin: 0 0 1rem }
+.lead-summary-title { margin: 0; padding: 0; border: 0; font-size: .84rem; font-weight: 700; letter-spacing: .06em; color: #075985; line-height: 1.4 }
+.lead-summary-header:not(:has(.lead-summary-kicker)) .lead-summary-title { font-size: 1.12rem; letter-spacing: 0; color: #0f2942 }
+.lead-summary-kicker { margin: .28rem 0 0; font-size: clamp(1.06rem, 2vw, 1.24rem); font-weight: 700; color: #0f2942; line-height: 1.45 }
+.summary-grid { display: grid; grid-template-columns: 1fr; gap: .85rem }
+@container lead-summary (min-width: 36rem) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .summary-card--action { grid-column: 1 / -1 }
+}
+.summary-card { background: #ffffff; border: 1px solid #d4e0ec; border-top: 3px solid var(--card-accent, #1d4e78); border-radius: .65rem; padding: .95rem 1.05rem 1rem; box-shadow: 0 1px 2px rgba(15, 41, 66, .04) }
+.summary-card--finding { --card-accent: #1d4e78; --step-bg: #e7f0f8; --step-fg: #0f2942 }
+.summary-card--impact { --card-accent: #9a5b13; --step-bg: #fef3e2; --step-fg: #7c3f08 }
+.summary-card--action { --card-accent: #075985; --step-bg: #075985; --step-fg: #ffffff; background: #f2f8fd; border-color: #9ec3e2 }
+.summary-card-title { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; font-size: .96rem; font-weight: 700; color: #0f2942; line-height: 1.4 }
+.summary-step { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75rem; height: 1.45rem; padding: 0 .38rem; border-radius: .35rem; background: var(--step-bg, #e7f0f8); color: var(--step-fg, #0f2942); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0 }
+.summary-card-body { margin: 0; font-size: .94rem; line-height: 1.75; color: #162235 }
+.summary-deliverable { margin-top: .85rem; padding: .75rem 1rem; background: rgba(255, 255, 255, .82); border: 1px solid #cbd9e8; border-left: 3px solid #486581; border-radius: .5rem; font-size: .89rem; line-height: 1.65; color: #243b53 }
+.summary-deliverable-title { margin: 0 0 .3rem; font-size: .86rem; font-weight: 700; color: #243b53 }
+.summary-deliverable p { margin: 0 }
+.summary-deliverable ul { margin: .25rem 0 0; padding-left: 1.2rem }
+.summary-deliverable li { margin: .2rem 0 }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+main > footer { margin-top: 3em; color: #435773 }
+@media (forced-colors: active) {
+  .doc-meta, .lead-summary, .summary-card, .summary-step, .summary-deliverable { border: 1px solid CanvasText }
+}
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  body > header,nav,.skip,main > footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure,.summary-card,.summary-deliverable { break-inside: avoid; page-break-inside: avoid }
+  .doc-meta { padding: .4rem .55rem; margin: .5em 0 .8em; background: white; color: black; border: 1px solid #777; border-radius: 0; font-size: 8.5pt; line-height: 1.4 }
+  .lead-summary { container-type: normal; margin: .8em 0 1em; padding: .6rem .75rem; background: white; border: 1.5px solid #333; border-radius: 0 }
+  .lead-summary-header { margin-bottom: .55rem }
+  .lead-summary-title { font-size: 9pt; color: black; border: 0; padding: 0; margin: 0 }
+  .lead-summary-kicker { font-size: 11.5pt; color: black; margin-top: .15rem }
+  .summary-grid { display: block }
+  .summary-card { background: white; border: 1px solid #666; border-top: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-bottom: .45rem; box-shadow: none }
+  .summary-card-title { font-size: 10pt; color: black; margin-bottom: .25rem }
+  .summary-step { background: white; color: black; border: 1px solid #333; font-size: 8.5pt; min-width: 1.5rem; height: 1.25rem }
+  .summary-card-body { font-size: 9.5pt; color: black; line-height: 1.5 }
+  .summary-deliverable { background: white; color: black; border: 1px solid #666; border-left: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-top: .45rem; font-size: 9pt; line-height: 1.45 }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  main > footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 14</b>
+<a href="14_municipal-csirt-setup-and-operation-guide.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#lead-summary">この記事の要点</a></li>
+<li class="level-2"><a href="#section-1">本資料の位置づけと読み方</a></li>
+<li class="level-2"><a href="#section-2">立場別・まず確認すること（クイックチェック）</a></li>
+<li class="level-2"><a href="#section-3">1. なぜ自治体CSIRTの立ち上げが必要か</a></li>
+<li class="level-3"><a href="#section-4">1.1 「情報システム係が都度対応する体制」の限界</a></li>
+<li class="level-3"><a href="#section-5">1.2 制度・ガイドラインにおける位置づけ</a></li>
+<li class="level-3"><a href="#section-6">1.3 「専任部署」ではなく「機能」として立ち上げる</a></li>
+<li class="level-2"><a href="#section-7">2. 少人数・兼務自治体の最小構成（立ち上げ設計）</a></li>
+<li class="level-3"><a href="#section-8">2.1 兼務1〜3名規模でも破綻しない3役割＋有事招集モデル（実務提案）</a></li>
+<li class="level-3"><a href="#section-9">2.2 遮断・停止の判断基準と不在時ルール</a></li>
+<li class="level-3"><a href="#section-10">2.3 外部連携ルートと「事前NDA」の活用</a></li>
+<li class="level-3"><a href="#section-11">2.4 委託先・クラウド事業者との連絡・責任分界</a></li>
+<li class="level-2"><a href="#section-12">3. 形骸化させない平時・有事の運用ポイント</a></li>
+<li class="level-3"><a href="#section-13">3.1 常に最新化する「平時4点セット」</a></li>
+<li class="level-3"><a href="#section-14">3.2 有事の初動トリアージ（最初の1時間）と横展開チェック</a></li>
+<li class="level-3"><a href="#section-15">3.3 個人情報保護委員会報告・広報との役割分担</a></li>
+<li class="level-3"><a href="#section-16">3.4 年間運用サイクルと人事異動時の引継ぎ設計</a></li>
+<li class="level-3"><a href="#section-17">3.5 90日で最小構成CSIRTを立ち上げるロードマップ（実務提案）</a></li>
+<li class="level-2"><a href="#section-18">4. そのまま使えるCSIRT最小構成ツール（実務提案）</a></li>
+<li class="level-3"><a href="#section-19">4.1 紙・オフライン保管用「CSIRT緊急連絡・遮断判断カード」様式</a></li>
+<li class="level-3"><a href="#section-20">4.2 インシデント初動受付・トリアージ記録票（最小項目）</a></li>
+<li class="level-2"><a href="#section-21">5. よくある疑問（Q&amp;A）</a></li>
+<li class="level-2"><a href="#section-22">参考資料・公開出典一覧</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>自治体CSIRT 立ち上げ・運用 実務ガイド（第1.0版）</h1>
+<div class="doc-meta">
+<blockquote>
+<p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）<br />
+<strong>収録先</strong>：<code>docs/guides/governance/14_municipal-csirt-setup-and-operation-guide.md</code><br />
+<strong>版・情報基準日</strong>：第1.0版 ／ 2026年（令和8年）12月31日<br />
+<strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）<br />
+<strong>関連資料</strong>：<a href="./08_local-government-cybersecurity-governance-guide.html">ガイド08（法制度・ガバナンス）</a> ／ <a href="./17_cyber-ict-bcp-minimum-and-template-guide.html">ガイド17（サイバー攻撃想定 ICT-BCP）</a> ／ <a href="./18_local-asm-operation-guide.html">ガイド18（地方版ASM 活用・運用）</a> ／ <a href="../architecture/07_local-government-security-architecture-guide.html">ガイド07（自治体ネットワーク構成）</a></p>
+</blockquote>
+</div>
+<section class="lead-summary"><div class="lead-summary-header"><h2 id="lead-summary" class="lead-summary-title">この記事の要点</h2><p class="lead-summary-kicker">最初の15分で確認すること（実務提案）</p></div><div class="summary-grid"><article class="summary-card summary-card--finding"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">01</span><span>何が分かったか</span></h3><p class="summary-card-body">自治体CSIRT（Computer Security Incident Response Team）は、専任のセキュリティ専門部署を新設する仕組みではなく、インシデント発生時の「統一窓口」「初動判断」「庁内外の連携」を個人依存から脱却させる体制です。少人数・兼務の自治体でも、役割を「統括・決裁」「CSIRT事務局（PoC）」「技術初動・事業者調整」の3つに整理し、有事のみ総務・広報・主管課を招集する最小構成から立ち上げられます（第1〜2章）。</p></article><article class="summary-card summary-card--impact"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">02</span><span>自治体にどう関係するか</span></h3><p class="summary-card-body">改正地方自治法（令和8年4月1日施行）・施行規則（令和9年7月1日施行予定）および総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定）では、CISOのもとでCSIRTの役割を明確化し、緊急時対応計画とBCPの整合性を保つことが求められています。さらに、国・都道府県・J-LIS（自治体CEPTOAR事務局）や今後本格運用が予定される地方版ASMからの通知を受け止める窓口としても、CSIRTの整備が前提になります。</p></article><article class="summary-card summary-card--action"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">03</span><span>明日から何をすればよいか</span></h3><p class="summary-card-body">まずは情報システム担当（兼務を含む）で、①LASCセキュリティ情報提供メール等の通知先（PoC）が個人アドレスではなく係代表アドレスになっているか、②CISO不在時や夜間・休日に誰の判断でネットワーク切断・端末隔離を行えるか、③セキュリティクラウドSOC・都道府県CSIRT・保守事業者の緊急連絡先が紙で参照できるかの3点を確認します。下の確認表は実務整理の例であり、法定の様式ではありません。</p></article></div><div class="summary-deliverable"><h3 class="summary-deliverable-title">作成できる成果物</h3><p>兼務CSIRT役割分担表、紙・オフライン保管用「CSIRT緊急連絡・遮断判断カード」、インシデント初動受付・トリアージ記録票（第2章・第4章の様式を使用）。</p></div></section>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>確認観点</th>
+<th>現状が未整備・曖昧な場合の次の一手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通知窓口（PoC）の個人依存</td>
+<td>LASCメール・セキュリティクラウドSOC・都道府県からの連絡先を確認し、係代表アドレスまたはメーリングリストへ切り替える</td>
+</tr>
+<tr>
+<td>遮断・隔離の判断権限</td>
+<td>CISO不在時に統括情報セキュリティ責任者（情報政策担当部長等）が判断できる規定と、夜間・休日の即時隔離→事後報告ルールを合意する</td>
+</tr>
+<tr>
+<td>紙・オフライン連絡網の鮮度</td>
+<td>庁内ファイルサーバが使えない状態を想定し、主要連絡先一覧を紙1〜2枚にまとめて施錠保管し、毎年4月の異動直後に更新する</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>運用の記入例（架空）</strong>　情報システム係（兼務2名）でPoC登録を点検したところ、前任者の個人アドレスのまま放置されていたため、係代表メールへ変更した。あわせて総務課長・広報係と協議し、レベル1事案の初期連絡先とCISO不在時のネットワーク切断基準をA4表裏1枚の緊急連絡カードにまとめ、4月異動時の引継ぎ項目へ組み込んだ。</p>
+<h2 id="section-1">本資料の位置づけと読み方</h2>
+<p>本ガイドは、<a href="./08_local-government-cybersecurity-governance-guide.html">法制度・ガバナンス実務ガイド（08）</a> で整理した制度要件を受け、<strong>なぜ自治体CSIRTの立ち上げが必要か、少人数・兼務体制でどう最小構成を作るか、そして異動や兼務の中でも形骸化させずに運用し続けるポイント</strong>を実務向けにまとめたものです。</p>
+<p>システム停止時の事業継続・紙代替運用・ひな型については <a href="./17_cyber-ict-bcp-minimum-and-template-guide.html">サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド（17）</a> を、外部公開資産の網羅把握と検出結果のさばき方については <a href="./18_local-asm-operation-guide.html">地方版ASM 活用・運用 実務ガイド（18）</a> を参照してください。</p>
+<p>制度上の義務と現場の実務工夫を混同しないよう、本資料では以下の3区分で記載しています。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">区分</th>
+<th style="text-align:left">意味</th>
+<th style="text-align:left">本資料での主な対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>法令上の義務</strong></td>
+<td style="text-align:left">法律・政令・省令により地方公共団体等に課される法的義務</td>
+<td style="text-align:left">地方自治法第244条の5・第244条の6、施行規則第16条の3（令和9年7月1日施行予定）、個人情報保護法第66条・第68条 等</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>指針・ガイドライン・技術的助言</strong></td>
+<td style="text-align:left">総務省・経済産業省・J-LIS等が公表するガイドライン・手引き・公的資料</td>
+<td style="text-align:left">総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定）、同「2030年を見据えた自治体情報セキュリティ」、J-LIS「小規模自治体のためのCSIRT構築の手引き」「情報セキュリティインシデント対応ハンドブック（令和5年3月版）」、IPA「情報セキュリティサービス基準適合サービスリスト」</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>プロジェクト実務提案</strong></td>
+<td style="text-align:left">少人数・兼務体制でも継続できるよう本プロジェクトが整理した運用モデル・様式</td>
+<td style="text-align:left">兼務1〜3名向け3役割＋有事招集モデル、初動トリアージ4段階基準、90日立ち上げロードマップ、緊急連絡カード・初動記録票様式</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">立場別・まず確認すること（クイックチェック）</h2>
+<ul>
+<li><strong>首長・CISO・管理職</strong>：
+<ul>
+<li>[ ] サイバー攻撃や情報漏えいの疑いが発生した際、ネットワーク切断や業務停止を誰が最終決裁するか（CISO不在時の代理決裁を含む）が明文化されているか。</li>
+<li>[ ] 情報システム担当が少人数・兼務である場合、有事に総務・広報・主管課から応援を出せる招集ルールがあるか。</li>
+<li>[ ] フォレンジック調査や緊急支援を依頼できる外部事業者の候補と、平時のNDA（秘密保持契約）締結の要否を検討しているか。</li>
+</ul>
+</li>
+<li><strong>情報システム担当・CSIRT事務局</strong>：
+<ul>
+<li>[ ] LGWAN「情報セキュリティ支援サイト」の確認体制と、LASCセキュリティ情報提供メールのPoC登録（係代表アドレス等）が最新化されているか。</li>
+<li>[ ] 自治体情報セキュリティクラウドSOC、都道府県CSIRT、J-LIS（自治体CEPTOAR事務局）、主要保守事業者・回線事業者の夜間・休日連絡先が紙で参照できるか。</li>
+<li>[ ] ネットワーク構成図・システム構成図・ログ保管期間（NTP同期含む）の最新状態を把握しているか。</li>
+</ul>
+</li>
+<li><strong>各所管課（業務システム・公開サイト・委託担当）</strong>：
+<ul>
+<li>[ ] 職員が標的型メールを開封した、USBを紛失した、外部サイトに不審な挙動がある等の異常に気づいたとき、最初にどこへ連絡するか知っているか。</li>
+<li>[ ] 所管システムの保守事業者の緊急連絡先（通常営業窓口ではない障害・セキュリティ窓口）を把握しているか。</li>
+</ul>
+</li>
+<li><strong>総務・広報・個人情報保護担当</strong>：
+<ul>
+<li>[ ] 個人情報保護委員会への報告や本人通知を担当する窓口と、CSIRTからの情報連携手順が決まっているか。</li>
+<li>[ ] 緊急時対応計画と全庁BCP（災害時BCP）の改定時期や対策本部体制が整合しているか。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="section-3">1. なぜ自治体CSIRTの立ち上げが必要か</h2>
+<h3 id="section-4">1.1 「情報システム係が都度対応する体制」の限界</h3>
+<p>多くの小規模・中規模自治体では、インシデント対応を「情報システム係の担当者が都度対応する」運用で回しています。平時の問い合わせ対応や軽微な端末不具合であればこの体制でも回りますが、ランサムウェア感染や外部公開サーバの不正アクセス、大規模な誤送信といった重大インシデントでは、次の5つの壁に直面します。</p>
+<ol>
+<li><strong>窓口の分断と初動の遅れ</strong>：不審なメールやWebサイト改ざんの通報が、住民から広報課へ、委託先から主管課へ、SOCから情報システム係へと別々に届き、庁内で全体像がつながるまでに数時間〜数日を要します。</li>
+<li><strong>個人依存による見落とし</strong>：J-LISやセキュリティクラウドSOCからの緊急注意喚起を個人メールアドレスで受けていると、担当者の休暇・出張・人事異動のタイミングで未対応のまま放置されます。</li>
+<li><strong>遮断・停止の判断権限の不在</strong>：ネットワーク切断や業務システム停止は住民サービスに直結するため、一担当者の判断では踏み切れません。決裁基準と不在時ルールがないと、被害拡大を止められないまま確認会議に時間を費やします。</li>
+<li><strong>他システムへの横展開確認の漏れ</strong>：ある課のサーバで脆弱性や不正プログラムが見つかった際、同じ製品・同じ認証基盤を使う別課のシステムへ調査を広げられず、二次被害を招きます。</li>
+<li><strong>技術対応と広報・法務・個人情報報告の分断</strong>：情報システム担当が復旧作業と並行して首長説明、報道対応、個人情報保護委員会への報告、住民問い合わせ対応まで抱え込み、現場が機能不全に陥ります。</li>
+</ol>
+<p>自治体CSIRTを立ち上げる目的は、高度な解析エンジニアを庁内に揃えることではありません。上記の5つの弱点を<strong>「統一窓口」「事前合意した権限」「役割分担」「外部専門家との接続」</strong>で解消することに本質があります。</p>
+<h3 id="section-5">1.2 制度・ガイドラインにおける位置づけ</h3>
+<p>改正地方自治法（令和8年4月1日施行）では、地方公共団体にサイバーセキュリティ確保の方針策定と必要な措置の実施が求められ、施行規則（令和9年7月1日施行予定）でも体制整備や緊急時対応の枠組みが具体化されています（制度全体の詳細は <a href="./08_local-government-cybersecurity-governance-guide.html">ガイド08</a> を参照）。</p>
+<p>これに対応する総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定）では、CSIRTおよび緊急時対応計画について以下の実務要件を示しています。</p>
+<ul>
+<li><strong>CSIRTの役割明確化と参考資料（注12）</strong>：CISOは、情報セキュリティインシデントに関するコミュニケーションの核としてCSIRTを整備し、役割を明確化する必要があります。同ガイドラインは参考資料として、J-LIS「情報セキュリティインシデント対応ハンドブック（令和5年3月版）」および「小規模自治体のためのCSIRT構築の手引き」を明記しています。</li>
+<li><strong>CISOと統括情報セキュリティ責任者の権限</strong>：CISOは最終決定権限を有し、必要に応じて副CISOや最高情報セキュリティアドバイザー【推奨事項】を置きます。情報政策担当部長等の<strong>統括情報セキュリティ責任者</strong>は、セキュリティ侵害が発生またはおそれがある場合にCISOの指示に従い、<strong>CISOが不在の場合には自らの判断に基づき必要かつ十分な措置を実施する権限・責任</strong>を有します。</li>
+<li><strong>CSIRTの4つの基本責務</strong>：
+<ol>
+<li>報告事案の状況確認とインシデント該当性の評価</li>
+<li>CISO・総務省・都道府県等への速やかな報告</li>
+<li>関係する情報セキュリティ責任者への応急措置・復旧指示、および<strong>同様のインシデントが他システムでも発生していないかの横展開確認指示</strong></li>
+<li>原因究明・記録保存・再発防止策の検討とCISOへの報告</li>
+</ol>
+</li>
+<li><strong>住民等外部からの報告窓口【推奨事項】</strong>：住民からの通報が重大インシデント発見の契機になることも想定し、外部からの報告窓口を設置して連絡手段を公表することが推奨されています。</li>
+<li><strong>緊急時対応計画に盛り込むべき4事項とBCP整合</strong>：①関係者の連絡先（長、CISO、統括責任者、システム管理者、CSIRT、委託事業者、広報、都道府県、警察、関係機関、被害のおそれのある個人・法人）、②発生事案に係る報告すべき事項、③対応措置（ネットワーク切断・システム停止の判断基準を含む）、④再発防止措置を定め、<strong>業務継続計画（BCP）や他の危機管理規程との整合性（改定時期のズレ防止を含む）</strong>を確保します。</li>
+</ul>
+<h3 id="section-6">1.3 「専任部署」ではなく「機能」として立ち上げる</h3>
+<p>総務省「2030年を見据えた自治体情報セキュリティ」でも参照されているJ-LIS「小規模自治体のためのCSIRT構築の手引き」の基本思想は、<strong>「専任組織の新設をゴールにせず、既存の組織・危機管理体制の中でCSIRT機能（窓口・判断・連携）を持たせる」</strong>という点にあります。</p>
+<p>情報システム担当が1〜3名の自治体では、平時は「情報システム係がCSIRT事務局（窓口）を兼ねる」形から始め、重大インシデント発生時だけ総務・広報・主管課長を招集して全庁対応へ切り替える設計が現実的です。</p>
+<hr />
+<h2 id="section-7">2. 少人数・兼務自治体の最小構成（立ち上げ設計）</h2>
+<h3 id="section-8">2.1 兼務1〜3名規模でも破綻しない3役割＋有事招集モデル（実務提案）</h3>
+<p>専任人員を置けない自治体では、役割を細かく分けすぎると1人に5役が重複し、表だけ立派で動かない体制になります。最小構成では、平時から常設する役割を<strong>3つ</strong>に絞り、4つ目の「庁内調整・広報・法務」は有事招集型にします。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">役割</th>
+<th style="text-align:left">主な責務</th>
+<th style="text-align:left">兼務1〜3名規模の割り当て例</th>
+<th style="text-align:left">専任数名規模の割り当て例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>① 統括・決裁（CISO等）</strong></td>
+<td style="text-align:left">ネットワーク遮断・業務停止・対外公表・緊急予算の決裁、首長への報告</td>
+<td style="text-align:left">副市町村長または総務部長等（不在時の代理決裁者＝統括情報セキュリティ責任者を明記）</td>
+<td style="text-align:left">副市町村長・CIO／CISO・副CISO</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>② CSIRT事務局（PoC）</strong></td>
+<td style="text-align:left">外部通知（J-LIS・SOC・県・地方版ASM）の受信、庁内・住民通報の受付、時系列記録の管理</td>
+<td style="text-align:left">情報システム係長＋担当1名（係代表メールアドレスで複数人受信）</td>
+<td style="text-align:left">CSIRT専任／主担当チーム</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>③ 技術初動・事業者調整</strong></td>
+<td style="text-align:left">端末隔離、ログ保全依頼、保守・NW事業者やSOCとの技術連携、他システム横展開確認</td>
+<td style="text-align:left">情報システム担当（保守事業者・都道府県CSIRT・外部専門家と連携）</td>
+<td style="text-align:left">技術対応班（NW・サーバ・端末担当）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>④ 庁内調整・広報・法務（有事招集）</strong></td>
+<td style="text-align:left">主管課との代替業務調整、住民向け公表文作成、個人情報保護委員会報告・本人通知、議会・報道対応</td>
+<td style="text-align:left">総務課・広報担当・個人情報保護担当・主管課長（レベル1〜2事案で招集）</td>
+<td style="text-align:left">広報・法務・個人情報担当・各課連絡員</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最小構成を機能させる3つの設計原則</strong>：</p>
+<ul>
+<li><strong>PoC（連絡窓口）は「人」ではなく「組織アドレス」にする</strong>：J-LISのLASCセキュリティ情報提供メール、自治体情報セキュリティクラウドSOC、都道府県CSIRT、地方版ASMの通知先には、個人アドレスではなく<strong>係代表の共有アドレスまたはメーリングリスト</strong>を登録します。</li>
+<li><strong>技術解析を自庁だけで抱えない</strong>：少人数自治体でマルウェア解析やデジタルフォレンジックを自力で行うのは現実的ではありません。庁内CSIRTの責務は「初動隔離・事実整理・ログ保全の手配・外部専門家への接続」と割り切ります。</li>
+<li><strong>各課に「情報セキュリティ連絡員（各課の係長級等）」を1名指定する</strong>：インシデント発生時に全職員へ一斉連絡するだけでなく、所管システムへの横展開確認や代替運用への切替えを速やかに進めるため、各課1名の窓口を名簿化しておきます。</li>
+</ul>
+<h3 id="section-9">2.2 遮断・停止の判断基準と不在時ルール</h3>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" role="img">
+  <title>ネットワーク遮断の権限例。不在時の代行条件と報告先は平時に規程で決める。</title>
+  <rect x="6" y="49" width="322" height="162" rx="14" fill="#ffffff" stroke="#184978" stroke-width="2"/>
+  <rect x="12" y="55" width="310" height="43" rx="10" fill="#184978"/>
+  <text x="167" y="84" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">遮断の範囲を確認</text>
+  <text x="167" y="128" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">単一端末の隔離は</text>
+  <text x="167" y="160" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">別の手順で対応</text>
+  <path d="M328 130 H369 V64 H408 M369 130 V196 H408" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M397 55 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="420" y="9" width="412" height="110" rx="14" fill="#ffffff" stroke="#00685f" stroke-width="2"/>
+  <rect x="426" y="15" width="400" height="43" rx="10" fill="#00685f"/>
+  <text x="626" y="44" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">一部区画・公開サーバ</text>
+  <text x="626" y="88" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">CISOが承認し、統括責任者が実施</text>
+  <path d="M397 187 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="420" y="141" width="412" height="110" rx="14" fill="#ffffff" stroke="#89430e" stroke-width="2"/>
+  <rect x="426" y="147" width="400" height="43" rx="10" fill="#89430e"/>
+  <text x="626" y="176" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">全庁・基幹網</text>
+  <text x="626" y="220" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">CISOが決裁し、業務継続の要否を判断</text>
+</svg></div><figcaption>ネットワーク遮断の権限例。不在時の代行条件と報告先は平時に規程で決める。</figcaption></figure>
+<p>初動で最も判断に迷うのが「ネットワークやシステムを止めてよいか」です。総務省ポリシーガイドラインの緊急時対応計画例では、統括情報セキュリティ責任者がネットワーク切断を行う判断基準として、次の4条件が示されています。</p>
+<ol>
+<li><strong>異常なアクセスが継続している、または不正アクセスが判明したとき</strong></li>
+<li><strong>システム運用に著しい支障をきたす攻撃が継続しているとき</strong></li>
+<li><strong>ウイルス等の不正プログラムがネットワーク経由で拡大しているとき</strong></li>
+<li><strong>情報資産に係る重大な被害が想定されるとき</strong></li>
+</ol>
+<p>また、端末のネットワーク切断についても、特段の定めがない限り統括情報セキュリティ責任者の許可を得る流れが基本とされています。現場で初動を止めないためには、この4条件をベースに<strong>「平時（執務時間内）の決裁ルート」と「CISO不在時・夜間休日の特例」</strong>を1枚のカードに明文化しておく必要があります（プロジェクト実務提案）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">状況</th>
+<th style="text-align:left">実施できる措置</th>
+<th style="text-align:left">判断者</th>
+<th style="text-align:left">事後手続き</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>単一端末の感染疑い</strong></td>
+<td style="text-align:left">LANケーブル抜線・Wi-Fi遮断（<strong>電源は原則切らない</strong>）</td>
+<td style="text-align:left">情報システム担当（緊急時は発見職員が課長・係へ電話連絡のうえ実施）</td>
+<td style="text-align:left">直ちにCSIRT事務局・統括責任者へ報告</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>特定セグメント・外部公開サーバの遮断</strong></td>
+<td style="text-align:left">FW・VPN・公開Webの遮断、アカウント一時停止</td>
+<td style="text-align:left">統括情報セキュリティ責任者（CISO承認。CISO不在時は統括責任者判断で先行実施）</td>
+<td style="text-align:left">実施時刻・理由を記録しCISOへ速報</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>庁内基幹NW・全庁インターネット出口の全面遮断</strong></td>
+<td style="text-align:left">全庁的な通信遮断・業務システム停止</td>
+<td style="text-align:left">CISO（不在時は統括情報セキュリティ責任者が実施し、直ちにCISO・首長へ報告）</td>
+<td style="text-align:left">事故対策本部設置・ICT-BCP発動判断へ移行</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>実務上の注意（電源を切らない理由）</strong>：感染疑い端末の電源を強制終了すると、メモリ上にしか残っていない攻撃者の痕跡（実行中プロセス、通信先、暗号化鍵の手がかり等）が失われ、後の原因究明が困難になります。原則として「電源は入れたままネットワークから物理隔離（LAN抜線・Wi-Fiオフ）」とし、メモリ保全が必要か保守事業者・専門家と確認します。</p>
+</blockquote>
+<h3 id="section-10">2.3 外部連携ルートと「事前NDA」の活用</h3>
+<p>単独の自治体でインシデント対応を完結させることは困難です。総務省ポリシーガイドラインでも、J-LIS（自治体CEPTOAR事務局）、他自治体窓口、委託事業者、有識者・専門家との連携が望ましいとされています。平時に以下の連携マップを整理しておきます。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">連携先</th>
+<th style="text-align:left">主な役割・相談できること</th>
+<th style="text-align:left">平時に確認しておく事項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>自治体情報セキュリティクラウドSOC</strong></td>
+<td style="text-align:left">インターネット接続系・Web/メール等の監視、異常検知時のアラート通知・初期切り分け支援</td>
+<td style="text-align:left">24時間緊急連絡先、アラート通知先アドレス、遮断代行の範囲</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>都道府県（都道府県CSIRT・情報政策課）</strong></td>
+<td style="text-align:left">管内市町村への助言、広域事案の調整、総務省への連絡ルート、国・県支援チームの接続</td>
+<td style="text-align:left">休日・夜間連絡先、報告様式の有無、共同訓練の予定</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>J-LIS（自治体CEPTOAR事務局）</strong></td>
+<td style="text-align:left">LGWAN「情報セキュリティ支援サイト」・LASCメールによる注意喚起、インシデント発生時の相談・情報共有</td>
+<td style="text-align:left">PoC登録（係代表アドレス）の鮮度、緊急連絡先</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>JPCERT/CC・警察（都道府県警サイバー犯罪対策課等）</strong></td>
+<td style="text-align:left">技術的助言・外部関係先との調整（JPCERT/CC）、不正アクセス・ランサムウェア被害の相談・被害届（警察）</td>
+<td style="text-align:left">最寄り警察署・県警窓口の連絡先、証拠保全上の留意点</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>デジタルフォレンジック・緊急支援ベンダ</strong></td>
+<td style="text-align:left">侵害経路の調査、マルウェア解析、封じ込め・根絶支援、再発防止報告書の作成</td>
+<td style="text-align:left">依頼候補ベンダのリスト化、<strong>事前NDA（秘密保持契約）の締結</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>事前NDA（秘密保持契約）が効く理由</strong>：
+総務省ポリシーガイドラインでは、有識者・専門家との連携が難しい場合、分析・封じ込め・根絶等を依頼可能なベンダをリスト化し、経済産業省「情報セキュリティサービス基準適合サービスリスト」（IPA公表）のデジタルフォレンジックサービス等も参考に、<strong>あらかじめNDAを締結しておくこと</strong>が有事の迅速対応につながるとされています。</p>
+<p>インシデント発生後にゼロから秘密保持契約の決裁を回すと、契約審査だけで数日を要し、ログの上書きや被害拡大を許してしまいます。費用が発生しない「秘密保持契約のみ」を複数候補ベンダと平時に結んでおく（または都道府県の広域支援枠組み・契約スキームを確認しておく）だけで、有事の相談・初動着手が大幅に速くなります。</p>
+<h3 id="section-11">2.4 委託先・クラウド事業者との連絡・責任分界</h3>
+<p>総務省ポリシーガイドライン（令和8年3月27日改定）のクラウド特則等では、<strong>「クラウドサービス事業者が検知した情報セキュリティインシデントの報告や、インシデント状況を追跡する仕組みの構築を契約等で取り決めること」</strong>が明記されています。また、クラウド環境ではサービスモデルや事業者方針によってログやディスク・メモリイメージが入手できない場合があるため、利用開始前に必要なデジタル証拠を定義しておく必要があります。</p>
+<p>平時に主要な保守事業者・クラウド事業者について、次の4点を確認しておきます。</p>
+<ol>
+<li><strong>夜間・休日の緊急連絡窓口</strong>：通常の営業担当ではなく、障害・セキュリティ事案を受け付ける専用電話番号・窓口と受付時間帯。</li>
+<li><strong>初期切り分け・ログ保全の契約範囲</strong>：インシデント疑い時に、保守事業者がサーバ・機器のログ保全や一時遮断をどこまで既存契約内で実施できるか。</li>
+<li><strong>クラウド基盤・再委託先からの通知ルート</strong>：基盤側や再委託先でインシデントが発生した際、どの経路・どの時間目安で自治体へ通知され、進捗を追跡できるか。</li>
+<li><strong>取得可能なログ・証拠の範囲</strong>：認証ログ、操作ログ、アクセスログの保持期間と、有事に自治体側へ提出可能な形式。</li>
+</ol>
+<hr />
+<h2 id="section-12">3. 形骸化させない平時・有事の運用ポイント</h2>
+<p>CSIRTは「規程を作ってメンバー表を貼っただけ」では1年で形骸化します。少人数・兼務体制で運用を回し続けるためのポイントは、<strong>日常業務に埋め込む項目を最小限に絞り、毎年4月の異動サイクルに連動させること</strong>です。</p>
+<h3 id="section-13">3.1 常に最新化する「平時4点セット」</h3>
+<p>J-LIS「小規模自治体のためのCSIRT構築の手引き」や総務省資料でも重視されているとおり、平時に次の4点を最新状態に保つことが有事の初動速度を決めます。</p>
+<ol>
+<li><strong>注意喚起情報の定期確認（毎日〜毎週）</strong>：LGWAN上のJ-LIS「情報セキュリティ支援サイト」の毎日確認と、LASCセキュリティ情報提供メールの確実な受信。自庁に該当する製品・OS・ミドルウェアの脆弱性情報が出た場合は、即座に所管課・保守事業者へ影響確認を回します。</li>
+<li><strong>システム構成図・ネットワーク構成図の最新化（年1回＋更改時）</strong>：外部接続点（VPN、LGWAN、インターネット出口、クラウド接続）、重要サーバの配置、管理IP帯を常に追える状態にします。構成図が3年前のままだと、有事にどの回線を切ればよいか判断できません。</li>
+<li><strong>ログの取得・保管状況の確認（年1回）</strong>：境界機器（FW・プロキシ・VPN）、認証基盤（AD/IdP）、重要業務サーバのアクセスログが何日間保持され、時刻同期（NTP）が取れているかを確認します。時刻がずれていると複数機器のログ突き合わせができません。</li>
+<li><strong>連絡網の紙媒体・オフライン控え（四半期〜年1回＋異動時）</strong>：ランサムウェア等で庁内ファイルサーバやグループウェアが使えない状態でも参照できるよう、重要連絡先一覧（CISO、全課連絡員、都道府県、SOC、主要保守事業者、回線事業者）は紙で施錠保管します。自宅等へ持ち出す場合も応急業務に必要な最小限に限定し、異動時に必ず後任者へ引き継ぎます。</li>
+</ol>
+<h3 id="section-14">3.2 有事の初動トリアージ（最初の1時間）と横展開チェック</h3>
+<p>インシデントの疑いを受け付けたら、最初の30分〜1時間で以下の4段階を目安にトリアージします（プロジェクト実務提案）。重要なのは、<strong>「迷ったら1段階上に寄せてエスカレーションする」</strong>ことです。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">緊急度</th>
+<th style="text-align:left">想定事象の例</th>
+<th style="text-align:left">初動対応（最初の1時間以内）</th>
+<th style="text-align:left">連絡・エスカレーション先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>レベル1（最優先・緊急）</strong></td>
+<td style="text-align:left">ランサムウェア感染拡大、住民情報の大規模流出疑い、基幹系・公式Webの乗っ取り、他者への踏み台化</td>
+<td style="text-align:left">該当端末・セグメントの物理隔離（電源は原則切らずLAN抜線／Wi-Fi遮断）、証拠保全、CISO即報、<strong>他システムへの横展開確認</strong>、ICT-BCP発動検討</td>
+<td style="text-align:left">CISO・首長、都道府県（都道府県CSIRT）、セキュリティクラウドSOC、J-LIS（自治体CEPTOAR事務局）、保守事業者、警察、個人情報保護担当</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>レベル2（高）</strong></td>
+<td style="text-align:left">外部公開Web・VPNの重大脆弱性悪用兆候、単一端末のマルウェア感染、アカウント不正利用</td>
+<td style="text-align:left">対象端末の隔離、アカウント一時停止・パスワード強制変更、プロキシ・FW・認証ログ確認、影響範囲の切り分け</td>
+<td style="text-align:left">CISO・課長、セキュリティクラウドSOC、保守事業者、必要に応じて都道府県・JPCERT/CC</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>レベル3（中）</strong></td>
+<td style="text-align:left">標的型メールの受信（開封なし）、誤送信（少件数・機密性低）、外部公開設定の軽微な不備</td>
+<td style="text-align:left">該当メールの庁内周知・削除、誤送信先への削除依頼と記録、設定是正</td>
+<td style="text-align:left">所属長・CSIRT事務局、主管課、個人情報保護担当（該当時）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>レベル4（情報共有・予防）</strong></td>
+<td style="text-align:left">重要脆弱性に関する注意喚起（自団体への影響確認が必要）、地方版ASMでの軽微な検出</td>
+<td style="text-align:left">資産台帳・地方版ASMと突合し該当資産の有無を確認、保守事業者へパッチ適用要否を照会</td>
+<td style="text-align:left">CSIRT事務局、該当システム主管課・保守事業者</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>忘れやすい「他システムへの横展開確認」</strong>：
+総務省ポリシーガイドラインでもCSIRTの責務として明記されているのが、<strong>「同様のインシデントが他のシステムでも発生していないかの確認指示」</strong>です。1つのサーバや端末の復旧だけで終えず、「同じVPN製品・CMS・ミドルウェアを使っていないか」「同じ管理者パスワードやIDを使い回していないか」「同一セグメントの他端末に不審通信がないか」を必ずチェックリストで潰します。</p>
+<h3 id="section-15">3.3 個人情報保護委員会報告・広報との役割分担</h3>
+<p><strong>発覚時刻と判明した事実を直ちに個人情報保護担当に共有します。</strong> 担当者は個人情報保護法第68条の報告対象かを判断し、速報・確報の起算日と期限を規則で確認します。特定個人情報を含む場合は、番号法に基づく手続も別に確認してください。</p>
+<p>本人通知の要否は報告と分けて判断します。法第68条第2項では、通知が困難で本人の権利利益を保護するための代替措置をとる場合や、法第78条第1項各号の不開示情報が含まれる場合に例外があります。判断理由を記録してください（<a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_administrative/">個人情報保護委員会「行政機関等編」</a>・<a href="./08_local-government-cybersecurity-governance-guide.html">ガイド08</a> 第2.4節）。</p>
+<p>総務省ポリシーガイドラインでも、同委員会への報告手続そのものはCSIRTではなく所管の個人情報保護担当等が行う役割分担が想定されています。有事に混乱しないよう、以下のように境界を決めておきます。</p>
+<ul>
+<li><strong>CSIRTの担当</strong>：発生経緯・技術的影響範囲（対象システム、漏えいの可能性があるデータ種別・件数の技術的根拠、封じ込め状況）の整理と時系列記録の提供。</li>
+<li><strong>個人情報保護担当の担当</strong>：報告義務該当性の法務確認、個人情報保護委員会への速報・確報の作成・提出、本人通知の設計。</li>
+<li><strong>広報・総務担当の担当</strong>：住民向け公表文の調整、報道・議会対応、コールセンター／問い合わせ窓口の設置。</li>
+</ul>
+<h3 id="section-16">3.4 年間運用サイクルと人事異動時の引継ぎ設計</h3>
+<p>自治体でCSIRTが止まる最大の原因は<strong>毎年4月の人事異動</strong>です。以下の年間サイクルを定例業務に組み込むことで、担当者が替わっても体制を維持できます（プロジェクト実務提案）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">時期</th>
+<th style="text-align:left">定例タスク</th>
+<th style="text-align:left">所要目安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>4月（異動直後・最重要）</strong></td>
+<td style="text-align:left">①PoC（係代表メール）の受信テスト、②紙・オフライン連絡網の担当者名・電話番号更新、③各課情報セキュリティ連絡員の再指定、④新任担当への緊急連絡カード・手順書の説明</td>
+<td style="text-align:left">半日〜1日</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>7月・10月・1月（四半期）</strong></td>
+<td style="text-align:left">①資産台帳・外部公開資産（地方版ASM結果含む）の突合、②主要保守事業者の緊急連絡窓口変更有無の確認、③軽微事案（誤送信・標的型メール等）の傾向振り返り</td>
+<td style="text-align:left">2〜3時間／回</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>秋〜冬（年1回）</strong></td>
+<td style="text-align:left">①60分〜90分の机上訓練（連絡・遮断判断・広報連携の確認）、②システム・NW構成図およびログ保持状況の更新、③緊急時対応計画・ICT-BCP・全庁BCPの整合見直し、④次年度予算（外部支援・保守強化等）の反映</td>
+<td style="text-align:left">1〜2日／年</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-17">3.5 90日で最小構成CSIRTを立ち上げるロードマップ（実務提案）</h3>
+<p>これからCSIRTを立ち上げる自治体向けに、無理なく最小構成を整える90日プランを示します。</p>
+<ol>
+<li><strong>1〜30日目（窓口と権限の確定）</strong>：
+<ul>
+<li>係代表メールアドレスをLASC・SOC・都道府県へPoC登録し、受信確認を行う。</li>
+<li>CISO・統括情報セキュリティ責任者・CSIRT事務局の役割と「CISO不在時の遮断判断基準」を合意し、緊急連絡カード（第4.1節）を作成する。</li>
+</ul>
+</li>
+<li><strong>31〜60日目（平時4点セットと外部接続の整備）</strong>：
+<ul>
+<li>最新のシステム構成図・NW構成図・ログ保管一覧を1か所（＋紙控え）に集約する。</li>
+<li>主要保守事業者・クラウド事業者の夜間休日窓口を確認し、必要に応じてフォレンジック支援候補ベンダのリスト化・事前NDA締結を検討する。</li>
+<li>各課の情報セキュリティ連絡員を指定し、庁内向け「異常時の第一報ルール」を1枚で周知する。</li>
+</ul>
+</li>
+<li><strong>61〜90日目（初回訓練と定着）</strong>：
+<ul>
+<li>情報システム担当・総務・広報・主管課の計5〜8名程度で、60分の机上訓練（「金曜夕方にランサムウェア疑い発生」など）を実施する。</li>
+<li>訓練で見つかった連絡先漏れ・判断の迷いを緊急連絡カードへ反映し、翌年度4月の引継ぎチェックリストへ組み込む。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="section-18">4. そのまま使えるCSIRT最小構成ツール（実務提案）</h2>
+<h3 id="section-19">4.1 紙・オフライン保管用「CSIRT緊急連絡・遮断判断カード」様式</h3>
+<p>庁内ネットワークやグループウェアが停止した状態を想定し、A4表裏1枚に印刷して情報システム担当・CISO・統括責任者の手元（施錠保管）に置く様式例です。<code>[自団体で設定]</code> 箇所を埋めて使用してください。</p>
+<pre><code class="language-markdown"># 【施錠保管・持出最小限】CSIRT緊急連絡・遮断判断カード（更新日：YYYY-MM-DD）
+
+## 1. 庁内エスカレーション先（上から順に連絡）
+- 統括情報セキュリティ責任者（[役職・氏名]）：内線 [XXXX] ／ 緊急連絡先 [XXX-XXXX-XXXX]
+- CISO（[役職・氏名]）：内線 [XXXX] ／ 緊急連絡先 [XXX-XXXX-XXXX]
+- CSIRT事務局（[係名]）：代表メール [csirt@example.lg.jp] ／ 緊急連絡先 [XXX-XXXX-XXXX]
+- 広報担当（[課・係名]）：内線 [XXXX] ／ 緊急連絡先 [XXX-XXXX-XXXX]
+- 個人情報保護担当（[課・係名]）：内線 [XXXX] ／ 緊急連絡先 [XXX-XXXX-XXXX]
+
+## 2. 外部緊急連絡先（24時間／休日窓口を優先記載）
+- 自治体情報セキュリティクラウドSOC：[窓口名・TEL・メール]
+- 都道府県（情報政策課・都道府県CSIRT）：[窓口名・TEL・メール]
+- J-LIS（自治体CEPTOAR事務局）：[窓口名・TEL・メール]
+- 警察（[都道府県警サイバー犯罪対策課／所轄署]）：[TEL]
+- 主要保守事業者（基幹系／NW／Web）：[事業者名・緊急TEL・契約番号]
+## 3. 即時遮断・隔離の判断基準（自団体の規程に合わせて記入）
+以下のいずれかに当たれば、影響範囲を確認し、下記の権限に従って速やかに判断する。
+## 3. 即時遮断・隔離の判断基準（統括責任者権限）
+以下のいずれかに該当する場合、直ちに隔離・遮断を実施する（CISO不在時は統括責任者判断で先行実施し事後速報）。
+1. 異常なアクセスが継続している、または不正アクセスが判明した
+2. システム運用に著しい支障をきたす攻撃が継続している
+3. ウイルス等の不正プログラムがネットワーク経由で拡大している
+単一端末：情報システム担当が隔離。緊急時は発見職員が課長・係へ電話連絡のうえ実施。電源を切らずにLAN抜線・Wi-Fi遮断。直ちにCSIRT事務局・統括責任者へ報告。
+一部区画・公開サーバ：CISO承認後、統括責任者が遮断。CISO不在時のみ統括責任者が先行判断し、CISOへ速報。
+全庁・基幹網：CISOが決裁。不在時は統括責任者が代行し、直ちにCISOと首長へ報告。
+記録欄：対象［　］理由［　］承認者または代行理由［　］実施時刻［　］報告先・時刻［　］
+
+※感染疑い端末は「電源を切らずにLAN抜線・Wi-Fi遮断」を原則とする。
+</code></pre>
+<h3 id="section-20">4.2 インシデント初動受付・トリアージ記録票（最小項目）</h3>
+<p>有事の口頭連絡は後から時系列が曖昧になり、原因究明や個人情報保護委員会への報告に支障が出ます。最低限、次の8項目を時系列で紙またはオフライン端末に記録します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">項目</th>
+<th style="text-align:left">記入内容の例（架空）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>管理番号・受付日時</strong></td>
+<td style="text-align:left">INC-2026-001 ／ 2026年11月12日 14:20</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>発見者・通報経路</strong></td>
+<td style="text-align:left">住民課・A主事より内線通報（SOCからのメール通知と同時刻）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>発生事象（事実のみ）</strong></td>
+<td style="text-align:left">窓口端末1台で拡張子変更と警告画面表示。ファイルサーバの一部フォルダも参照不可</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>暫定緊急度（レベル1〜4）</strong></td>
+<td style="text-align:left">レベル1（ランサムウェア感染拡大の疑い）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>初動措置と実施時刻</strong></td>
+<td style="text-align:left">14:25 該当端末LAN抜線（電源維持）／ 14:30 CISO承認 ／ 14:32 統括責任者が当該VLANを遮断</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>影響範囲・横展開確認</strong></td>
+<td style="text-align:left">住民記録系は別セグメントで異常なし。他課ファイルサーバの異常有無を15:00までに確認中</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>連絡済み機関と時刻</strong></td>
+<td style="text-align:left">14:35 CISO報告 ／ 14:45 県CSIRT・SOCへ第一報 ／ 15:10 保守事業者へログ保全依頼</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>次アクション・担当・期限</strong></td>
+<td style="text-align:left">16:00 対策本部会議（CISO・総務・広報・主管課）／ ICT-BCP発動と紙代替切替え要否を判断</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="section-21">5. よくある疑問（Q&amp;A）</h2>
+<p><strong>Q1. 情報システム担当が兼務1〜2名しかいません。それでもCSIRTを設置できますか？</strong><br />
+A. 設置できます。総務省ポリシーガイドラインおよびJ-LIS「小規模自治体のためのCSIRT構築の手引き」でも、専任部署の新設ではなく「統一的な窓口機能と役割分担の明確化」が重視されています。平時は情報システム係がPoC（係代表メール）を兼ね、有事のみ総務・広報・主管課長を招集する3役割＋有事招集モデルから始め、高度な調査は都道府県CSIRTや外部専門家へ接続する設計にしてください。</p>
+<p><strong>Q2. 規程改正や議会説明に時間がかかります。まず何から着手すべきですか？</strong><br />
+A. 規程の全面改正を待たず、運用面から着手できます。①PoCを係代表アドレスへ変更、②紙・オフラインの緊急連絡網作成、③CISO不在時の遮断判断基準の庁内合意、の3点は現行の情報セキュリティポリシーの枠内でも即日進められます。そのうえで年次のポリシー・実施手順見直し時に明文化してください。</p>
+<p><strong>Q3. 夜間や休日にシステムを止めて、後から「やりすぎだった」と責任を問われませんか？</strong><br />
+A. 担当者が個人判断で止めると心理的負担が大きいため、あらかじめ第2.2節の4条件（不正アクセス判明、運用支障攻撃の継続、マルウェア拡大中、重大被害想定）を庁内で合意し、「条件該当時は統括責任者判断（または緊急時の即時隔離→事後報告）を正当な初動として保護する」旨を緊急時対応計画に明記しておくことが有効です。</p>
+<p><strong>Q4. 外部ベンダとの事前NDA締結には費用がかかりますか？</strong><br />
+A. 一般に秘密保持契約（NDA）のみの締結であれば費用は発生しません（実際の調査・支援を依頼する段階で見積・契約が発生します）。IPAの「情報セキュリティサービス基準適合サービスリスト」等を参考に、都道府県や近隣自治体の支援実績も踏まえて複数候補と平時に連絡ルートを確認しておくと有事の立ち上がりが速くなります。</p>
+<p><strong>Q5. 職員のメール誤送信や書類紛失もCSIRTで扱う必要がありますか？</strong><br />
+A. 総務省ポリシーガイドラインでは、サイバー攻撃に限らず内部職員の過失（誤送信・紛失等）も含めてCSIRTが統一的な窓口となることが想定されています。ただし、すべての事務処理をCSIRTが抱える必要はなく、軽微な誤送信（レベル3）は受付・記録と再発防止の知見蓄積をCSIRTが行い、削除依頼や本人対応は主管課・個人情報保護担当が進める役割分担にすると負荷を抑えられます。</p>
+<p><strong>Q6. ICT-BCPや地方版ASMとはどう使い分け、連携させればよいですか？</strong><br />
+A. 平時の外部公開資産の監視・発見を担うのが「地方版ASM」（<a href="./18_local-asm-operation-guide.html">ガイド18</a>）、異常や通知を受け止めて初動・封じ込め・外部連携を仕切るのが「CSIRT」（本ガイド）、システムが停止した際に代替手段で住民サービスを継続しクリーン復旧させるのが「ICT-BCP」（<a href="./17_cyber-ict-bcp-minimum-and-template-guide.html">ガイド17</a>）です。連絡網とシステム台帳を3つで共通化すると、更新負荷を最小化できます。</p>
+<hr />
+<h2 id="section-22">参考資料・公開出典一覧</h2>
+<p>本ガイドの制度根拠・技術的助言部分は、以下の公開資料（2026年12月31日確認時点）に基づいています。</p>
+<ol>
+<li><strong>総務省</strong>「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定）<br />
+URL: <a href="https://www.soumu.go.jp/main_content/001068239.pdf">https://www.soumu.go.jp/main_content/001068239.pdf</a></li>
+<li><strong>総務省</strong>「2030年を見据えた自治体情報セキュリティ」<br />
+URL: <a href="https://www.soumu.go.jp/main_content/000988540.pdf">https://www.soumu.go.jp/main_content/000988540.pdf</a></li>
+<li><strong>総務省</strong>「地方公共団体におけるICT部門のBCP策定ガイドライン」（令和6年3月改定）<br />
+URL: <a href="https://www.soumu.go.jp/main_content/000941950.pdf">https://www.soumu.go.jp/main_content/000941950.pdf</a></li>
+<li><strong>総務省</strong>「地方公共団体における情報セキュリティ対策（ポータル）」<br />
+URL: <a href="https://www.soumu.go.jp/denshijiti/jyouhou_policy/">https://www.soumu.go.jp/denshijiti/jyouhou_policy/</a></li>
+<li><strong>IPA（独立行政法人情報処理推進機構）</strong>「情報セキュリティサービス基準適合サービスリスト」（経済産業省制度に基づく公表一覧）<br />
+URL: <a href="https://sss-erc.org/iss_books/">https://sss-erc.org/iss_books/</a></li>
+<li><strong>J-LIS（地方公共団体情報システム機構）</strong>「小規模自治体のためのCSIRT構築の手引き」「情報セキュリティインシデント対応ハンドブック（令和5年3月版）」<br />
+※総務省ポリシーガイドライン（令和8年3月27日改定・注12）および総務省資料にて自治体向け参考資料として紹介（LGWAN「情報セキュリティ支援サイト」等で提供）。</li>
+</ol>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>
