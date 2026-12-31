@@ -75,6 +75,7 @@
             <div class="hero-suggestions">
               <span>よく探される語：</span>
               <button type="button" class="chip-btn" data-quick-query="令和8年度">令和8年度研修</button>
+              <button type="button" class="chip-btn" data-quick-query="新入職員向け">新入職員向け研修</button>
               <button type="button" class="chip-btn" data-quick-query="法制度">法制度・施行規則</button>
               <button type="button" class="chip-btn" data-quick-query="自治体ネットワーク">自治体ネットワーク</button>
               <button type="button" class="chip-btn" data-quick-query="Webツール">Webツール</button>
@@ -210,7 +211,7 @@
                   <h3>法制度・ガバナンス</h3>
                   <span class="pill-sub tabular">—件</span>
                 </div>
-                <p>地方自治法・施行規則第16条の3（8項目）、庁内体制、施行に向けた準備と証跡、職員・管理職研修。</p>
+                <p>地方自治法・施行規則第16条の3（8項目）、庁内体制、施行に向けた準備と証跡、一般職員・管理職・新入職員向け研修。</p>
                 <span class="theme-card-link">テーマページを見る →</span>
               </a>
               <a class="theme-card" href="topics/architecture/index.html" data-theme-label="自治体ネットワーク">
@@ -238,7 +239,6 @@
               <button type="button" class="link-more" id="go-all-from-new">研修一覧へ →</button>
             </div>
             <div class="featured-grid" id="home-featured-grid"></div>
-            <p class="section-sub">教材作成者による講義では、自治体での実務経験を踏まえた解説や実演も交えて、より実践的な研修を行うことができます。</p>
           </div>
         </div>
       </section>
@@ -281,7 +281,8 @@
                     <li class="howto-step">
                       <span class="howto-step-num">STEP 3</span>
                       <h3>配布用 HTML・PDF を作成する</h3>
-                      <p>編集画面の「配布用を出力」で閲覧用 HTML を保存できます。PDF が必要な場合はツールバーの「印刷」から「PDF保存用（16:9・余白なし）」または「紙印刷用（A4横・中央配置）」を選び（背景グラフィック有効）出力します。</p>
+                      <p>標準版は「詳細・配布物」の「PDFをダウンロード」から取得できます。リンクがない場合や編集後は、閲覧用 HTML（編集後は「配布用を出力」）の「印刷」で「PDF保存用（16:9）」または「紙印刷用（A4横）」を選び、背景を有効にします。</p>
+                      <p>PDFのURLは再公開時に変わることがあります。共有するときは、<a href="#catalog?type=training">研修一覧</a>のURLと教材名・版（新入職員向けは所要時間も）をお知らせください。</p>
                     </li>
                   </ol>
                 </div>
@@ -300,13 +301,6 @@
                     <a class="link-more" href="https://github.com/LGUG-jp/lg-security-lab/blob/main/planning/roadmap.md" target="_blank" rel="noopener">GitHubで見る →</a>
                   </div>
                   <ul class="roadmap-list">
-                    <li class="roadmap-item">
-                      <div>
-                        <strong>新人職員向けセキュリティ研修</strong>
-                        <span>入庁時の基本ルール・初動対応を学ぶ基礎教材</span>
-                      </div>
-                      <span class="roadmap-issue tabular">#39</span>
-                    </li>
                     <li class="roadmap-item">
                       <div>
                         <strong>新人情シス向け入門シリーズ</strong>
@@ -415,6 +409,7 @@
                 <select id="filter-audience">
                   <option value="all">すべて</option>
                   <option value="一般職員">一般職員</option>
+                  <option value="新人職員">新人職員</option>
                   <option value="管理職・CISO">管理職・CISO</option>
                   <option value="情報システム担当">情報システム担当</option>
                   <option value="調達・監査担当">調達・監査担当</option>

@@ -17,7 +17,7 @@
 
   <section class="quiz-title-band" aria-label="ページタイトル">
     <div class="wrap quiz-title-inner">
-      <div>
+      <div class="quiz-brand">
         <nav class="quiz-breadcrumb" aria-label="パンくずリスト">
           <a href="../index.html">トップ</a>
           <span aria-hidden="true">/</span>
@@ -63,7 +63,7 @@
       <section id="view-setup" class="view" hidden aria-labelledby="setup-heading">
         <div class="setup-intro">
           <h2 id="setup-heading" tabindex="-1">出題条件の設定</h2>
-          <p class="lead-text">対象者・ジャンル・難易度・出題数を選んでテストを開始します。外部通信なしで動作し、学習モード（1問ずつ解説）とテストモード（まとめて採点）を切り替えられます。</p>
+          <p class="lead-text">対象者・ジャンル・難易度・出題数を選んでください。<br>間違えた問題だけ、あとで解き直せます。</p>
         </div>
 
         <div class="disclaimer-box" role="note" aria-label="利用上の注意">
@@ -134,10 +134,10 @@
                 </label>
                 <label class="pill-choice" for="priority-random">
                   <input type="radio" id="priority-random" name="priority" value="random">
-                  <span>完全ランダム</span>
+                  <span>履歴を使わずに抽選</span>
                 </label>
               </div>
-              <p class="field-hint">※複数ジャンル選択時はジャンル均等出題を優先し、各ジャンル内で未出題・誤答を優先します。有限の問題バンクから抽出するため、複数回受験すると同一問題が再出題される場合があります（1回のテスト内では重複しません）。</p>
+              <p class="field-hint">ジャンルごとの問題数をなるべくそろえ、同じ優先順位なら異なる学習目標の問題を優先します。１回の受験で同じ問題は出ませんが、次の受験では再び出ることがあります。</p>
             </fieldset>
 
             <div class="pool-status-bar" id="pool-status-bar" role="status" aria-live="polite"></div>
@@ -201,16 +201,14 @@
             <div id="options-container" class="options-list"></div>
           </fieldset>
 
-          <div class="runner-actions" id="runner-actions">
-            <button type="button" class="btn btn-outline" id="prev-question-btn" hidden>← 前の問題</button>
-            <div class="runner-actions-right">
-              <button type="button" class="btn btn-primary" id="submit-study-btn" hidden>回答を確定する</button>
-              <button type="button" class="btn btn-primary" id="next-question-btn" hidden>次の問題 →</button>
-              <button type="button" class="btn btn-primary" id="finish-test-btn" hidden>採点して結果を見る</button>
-            </div>
-          </div>
+          <section id="study-feedback" class="feedback-panel" tabindex="-1" aria-live="polite" hidden></section>
 
-          <section id="study-feedback" class="feedback-panel" hidden aria-live="polite"></section>
+          <div class="runner-actions" id="runner-actions">
+            <button type="button" class="btn btn-ghost" id="prev-question-btn" hidden>← 前の問題</button>
+            <button type="button" class="btn btn-primary" id="submit-study-btn" hidden>回答を確定する</button>
+            <button type="button" class="btn btn-outline" id="finish-test-btn" hidden>採点して結果を見る</button>
+            <button type="button" class="btn btn-primary" id="next-question-btn" hidden>次の問題 →</button>
+          </div>
         </article>
       </section>
 
@@ -238,6 +236,8 @@
 
         <section class="card result-section" aria-labelledby="genre-stats-heading">
           <h3 id="genre-stats-heading">ジャンル別正答率</h3>
+          <div id="genre-radar" class="genre-radar" hidden></div>
+          <p class="genre-stats-note">出題がなかったジャンルは「未測定」と表示します。出題数が少ない場合の正答率は参考としてご覧ください。</p>
           <div class="table-wrap">
             <table class="stats-table">
               <thead>
@@ -269,6 +269,7 @@
 
   <footer class="app-footer no-print">
     <div class="wrap app-footer-inner">
+      <p>図：研修イラスト集 v1.0（© 2026 LGUG-jp and contributors、CC BY 4.0）</p>
       <p>LG-Security-Lab 理解度テスト共通基盤 — 外部通信なし・閉域／オフライン対応</p>
       <a href="../index.html">LG-Security-Lab ポータルへ戻る</a>
     </div>

@@ -247,7 +247,7 @@ main > footer { margin-top: 3em; color: #435773 }
 </li>
 <li><strong>総務・広報・個人情報保護担当</strong>：
 <ul>
-<li>[ ] 個人情報保護委員会への速報（概ね3〜5日以内）・確報（30日／60日以内）や本人通知を担当する窓口と、CSIRTからの情報連携手順が決まっているか。</li>
+<li>[ ] 個人情報保護委員会への報告や本人通知を担当する窓口と、CSIRTからの情報連携手順が決まっているか。</li>
 <li>[ ] 緊急時対応計画と全庁BCP（災害時BCP）の改定時期や対策本部体制が整合しているか。</li>
 </ul>
 </li>
@@ -331,6 +331,25 @@ main > footer { margin-top: 3em; color: #435773 }
 <li><strong>各課に「情報セキュリティ連絡員（各課の係長級等）」を1名指定する</strong>：インシデント発生時に全職員へ一斉連絡するだけでなく、所管システムへの横展開確認や代替運用への切替えを速やかに進めるため、各課1名の窓口を名簿化しておきます。</li>
 </ul>
 <h3 id="section-9">2.2 遮断・停止の判断基準と不在時ルール</h3>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" role="img">
+  <title>ネットワーク遮断の権限例。不在時の代行条件と報告先は平時に規程で決める。</title>
+  <rect x="6" y="49" width="322" height="162" rx="14" fill="#ffffff" stroke="#184978" stroke-width="2"/>
+  <rect x="12" y="55" width="310" height="43" rx="10" fill="#184978"/>
+  <text x="167" y="84" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">遮断の範囲を確認</text>
+  <text x="167" y="128" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">単一端末の隔離は</text>
+  <text x="167" y="160" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">別の手順で対応</text>
+  <path d="M328 130 H369 V64 H408 M369 130 V196 H408" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M397 55 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="420" y="9" width="412" height="110" rx="14" fill="#ffffff" stroke="#00685f" stroke-width="2"/>
+  <rect x="426" y="15" width="400" height="43" rx="10" fill="#00685f"/>
+  <text x="626" y="44" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">一部区画・公開サーバ</text>
+  <text x="626" y="88" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">CISOが承認し、統括責任者が実施</text>
+  <path d="M397 187 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="420" y="141" width="412" height="110" rx="14" fill="#ffffff" stroke="#89430e" stroke-width="2"/>
+  <rect x="426" y="147" width="400" height="43" rx="10" fill="#89430e"/>
+  <text x="626" y="176" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">全庁・基幹網</text>
+  <text x="626" y="220" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">CISOが決裁し、業務継続の要否を判断</text>
+</svg></div><figcaption>ネットワーク遮断の権限例。不在時の代行条件と報告先は平時に規程で決める。</figcaption></figure>
 <p>初動で最も判断に迷うのが「ネットワークやシステムを止めてよいか」です。総務省ポリシーガイドラインの緊急時対応計画例では、統括情報セキュリティ責任者がネットワーク切断を行う判断基準として、次の4条件が示されています。</p>
 <ol>
 <li><strong>異常なアクセスが継続している、または不正アクセスが判明したとき</strong></li>
@@ -474,7 +493,8 @@ main > footer { margin-top: 3em; color: #435773 }
 <p><strong>忘れやすい「他システムへの横展開確認」</strong>：
 総務省ポリシーガイドラインでもCSIRTの責務として明記されているのが、<strong>「同様のインシデントが他のシステムでも発生していないかの確認指示」</strong>です。1つのサーバや端末の復旧だけで終えず、「同じVPN製品・CMS・ミドルウェアを使っていないか」「同じ管理者パスワードやIDを使い回していないか」「同一セグメントの他端末に不審通信がないか」を必ずチェックリストで潰します。</p>
 <h3 id="section-15">3.3 個人情報保護委員会報告・広報との役割分担</h3>
-<p>個人情報保護法第68条・番号法に基づき、一定要件の個人情報・特定個人情報の漏えい等が生じた場合は、個人情報保護委員会への<strong>速報（概ね3〜5日以内）および確報（30日以内、不正の目的をもって行われたおそれがある場合は60日以内）</strong>、並びに本人への通知が必要です（要件の詳細は <a href="./08_local-government-cybersecurity-governance-guide.html">ガイド08</a> 第4章を参照）。</p>
+<p><strong>発覚時刻と判明した事実を直ちに個人情報保護担当に共有します。</strong> 担当者は個人情報保護法第68条の報告対象かを判断し、速報・確報の起算日と期限を規則で確認します。特定個人情報を含む場合は、番号法に基づく手続も別に確認してください。</p>
+<p>本人通知の要否は報告と分けて判断します。法第68条第2項では、通知が困難で本人の権利利益を保護するための代替措置をとる場合や、法第78条第1項各号の不開示情報が含まれる場合に例外があります。判断理由を記録してください（<a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_administrative/">個人情報保護委員会「行政機関等編」</a>・<a href="./08_local-government-cybersecurity-governance-guide.html">ガイド08</a> 第2.4節）。</p>
 <p>総務省ポリシーガイドラインでも、同委員会への報告手続そのものはCSIRTではなく所管の個人情報保護担当等が行う役割分担が想定されています。有事に混乱しないよう、以下のように境界を決めておきます。</p>
 <ul>
 <li><strong>CSIRTの担当</strong>：発生経緯・技術的影響範囲（対象システム、漏えいの可能性があるデータ種別・件数の技術的根拠、封じ込め状況）の整理と時系列記録の提供。</li>
@@ -551,14 +571,17 @@ main > footer { margin-top: 3em; color: #435773 }
 - J-LIS（自治体CEPTOAR事務局）：[窓口名・TEL・メール]
 - 警察（[都道府県警サイバー犯罪対策課／所轄署]）：[TEL]
 - 主要保守事業者（基幹系／NW／Web）：[事業者名・緊急TEL・契約番号]
-- 事前NDA締結済み外部支援ベンダ：[事業者名・緊急TEL]
-
+## 3. 即時遮断・隔離の判断基準（自団体の規程に合わせて記入）
+以下のいずれかに当たれば、影響範囲を確認し、下記の権限に従って速やかに判断する。
 ## 3. 即時遮断・隔離の判断基準（統括責任者権限）
 以下のいずれかに該当する場合、直ちに隔離・遮断を実施する（CISO不在時は統括責任者判断で先行実施し事後速報）。
 1. 異常なアクセスが継続している、または不正アクセスが判明した
 2. システム運用に著しい支障をきたす攻撃が継続している
 3. ウイルス等の不正プログラムがネットワーク経由で拡大している
-4. 情報資産に係る重大な被害が想定される
+単一端末：情報システム担当が隔離。緊急時は発見職員が課長・係へ電話連絡のうえ実施。電源を切らずにLAN抜線・Wi-Fi遮断。直ちにCSIRT事務局・統括責任者へ報告。
+一部区画・公開サーバ：CISO承認後、統括責任者が遮断。CISO不在時のみ統括責任者が先行判断し、CISOへ速報。
+全庁・基幹網：CISOが決裁。不在時は統括責任者が代行し、直ちにCISOと首長へ報告。
+記録欄：対象［　］理由［　］承認者または代行理由［　］実施時刻［　］報告先・時刻［　］
 
 ※感染疑い端末は「電源を切らずにLAN抜線・Wi-Fi遮断」を原則とする。
 </code></pre>
@@ -590,7 +613,7 @@ main > footer { margin-top: 3em; color: #435773 }
 </tr>
 <tr>
 <td style="text-align:left"><strong>初動措置と実施時刻</strong></td>
-<td style="text-align:left">14:25 該当端末LAN抜線（電源維持）／ 14:32 統括責任者判断で当該VLAN遮断</td>
+<td style="text-align:left">14:25 該当端末LAN抜線（電源維持）／ 14:30 CISO承認 ／ 14:32 統括責任者が当該VLANを遮断</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>影響範囲・横展開確認</strong></td>

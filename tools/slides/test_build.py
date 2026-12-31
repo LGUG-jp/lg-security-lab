@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import shutil
 import subprocess
@@ -12,12 +13,15 @@ import unittest
 from pathlib import Path
 
 from tools.slides import build as slide_build
+from tools.slides.assets import catalog
 
 ROOT = Path(__file__).resolve().parents[2]
 STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
 STARTER_OUT = ROOT / "tools/slides/starter/starter_view.html"
 PATTERNS_SRC = ROOT / "tools/slides/patterns/patterns.src.html"
 PATTERNS_OUT = ROOT / "tools/slides/patterns/patterns_view.html"
+NEWCOMER_SRC = ROOT / "tools/slides/patterns/newcomer.src.html"
+NEWCOMER_OUT = ROOT / "tools/slides/patterns/newcomer_view.html"
 PUB_V11_SRC = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.src.html"
 PUB_V11_OUT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html"
 PUB_V11_EDIT = ROOT / "docs/training/topics/ai-vulnerability/2026/ai-vulnerability-training.html"
@@ -47,6 +51,18 @@ def make_min_manuscript(body: str, meta_extra: str = "") -> str:
 
 
 class SlideBuilderTests(unittest.TestCase):
+    def test_catalog_matches_assets_and_builds_inline(self) -> None:
+        self.assertEqual(catalog.render(), (catalog.ROOT / "catalog.html").read_text(encoding="utf-8"))
+        figures = [catalog.read_svg(path)[1] for path in sorted(catalog.ROOT.glob("*/*.svg"))]
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "figures.src.html"
+            body = '<section class="slide" id="sample">' + "".join(figures) + "</section>"
+            src.write_text(make_min_manuscript(body), encoding="utf-8")
+            for editable in (False, True):
+                deck = slide_build.build_deck(src, editable=editable)
+                for svg in figures:
+                    self.assertIn(svg, deck)
+
     def test_starter_deterministic_and_check(self) -> None:
         first = slide_build.build_deck(STARTER_SRC)
         second = slide_build.build_deck(STARTER_SRC)
@@ -57,8 +73,9 @@ class SlideBuilderTests(unittest.TestCase):
         # Generated starter_view.html must match --check
         rc = slide_build.main(["--check", str(STARTER_SRC), "-o", str(STARTER_OUT)])
         self.assertEqual(rc, 0)
-        rc = slide_build.main(["--check", str(PATTERNS_SRC), "-o", str(PATTERNS_OUT)])
-        self.assertEqual(rc, 0)
+        for src, out in ((PATTERNS_SRC, PATTERNS_OUT), (NEWCOMER_SRC, NEWCOMER_OUT)):
+            with self.subTest(src=src):
+                self.assertEqual(slide_build.main(["--check", str(src), "-o", str(out)]), 0)
 
     def test_check_fails_when_output_tampered(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -182,7 +199,7 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn('data-compose="fill"', built)
         self.assertIn('class="print-rights-sheet"', built)
 
-    def test_published_v1_1_hides_layout_labels_and_uses_density(self) -> None:
+    def test_published_ai_vuln_hides_layout_labels_and_uses_density(self) -> None:
         built = slide_build.build_deck(PUB_V11_SRC)
         self.assertIn('data-show-layout-labels="false"', built)
         for label in ("Comparison型", "Split型", "Process型", "Statement型", "Scenario型", "Explanation型", "Reference型"):
@@ -190,7 +207,7 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn("@layer deck {", built)
         self.assertIn('id="s23" data-compose="fill"', built)
 
-    def test_published_ai_vuln_v1_1_deterministic(self) -> None:
+    def test_published_ai_vuln_deterministic(self) -> None:
         first = slide_build.build_deck(PUB_V11_SRC)
         second = slide_build.build_deck(PUB_V11_SRC)
         self.assertEqual(
@@ -199,7 +216,9 @@ class SlideBuilderTests(unittest.TestCase):
         )
         rc = slide_build.main(["--check", str(PUB_V11_SRC), "-o", str(PUB_V11_OUT)])
         self.assertEqual(rc, 0)
-        self.assertIn('<meta name="lgsl-material-version" content="v1.1">', first)
+        items = json.loads((ROOT / "docs/data/catalog.json").read_text(encoding="utf-8"))["items"]
+        version = next(item["version"] for item in items if item["id"] == "training-ai-vuln-2026")
+        self.assertIn(f'<meta name="lgsl-material-version" content="{version}">', first)
         self.assertIn(f'<meta name="lgsl-foundation-version" content="{slide_build.FOUNDATION_VERSION}">', first)
         self.assertIn('data-show-layout-labels="false"', first)
         self.assertEqual(len(re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', first)), 25)

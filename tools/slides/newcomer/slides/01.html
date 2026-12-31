@@ -1,0 +1,60 @@
+<style>
+  .n01-devices { display:grid; grid-template-columns: 1.5fr 1fr; gap:1em; align-items:center; text-align:center; }
+  .n01-devices svg { display:block; width:100%; height:auto; margin:auto; max-height:300px; }
+  .n01-devices text { fill:#13344a; font:bold 16px sans-serif; }
+  .n01-mouse { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1em; margin-top:1em; }
+  .n01-mouse svg { width:2.4em; vertical-align:middle; }
+  .n01-state { margin-top:.45em; padding:.5em; background:#edf4f6; border-top:4px solid #00685f; }
+  .n01-state b { display:block; color:#00685f; }
+  .n01-list { display:flex; flex-wrap:wrap; gap:.5em 1em; align-items:center; padding:.5em; border:2px solid #adc4cd; }
+  .n01-list svg { width:1.6em; }
+  .n01-list b { background:#13344a; color:white; padding:.2em .6em; }
+  @media screen and (max-width: 960px) {
+    :is([data-view="study"], .no-js) :is(.n01-devices,.n01-mouse) { grid-template-columns: minmax(0,1fr); }
+  }
+</style>
+<section class="slide" id="n01" data-layout="Free" data-title="01｜パソコンの基本操作と名称" data-note="画面と本体を区別し、ノートパソコンではタッチパッドの位置を示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">01　第1章　パソコンの基礎知識</div>
+    <h2 class="slide-title">パソコンの基本操作と名称</h2>
+    <p class="slide-lead">手元のパソコンで、文字を入力する部分と、画面上のポインターを動かす部分を探しましょう。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n01-devices">
+      <div><b>デスクトップパソコン</b><svg viewBox="0 0 340 133" role="img" ><title>デスクトップの模式図。左は本体、中央は画面、下にキーボード、右にマウス。</title>
+<g stroke="#204758" fill="#dce9ec" stroke-width="2.4" stroke-linejoin="round"><rect x="15" y="37" width="43" height="63" rx="4"/><path d="M22 47h29m-29 7h29"/><circle cx="36" cy="89" r="3" fill="#007965"/><rect x="83" y="24" width="118" height="62" rx="3"/><rect x="89" y="30" width="106" height="49" fill="#c4e7e6"/><path d="M135 87v8h-12m12 0h25m-13 0v-8"/><path d="M87 102h112l8 15H78Z"/><path d="M91 108h102" stroke-dasharray="5 3"/><rect x="231" y="84" width="22" height="32" rx="10"/><path d="M242 84v10m-10 1h20"/></g>
+<g stroke="#70939e" stroke-width="1.4" fill="none"><path d="M37 21v16M143 15v10M206 110h7v16h6M253 99h14"/></g><text x="14" y="19">本体</text><text x="125" y="15">画面</text><text x="220" y="132">キーボード</text><text x="271" y="104">マウス</text></svg></div>
+      <div><b>ノートパソコン</b><svg viewBox="0 0 248 142" role="img" ><title>ノートパソコン。画面の下にキーボードがあり、その手前中央のタッチパッドを緑色で表示。</title>
+<g stroke="#274d5e" stroke-width="3" stroke-linejoin="round">
+ <rect x="41" y="7" width="166" height="88" rx="6" fill="#dce9ed"/>
+ <rect x="48" y="14" width="152" height="73" rx="2" fill="#c6e7e7"/>
+ <circle cx="124" cy="10.5" r="1.4" fill="#456b7b" stroke="none"/>
+ <path d="M41 95H207L235 130H13Z" fill="#e5eef0"/>
+ <path d="M13 130H235L229 136H19Z" fill="#b3cad0"/>
+ <path d="M50 100H198L207 113H41Z" fill="#c2d1d5" stroke-width="1.4"/>
+ <path d="M51 104H197m-149 4h153m-82-8-1 13m14-13 1 13m-26-13-3 13m46-13 3 13m-59-13-4 13m-10-13-5 13m87-13 3 13m10-13 4 13m10-13 5 13m-126-13-5 13" stroke-width="1.05" stroke="#64818c"/>
+ <path d="M105 116H143L148 127H100Z" fill="#59b8a8" stroke="#005d53" stroke-width="2.4"/>
+</g></svg>キーボードの手前が<br><strong>タッチパッド</strong>です。</div>
+    </div>
+    <div class="n-band">キーボードの操作例　<b>Tab</b> で次の入力欄に移動し、<b>Esc</b> で開いたメニューを閉じます。</div>
+  </div>
+  <footer class="slide-foot"><span>タッチパッドでも、マウスと同じようにポインターを動かせます。</span><span class="slide-num"></span></footer>
+</section>
+
+<section class="slide" id="n01-mouse" data-layout="Free" data-title="01｜フォルダーで選ぶ・調べる・開く" data-note="左を１回押しただけでは開かないことと、右クリックから種類を確認できることを示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">01　第1章　パソコンの基礎知識</div>
+    <h2 class="slide-title">フォルダーで選ぶ・調べる・開く</h2>
+    <p class="slide-lead">Windows の標準設定を想定した模式図です。受付表を操作したときの画面の違いを比べましょう。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n01-list"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M2 3h8l3 3h11v12H2z" fill="#f3cc6c" stroke="#946f28" stroke-width="1.4"/></svg>研修用フォルダー　｜　名前 <b>受付表.xlsx</b> 案内文.docx</div>
+    <div class="n01-mouse">
+      <div data-step="1"><svg class="mouse-mini" viewBox="0 0 48 38" aria-hidden="true" focusable="false"><rect x="3" y="2" width="21" height="33" rx="9.5" fill="white" stroke="#21465a" stroke-width="2"/><path d="M5 13V11Q5 4 12 4v9Z" fill="#007a68"/><path d="M6 10l5-5m-5 8 6-6" stroke="#d1efe8" stroke-width="1" fill="none"/><path d="M13.5 3v11M3.8 14h19.4" fill="none" stroke="#21465a" stroke-width="1.4"/><circle cx="34" cy="11" r="8" fill="#e5f1ee" stroke="#17685c" stroke-width="1.3"/><text x="34" y="14.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#00594d">1</text></svg><strong>左を 1 回｜選ぶ</strong><div class="n01-state"><b>受付表.xlsx を選択中</b>名前を確認します。<br>まだ開いていません。</div></div>
+      <div data-step="2"><svg class="mouse-mini" viewBox="0 0 48 38" aria-hidden="true" focusable="false"><rect x="3" y="2" width="21" height="33" rx="9.5" fill="white" stroke="#21465a" stroke-width="2"/><path d="M14 4Q22 4 22 11v2h-8Z" fill="#007a68"/><path d="M15 9l3-3m-3 7 6-6" stroke="#d1efe8" stroke-width="1" fill="none"/><path d="M13.5 3v11M3.8 14h19.4" fill="none" stroke="#21465a" stroke-width="1.4"/><circle cx="34" cy="11" r="8" fill="#e5f1ee" stroke="#17685c" stroke-width="1.3"/><text x="34" y="14.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#00594d">1</text></svg><strong>右を 1 回｜調べる</strong><div class="n01-state"><b>開く　／　プロパティ</b>メニューの「プロパティ」で種類やサイズを確認します。</div></div>
+      <div data-step="3"><svg class="mouse-mini" viewBox="0 0 48 38" aria-hidden="true" focusable="false"><rect x="3" y="2" width="21" height="33" rx="9.5" fill="white" stroke="#21465a" stroke-width="2"/><path d="M5 13V11Q5 4 12 4v9Z" fill="#007a68"/><path d="M6 10l5-5m-5 8 6-6" stroke="#d1efe8" stroke-width="1" fill="none"/><path d="M13.5 3v11M3.8 14h19.4" fill="none" stroke="#21465a" stroke-width="1.4"/><circle cx="34" cy="11" r="8" fill="#e5f1ee" stroke="#17685c" stroke-width="1.3"/><text x="34" y="14.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#00594d">2</text></svg><strong>左を素早く 2 回</strong><div class="n01-state"><b>Excel｜受付表.xlsx</b>ダブルクリックで受付表を開いた状態です。</div></div>
+    </div>
+    <div class="n-band">受付表の末尾の <b>.xlsx</b> はファイルの種類を示す「拡張子」です。</div>
+  </div>
+  <footer class="slide-foot"><span>Web のリンクは 1 回で開くことがあります。リンク先を見るだけならクリックせず、ポインターを合わせます。</span><span class="slide-num"></span></footer>
+</section>

@@ -399,6 +399,37 @@ ICT部門主導で少額・低負荷に実施できる最低限の基盤。重�
 <li><strong>代替機器接続時のセキュリティ要件</strong>：総務省ICT-BCPガイドライン（ステップ15）が指摘するとおり、代替PCや予備機器を接続する際は、マルウェアスキャン済みであること、不要なネットワークセグメントへ直結しないこと、入退室管理や利用ログの記録を残すことを徹底します。</li>
 </ol>
 <h3 id="section-11">2.4 紙・手作業の代替運用と「二重登録・データ不整合」を防ぐ実務</h3>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" role="img">
+  <title>窓口の再開例。安全確認と承認を済ませてから、本稼働と紙の受付分の突合に進む。</title>
+  <rect x="4" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#184978" stroke-width="2"/>
+  <rect x="10" y="72" width="236" height="43" rx="10" fill="#184978"/>
+  <text x="128" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">停止中</text>
+  <text x="128" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">紙で受け付け</text>
+  <text x="128" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">連番で原本を管理</text>
+  <text x="128" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">入力待ちを記録</text>
+  <circle cx="128" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="128" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">1</text>
+  <rect x="296" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#00685f" stroke-width="2"/>
+  <rect x="302" y="72" width="236" height="43" rx="10" fill="#00685f"/>
+  <text x="420" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">再開前</text>
+  <text x="420" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">安全と動作を確認</text>
+  <text x="420" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">データを照合</text>
+  <text x="420" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">CISOが承認</text>
+  <circle cx="420" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="420" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">2</text>
+  <path d="M154 32 H388" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M377 23 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="588" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#89430e" stroke-width="2"/>
+  <rect x="594" y="72" width="236" height="43" rx="10" fill="#89430e"/>
+  <text x="712" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">再開後</text>
+  <text x="712" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">再開時刻を記録</text>
+  <text x="712" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">住民に周知</text>
+  <text x="712" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">紙の分を入力・突合</text>
+  <circle cx="712" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="712" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">3</text>
+  <path d="M446 32 H680" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M669 23 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+</svg></div><figcaption>窓口の再開例。安全確認と承認を済ませてから、本稼働と紙の受付分の突合に進む。</figcaption></figure>
 <p>サイバー攻撃で最も現場が疲弊するのは、システム停止中そのものよりも<strong>「システムが復旧した後、紙で受け付けた数百〜数千件のデータを戻す作業（復帰フェーズ）」</strong>です。事前に次の4ルールを決めておくだけで、復帰時の混乱を大幅に減らせます（プロジェクト実務提案）。</p>
 <ol>
 <li><strong>紙受付票の「通し番号（連番）」ルールを統一する</strong>：停止中に使う紙様式（届出、申請、相談、収納、決裁）には、必ず右上に <code>YYYYMMDD-課略称-001</code> のように日付＋連番を記入します。</li>
@@ -461,7 +492,7 @@ RTO、RPO、バックアップ隔離状況、保守緊急連絡先、紙代替�
 - **発災〜1時間（封じ込め・第一報）**：端末／セグメント隔離（電源原則維持）、CISO・SOC・県CSIRT・J-LIS・保守事業者へ第一報、ログ保全依頼。
 - **1〜6時間（影響把握・発動判断）**：影響システム特定、他システム横展開確認、ICT-BCP発動決定、住民向け第1報（代替周知手段を使用）。
 - **6〜24時間（代替運用開始・復旧計画）**：主管課による紙代替運用開始（連番管理）、専門家・保守事業者と侵害経路調査・クリーン復旧計画の策定。
-- **1日〜数週間（クリーン復旧・復帰）**：侵入経路遮断確認 → 感染前バックアップ検証 → クリーン環境へリストア → 業務テスト → 紙データの再入力・2名突合 → 通常運用再開。
+- **1日〜数週間（クリーン復旧・復帰）**：侵入経路遮断確認 → 感染前バックアップ検証 → クリーン環境へリストア → 業務テスト → CISO承認・本稼働再開 → 住民周知 → 紙データの再入力・2名突合。
 
 ## 5. 代替運用（紙・手作業）および復帰時突合ルール
 - 停止中の紙受付票には必ず「日付（YYYYMMDD）-課略称-3桁連番」を記入する。
@@ -474,7 +505,11 @@ RTO、RPO、バックアップ隔離状況、保守緊急連絡先、紙代替�
 - [ ] 復元元バックアップが感染前のクリーンな時点であり、マルウェア検査を通過したか
 - [ ] 代替機器・復旧サーバに最新のセキュリティパッチとEDR/ウイルス対策が適用されているか
 - [ ] 監視強化（ログ収集・SOC監視再開）の状態で段階的にネットワーク接続したか
-- [ ] CISOの最終承認を得て業務再開・住民周知を行ったか
+- [ ] 主管課が動作とデータの整合性を確認し、CISOが再開を承認したか（承認者・日時：　　　）
+
+## 再開後の記録
+- [ ] 実際の再開時刻と住民への周知内容・日時を記録したか
+- [ ] 紙の受付分を再入力し、原本と突合したか
 </code></pre>
 <hr />
 <h2 id="section-16">4. 形骸化を防ぐ訓練と定期見直し</h2>

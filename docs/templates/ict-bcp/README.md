@@ -1,8 +1,8 @@
 # 自治体向け サイバー攻撃想定 ICT-BCP 最小構成ひな型セット（第1.0版）
 
-> **配布元**：LGUG-jp「LG-Security-Lab」（[https://github.com/LGUG-jp/lg-security-lab](https://github.com/LGUG-jp/lg-security-lab)）  
-> **関連ガイド**：[サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド（17）](../../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.md) ／ [自治体CSIRT 立ち上げ・運用 実務ガイド（14）](../../guides/governance/14_municipal-csirt-setup-and-operation-guide.md)  
-> **版・情報基準日**：第1.0版 ／ 2026年（令和8年）12月31日  
+> **配布元**：LGUG-jp「LG-Security-Lab」（[https://github.com/LGUG-jp/lg-security-lab](https://github.com/LGUG-jp/lg-security-lab)）\
+> **関連ガイド**：[サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド（17）](../../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.md) ／ [自治体CSIRT 立ち上げ・運用 実務ガイド（14）](../../guides/governance/14_municipal-csirt-setup-and-operation-guide.md)\
+> **版・情報基準日**：第1.0版 ／ 2026年（令和8年）12月31日\
 > **ライセンス**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 本フォルダは、少人数・兼務体制の自治体がランサムウェア等のサイバー攻撃を想定した **最小構成のICT-BCP（業務継続計画）** を短期間で立ち上げるためのひな型および台帳テンプレートを収録しています。いずれも全国一律の法定様式ではなく、各自治体の体制・システム構成・全庁BCPに合わせて `[自団体で設定]` 箇所を書き換えて使う前提です。

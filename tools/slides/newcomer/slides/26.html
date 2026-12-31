@@ -1,0 +1,73 @@
+<style>
+  .n26-route { display:grid; grid-template-columns:1.24fr 3em repeat(3,1fr); gap:.45em; align-items:start; overflow-wrap:anywhere; }
+  .n26-window { border:2px solid #325369; border-radius:.45em; min-width:0; }
+  .n26-bar { background:#13344a; color:white; padding:.38em .55em; border-radius:.32em .32em 0 0; font-weight:700; }
+  .n26-window:first-child .n26-bar { background:#00685f; }
+  .n26-meta, .n26-window [data-panel] { padding:.4em .55em; border-top:2px solid #b3ced6; }
+  .n26-meta { background:#eef4f7; font-size:.92em; }
+  .n26-window b { display:block; color:#00685f; }
+  .n26-window mark { color:#842e00; background:#fff0ce; border-bottom:2px solid currentColor; }
+  .n26-arrow { align-self:center; color:#13344a; text-align:center; font-weight:700; }
+  .n26-arrow svg { display:block; width:100%; }
+  .n26-band { margin:0; color:#733000; background:#fff3da; padding:.4em .75em; font-weight:700; }
+  @media screen {
+    .js-ready[data-view="present"] .n26-window { min-height:380px; font-size:23px; }
+    .js-ready[data-view="present"] #n26:has(input[value="think"]:checked) .n26-window:not(:first-child)::after { content:"ほかの 2 人のアドレスは見える？"; display:block; padding:1em .55em; color:#733000; }
+    :is([data-view="study"],.no-js) .n26-route { grid-template-columns:1fr; }
+    :is([data-view="study"],.no-js) .n26-arrow svg { width:2em; margin:auto; transform:rotate(90deg); }
+  }
+  @media print {
+    .n26-route { font-size:21px; line-height:1.22; }
+    .n26-window [data-panel] { padding:.25em .5em; }
+  }
+</style>
+<section class="slide" id="n26" data-compose="top" data-layout="Free" data-title="26｜宛先と受信画面" data-note="青木さんには誰のアドレスが見えるか予想してもらい、To、Cc、Bcc を切り替えます。伊藤さんと上田さんの画面も比べます。差出人は事務局（desk@example.org）です。本文にほかの人のアドレスを書いたり、名簿を添付したりしていないか確認します。">
+  <header class="slide-head">
+    <div class="slide-kicker">26　第6章　電子メールとファイル共有</div>
+    <h2 class="slide-title">To・Cc・Bcc で、受信者に見える宛先はどう変わりますか？</h2>
+    <p class="slide-lead">事務局から、互いに面識のない申込者 3 人に「市民講座の日程変更」を一斉に知らせます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-demo">
+      <div class="n-switch" role="group" aria-label="申込者 3 人を入れる欄">
+        <label><input type="radio" name="n26" value="think" checked>考える</label>
+        <label><input type="radio" name="n26" value="to">To</label>
+        <label><input type="radio" name="n26" value="cc">Cc</label>
+        <label><input type="radio" name="n26" value="bcc">Bcc</label>
+      </div>
+      <div class="n26-route" aria-live="polite">
+        <div class="n26-window">
+          <div class="n26-bar">事務局｜送信画面</div>
+          <div class="n26-meta">差出人　desk@example.org<br>件名　市民講座の日程変更</div>
+          <div data-panel="to"><b>To　主な宛先</b>aoki@example.net<br>ito@example.net<br>ueda@example.net</div>
+          <div data-panel="cc">To　desk@example.org<b>Cc　情報を共有する相手</b>aoki@example.net<br>ito@example.net<br>ueda@example.net</div>
+          <div data-panel="bcc">To　desk@example.org<b>Bcc　宛先を隠して送る相手</b>aoki@example.net<br>ito@example.net<br>ueda@example.net</div>
+        </div>
+        <div class="n26-arrow">送信<svg viewBox="0 0 80 54" aria-hidden="true"><path d="M2 19H49V3L78 27 49 51V35H2Z" fill="currentColor"/></svg></div>
+        <div class="n26-window">
+          <div class="n26-bar">青木さん｜受信画面</div>
+          <div class="n26-meta">自分のアドレス<br>aoki@example.net</div>
+          <div data-panel="to">To　aoki@example.net<br><mark>ito@example.net</mark><br><mark>ueda@example.net</mark><b>伊藤・上田の宛先が見える</b></div>
+          <div data-panel="cc">To　desk@example.org<br>Cc　aoki@example.net<br><mark>ito@example.net</mark><br><mark>ueda@example.net</mark><b>伊藤・上田の宛先が見える</b></div>
+          <div data-panel="bcc">To　desk@example.org<br>Cc　なし<b>Bcc で届いた場合</b>伊藤・上田のアドレスは見えません。</div>
+        </div>
+        <div class="n26-window">
+          <div class="n26-bar">伊藤さん｜受信画面</div>
+          <div class="n26-meta">自分のアドレス<br>ito@example.net</div>
+          <div data-panel="to">To　<mark>aoki@example.net</mark><br>ito@example.net<br><mark>ueda@example.net</mark><b>青木・上田の宛先が見える</b></div>
+          <div data-panel="cc">To　desk@example.org<br>Cc　<mark>aoki@example.net</mark><br>ito@example.net<br><mark>ueda@example.net</mark><b>青木・上田の宛先が見える</b></div>
+          <div data-panel="bcc">To　desk@example.org<br>Cc　なし<b>Bcc で届いた場合</b>青木・上田のアドレスは見えません。</div>
+        </div>
+        <div class="n26-window">
+          <div class="n26-bar">上田さん｜受信画面</div>
+          <div class="n26-meta">自分のアドレス<br>ueda@example.net</div>
+          <div data-panel="to">To　<mark>aoki@example.net</mark><br><mark>ito@example.net</mark><br>ueda@example.net<b>青木・伊藤の宛先が見える</b></div>
+          <div data-panel="cc">To　desk@example.org<br>Cc　<mark>aoki@example.net</mark><br><mark>ito@example.net</mark><br>ueda@example.net<b>青木・伊藤の宛先が見える</b></div>
+          <div data-panel="bcc">To　desk@example.org<br>Cc　なし<b>Bcc で届いた場合</b>青木・伊藤のアドレスは見えません。</div>
+        </div>
+      </div>
+      <p class="n26-band">Bcc でも本文や添付の名簿は全員に届きます。少人数なら、個別に送ることも検討します。</p>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>架空のメールです。一斉送信には職場のルールに沿って一斉配信システムや Bcc を使います。</span><span class="slide-num"></span></footer>
+</section>
