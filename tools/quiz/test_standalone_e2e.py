@@ -329,12 +329,21 @@ def verify_standalone_file_protocol(browser_bin: str, html_path: Path) -> dict[s
                     modeTestChecked: document.getElementById('mode-test').checked,
                     badge: document.getElementById('bank-version-badge').textContent,
                     questionCount: window.__LG_QUIZ_STANDALONE__.questions.length,
+                    breakdown: Array.from(document.querySelectorAll('.genre-counts li'),
+                        li => [li.querySelector('span').textContent, parseInt(li.querySelector('b').textContent, 10)]),
+                    genres: window.__LG_QUIZ_STANDALONE__.manifest.genres,
+                    questionGenres: window.__LG_QUIZ_STANDALONE__.questions.map(q => q.genre),
                 }))()""",
                 await_promise=False,
             )
             assert not init_info["hasFileNotice"], "単体配布版に file-protocol-notice が含まれています"
             assert init_info["modeTestChecked"], "出力時に指定したテストモードが初期選択されていません"
             assert init_info["questionCount"] == 10, f"収録問題数が期待と異なります: {init_info['questionCount']}"
+            expected_counts = {
+                genre["label"]: init_info["questionGenres"].count(genre["id"])
+                for genre in init_info["genres"] if genre["id"] in init_info["questionGenres"]
+            }
+            assert dict(init_info["breakdown"]) == expected_counts, "開始画面のジャンル内訳が収録問題と不一致"
 
             # 2. テストモードで全10問回答（前半5問は正解、後半5問は意図的に最初の不正解を選択して誤答を作る）
             eval_js(cdp, "document.getElementById('start-quiz-btn').focus()")

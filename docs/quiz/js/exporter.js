@@ -122,8 +122,13 @@ export function buildStandaloneHtml({
 
   const audienceLabel = audience === "all" ? "すべて" : audienceMap.get(audience) || audience;
   const difficultyLabel = difficulty === "all" ? "すべて" : difficultyMap.get(difficulty) || difficulty;
-  const genreLabels = genreIds.map((id) => genreMap.get(id) || id);
-  const modeLabel = mode === "test" ? "テストモード" : "学習モード";
+  const counts = new Map();
+  for (const { genre } of questions) {
+    counts.set(genre, (counts.get(genre) || 0) + 1);
+  }
+  const breakdown = Array.from(counts, ([id, count]) =>
+    `<li><span>${escapeHtml(genreMap.get(id) || id)}</span><b>${count} 問</b></li>`
+  ).join("");
   const exportDateStr = formatJapaneseDate(exportedAt);
   const bankVersion = manifest.bank_version || "";
 
@@ -180,6 +185,7 @@ export function buildStandaloneHtml({
   <meta name="text-scale" content="scale">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
   <title>自治体情報セキュリティ 理解度テスト（配布版）｜LG-Security-Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f3a'/%3E%3Cpath fill='%2338d9f5' d='M16 3 27 7v8q0 9-11 14Q5 24 5 15V7Z'/%3E%3Cpath fill='none' stroke='%230b1f3a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' d='m10.5 15.5 4 4 7-8'/%3E%3C/svg%3E">
   <style>
 ${inlineCss}
   </style>
@@ -187,15 +193,15 @@ ${inlineCss}
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
 
-  <section class="quiz-title-band" aria-label="ページタイトル">
+  <header class="quiz-title-band offline-band">
     <div class="wrap quiz-title-inner">
-      <div>
-        <p class="standalone-kicker">LG-Security-Lab 配布用単一HTML版（オフライン・外部通信なし）</p>
+      <div class="quiz-brand">
+        <p class="standalone-kicker">LG-Security-Lab <span>オフライン版</span></p>
         <h1>自治体情報セキュリティ 理解度テスト</h1>
       </div>
-      <span class="version-pill tabular" id="bank-version-badge">問題バンク v${escapeHtml(bankVersion)}（収録 ${questions.length} 問）</span>
+      <span class="version-pill tabular" id="bank-version-badge">問題バンク v${escapeHtml(bankVersion)}</span>
     </div>
-  </section>
+  </header>
 
   <main id="main" tabindex="-1">
     <div class="wrap">
@@ -220,52 +226,48 @@ ${inlineCss}
       <!-- VIEW 1: SETUP (STANDALONE START) -->
       <section id="view-setup" class="view" hidden aria-labelledby="setup-heading">
         <div class="setup-intro">
-          <h2 id="setup-heading" tabindex="-1">理解度テストの開始</h2>
-          <p class="lead-text">収録された ${questions.length} 問を、開くたび・受験するたびに問題順と選択肢順（固定順問題を除く）をシャッフルして出題します。</p>
+          <h2 id="setup-heading" tabindex="-1">研修のポイントを復習</h2>
+          <p class="lead-text">日々の業務でどう判断するか、問題を解いて確かめましょう。<br>間違えた問題だけ、あとで解き直せます。</p>
         </div>
 
-        <div class="disclaimer-box" role="note" aria-label="利用上の注意">
-          <strong>自己学習・研修後の理解確認用です：</strong>
-          採点・解説はすべてブラウザ内で完結し、外部通信およびブラウザへの履歴保存は行いません。
+        <div class="offline-start">
+          <form id="setup-form" class="card standalone-start-card">
+
+            <fieldset class="field-group">
+              <legend>受験モードを選ぶ</legend>
+              <div class="radio-card-row">
+                <label class="choice-card" for="mode-study">
+                  <input type="radio" id="mode-study" name="mode" value="study"${studyCheckedAttr}>
+                  <span class="choice-card-body">
+                    <strong>学習モード</strong>
+                    <span>１問ずつ、答えと解説を確認</span>
+                  </span>
+                </label>
+                <label class="choice-card" for="mode-test">
+                  <input type="radio" id="mode-test" name="mode" value="test"${testCheckedAttr}>
+                  <span class="choice-card-body">
+                    <strong>テストモード</strong>
+                    <span>最後にまとめて採点・復習</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-lg" id="start-quiz-btn">全${questions.length}問を始める<span aria-hidden="true"> →</span></button>
+            <p class="offline-note">受験ごとに問題と選択肢の順番が変わります（固定順の選択肢を除く）。</p>
+          </form>
+
+          <section class="card quiz-contents" aria-labelledby="contents-heading">
+            <h3 id="contents-heading">出題内容</h3>
+            <ul class="genre-counts tabular">${breakdown}</ul>
+            <dl class="offline-facts">
+              <div><dt>対象者</dt><dd>${escapeHtml(audienceLabel)}</dd></div>
+              <div><dt>難易度</dt><dd>${escapeHtml(difficultyLabel)}</dd></div>
+              <div><dt>作成日</dt><dd>${escapeHtml(exportDateStr)}</dd></div>
+            </dl>
+          </section>
         </div>
-
-        <form id="setup-form" class="card setup-card standalone-start-card">
-          <dl class="standalone-meta-grid">
-            <div><dt>収録問題数</dt><dd class="tabular">${questions.length} 問</dd></div>
-            <div><dt>対象者</dt><dd>${escapeHtml(audienceLabel)}</dd></div>
-            <div><dt>難易度</dt><dd>${escapeHtml(difficultyLabel)}</dd></div>
-            <div><dt>既定の受験モード</dt><dd>${escapeHtml(modeLabel)}</dd></div>
-            <div class="standalone-meta-wide"><dt>対象ジャンル</dt><dd>${escapeHtml(genreLabels.join(" ／ "))}</dd></div>
-            <div><dt>問題バンク版</dt><dd class="tabular">v${escapeHtml(bankVersion)}</dd></div>
-            <div><dt>配布ファイル作成日</dt><dd class="tabular">${escapeHtml(exportDateStr)}</dd></div>
-          </dl>
-
-          <fieldset class="field-group">
-            <legend>受験モード</legend>
-            <div class="radio-card-row">
-              <label class="choice-card" for="mode-study">
-                <input type="radio" id="mode-study" name="mode" value="study"${studyCheckedAttr}>
-                <span class="choice-card-body">
-                  <strong>学習モード</strong>
-                  <span>1問回答するごとに正誤と解説を確認できます</span>
-                </span>
-              </label>
-              <label class="choice-card" for="mode-test">
-                <input type="radio" id="mode-test" name="mode" value="test"${testCheckedAttr}>
-                <span class="choice-card-body">
-                  <strong>テストモード</strong>
-                  <span>全問回答後にまとめて採点・解説を確認します</span>
-                </span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="pool-status-bar" id="pool-status-bar" role="status" aria-live="polite">収録されている ${questions.length} 問を出題します。</div>
-
-          <div class="setup-submit-row">
-            <button type="submit" class="btn btn-primary btn-lg" id="start-quiz-btn">テストを開始する</button>
-          </div>
-        </form>
+        <p class="offline-note">自己学習・研修後の復習用です。外部通信は行わず、ブラウザに学習履歴を保存しません。</p>
       </section>
 
       <!-- VIEW 2: RUNNER -->

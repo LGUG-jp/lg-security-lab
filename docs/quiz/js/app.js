@@ -167,17 +167,18 @@ function showConfirmDialog({ title, message, okLabel = "続行する", cancelLab
   });
 }
 
-function switchView(viewName) {
+function switchView(viewName, { initial = false } = {}) {
   el.viewSetup.hidden = viewName !== "setup";
   el.viewRunner.hidden = viewName !== "runner";
   el.viewResult.hidden = viewName !== "result";
 
   const titles = {
-    setup: "出題条件の設定｜理解度テスト｜LG-Security-Lab",
+    setup: isStandalone ? "受験モードの選択｜理解度テスト｜LG-Security-Lab" : "出題条件の設定｜理解度テスト｜LG-Security-Lab",
     runner: "受験中｜理解度テスト｜LG-Security-Lab",
     result: "テスト結果｜理解度テスト｜LG-Security-Lab",
   };
   document.title = titles[viewName] || "理解度テスト｜LG-Security-Lab";
+  if (initial) return;
 
   const focusTarget =
     viewName === "setup"
@@ -277,7 +278,7 @@ function applyLoadedBank(manifest, approvedQuestions, { hasManifestCounts = fals
   const totalCount = getTotalApprovedCount();
   if (el.bankVersionBadge) {
     el.bankVersionBadge.textContent = isStandalone
-      ? `問題バンク v${manifest.bank_version}（収録 ${totalCount} 問）`
+      ? `問題バンク v${manifest.bank_version}`
       : `問題バンク v${manifest.bank_version}（全${totalCount}問）`;
   }
   el.loading.hidden = true;
@@ -289,7 +290,7 @@ function applyLoadedBank(manifest, approvedQuestions, { hasManifestCounts = fals
     renderHistoryPanel();
   }
   updatePoolStatus();
-  switchView("setup");
+  switchView("setup", { initial: true });
   announce(`問題データを読み込みました。全${totalCount}問が利用可能です。`);
 }
 
@@ -450,13 +451,6 @@ function getCurrentMatchingCount() {
 function updatePoolStatus() {
   if (!el.poolStatusBar) return;
   el.poolStatusBar.classList.remove("is-warn", "is-error");
-
-  if (isStandalone) {
-    const total = state.allQuestions.length;
-    el.poolStatusBar.textContent = `収録されている ${total} 問を出題します（開くたびに問題順・選択肢順をシャッフルします）。`;
-    if (el.startQuizBtn) el.startQuizBtn.disabled = total === 0;
-    return;
-  }
 
   const matchingCount = getCurrentMatchingCount();
   const count = state.config.count;
