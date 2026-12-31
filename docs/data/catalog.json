@@ -848,11 +848,11 @@
         "advisor"
       ],
       "theme": "ai-vulnerability",
-      "version": "第3.4版",
+      "version": "第3.5版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-26",
-      "reference_date": "2026-12-17",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-31",
       "published": true,
       "featured": false,
       "format_label": "HTML閲覧・印刷対応 / Markdown",
@@ -1007,11 +1007,11 @@
         "advisor"
       ],
       "theme": "ai-vulnerability",
-      "version": "第2.4版",
+      "version": "第2.5版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-26",
-      "reference_date": "2026-12-17",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-31",
       "published": true,
       "featured": false,
       "format_label": "HTML閲覧・印刷対応 / Markdown",
@@ -1061,11 +1061,11 @@
         "manager"
       ],
       "theme": "ai-vulnerability",
-      "version": "第2.4版",
+      "version": "第2.5版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-26",
-      "reference_date": "2026-12-17",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-31",
       "published": true,
       "featured": false,
       "format_label": "HTML閲覧・印刷対応 / Markdown",
@@ -1716,6 +1716,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "実務ガイド",
+      "title": "AI脆弱性診断ガイド（01・04・05）を更新し、閉域重要システムの段階整理と外部委託仕様書6要件を補強",
+      "summary": "公開系に加え閉域を含む機密性2・3の重要システムまで対象が広がる場合の4区分段階整理、標準パッケージ・SaaS事業者への計画照会・報告書提示依頼フレーズ、およびAI脆弱性診断を外部委託する際の仕様書チェック6項目（誤検知除外・モデル/リージョン事前承認・学習不使用・バックアップ含む削除報告・海外推論時コード非閲覧確認・重大脆弱性速報）を実務提案として追加しました。",
+      "item_id": "guide-01-ai-vuln-hearing"
+    },
     {
       "date": "2026-12-28",
       "label": "研究・実務ガイド",
