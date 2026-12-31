@@ -138,11 +138,12 @@ test("buildSessionQuestions caps count and marks shortfall when pool is smaller 
     genres: ["governance"],
     difficulty: "all",
   });
+  const requestedCount = govOnly.length + 1;
   const session = buildSessionQuestions(govOnly, {
-    count: 50,
+    count: requestedCount,
     rng: makeSeededRng(7),
   });
-  assert.equal(session.requestedCount, 50);
+  assert.equal(session.requestedCount, requestedCount);
   assert.equal(session.actualCount, govOnly.length);
   assert.equal(session.shortfall, true);
 });
