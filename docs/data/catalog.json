@@ -244,7 +244,7 @@
       "id": "training-management-2026",
       "title": "令和8年度 管理職向け情報セキュリティ研修",
       "short_note": "全21枚・個人受講20〜30分",
-      "summary": "部長級・課長級等を対象に、日頃の指示や完了確認、事故時の初動判断を架空事例で学ぶ全国自治体共通版の研修スライド。編集可能版で自団体の報告先や役割分担に合わせて調整可能。",
+      "summary": "部長級・課長級等が、無料フォームの利用相談、異動後の権限点検、誤送信の第一報を例に、部下への指示と完了確認を練習します。編集可能版では自団体の報告先や役割分担に合わせて調整できます。",
       "purpose": "learn",
       "management_category": "training",
       "type": "training",
@@ -252,10 +252,10 @@
         "manager"
       ],
       "theme": "governance",
-      "version": "v1.1",
+      "version": "v1.2",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-20",
+      "updated_at": "2026-12-31",
       "reference_date": "2026-12-19",
       "published": true,
       "featured": true,
@@ -2056,6 +2056,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "研修資料",
+      "title": "管理職向け研修 v1.2：部下への指示と完了確認を練習する演習に改訂",
+      "summary": "無料フォームの相談、異動後の権限点検、誤送信の第一報にどう答えるかを考えます。誤送信の問いと返答例は別々の紙で配れます。",
+      "item_id": "training-management-2026"
+    },
     {
       "date": "2026-12-31",
       "label": "研修資料",
