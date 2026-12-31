@@ -12,6 +12,7 @@ import unittest
 from pathlib import Path
 
 from tools.slides import build as slide_build
+from tools.slides.assets import catalog
 
 ROOT = Path(__file__).resolve().parents[2]
 STARTER_SRC = ROOT / "tools/slides/starter/deck.src.html"
@@ -49,6 +50,18 @@ def make_min_manuscript(body: str, meta_extra: str = "") -> str:
 
 
 class SlideBuilderTests(unittest.TestCase):
+    def test_catalog_matches_assets_and_builds_inline(self) -> None:
+        self.assertEqual(catalog.render(), (catalog.ROOT / "catalog.html").read_text(encoding="utf-8"))
+        figures = [catalog.read_svg(path)[1] for path in sorted(catalog.ROOT.glob("*/*.svg"))]
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "figures.src.html"
+            body = '<section class="slide" id="sample">' + "".join(figures) + "</section>"
+            src.write_text(make_min_manuscript(body), encoding="utf-8")
+            for editable in (False, True):
+                deck = slide_build.build_deck(src, editable=editable)
+                for svg in figures:
+                    self.assertIn(svg, deck)
+
     def test_starter_deterministic_and_check(self) -> None:
         first = slide_build.build_deck(STARTER_SRC)
         second = slide_build.build_deck(STARTER_SRC)

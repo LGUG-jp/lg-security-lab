@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>氏名欄のある名簿</title>
+<path d="M21 7H62L80 25V93H21ZM62 7V25H80" fill="#ffffff"/>
+<path d="M31 22H49" fill="none"/>
+<circle cx="36" cy="39" r="4" fill="#39c6b1"/>
+<path d="M48 39h20" fill="none"/>
+<circle cx="36" cy="57" r="4" fill="#39c6b1"/>
+<path d="M48 57h20" fill="none"/>
+<circle cx="36" cy="75" r="4" fill="#39c6b1"/>
+<path d="M48 75h20" fill="none"/>
+</svg>
