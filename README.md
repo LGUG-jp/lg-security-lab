@@ -43,7 +43,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 | 要点版 | 約30分 | 33枚 | 情報の共有可否の判断と事故時の初動 | [閲覧版](https://lgug-jp.github.io/lg-security-lab/training/newcomer/2026/essentials/R8_newcomer_security_view.html) ／ [編集可能版](https://lgug-jp.github.io/lg-security-lab/training/newcomer/2026/essentials/R8_newcomer_security.html) ／ [利用手順](docs/training/newcomer/2026/essentials/README_JA.txt) |
 
 - [出典・確認状況](docs/training/newcomer/2026/full/SOURCES.md) ／ [変更履歴](docs/training/newcomer/2026/full/CHANGELOG.md) ／ [ライセンス通知](docs/training/newcomer/2026/full/licenses/) は3版共通です。再配布時は各版に同梱の通知を添えてください。
-- 固定PDFの配布はありません。必要に応じて閲覧版の「印刷」からPDFに保存できます。
+- 一般職員・管理職・新入職員向けの標準版PDF（16:9）は、ポータルの各教材の「詳細・配布物」→「PDFをダウンロード」から取得できます。リンクがない場合や編集後は、閲覧版の「印刷」から保存してください。
 
 #### セキュリティ研修　テーマ別（AI脆弱性診断・公開版 v1.1）
 
