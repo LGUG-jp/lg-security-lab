@@ -2,7 +2,7 @@
 
 ## 現行版の出典（全国自治体共通版 v1.4）
 
-本文13・14・20は、[研修イラスト集 v1.0](https://github.com/LGUG-jp/lg-security-lab/tree/abdd262e292b7c970f9e81431da1e94667960e5b/tools/slides/assets)の documents/folder.svg、devices/phone.svg、scenes/call.svg を使用。© 2026 LGUG-jp and contributors、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本文に説明があるため装飾用に変更した。やり取りは研修用の架空の例。
+本文13・14は、[研修イラスト集 v1.0](https://github.com/LGUG-jp/lg-security-lab/tree/abdd262e292b7c970f9e81431da1e94667960e5b/tools/slides/assets)の documents/folder.svg、devices/phone.svg を使用。© 2026 LGUG-jp and contributors、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本文に説明があるため装飾用に変更した。本文13・14・20の演習は研修用の架空の例。
 
 本文01は2026年12月30日に再照合。その他の行は下記の従来の確認記録を引き継ぐ。
 
