@@ -181,7 +181,7 @@ test("multi_choice requires exact set match and handles unanswered", () => {
 
 test("priority mode prioritizes unseen and wrong questions over recently correct ones", () => {
   const { questions } = loadAllProductionQuestions();
-  const govOnly = questions.filter((q) => q.genre === "governance");
+  const govOnly = questions.filter((q) => q.genre === "governance").slice(0, 5);
   const history = {
     questions: {
       [govOnly[0].id]: { version: govOnly[0].version, lastCorrect: true },

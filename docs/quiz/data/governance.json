@@ -307,6 +307,1833 @@
           "href": "../training/general/2026/R8_security_common_view.html"
         }
       ]
+    },
+    {
+      "id": "gov-006",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "外部サービス",
+        "goal": "業務情報を送る前に利用条件を確認する",
+        "scene": "音声の文字起こし",
+        "mistake": "無許可のサービスに録音を渡す"
+      },
+      "difficulty": "basic",
+      "type": "true_false",
+      "shuffle_options": false,
+      "prompt": "会議の録音を文字に起こします。氏名を録音から取り除けば、職場が利用を認めていない無料の文字起こしサービスに送ってもよい。",
+      "options": [
+        {
+          "id": "true",
+          "text": "○（正しい）",
+          "rationale": "氏名を消しても、会話に業務上の情報が残ることがあります。利用の許可を得たことにもなりません。"
+        },
+        {
+          "id": "false",
+          "text": "×（誤り）",
+          "rationale": "加工した録音でも、職場が認めていないサービスには送れません。"
+        }
+      ],
+      "correct_option_ids": ["false"],
+      "explanation": "入力できる情報の範囲と、業務で使えるサービスの両方を確認します。使いたいサービスがあるときは、送る前に上司に相談します。",
+      "diagram": {
+        "icon": "phone",
+        "kind": "checklist",
+        "title": "文字起こしの前に",
+        "items": [
+          ["録音の内容", "業務情報が含まれるか"],
+          ["利用条件", "職場が認めたサービスか"],
+          ["不明なとき", "送る前に上司へ相談"]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 一般職員向け情報セキュリティ研修 v1.4",
+        "section": "本文07",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "一般職員向け研修 v1.4｜本文07",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-007",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "脆弱性診断",
+        "goal": "企画段階で診断と改修を相談する",
+        "scene": "予算の検討",
+        "mistake": "契約後に初めて相談する"
+      },
+      "difficulty": "basic",
+      "type": "single_choice",
+      "shuffle_options": true,
+      "prompt": "住民がインターネットから氏名と住所を入力する予約システムを新たに調達します。情報システム担当に、安全対策に必要な費用や日程を最初に相談するのはいつですか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "予算が認められ、仕様書を書き始めたとき",
+          "rationale": "必要な対策費を当初の予算に織り込めないおそれがあります。"
+        },
+        {
+          "id": "b",
+          "text": "事業者を決め、開発の日程を組むとき",
+          "rationale": "契約に含めるべき作業を後から追加することになりかねません。"
+        },
+        {
+          "id": "c",
+          "text": "企画を立て、概算の予算を見積もるとき",
+          "rationale": "必要な対策を予算や仕様に反映できる時期です。"
+        },
+        {
+          "id": "d",
+          "text": "動作確認を終え、公開日を決めるとき",
+          "rationale": "修正が必要だと分かっても、公開までに時間を確保できないおそれがあります。"
+        }
+      ],
+      "correct_option_ids": ["c"],
+      "explanation": "診断や修正に必要な費用と期間を見込めるよう、企画の段階で担当者に相談します。具体的な調達手順は所属先で確認します。",
+      "diagram": {
+        "icon": "list",
+        "kind": "timeline",
+        "title": "調達前に相談する理由",
+        "items": [
+          ["企画", "担当者に相談"],
+          ["予算", "診断・修正の費用を見込む"],
+          ["仕様", "必要な作業と日程を反映"]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 一般職員向け情報セキュリティ研修 v1.4",
+        "section": "本文08",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "一般職員向け研修 v1.4｜本文08",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-008",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "情報管理",
+        "goal": "情報の流れと利用者を把握する",
+        "scene": "名簿の棚卸し",
+        "mistake": "入力先だけを調べる"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "prompt": "講座の申込情報を点検します。電子申請サービスの登録は台帳で確認済みです。ほかに確認することをすべて選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "受付担当が出力した名簿の保存先",
+          "rationale": "電子申請サービスの外にも名簿のコピーが残るためです。"
+        },
+        {
+          "id": "b",
+          "text": "講座の定員に対する申込人数の割合",
+          "rationale": "講座の運営には役立ちますが、情報の所在や利用権限は分かりません。"
+        },
+        {
+          "id": "c",
+          "text": "委託先の担当者が名簿を閲覧・変更できる範囲",
+          "rationale": "職員以外に付けた権限も点検の対象です。"
+        },
+        {
+          "id": "d",
+          "text": "サービスに保存している申込者の情報の項目",
+          "rationale": "氏名や連絡先など、どの情報を預かっているか確かめられます。"
+        }
+      ],
+      "correct_option_ids": ["a", "c", "d"],
+      "explanation": "台帳上のサービス名だけでは、情報の保管場所とアクセスできる人は分かりません。取り出した後のデータも追います。",
+      "diagram": {
+        "icon": "folder",
+        "kind": "checklist",
+        "title": "名簿をどこまで追いますか",
+        "items": [
+          ["入力先", "電子申請サービスの項目"],
+          ["出力先", "取り出した名簿の保存場所"],
+          ["利用者", "職員・委託先の閲覧と編集"]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 一般職員向け情報セキュリティ研修 v1.4",
+        "section": "本文09",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "一般職員向け研修 v1.4｜本文09",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-009",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "事故対応",
+        "goal": "未確認事項と次の予定を添えて途中報告する",
+        "scene": "照会の回答待ち",
+        "mistake": "回答が来るまで連絡しない"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "庁内から「該当サービスの利用と影響を15時までに報告してください」と依頼がありました。現在14時50分。利用は確認しましたが、委託先から返事がありません。",
+      "prompt": "取りまとめ担当として、回答期限までにどう報告しますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "「利用していますが、不具合の連絡がないため影響なしです」",
+          "rationale": "不具合の連絡がないことは、対象外と確認した根拠にはなりません。"
+        },
+        {
+          "id": "b",
+          "text": "「利用中です。委託先に照会中で、私が16時に再確認して続報します」",
+          "rationale": "利用の事実と未確認の点を分け、次に誰がいつ確認するかも伝えています。"
+        },
+        {
+          "id": "c",
+          "text": "「調査を委託先に依頼したので、当課の対応は完了しました」",
+          "rationale": "照会を送っただけでは、影響や対応結果を確認できていません。"
+        },
+        {
+          "id": "d",
+          "text": "「回答がそろってから報告するので、今回は回答欄を空けておきます」",
+          "rationale": "取りまとめ先からは、未調査なのか回答待ちなのか区別できません。"
+        }
+      ],
+      "correct_option_ids": ["b"],
+      "explanation": "「影響なし」と「まだ分からない」を分けます。回答待ちの案件には担当者と次の確認時刻を決め、対応が終わるまで追います。",
+      "diagram": {
+        "icon": "list",
+        "kind": "report",
+        "title": "回答待ちの途中報告",
+        "items": [
+          ["確認済み", "「該当サービスを利用しています」"],
+          ["未確認", "「影響は委託先に照会中です」"],
+          ["次の予定", "「私が16時に再確認します」"]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 一般職員向け情報セキュリティ研修 v1.4",
+        "section": "本文10",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "一般職員向け研修 v1.4｜本文10",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-010",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "情報管理",
+        "goal": "利用目的に必要な項目だけ集める",
+        "scene": "申込書の設計",
+        "mistake": "用途のない情報も集める"
+      },
+      "difficulty": "basic",
+      "type": "single_choice",
+      "shuffle_options": true,
+      "prompt": "オンライン講座の案内はメールで送ります。年齢制限はなく、郵送もありません。昨年の申込書にある住所と生年月日の欄は、どう扱いますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "両方を任意欄にして、書くかどうかを申込者に任せる",
+          "rationale": "任意でも、記入されれば不要な情報を預かることになります。"
+        },
+        {
+          "id": "b",
+          "text": "例年どおり集め、案内メールを送った日に削除する",
+          "rationale": "後で消す前提でも、収集してから削除するまで情報を保有します。"
+        },
+        {
+          "id": "c",
+          "text": "昨年との比較に備え、両方とも必須欄にする",
+          "rationale": "前年と様式をそろえるだけでは、二つの項目を集める必要性を説明できません。"
+        },
+        {
+          "id": "d",
+          "text": "利用目的を確認し、必要のない欄を募集前に外す",
+          "rationale": "受付を始める前なら、不要な情報を受け取らずに済みます。"
+        }
+      ],
+      "correct_option_ids": ["d"],
+      "explanation": "収集前に項目ごとの利用目的を確認します。運営に必要のない情報は、初めから集めないようにします。",
+      "diagram": {
+        "icon": "list",
+        "kind": "compare",
+        "title": "申込書の項目を絞る",
+        "items": [
+          ["目的", "案内をメールで送る"],
+          ["必要な項目", "メールアドレス"],
+          ["外す候補", "用途のない住所・生年月日"]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 一般職員向け情報セキュリティ研修 v1.4",
+        "section": "本文11",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "一般職員向け研修 v1.4｜本文11",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-011",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "情報管理",
+        "goal": "保存期間に応じて保管と廃棄を判断する",
+        "scene": "事業終了後",
+        "mistake": "名簿を無期限に残す"
+      },
+      "difficulty": "applied",
+      "type": "true_false",
+      "shuffle_options": false,
+      "prompt": "講座が終わり、受付名簿を日常業務で使わなくなりました。廃棄日を決める前に、その名簿に適用される保存期間と廃棄手順を確認する。",
+      "options": [
+        {
+          "id": "true",
+          "text": "○（正しい）",
+          "rationale": "残すべき期間を守り、期間満了後は所属先の手順に従って廃棄します。"
+        },
+        {
+          "id": "false",
+          "text": "×（誤り）",
+          "rationale": "利用が終わったという理由だけで廃棄すると、保存が必要な記録まで失うおそれがあります。"
+        }
+      ],
+      "correct_option_ids": ["true"],
+      "explanation": "業務で使い終えた日と、規程上の保存期間が満了する日は同じとは限りません。紙と電子ファイルの両方を確認します。",
+      "diagram": {
+        "icon": "folder",
+        "kind": "timeline",
+        "title": "講座が終わった後の名簿",
+        "items": [
+          ["確認", "紙と電子の保存期間"],
+          ["保管", "必要な期間は管理"],
+          ["満了後", "手順に従って廃棄"]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 一般職員向け情報セキュリティ研修 v1.4",
+        "section": "本文11",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "一般職員向け研修 v1.4｜本文11",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-012",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "認証・権限",
+        "goal": "異動後の不要な閲覧権限を報告する",
+        "scene": "異動後",
+        "mistake": "前の部署の名簿を開く"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "異動先で共有フォルダを開くと、前の課の参加者名簿が一覧に表示されました。引き継ぎは終わり、今の業務で名簿を使う予定はありません。",
+      "prompt": "異動後、どのように対応しますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "名簿は開かず、表示された場所を上司と管理担当者に知らせる",
+          "rationale": "名簿の中身を見なくても、管理担当者が権限を調べる手掛かりを伝えられます。"
+        },
+        {
+          "id": "b",
+          "text": "名簿を一度開き、内容が読めた場合に限って報告する",
+          "rationale": "不要な個人情報を閲覧してまで権限を確かめる必要はありません。"
+        },
+        {
+          "id": "c",
+          "text": "お気に入りからフォルダを削除し、対応を終える",
+          "rationale": "表示を消しても、フォルダを開ける権限は変わりません。"
+        },
+        {
+          "id": "d",
+          "text": "後任者が名簿を開けることを確認し、自分の権限も切り替わったと判断する",
+          "rationale": "後任者への権限付与と前任者の権限解除は別の作業です。"
+        }
+      ],
+      "correct_option_ids": ["a"],
+      "explanation": "画面に表示されることと、業務上の利用が認められていることは別です。不要な権限の解除を依頼し、対応結果も確認します。",
+      "diagram": {
+        "icon": "folder",
+        "kind": "flow",
+        "title": "前の課の名簿が見えたら",
+        "items": [
+          ["開かない", "一覧で気づいた時点で止める"],
+          ["知らせる", "上司と管理担当者へ"],
+          ["確認する", "不要な権限の解除"]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 一般職員向け情報セキュリティ研修 v1.4",
+        "section": "本文13",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "一般職員向け研修 v1.4｜本文13",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-013",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "認証・権限",
+        "goal": "身に覚えのない承認要求を拒否して報告する",
+        "scene": "認証通知の受信",
+        "mistake": "身に覚えのない操作を承認する"
+      },
+      "difficulty": "basic",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "prompt": "会議中、業務用スマートフォンに「ログインを承認しますか？」と届きました。自分ではログインしていません。今取る行動をすべて選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "通知が本物か確かめるため、一度承認して履歴を見る",
+          "rationale": "先に承認すると、履歴を調べる前に第三者がログインできるおそれがあります。"
+        },
+        {
+          "id": "b",
+          "text": "通知の承認操作をしない",
+          "rationale": "自分が始めた操作でないため、ログインを許可しません。"
+        },
+        {
+          "id": "c",
+          "text": "会議が終わるまで待ち、通知が繰り返された場合に報告する",
+          "rationale": "一度でも身に覚えのない通知があれば、繰り返しを待たずに報告します。"
+        },
+        {
+          "id": "d",
+          "text": "通知の時刻と自分は操作していないことを、すぐ情報システム担当に伝える",
+          "rationale": "担当者が認証記録を調べる際に、時刻と本人の操作の有無が手掛かりになります。"
+        }
+      ],
+      "correct_option_ids": ["b", "d"],
+      "explanation": "承認すると他人のログインを許すおそれがあります。承認を防ぐことと、不審な操作の可能性を知らせることの両方が必要です。",
+      "diagram": {
+        "icon": "phone",
+        "kind": "flow",
+        "title": "身に覚えのないログイン通知",
+        "items": [
+          ["承認しない", "自分では操作していない"],
+          ["すぐ報告", "情報システム担当へ"],
+          ["伝える内容", "通知の時刻と操作の有無"]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 一般職員向け情報セキュリティ研修 v1.4",
+        "section": "本文14",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "一般職員向け研修 v1.4｜本文14",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-014",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "認証・権限",
+        "goal": "作業に応じて管理者IDと通常IDを使い分ける",
+        "scene": "管理作業の終了",
+        "mistake": "管理者IDのまま日常業務を続ける"
+      },
+      "difficulty": "applied",
+      "type": "single_choice",
+      "shuffle_options": true,
+      "prompt": "システムの管理も担当する職員が、午前中に利用者の登録を終え、午後は通常の申請受付だけを行います。午後の作業にはどの ID を使いますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "管理者用の画面を閉じ、ログイン中の管理者 ID をそのまま使う",
+          "rationale": "画面を閉じただけでは、ログイン中の権限が変わらない場合があります。"
+        },
+        {
+          "id": "b",
+          "text": "多要素認証を済ませた管理者 ID を使う",
+          "rationale": "本人確認を強くしても、管理者 ID に付いた権限は小さくなりません。"
+        },
+        {
+          "id": "c",
+          "text": "管理者 ID からログアウトし、本人の日常業務用 ID を使う",
+          "rationale": "受付に不要な管理権限を使わずに作業できます。"
+        },
+        {
+          "id": "d",
+          "text": "管理者 ID のまま、受付画面へのショートカットから開く",
+          "rationale": "開く経路を変えても、管理権限で操作することに変わりはありません。"
+        }
+      ],
+      "correct_option_ids": ["c"],
+      "explanation": "作業に必要な権限だけを使います。管理者としての作業が終わったら、日常業務用の ID に切り替えます。",
+      "diagram": {
+        "icon": "key",
+        "kind": "compare",
+        "title": "作業に応じてIDを切り替える",
+        "items": [
+          ["利用者を登録するとき", "管理者IDで作業"],
+          ["通常の申請受付に戻るとき", "本人の日常業務用IDに切り替える"]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 一般職員向け情報セキュリティ研修 v1.4",
+        "section": "本文15",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "一般職員向け研修 v1.4｜本文15",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-015",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "事故対応",
+        "goal": "事故の第一報で確認した事実を伝える",
+        "scene": "誤送信の発覚",
+        "mistake": "未開封と決めつける"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "10時に講座の参加者名簿を添付して送信しました。直後に送信済みメールを見て、宛先が予定と異なる会社だと気づきました。名簿には氏名と電話番号があります。開封通知は届いていません。",
+      "prompt": "この時点で、職場の報告先へ伝える第一報として最も適切なのはどれですか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "「誤送信の可能性があります。先方の返事を待ってから、送信内容を確認します」",
+          "rationale": "送信時刻や添付内容など、すでに分かっている事実が伝わりません。"
+        },
+        {
+          "id": "b",
+          "text": "「10時に誤送信しました。開封通知が来ていないので、相手はまだ見ていません」",
+          "rationale": "開封通知が届いていないことだけでは、未閲覧とは断定できません。"
+        },
+        {
+          "id": "c",
+          "text": "「10時に講座の名簿が外部で閲覧されました。原因は宛先の自動入力です」",
+          "rationale": "相手の閲覧も宛先を間違えた原因も、まだ確認できていません。"
+        },
+        {
+          "id": "d",
+          "text": "「10時に氏名と電話番号を含む名簿を別の会社にメールで送りました。閲覧の有無は不明です」",
+          "rationale": "送信した時刻・操作・情報の内容を伝え、分からない点を区別しています。"
+        }
+      ],
+      "correct_option_ids": ["d"],
+      "explanation": "第一報では、いつ、何が起き、どこまで操作したかを伝えます。相手が閲覧したかどうかは、確認できるまで断定しません。",
+      "diagram": {
+        "icon": "mail",
+        "kind": "report",
+        "title": "第一報で伝える３点",
+        "items": [
+          ["いつ", "「10時に参加者名簿を添付して送信しました」"],
+          ["何が起きたか", "「別の会社に送ってしまいました」"],
+          ["含まれる情報", "「氏名と電話番号が載っています」"]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 一般職員向け情報セキュリティ研修 v1.4",
+        "section": "本文20",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "一般職員向け研修 v1.4｜本文20",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-016",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "電子メール",
+        "goal": "送信前に宛先を台帳と照合する",
+        "scene": "送信前",
+        "mistake": "自動補完の表示名だけで選ぶ"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "講座の講師に謝金の明細を送ります。宛先欄に姓を入力すると、同じ姓の候補が２人表示されました。講師が今回届け出たアドレスは依頼台帳にあります。",
+      "prompt": "添付ファイルを送る前に、宛先をどう確かめますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "候補のうち、最近やり取りした方を選ぶ",
+          "rationale": "最近連絡した相手が今回の講師とは限りません。"
+        },
+        {
+          "id": "b",
+          "text": "候補を選び、表示された姓と明細の姓を比べる",
+          "rationale": "２人の姓は同じなので、誤りを見分けられません。"
+        },
+        {
+          "id": "c",
+          "text": "宛先欄で実際のアドレスを表示し、今回の台帳と照合する",
+          "rationale": "今回の送付先と、実際にメールが届く先を比べられます。"
+        },
+        {
+          "id": "d",
+          "text": "前年の依頼メールを開き、その宛先を使う",
+          "rationale": "以前の連絡先から変更されている可能性があります。"
+        }
+      ],
+      "correct_option_ids": ["c"],
+      "explanation": "自動補完の候補は送付先を決める根拠にはなりません。表示名の裏にあるアドレス全体を、今回の依頼台帳と見比べます。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "mail",
+        "title": "どこまで見れば区別できる？",
+        "items": [
+          ["表示名", "同じ姓では区別できない"],
+          ["メールアドレス", "今回の台帳と末尾まで照合"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文25（返信と転送の宛先）",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文25（返信と転送の宛先）",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-017",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "電子メール",
+        "goal": "一斉送信で受信者同士の連絡先を隠す",
+        "scene": "送信前",
+        "mistake": "Bccでも添付に名簿を残す"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "互いに面識のない参加者に会場変更を一斉に知らせます。職場の手順では事務局をTo、参加者をBccにします。下書きには参加者全員の氏名とアドレスを載せた受付表が付いています。",
+      "prompt": "参加者同士に連絡先を知らせず、会場変更だけを伝えるには、どう直しますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "参加者をBccに移し、受付表を閲覧専用にする",
+          "rationale": "閲覧専用でも、表に載った連絡先は読めます。"
+        },
+        {
+          "id": "b",
+          "text": "参加者をBccに入れ、受付表を外し、本文にも連絡先一覧がないか見る",
+          "rationale": "宛先欄と、全員が受け取る内容の両方を確認できます。"
+        },
+        {
+          "id": "c",
+          "text": "受付表を外し、参加者をCcに入れて送る",
+          "rationale": "Ccに並べたアドレスは他の受信者に見えます。"
+        },
+        {
+          "id": "d",
+          "text": "参加者をBccに入れ、受付表を本文の末尾に貼り付ける",
+          "rationale": "本文に移した連絡先も全員に届きます。"
+        }
+      ],
+      "correct_option_ids": ["b"],
+      "explanation": "Bccで隠せるのは宛先欄の参加者のアドレスです。本文と添付ファイルは全員に届くため、会場案内に不要な受付表は外します。",
+      "diagram": {
+        "kind": "zones",
+        "icon": "mail",
+        "title": "受信者から見える範囲",
+        "items": [
+          ["To・Cc", "他の受信者にも見える"],
+          ["Bcc", "他のBcc受信者の宛先は見えない"],
+          ["本文・添付", "全員が読める"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文26",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文26",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-018",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "生成AI",
+        "goal": "公開資料だけで案内文を作る",
+        "scene": "入力前",
+        "mistake": "氏名だけ消して相談記録を渡す"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "住民からの相談記録をもとに、制度の申請方法を短く案内します。職場の生成AIに入力できるのは公開資料だけです。記録には地域名や家族の事情があり、申請方法は公開手引に載っています。",
+      "prompt": "案内文の下書きに生成AIを使うなら、どの方法が適切ですか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "相談者の氏名を記号に置き換え、記録を要約させる",
+          "rationale": "氏名を消しても、相談記録が公開資料に変わるわけではありません。"
+        },
+        {
+          "id": "b",
+          "text": "記録を入力し、回答には個人情報を書かないよう指示する",
+          "rationale": "回答への指示では、入力時に記録を渡すことを防げません。"
+        },
+        {
+          "id": "c",
+          "text": "家族の事情を自分の言葉に直し、相談内容を箇条書きで入力する",
+          "rationale": "言い換えた相談内容も、入力を認められた公開資料ではありません。"
+        },
+        {
+          "id": "d",
+          "text": "公開手引の該当箇所だけを要約させ、手順と条件を原文で確かめる",
+          "rationale": "相談記録を渡さずに下書きを作り、誤りも点検できます。"
+        }
+      ],
+      "correct_option_ids": ["d"],
+      "explanation": "案内に必要なのは制度の手順です。相談記録を加工して入力する代わりに、公開手引から該当箇所を選び、要約で条件が抜けていないか確認します。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "list",
+        "title": "相談記録を渡さずに案内を作る",
+        "items": [
+          ["選ぶ", "公開手引の該当箇所"],
+          ["依頼する", "申請手順の要約"],
+          ["照合する", "期限・対象者・必要書類"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文30",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文30",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-019",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "なりすまし",
+        "goal": "既知の別経路で依頼者を確かめる",
+        "scene": "チャットの受信",
+        "mistake": "依頼者が指定した連絡先を使う"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "上司の名前と顔写真が付いた新しいチャットアカウントから「会議中です。至急、出席者名簿をこちらに送って」と届きました。普段のアカウントとは違い、職場の連絡先一覧には上司の登録先があります。",
+      "prompt": "依頼が本当に上司からのものか、どう確かめますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "送信を保留し、職場の一覧から普段の連絡先を開いて上司に確認する",
+          "rationale": "依頼元のアカウントとは独立した連絡経路で本人に確認できます。"
+        },
+        {
+          "id": "b",
+          "text": "そのチャットで所属と役職を尋ね、正しければ送る",
+          "rationale": "所属や役職を知っていても、本人だとは限りません。"
+        },
+        {
+          "id": "c",
+          "text": "相手から確認用の連絡先を教えてもらい、そこへ問い合わせる",
+          "rationale": "依頼した相手が確認先も指定するため、別人が応じるおそれがあります。"
+        },
+        {
+          "id": "d",
+          "text": "名簿の最初の１人だけ送り、必要な形式か確認する",
+          "rationale": "本人確認前に１人分の情報が渡ってしまいます。"
+        }
+      ],
+      "correct_option_ids": ["a"],
+      "explanation": "名前や写真だけで依頼者を判断しません。届いたメッセージとは別に、自分で職場の連絡先を調べます。本人の依頼でも、名簿は職場が認めた方法で扱います。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "mail",
+        "title": "確認先を選んだのは誰？",
+        "items": [
+          ["依頼者が示した先", "同じ相手につながるおそれ"],
+          ["職場の登録先", "自分で選び直して本人に確認"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文27（既知の連絡先で確認する考え方をチャットに応用）",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文27",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-020",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "情報共有",
+        "goal": "共有相手と操作と期間を制限する",
+        "scene": "共有リンクの発行",
+        "mistake": "送信先だけを限定する"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "審査資料を、指定された委員２人に金曜まで閲覧だけ許可します。職場指定の共有サービスでは「リンクを知る全員」が初期設定です。委員２人の登録済みアカウントを指定できます。",
+      "prompt": "どの設定なら、リンクが別の人に転送されても閲覧者を限定できますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "リンクを知る全員に閲覧を許可し、金曜でリンクを失効させる",
+          "rationale": "金曜までは転送先の人も閲覧できます。"
+        },
+        {
+          "id": "b",
+          "text": "委員２人に編集を許可し、金曜で権限を解除する",
+          "rationale": "資料を書き換える権限までは必要ありません。"
+        },
+        {
+          "id": "c",
+          "text": "委員２人だけに閲覧を許可し、金曜を期限にしてほかの共有権限も点検する",
+          "rationale": "閲覧者、操作、期間の３条件を満たし、別経路の権限も確認できます。"
+        },
+        {
+          "id": "d",
+          "text": "全員が開けるリンクを２人だけに送り、転送しないよう依頼する",
+          "rationale": "送信先を限定しても、リンクを開ける人の範囲は変わりません。"
+        }
+      ],
+      "correct_option_ids": ["c"],
+      "explanation": "「リンクを送った相手」と「資料を開ける相手」は別です。親フォルダーから広い権限を引き継いでいないかも確認します。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "key",
+        "title": "共有設定で確かめる３点",
+        "items": [
+          ["誰が", "指定の委員２人だけ"],
+          ["何を", "閲覧のみ。編集は不要"],
+          ["いつまで", "金曜まで。ほかの権限も点検"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文28・32（外部サービスの利用相談）",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文28・32（外部サービスの利用相談）",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-021",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "端末管理",
+        "goal": "無許可の媒体を接続せず指定経路を案内する",
+        "scene": "資料の受領",
+        "mistake": "検査済みなら接続できると思う"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "説明会の直前、講師が「訂正版はこちらです」と私物のUSBメモリを渡してきました。会場の業務用端末は、許可のない媒体を接続できない決まりです。指定のファイル受渡しサービスが使えます。",
+      "prompt": "会場担当として、講師にどう返答しますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "「資料の名前だけ確かめるので、いったん接続します」",
+          "rationale": "ファイルを開かなくても、許可のない媒体を接続することになります。"
+        },
+        {
+          "id": "b",
+          "text": "「この端末には接続できません。指定の受渡しサービスをご案内します」",
+          "rationale": "接続の決まりを守りながら、訂正版を受け取る手段を示せます。"
+        },
+        {
+          "id": "c",
+          "text": "「講師ご自身で接続して、資料を開いてください」",
+          "rationale": "操作する人が替わっても、端末の利用条件は変わりません。"
+        },
+        {
+          "id": "d",
+          "text": "「ウイルス検査済みなら、こちらに挿してください」",
+          "rationale": "検査を済ませたことと、接続が許可されていることは別です。"
+        }
+      ],
+      "correct_option_ids": ["b"],
+      "explanation": "急いでいるときほど、接続する前に受渡し方法を切り替えます。間に合わない場合は、進行をどう変更するか責任者と相談します。",
+      "diagram": {
+        "kind": "report",
+        "icon": "folder",
+        "title": "相手に伝える言葉の例",
+        "items": [
+          ["制限を説明", "「この端末には接続できません」"],
+          ["別の方法を提案", "「指定のサービスから送っていただけますか」"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文21・22",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文21・22",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-022",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "端末管理",
+        "goal": "離席前に端末と書類を保護する",
+        "scene": "窓口での離席",
+        "mistake": "自動ロックを待たずに離れる"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "窓口で申請内容を確認中、奥の棚へ用紙を取りに行きます。端末には申請画面が開いたままで、机には次の来庁者の書類もあります。",
+      "prompt": "席を離れる直前に、何をしますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "申請画面を最小化し、書類を引き出しにしまう",
+          "rationale": "画面を最小化しても、端末を操作して開き直せます。"
+        },
+        {
+          "id": "b",
+          "text": "端末をロックし、次の人の書類は受付順に机に並べる",
+          "rationale": "端末をロックしても、机の書類は来庁者から見えるおそれがあります。"
+        },
+        {
+          "id": "c",
+          "text": "書類をしまい、端末は自動ロックがかかるのを待たずに離れる",
+          "rationale": "自動ロックまでの間は、端末を操作できる状態です。"
+        },
+        {
+          "id": "d",
+          "text": "端末をロックし、書類を来庁者から見えない場所にしまう",
+          "rationale": "端末の操作と、紙を見られることの両方を防げます。"
+        }
+      ],
+      "correct_option_ids": ["d"],
+      "explanation": "席を離れる時間の長さではなく、離れた瞬間に何が見えて何を操作できるかで判断します。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "key",
+        "title": "立ち上がる前の２点",
+        "items": [
+          ["端末", "その場でロック"],
+          ["紙の書類", "来庁者の視界から外す"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文21",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文21",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-023",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "紙の管理",
+        "goal": "複合機の原本とコピーを別々に回収する",
+        "scene": "複写後",
+        "mistake": "コピーだけを数える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "共用の複合機で申請書を１枚ずつ原稿台に置き、３枚コピーしました。席に戻ると、コピーは３枚、原本は２枚しかありません。原本には住所と氏名があります。",
+      "prompt": "枚数の違いに気づいた直後、どう動きますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "すぐ原稿台を確認して原本を確保し、見られたおそれがあれば直ちに報告する",
+          "rationale": "置き忘れた場所をすぐ確認し、第三者が見た可能性も職場で判断できます。"
+        },
+        {
+          "id": "b",
+          "text": "コピーが３枚あるので先に受付を済ませ、あとで原本を探す",
+          "rationale": "その間に別の利用者が原本を持ち去るおそれがあります。"
+        },
+        {
+          "id": "c",
+          "text": "複合機の排紙トレーに紙がなければ、席の周りだけを探す",
+          "rationale": "原本を置いたのは排紙トレーではなく、ふたの下の原稿台です。"
+        },
+        {
+          "id": "d",
+          "text": "次の利用者に原本の氏名を伝え、見つけたら机に置いてもらう",
+          "rationale": "不要な個人情報を伝えるうえに、机への置き忘れも起こり得ます。"
+        }
+      ],
+      "correct_option_ids": ["a"],
+      "explanation": "コピーがそろっていても、原本がそろっているとは限りません。原稿台と排紙トレーを別々に確認します。見つからなければ捜索だけを続けず、すぐに報告します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "list",
+        "title": "３枚ずつあるはずの書類を照合",
+        "items": [
+          ["コピー：３枚", "排紙トレーから回収済み"],
+          ["原本：２枚", "１枚不足。まず原稿台を確認"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文17・21",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文17・21",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-024",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "端末管理",
+        "goal": "画面を見られない場所で作業する",
+        "scene": "庁外勤務",
+        "mistake": "通信の保護だけで十分と考える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "庁外勤務を認められた施設で、貸与端末を使っています。職場の決まりでは、相談記録を開けるのは周囲から画面が見えない場所だけです。後ろの席に別の利用者が座りました。",
+      "prompt": "記録の確認を続けるには、どうしますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "職場の安全な通信に接続していれば、席を変えずに続ける",
+          "rationale": "通信を保護しても、後ろから画面の文字は読めます。"
+        },
+        {
+          "id": "b",
+          "text": "画面の明るさを下げ、文字を小さくして作業を続ける",
+          "rationale": "読みづらくなっても、周囲から見えないことは確認できません。"
+        },
+        {
+          "id": "c",
+          "text": "いったん画面をロックし、周囲から見えない席を確保してから再開する",
+          "rationale": "移動中も画面を保護し、再開前に場所の条件を確かめられます。"
+        },
+        {
+          "id": "d",
+          "text": "相談者の名前の欄だけを隠し、相談内容の入力を続ける",
+          "rationale": "相談内容自体も、周囲に見せてよい情報ではありません。"
+        }
+      ],
+      "correct_option_ids": ["c"],
+      "explanation": "安全な通信と、画面ののぞき見対策は別です。席を移れない場合は記録を閉じたままにし、その場所でできる別の作業に切り替えます。",
+      "diagram": {
+        "kind": "branch",
+        "icon": "key",
+        "title": "再開できる場所があるか",
+        "items": [
+          ["確保できる", "画面が見えないことを確認して再開"],
+          ["確保できない", "記録を開かず、別の作業に切り替える"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文21（窓口での画面の扱いを庁外勤務に応用）",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文21（窓口での画面の扱いを庁外勤務に応用）",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-025",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "事故対応",
+        "goal": "上司不在時に決められた代替連絡先を使う",
+        "scene": "書類の紛失",
+        "mistake": "上司の帰りを待つ"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "出先の相談会から戻ると、持ち出した封筒が１通ありません。最後に確認したのは会場の受付です。封筒には氏名と住所を記した申込書が入っています。直属の上司は不在で、職場には不在時の事故連絡先があります。",
+      "prompt": "上司が戻るまでの間、最初にどう対応しますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "会場と移動経路を自分で探し、終業時に見つからなければ報告する",
+          "rationale": "報告が遅れると、職場が会場と連携して探し始めるのも遅れます。"
+        },
+        {
+          "id": "b",
+          "text": "不在時の事故連絡先に、書類の内容と最後に確認した場所をすぐ伝え、捜索を相談する",
+          "rationale": "未確認の点を残したままでも、職場と手分けして動けます。"
+        },
+        {
+          "id": "c",
+          "text": "上司にだけ伝言を残し、折り返しを待って捜索を始める",
+          "rationale": "不在時に使える連絡先があるため、折り返しを待つ必要はありません。"
+        },
+        {
+          "id": "d",
+          "text": "会場で盗まれたと断定し、不在時の事故連絡先に伝える",
+          "rationale": "最後に見た場所は分かりますが、そこで盗まれたかは不明です。"
+        }
+      ],
+      "correct_option_ids": ["b"],
+      "explanation": "上司が不在でも、決められた別の連絡先を使います。最後に見た場所と、なくした場所を区別し、見つかった場合も回収の状況を続けて伝えます。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "alert",
+        "title": "書類がないと気づいたら",
+        "items": [
+          ["すぐに", "不在時の連絡先に第一報"],
+          ["職場と連携", "会場や移動経路を手分けして確認"],
+          ["続報", "発見・回収の状況や判明した事実を共有"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文17・35・38",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文17・35・38",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-026",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "個人情報",
+        "goal": "業務に必要な記録だけを開く",
+        "scene": "住民記録の検索",
+        "mistake": "閲覧権限を私用にも使う"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "友人から「同窓会の案内が戻ってきた。住所は教えなくていいから、転居したかだけ調べて」と頼まれました。あなたは窓口業務で住民記録を検索できます。",
+      "prompt": "どの時点で、どう対応しますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "検索結果の一覧だけ見て、詳細画面は開かない",
+          "rationale": "私用の検索は、一覧を見る段階ですでに業務の範囲を外れます。"
+        },
+        {
+          "id": "b",
+          "text": "検索する前に、仕事以外の目的では調べられないと断る",
+          "rationale": "照会の理由は担当業務ではなく、友人からの私的な依頼です。"
+        },
+        {
+          "id": "c",
+          "text": "記録を確認し、転居の有無だけを知らせる",
+          "rationale": "住所を読み上げなくても、私用で調べた結果を伝えることになります。"
+        },
+        {
+          "id": "d",
+          "text": "本人の知人でもある同僚に検索を頼む",
+          "rationale": "検索する職員を替えても、業務上の必要性は生じません。"
+        }
+      ],
+      "correct_option_ids": ["b"],
+      "explanation": "閲覧権限があることと、今その記録を開く理由があることは別です。今回の依頼では検索欄に名前を入れる前に断ります。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "key",
+        "title": "検索前に区別すること",
+        "items": [
+          ["操作できるか", "窓口担当として権限はある"],
+          ["今回必要か", "私的な依頼なので検索しない"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文33",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文33",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-027",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "本人確認",
+        "goal": "電話で住所の正否も明かさず手続きを案内する",
+        "scene": "家族を名乗る電話",
+        "mistake": "はい・いいえなら答えてよいと思う"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "「父が申し込んだ送迎バスの迎え先です。今から読む住所で合っていますか」と電話がありました。本人確認も、代理で手続きできるかの確認も済んでいません。",
+      "prompt": "最初の返答として適切なのはどれですか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "「登録の住所と同じかどうかだけならお答えできます」",
+          "rationale": "一致するかどうかも、登録内容についての情報です。"
+        },
+        {
+          "id": "b",
+          "text": "「お申込みは確認できましたが、住所は言えません」",
+          "rationale": "申込みの有無を先に伝えています。"
+        },
+        {
+          "id": "c",
+          "text": "「このお電話では個別の内容をお答えできません。確認の手続きをご案内します」",
+          "rationale": "登録の有無を明かさず、所定の確認に進めます。"
+        },
+        {
+          "id": "d",
+          "text": "「番地は言えませんが、町名までは合っています」",
+          "rationale": "町名だけでも登録情報の一部を認めています。"
+        }
+      ],
+      "correct_option_ids": ["c"],
+      "explanation": "「はい」も「いいえ」も、相手が読み上げた情報の正否を伝える返事です。所属先の手順で本人や代理権、電話で答えられる範囲を確認します。",
+      "diagram": {
+        "kind": "report",
+        "icon": "phone",
+        "title": "相手を手続きに案内する例",
+        "items": [
+          ["個別の回答を控える", "「この場ではお答えできません」"],
+          ["次の手順を伝える", "「確認の手続きをご案内します」"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文36",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文36",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-028",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "個人情報",
+        "goal": "番号と対応表から本人が分かるか判断する",
+        "scene": "受付一覧の共有",
+        "mistake": "氏名を消せば誰か分からないと考える"
+      },
+      "difficulty": "basic",
+      "type": "true_false",
+      "shuffle_options": false,
+      "prompt": "氏名を消し、受付番号と審査結果だけにした一覧は、職場で番号と氏名をすぐ照合できる場合でも、誰の結果か分からない資料として自由に共有してよい。",
+      "options": [
+        {
+          "id": "true",
+          "text": "○（正しい）",
+          "rationale": "一覧だけでなく、普段の業務で照合できる対応表も考慮します。"
+        },
+        {
+          "id": "false",
+          "text": "×（誤り）",
+          "rationale": "受付番号から氏名をたどれるため、共有の目的と相手を確かめる必要があります。"
+        }
+      ],
+      "correct_option_ids": ["false"],
+      "explanation": "一覧に氏名がなくても、普段使える対応表と結び付ければ個人の結果が分かります。番号だけで共有の可否を決めないでください。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "list",
+        "title": "同じ番号を手がかりにすると",
+        "items": [
+          ["結果一覧", "受付番号012：審査中"],
+          ["対応表", "012：見本 太郎"],
+          ["分かること", "見本 太郎さんは審査中"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文18",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文18",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-029",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "情報共有",
+        "goal": "渡す表から不要なデータを取り除く",
+        "scene": "受付用ファイルの作成",
+        "mistake": "列の非表示を削除と取り違える"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "受付担当に必要なのは受付番号と氏名だけです。元のExcelブックには非表示の電話番号列と、別シートの連絡先一覧があります。",
+      "prompt": "渡すファイルを準備する作業として適切なものをすべて選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "新しいブックに受付番号と氏名の値だけを移す",
+          "rationale": "必要な項目に絞り、元のシートや数式を持ち込まずに済みます。"
+        },
+        {
+          "id": "b",
+          "text": "電話番号の列を非表示にした元のブックを使う",
+          "rationale": "列を再表示すると、元の値を読めます。"
+        },
+        {
+          "id": "c",
+          "text": "渡すブックを開き直し、不要な列やシートがないか確認する",
+          "rationale": "実際に相手に渡るファイルを点検できます。"
+        },
+        {
+          "id": "d",
+          "text": "連絡先一覧のシート名を「使用しない」に変える",
+          "rationale": "名前を変えても中身は残っています。"
+        }
+      ],
+      "correct_option_ids": ["a", "c"],
+      "explanation": "非表示は見え方を変える操作です。受け渡し用には必要な値だけを移し、別のシートも含めて確認します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "folder",
+        "title": "受け手が開けるデータの違い",
+        "items": [
+          ["列を隠した元の表", "再表示すると電話番号が読める"],
+          ["必要な値だけの新しい表", "番号と氏名だけが残る"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文28・29",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文28・29",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-030",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "広報",
+        "goal": "投稿写真の背景や反射から分かる情報を点検する",
+        "scene": "SNS投稿前",
+        "mistake": "写真の主役しか点検しない"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "作品展の写真を公式SNSに載せます。作品の掲載許可は得ましたが、奥に参加者名簿があり、ガラスには職員の名札が映っています。",
+      "prompt": "投稿前の対応として適切なものをすべて選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "作品の掲載許可を得ているので元の写真を使う",
+          "rationale": "作品の許可は、背景の名簿や職員の名札まで含みません。"
+        },
+        {
+          "id": "b",
+          "text": "名簿を片付け、ガラスに名札が映らない角度から撮り直す",
+          "rationale": "撮影の段階で、公開に不要な情報を除けます。"
+        },
+        {
+          "id": "c",
+          "text": "画像を縮小して投稿画面の見本で読めなければ公開する",
+          "rationale": "小さい見本だけでは、投稿する画像を拡大したときの見え方が分かりません。"
+        },
+        {
+          "id": "d",
+          "text": "投稿する画像を拡大し、背景と反射を確認する",
+          "rationale": "撮り直しても残る映り込みを確認できます。"
+        }
+      ],
+      "correct_option_ids": ["b", "d"],
+      "explanation": "被写体の許可と、画像に写った別の情報の確認を分けます。撮り直した写真を実際の投稿用ファイルで確かめます。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "list",
+        "title": "作品の周りも見る",
+        "items": [
+          ["奥の机", "名簿の文字は残っていないか"],
+          ["ガラス面", "名札が反射していないか"],
+          ["投稿する画像", "拡大しても問題ないか"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文31",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文31",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-031",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "広報",
+        "goal": "画像の利用条件を掲載先ごとに確認する",
+        "scene": "紙からウェブへの転載",
+        "mistake": "無料表示だけで転載できると考える"
+      },
+      "difficulty": "basic",
+      "type": "single_choice",
+      "shuffle_options": true,
+      "prompt": "画像配布サイトで、紙の広報誌に使えるイラストを見つけました。広報誌のPDFをウェブにも掲載する予定ですが、確認した説明には紙への掲載条件しかありません。次に何をしますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "紙面のままPDFにすれば、同じ条件で掲載できると考える",
+          "rationale": "紙面が同じでも、ウェブでの配布が認められているかは未確認です。"
+        },
+        {
+          "id": "b",
+          "text": "作者名を表示すれば、ウェブ掲載の条件は調べなくてよいと考える",
+          "rationale": "作者名の表示と掲載先の条件は別です。"
+        },
+        {
+          "id": "c",
+          "text": "無料画像として検索できたので、そのまま掲載する",
+          "rationale": "検索結果では個々の画像の利用条件は確定しません。"
+        },
+        {
+          "id": "d",
+          "text": "配布元でウェブ掲載の条件を確認し、不明なら掲載できる別の素材を選ぶ",
+          "rationale": "実際の掲載先に合う条件を確認できます。"
+        }
+      ],
+      "correct_option_ids": ["d"],
+      "explanation": "紙の広報誌とウェブ掲載用PDFでは、認められた用途が異なることがあります。使う画像ごとに、掲載先と表示条件を確認します。",
+      "diagram": {
+        "kind": "branch",
+        "icon": "list",
+        "title": "配布元の条件を確認した結果",
+        "items": [
+          ["ウェブ掲載可", "作者名の表示などの条件に従う"],
+          ["ウェブ掲載は不明", "確認が取れるまで使わず代替を選ぶ"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文32",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文32",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-032",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "認証・権限",
+        "goal": "サービスごとに異なるパスワードを使う",
+        "scene": "外部研修の利用登録",
+        "mistake": "一つの強いパスワードを使い回す"
+      },
+      "difficulty": "basic",
+      "type": "true_false",
+      "shuffle_options": false,
+      "prompt": "外部研修サイトと庁内システムには、それぞれ独立したログイン画面があります。長く複雑なパスワードでも、二つのサービスで使い回さず、それぞれ異なるものを設定する。",
+      "options": [
+        {
+          "id": "true",
+          "text": "○（正しい）",
+          "rationale": "一方から漏れたパスワードが、もう一方でも通用する事態を防げます。"
+        },
+        {
+          "id": "false",
+          "text": "×（誤り）",
+          "rationale": "推測されにくい文字列でも、漏れた文字列をそのまま使われる危険があります。"
+        }
+      ],
+      "correct_option_ids": ["true"],
+      "explanation": "長く複雑にするのは推測されにくくする工夫です。異なるものを使うのは、漏れたときに被害が他のサービスに広がるのを防ぐ工夫です。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "key",
+        "title": "対策の目的は別",
+        "items": [
+          ["長く複雑にする", "推測されにくくする"],
+          ["使い回さない", "漏れたときの影響を限定する"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文23",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文23",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-033",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "資料の公開",
+        "goal": "公開中の名簿の場所を伝えて停止を依頼する",
+        "scene": "誤公開の発見",
+        "mistake": "閲覧人数の確定を待つ"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "「講座日程」のリンクから申込者名簿が開くと連絡があり、今も氏名と電話番号が見えます。あなたには掲載を止める権限がありません。",
+      "prompt": "職場の事故連絡先に、まずどう伝えますか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "「講座案内の『講座日程』から今も氏名と電話番号が見えます。公開停止を手配してください」",
+          "rationale": "場所、見える情報、急ぐ対応を具体的に伝えています。"
+        },
+        {
+          "id": "b",
+          "text": "「誤掲載らしいので、閲覧者数を調べ終わったら場所をお伝えします」",
+          "rationale": "掲載場所を伝えないと停止の着手が遅れます。"
+        },
+        {
+          "id": "c",
+          "text": "「名簿が出ているようです。次の更新の際に直してください」",
+          "rationale": "更新を待つ間も名簿が閲覧できる状態です。"
+        },
+        {
+          "id": "d",
+          "text": "「講座の日程に誤りがあります。内容の確認をお願いします」",
+          "rationale": "名簿が見えていることや停止の必要性が伝わりません。"
+        }
+      ],
+      "correct_option_ids": ["a"],
+      "explanation": "公開が続いているときは、担当者が該当ファイルを特定できる情報を添えて停止を依頼します。公開期間や閲覧者数が分からなくても連絡を先にします。",
+      "diagram": {
+        "kind": "report",
+        "icon": "alert",
+        "title": "停止を依頼する第一報",
+        "items": [
+          ["場所", "「講座案内の『講座日程』です」"],
+          ["現状", "「今も氏名と電話番号が見えます」"],
+          ["依頼", "「公開停止の手配をお願いします」"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文09",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文09",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-034",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "生成AI",
+        "goal": "生成した案内の条件を公開資料と照合する",
+        "scene": "住民への回答前",
+        "mistake": "自然な文章なら正確だと思う"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "最新の募集要項には「申込期限は金曜の正午。窓口のみ」とあります。生成AIが「金曜の夕方までに窓口かメールでお申し込みください」と案内を作りました。",
+      "prompt": "要項に合わせて直す必要がある箇所をすべて選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "申込期限の曜日が金曜であること",
+          "rationale": "曜日は要項と一致します。"
+        },
+        {
+          "id": "b",
+          "text": "夕方まで申し込めるとしたこと",
+          "rationale": "要項の期限は正午です。"
+        },
+        {
+          "id": "c",
+          "text": "メールでも申し込めるとしたこと",
+          "rationale": "要項にメールでの受付はありません。"
+        },
+        {
+          "id": "d",
+          "text": "窓口で申し込めるとしたこと",
+          "rationale": "窓口は要項に示された受付方法です。"
+        }
+      ],
+      "correct_option_ids": ["b", "c"],
+      "explanation": "案内を「金曜の正午までに窓口でお申し込みください」と直します。文章全体の印象ではなく、期限や方法を一つずつ照合します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "list",
+        "title": "要項と案内を見比べる",
+        "items": [
+          ["締切時刻", "夕方ではなく正午"],
+          ["受付方法", "メールは不可。窓口のみ"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文30",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文30",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-035",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": ["general"],
+      "genre": "governance",
+      "learning": {
+        "theme": "業務継続",
+        "goal": "障害の影響を伝え承認済みの代替手順に切り替える",
+        "scene": "証明書の発行停止",
+        "mistake": "復旧を待つだけで窓口対応を止める"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "10時から窓口２台で証明書を発行できず、３人が待っています。職場の手順では、障害を担当者に連絡し、責任者の指示で後日交付の受付に切り替えます。",
+      "prompt": "窓口担当として適切な対応はどれですか？",
+      "options": [
+        {
+          "id": "a",
+          "text": "原因を調べ終えるまで担当者には連絡せず、来庁者には待つよう案内する",
+          "rationale": "発行できない事実と窓口への影響はすでに報告できます。"
+        },
+        {
+          "id": "b",
+          "text": "別の日に保存した証明書を印刷して渡し、後から記録を直す",
+          "rationale": "過去の情報を使って独自に交付する手順ではありません。"
+        },
+        {
+          "id": "c",
+          "text": "発生時刻、端末数、待ち人数を伝え、責任者の指示で後日交付の受付に移る",
+          "rationale": "影響を伝え、職場で決めた方法で受付を続けられます。"
+        },
+        {
+          "id": "d",
+          "text": "先に窓口を閉め、翌日には復旧すると案内する",
+          "rationale": "復旧見込みは分からず、指定の代替手順も使っていません。"
+        }
+      ],
+      "correct_option_ids": ["c"],
+      "explanation": "機器の状態と、住民がどの手続きを進められないかを一緒に伝えます。後日交付はこの設問の職場の例です。実際には所属先で決めた代替手順に従います。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "alert",
+        "title": "この窓口での切り替え例",
+        "items": [
+          ["状況を連絡", "10時から２台で発行停止、３人待ち"],
+          ["指示を確認", "責任者に切り替えを相談"],
+          ["受付を続ける", "後日交付の手続きを案内"]
+        ]
+      },
+      "source": {
+        "title": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1",
+        "section": "本文05・06（代替手順は設問内の架空の職場の例）",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文05・06",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        }
+      ]
     }
   ]
 }

@@ -60,12 +60,20 @@ test("selectQuestionsForExport enforces 50-question upper cap and reports shortf
   // displayOptions が含まれていない（配布先で毎回シャッフルされる）こと
   assert.ok(cappedRes.questions.every((q) => !("displayOptions" in q)));
 
-  // 指定数に満たない場合は全問を出力する
-  const shortfallRes = selectQuestionsForExport(questions, {
+  // 上限ちょうどと、候補が1問足りない場合を区別する。
+  const exact = selectQuestionsForExport(largePool.slice(0, 50), {
     count: 50,
     rng: makeSeededRng(12),
   });
-  assert.equal(shortfallRes.actualCount, questions.length);
+  assert.equal(exact.actualCount, 50);
+  assert.equal(exact.shortfall, false);
+  assert.equal(exact.capped, false);
+
+  const shortfallRes = selectQuestionsForExport(largePool.slice(0, 49), {
+    count: 50,
+    rng: makeSeededRng(12),
+  });
+  assert.equal(shortfallRes.actualCount, 49);
   assert.equal(shortfallRes.shortfall, true);
   assert.equal(shortfallRes.capped, false);
 });
