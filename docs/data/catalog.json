@@ -1248,11 +1248,11 @@
         "advisor"
       ],
       "theme": "ai-vulnerability",
-      "version": "第3.4版",
+      "version": "第3.5版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-26",
-      "reference_date": "2026-12-17",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-31",
       "published": true,
       "featured": false,
       "format_label": "HTML閲覧・印刷対応 / Markdown",
@@ -1407,11 +1407,11 @@
         "advisor"
       ],
       "theme": "ai-vulnerability",
-      "version": "第2.4版",
+      "version": "第2.5版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-26",
-      "reference_date": "2026-12-17",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-31",
       "published": true,
       "featured": false,
       "format_label": "HTML閲覧・印刷対応 / Markdown",
@@ -1461,11 +1461,11 @@
         "manager"
       ],
       "theme": "ai-vulnerability",
-      "version": "第2.4版",
+      "version": "第2.5版",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-26",
-      "reference_date": "2026-12-17",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-31",
       "published": true,
       "featured": false,
       "format_label": "HTML閲覧・印刷対応 / Markdown",
@@ -2290,6 +2290,13 @@
       "title": "自治体CSIRT（14）・サイバー攻撃想定ICT-BCP（17・ひな型セット）・地方版ASM（18）の実務ガイド3本を公開",
       "summary": "少人数・兼務体制の自治体向けに、自治体CSIRTの立ち上げと運用ポイント（ガイド14）、サイバー攻撃想定ICT-BCPの最小構成具体例と編集可能なひな型・台帳CSV（ガイド17・様式セット）、地方版ASMと商用ASMの違い・検出結果トリアージ・シャドーIT照会実務（ガイド18）を3本の独立ガイドとして公開しました（#182）。",
       "item_id": "guide-14-municipal-csirt"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "実務ガイド",
+      "title": "AI脆弱性診断ガイド（01・04・05）を更新し、閉域重要システムの段階整理と外部委託仕様書6要件を補強",
+      "summary": "公開系と閉域の重要システムの優先度と担当を分ける判断例、標準パッケージ・SaaS事業者への計画照会・報告書提示依頼フレーズ、およびAI脆弱性診断を外部委託する際の仕様書チェック6項目（誤検知除外・モデルと処理条件の承認・目的外利用禁止と削除報告・クラウド選定・海外推論時の確認・重大脆弱性速報）を実務提案として追加しました。",
+      "item_id": "guide-01-ai-vuln-hearing"
     },
     {
       "date": "2026-12-31",
