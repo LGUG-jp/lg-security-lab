@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" role="img">
+  <title>分類B・Cの例。検出した日から期限を数え、定例会では未完了の案件を追跡する。</title>
+  <rect x="4" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#184978" stroke-width="2"/>
+  <rect x="10" y="72" width="236" height="43" rx="10" fill="#184978"/>
+  <text x="128" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">検出時</text>
+  <text x="128" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">担当を決める</text>
+  <text x="128" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">検出日と優先度を</text>
+  <text x="128" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">台帳に記録</text>
+  <circle cx="128" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="128" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">1</text>
+  <rect x="296" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#00685f" stroke-width="2"/>
+  <rect x="302" y="72" width="236" height="43" rx="10" fill="#00685f"/>
+  <text x="420" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">初回の照会</text>
+  <text x="420" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">Bは1週間以内</text>
+  <text x="420" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">Cは2週間以内</text>
+  <text x="420" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">緊急なら直ちに対応</text>
+  <circle cx="420" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="420" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">2</text>
+  <path d="M154 32 H388" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M377 23 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="588" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#89430e" stroke-width="2"/>
+  <rect x="594" y="72" width="236" height="43" rx="10" fill="#89430e"/>
+  <text x="712" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">定例の確認</text>
+  <text x="712" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">回答待ちを追跡</text>
+  <text x="712" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">是正を確認して</text>
+  <text x="712" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">台帳を更新</text>
+  <circle cx="712" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="712" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">3</text>
+  <path d="M446 32 H680" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M669 23 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+</svg>

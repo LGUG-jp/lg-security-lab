@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" role="img">
+  <title>ネットワーク遮断の権限例。不在時の代行条件と報告先は平時に規程で決める。</title>
+  <rect x="6" y="49" width="322" height="162" rx="14" fill="#ffffff" stroke="#184978" stroke-width="2"/>
+  <rect x="12" y="55" width="310" height="43" rx="10" fill="#184978"/>
+  <text x="167" y="84" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">遮断の範囲を確認</text>
+  <text x="167" y="128" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">単一端末の隔離は</text>
+  <text x="167" y="160" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">別の手順で対応</text>
+  <path d="M328 130 H369 V64 H408 M369 130 V196 H408" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M397 55 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="420" y="9" width="412" height="110" rx="14" fill="#ffffff" stroke="#00685f" stroke-width="2"/>
+  <rect x="426" y="15" width="400" height="43" rx="10" fill="#00685f"/>
+  <text x="626" y="44" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">一部区画・公開サーバ</text>
+  <text x="626" y="88" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">CISOが承認し、統括責任者が実施</text>
+  <path d="M397 187 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="420" y="141" width="412" height="110" rx="14" fill="#ffffff" stroke="#89430e" stroke-width="2"/>
+  <rect x="426" y="147" width="400" height="43" rx="10" fill="#89430e"/>
+  <text x="626" y="176" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">全庁・基幹網</text>
+  <text x="626" y="220" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">CISOが決裁し、業務継続の要否を判断</text>
+</svg>
