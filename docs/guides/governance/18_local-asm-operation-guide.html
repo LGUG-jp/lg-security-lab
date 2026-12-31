@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>地方版ASM 活用・運用 実務ガイド（第1.0版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+body > header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #f6f9fc; border-left: 3px solid #8ca6c0; border-radius: 0 .45rem .45rem 0; padding: .55rem 1rem; font-size: .92em; color: #243b53 }
+blockquote > :first-child { margin-top: 0 }
+blockquote > :last-child { margin-bottom: 0 }
+.doc-meta { margin: .75rem 0 1.25rem; padding: .7rem .95rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .55rem; font-size: .84rem; line-height: 1.55; color: #475569 }
+.doc-meta blockquote { margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; font-size: inherit; color: inherit }
+.doc-meta > * + * { margin-top: .55rem; padding-top: .55rem; border-top: 1px solid #e2e8f0 }
+.doc-meta ul { margin: 0; padding-left: 1.2rem }
+.doc-meta li { margin: .2rem 0 }
+.doc-meta p { margin: 0 }
+.doc-meta p + p { margin-top: .4rem }
+.lead-summary { container-type: inline-size; container-name: lead-summary; margin: 1.4rem 0 2rem; padding: clamp(1rem, 2.6vw, 1.45rem); background: linear-gradient(180deg, #f8fbff 0%, #eff5fb 100%); border: 1px solid #c5d6e8; border-radius: .85rem }
+.lead-summary-header { margin: 0 0 1rem }
+.lead-summary-title { margin: 0; padding: 0; border: 0; font-size: .84rem; font-weight: 700; letter-spacing: .06em; color: #075985; line-height: 1.4 }
+.lead-summary-header:not(:has(.lead-summary-kicker)) .lead-summary-title { font-size: 1.12rem; letter-spacing: 0; color: #0f2942 }
+.lead-summary-kicker { margin: .28rem 0 0; font-size: clamp(1.06rem, 2vw, 1.24rem); font-weight: 700; color: #0f2942; line-height: 1.45 }
+.summary-grid { display: grid; grid-template-columns: 1fr; gap: .85rem }
+@container lead-summary (min-width: 36rem) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .summary-card--action { grid-column: 1 / -1 }
+}
+.summary-card { background: #ffffff; border: 1px solid #d4e0ec; border-top: 3px solid var(--card-accent, #1d4e78); border-radius: .65rem; padding: .95rem 1.05rem 1rem; box-shadow: 0 1px 2px rgba(15, 41, 66, .04) }
+.summary-card--finding { --card-accent: #1d4e78; --step-bg: #e7f0f8; --step-fg: #0f2942 }
+.summary-card--impact { --card-accent: #9a5b13; --step-bg: #fef3e2; --step-fg: #7c3f08 }
+.summary-card--action { --card-accent: #075985; --step-bg: #075985; --step-fg: #ffffff; background: #f2f8fd; border-color: #9ec3e2 }
+.summary-card-title { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; font-size: .96rem; font-weight: 700; color: #0f2942; line-height: 1.4 }
+.summary-step { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75rem; height: 1.45rem; padding: 0 .38rem; border-radius: .35rem; background: var(--step-bg, #e7f0f8); color: var(--step-fg, #0f2942); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0 }
+.summary-card-body { margin: 0; font-size: .94rem; line-height: 1.75; color: #162235 }
+.summary-deliverable { margin-top: .85rem; padding: .75rem 1rem; background: rgba(255, 255, 255, .82); border: 1px solid #cbd9e8; border-left: 3px solid #486581; border-radius: .5rem; font-size: .89rem; line-height: 1.65; color: #243b53 }
+.summary-deliverable-title { margin: 0 0 .3rem; font-size: .86rem; font-weight: 700; color: #243b53 }
+.summary-deliverable p { margin: 0 }
+.summary-deliverable ul { margin: .25rem 0 0; padding-left: 1.2rem }
+.summary-deliverable li { margin: .2rem 0 }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+main > footer { margin-top: 3em; color: #435773 }
+@media (forced-colors: active) {
+  .doc-meta, .lead-summary, .summary-card, .summary-step, .summary-deliverable { border: 1px solid CanvasText }
+}
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  body > header,nav,.skip,main > footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure,.summary-card,.summary-deliverable { break-inside: avoid; page-break-inside: avoid }
+  .doc-meta { padding: .4rem .55rem; margin: .5em 0 .8em; background: white; color: black; border: 1px solid #777; border-radius: 0; font-size: 8.5pt; line-height: 1.4 }
+  .lead-summary { container-type: normal; margin: .8em 0 1em; padding: .6rem .75rem; background: white; border: 1.5px solid #333; border-radius: 0 }
+  .lead-summary-header { margin-bottom: .55rem }
+  .lead-summary-title { font-size: 9pt; color: black; border: 0; padding: 0; margin: 0 }
+  .lead-summary-kicker { font-size: 11.5pt; color: black; margin-top: .15rem }
+  .summary-grid { display: block }
+  .summary-card { background: white; border: 1px solid #666; border-top: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-bottom: .45rem; box-shadow: none }
+  .summary-card-title { font-size: 10pt; color: black; margin-bottom: .25rem }
+  .summary-step { background: white; color: black; border: 1px solid #333; font-size: 8.5pt; min-width: 1.5rem; height: 1.25rem }
+  .summary-card-body { font-size: 9.5pt; color: black; line-height: 1.5 }
+  .summary-deliverable { background: white; color: black; border: 1px solid #666; border-left: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-top: .45rem; font-size: 9pt; line-height: 1.45 }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  main > footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 18</b>
+<a href="18_local-asm-operation-guide.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#lead-summary">この記事の要点</a></li>
+<li class="level-2"><a href="#section-1">本資料の位置づけと読み方</a></li>
+<li class="level-2"><a href="#section-2">立場別・まず確認すること（クイックチェック）</a></li>
+<li class="level-2"><a href="#section-3">1. 地方版ASMとは何か（政策背景とスケジュール）</a></li>
+<li class="level-3"><a href="#section-4">1.1 なぜ「攻撃者目線での外部資産把握」が必要か</a></li>
+<li class="level-3"><a href="#section-5">1.2 総務省「地方版ASMシステム」の事業概要</a></li>
+<li class="level-3"><a href="#section-6">1.3 導入スケジュール（公表時点）</a></li>
+<li class="level-2"><a href="#section-7">2. 地方版ASMと一般的な商用ASMの違い</a></li>
+<li class="level-3"><a href="#section-8">2.1 比較表：地方版ASM vs 一般的な商用ASM</a></li>
+<li class="level-3"><a href="#section-9">2.2 地方版ASMのメリットと、自治体側が意識すべき限界・前提</a></li>
+<li class="level-3"><a href="#section-10">2.3 独自に商用ASMの併用を検討すべきケース（実務提案）</a></li>
+<li class="level-2"><a href="#section-11">3. 自治体特有の外部資産の盲点と棚卸し実務</a></li>
+<li class="level-3"><a href="#section-12">3.1 見落とされやすい5つの類型（実務提案）</a></li>
+<li class="level-3"><a href="#section-13">3.2 本格運用前に進める外部公開資産台帳の最小7項目（実務提案）</a></li>
+<li class="level-2"><a href="#section-14">4. 検出結果のトリアージと庁内・委託先への是正フロー</a></li>
+<li class="level-3"><a href="#section-15">4.1 検出結果の4分類と対応期限の目安</a></li>
+<li class="level-3"><a href="#section-16">4.2 そのまま使える庁内照会・委託先確認文例（実務提案）</a></li>
+<li class="level-4"><a href="#section-17">文例1：所管課向け「未把握公開サイト・クラウド資産の照会メール」</a></li>
+<li class="level-4"><a href="#section-18">文例2：保守委託先向け「外部公開機器・Webサイトの脆弱性／設定確認依頼」</a></li>
+<li class="level-3"><a href="#section-19">4.3 是正完了確認と再発防止（調達仕様・年度末棚卸し）</a></li>
+<li class="level-2"><a href="#section-20">5. AI脆弱性診断・CSIRT・ICT-BCPとの役割分担</a></li>
+<li class="level-3"><a href="#section-21">5.1 4つの仕組みの役割比較</a></li>
+<li class="level-3"><a href="#section-22">5.2 年間運用サイクルへの組み込み方（実務提案）</a></li>
+<li class="level-2"><a href="#section-23">6. よくある疑問（Q&amp;A）</a></li>
+<li class="level-2"><a href="#section-24">参考資料・公開出典一覧</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>地方版ASM 活用・運用 実務ガイド（第1.0版）</h1>
+<div class="doc-meta">
+<blockquote>
+<p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）<br />
+<strong>収録先</strong>：<code>docs/guides/governance/18_local-asm-operation-guide.md</code><br />
+<strong>版・情報基準日</strong>：第1.0版 ／ 2026年（令和8年）12月31日<br />
+<strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）<br />
+<strong>関連資料</strong>：<a href="./08_local-government-cybersecurity-governance-guide.html">ガイド08（法制度・ガバナンス）</a> ／ <a href="./14_municipal-csirt-setup-and-operation-guide.html">ガイド14（自治体CSIRT 立ち上げ・運用）</a> ／ <a href="./17_cyber-ict-bcp-minimum-and-template-guide.html">ガイド17（サイバー攻撃想定 ICT-BCP）</a> ／ <a href="../ai-vulnerability/01_initial-hearing-and-adoption-guide.html">ガイド01（AI脆弱性診断 導入・判断）</a> ／ <a href="../ai-vulnerability/02_ai-vulnerability-assessment-practical-guide.html">ガイド02（AI脆弱性診断 実施・運用）</a></p>
+</blockquote>
+</div>
+<section class="lead-summary"><div class="lead-summary-header"><h2 id="lead-summary" class="lead-summary-title">この記事の要点</h2><p class="lead-summary-kicker">最初の15分で確認すること（実務提案）</p></div><div class="summary-grid"><article class="summary-card summary-card--finding"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">01</span><span>何が分かったか</span></h3><p class="summary-card-body">ASM（Attack Surface Management：アタックサーフェスマネジメント）は、インターネットから見える組織のIT資産を「攻撃者目線」で網羅的に把握し、未把握資産や脆弱性・設定ミスを継続的に検出・管理する手法です。国（総務省）が令和7年度補正予算（4.5億円）で一括構築し令和9年度中にJ-LISで本格運用を予定している<strong>「地方版ASMシステム」</strong>は、一般的な商用ASMと異なり、①全自治体が利用可能な共通基盤であること、②検出結果を各自治体だけでなく国・都道府県も把握し対策支援や事例横展開に活用する点に大きな特徴があります（第1〜2章）。</p></article><article class="summary-card summary-card--impact"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">02</span><span>自治体にどう関係するか</span></h3><p class="summary-card-body">自治体の外部公開資産は、公式WebサイトやVPN機器だけでなく、各課が独自契約した観光・イベントサイト（<code>lg.jp</code>以外の独自ドメイン）、外郭団体・指定管理者のサイト、保守ベンダが放置したテスト環境など、情報システム部門の台帳から漏れやすい領域に広がっています。地方版ASMの本格運用が始まると、こうした未把握資産や脆弱性の通知が定期的に届くため、<strong>通知を受け止めて所管課・委託先へ照会し是正まで回す庁内運用（CSIRT・台帳・照会手順）</strong>を今から整えておく必要があります。</p></article><article class="summary-card summary-card--action"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">03</span><span>明日から何をすればよいか</span></h3><p class="summary-card-body">まずは情報システム担当で、①公式ドメイン（<code>lg.jp</code>）以外の独自ドメイン・公開IP・外部クラウドサービスの棚卸しを始める、②未把握資産や脆弱性が検出された際に誰が受け取り（CSIRT事務局／PoC）、どの文面で所管課・委託先へ照会するかを決める、③地方版ASM（外部発見）とAI脆弱性診断（認証後の詳細診断）の役割分担を庁内で整理する、の3点から着手します。下の確認表は実務整理の例であり、法定の様式ではありません。</p></article></div><div class="summary-deliverable"><h3 class="summary-deliverable-title">作成できる成果物</h3><p>外部公開資産台帳（最小7項目）、地方版ASM検出結果トリアージ表、所管課・保守委託先向け照会メール文例（第3〜4章の表・文例を使用）。</p></div></section>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>確認観点</th>
+<th>現状が未整備・曖昧な場合の次の一手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lg.jp</code>外の独自ドメイン・委託先サイト</td>
+<td>観光・移住・ふるさと納税・イベント・施設予約など、各課独自契約のドメインや委託先管理サーバを台帳へ集約する</td>
+</tr>
+<tr>
+<td>検出結果の受付窓口とトリアージ基準</td>
+<td>通知先をCSIRT事務局（係代表アドレス）に統一し、「重大脆弱性」「危険な公開設定」「未把握資産」「誤検知」の4分類で優先度を決める</td>
+</tr>
+<tr>
+<td>委託先への是正依頼・調達仕様への反映</td>
+<td>保守契約外で是正が進まない事態を防ぐため、委託先向け照会文例を用意し、次回調達仕様へ「外部公開資産の届出・脆弱性対応」を盛り込む</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>運用の記入例（架空）</strong>　地方版ASMの本格運用に先立ち、情報システム係で庁内各課へ外部公開サイトの棚卸しを依頼したところ、観光課が独自取得したイベント用ドメイン（<code>.jp</code>）と、3年前に終了した事業用の旧テストサイトがDNSに残ったままだったことが判明。第4.2節の照会文例で委託先へ確認し、旧サイトは停止・DNS削除、現行サイトは外部公開資産台帳とCSIRT連絡網へ登録した。</p>
+<h2 id="section-1">本資料の位置づけと読み方</h2>
+<p>本ガイドは、総務省公表の「地方版ASMシステム」関連資料および経済産業省「ASM（Attack Surface Management）導入ガイダンス」に基づき、<strong>地方版ASMと一般的な商用ASMの違い、自治体特有の外部資産の盲点、検出結果のトリアージと庁内・委託先への是正フロー、およびAI脆弱性診断やCSIRTとの役割分担</strong>を実務向けに整理したものです。</p>
+<p>なお、地方版ASMシステムは令和8年度に構築・実証を行い、令和9年1〜3月に運用手順を検討のうえ令和9年度中にJ-LISで本格運用開始が予定されている段階です。本ガイドでは、公表済みの事業概要と一般的なASM運用実務をベースに、自治体が本格運用前から準備・適用できる汎用的な運用手順を提示しています（具体的な画面操作や詳細な提供仕様は、今後J-LIS等から正式案内される運用手順書に従ってください）。</p>
+<p>制度上の義務と現場の実務工夫を混同しないよう、本資料では以下の3区分で記載しています。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">区分</th>
+<th style="text-align:left">意味</th>
+<th style="text-align:left">本資料での主な対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>法令上の義務</strong></td>
+<td style="text-align:left">法律・政令・省令により地方公共団体等に課される法的義務</td>
+<td style="text-align:left">地方自治法第244条の5・第244条の6、施行規則第16条の3（令和9年7月1日施行予定）、個人情報保護法第66条 等</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>指針・ガイドライン・技術的助言</strong></td>
+<td style="text-align:left">総務省・経済産業省等が公表するガイドライン・事業資料</td>
+<td style="text-align:left">総務省「地方公共団体におけるサイバーセキュリティ対策について」「参考資料（地方版ASMシステム）」、総務省note公表記事（2026年9月8日）、経済産業省「ASM（Attack Surface Management）導入ガイダンス」（2023年5月29日公表）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>プロジェクト実務提案</strong></td>
+<td style="text-align:left">公表資料と一般的ASM実務を踏まえ、少人数自治体でも運用できるよう本プロジェクトが整理した比較・手順・文例</td>
+<td style="text-align:left">地方版ASMと商用ASMの比較整理、自治体特有の外部資産5類型、外部公開資産台帳の最小7項目、検出結果4分類トリアージ、所管課・委託先向け照会文例、AI脆弱性診断との役割分担</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">立場別・まず確認すること（クイックチェック）</h2>
+<ul>
+<li><strong>首長・CISO・管理職</strong>：
+<ul>
+<li>[ ] 地方版ASMの本格運用（令和9年度予定）により、これまで庁内で把握していなかった外部公開サイトや機器の脆弱性が可視化されること、および国・都道府県からのフォローが入る前提を理解しているか。</li>
+<li>[ ] 保守契約の範囲外や予算不足で是正が止まる案件が出た際、庁内で優先順位を調整・予算手当てできる体制があるか。</li>
+</ul>
+</li>
+<li><strong>情報システム担当・CSIRT事務局</strong>：
+<ul>
+<li>[ ] 地方版ASMの通知を受け止める窓口（CSIRT事務局／係代表アドレス）と、資産台帳との突合手順が決まっているか。</li>
+<li>[ ] <code>lg.jp</code>以外の独自ドメイン、VPN機器、リモート保守用ゲートウェイ、クラウドサービスを含む外部公開資産台帳の整備に着手しているか。</li>
+</ul>
+</li>
+<li><strong>各所管課（広報・観光・施設・福祉・教育・委託担当）</strong>：
+<ul>
+<li>[ ] 課独自で契約・運用しているWebサイト、予約フォーム、イベントサイト、外郭団体・指定管理者のサイトが情報システム担当へ届出されているか。</li>
+<li>[ ] 外部公開サイトに脆弱性や設定不備が指摘された際、どの委託先へ連絡して是正を依頼するか把握しているか。</li>
+</ul>
+</li>
+<li><strong>調達・契約担当</strong>：
+<ul>
+<li>[ ] 今後のWebサイト・システム・クラウドの調達仕様書に、外部公開資産（ドメイン・IP・クラウドURL）の届出義務と、ASM等で検出された脆弱性への対応協力条項を盛り込む準備ができているか。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="section-3">1. 地方版ASMとは何か（政策背景とスケジュール）</h2>
+<h3 id="section-4">1.1 なぜ「攻撃者目線での外部資産把握」が必要か</h3>
+<p>近年の自治体・関連機関を狙ったランサムウェア攻撃や不正アクセスの多くは、庁内職員のメール開封だけでなく、<strong>インターネットに公開されているVPN機器・ファイアウォール・Webサーバの既知の脆弱性や設定不備</strong>を突いて侵入しています。</p>
+<p>従来の自治体セキュリティ対策は「情報システム部門が把握している台帳上のシステムを守る」アプローチが中心でしたが、現場では次のような盲点が生じがちです。</p>
+<ul>
+<li>各課が独自に契約した観光・移住・イベント用のWebサイトやクラウドフォームが、情報システム部門の台帳に登録されていない。</li>
+<li>システム更改や事業終了後に、旧サーバやテスト環境、DNSレコードが削除されずインターネット上に残っている。</li>
+<li>保守ベンダがリモート保守用に設置したVPN機器やゲートウェイのファームウェア更新が漏れている。</li>
+</ul>
+<p>攻撃者は自治体の内部台帳を見ているのではなく、インターネット全体へ自動スキャンをかけて「外から見えていて隙がある機器・サイト」を機械的に探します。経済産業省「ASM（Attack Surface Management）導入ガイダンス」が整理するとおり、<strong>組織側も攻撃者と同じ目線で外部公開資産を継続的に発見・棚卸しし、リスクの高い箇所から優先的に塞ぐ運用</strong>がASMの基本です。</p>
+<h3 id="section-5">1.2 総務省「地方版ASMシステム」の事業概要</h3>
+<p>総務省公表資料（「地方公共団体におけるサイバーセキュリティ対策について」および「参考資料」）によれば、国はすべての地方公共団体が利用可能な<strong>「地方版アタックサーフェスマネジメント（ASM）システム」</strong>を<strong>令和7年度補正予算（4.5億円）で国が一括構築</strong>しています。</p>
+<p>公表資料で示されている地方版ASMシステムの主な機能と活用の枠組みは以下のとおりです。</p>
+<ol>
+<li><strong>攻撃者目線での網羅的スキャンと3つの機能</strong>：
+<ul>
+<li>外部からアクセス可能なIT資産（サーバ、PC機器、ネットワーク機器等）を攻撃者目線で網羅的にスキャンし、
+<ul>
+<li>① <strong>未把握IT資産の発見</strong></li>
+<li>② <strong>脆弱性や設定ミス等の検出</strong></li>
+<li>③ <strong>脆弱性の評価</strong>
+を実施する。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>各自治体への共有と、国・都道府県による広域フォロー</strong>：
+<ul>
+<li>収集・評価した結果は各自治体へ共有され、各団体で分析・リスク対策を検討する。</li>
+<li>あわせて、<strong>国および都道府県が各団体のリスク把握・対策支援・適切なフォローや好事例の横展開に活用</strong>する仕組みが想定されている。</li>
+</ul>
+</li>
+</ol>
+<h3 id="section-6">1.3 導入スケジュール（公表時点）</h3>
+<p>総務省の公表資料では、地方版ASMシステムについて以下のスケジュールが示されています。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">時期</th>
+<th style="text-align:left">予定されているフェーズ</th>
+<th style="text-align:left">自治体側で意識すべきこと（実務提案）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>令和8年4〜6月</strong></td>
+<td style="text-align:left">実証団体の公募・選定</td>
+<td style="text-align:left">事業概要と自庁の外部公開資産の棚卸し範囲を確認</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>令和8年7〜10月</strong></td>
+<td style="text-align:left">システム構築</td>
+<td style="text-align:left">外部公開資産台帳（最小7項目）の作成開始</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>令和8年10月〜令和9年1月</strong></td>
+<td style="text-align:left">実証・とりまとめ</td>
+<td style="text-align:left">CSIRT窓口（PoC）と所管課・委託先への照会手順を整備</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>令和9年1〜3月</strong></td>
+<td style="text-align:left">運用手順の検討</td>
+<td style="text-align:left">国・J-LISから示される正式な運用手順・利用登録案内を確認</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>令和9年度中（予定）</strong></td>
+<td style="text-align:left"><strong>J-LISにて本格運用開始</strong></td>
+<td style="text-align:left">検出結果の定例確認・トリアージ・是正を年間サイクルへ組み込み</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="section-7">2. 地方版ASMと一般的な商用ASMの違い</h2>
+<p>「地方版ASMが入るなら、一般的なASMと何が違うのか」「商用ASMを別に契約する必要はあるのか」という疑問に対し、公表されている地方版ASMの枠組みと一般的な商用ASM（経済産業省「ASM導入ガイダンス」等で扱われる民間サービス）の違いを整理します。</p>
+<h3 id="section-8">2.1 比較表：地方版ASM vs 一般的な商用ASM</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">比較観点</th>
+<th style="text-align:left">地方版ASMシステム（国一括構築・J-LIS運用予定）</th>
+<th style="text-align:left">一般的な商用ASMサービス（自治体独自調達）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>構築・運営主体</strong></td>
+<td style="text-align:left">国が一括構築し、J-LISにて全地方公共団体向けに本格運用予定</td>
+<td style="text-align:left">民間セキュリティベンダが提供し、自治体が個別に契約・運用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>自治体側の直接導入コスト</strong></td>
+<td style="text-align:left">国が一括構築（令和7年度補正4.5億円）。小規模自治体でも単独調達の負担なく利用開始できる見込み</td>
+<td style="text-align:left">対象資産数・ドメイン数・機能に応じたライセンス費用・運用委託費が毎年度発生</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>主な検出機能</strong></td>
+<td style="text-align:left">外部アクセス可能なIT資産の網羅スキャンによる①未把握資産発見、②脆弱性・設定ミス検出、③脆弱性評価</td>
+<td style="text-align:left">左記に加え、製品によりダークウェブ漏えい監視、クラウド設定監査（CSPM連携）、チケット連携、独自タグ管理等の拡張機能あり</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>検出結果の共有とフォロー</strong></td>
+<td style="text-align:left">各自治体へ共有されるほか、<strong>国・都道府県もリスク把握・対策支援・フォロー・事例横展開に活用</strong></td>
+<td style="text-align:left">契約した自治体（および委託SOC等）の内部で完結。広域の行政支援は原則連動しない</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>スキャン頻度・カスタム性</strong></td>
+<td style="text-align:left">全自治体共通の運用手順・スキャン設計に従う形が基本（詳細仕様はJ-LISの運用手順で確定予定）</td>
+<td style="text-align:left">独自ルールの設定、改修直後のオンデマンド再スキャン、細かい除外設定・API連携等を柔軟に設計可能</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>対象範囲の拡張（外郭団体等）</strong></td>
+<td style="text-align:left">自治体の公式ドメイン・IP等を中心に整備される見込み（外郭団体・独自ドメインの扱い範囲は運用手順で確認が必要）</td>
+<td style="text-align:left">契約範囲内で外郭団体・指定管理者・子会社相当ドメインまで任意に追加可能</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>庁内運用で求められること</strong></td>
+<td style="text-align:left">通知の受け止め、台帳突合、所管課・委託先への照会、是正完了確認、国・県フォローへの回答</td>
+<td style="text-align:left">ツール自体の設定・チューニング・誤検知精査に加え、左記の庁内是正運用すべてを自前で回す必要あり</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-9">2.2 地方版ASMのメリットと、自治体側が意識すべき限界・前提</h3>
+<p>地方版ASMは、これまで予算や人員の制約でASMを導入できなかった中・小規模自治体にとって大きな前進ですが、<strong>「導入すれば自動的に安全になるツール」ではありません</strong>。以下の限界と前提を押さえておく必要があります。</p>
+<ol>
+<li><strong>非侵襲な外部スキャンの限界</strong>：ASMは原則として外部から観測できる情報（DNS、IP、開放ポート、HTTPレスポンス、TLS証明書、機器のバナー・公開バージョン等）をもとにリスクを評価します。ログインが必要な業務画面の内部脆弱性（権限昇格、認可不備、複雑な業務ロジックの欠陥等）は検出できないため、<strong>Webアプリ脆弱性診断（AI脆弱性診断や専門家診断）の代わりにはなりません</strong>。</li>
+<li><strong>「見つける」だけではリスクは減らない</strong>：地方版ASMが未把握資産や脆弱性を検出しても、それを「どの課の、どの委託先が管理している資産か」特定し、パッチ適用・設定変更・不要サイト閉鎖まで完了させなければ被害は防げません。</li>
+<li><strong>国・都道府県からのフォローに応えられる窓口（CSIRT）が必須</strong>：地方版ASMでは国・都道府県によるリスク把握やフォローが想定されています。通知を受け取る窓口が個人依存になっていたり、庁内で是正を指示できる権限が曖昧だったりすると、指摘が滞留してしまいます（窓口整備は <a href="./14_municipal-csirt-setup-and-operation-guide.html">ガイド14</a> 参照）。</li>
+</ol>
+<h3 id="section-10">2.3 独自に商用ASMの併用を検討すべきケース（実務提案）</h3>
+<p>多くの小規模・中規模自治体では、まず<strong>地方版ASMを中核に据え、庁内の台帳整備と是正フローを確立すること</strong>が最優先です。そのうえで、次のような条件に当てはまる場合は商用ASMの併用・補完を検討する余地があります。</p>
+<ul>
+<li>自治体本体のドメイン以外に、外郭団体・公社・多数の公共施設・独自イベントサイトなど数十〜数百の独自ドメインを常時抱えており、地方版ASMのカバー範囲外を継続監視したい場合。</li>
+<li>Webアプリや公開インフラの改修頻度が高く、パッチ適用や設定変更の直後にオンデマンドで再スキャンし、チケット管理ツールやSOCへ自動連携したい場合。</li>
+<li>漏えい認証情報の監視（ダークウェブ監視）やクラウド設定監査（CSPM）まで一体で運用したい場合。</li>
+</ul>
+<hr />
+<h2 id="section-11">3. 自治体特有の外部資産の盲点と棚卸し実務</h2>
+<p>一般的な民間企業と比べ、自治体には「縦割り課ごとの独自契約」「外郭団体・指定管理者」「過去の補助金・単年度事業で作られたサイト」という特有の事情があり、外部公開資産が分散しやすい構造になっています。</p>
+<h3 id="section-12">3.1 見落とされやすい5つの類型（実務提案）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">類型</th>
+<th style="text-align:left">具体的な発生パターン</th>
+<th style="text-align:left">放置した場合の主なリスク</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>① <code>lg.jp</code>以外の独自ドメイン</strong></td>
+<td style="text-align:left">観光協会連携サイト、移住定住ポータル、ふるさと納税特設サイト、周年イベントサイト（<code>.jp</code> <code>.com</code> <code>.net</code> <code>.org</code> 等）</td>
+<td style="text-align:left">情報システム部門の把握外でCMS（WordPress等）が放置され、改ざん・フィッシング踏み台化</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>② 外郭団体・指定管理者・施設のサイト</strong></td>
+<td style="text-align:left">図書館・体育館・文化ホール・道の駅・社会福祉協議会・土地開発公社などが自治体名義または関連ドメインで運用するサイト</td>
+<td style="text-align:left">自治体本庁と管理主体が曖昧になり、脆弱性通知が届いても「うちではない」とたらい回しになる</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>③ 保守ベンダが放置したテスト環境・旧サイト</strong></td>
+<td style="text-align:left">システム更改・Webリニューアル時のステージング環境、一時検証用サブドメイン、旧サーバの公開ポート</td>
+<td style="text-align:left">Basic認証なしや初期パスワードのまま残り、侵害の入り口になる</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>④ 境界機器・リモート保守・IoT機器</strong></td>
+<td style="text-align:left">VPN装置、ファイアウォール管理画面、保守ベンダ用リモートアクセス機器、河川監視カメラ・防災ライブカメラ・施設空調機器</td>
+<td style="text-align:left">既知の重大脆弱性（KEV該当等）が悪用され、庁内ネットワークへ直接侵入される</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>⑤ 課独自契約のSaaS・フォーム・放置DNS</strong></td>
+<td style="text-align:left">予約システム、アンケートフォーム、クラウドストレージ公開リンク、解約済み外部サービスを指したままのDNSレコード（CNAME等）</td>
+<td style="text-align:left">設定ミスによる住民情報露出、または放置DNSの乗っ取り（サブドメインテイクオーバー）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-13">3.2 本格運用前に進める外部公開資産台帳の最小7項目（実務提案）</h3>
+<p>地方版ASMから「このIP／ドメインに脆弱性がある」と通知が届いたとき、<strong>5分以内に所管課と委託先が分かる状態</strong>を作るのが台帳の目的です。既存の情報資産管理台帳に以下の7列を追加する（または外部公開分だけ別シートで抜粋する）だけで十分に機能します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">#</th>
+<th style="text-align:left">項目名</th>
+<th style="text-align:left">記入例（架空）</th>
+<th style="text-align:left">運用のねらい</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1</td>
+<td style="text-align:left"><strong>FQDN／公開IP・URL</strong></td>
+<td style="text-align:left"><code>kanko-event.example.jp</code>（203.0.113.10）</td>
+<td style="text-align:left">ASM検出結果と機械的に突合するキー</td>
+</tr>
+<tr>
+<td style="text-align:left">2</td>
+<td style="text-align:left"><strong>用途・システム名</strong></td>
+<td style="text-align:left">観光イベント特設サイト（予約フォーム含む）</td>
+<td style="text-align:left">停止時の住民影響度を即判断するため</td>
+</tr>
+<tr>
+<td style="text-align:left">3</td>
+<td style="text-align:left"><strong>所管課・担当係</strong></td>
+<td style="text-align:left">商工観光課 観光振興係</td>
+<td style="text-align:left">庁内の是正責任部署を明確化</td>
+</tr>
+<tr>
+<td style="text-align:left">4</td>
+<td style="text-align:left"><strong>運用・保守委託先と緊急連絡先</strong></td>
+<td style="text-align:left">株式会社サンプル制作（緊急窓口：000-0000-0000）</td>
+<td style="text-align:left">脆弱性・設定不備の調査と改修依頼先</td>
+</tr>
+<tr>
+<td style="text-align:left">5</td>
+<td style="text-align:left"><strong>DNS・ドメイン管理主体</strong></td>
+<td style="text-align:left">委託先レジストラ管理（契約更新：毎年3月）</td>
+<td style="text-align:left">放置ドメイン・不要レコード削除の権限確認</td>
+</tr>
+<tr>
+<td style="text-align:left">6</td>
+<td style="text-align:left"><strong>SSL/TLS証明書・更新主体</strong></td>
+<td style="text-align:left">自動更新（委託先管理）</td>
+<td style="text-align:left">証明書期限切れ・暗号設定不備の対応先</td>
+</tr>
+<tr>
+<td style="text-align:left">7</td>
+<td style="text-align:left"><strong>最終棚卸し日・廃止予定</strong></td>
+<td style="text-align:left">2026-10-01 ／ 2027年3月末閉鎖予定</td>
+<td style="text-align:left">単年度事業サイトの放置防止</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="section-14">4. 検出結果のトリアージと庁内・委託先への是正フロー</h2>
+<p>地方版ASMで検出された項目をすべて同じ優先度で扱うと、少人数体制ではパンクします。経済産業省「ASM導入ガイダンス」のトリアージ思想を踏まえ、自治体向けに4分類の判断基準と照会文例を整理します（プロジェクト実務提案）。</p>
+<h3 id="section-15">4.1 検出結果の4分類と対応期限の目安</h3>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" role="img">
+  <title>分類B・Cの例。検出した日から期限を数え、定例会では未完了の案件を追跡する。</title>
+  <rect x="4" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#184978" stroke-width="2"/>
+  <rect x="10" y="72" width="236" height="43" rx="10" fill="#184978"/>
+  <text x="128" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">検出時</text>
+  <text x="128" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">担当を決める</text>
+  <text x="128" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">検出日と優先度を</text>
+  <text x="128" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">台帳に記録</text>
+  <circle cx="128" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="128" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">1</text>
+  <rect x="296" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#00685f" stroke-width="2"/>
+  <rect x="302" y="72" width="236" height="43" rx="10" fill="#00685f"/>
+  <text x="420" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">初回の照会</text>
+  <text x="420" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">Bは1週間以内</text>
+  <text x="420" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">Cは2週間以内</text>
+  <text x="420" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">緊急なら直ちに対応</text>
+  <circle cx="420" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="420" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">2</text>
+  <path d="M154 32 H388" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M377 23 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="588" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#89430e" stroke-width="2"/>
+  <rect x="594" y="72" width="236" height="43" rx="10" fill="#89430e"/>
+  <text x="712" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">定例の確認</text>
+  <text x="712" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">回答待ちを追跡</text>
+  <text x="712" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">是正を確認して</text>
+  <text x="712" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">台帳を更新</text>
+  <circle cx="712" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="712" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">3</text>
+  <path d="M446 32 H680" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M669 23 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+</svg></div><figcaption>分類B・Cの例。検出した日から期限を数え、定例会では未完了の案件を追跡する。</figcaption></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">分類</th>
+<th style="text-align:left">具体的な検出例</th>
+<th style="text-align:left">優先度・初動目安</th>
+<th style="text-align:left">対応アクション</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>A：重大脆弱性（悪用確認済み等）</strong></td>
+<td style="text-align:left">VPN・境界機器・公開Webの緊急脆弱性（CISA KEV該当、CVSS高・悪用実証あり）</td>
+<td style="text-align:left"><strong>最優先（24〜72時間以内）</strong></td>
+<td style="text-align:left">CSIRTレベル2〜1相当として即時着手。保守事業者へパッチ適用・回避策を依頼し、困難なら一時公開停止・アクセス制限をCISOへ具申</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>B：危険な公開設定・管理画面露出</strong></td>
+<td style="text-align:left">RDP/SMB/SSHの不要な外部公開、データベースポート露出、管理画面のIP制限なし、期限切れTLS・弱い暗号</td>
+<td style="text-align:left"><strong>高（1週間以内）</strong></td>
+<td style="text-align:left">所管課・委託先へ設定理由を確認。業務上不要なら即座にFW遮断・IP制限・設定是正を実施</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>C：未把握資産・シャドーIT</strong></td>
+<td style="text-align:left">台帳にないサブドメイン・独自ドメイン、終了済み事業の旧サイト、委託先のテスト環境</td>
+<td style="text-align:left"><strong>中（2週間以内）</strong></td>
+<td style="text-align:left">所管課へ照会し、管理主体・利用継続要否を確認。不要資産は停止・DNS削除、必要資産は台帳登録のうえ脆弱性確認</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>D：誤検知・軽微情報・許容済み</strong></td>
+<td style="text-align:left">仕様上公開が必要なポート、対策済み（バックポート適用済み）だがバージョン表記のみ古いもの</td>
+<td style="text-align:left"><strong>低（月次・四半期整理）</strong></td>
+<td style="text-align:left">委託先からの技術的根拠（対策済み証跡等）を記録し、次回以降の重複確認を防ぐため例外・根拠メモへ登録</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-16">4.2 そのまま使える庁内照会・委託先確認文例（実務提案）</h3>
+<p>検出結果を受け取ったCSIRT事務局（情報システム担当）が、所管課や保守委託先へ送る標準文例です。<code>[ ]</code> 内を書き換えて使用してください。</p>
+<h4 id="section-17">文例1：所管課向け「未把握公開サイト・クラウド資産の照会メール」</h4>
+<pre><code class="language-text">件名：【要回答・〇月〇日まで】外部公開Webサイト等の管理状況確認について（情報政策課）
+
+各課 情報セキュリティ連絡員 様
+
+平素より情報セキュリティ対策にご協力いただきありがとうございます。
+外部公開資産の点検（地方版ASM等）において、本庁に関連するとみられる以下の外部公開資産が確認されましたが、
+現在、情報資産管理台帳への登録が見当たりません。
+
+■ 確認対象の資産
+・ドメイン／URL／IP：[例：event-2026.example.jp / 203.0.113.xx]
+・表示内容・推測される用途：[例：〇〇キャンペーン案内ページ]
+
+つきましては、貴課（または所管する外郭団体・指定管理者・委託事業）で管理・契約している資産に該当するかご確認のうえ、
+〇月〇日（〇）までに以下をご回答ください（該当しない場合は「該当なし」とご返信ください）。
+
+1. 該当の有無：該当あり ／ 該当なし
+2. 該当する場合の管理情報：
+   ・担当係名・担当者：
+   ・保守・運用委託先名および緊急連絡先：
+   ・現在の利用状況：運用中 ／ 終了済み（閉鎖可）
+   ・廃止予定時期（単年度事業等の場合）：
+
+※終了済みのサイトやテスト環境が放置されている場合、不正アクセスや改ざんの踏み台となるおそれがあるため、
+  閉鎖・DNSレコード削除のご協力をお願いいたします。
+</code></pre>
+<h4 id="section-18">文例2：保守委託先向け「外部公開機器・Webサイトの脆弱性／設定確認依頼」</h4>
+<pre><code class="language-text">件名：【重要・〇月〇日まで】外部公開資産の脆弱性／設定検出に関する確認依頼（[自治体名] [担当課]）
+
+[委託先事業者名] [担当者名] 様
+
+いつも大変お世話になっております。[自治体名] [担当課] の [担当者名] です。
+外部公開資産のセキュリティ点検（地方版ASM等）において、貴社に保守をお願いしている下記資産について、
+以下の指摘が検出されました。
+
+■ 対象資産：[システム名・FQDN・IPアドレス]
+■ 検出内容：[CVE番号・製品名・検出された設定不備の概要]
+■ 重要度区分：[例：分類A（最優先）／ 分類B（設定確認）]
+
+つきましては、〇月〇日（〇）〇時までに、以下の点についてご回答をお願いいたします。
+1. 本庁環境への該当性（バージョン表記のみの誤検知・バックポート適用済みか、実影響ありか）
+2. 対策方針（パッチ適用、設定変更、WAF/IP制限等の暫定回避策）および実施予定時期
+3. 対策実施にあたっての費用・契約上の扱い（現行保守範囲内か、別途見積が必要か）
+
+※分類A（悪用確認済み等の重大脆弱性）に該当する場合は、暫定的な公開停止やアクセス制限の要否を含め、
+  まずは本日中に第一報をお電話（[連絡先]）またはメールにてご連絡ください。
+</code></pre>
+<h3 id="section-19">4.3 是正完了確認と再発防止（調達仕様・年度末棚卸し）</h3>
+<p>検出のたびに「保守契約の範囲外で直せない」「どの課が契約したか分からない」を繰り返さないよう、次の2点を定例化します。</p>
+<ol>
+<li><strong>調達仕様書への標準条項の追加</strong>：Webサイト構築・クラウド導入・システム保守の仕様書に、①外部公開するドメイン・IP・クラウドURL・テスト環境を事前に情報システム担当へ届け出ること、②地方版ASM等で検出された重大脆弱性・設定不備について影響調査および是正対応へ協力すること、③事業終了時は不要サーバおよびDNSレコードを確実に削除すること、の3点を盛り込みます。</li>
+<li><strong>年度末（2〜3月）の不要ドメイン・DNSレコード一斉棚卸し</strong>：単年度事業やイベント用サイトは年度末で運用終了することが多いため、3月の契約終了確認とセットで「閉鎖・DNS削除」をチェックします。</li>
+</ol>
+<hr />
+<h2 id="section-20">5. AI脆弱性診断・CSIRT・ICT-BCPとの役割分担</h2>
+<p>地方版ASM、AI脆弱性診断、CSIRT、ICT-BCPは重複するものではなく、<strong>攻撃の前後をつなぐ補完関係</strong>にあります。</p>
+<h3 id="section-21">5.1 4つの仕組みの役割比較</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">仕組み</th>
+<th style="text-align:left">主なフェーズ</th>
+<th style="text-align:left">対象と強み</th>
+<th style="text-align:left">苦手なこと・限界</th>
+<th style="text-align:left">関連ガイド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>地方版ASM</strong></td>
+<td style="text-align:left">平時（継続監視）</td>
+<td style="text-align:left">インターネット上の<strong>全公開資産の網羅発見</strong>、境界機器・公開設定・既知脆弱性の広域把握、国・県フォロー</td>
+<td style="text-align:left">ログイン後の業務画面、複雑なアプリ脆弱性、庁内閉域（LGWAN・マイナンバー系）の内部診断</td>
+<td style="text-align:left">本ガイド（18）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>AI脆弱性診断・専門家診断</strong></td>
+<td style="text-align:left">平時（導入前・定期・改修時）</td>
+<td style="text-align:left">特定Webアプリ・APIの<strong>認証後を含む詳細な脆弱性検査</strong>（SQLi、XSS、認可不備等）、改修効果の再検証</td>
+<td style="text-align:left">存在自体を知らない未把握資産（シャドーIT）の自動発見</td>
+<td style="text-align:left"><a href="../ai-vulnerability/01_initial-hearing-and-adoption-guide.html">ガイド01</a>・<a href="../ai-vulnerability/02_ai-vulnerability-assessment-practical-guide.html">02</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>自治体CSIRT</strong></td>
+<td style="text-align:left">平時窓口〜有事初動</td>
+<td style="text-align:left">外部通知の受信、トリアージ、端末・NW隔離、ログ保全、横展開確認、県・J-LIS・SOC・個人情報報告連携</td>
+<td style="text-align:left">外部資産の自動スキャン自体や、長期停止時の業務代替運用</td>
+<td style="text-align:left"><a href="./14_municipal-csirt-setup-and-operation-guide.html">ガイド14</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ICT-BCP</strong></td>
+<td style="text-align:left">有事（停止中〜復帰）</td>
+<td style="text-align:left">重要業務のRTO/RPO管理、隔離バックアップ、紙・手作業代替運用、クリーン復旧と二重登録防止</td>
+<td style="text-align:left">攻撃の事前検知や侵入経路の調査</td>
+<td style="text-align:left"><a href="./17_cyber-ict-bcp-minimum-and-template-guide.html">ガイド17</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-22">5.2 年間運用サイクルへの組み込み方（実務提案）</h3>
+<p>少人数自治体では、地方版ASMのための別会議体を作らず、CSIRTと資産管理の既存サイクルへ組み込みます。</p>
+<ul>
+<li><strong>随時（緊急通知・分類A検出時）</strong>：CSIRT事務局が受信 → 24〜72時間以内に保守事業者へ影響確認・暫定遮断／パッチ手配 → 是正完了を台帳と記録票へ記載。</li>
+<li><strong>検出時（分類B・C）</strong>：検出日を起点に担当と期限を記録し、Bは1週間以内、Cは2週間以内に所管課・委託先へ照会する。緊急性が高いと分かった時点で分類を見直す。</li>
+<li><strong>月次〜四半期（定例棚卸し）</strong>：回答待ちや未是正の案件を追跡し、台帳を更新する。初動や期限超過時の督促は定例日まで待たない。</li>
+<li><strong>年次（年度末・予算編成前）</strong>：放置ドメイン・旧テスト環境の削除確認、保守契約外で残った是正案件の次年度予算計上、AI脆弱性診断の対象選定（地方版ASMで見つかった重要公開Webを診断対象へ優先選定）。</li>
+</ul>
+<hr />
+<h2 id="section-23">6. よくある疑問（Q&amp;A）</h2>
+<p><strong>Q1. 地方版ASMの本格運用（令和9年度予定）まで、自治体は何を準備しておけばよいですか？</strong><br />
+A. ツール自体は国が一括構築しJ-LISで運用予定のため、自治体が独自にスキャンシステムを構築する必要はありません。今から進めておくべき準備は、①<code>lg.jp</code>外ドメインや委託先管理サイトを含む<strong>外部公開資産台帳（最小7項目）の作成</strong>、②通知を受け止める<strong>CSIRT事務局（係代表アドレス）の整備</strong>、③<strong>所管課・委託先への照会手順と調達仕様条項の用意</strong>の3点です。</p>
+<p><strong>Q2. 地方版ASMのスキャンで、自治体の業務システムやWebサイトが停止するおそれはありませんか？</strong><br />
+A. 一般的なASMは、攻撃的な負荷テストや侵入試行ではなく、インターネットから外部観測可能な情報（DNS、ポート、証明書、公開ヘッダ・バナー等）を非侵襲的に収集・評価する仕組みです。ただし、極めて古い機器や特殊な設定の環境では予期せぬ影響が出る可能性もゼロではないため、本格運用時にJ-LIS等から提供されるスキャン方式・送信元IP・除外申請等の正式な運用手順を必ず確認してください。</p>
+<p><strong>Q3. <code>lg.jp</code>以外の独自ドメイン（観光サイトやイベントサイト等）も対象にすべきですか？</strong><br />
+A. 実務上は必ず棚卸し対象に含めるべきです。自治体名や自治体ロゴを掲げた観光・移住・ふるさと納税サイトが改ざんされれば、ドメインが<code>lg.jp</code>でなくても住民被害と自治体の信用失墜につながります。地方版ASMで自動捕捉される範囲と、自治体側が追加申告または個別管理すべき範囲を、本格運用時の運用手順書で確認したうえで台帳管理してください。</p>
+<p><strong>Q4. 検出結果は国や都道府県にどこまで共有されますか？</strong><br />
+A. 総務省の公表資料では、収集結果を各自治体へ共有してリスク対策を検討するとともに、<strong>国および都道府県が各団体のリスク把握・対策支援・適切なフォローや事例横展開に活用する</strong>ことが明記されています。具体的な閲覧範囲・共有粒度は令和9年1〜3月の運用手順検討を経て正式に案内される見込みです。指摘を「監視・叱責」と捉えず、単独では気づけなかった盲点を国・県の支援も得て塞ぐ機会として活用する姿勢が大切です。</p>
+<p><strong>Q5. 脆弱性や設定不備が見つかりましたが、保守契約の範囲外（または予算不足）ですぐ直せません。どうすればよいですか？</strong><br />
+A. 「直せないから放置」が最も危険です。まず①アクセス元IP制限・不要ポート遮断・WAF設定・一時公開停止などの<strong>無償または低コストな暫定回避策</strong>で悪用リスクを下げ、②その事実と恒久対策の必要時期・概算費用を記録してCISOへ報告し、補正予算や次年度予算・システム更改へつなげます。単年度事業で既に役割を終えたサイトであれば、改修ではなく「閉鎖・DNS削除」が最も確実かつ低コストな対策です。</p>
+<p><strong>Q6. AI脆弱性診断（ガイド01・02）を導入していれば、地方版ASMは不要ですか？</strong><br />
+A. 不要にはなりません。AI脆弱性診断は「すでに把握しているWebアプリを深く検査する」ツールであり、そもそも台帳から漏れていた旧サイトやVPN機器の放置は見つけられません。逆に地方版ASMは「外から見える全資産を広く見張る」仕組みであり、ログイン後の画面や複雑なアプリ脆弱性の検査はできません。両者を組み合わせることで、外部の網羅把握と重要サイトの深掘り診断の両立が可能になります。</p>
+<hr />
+<h2 id="section-24">参考資料・公開出典一覧</h2>
+<p>本ガイドの事業概要・指針部分は、以下の公開資料（2026年12月31日確認時点）に基づいています。</p>
+<ol>
+<li><strong>総務省</strong>「地方公共団体におけるサイバーセキュリティ対策について」（地方版ASMシステムの事業概要・令和7年度補正予算4.5億円・スケジュール）<br />
+URL: <a href="https://www.soumu.go.jp/main_content/001077596.pdf">https://www.soumu.go.jp/main_content/001077596.pdf</a></li>
+<li><strong>総務省</strong>「参考資料（地方版ASMシステムの概要・機能・広域活用）」<br />
+URL: <a href="https://www.soumu.go.jp/main_content/001101780.pdf">https://www.soumu.go.jp/main_content/001101780.pdf</a></li>
+<li><strong>総務省（公式note）</strong>「地方版ASM等に関する公開記事」（2026年9月8日公開）<br />
+URL: <a href="https://soumu-gov.note.jp/n/na53e96871eca">https://soumu-gov.note.jp/n/na53e96871eca</a></li>
+<li><strong>経済産業省</strong>「ASM（Attack Surface Management）導入ガイダンス〜外部から把握出来る情報を用いて自組織のIT資産を発見し管理する〜」（2023年5月29日公表）<br />
+URL: <a href="https://www.meti.go.jp/press/2023/05/20230529001/20230529001.html">https://www.meti.go.jp/press/2023/05/20230529001/20230529001.html</a></li>
+<li><strong>総務省</strong>「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定）<br />
+URL: <a href="https://www.soumu.go.jp/main_content/001068239.pdf">https://www.soumu.go.jp/main_content/001068239.pdf</a></li>
+</ol>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>

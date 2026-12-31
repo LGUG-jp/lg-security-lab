@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド（第1.0版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+body > header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #f6f9fc; border-left: 3px solid #8ca6c0; border-radius: 0 .45rem .45rem 0; padding: .55rem 1rem; font-size: .92em; color: #243b53 }
+blockquote > :first-child { margin-top: 0 }
+blockquote > :last-child { margin-bottom: 0 }
+.doc-meta { margin: .75rem 0 1.25rem; padding: .7rem .95rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .55rem; font-size: .84rem; line-height: 1.55; color: #475569 }
+.doc-meta blockquote { margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; font-size: inherit; color: inherit }
+.doc-meta > * + * { margin-top: .55rem; padding-top: .55rem; border-top: 1px solid #e2e8f0 }
+.doc-meta ul { margin: 0; padding-left: 1.2rem }
+.doc-meta li { margin: .2rem 0 }
+.doc-meta p { margin: 0 }
+.doc-meta p + p { margin-top: .4rem }
+.lead-summary { container-type: inline-size; container-name: lead-summary; margin: 1.4rem 0 2rem; padding: clamp(1rem, 2.6vw, 1.45rem); background: linear-gradient(180deg, #f8fbff 0%, #eff5fb 100%); border: 1px solid #c5d6e8; border-radius: .85rem }
+.lead-summary-header { margin: 0 0 1rem }
+.lead-summary-title { margin: 0; padding: 0; border: 0; font-size: .84rem; font-weight: 700; letter-spacing: .06em; color: #075985; line-height: 1.4 }
+.lead-summary-header:not(:has(.lead-summary-kicker)) .lead-summary-title { font-size: 1.12rem; letter-spacing: 0; color: #0f2942 }
+.lead-summary-kicker { margin: .28rem 0 0; font-size: clamp(1.06rem, 2vw, 1.24rem); font-weight: 700; color: #0f2942; line-height: 1.45 }
+.summary-grid { display: grid; grid-template-columns: 1fr; gap: .85rem }
+@container lead-summary (min-width: 36rem) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .summary-card--action { grid-column: 1 / -1 }
+}
+.summary-card { background: #ffffff; border: 1px solid #d4e0ec; border-top: 3px solid var(--card-accent, #1d4e78); border-radius: .65rem; padding: .95rem 1.05rem 1rem; box-shadow: 0 1px 2px rgba(15, 41, 66, .04) }
+.summary-card--finding { --card-accent: #1d4e78; --step-bg: #e7f0f8; --step-fg: #0f2942 }
+.summary-card--impact { --card-accent: #9a5b13; --step-bg: #fef3e2; --step-fg: #7c3f08 }
+.summary-card--action { --card-accent: #075985; --step-bg: #075985; --step-fg: #ffffff; background: #f2f8fd; border-color: #9ec3e2 }
+.summary-card-title { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; font-size: .96rem; font-weight: 700; color: #0f2942; line-height: 1.4 }
+.summary-step { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75rem; height: 1.45rem; padding: 0 .38rem; border-radius: .35rem; background: var(--step-bg, #e7f0f8); color: var(--step-fg, #0f2942); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0 }
+.summary-card-body { margin: 0; font-size: .94rem; line-height: 1.75; color: #162235 }
+.summary-deliverable { margin-top: .85rem; padding: .75rem 1rem; background: rgba(255, 255, 255, .82); border: 1px solid #cbd9e8; border-left: 3px solid #486581; border-radius: .5rem; font-size: .89rem; line-height: 1.65; color: #243b53 }
+.summary-deliverable-title { margin: 0 0 .3rem; font-size: .86rem; font-weight: 700; color: #243b53 }
+.summary-deliverable p { margin: 0 }
+.summary-deliverable ul { margin: .25rem 0 0; padding-left: 1.2rem }
+.summary-deliverable li { margin: .2rem 0 }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+main > footer { margin-top: 3em; color: #435773 }
+@media (forced-colors: active) {
+  .doc-meta, .lead-summary, .summary-card, .summary-step, .summary-deliverable { border: 1px solid CanvasText }
+}
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  body > header,nav,.skip,main > footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure,.summary-card,.summary-deliverable { break-inside: avoid; page-break-inside: avoid }
+  .doc-meta { padding: .4rem .55rem; margin: .5em 0 .8em; background: white; color: black; border: 1px solid #777; border-radius: 0; font-size: 8.5pt; line-height: 1.4 }
+  .lead-summary { container-type: normal; margin: .8em 0 1em; padding: .6rem .75rem; background: white; border: 1.5px solid #333; border-radius: 0 }
+  .lead-summary-header { margin-bottom: .55rem }
+  .lead-summary-title { font-size: 9pt; color: black; border: 0; padding: 0; margin: 0 }
+  .lead-summary-kicker { font-size: 11.5pt; color: black; margin-top: .15rem }
+  .summary-grid { display: block }
+  .summary-card { background: white; border: 1px solid #666; border-top: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-bottom: .45rem; box-shadow: none }
+  .summary-card-title { font-size: 10pt; color: black; margin-bottom: .25rem }
+  .summary-step { background: white; color: black; border: 1px solid #333; font-size: 8.5pt; min-width: 1.5rem; height: 1.25rem }
+  .summary-card-body { font-size: 9.5pt; color: black; line-height: 1.5 }
+  .summary-deliverable { background: white; color: black; border: 1px solid #666; border-left: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-top: .45rem; font-size: 9pt; line-height: 1.45 }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  main > footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 17</b>
+<a href="17_cyber-ict-bcp-minimum-and-template-guide.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#lead-summary">この記事の要点</a></li>
+<li class="level-2"><a href="#section-1">本資料の位置づけと読み方</a></li>
+<li class="level-3"><a href="#section-2">配布ひな型ファイル（そのまま編集・再利用可能）</a></li>
+<li class="level-2"><a href="#section-3">立場別・まず確認すること（クイックチェック）</a></li>
+<li class="level-2"><a href="#section-4">1. 災害時BCPだけでは足りない理由（サイバー攻撃特有の前提）</a></li>
+<li class="level-3"><a href="#section-5">1.1 災害型BCPとサイバー攻撃型ICT-BCPの6つの違い</a></li>
+<li class="level-3"><a href="#section-6">1.2 総務省「ICT部門のBCP策定ガイドライン」（3部・20ステップ）の歩き方</a></li>
+<li class="level-2"><a href="#section-7">2. 少人数自治体の「最小構成ICT-BCP」具体例</a></li>
+<li class="level-3"><a href="#section-8">2.1 最小構成で押さえるべき5要素（実務提案）</a></li>
+<li class="level-3"><a href="#section-9">2.2 重要業務・システム別のRTO／RPO・代替運用・復帰手順の具体例</a></li>
+<li class="level-3"><a href="#section-10">2.3 バックアップ設計とクリーン復旧の実務</a></li>
+<li class="level-3"><a href="#section-11">2.4 紙・手作業の代替運用と「二重登録・データ不整合」を防ぐ実務</a></li>
+<li class="level-3"><a href="#section-12">2.5 外部委託・クラウド契約への反映と代替要員</a></li>
+<li class="level-2"><a href="#section-13">3. そのまま埋めて使える「最小構成 サイバー攻撃想定ICT-BCPひな型」</a></li>
+<li class="level-3"><a href="#section-14">3.1 ひな型の構成とカスタマイズ手順</a></li>
+<li class="level-3"><a href="#section-15">3.2 最小構成ICT-BCP 本紙ひな型（抜粋・構成見本）</a></li>
+<li class="level-2"><a href="#section-16">4. 形骸化を防ぐ訓練と定期見直し</a></li>
+<li class="level-3"><a href="#section-17">4.1 1〜3か月周期と年次見直しのリズム</a></li>
+<li class="level-3"><a href="#section-18">4.2 少人数で回せる4種類の訓練メニュー</a></li>
+<li class="level-2"><a href="#section-19">5. よくある疑問（Q&amp;A）</a></li>
+<li class="level-2"><a href="#section-20">参考資料・公開出典一覧</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド（第1.0版）</h1>
+<div class="doc-meta">
+<blockquote>
+<p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）<br />
+<strong>収録先</strong>：<code>docs/guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.md</code><br />
+<strong>配布ひな型セット</strong>：<a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ict-bcp/README.md">ICT-BCP 最小構成ひな型・台帳セット（<code>docs/templates/ict-bcp/</code>）</a><br />
+<strong>版・情報基準日</strong>：第1.0版 ／ 2026年（令和8年）12月31日<br />
+<strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）<br />
+<strong>関連資料</strong>：<a href="./08_local-government-cybersecurity-governance-guide.html">ガイド08（法制度・ガバナンス）</a> ／ <a href="./14_municipal-csirt-setup-and-operation-guide.html">ガイド14（自治体CSIRT 立ち上げ・運用）</a> ／ <a href="./18_local-asm-operation-guide.html">ガイド18（地方版ASM 活用・運用）</a> ／ <a href="../architecture/07_local-government-security-architecture-guide.html">ガイド07（自治体ネットワーク構成）</a></p>
+</blockquote>
+</div>
+<section class="lead-summary"><div class="lead-summary-header"><h2 id="lead-summary" class="lead-summary-title">この記事の要点</h2><p class="lead-summary-kicker">最初の15分で確認すること（実務提案）</p></div><div class="summary-grid"><article class="summary-card summary-card--finding"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">01</span><span>何が分かったか</span></h3><p class="summary-card-body">地震や水害を想定した既存の災害時BCPだけでは、ランサムウェア等でシステムが長期間使えない事態を乗り切れません。バックアップの同時暗号化、証拠保全と復旧のジレンマ、代替機器接続時の再感染、紙代替運用後の二重登録といった「サイバー攻撃特有の前提」を織り込む必要があります。ただし最初から完璧な大部計画を作る必要はなく、総務省「ICT部門のBCP策定ガイドライン」（令和6年3月改定）の第1部（ステップ1〜8）を起点に、重要業務上位5〜10件のRTO/RPO・隔離バックアップ・紙代替手順・クリーン復旧条件を1冊にまとめる「最小構成」から着手するのが現実的です（第1〜3章）。</p></article><article class="summary-card summary-card--impact"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">02</span><span>自治体にどう関係するか</span></h3><p class="summary-card-body">総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定）では、緊急時対応計画と業務継続計画（BCP）の整合性確保、RTO（目標復旧時間）とRPO（目標復旧時点）を踏まえたバックアップ設計、クラウド利用時のフォレンジック証拠要件の事前定義が求められています。本ガイドでは、少人数・兼務の自治体でも初版をすぐ作成できるよう、最小構成の具体例とそのまま埋めて使えるひな型（Markdown／CSV）を提供します。</p></article><article class="summary-card summary-card--action"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">03</span><span>明日から何をすればよいか</span></h3><p class="summary-card-body">まずは情報システム担当と主要業務の主管課で、①止められない重要システム上位5〜10件の洗い出し、②そのバックアップがネットワークから論理的または物理的に隔離（オフライン／イミュータブル）されているかの確認、③3日〜2週間停止した場合の紙・手作業手順と復旧後の再入力ルールの3点を確認し、本ガイドのひな型へ書き込みます。下の確認表は実務整理の例であり、法定の様式ではありません。</p></article></div><div class="summary-deliverable"><h3 class="summary-deliverable-title">作成できる成果物</h3><p>最小構成 サイバー攻撃想定ICT-BCP本紙（<code>01_cyber-ict-bcp-minimum-template.md</code>）、重要業務・重要情報システム RTO/RPO・代替運用台帳（<code>02_critical-systems-rto-rpo-ledger.csv</code>）、紙代替運用・復帰突合シート、クリーン復旧チェックリスト（第3章および <code>docs/templates/ict-bcp/</code>）。</p></div></section>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>確認観点</th>
+<th>現状が未整備・曖昧な場合の次の一手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重要システムのRTO/RPOと隔離バックアップ</td>
+<td>上位5〜10システムについて、許容停止時間（RTO）、許容データ損失時点（RPO）、オンライン外バックアップの有無とリストア手順を台帳化する</td>
+</tr>
+<tr>
+<td>紙・手作業の代替運用と二重登録防止</td>
+<td>停止中の紙受付に通し番号・受付日時を振るルールと、復旧後にどの順番で再入力・突合するかを主管課と決める</td>
+</tr>
+<tr>
+<td>クリーン復旧と証拠保全の順序</td>
+<td>「すぐ戻す」のではなく、証拠保全→侵害経路遮断→感染前バックアップ確認→クリーン環境へリストアの順序を明文化する</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>運用の記入例（架空）</strong>　住民記録・税収納・介護福祉・防災広報・財務会計の5領域を優先対象に選定し、<code>02_critical-systems-rto-rpo-ledger.csv</code> へ入力したところ、介護給付データのバックアップが同一ドメイン上のNASにしか残っていないことが判明。保守事業者と協議してオフライン媒体への世代管理を追加し、窓口の紙受付票に通し番号欄を設けた。</p>
+<h2 id="section-1">本資料の位置づけと読み方</h2>
+<p>本ガイドは、総務省「地方公共団体におけるICT部門のBCP策定ガイドライン」（令和6年3月改定）・同サンプルおよび「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定）に基づき、<strong>少人数・兼務の自治体がサイバー攻撃想定のICT-BCPを「最小構成」で立ち上げる具体例と、そのまま編集して使えるひな型</strong>を提供する実務ガイドです。</p>
+<p>インシデントの検知・初動・連絡窓口の整備は <a href="./14_municipal-csirt-setup-and-operation-guide.html">自治体CSIRT 立ち上げ・運用 実務ガイド（14）</a> を、外部公開資産の事前把握は <a href="./18_local-asm-operation-guide.html">地方版ASM 活用・運用 実務ガイド（18）</a> をあわせて参照してください。</p>
+<h3 id="section-2">配布ひな型ファイル（そのまま編集・再利用可能）</h3>
+<p>本ガイドの第3章にはひな型の構成と記入例を掲載しています。庁内でそのまま編集・配布する場合は、以下の独立ファイルを利用してください。</p>
+<ul>
+<li><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ict-bcp/README.md">docs/templates/ict-bcp/README.md</a>（様式セット一覧と使い方）</li>
+<li><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ict-bcp/01_cyber-ict-bcp-minimum-template.md">docs/templates/ict-bcp/01_cyber-ict-bcp-minimum-template.md</a>（最小構成 サイバー攻撃想定ICT-BCPひな型・<code>[自団体で設定]</code> 箇所つき）</li>
+<li><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ict-bcp/02_critical-systems-rto-rpo-ledger.csv">docs/templates/ict-bcp/02_critical-systems-rto-rpo-ledger.csv</a>（重要業務・重要情報システム RTO/RPO・バックアップ・代替運用台帳 CSV・架空記入例3件入り）</li>
+</ul>
+<p>制度上の義務と現場の実務工夫を混同しないよう、本資料では以下の3区分で記載しています。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">区分</th>
+<th style="text-align:left">意味</th>
+<th style="text-align:left">本資料での主な対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>法令上の義務</strong></td>
+<td style="text-align:left">法律・政令・省令により地方公共団体等に課される法的義務</td>
+<td style="text-align:left">地方自治法第244条の5・第244条の6、施行規則第16条の3（令和9年7月1日施行予定）、個人情報保護法第66条 等</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>指針・ガイドライン・技術的助言</strong></td>
+<td style="text-align:left">総務省等が公表するガイドライン・サンプル・技術的助言</td>
+<td style="text-align:left">総務省「地方公共団体におけるICT部門のBCP策定ガイドライン」（令和6年3月改定）、同「ICT部門の業務継続計画（サンプル）」（令和6年3月）、同「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定：バックアップとRTO/RPO、フォレンジック証拠、BCP整合）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>プロジェクト実務提案</strong></td>
+<td style="text-align:left">少人数・兼務体制で初版を作成・運用できるよう本プロジェクトが整理した具体例・ひな型</td>
+<td style="text-align:left">災害BCPとの6つの差分整理、最小構成5要素モデル、業務別RTO/RPO記入例、紙代替運用・二重登録防止シート、クリーン復旧チェックリスト、配布ひな型セット（Markdown/CSV）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-3">立場別・まず確認すること（クイックチェック）</h2>
+<ul>
+<li><strong>首長・CISO・管理職</strong>：
+<ul>
+<li>[ ] サイバー攻撃で庁内システムが3日〜2週間以上停止した場合、どの住民サービスを最優先で代替継続し、どの業務を一時休止するかの判断権限が決まっているか。</li>
+<li>[ ] 「被害調査・クリーン復旧を優先するため、数日〜数週間の停止を許容する」という方針を幹部間で共有できているか。</li>
+<li>[ ] 代替拠点や代替機器の調達・外部支援委託に伴う緊急予算執行の手続きを確認しているか。</li>
+</ul>
+</li>
+<li><strong>情報システム担当・ICT-BCP事務局</strong>：
+<ul>
+<li>[ ] 重要業務システム上位5〜10件について、バックアップの取得方式・頻度・隔離状況（オフライン／イミュータブル）・リストア実績を把握しているか。</li>
+<li>[ ] 庁内ファイルサーバやグループウェアが使えない状態でも、ICT-BCP・連絡網・システム構成図を紙で参照できるか。</li>
+<li>[ ] クラウドサービス利用時、事業者側のバックアップ仕様と有事のログ・証拠取得可否を確認しているか。</li>
+</ul>
+</li>
+<li><strong>各所管課（住民・税・福祉・防災・財務等）</strong>：
+<ul>
+<li>[ ] 所管システムが停止した際の紙・手作業による受付・処理手順と、住民への窓口案内文例があるか。</li>
+<li>[ ] システム復旧後、紙で処理した内容をどの順で再入力し、二重登録や漏れを防ぐかを決めているか。</li>
+</ul>
+</li>
+<li><strong>総務・防災・広報担当</strong>：
+<ul>
+<li>[ ] 既存の災害時BCP（全庁BCP）とICT-BCPの改定時期・対策本部体制・参集基準が整合しているか。</li>
+<li>[ ] 公式Webサイトや庁内電話が使えない場合の住民周知手段（SNS、防災行政無線、広報車、都道府県経由等）が準備されているか。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="section-4">1. 災害時BCPだけでは足りない理由（サイバー攻撃特有の前提）</h2>
+<h3 id="section-5">1.1 災害型BCPとサイバー攻撃型ICT-BCPの6つの違い</h3>
+<p>多くの自治体には地震・水害を想定した全庁BCPがありますが、サイバー攻撃（特にランサムウェアやサプライチェーン侵害）では前提条件が大きく異なります。既存の災害BCPをそのまま当てはめると、次の6点で機能不全を起こします。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">観点</th>
+<th style="text-align:left">地震・水害等の災害型BCP</th>
+<th style="text-align:left">サイバー攻撃型ICT-BCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>① 被害範囲の可視性</strong></td>
+<td style="text-align:left">庁舎の損壊・停電・断水など物理的に被害範囲が見える</td>
+<td style="text-align:left">どの端末・サーバ・IDまで侵害されているか外見から分からない</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>② バックアップの安全性</strong></td>
+<td style="text-align:left">遠隔地へ複製しておけば原則そのまま復旧に使える</td>
+<td style="text-align:left">ネットワーク接続されたバックアップは暗号化・削除されるおそれがあり、<strong>論理的・物理的隔離（オフライン／イミュータブル）</strong>が必須</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>③ 復旧スピードと証拠保全</strong></td>
+<td style="text-align:left">電源・回線が戻れば直ちに再起動・復旧作業へ入れる</td>
+<td style="text-align:left">証拠保全と侵入経路の特定・遮断を終える前に再起動すると、<strong>再感染や原因不明</strong>を招く</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>④ 外部事業者・クラウド起因</strong></td>
+<td style="text-align:left">被災地外のクラウドや遠隔ベンダは稼働していることが多い</td>
+<td style="text-align:left">共通クラウド・共同利用システム・保守ベンダ経由の攻撃では、複数自治体が同時停止するおそれがある</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>⑤ 代替機器・回線の接続</strong></td>
+<td style="text-align:left">予備PCやモバイル回線を繋げばすぐ業務再開できる</td>
+<td style="text-align:left">汚染された庁内ネットワークへ代替機器を繋ぐと感染が波及するため、<strong>接続時のセキュリティ要件と隔離</strong>が必要</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>⑥ 復帰後のデータ整合</strong></td>
+<td style="text-align:left">停止期間が比較的短いケースが多く、差分処理が限定的</td>
+<td style="text-align:left">数日〜数週間の紙・手作業運用が続くため、<strong>復帰後の二重登録・入力漏れ防止</strong>のルールが不可欠</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-6">1.2 総務省「ICT部門のBCP策定ガイドライン」（3部・20ステップ）の歩き方</h3>
+<p>総務省「地方公共団体におけるICT部門のBCP策定ガイドライン」（令和6年3月改定）は、自治体の規模や成熟度に応じて段階的に策定できるよう、<strong>3部・20ステップ</strong>で構成されています。</p>
+<ul>
+<li><strong>第1部：BCP策定の基盤づくり（ステップ1〜8）</strong><br />
+ICT部門主導で少額・低負荷に実施できる最低限の基盤。重要情報のバックアップ（ステップ5：住民記録、介護・障害者情報、インフラ図面、機器仕様書、税・水道収納、許認可・契約支払記録）、初動行動計画（ステップ6）、ICT部門内簡易訓練（ステップ7：机上訓練・通話以外の緊急連絡／安否確認訓練）、運用体制と定期見直し（ステップ8：1〜3か月周期の要員・連絡先・復旧媒体・非常用電源・印刷版最新版更新、年次の新システム反映・予算化・委託先BCP確認）を含みます。</li>
+<li><strong>第2部：簡略なBCPの策定（ステップ9〜16）</strong><br />
+業務部門を含めた横断体制（ステップ9）、被害想定（ステップ10）、重要業務・重要情報システム選定とRTO/RPO・目標復旧レベル設定（ステップ11）、不可欠資源把握（ステップ12）、事前対策（ステップ13：2名以上の代替要員育成、外部事業者のキーパーソン依存脱却）、外部事業者契約見直し（ステップ14：耐震DC・第三者評価・SLA・遠隔バックアップ・責任分界）、代替・復旧行動計画（ステップ15：被害チェックリスト、代替機器接続時のセキュリティ要件・入退室監視、復帰フェーズ）、本格訓練（ステップ16：バックアップリストア技術訓練チェックリスト表3-16-3の22手順等）。</li>
+<li><strong>第3部：本格的なBCPの策定と全庁的な対応との連動（ステップ17〜20）</strong><br />
+首長等を含む投資判断体制、代替拠点切替え基準（例：移動12時間＋立上げ12時間でRTO 72時間なら、発災後48時間以内に切替え判断）など、全庁BCPとの完全統合。</li>
+</ul>
+<p>同ガイドラインは、<strong>「第1部（ステップ1〜8）を完了させずに、直ちに第2部以降へ進まないこと」</strong>を推奨しています。少人数・兼務の自治体では、まず第1部を確実に仕上げ、そこに第2部の核心（重要業務上位5〜10件のRTO/RPO・紙代替運用・リストア手順）だけを上乗せする形が、最短で実効性のある初版（最小構成ICT-BCP）になります。</p>
+<hr />
+<h2 id="section-7">2. 少人数自治体の「最小構成ICT-BCP」具体例</h2>
+<h3 id="section-8">2.1 最小構成で押さえるべき5要素（実務提案）</h3>
+<p>初版から50ページの文書を作ると更新が止まります。最小構成では、次の5要素に絞ってA4で10〜15ページ程度（＋台帳CSV 1枚）に収めます。</p>
+<ol>
+<li><strong>基本方針と発動・切替え基準</strong>：誰の判断でICT-BCPを発動し、いつ紙代替運用や代替拠点へ切り替えるか。</li>
+<li><strong>重要業務・システム上位5〜10件のRTO／RPO一覧</strong>：全部のシステムを網羅しようとせず、住民生活・生命・財産・公金管理に直結する上位システムから定義する。</li>
+<li><strong>隔離バックアップとクリーン復旧手順</strong>：オンライン外バックアップの有無、証拠保全の順序、リストア前のクリーン確認条件。</li>
+<li><strong>紙・手作業の代替運用と復帰後の突合手順</strong>：停止中の窓口運用（通し番号管理・原本保管）と、復旧後のデータ再入力・二重登録防止ルール。</li>
+<li><strong>定期見直しと簡易訓練の年間ルール</strong>：1〜3か月ごとの連絡先・印刷版更新と、年1回の机上訓練・リストア確認。</li>
+</ol>
+<h3 id="section-9">2.2 重要業務・システム別のRTO／RPO・代替運用・復帰手順の具体例</h3>
+<p>以下は、中・小規模自治体で優先度が高くなりやすい6領域の具体例（架空設定）です。実際のRTO（目標復旧時間）とRPO（目標復旧時点）は、自庁の住民規模・窓口体制・共同利用／ガバメントクラウドの構成に合わせて調整してください。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">優先順位・業務領域</th>
+<th style="text-align:left">対象システム例</th>
+<th style="text-align:left">RTO目安</th>
+<th style="text-align:left">RPO目安</th>
+<th style="text-align:left">停止中の代替手段（3日〜2週間想定）</th>
+<th style="text-align:left">復帰後の突合・二重登録防止</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. 防災・住民周知</strong></td>
+<td style="text-align:left">防災情報発信、公式Web、SNS管理</td>
+<td style="text-align:left">数時間〜1日</td>
+<td style="text-align:left">発災直前</td>
+<td style="text-align:left">防災行政無線、広報車、都道府県Web経由の代理掲載、別端末＋モバイル回線からの公式SNS発信</td>
+<td style="text-align:left">発信履歴を紙台帳に時系列記録し、公式Web復帰後に過去分をまとめて掲載</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. 住民記録・戸籍・印鑑</strong></td>
+<td style="text-align:left">住民基本台帳、戸籍、印鑑登録（標準準拠システム等）</td>
+<td style="text-align:left">1〜3日</td>
+<td style="text-align:left">24時間以内（前日夜間）</td>
+<td style="text-align:left">紙の届出書による一時預かり・受付票発行（証明書即時発行不可の旨を窓口・SNSで周知。緊急時は事前出力済み確認資料の範囲で対応）</td>
+<td style="text-align:left">受付票に「日付＋連番」を採番し、システム復旧後に連番順で一括入力。2名読み合わせで突合</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. 介護・福祉・障害者支援</strong></td>
+<td style="text-align:left">介護保険、障害福祉、生活保護</td>
+<td style="text-align:left">3〜5日</td>
+<td style="text-align:left">24時間以内</td>
+<td style="text-align:left">紙の申請書・相談記録票による一時受付。要援護者・緊急給付対象は事前印刷した名簿・台帳（施錠保管）で安否・支援継続</td>
+<td style="text-align:left">紙受付分に連番を振り、復旧後に優先度（支給期限が近い案件）順に入力・突合</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4. 税・水道料金収納</strong></td>
+<td style="text-align:left">税務、水道料金、収納消込</td>
+<td style="text-align:left">5〜7日</td>
+<td style="text-align:left">24時間以内</td>
+<td style="text-align:left">納付書による金融機関・コンビニ収納は継続可。窓口収納は手書き領収書（複写式・連番管理）で一時対応し、証明書発行は後日郵送</td>
+<td style="text-align:left">領収書控えの連番と現金・振込明細を日次集計し、復旧後に収納データと一括突合</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5. 財務会計・契約支払</strong></td>
+<td style="text-align:left">財務会計、給与、文書管理</td>
+<td style="text-align:left">7〜14日</td>
+<td style="text-align:left">24時間以内〜1週間</td>
+<td style="text-align:left">緊急支出（災害・インシデント対応費等）は紙の支出負担行為・支出命令票で決裁し、金融機関窓口または別経路で支払手続</td>
+<td style="text-align:left">紙決裁書に通し番号を付与し、復旧後に起票入力のうえ二重支払がないか会計管理者側で確認</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>6. 庁内基盤</strong></td>
+<td style="text-align:left">グループウェア、ファイルサーバ、メール</td>
+<td style="text-align:left">3〜7日</td>
+<td style="text-align:left">24時間以内</td>
+<td style="text-align:left">緊急連絡は電話・携帯電話・事前準備したチャット／安否確認サービス、庁内通知は紙配布・掲示板</td>
+<td style="text-align:left">代替ツール上の決定事項・重要ファイルのみ選別して復旧後の正規フォルダへ集約</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-10">2.3 バックアップ設計とクリーン復旧の実務</h3>
+<p>総務省ポリシーガイドライン（令和8年3月27日改定・6.1(2)④解説）では、<strong>RTOとRPOを考慮した対象データ・方式・頻度・保存期間・保存場所・復旧手順を定めること</strong>、および<strong>クラウドサービス提供のバックアップ仕様が十分開示されない場合は利用者側実装も検討すること</strong>が明記されています。また同ガイドライン（6.1(6)③④解説）では、クラウドではモデルや事業者方針によりログ・ディスク・メモリイメージが入手不可の場合があるため、<strong>利用開始前に必要なデジタル証拠を定義してサービス選定すること</strong>を求めています。</p>
+<p>ランサムウェア対策として実務上押さえるべきポイントは以下の4点です。</p>
+<ol>
+<li><strong>「3-2-1-1-0」を意識した隔離バックアップ</strong>：本番データと同一ネットワーク・同一認証基盤（Active Directory等）から管理者権限で削除・暗号化できるバックアップは、ランサムウェア攻撃で同時に破壊されます。最低1世代は<strong>オフライン媒体（LTO・外付けHDDの物理切り離し）または改ざん不能（イミュータブル／WORM）ストレージ</strong>で保管します。</li>
+<li><strong>「すぐ復旧」ではなく「証拠保全→遮断→クリーン確認→リストア」の順を守る</strong>：侵入経路（VPNの脆弱性、侵害された管理者アカウント等）を塞がずにバックアップをリストアすると、数時間〜数日で再感染します。必ずCSIRT・保守事業者・外部専門家と連携し、感染前の時点であることを確認したバックアップから、クリーンな環境（OS再構築等）へ戻します。</li>
+<li><strong>リストア手順を平時に確認する</strong>：総務省ICT-BCPガイドライン（ステップ16・表3-16-3）では、バックアップリストア技術訓練として22手順（媒体確認、代替ハードウェア準備、OS・ミドルウェア構築、データ復元、整合性検証、業務テスト、切戻し確認等）の検証観点が示されています。全システム同時は難しくても、年1回は主要1〜2システムで「リストア所要時間と前提条件」を保守事業者と机上・実機確認します。</li>
+<li><strong>代替機器接続時のセキュリティ要件</strong>：総務省ICT-BCPガイドライン（ステップ15）が指摘するとおり、代替PCや予備機器を接続する際は、マルウェアスキャン済みであること、不要なネットワークセグメントへ直結しないこと、入退室管理や利用ログの記録を残すことを徹底します。</li>
+</ol>
+<h3 id="section-11">2.4 紙・手作業の代替運用と「二重登録・データ不整合」を防ぐ実務</h3>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" role="img">
+  <title>窓口の再開例。安全確認と承認を済ませてから、本稼働と紙の受付分の突合に進む。</title>
+  <rect x="4" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#184978" stroke-width="2"/>
+  <rect x="10" y="72" width="236" height="43" rx="10" fill="#184978"/>
+  <text x="128" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">停止中</text>
+  <text x="128" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">紙で受け付け</text>
+  <text x="128" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">連番で原本を管理</text>
+  <text x="128" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">入力待ちを記録</text>
+  <circle cx="128" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="128" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">1</text>
+  <rect x="296" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#00685f" stroke-width="2"/>
+  <rect x="302" y="72" width="236" height="43" rx="10" fill="#00685f"/>
+  <text x="420" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">再開前</text>
+  <text x="420" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">安全と動作を確認</text>
+  <text x="420" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">データを照合</text>
+  <text x="420" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">CISOが承認</text>
+  <circle cx="420" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="420" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">2</text>
+  <path d="M154 32 H388" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M377 23 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="588" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#89430e" stroke-width="2"/>
+  <rect x="594" y="72" width="236" height="43" rx="10" fill="#89430e"/>
+  <text x="712" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">再開後</text>
+  <text x="712" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">再開時刻を記録</text>
+  <text x="712" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">住民に周知</text>
+  <text x="712" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">紙の分を入力・突合</text>
+  <circle cx="712" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="712" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">3</text>
+  <path d="M446 32 H680" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M669 23 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+</svg></div><figcaption>窓口の再開例。安全確認と承認を済ませてから、本稼働と紙の受付分の突合に進む。</figcaption></figure>
+<p>サイバー攻撃で最も現場が疲弊するのは、システム停止中そのものよりも<strong>「システムが復旧した後、紙で受け付けた数百〜数千件のデータを戻す作業（復帰フェーズ）」</strong>です。事前に次の4ルールを決めておくだけで、復帰時の混乱を大幅に減らせます（プロジェクト実務提案）。</p>
+<ol>
+<li><strong>紙受付票の「通し番号（連番）」ルールを統一する</strong>：停止中に使う紙様式（届出、申請、相談、収納、決裁）には、必ず右上に <code>YYYYMMDD-課略称-001</code> のように日付＋連番を記入します。</li>
+<li><strong>原本は日次でファイル綴じ＋件数集計する</strong>：窓口終了時に「本日の受付件数・最終連番・担当者印」を表紙へ記録し、原本の散逸を防ぎます。</li>
+<li><strong>復旧後の入力は「入力済み印＋2名突合」で行う</strong>：システム復旧後、紙原本をシステムへ入力したら原本に「入力済・日時・入力者」を朱書きし、別の職員が画面と原本を読み合わせて二重登録・抜け漏れを防ぎます。</li>
+<li><strong>住民への周知は「できないこと」と「代替の受け方」を明確にする</strong>：公式Webが止まっている場合、SNS・防災無線・広報車・都道府県Webの代理掲載・庁舎玄関の掲示を使い、「いつまで何が停止するか」「急ぎの手続きはどうすればよいか」「個人情報の安全確認状況」を定時（例：毎日10時・16時）に更新します。</li>
+</ol>
+<h3 id="section-12">2.5 外部委託・クラウド契約への反映と代替要員</h3>
+<p>総務省ICT-BCPガイドライン（ステップ13・14）では、<strong>2名以上の代替要員育成</strong>と<strong>外部事業者のキーパーソン依存からの脱却</strong>、および外部事業者契約の見直し（クラウド耐震DC、第三者評価、SLA、遠隔バックアップ、責任分界）を重視しています。</p>
+<ul>
+<li><strong>調達仕様書・契約更新時のチェック観点</strong>：
+<ul>
+<li>バックアップの保管方式（オフライン／イミュータブルか）、世代数、遠隔地保管の有無、RTO/RPOの目安</li>
+<li>サイバー攻撃によるシステム停止時のリストア支援が保守契約範囲に含まれるか（別途有償となる条件）</li>
+<li>事業者側のBCP策定状況と、事業者自身が被災・サイバー被害を受けた際の代替要員・連絡体制</li>
+<li>クラウド環境でインシデント発生時に取得できるログ・デジタル証拠の範囲</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="section-13">3. そのまま埋めて使える「最小構成 サイバー攻撃想定ICT-BCPひな型」</h2>
+<p>本章では、少人数・兼務自治体でも初版をすぐ整備できる最小構成ひな型の全体像を示します。庁内で実際に編集・保存する際は、配布ファイル <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ict-bcp/01_cyber-ict-bcp-minimum-template.md">01_cyber-ict-bcp-minimum-template.md</a> および <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ict-bcp/02_critical-systems-rto-rpo-ledger.csv">02_critical-systems-rto-rpo-ledger.csv</a> をそのまま利用してください。</p>
+<h3 id="section-14">3.1 ひな型の構成とカスタマイズ手順</h3>
+<ol>
+<li><strong>まず <code>[自団体で設定]</code> 箇所だけを埋める</strong>：第1版は完璧を目指さず、役職名・連絡先・上位5〜10システムを埋めて庁内決裁（またはCISO承認）を取ります。</li>
+<li><strong>CSIRT緊急連絡カードと連絡網を共通化する</strong>：<a href="./14_municipal-csirt-setup-and-operation-guide.html">ガイド14</a> の緊急連絡カードと同じ表を参照する形にし、二重管理を防ぎます。</li>
+<li><strong>紙に印刷して施錠保管する</strong>：完成したICT-BCPと台帳CSVの印刷版を、CISO・統括情報セキュリティ責任者・情報システム係のキャビネットに各1部保管します。</li>
+</ol>
+<h3 id="section-15">3.2 最小構成ICT-BCP 本紙ひな型（抜粋・構成見本）</h3>
+<blockquote>
+<p>※全文の編集用テンプレートは <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ict-bcp/01_cyber-ict-bcp-minimum-template.md">docs/templates/ict-bcp/01_cyber-ict-bcp-minimum-template.md</a> に収録しています。</p>
+</blockquote>
+<pre><code class="language-markdown"># [自治体名] サイバー攻撃想定 ICT部門業務継続計画（ICT-BCP・最小構成版）
+策定日：[YYYY年MM月DD日] ／ 改定日：[YYYY年MM月DD日] ／ 管理部署：[情報政策課・総務課等]
+
+## 1. 目的と前提条件
+本計画は、ランサムウェア感染・不正アクセス・サプライチェーン侵害等のサイバー攻撃により、
+庁内ネットワークまたは重要情報システムが停止（または安全確保のため遮断）された場合において、
+住民生活への影響を最小限に抑えつつ、重要業務の代替継続および安全なクリーン復旧を行うための
+最小限の手順を定めるものである。
+※全庁の災害時BCPおよび緊急時対応計画（CSIRT手順）と連動して運用する。
+
+## 2. 発動基準と指揮命令体制
+- **発動判断者**：CISO（[役職]）。不在時は統括情報セキュリティ責任者（[役職]）が代行し直ちに報告する。
+- **発動基準**：以下のいずれかに該当したとき。
+  1. レベル1インシデント（ランサムウェア拡大、基幹系停止、大規模侵害疑い等）が発生し、24時間以上のシステム停止が見込まれるとき
+  2. 感染拡大防止のため、庁内基幹NWまたはインターネット接続系を全面遮断したとき
+  3. 共同利用システム・クラウド事業者のサイバー被害により、本庁重要業務が停止したとき
+- **体制**：
+  - 対策本部長：[首長／副市町村長（CISO）]
+  - ICT復旧班（CSIRT事務局兼務）：[情報システム係]（隔離・証拠保全・事業者調整・クリーン復旧）
+  - 業務継続班：[各主管課長・連絡員]（紙代替運用・窓口案内・復帰後の再入力突合）
+  - 広報・総務班：[総務課・広報担当・個人情報保護担当]（住民周知・報道対応・委員会報告・緊急予算）
+
+## 3. 重要業務・重要情報システム一覧（別紙CSV参照）
+別紙 `02_critical-systems-rto-rpo-ledger.csv` に、優先対象システム（上位[5〜10]件）の
+RTO、RPO、バックアップ隔離状況、保守緊急連絡先、紙代替手段、復帰突合ルールを記載する。
+
+## 4. 初動〜復旧のタイムライン（目安）
+- **発災〜1時間（封じ込め・第一報）**：端末／セグメント隔離（電源原則維持）、CISO・SOC・県CSIRT・J-LIS・保守事業者へ第一報、ログ保全依頼。
+- **1〜6時間（影響把握・発動判断）**：影響システム特定、他システム横展開確認、ICT-BCP発動決定、住民向け第1報（代替周知手段を使用）。
+- **6〜24時間（代替運用開始・復旧計画）**：主管課による紙代替運用開始（連番管理）、専門家・保守事業者と侵害経路調査・クリーン復旧計画の策定。
+- **1日〜数週間（クリーン復旧・復帰）**：侵入経路遮断確認 → 感染前バックアップ検証 → クリーン環境へリストア → 業務テスト → CISO承認・本稼働再開 → 住民周知 → 紙データの再入力・2名突合。
+
+## 5. 代替運用（紙・手作業）および復帰時突合ルール
+- 停止中の紙受付票には必ず「日付（YYYYMMDD）-課略称-3桁連番」を記入する。
+- 各課は毎日閉庁時に「当日受付件数・最終連番」を集計し、原本を施錠保管する。
+- システム復旧後は、優先度の高い案件から連番順に入力し、原本に「入力済・日時・氏名」を朱書きのうえ別職員が2名突合する。
+
+## 6. クリーン復旧確認チェックリスト（本稼働再開前に全項目確認）
+- [ ] 侵害経路（脆弱性・不正アカウント・不正プログラム等）の特定と遮断が完了したか
+- [ ] 管理者パスワード・VPN認証情報・APIキー等の総変更が完了したか
+- [ ] 復元元バックアップが感染前のクリーンな時点であり、マルウェア検査を通過したか
+- [ ] 代替機器・復旧サーバに最新のセキュリティパッチとEDR/ウイルス対策が適用されているか
+- [ ] 監視強化（ログ収集・SOC監視再開）の状態で段階的にネットワーク接続したか
+- [ ] 主管課が動作とデータの整合性を確認し、CISOが再開を承認したか（承認者・日時：　　　）
+
+## 再開後の記録
+- [ ] 実際の再開時刻と住民への周知内容・日時を記録したか
+- [ ] 紙の受付分を再入力し、原本と突合したか
+</code></pre>
+<hr />
+<h2 id="section-16">4. 形骸化を防ぐ訓練と定期見直し</h2>
+<h3 id="section-17">4.1 1〜3か月周期と年次見直しのリズム</h3>
+<p>総務省ICT-BCPガイドライン（ステップ8）および「ICT部門の業務継続計画（サンプル）」では、見直しを<strong>「短期（1〜3か月周期）」</strong>と<strong>「年次」</strong>に分けて管理する考え方が示されています。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">周期</th>
+<th style="text-align:left">見直し・確認項目</th>
+<th style="text-align:left">担当</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1〜3か月ごと（＋4月異動直後）</strong></td>
+<td style="text-align:left">①要員・緊急連絡先（庁内・SOC・県・保守事業者）の更新、②印刷版ICT-BCP・連絡網の差し替え、③オフライン復旧媒体・非常用電源・代替通信手段の保管状態確認</td>
+<td style="text-align:left">情報システム係（ICT-BCP事務局）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>年1回（予算要求前〜年度末）</strong></td>
+<td style="text-align:left">①新規導入・更改システム（ガバメントクラウド移行含む）のRTO/RPO台帳反映、②外部委託先・クラウド事業者のBCPおよびバックアップ仕様の確認、③訓練結果のフィードバック、④次年度予算（隔離バックアップ強化・外部支援等）の計上、⑤全庁災害時BCP・緊急時対応計画との整合確認</td>
+<td style="text-align:left">情報システム係・各主管課・総務／防災担当</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-18">4.2 少人数で回せる4種類の訓練メニュー</h3>
+<p>総務省「ICT部門の業務継続計画（サンプル）」では、机上訓練、緊急連絡／安否確認訓練、システム復旧訓練、初動訓練の4類型が例示されています。少人数自治体では、すべてを1日で大掛かりに行わず、年間に分散して60分単位で回すのが継続のコツです（プロジェクト実務提案）。</p>
+<ol>
+<li><strong>通話以外の緊急連絡訓練（年1〜2回・15分）</strong>：庁内メールや内線が使えない想定で、携帯電話のSMS・チャット・安否確認ツール・紙連絡網を使い、CISO・情報システム係・主要課長へ30分以内に連絡が通るか確認する。</li>
+<li><strong>60分机上訓練（年1回・60分）</strong>：「月曜朝に窓口端末がランサムウェア感染し、ファイルサーバと住民系への影響が不明」というシナリオで、隔離判断→ICT-BCP発動→紙代替切替え→住民向け第1報の文案確認までを紙上で通す。</li>
+<li><strong>バックアップリストア確認訓練（年1回・保守事業者同席）</strong>：重要システムのうち毎年1〜2システムを選び、オフライン／イミュータブルバックアップの所在・暗号鍵・リストア手順・所要時間を実機または検証環境（困難な場合は手順書ウォークスルー）で確認する。</li>
+<li><strong>紙代替→再入力ミニ訓練（年1回・主管課単位・30分）</strong>：窓口担当が架空の住民申請5件を紙で受け付け、連番付与→日次集計→復旧後の2名突合までを実際に試し、様式や手作業手順の抜けを直す。</li>
+</ol>
+<hr />
+<h2 id="section-19">5. よくある疑問（Q&amp;A）</h2>
+<p><strong>Q1. 既存の災害時BCP（全庁BCP）に統合すべきですか、別冊にすべきですか？</strong><br />
+A. どちらでも構いませんが、少人数自治体では<strong>「全庁BCPの別冊（ICT-BCP・サイバー攻撃編）」</strong>として独立させておき、発動基準・対策本部体制・改定時期だけを全庁BCPおよび緊急時対応計画と連動させる運用が更新しやすくおすすめです。全庁BCP本体へすべて混ぜると、連絡先やシステム構成の変更のたびに全庁決裁が必要になり鮮度が落ちやすくなります。</p>
+<p><strong>Q2. RTOやRPOを主管課に聞いても「1秒も止められない」「データ欠損ゼロ」と言われます。どう決めればよいですか？</strong><br />
+A. 「理想」ではなく<strong>「3日止まったときに紙・手作業で耐えられるか」「1日分のデータを紙原本から再入力できるか」</strong>という業務実態から逆算します。RTOを数時間・RPOを数分に縮めるほど冗長化や常時複製のコストが跳ね上がるため、まず現行のバックアップ頻度と復旧実績を「現状値」として台帳へ書き、目標とのギャップが大きいシステムだけを次年度予算の強化対象に絞り込む進め方が現実的です。</p>
+<p><strong>Q3. ガバメントクラウドやSaaSへ移行したシステムにもICT-BCPは必要ですか？</strong><br />
+A. 必要です。クラウド基盤側の耐障害性は高まりますが、庁内ネットワーク・端末・認証基盤（IdP）が侵害されればクラウド上の業務システムも使えなくなります。また、クラウド事業者側のバックアップ仕様・保持期間・誤削除や暗号化からのリストア手順、有事のログ取得可否は自治体側で確認し、代替端末・別回線からアクセスできるかを含めて台帳化しておく必要があります。</p>
+<p><strong>Q4. 訓練の時間がまったく取れません。最低限これだけはやるべきというものはありますか？</strong><br />
+A. 年1回・60分の机上訓練と、4月異動直後の「紙連絡網・隔離バックアップ所在の確認」の2点だけは外さないでください。机上訓練で1度でも「誰が止めるか」「紙受付の連番をどうするか」を声に出して確認しておくと、有事の初動時間が大きく変わります。</p>
+<p><strong>Q5. ひな型をどこまで埋めれば「第1版」として公開・庁内共有してよいですか？</strong><br />
+A. まずは<strong>①発動判断者と連絡網、②重要システム上位5件の台帳（RTO/RPO・バックアップ隔離有無・保守窓口）、③紙代替の連番ルールとクリーン復旧チェックリスト</strong>の3点が埋まれば、第1版として十分機能します。残りのシステムや詳細な手順は、翌年度の年次見直しで段階的に追加してください。</p>
+<p><strong>Q6. CSIRT（ガイド14）とICT-BCP（本ガイド）の境界が分かりにくいです。</strong><br />
+A. 役割の軸が異なります。CSIRT（<a href="./14_municipal-csirt-setup-and-operation-guide.html">ガイド14</a>）は「攻撃・漏えいの検知、封じ込め、原因調査、外部機関報告」を担う<strong>セキュリティ対応の軸</strong>、ICT-BCP（本ガイド）は「システムが止まっている間に住民サービスを代替継続し、安全に業務を元へ戻す」<strong>事業継続の軸</strong>です。少人数自治体では担当者が兼務するため、連絡網とシステム台帳を1つに共通化して運用します。</p>
+<hr />
+<h2 id="section-20">参考資料・公開出典一覧</h2>
+<p>本ガイドの制度根拠・ガイドライン部分は、以下の公開資料（2026年12月31日確認時点）に基づいています。</p>
+<ol>
+<li><strong>総務省</strong>「地方公共団体におけるICT部門のBCP策定ガイドライン」（令和6年3月改定）<br />
+URL: <a href="https://www.soumu.go.jp/main_content/000941950.pdf">https://www.soumu.go.jp/main_content/000941950.pdf</a></li>
+<li><strong>総務省</strong>「ICT部門の業務継続計画（サンプル）」（令和6年3月）<br />
+URL: <a href="https://www.soumu.go.jp/main_content/000941951.pdf">https://www.soumu.go.jp/main_content/000941951.pdf</a></li>
+<li><strong>総務省</strong>「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定）<br />
+URL: <a href="https://www.soumu.go.jp/main_content/001068239.pdf">https://www.soumu.go.jp/main_content/001068239.pdf</a></li>
+<li><strong>総務省</strong>「地方公共団体における情報セキュリティ対策（ポータル）」<br />
+URL: <a href="https://www.soumu.go.jp/denshijiti/jyouhou_policy/">https://www.soumu.go.jp/denshijiti/jyouhou_policy/</a></li>
+</ol>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>
