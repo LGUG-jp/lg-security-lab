@@ -2,7 +2,7 @@
 <!--
   GENERATED FILE — DO NOT EDIT DIRECTLY.
   Source: tools/slides/newcomer/course.json
-  Material Version: v1.0
+  Material Version: v1.1
   Slide Foundation Version: 1.3.0
   Build: python3 tools/slides/newcomer/generate.py
 -->
@@ -11,9 +11,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
-<meta name="lgsl-material-version" content="v1.0">
+<meta name="lgsl-material-version" content="v1.1">
 <meta name="lgsl-foundation-version" content="1.3.0">
-<title>自治体職員のためのICT・情報セキュリティ基礎研修｜短縮版 v1.0</title>
+<title>自治体職員のためのICT・情報セキュリティ基礎研修｜短縮版 v1.1</title>
 <style>
 @layer tokens, base, layouts, components, deck, modes, print;
 
@@ -3108,11 +3108,12 @@
 .service32-sample { display:grid; gap:.3em; padding:.5em; }
 .service32-sample span { display:block; background:white; border:2px solid #9ab1bf; padding:.23em .5em; }
 .service32 p { margin:0; padding:.45em .65em; border-top:3px dashed #a74d0a; color:#773000; background:#fff2dc; font-weight:bold; }
-.n32-ask { border-left:7px solid #00685f; background:#e9f7f4; padding:.55em .8em; }
+.n32-ask { display:grid; grid-template-columns: 18% 1fr; align-items:center; gap:1em; border-left:7px solid #00685f; background:#e9f7f4; padding:.55em .8em; }
+.n32-ask svg { width:100%; max-width:240px; justify-self:center; }
 .n32-ask strong { color:#00685f; }
 .n32-ask p { margin:.2em 0 0; }
 @media screen and (max-width:960px) {
-  :is([data-view="study"],.no-js) .service32 { grid-template-columns:1fr; }
+  :is([data-view="study"],.no-js) :is(.service32,.n32-ask) { grid-template-columns:1fr; }
 }
 .n33-cases { display:grid; grid-template-columns:1fr 1fr; gap:1em; }
 .n33-scene { display:grid; grid-template-columns:25% 1fr; align-items:center; gap:.5em; color:#13344a; }
@@ -3409,7 +3410,7 @@
     <div class="toolbar-primary">
       <span class="toolbar-brand">
         LG-Security-Lab
-        <span class="toolbar-pill">短縮版 v1.0</span>
+        <span class="toolbar-pill">短縮版 v1.1</span>
       </span>
       <div class="toolbar-group js-only">
         <button type="button" id="btn-mode" class="tb-btn" aria-pressed="false" title="全スライドを縦に並べて閲覧（スマホ・復習向け）">縦スクロール表示へ</button>
@@ -3515,7 +3516,7 @@ AI・SNS・著作権（30〜32）：6
     </svg>
   </div>
   <footer class="hero-meta">
-    <strong>全国共通版 v1.0</strong>
+    <strong>全国共通版 v1.1</strong>
     <span>講師による研修：約60分（目安）</span>
     <span><strong>ライセンス</strong>本文 CC BY 4.0 ／ コード MIT</span><span class="slide-num">1 / 46</span>
   </footer>
@@ -3531,7 +3532,7 @@ AI・SNS・著作権（30〜32）：6
   <header class="slide-head">
     <div class="slide-kicker">序章　研修の目的</div>
     <h2 class="slide-title">配属初日、市民講座の申込書を預かりました</h2>
-    <p class="slide-lead">連絡先は講座の運営のために預かった情報です。次の二つの場面で、最初に何をしますか？</p>
+    <p class="slide-lead">連絡先は講座の運営のために預かった情報です。送る前と送った後、それぞれ誰に何と伝えますか？</p>
   </header>
   <div class="slide-body">
     <div class="arrival">
@@ -3549,13 +3550,13 @@ AI・SNS・著作権（30〜32）：6
         <article>
           <svg viewBox="0 0 120 118" aria-hidden="true"><circle cx="60" cy="59" r="57" fill="#e6f5f1"/><g stroke="#095e58" stroke-width="4" stroke-linejoin="round" fill="white"><path d="M54 23h44v46H54zM54 69h51v10H54zM60 79v13m38-13v13"/><path d="M22 33h45v46H22zM16 79h57v11H16zM23 90v12m44-12v12" fill="#ffd990"/></g></svg>
           <div><h3>設営会社から「椅子は何脚必要ですか？」</h3>
-            <p data-step="1"><b>渡す前に迷ったら、まず相談</b>「人数だけ伝えればよいですか？　名簿は渡さずに済みます」</p>
+            <p data-step="1"><b>渡す前に、上司に相談</b>「椅子の準備に必要なのは人数だけです。名簿は送らず、人数だけ伝えてよいですか？」</p>
           </div>
         </article>
         <article>
           <svg viewBox="0 0 120 118" aria-hidden="true"><circle cx="60" cy="59" r="57" fill="#fff2da"/><g stroke="#173e56" stroke-width="4" stroke-linejoin="round"><rect x="13" y="29" width="85" height="60" rx="5" fill="white"/><path d="m15 33 40 29 41-29M15 85l30-29m51 29L66 56" fill="none"/></g><circle cx="89" cy="79" r="24" fill="#a23c09"/><path d="M89 66v14m0 9v2" stroke="white" stroke-width="6" stroke-linecap="round"/></svg>
           <div><h3>名簿を送った後で、宛先の間違いに気づいたら？</h3>
-            <p data-step="2"><b>全てを調べ終える前に、すぐ報告</b>「今、申込者名簿を別の会社に送ってしまいました。氏名と連絡先が入っています」</p>
+            <p data-step="2"><b>職場で決めた連絡先に、すぐ報告</b>「今、申込者名簿を別の会社に送ってしまいました。氏名と連絡先が入っています」</p>
           </div>
         </article>
       </div>
@@ -4300,7 +4301,7 @@ USB メモリの使用を勧めるものではない。">
   </div>
   <footer class="slide-foot"><span>個人情報保護委員会｜個人情報保護法、特定個人情報の適正な取扱いに関する各ガイドライン（行政機関等編）</span><span class="slide-num">18 / 46</span></footer>
 </section>
-<section class="slide" id="n21" data-layout="Free" data-svg-sync="layers" data-title="21 窓口での書類と端末の扱い" data-note="番号はフル版の間違い探しと対応します。画面と付箋、印刷と撮影、廃棄と窓口、USB メモリの順に確認します。
+<section class="slide" id="n21" data-layout="Free" data-svg-sync="layers" data-step-start="0" data-title="21 窓口での書類と端末の扱い" data-note="来庁者の側から見えるものを一つ選び、最初に何をするか尋ねます。次へで画面と付箋、印刷と撮影、廃棄と窓口、USB メモリの順に対応例を示します。番号はフル版の間違い探しと共通です。
 
 「①で画面をロックしても、②の付箋にパスワードがあったらどうでしょう。③の印刷物を回収しても、⑥のように窓口で開いたままなら、後ろの人にも見えてしまいます。」
 
@@ -4316,7 +4317,7 @@ USB メモリの使用を勧めるものではない。">
   <header class="slide-head">
     <div class="slide-kicker">21　第5章　日常業務での注意点</div>
     <h2 class="slide-title">窓口の画面や書類を見て、どこを直しますか？</h2>
-    <p class="slide-lead">図の番号と照らし合わせ、誰に何が見えるかを考えましょう。情報が漏れたおそれがあるときは、すぐに報告します。</p>
+    <p class="slide-lead">来庁者の側から見えるものを一つ選んでください。あなたが受付担当なら、まず何をしますか？　漏えいのおそれがあればすぐに報告します。</p>
   </header>
   <div class="slide-body">
     <div class="desk21">
@@ -5265,33 +5266,74 @@ AI の回答と、実際の案内を比べる：まず受講者に「受付方�
   </div>
   <footer class="slide-foot"><span>著作権を侵害すると損害賠償を請求されることがあります。</span><span class="slide-num">30 / 46</span></footer>
 </section>
-<section class="slide" id="n32-services" data-layout="Free" data-title="32 外部サービスの利用相談" data-note="目的、扱う情報、職場で使える方法の順で相談例を読み、翻訳やファイル転送に置き換えて話してもらいます。">
+<section class="slide" id="n32-services" data-layout="Free" data-step-start="0" data-title="32 外部サービスの利用相談" data-note="三つから一つ選び、登録や入力をする前に上司や担当窓口に何と相談するか尋ねます。次へで受付、翻訳、写真の順に相談例を示します。最後に、目的、扱う情報、職場で使える方法の三つがそろっているか確かめます。実際のサービスに入力する演習ではありません。">
   <header class="slide-head">
     <div class="slide-kicker">32　第7章　生成 AI・SNS・著作権</div>
     <h2 class="slide-title">外部サービスに入力する前に、何を相談しますか？</h2>
-    <p class="slide-lead">職場が把握・許可していないサービスや機器を業務で使うことを「シャドー IT」と呼びます。登録や入力の前に相談します。</p>
+    <p class="slide-lead">三つの場面から一つ選び、登録や入力をする前に、上司や担当窓口に相談する言葉を考えてください。</p>
   </header>
   <div class="slide-body">
     <div class="service32">
       <figure>
         <figcaption><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="25" rx="2"/><path d="M10 11h12m-12 6h12m-12 6h6"/></svg>無料フォームで参加受付</figcaption>
         <div class="service32-sample"><span>氏名　青木 花</span><span>連絡先　000-0000-0001</span></div>
-        <p data-step="1">申込者の情報はどこに保存され、誰が見られますか？</p>
+        <p data-step="1">「講座の申込みで氏名と連絡先を集めます。保存先と閲覧者を指定できる庁内のフォームはありますか？」</p>
       </figure>
       <figure>
         <figcaption><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 6h20v14H12l-6 5v-5H3zM23 12h6v14h-4v4l-6-4h-7"/><path d="M8 11h10m-10 5h6"/></svg>相談記録をオンライン翻訳</figcaption>
         <div class="service32-sample"><span>原文　住民からの問い合わせ</span><span>翻訳先　英語</span></div>
-        <p data-step="2">相談内容を入力してよいですか？　入力後のデータは残りますか？</p>
+        <p data-step="2">「住民の相談記録を英訳したいです。入力してよい範囲と、原文が残らない方法を教えてください」</p>
       </figure>
       <figure>
         <figcaption><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 23V3M8 11l8-8 8 8M4 19v10h24V19"/></svg>写真をファイル転送</figcaption>
         <div class="service32-sample"><span>ファイル　講座の様子.jpg</span><span>公開範囲　リンクを知る全員</span></div>
-        <p data-step="3">相手を限定できますか？　公開期限や削除方法は分かりますか？</p>
+        <p data-step="3">「参加者が写った写真を講師に渡してよいですか？　相手と期限を限定し、後で削除できる方法はありますか？」</p>
       </figure>
     </div>
     <div class="n32-ask" data-step="4">
-      <strong>相談の例｜何をしたいか、どの情報を扱うか、職場で使える方法は何か</strong>
-      <p>「市民講座の参加申込を受け付けます。氏名と連絡先を集めたいのですが、庁内で使える申込フォームはありますか？」</p>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" aria-hidden="true" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <g stroke="none">
+      <rect x="1" y="1" width="238" height="98" rx="16" fill="#edf5fb"/>
+      </g>
+      <g transform="translate(13 12) scale(0.89)">
+      <path d="M13 92V81Q13 60 44 59H56Q87 60 87 81V92Z" fill="#39c6b1"/>
+      <path d="M29 92V82M71 92V82M39 61L50 74L61 61" fill="#ffffff"/>
+      <rect x="42" y="49" width="16" height="16" rx="6" fill="#ffcf9f"/>
+      <rect x="28" y="14" width="44" height="44" rx="19" fill="#ffcf9f"/>
+      <path d="M28 51Q17 48 24 26Q29 5 51 7Q80 6 77 51H71V32Q58 30 48 20Q42 30 29 32Z" fill="#173451"/>
+      <g stroke="none">
+      <circle cx="41" cy="38" r="2" fill="#173451"/>
+      <circle cx="59" cy="38" r="2" fill="#173451"/>
+      </g>
+      <path d="M46 48Q50 51 54 48" fill="none"/>
+      <path d="M16 65L50 73L84 65V90L50 96L16 90ZM50 73V96" fill="#ffffff"/>
+      <path d="M25 76L39 79M61 79L76 76" fill="none"/>
+      </g>
+      <g transform="translate(144 12) scale(0.89)">
+      <path d="M13 92V81Q13 60 44 59H56Q87 60 87 81V92Z" fill="#86baff"/>
+      <path d="M29 92V82M71 92V82M39 61L50 74L61 61" fill="#ffffff"/>
+      <rect x="42" y="49" width="16" height="16" rx="6" fill="#ffcf9f"/>
+      <rect x="28" y="14" width="44" height="44" rx="19" fill="#ffcf9f"/>
+      <path d="M28 51Q17 48 24 26Q29 5 51 7Q80 6 77 51H71V32Q58 30 48 20Q42 30 29 32Z" fill="#173451"/>
+      <g stroke="none">
+      <circle cx="41" cy="38" r="2" fill="#173451"/>
+      <circle cx="59" cy="38" r="2" fill="#173451"/>
+      </g>
+      <path d="M46 48Q50 51 54 48" fill="none"/>
+      <rect x="32" y="32" width="15" height="12" rx="5" fill="none"/>
+      <rect x="53" y="32" width="15" height="12" rx="5" fill="none"/>
+      <path d="M47 37H53" fill="none"/>
+      <path d="M32 63L50 89L67 63M50 89V92" fill="none"/>
+      </g>
+      <path d="M86 9H149V41H113L99 54V41H86Z" fill="#ffffff"/>
+      <circle cx="104" cy="25" r="3" fill="#39c6b1"/>
+      <circle cx="117" cy="25" r="3" fill="#39c6b1"/>
+      <circle cx="130" cy="25" r="3" fill="#39c6b1"/>
+      </svg>
+      <div>
+        <strong>相談するときは、目的と扱う情報を伝え、職場で使える方法を尋ねます。</strong>
+        <p>職場が把握・許可していないサービスや機器を業務で使うことを「シャドー IT」と呼びます。</p>
+      </div>
     </div>
   </div>
   <footer class="slide-foot"><span>架空の操作例｜職場の管理外にデータを置くと、異動や退職の後も個人のアカウントに残るおそれがあります。</span><span class="slide-num">31 / 46</span></footer>
@@ -5610,10 +5652,10 @@ AI の回答と、実際の案内を比べる：まず受講者に「受付方�
   </div>
   <footer class="slide-foot"><span>架空事例です。申込みの有無も答えず、迷ったら上司に相談します。すでに伝えたおそれがあれば、すぐに職場へ報告します。</span><span class="slide-num">37 / 46</span></footer>
 </section>
-<section class="slide" id="n37" data-layout="Free" data-step-start="0" data-title="37 職場での振り返り" data-note="まず問いだけを見せます。電話の例を一つずつ示し、自分の担当業務に置き換え、明日からの予防と第一報の言葉を考えてもらいます。
+<section class="slide" id="n37" data-layout="Free" data-step-start="0" data-title="37 答えてしまった後の第一報" data-note="表を埋めるより先に、今すぐ報告する言葉を考えてもらいます。第一報の後で、相手が誰かを断定していないか、どこで応対を変えられたかを振り返ります。
 
 自団体用の自由枠（任意）　研修で扱える事例があれば、編集用 HTML の「編集」で見出しと本文を差し替えます。
-使わないページは「編集」→「構成」で個別に非表示にし、必要になれば再表示します。①何が起きたか、②確認が抜けた場面、③住民への影響、④次回の対策と報告先を、各欄１〜２文で記入します。
+使わないページは「編集」→「構成」で個別に非表示にし、必要になれば再表示します。①第一報、②事実と推測、③住民への影響、④次の応対を、各欄１〜２文で記入します。
 ４番目には、明日から実行する行動を一つ置きます。
 事例と講師ノートをまとめて差し替える場合は「編集」→「構成」で、四つの観点を一つの本文欄にまとめてください。
 
@@ -5623,26 +5665,26 @@ AI の回答と、実際の案内を比べる：まず受講者に「受付方�
 編集した団体用ファイルは全国共通版に混ぜません。
 
 未編集のまま使う場合　家族を名乗る人から電話で住所の確認を求められた例を使います。
-「申込みの有無も答えない」「本人確認の手順を確認する」「迷ったら誰に保留中の相談をするか」を自分の職場に置き換えてください。
+自分の職場での第一報先を思い浮かべ、相手が家族だと断定せずに、分かったことと未確認の点を伝えてください。
 発表は不要です。
 時間がなければ 38 のまとめへ進みます。">
   <header class="slide-head">
     <div class="slide-kicker">37　第8章　事故事例から学ぶ予防と対応</div>
-    <h2 class="slide-title">明日、同じ電話を受けたら、どう答えますか？</h2>
-    <p class="slide-lead">電話で住所が正しいと答えてしまった例です。自分の仕事でも、答える前に確認することと、間違えたときの第一報を考えましょう。</p>
+    <h2 class="slide-title">「はい」と答えた直後、誰に何と報告しますか？</h2>
+    <p class="slide-lead">家族と名乗る人に、申込者の住所が合っていると電話で答えてしまいました。相手の身元は未確認です。</p>
   </header>
   <div class="slide-body">
     <dl class="n37-review">
-      <div><dt>① 出来事</dt><dd><p>誰に、どんな情報を伝えましたか？</p><p data-step="1">防災講座の申込者の家族と名乗る人に、読み上げた住所で合っていると答えました。</p></dd></div>
-      <div><dt>② 確認の機会</dt><dd><p>どの一言の前に、手を止められましたか？</p><p data-step="2">「はい」と答える前です。「このお電話ではお答えできません。手続きをご案内します」と伝えます。</p></dd></div>
+      <div><dt>① 第一報</dt><dd><p>職場で決めた連絡先に、まず何と伝えますか？</p><p data-step="1">「たった今、防災講座の申込者の家族と名乗る人に、電話で住所が合っていると答えました。ご家族かどうかは確認できていません」</p></dd></div>
+      <div><dt>② 事実と推測</dt><dd><p>「家族に伝えた」と言い切れますか？</p><p data-step="2">分かっているのは、相手が家族と名乗ったことです。本人に代わって問い合わせる権限も未確認です。</p></dd></div>
       <div><dt>③ 住民への影響</dt><dd><p>その一言で、相手には何が分かりますか？</p><p data-step="3">本人が居場所を知らせたくない相手に、住まいを知られるおそれがあります。</p></dd></div>
-      <div><dt>④ 明日の行動</dt><dd><p>どう防ぎますか？　答えてしまったら、誰に何と伝えますか？</p><p data-step="4">電話を取る前に本人確認の手順を読みます。誤って答えたら、すぐ上司に「今、家族と名乗る人に、申込者の住所が正しいと答えてしまいました」と報告します。</p></dd></div>
+      <div><dt>④ 次の応対</dt><dd><p>次はどこで止まり、何を確かめますか？</p><p data-step="4">住所が正しいかどうかを答える前に、本人確認と代理人の権限、電話で案内できる範囲を職場の手順で確かめます。</p></dd></div>
     </dl>
   </div>
   <footer class="slide-foot"><span>職場の規程に沿って、相談先や第一報の連絡先を確認してください。</span><span class="slide-num">38 / 46</span></footer>
 </section>
-<section class="slide" id="n38" data-title="38 普段からの心構え" data-layout="Free"
-  data-note="相談先、事故の第一報先、不在時の連絡先をどこで確認できるか尋ね、最後にもう一度、迷ったら相談、事故に気づいたらすぐ報告と伝えます。
+<section class="slide" id="n38" data-title="38 普段からの心構え" data-layout="Free" data-step-start="0"
+  data-note="配属先で相談先と事故の第一報先をどこで確認できるか、担当者が不在ならどうするかを尋ねます。次へで三つの行動を順に示します。迷ったら相談、事故に気づいたらすぐ報告と伝えます。
 
 【講座の名簿を急いで送るよう頼まれた場面で、５つの心構えを振り返ります。】
 
@@ -5672,7 +5714,7 @@ AI の回答と、実際の案内を比べる：まず受講者に「受付方�
   <header class="slide-head">
     <div class="slide-kicker">38　まとめ</div>
     <h2 class="slide-title">普段からの心構え</h2>
-    <p class="slide-lead">迷ったら相談、事故に気づいたらすぐ報告。</p>
+    <p class="slide-lead">配属先で、相談先と事故の第一報先をどこで確認しますか？　担当者が不在ならどうしますか？</p>
   </header>
   <div class="slide-body">
     <div class="mind-top">
@@ -5690,17 +5732,17 @@ AI の回答と、実際の案内を比べる：まず受講者に「受付方�
       </div>
     </div>
     <div class="mind-actions">
-      <div class="mind-row">
+      <div class="mind-row" data-step="1">
         <div class="mind-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 54 54"><rect x="10" y="6" width="34" height="42" rx="4" fill="#fff" stroke="#00665e" stroke-width="3"/><path d="M18 17h18m-18 8h18m-18 8h12" fill="none" stroke="#00665e" stroke-width="3" stroke-linecap="round"/><path d="M33 39l3 3 6-7" fill="none" stroke="#00665e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div><h3>セキュリティポリシーを読もう</h3><p class="mind-detail">配属初日に、相談先・事故の第一報先・不在時の連絡先を確認する。</p></div>
       </div>
-      <div class="mind-row">
+      <div class="mind-row" data-step="2">
         <div class="mind-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 54 54"><rect x="3" y="13" width="48" height="28" rx="5" fill="#173f59"/><circle cx="14" cy="27" r="6.5" fill="#d5e1e5"/><circle cx="27" cy="27" r="6.5" fill="#d5e1e5"/><circle cx="40" cy="27" r="7" fill="#e65b50" stroke="#fff" stroke-width="1.5"/></svg></div>
         <div><h3>忙しくてもルールは守ろう</h3><p class="mind-detail">赤信号で止まるように、急ぎの送信でも宛先と添付を確認する。</p></div>
       </div>
-      <div class="mind-row">
+      <div class="mind-row" data-step="3">
         <div class="mind-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 54 54"><path d="M27 5l19 8v13c0 11-8 19-19 24C16 45 8 37 8 26V13z" fill="#e0f3ec" stroke="#00665e" stroke-width="3"/><path d="M17 27l7 7 13-15" fill="none" stroke="#00665e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><h3>自分自身を守るためにも</h3><p class="mind-detail">適切なセキュリティ対策は、住民だけでなく自分自身を守ることにもつながります。</p></div>
+        <div><h3>自分自身を守るためにも</h3><p class="mind-detail">迷ったら共有前に相談し、事故に気づいたら、調べ終わるのを待たずにすぐ報告する。</p></div>
       </div>
     </div>
   </div>
@@ -5874,12 +5916,12 @@ AI の回答と、実際の案内を比べる：まず受講者に「受付方�
       <section class="print-rights-sheet" aria-label="出典・ライセンス・版情報">
         <header class="prs-head">
           <div class="prs-kicker">出典・ライセンス・権利表示（印刷・配布用付録）</div>
-          <h2 class="prs-title">自治体職員のためのICT・情報セキュリティ基礎研修｜短縮版 v1.0</h2>
+          <h2 class="prs-title">自治体職員のためのICT・情報セキュリティ基礎研修｜短縮版 v1.1</h2>
         </header>
         <div class="prs-body">
           <div class="prs-meta">
             <div><strong>配布元</strong><span>LG-Security-Lab</span></div>
-            <div><strong>教材版</strong><span>v1.0</span></div>
+            <div><strong>教材版</strong><span>v1.1</span></div>
             <div><strong>基準日</strong><span>2026年12月27日</span></div>
             <div><strong>スライド基盤</strong><span>v1.3.0</span></div>
           </div>
@@ -5889,8 +5931,9 @@ AI の回答と、実際の案内を比べる：まず受講者に「受付方�
           </div>
           <div class="prs-sources">
             <h3>出典・配布情報</h3>
-<p>自治体職員のためのICT・情報セキュリティ基礎研修　短縮版 v1.0（改訂日：2026年12月30日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
+<p>自治体職員のためのICT・情報セキュリティ基礎研修　短縮版 v1.1（改訂日：2026年12月31日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
 <p>事例は業務・人数・会話などを組み替えた架空の例です。個別の出典は団体の特定を避けるため非掲載。19は分類の加工例、20は生成AIによる架空の執務室（原画の変更なし）。巻末は3版共通です。</p>
+<p>32の相談場面：LGUG-jp and contributors「研修イラスト集 v1.0」scenes/consult.svg（CC BY 4.0）。図の説明を省き、装飾用に変更しました。</p>
 <p>Copyright (c) 2026 LGUG-jp and contributors。本文・講師ノート・図解・画像のうち許諾可能な部分：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
   <details lang="en">
     <summary>MIT License — Copyright (c) 2026 LGUG-jp and contributors</summary>
@@ -5985,10 +6028,11 @@ SOFTWARE.</p>
       <button type="button" class="tb-btn" data-close-dialog>閉じる</button>
     </div>
     <div class="dialog-body">
-      <p><strong>教材版:</strong> v1.0 / <strong>基準日:</strong> 2026年12月27日 / <strong>スライド基盤版:</strong> v1.3.0</p>
+      <p><strong>教材版:</strong> v1.1 / <strong>基準日:</strong> 2026年12月27日 / <strong>スライド基盤版:</strong> v1.3.0</p>
       <p><strong>ライセンス:</strong> 本文・オリジナル図解 CC BY 4.0（LG-Security-Lab、原案 yu-k5） ／ HTML・CSS・JS 実装 MIT License</p>
-<p>自治体職員のためのICT・情報セキュリティ基礎研修　短縮版 v1.0（改訂日：2026年12月30日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
+<p>自治体職員のためのICT・情報セキュリティ基礎研修　短縮版 v1.1（改訂日：2026年12月31日）。配布元：LGUG-jp / LG-Security-Lab。初版企画・制作：@yu-k5（<a href="https://github.com/LGUG-jp/lg-security-lab/pull/146">原案 v0.1</a>）。LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>
 <p>事例は業務・人数・会話などを組み替えた架空の例です。個別の出典は団体の特定を避けるため非掲載。19は分類の加工例、20は生成AIによる架空の執務室（原画の変更なし）。巻末は3版共通です。</p>
+<p>32の相談場面：LGUG-jp and contributors「研修イラスト集 v1.0」scenes/consult.svg（CC BY 4.0）。図の説明を省き、装飾用に変更しました。</p>
 <p>Copyright (c) 2026 LGUG-jp and contributors。本文・講師ノート・図解・画像のうち許諾可能な部分：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。コード：MIT License。参照資料の利用条件は各提供元で確認してください。</p>
   <details lang="en">
     <summary>MIT License — Copyright (c) 2026 LGUG-jp and contributors</summary>

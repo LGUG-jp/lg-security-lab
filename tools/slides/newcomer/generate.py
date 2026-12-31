@@ -115,6 +115,7 @@ def assemble(course, notes, edition, profile, pattern):
               'LG-Security-Lab が共通基盤に移行し、図解・構成・講師ノートを改訂。巻末と SOURCES.md に出典を掲載。</p>\n'
               '<p>事例は業務・人数・会話などを組み替えた架空の例です。個別の出典は団体の特定を避けるため非掲載。'
               '19は分類の加工例、20は生成AIによる架空の執務室（原画の変更なし）。巻末は3版共通です。</p>\n'
+              '<p>32の相談場面：LGUG-jp and contributors「研修イラスト集 v1.0」scenes/consult.svg（CC BY 4.0）。図の説明を省き、装飾用に変更しました。</p>\n'
               + rights[rights.index('<p>Copyright'):].replace('本文・図解・画像', '本文・講師ノート・図解・画像'))
     source = '\n'.join([
         '<script type="application/json" id="deck-meta">', json.dumps(meta, ensure_ascii=False), '</script>',

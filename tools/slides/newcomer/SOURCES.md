@@ -2,6 +2,7 @@
 
 フル版、短縮版、要点版の巻末で使う出典の正本です。
 表紙の盾と若葉は、初版企画・制作の @yu-k5 による[原案の序章](https://github.com/LGUG-jp/lg-security-lab/blob/d2028d994e3a0fbecc2a1f65dbdfaaeb284c7991/tools/slides/newcomer/slides/序章.html)の図を、共通基盤の表紙に合わせて配置しました。
+32「外部サービスの利用相談」の図は、研修イラスト集 v1.0 の[相談場面](https://github.com/LGUG-jp/lg-security-lab/blob/d7c4e7561654ae01fc30275380f903503f112ce5/tools/slides/assets/scenes/consult.svg)（© 2026 LGUG-jp and contributors、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）です。本文で状況を説明するため、図の説明を省き、装飾用に変更しました。
 番号はページ順ではなく本編の管理番号です。
 本編に該当項目を収録しない版でも、同じ参考資料を参照できます。
 資料の閲覧にはインターネット接続が必要です。
