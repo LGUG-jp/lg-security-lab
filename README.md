@@ -32,7 +32,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management.html)
   - [利用手順](docs/training/management/2026/README_JA.txt) ／ [出典・確認状況](docs/training/management/2026/SOURCES.md) ／ [変更履歴](docs/training/management/2026/CHANGELOG.md)
 
-#### 新入職員向けICT・情報セキュリティ基礎研修　全国共通版 v1.0
+#### 新入職員向けICT・情報セキュリティ基礎研修　全国共通版 v1.1
 
 住民の情報を預かる責任を、名簿の取り扱いやメールの誤送信など身近な事例から学びます。どの版でも、共有前に相談する場面を考え、事故に気づいたときの第一報を練習できます。
 
@@ -159,7 +159,7 @@ lg-security-lab/
 │   ├── assets/                     # ポータル用スタイル・スクリプト
 │   ├── training/
 │   │   ├── management/2026/        # 令和8年度 管理職向け研修（標準版 v1.2）
-│   │   ├── newcomer/2026/          # 新入職員向け基礎研修 v1.0（full・short・essentials）
+│   │   ├── newcomer/2026/          # 新入職員向け基礎研修 v1.1（full・short・essentials）
 │   │   ├── topics/ai-vulnerability/2026/ # AI脆弱性診断 実践研修（公開版 v1.2）
 │   │   └── general/
 │   │       └── 2026/               # 令和8年度 一般職員向け研修（全国自治体共通版 v1.4）

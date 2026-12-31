@@ -26,11 +26,12 @@
 .service32-sample { display:grid; gap:.3em; padding:.5em; }
 .service32-sample span { display:block; background:white; border:2px solid #9ab1bf; padding:.23em .5em; }
 .service32 p { margin:0; padding:.45em .65em; border-top:3px dashed #a74d0a; color:#773000; background:#fff2dc; font-weight:bold; }
-.n32-ask { border-left:7px solid #00685f; background:#e9f7f4; padding:.55em .8em; }
+.n32-ask { display:grid; grid-template-columns: 18% 1fr; align-items:center; gap:1em; border-left:7px solid #00685f; background:#e9f7f4; padding:.55em .8em; }
+.n32-ask svg { width:100%; max-width:240px; justify-self:center; }
 .n32-ask strong { color:#00685f; }
 .n32-ask p { margin:.2em 0 0; }
 @media screen and (max-width:960px) {
-  :is([data-view="study"],.no-js) .service32 { grid-template-columns:1fr; }
+  :is([data-view="study"],.no-js) :is(.service32,.n32-ask) { grid-template-columns:1fr; }
 }
 </style>
 <section class="slide" id="n32" data-step-start="0" data-layout="Free" data-title="32｜桜の絵の利用条件" data-note="館内掲示とウェブ掲載の違いを尋ねてから「次へ」で配布元の探し方、利用条件、ウェブ掲載の可否を順に示します。">
@@ -91,33 +92,74 @@
   <footer class="slide-foot"><span>著作権を侵害すると損害賠償を請求されることがあります。</span><span class="slide-num"></span></footer>
 </section>
 
-<section class="slide" id="n32-services" data-layout="Free" data-title="32｜外部サービスの利用相談" data-note="目的、扱う情報、職場で使える方法の順で相談例を読み、翻訳やファイル転送に置き換えて話してもらいます。">
+<section class="slide" id="n32-services" data-layout="Free" data-step-start="0" data-title="32｜外部サービスの利用相談" data-note="三つから一つ選び、登録や入力をする前に上司や担当窓口に何と相談するか尋ねます。次へで受付、翻訳、写真の順に相談例を示します。最後に、目的、扱う情報、職場で使える方法の三つがそろっているか確かめます。実際のサービスに入力する演習ではありません。">
   <header class="slide-head">
     <div class="slide-kicker">32　第7章　生成 AI・SNS・著作権</div>
     <h2 class="slide-title">外部サービスに入力する前に、何を相談しますか？</h2>
-    <p class="slide-lead">職場が把握・許可していないサービスや機器を業務で使うことを「シャドー IT」と呼びます。登録や入力の前に相談します。</p>
+    <p class="slide-lead">三つの場面から一つ選び、登録や入力をする前に、上司や担当窓口に相談する言葉を考えてください。</p>
   </header>
   <div class="slide-body">
     <div class="service32">
       <figure>
         <figcaption><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="25" rx="2"/><path d="M10 11h12m-12 6h12m-12 6h6"/></svg>無料フォームで参加受付</figcaption>
         <div class="service32-sample"><span>氏名　青木 花</span><span>連絡先　000-0000-0001</span></div>
-        <p data-step="1">申込者の情報はどこに保存され、誰が見られますか？</p>
+        <p data-step="1">「講座の申込みで氏名と連絡先を集めます。保存先と閲覧者を指定できる庁内のフォームはありますか？」</p>
       </figure>
       <figure>
         <figcaption><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 6h20v14H12l-6 5v-5H3zM23 12h6v14h-4v4l-6-4h-7"/><path d="M8 11h10m-10 5h6"/></svg>相談記録をオンライン翻訳</figcaption>
         <div class="service32-sample"><span>原文　住民からの問い合わせ</span><span>翻訳先　英語</span></div>
-        <p data-step="2">相談内容を入力してよいですか？　入力後のデータは残りますか？</p>
+        <p data-step="2">「住民の相談記録を英訳したいです。入力してよい範囲と、原文が残らない方法を教えてください」</p>
       </figure>
       <figure>
         <figcaption><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 23V3M8 11l8-8 8 8M4 19v10h24V19"/></svg>写真をファイル転送</figcaption>
         <div class="service32-sample"><span>ファイル　講座の様子.jpg</span><span>公開範囲　リンクを知る全員</span></div>
-        <p data-step="3">相手を限定できますか？　公開期限や削除方法は分かりますか？</p>
+        <p data-step="3">「参加者が写った写真を講師に渡してよいですか？　相手と期限を限定し、後で削除できる方法はありますか？」</p>
       </figure>
     </div>
     <div class="n32-ask" data-step="4">
-      <strong>相談の例｜何をしたいか、どの情報を扱うか、職場で使える方法は何か</strong>
-      <p>「市民講座の参加申込を受け付けます。氏名と連絡先を集めたいのですが、庁内で使える申込フォームはありますか？」</p>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" aria-hidden="true" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <g stroke="none">
+      <rect x="1" y="1" width="238" height="98" rx="16" fill="#edf5fb"/>
+      </g>
+      <g transform="translate(13 12) scale(0.89)">
+      <path d="M13 92V81Q13 60 44 59H56Q87 60 87 81V92Z" fill="#39c6b1"/>
+      <path d="M29 92V82M71 92V82M39 61L50 74L61 61" fill="#ffffff"/>
+      <rect x="42" y="49" width="16" height="16" rx="6" fill="#ffcf9f"/>
+      <rect x="28" y="14" width="44" height="44" rx="19" fill="#ffcf9f"/>
+      <path d="M28 51Q17 48 24 26Q29 5 51 7Q80 6 77 51H71V32Q58 30 48 20Q42 30 29 32Z" fill="#173451"/>
+      <g stroke="none">
+      <circle cx="41" cy="38" r="2" fill="#173451"/>
+      <circle cx="59" cy="38" r="2" fill="#173451"/>
+      </g>
+      <path d="M46 48Q50 51 54 48" fill="none"/>
+      <path d="M16 65L50 73L84 65V90L50 96L16 90ZM50 73V96" fill="#ffffff"/>
+      <path d="M25 76L39 79M61 79L76 76" fill="none"/>
+      </g>
+      <g transform="translate(144 12) scale(0.89)">
+      <path d="M13 92V81Q13 60 44 59H56Q87 60 87 81V92Z" fill="#86baff"/>
+      <path d="M29 92V82M71 92V82M39 61L50 74L61 61" fill="#ffffff"/>
+      <rect x="42" y="49" width="16" height="16" rx="6" fill="#ffcf9f"/>
+      <rect x="28" y="14" width="44" height="44" rx="19" fill="#ffcf9f"/>
+      <path d="M28 51Q17 48 24 26Q29 5 51 7Q80 6 77 51H71V32Q58 30 48 20Q42 30 29 32Z" fill="#173451"/>
+      <g stroke="none">
+      <circle cx="41" cy="38" r="2" fill="#173451"/>
+      <circle cx="59" cy="38" r="2" fill="#173451"/>
+      </g>
+      <path d="M46 48Q50 51 54 48" fill="none"/>
+      <rect x="32" y="32" width="15" height="12" rx="5" fill="none"/>
+      <rect x="53" y="32" width="15" height="12" rx="5" fill="none"/>
+      <path d="M47 37H53" fill="none"/>
+      <path d="M32 63L50 89L67 63M50 89V92" fill="none"/>
+      </g>
+      <path d="M86 9H149V41H113L99 54V41H86Z" fill="#ffffff"/>
+      <circle cx="104" cy="25" r="3" fill="#39c6b1"/>
+      <circle cx="117" cy="25" r="3" fill="#39c6b1"/>
+      <circle cx="130" cy="25" r="3" fill="#39c6b1"/>
+      </svg>
+      <div>
+        <strong>相談するときは、目的と扱う情報を伝え、職場で使える方法を尋ねます。</strong>
+        <p>職場が把握・許可していないサービスや機器を業務で使うことを「シャドー IT」と呼びます。</p>
+      </div>
     </div>
   </div>
   <footer class="slide-foot"><span>架空の操作例｜職場の管理外にデータを置くと、異動や退職の後も個人のアカウントに残るおそれがあります。</span><span class="slide-num"></span></footer>

@@ -330,10 +330,10 @@
         "newcomer"
       ],
       "theme": "governance",
-      "version": "v1.0",
+      "version": "v1.1",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-30",
+      "updated_at": "2026-12-31",
       "reference_date": "2026-12-27",
       "published": true,
       "featured": true,
@@ -451,10 +451,10 @@
         "newcomer"
       ],
       "theme": "governance",
-      "version": "v1.0",
+      "version": "v1.1",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-30",
+      "updated_at": "2026-12-31",
       "reference_date": "2026-12-27",
       "published": true,
       "featured": false,
@@ -565,10 +565,10 @@
         "newcomer"
       ],
       "theme": "governance",
-      "version": "v1.0",
+      "version": "v1.1",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-30",
+      "updated_at": "2026-12-31",
       "reference_date": "2026-12-27",
       "published": true,
       "featured": false,
@@ -2056,6 +2056,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "研修資料",
+      "title": "新入職員向け研修 v1.1：配属先での相談と第一報を練習",
+      "summary": "フル版・短縮版・要点版で、窓口での対応、外部サービスを使う前の相談、電話で住所を答えてしまった後の報告を練習できます。",
+      "item_id": "training-newcomer-full-2026"
+    },
     {
       "date": "2026-12-31",
       "label": "研修資料",
