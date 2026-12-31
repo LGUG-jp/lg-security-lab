@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "bank_version": "2026.12.4",
+  "bank_version": "2026.12.5",
   "updated_at": "2026-12-31",
   "audiences": [
     {
@@ -59,10 +59,10 @@
       "file": "governance.json",
       "counts": {
         "all": {
-          "all": 35,
-          "basic": 13,
-          "applied": 14,
-          "practical": 8
+          "all": 65,
+          "basic": 21,
+          "applied": 26,
+          "practical": 18
         },
         "general": {
           "all": 33,
@@ -77,10 +77,10 @@
           "practical": 0
         },
         "manager": {
-          "all": 4,
-          "basic": 2,
-          "applied": 1,
-          "practical": 1
+          "all": 34,
+          "basic": 10,
+          "applied": 13,
+          "practical": 11
         }
       }
     },
