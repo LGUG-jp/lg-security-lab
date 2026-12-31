@@ -32,6 +32,9 @@ def compact(text):
 
 
 def validate(path, count, version, headings):
+    fonts = subprocess.check_output(["pdffonts", str(path)], timeout=60).decode()
+    if "NotoSansCJKjp" not in fonts or "WenQuanYi" in fonts:
+        raise ValueError("unexpected Japanese font")
     pages = PdfReader(path).pages
     if len(pages) != count + 1 or len(headings) != count:
         raise ValueError("slide or appendix count mismatch")
@@ -71,6 +74,14 @@ def render(browser, source, target, item):
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.add_init_script("window.print = () => { window.printRequested = true }")
         page.goto(source.as_uri())
+        # Limit the override to the disposable print context. Linux system-ui
+        # can choose a non-Japanese CJK fallback even with Noto installed.
+        page.evaluate("""() => {
+          document.documentElement.style.setProperty('--font-sans',
+            '"Noto Sans", "Noto Sans CJK JP", sans-serif');
+          document.documentElement.style.setProperty('--font-mono',
+            '"DejaVu Sans Mono", "Noto Sans CJK JP", monospace');
+        }""")
         page.locator("#btn-print").click()
         page.locator('input[name="print-format"][value="16-9"]').check()
         page.locator("#btn-print-exec").click()

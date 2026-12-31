@@ -4,7 +4,7 @@
 
 ## 再現と確認
 
-リポジトリ直下で実行する。Linux、Python 3.12、[検査手順](../README.md) の Gitleaks 8.30.1、fonts-noto-cjk（Noto Sans CJK JP）、poppler-utils を使用。Actions の導入手順は [ワークフロー](../../.github/workflows/verify-portal.yml) を参照。
+リポジトリ直下で実行する。Linux、Python 3.12、[検査手順](../README.md) の Gitleaks 8.30.1、fonts-noto-core・fonts-noto-cjk（Noto Sans CJK JP）・fonts-liberation、poppler-utils を使用。Actions の導入手順は [ワークフロー](../../.github/workflows/verify-portal.yml) を参照。
 
 ```sh
 python -m pip install playwright==1.57.0 pypdf==6.21.4

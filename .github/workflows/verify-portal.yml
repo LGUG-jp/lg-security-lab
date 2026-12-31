@@ -73,7 +73,7 @@ jobs:
       - name: Set up Chromium and Noto Sans CJK JP
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-cjk poppler-utils
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk fonts-liberation poppler-utils
           python -m pip install playwright==1.57.0 pypdf==6.21.4
           python -m playwright install --with-deps chromium
           fc-match -f '%{family}' 'Noto Sans CJK JP:lang=ja' | grep -F 'Noto Sans CJK JP'
