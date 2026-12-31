@@ -125,9 +125,12 @@ export function normalizeCatalog(raw) {
     theme: u.theme ? (themeLabelMap[u.theme] || u.theme) : null,
   }));
 
+  const collections = Array.isArray(raw.collections) ? raw.collections : [];
+
   return {
     items,
     updates,
+    collections,
     taxonomies: tax,
     maps: { typeLabelMap, purposeLabelMap, themeLabelMap, audienceLabelMap, yearLabelMap },
   };

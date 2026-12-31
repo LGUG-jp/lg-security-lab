@@ -4,7 +4,7 @@
     "title": "LG-Security-Lab",
     "subtitle": "自治体職員のための情報セキュリティ対策支援ポータル",
     "repository_url": "https://github.com/LGUG-jp/lg-security-lab",
-    "updated_at": "2026-12-25"
+    "updated_at": "2026-12-31"
   },
   "taxonomies": {
     "purposes": [
@@ -141,6 +141,12 @@
         "label": "eラーニング・理解度テスト",
         "description": "一般職員・情シス・管理職向けの自己学習・理解度テスト共通基盤（4分野横断・初期20問）。",
         "topic_href": "quiz/index.html"
+      },
+      {
+        "id": "emergency-package",
+        "label": "サイバーセキュリティ緊急対策パッケージ",
+        "description": "国の緊急対策パッケージ対応を、法制度・AI脆弱性診断・三層分離と閉域運用・最新脅威動向の4ステップで横断案内する特集ハブ。",
+        "topic_href": "topics/emergency-package/index.html"
       }
     ],
     "formats": [
@@ -1645,6 +1651,32 @@
   ],
   "collections": [
     {
+      "id": "course-emergency-package",
+      "title": "サイバーセキュリティ緊急対策パッケージ対応 特集",
+      "description": "国の緊急対策パッケージ（令和8年11月6日関係閣僚会議決定）に基づく自治体側の不足対策を、法制度・棚卸し・AI脆弱性診断・三層分離と閉域運用・最新脅威動向の4ステップで横断確認できます。",
+      "status": "published",
+      "item_ids": [
+        "guide-08-governance",
+        "guide-05-ai-vuln-ciso",
+        "guide-01-ai-vuln-hearing",
+        "tool-ai-vuln-hearing",
+        "guide-02-ai-vuln-practical",
+        "guide-03-ai-vuln-low-cost",
+        "guide-04-ai-vuln-mic-13",
+        "tool-ai-vuln-contract",
+        "tool-ai-vuln-lowcost",
+        "training-ai-vuln-2026",
+        "guide-07-architecture",
+        "research-09-closed-network",
+        "research-10-closed-network-patching",
+        "research-06-global-threats",
+        "research-11-policy-gap"
+      ],
+      "related_issues": [
+        181
+      ]
+    },
+    {
       "id": "course-ai-vulnerability-starter",
       "title": "AI脆弱性診断 導入〜実務コース",
       "description": "概要把握から初回ヒアリング・仕組み理解・サービス比較・実践研修まで順を追って確認できます。",
@@ -1716,6 +1748,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "特集・ポータル",
+      "title": "サイバーセキュリティ緊急対策パッケージ対応 特集ハブを公開",
+      "summary": "国のサイバーセキュリティ緊急対策パッケージ（令和8年11月6日関係閣僚会議決定）に基づく自治体側の不足対策を、法制度・AI脆弱性診断・三層分離と閉域運用・最新脅威動向の4ステップと立場別ルートで横断案内する特集ページおよびコレクション（全15点）を公開しました（#181）。",
+      "theme": "emergency-package"
+    },
     {
       "date": "2026-12-28",
       "label": "研究・実務ガイド",

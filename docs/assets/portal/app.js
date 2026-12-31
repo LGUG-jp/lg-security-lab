@@ -440,7 +440,7 @@ export async function loadAndBoot(fetchImpl = window.fetch.bind(window)) {
     if (el.loadError) el.loadError.hidden = true;
 
     populateFilterOptions(el, catalogItems, loaded.taxonomies, catalogMaps.yearLabelMap);
-    renderDynamicCounts(catalogItems, updates);
+    renderDynamicCounts(catalogItems, updates, loaded.collections);
     renderHomeFeatured(el, catalogItems);
     renderUpdates(el, updates, state.showAllUpdates);
 

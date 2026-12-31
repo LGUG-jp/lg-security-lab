@@ -188,5 +188,30 @@ class PortalValidationTest(unittest.TestCase):
         quiz_css = (build.DEFAULT_DOCS / "quiz" / "quiz.css").read_text(encoding="utf-8")
         self.assertIn('"BIZ UDPGothic"', quiz_css)
 
+    def test_emergency_package_hub_has_all_steps_and_valid_local_links(self) -> None:
+        hub_path = build.DEFAULT_DOCS / "topics" / "emergency-package" / "index.html"
+        hub_html = hub_path.read_text(encoding="utf-8")
+        for expected in (
+            'data-topic-theme="emergency-package"',
+            'data-topic-collection="course-emergency-package"',
+            'src="../../assets/portal/topic-sync.js"',
+            'id="role-routes"',
+            'id="roadmap"',
+            'id="step-1"',
+            'id="step-2"',
+            'id="step-3"',
+            'id="step-4"',
+            'id="official-sources"',
+            'id="all-resources"',
+            'href="../../assets/topic-hub.css"',
+        ):
+            self.assertIn(expected, hub_html)
+        for href in re.findall(r'href="([^"]+)"', hub_html):
+            if href.startswith(("http://", "https://", "#")):
+                continue
+            target = (hub_path.parent / href.split("#", 1)[0]).resolve()
+            self.assertTrue(target.is_file(), f"broken link in emergency-package hub: {href}")
+
+
 if __name__ == "__main__":
     unittest.main()
