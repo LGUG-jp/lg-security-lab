@@ -408,7 +408,10 @@ test("renderHomeFeatured outputs grid-compatible featured-row markup matching po
 });
 
 test("topic-sync resolves cross-theme collection hub (course-emergency-package)", async () => {
-  const { items, collections } = catalogMod.normalizeCatalog(prodRaw);
+  const { items, collections, updates } = catalogMod.normalizeCatalog(prodRaw);
+  const topic = prodRaw.taxonomies.themes.find((t) => t.id === "emergency-package");
+  const news = updates.find((u) => u.theme === topic.label && !u.itemId);
+  assert.equal(news.topicHref, "topics/emergency-package/index.html");
   const res = topicSyncMod.computeCollectionCounts(items, collections, "course-emergency-package");
   assert.ok(res.counts.total >= 10);
   assert.ok(res.counts.guide >= 1);

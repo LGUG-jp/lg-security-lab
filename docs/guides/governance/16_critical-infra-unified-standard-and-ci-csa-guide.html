@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>重要インフラ統一基準・自己評価（CI-CSA）と自治体（公営企業等）の対応整理 実務ガイド（第1.0版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+body > header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #f6f9fc; border-left: 3px solid #8ca6c0; border-radius: 0 .45rem .45rem 0; padding: .55rem 1rem; font-size: .92em; color: #243b53 }
+blockquote > :first-child { margin-top: 0 }
+blockquote > :last-child { margin-bottom: 0 }
+.doc-meta { margin: .75rem 0 1.25rem; padding: .7rem .95rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .55rem; font-size: .84rem; line-height: 1.55; color: #475569 }
+.doc-meta blockquote { margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; font-size: inherit; color: inherit }
+.doc-meta > * + * { margin-top: .55rem; padding-top: .55rem; border-top: 1px solid #e2e8f0 }
+.doc-meta ul { margin: 0; padding-left: 1.2rem }
+.doc-meta li { margin: .2rem 0 }
+.doc-meta p { margin: 0 }
+.doc-meta p + p { margin-top: .4rem }
+.lead-summary { container-type: inline-size; container-name: lead-summary; margin: 1.4rem 0 2rem; padding: clamp(1rem, 2.6vw, 1.45rem); background: linear-gradient(180deg, #f8fbff 0%, #eff5fb 100%); border: 1px solid #c5d6e8; border-radius: .85rem }
+.lead-summary-header { margin: 0 0 1rem }
+.lead-summary-title { margin: 0; padding: 0; border: 0; font-size: .84rem; font-weight: 700; letter-spacing: .06em; color: #075985; line-height: 1.4 }
+.lead-summary-header:not(:has(.lead-summary-kicker)) .lead-summary-title { font-size: 1.12rem; letter-spacing: 0; color: #0f2942 }
+.lead-summary-kicker { margin: .28rem 0 0; font-size: clamp(1.06rem, 2vw, 1.24rem); font-weight: 700; color: #0f2942; line-height: 1.45 }
+.summary-grid { display: grid; grid-template-columns: 1fr; gap: .85rem }
+@container lead-summary (min-width: 36rem) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .summary-card--action { grid-column: 1 / -1 }
+}
+.summary-card { background: #ffffff; border: 1px solid #d4e0ec; border-top: 3px solid var(--card-accent, #1d4e78); border-radius: .65rem; padding: .95rem 1.05rem 1rem; box-shadow: 0 1px 2px rgba(15, 41, 66, .04) }
+.summary-card--finding { --card-accent: #1d4e78; --step-bg: #e7f0f8; --step-fg: #0f2942 }
+.summary-card--impact { --card-accent: #9a5b13; --step-bg: #fef3e2; --step-fg: #7c3f08 }
+.summary-card--action { --card-accent: #075985; --step-bg: #075985; --step-fg: #ffffff; background: #f2f8fd; border-color: #9ec3e2 }
+.summary-card-title { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; font-size: .96rem; font-weight: 700; color: #0f2942; line-height: 1.4 }
+.summary-step { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75rem; height: 1.45rem; padding: 0 .38rem; border-radius: .35rem; background: var(--step-bg, #e7f0f8); color: var(--step-fg, #0f2942); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0 }
+.summary-card-body { margin: 0; font-size: .94rem; line-height: 1.75; color: #162235 }
+.summary-deliverable { margin-top: .85rem; padding: .75rem 1rem; background: rgba(255, 255, 255, .82); border: 1px solid #cbd9e8; border-left: 3px solid #486581; border-radius: .5rem; font-size: .89rem; line-height: 1.65; color: #243b53 }
+.summary-deliverable-title { margin: 0 0 .3rem; font-size: .86rem; font-weight: 700; color: #243b53 }
+.summary-deliverable p { margin: 0 }
+.summary-deliverable ul { margin: .25rem 0 0; padding-left: 1.2rem }
+.summary-deliverable li { margin: .2rem 0 }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+main > footer { margin-top: 3em; color: #435773 }
+@media (forced-colors: active) {
+  .doc-meta, .lead-summary, .summary-card, .summary-step, .summary-deliverable { border: 1px solid CanvasText }
+}
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  body > header,nav,.skip,main > footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure,.summary-card,.summary-deliverable { break-inside: avoid; page-break-inside: avoid }
+  .doc-meta { padding: .4rem .55rem; margin: .5em 0 .8em; background: white; color: black; border: 1px solid #777; border-radius: 0; font-size: 8.5pt; line-height: 1.4 }
+  .lead-summary { container-type: normal; margin: .8em 0 1em; padding: .6rem .75rem; background: white; border: 1.5px solid #333; border-radius: 0 }
+  .lead-summary-header { margin-bottom: .55rem }
+  .lead-summary-title { font-size: 9pt; color: black; border: 0; padding: 0; margin: 0 }
+  .lead-summary-kicker { font-size: 11.5pt; color: black; margin-top: .15rem }
+  .summary-grid { display: block }
+  .summary-card { background: white; border: 1px solid #666; border-top: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-bottom: .45rem; box-shadow: none }
+  .summary-card-title { font-size: 10pt; color: black; margin-bottom: .25rem }
+  .summary-step { background: white; color: black; border: 1px solid #333; font-size: 8.5pt; min-width: 1.5rem; height: 1.25rem }
+  .summary-card-body { font-size: 9.5pt; color: black; line-height: 1.5 }
+  .summary-deliverable { background: white; color: black; border: 1px solid #666; border-left: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-top: .45rem; font-size: 9pt; line-height: 1.45 }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  main > footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 16</b>
+<a href="16_critical-infra-unified-standard-and-ci-csa-guide.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#lead-summary">この記事の要点</a></li>
+<li class="level-2"><a href="#section-1">本資料の位置づけと読み方</a></li>
+<li class="level-2"><a href="#section-2">立場別・まず確認すること（クイックチェック）</a></li>
+<li class="level-2"><a href="#section-3">1. 重要インフラ統一基準と自治体（行政サービス・公営企業）の位置づけ</a></li>
+<li class="level-3"><a href="#section-4">1.1 どの部署に確認するか</a></li>
+<li class="level-3"><a href="#section-5">1.2 統一基準の3部構成と庁内での確認例</a></li>
+<li class="level-3"><a href="#section-6">1.3 自己評価と法令上の手続を分ける</a></li>
+<li class="level-2"><a href="#section-7">2. 自己評価「CI-CSA」を改善につなげる</a></li>
+<li class="level-3"><a href="#section-8">2.1 自己評価の目的</a></li>
+<li class="level-3"><a href="#section-9">2.2 記入例　窓口の業務継続（架空）</a></li>
+<li class="level-3"><a href="#section-10">2.3 回答前の確認（実務提案）</a></li>
+<li class="level-2"><a href="#section-11">3. 既存の自治体対策（施行規則第16条の3・総務省ガイドライン）との対応関係と伸びしろ</a></li>
+<li class="level-3"><a href="#section-12">3.1 総務省ポリシーガイドラインと統一基準の対応マッピング</a></li>
+<li class="level-3"><a href="#section-13">3.2 点検後の改善例（実務提案）</a></li>
+<li class="level-2"><a href="#section-14">4. 公営企業・制御システム（OT）を抱える自治体の実務ポイント</a></li>
+<li class="level-3"><a href="#section-15">4.1 「閉域網だから安全」の刷新と HSE（健康・安全・環境）の観点</a></li>
+<li class="level-3"><a href="#section-16">4.2 制御システムで対策が難しいときの補完措置</a></li>
+<li class="level-2"><a href="#section-17">5. CI-CSA 成熟度を高める現実的なステップと確認チェックリスト</a></li>
+<li class="level-3"><a href="#section-18">5.1 90日・年度ロードマップ（実務提案）</a></li>
+<li class="level-3"><a href="#section-19">5.2 最小確認チェックリスト（10項目）</a></li>
+<li class="level-2"><a href="#section-20">6. よくある質問（Q&amp;A）</a></li>
+<li class="level-4"><a href="#section-21">Q1. うちの自治体は公営企業（水道や病院）がありません。重要インフラ統一基準や CI-CSA は無関係ですか？</a></li>
+<li class="level-4"><a href="#section-22">Q2. 地方自治法施行規則第16条の3（令和9年7月施行予定）の準備と、重要インフラ統一基準・CI-CSA は別々に対応すべきですか？</a></li>
+<li class="level-4"><a href="#section-23">Q3. 小規模な自治体で監視を強化する予算が限られています。何から始めますか？</a></li>
+<li class="level-4"><a href="#section-24">Q4. CI-CSA の自己評価結果は公表されますか？自治体ごとのランキングに使われますか？</a></li>
+<li class="level-4"><a href="#section-25">Q5. 制御システム（水道・医療など）はパッチを当てると止まるおそれがあります。統一基準ではどう扱われますか？</a></li>
+<li class="level-4"><a href="#section-26">Q6. 「PQC（耐量子計算機暗号）」は今から自治体が何か買わないといけませんか？</a></li>
+<li class="level-2"><a href="#section-27">参考資料・公開出典一覧</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>重要インフラ統一基準・自己評価（CI-CSA）と自治体（公営企業等）の対応整理 実務ガイド（第1.0版）</h1>
+<div class="doc-meta">
+<blockquote>
+<p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）<br />
+<strong>収録先</strong>：<code>docs/guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.md</code><br />
+<strong>版・情報基準日</strong>：第1.0版 ／ 2026年（令和8年）12月31日<br />
+<strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）</p>
+</blockquote>
+</div>
+<section class="lead-summary"><div class="lead-summary-header"><h2 id="lead-summary" class="lead-summary-title">この記事の要点</h2><p class="lead-summary-kicker">最初の15分で確認すること（実務提案）</p></div><div class="summary-grid"><article class="summary-card summary-card--finding"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">01</span><span>何が分かったか</span></h3><p class="summary-card-body">緊急対策パッケージの施策（23）は、重要インフラ事業者等を対象とする自己評価「CI-CSA」を示しています。目的は、政府が取組状況を把握し、事業者が不足する対策を見つけて優先順位を決めることです。</p></article><article class="summary-card summary-card--impact"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">02</span><span>自治体にどう関係するか</span></h3><p class="summary-card-body">総務省は令和8年9月の改定方針案で、攻撃の検知や、対応・復旧と業務継続の関係について記載を補うことを提案しています。現行の義務と改定の検討内容を区別してください。</p></article><article class="summary-card summary-card--action"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">03</span><span>明日から何をすればよいか</span></h3><p class="summary-card-body">住民への影響が大きい業務を一つ選び、担当者、既存の手順書、直近の訓練記録を並べます。未実施の対策と、実施したが記録がない対策を分け、担当と期限を決めます。</p></article></div><div class="summary-deliverable"><h3 class="summary-deliverable-title">作成できる成果物</h3><ul>
+<li>統一基準第3部（6領域）× 自団体の既存対策ギャップ一覧（第3章マッピング表をベースに作成）</li>
+<li>CI-CSA 成熟度向上のための90日・年度ロードマップおよび最小確認チェックリスト10項目（第5章）</li>
+</ul>
+</div></section>
+<h2 id="section-1">本資料の位置づけと読み方</h2>
+<p>自治体の情報システム部門、業務主管課、公営企業の担当者が、手元の記録を自己評価に使うためのガイドです。</p>
+<p>回答対象・設問数・評価方法・提出期限は、所管省庁等から届いた最新の実施要領で確認してください。以下の手順や期間は自治体での進め方の例です。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">区分</th>
+<th style="text-align:left">意味</th>
+<th style="text-align:left">本資料での主な対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>法令</strong></td>
+<td style="text-align:left">施行日と経過措置を確認する規定</td>
+<td style="text-align:left">地方自治法施行規則第16条の3（令和9年7月1日施行予定）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>政府決定・検討資料</strong></td>
+<td style="text-align:left">施策とガイドライン改定の検討内容</td>
+<td style="text-align:left">緊急対策パッケージ、総務省の改定方針案</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>実務提案</strong></td>
+<td style="text-align:left">自団体の規程・体制で調整する例</td>
+<td style="text-align:left">自己評価の記入例、制御システムの補完措置、90日の進め方</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">立場別・まず確認すること（クイックチェック）</h2>
+<p>「自分の部署でまず何を確認すべきか」を立場別に整理します（本節はプロジェクトによる実務整理です）。</p>
+<ul>
+<li><strong>首長・CISO・管理職</strong>：
+<ul>
+<li>[ ] 地方公共団体の「行政サービス」および公営企業（水道・病院・交通等）が、重要インフラ分野と深く関わることを幹部会議等で共有しているか。</li>
+<li>[ ] サイバーセキュリティ対策を単なるコストではなく、住民サービス継続（<strong>任務保証</strong>・レジリエンス）のための不可欠な投資として位置づけているか。</li>
+<li>[ ] 監査・自己点検（CI-CSA 含む）の結果を受け取り、予算・人員配分やリスク対応計画の見直しにつなげる体制があるか。</li>
+</ul>
+</li>
+<li><strong>情報システム部門・CSIRT</strong>：
+<ul>
+<li>[ ] 現行のポリシー・運用を「組織統治・識別・防御・検知・対応及び復旧・新脅威（AI/PQC等）」の6領域で棚卸しできているか。</li>
+<li>[ ] 「防御中心」に偏りがちな現行運用に対し、特に不足しやすい<strong>資産目録・リスクアセスメント・パッチ方針・ログ監視とIoC・ICT-BCP連動</strong>のギャップを把握しているか。</li>
+<li>[ ] 「閉域網だから安全」という前提を見直し、外部接続点や保守経路、バックアップの隔離状況を確認しているか。</li>
+</ul>
+</li>
+<li><strong>公営企業・施設所管課（水道・病院・交通・港湾等）</strong>：
+<ul>
+<li>[ ] 監視制御システム（OT）や医療・施設系システムが「資産目録」「ネットワーク構成図」に含まれているか。</li>
+<li>[ ] パッチ適用やマルウェア対策ソフト導入が困難な制御系機器について、ネットワーク分離・USB利用制限・通信監視などの<strong>補完措置</strong>を文書化しているか。</li>
+<li>[ ] 業法・所管省庁（厚労省・国交省等）の分野別ガイドラインと、首長部局のポリシーとの役割分担を確認しているか。</li>
+</ul>
+</li>
+<li><strong>調達・契約担当課</strong>：
+<ul>
+<li>[ ] 委託先・クラウド事業者・機器ベンダーの台帳と責任分界点（インシデント通知・脆弱性対応・再委託管理・終了時データ廃棄）を契約書・SLAに明記しているか。</li>
+<li>[ ] ISMAP・JC-STAR・SCS評価制度などの公的評価制度を調達要件・選定基準に活用する方針を情報システム部門と合意しているか。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="section-3">1. 重要インフラ統一基準と自治体（行政サービス・公営企業）の位置づけ</h2>
+<h3 id="section-4">1.1 どの部署に確認するか</h3>
+<p>行政サービスと公営企業では、所管や確認すべき文書が異なります。総務省の資料は、統一基準第3部の内容を自治体向けガイドラインへ反映する方向を示しています。水道・医療・交通なども担当する団体は、事業ごとの所管省庁の指針と調査依頼を確認します。対象範囲が不明な場合は、提出前に依頼元に照会してください。</p>
+<h3 id="section-5">1.2 統一基準の3部構成と庁内での確認例</h3>
+<p>重要インフラ統一基準は、以下の3部構成になっています。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">構成</th>
+<th style="text-align:left">対象・役割</th>
+<th style="text-align:left">自治体への関係</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>第1部 総則</strong></td>
+<td style="text-align:left">目的、適用範囲、他法令との関係</td>
+<td style="text-align:left">何を対象に確認するかを整理する</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>第2部 政府機関における施策の基準</strong></td>
+<td style="text-align:left">施策の計画、把握・分析、評価・改善</td>
+<td style="text-align:left">政府機関の役割を確認する</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>第3部 安全基準等において規定されるべき事項</strong></td>
+<td style="text-align:left">分野ごとの指針等に反映する事項</td>
+<td style="text-align:left">自団体の規程と実施記録を照らし合わせる（第3章）</td>
+</tr>
+</tbody>
+</table></div>
+<p>庁内では次の5点を確認してみてください（実務提案）。</p>
+<ol>
+<li><strong>「閉域網だから安全」との考え方の刷新</strong>：閉域網・専用OS・独自技術仕様であっても、システム更改・保守経路・USB媒体等を通じて攻撃を受け得る前提で対策を徹底する。</li>
+<li><strong>サプライチェーン・リスクへの対応</strong>：委託先・クラウド事業者・機器ベンダー・再委託先を含めた組織の壁を越えた管理を行う。</li>
+<li><strong>レジリエンス向上と「任務保証」</strong>：完全防御は困難であることを前提に、住民サービス等の「任務」を継続・早期復旧できる体制（BCP・バックアップ・訓練）を整える。</li>
+<li><strong>技術や脅威の変化への備え</strong>：新しい脅威が住民サービスに与える影響を点検し、対策を見直す。</li>
+<li><strong>官民双方向でのコミュニケーション強化</strong>：IoC（侵害の痕跡）や脅威情報の共有・報告体制を強化する。</li>
+</ol>
+<h3 id="section-6">1.3 自己評価と法令上の手続を分ける</h3>
+<p>自己評価への回答だけで個別法令上の届出や報告まで済んだとは判断できません。所管課ごとに、適用法令、対象となる事業・設備、提出先、期限を別欄で管理してください。</p>
+<h2 id="section-7">2. 自己評価「CI-CSA」を改善につなげる</h2>
+<h3 id="section-8">2.1 自己評価の目的</h3>
+<p>CI-CSA（Critical Infrastructure Cybersecurity Self-Assessment）は、重要インフラ事業者等が現状と必要な対策との差を調べ、優先順位を決めるための自己評価です。政府機関も各分野の取組状況を把握します（緊急対策パッケージ施策（23））。</p>
+<h3 id="section-9">2.2 記入例　窓口の業務継続（架空）</h3>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" role="img">
+  <title>紙受付の訓練例。実施の事実と不足する記録を分け、次の確認まで決める。</title>
+  <rect x="4" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#184978" stroke-width="2"/>
+  <rect x="10" y="72" width="236" height="43" rx="10" fill="#184978"/>
+  <text x="128" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">確認できたこと</text>
+  <text x="128" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">窓口課が紙受付を</text>
+  <text x="128" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">訓練したことを</text>
+  <text x="128" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">日誌で確認</text>
+  <circle cx="128" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="128" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">1</text>
+  <rect x="296" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#00685f" stroke-width="2"/>
+  <rect x="302" y="72" width="236" height="43" rx="10" fill="#00685f"/>
+  <text x="420" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">足りない記録</text>
+  <text x="420" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">紙の原本と</text>
+  <text x="420" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">再入力した内容の</text>
+  <text x="420" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">突合記録がない</text>
+  <circle cx="420" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="420" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">2</text>
+  <path d="M154 32 H388" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M377 23 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="588" y="66" width="248" height="181" rx="14" fill="#ffffff" stroke="#89430e" stroke-width="2"/>
+  <rect x="594" y="72" width="236" height="43" rx="10" fill="#89430e"/>
+  <text x="712" y="101" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">次の訓練</text>
+  <text x="712" y="145" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">課長が突合欄を追加</text>
+  <text x="712" y="177" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">訓練後に記録を確認</text>
+  <text x="712" y="209" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">手順書に反映</text>
+  <circle cx="712" cy="32" r="23" fill="#e2edf7" stroke="#184978" stroke-width="2"/>
+  <text x="712" y="40" font-size="23" font-weight="700" fill="#184978" text-anchor="middle">3</text>
+  <path d="M446 32 H680" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M669 23 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+</svg></div><figcaption>紙受付の訓練例。実施の事実と不足する記録を分け、次の確認まで決める。</figcaption></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">確認すること</th>
+<th style="text-align:left">担当者が記録する内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">実施済み</td>
+<td style="text-align:left">システム停止時の紙受付について手順書があり、窓口課が訓練した。訓練日誌で確認した。</td>
+</tr>
+<tr>
+<td style="text-align:left">根拠が不足</td>
+<td style="text-align:left">職員は「復旧後に再入力した」と説明したが、原本との突合記録は見つからなかった。</td>
+</tr>
+<tr>
+<td style="text-align:left">次の一手</td>
+<td style="text-align:left">窓口課長が次回訓練までに突合欄を追加し、訓練後に記録を点検する。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-10">2.3 回答前の確認（実務提案）</h3>
+<ol>
+<li>設問の対象期間と対象業務を確認し、該当する手順書と実績を集めます。</li>
+<li>未実施、証拠不足、対象外を分けます。対象外と判断した理由も残します。</li>
+<li>回答区分は設問ごとの条件に従います。訓練回数や計画の有無だけから評価段階を推定しません。</li>
+</ol>
+<hr />
+<h2 id="section-11">3. 既存の自治体対策（施行規則第16条の3・総務省ガイドライン）との対応関係と伸びしろ</h2>
+<h3 id="section-12">3.1 総務省ポリシーガイドラインと統一基準の対応マッピング</h3>
+<p>総務省の令和8年9月の検討資料に沿って、統一基準第3部の各領域を整理しました。以下の対応付けは実務提案です。地方自治法施行規則第16条の3第1項は<strong>令和9年7月1日施行予定</strong>です。施行時に現に存する情報システム等と実施中の業務委託は、第5号と第7号について従前の例による経過措置があります（令和8年総務省令第80号附則第2項）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">統一基準第3部</th>
+<th style="text-align:left">既存の対策と施行準備の例</th>
+<th style="text-align:left">確認に使える記録</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">3.2 組織統治</td>
+<td style="text-align:left">責任分担・委託先管理・見直し（第1号・第7号・第8号）</td>
+<td style="text-align:left">決裁記録、契約書、監査結果</td>
+</tr>
+<tr>
+<td style="text-align:left">3.3 識別</td>
+<td style="text-align:left">資産の分類と管理（第2号）</td>
+<td style="text-align:left">資産台帳、業務への影響評価</td>
+</tr>
+<tr>
+<td style="text-align:left">3.4 防御</td>
+<td style="text-align:left">物理的・人的・技術的対策（第3〜5号）</td>
+<td style="text-align:left">入退室記録、研修記録、アクセス権の点検票</td>
+</tr>
+<tr>
+<td style="text-align:left">3.5 検知</td>
+<td style="text-align:left">監視などの運用（第6号）</td>
+<td style="text-align:left">異常に気づいた時刻と報告先</td>
+</tr>
+<tr>
+<td style="text-align:left">3.6 対応及び復旧</td>
+<td style="text-align:left">事故対応（第6号）と業務継続</td>
+<td style="text-align:left">再開承認、訓練記録、手順書の変更履歴</td>
+</tr>
+<tr>
+<td style="text-align:left">3.7 技術・脅威の動向等を踏まえた対策</td>
+<td style="text-align:left">新しい情報を受けて対策を再検討</td>
+<td style="text-align:left">見直しの判断理由と次の点検日</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-13">3.2 点検後の改善例（実務提案）</h3>
+<p>次の頻度や手段は庁内での検討例です。実際の業務影響や規程に合わせて選択します。</p>
+<ol>
+<li><strong>【組織統治】「年1回のCISO・首長報告」と「委託先・クラウド台帳」を定例化する</strong>
+<ul>
+<li>自己点検・監査・脆弱性診断・地方版ASMの結果を、年1回以上、首長・副市長・CISOへ報告し、次年度予算・リスク対応計画へ反映した記録を残す。</li>
+<li>業務委託先・クラウドサービスを一覧化し、重要度に応じて契約書・SLAに「インシデント通知期限・責任分界・再委託管理・終了時の論理廃棄確認」を盛り込む。</li>
+</ul>
+</li>
+<li><strong>【識別】「資産目録＋重要システム特定」と「パッチ適用方針（代替策含む）」を1枚で明文化する</strong>
+<ul>
+<li>既存の台帳に「管理責任者・外部公開有無・OS/MWサポート期限・重要度（業務停止影響）」を追記し、未承認機器（シャドーIT）の接続抑止ルールを定める。</li>
+<li>生成AI悪用による攻撃高速化を見据え、<strong>「CVSSによる深刻度やCISA KEV等で確認した悪用状況を踏まえたパッチ適用目標日数」</strong>と<strong>「即時適用できない場合の代替措置（機能無効化・分離・監視・更改計画）と責任者承認手順」</strong>を文書化する。</li>
+</ul>
+</li>
+<li><strong>【防御】「管理者MFA」「DMARC強化」「隔離バックアップ＋復旧テスト」の3点を優先実装する</strong>
+<ul>
+<li>インターネット経由の管理画面・重要クラウド・特権アカウントへ多要素認証（可能ならFIDO等のフィッシング耐性方式）を適用し、異動・退職時の当日無効化プロセスを定める。</li>
+<li>自治体ドメインのメールで STARTTLS・SPF・DKIM・DMARC（<code>p=quarantine</code> または <code>p=reject</code>）へ計画的に移行する。</li>
+<li>バックアップは本番ネットワークから物理的または論理的に隔離（オフライン／イミュータブル等）し、年1回以上の<strong>リストア（復旧）テストまたは手順確認</strong>を実施・記録する。</li>
+</ul>
+</li>
+<li><strong>【検知】「ログ保存・改ざん防止」と「インシデント判定基準・エスカレーション基準」を揃える</strong>
+<ul>
+<li>ファイアウォール・VPN・認証・重要サーバのログについて、時刻同期（NTP）と保存期間（重要システムは1年以上を目安）を定め、自治体情報セキュリティクラウドや監視委託先からアラートが来た際の<strong>「誰が・何分以内に・どの基準でインシデント判定（トリアージ）するか」</strong>を明文化する。</li>
+</ul>
+</li>
+<li><strong>【対応・復旧】「サイバー想定ICT-BCP」と「年1回の机上訓練→改定ループ」を回す</strong>
+<ul>
+<li>ランサムウェア感染や能動的遮断（外部ネットワーク切り離し）を想定し、<strong>「遮断・停止の判断権限者」「業務再開の判断権限者」「代替業務（紙運用等）」「複数連絡手段」</strong>をICT-BCPへ組み込む。</li>
+<li>年1回、管理職・関係課・委託先も交えた机上訓練や外部演習（NICT CYDER等）を実施し、<strong>抽出された課題をBCP・手順書へ反映した改定履歴</strong>を残す。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="section-14">4. 公営企業・制御システム（OT）を抱える自治体の実務ポイント</h2>
+<p>水道、公立病院（医療）、公営交通（鉄道等）、港湾、ガス等の公営企業・施設を所管する自治体では、一般行政のITシステムだけでなく<strong>監視制御システム（OT：SCADA・PLC等）</strong>の扱いが重要な論点になります。</p>
+<h3 id="section-15">4.1 「閉域網だから安全」の刷新と HSE（健康・安全・環境）の観点</h3>
+<p>制御システムを扱う所管課では、分野別の指針、設備の安全条件、保守契約を確認します。以下は実務提案です。</p>
+<ul>
+<li><strong>HSE の観点</strong>：健康（Health）、安全（Safety）、環境（Environment）への影響を確認します。運転を続ける危険と停止する危険の両方を、現場の安全責任者と評価します。</li>
+<li><strong>管理責任と連携</strong>：制御システム側の責任者を定め、庁内の事故対応チームと連絡手段を共有します。</li>
+</ul>
+<h3 id="section-16">4.2 制御システムで対策が難しいときの補完措置</h3>
+<p>設備への影響を所管課・保守事業者と評価し、代替策の根拠、残るリスク、承認者、見直し期限を記録します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">制約が生じやすい対策</th>
+<th style="text-align:left">補完措置の検討例（実務提案）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>脆弱性診断・パッチ適用</strong></td>
+<td style="text-align:left">悪用対象機能の無効化、ベンダー推奨回避策の適用、ネットワークの物理的／論理的分離、USB等の外部媒体感染防止、接続点での通信監視・仮想パッチ、中長期的な機器更改計画</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>端末側のログ取得</strong></td>
+<td style="text-align:left">制御機器本体にログ機能がない場合、境界のファイアウォール・プロキシ・スイッチ等の通信ログや SCADA 側のログを記録・保全</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>通信暗号化・MFA</strong></td>
+<td style="text-align:left">遅延や機器制約で導入困難な場合、物理的入退管理の強化、特定IP限定、専用線・データダイオード（一方向通信）等の採用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>バックアップ</strong></td>
+<td style="text-align:left">設定・役割・PLCロジック・設計図面・ツールも含め、定期検査時など適切な間隔でオフライン保管</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="section-17">5. CI-CSA 成熟度を高める現実的なステップと確認チェックリスト</h2>
+<h3 id="section-18">5.1 90日・年度ロードマップ（実務提案）</h3>
+<p>期間は庁内の計画例です。正式な回答期限や緊急性の高い対策を優先します。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">フェーズ</th>
+<th style="text-align:left">期間の目安</th>
+<th style="text-align:left">主な実施内容</th>
+<th style="text-align:left">残す記録</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Phase 1：可視化・現状把握</strong></td>
+<td style="text-align:left">最初の30日</td>
+<td style="text-align:left">①重要システム（一般行政＋公営企業OT）と外部公開資産・委託先を一覧化。②統一基準第3部（6領域）と自団体の現行ポリシー・施行規則第16条の3準備状況を突合し、未実施項目を抽出。</td>
+<td style="text-align:left">ギャップと優先順位の可視化</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Phase 2：基礎整備・文書化</strong></td>
+<td style="text-align:left">31〜90日</td>
+<td style="text-align:left">①パッチ適用方針（代替策含む）、リスクアセスメント簡易手順、インシデント判定・連絡基準を1〜2頁で明文化。②管理者MFA、バックアップ隔離状況、メールDMARC設定状況、委託先連絡網を点検・是正。</td>
+<td style="text-align:left">点検結果と改善期限の記録</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Phase 3：運用定着・改善ループ</strong></td>
+<td style="text-align:left">年度サイクル</td>
+<td style="text-align:left">①サイバー想定ICT-BCP整備と年1回の机上訓練（管理職・公営企業・委託先含む）を実施。②自己点検・監査・訓練・ASM結果をCISO／首長へ報告し、次年度リスク対応計画・予算・契約仕様へ反映。</td>
+<td style="text-align:left">計画への反映</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-19">5.2 最小確認チェックリスト（10項目）</h3>
+<ul>
+<li>[ ] <strong>1. 適用範囲の共有</strong>：一般行政（行政サービス）だけでなく、公営企業（水道・病院・交通等）や重要外部サービスを含めて対象範囲を整理したか。</li>
+<li>[ ] <strong>2. 経営層（首長・CISO）の関与</strong>：年1回以上、サイバーリスクや点検・監査結果を首長・CISOへ報告し、予算・方針見直しにつなげる仕組みがあるか。</li>
+<li>[ ] <strong>3. 資産目録・構成図の維持</strong>：情報システム・外部サービス・制御システム・ネットワーク構成図を管理責任者付きで維持し、未承認機器接続を抑止しているか。</li>
+<li>[ ] <strong>4. サプライチェーン・委託先管理</strong>：委託先・クラウド事業者の台帳を整備し、責任分界・インシデント通知・脆弱性対応・終了時データ廃棄を契約等へ反映しているか。</li>
+<li>[ ] <strong>5. リスクアセスメントとパッチ方針</strong>：重要度に応じたリスク評価を行い、AI悪用による高速化も踏まえたパッチ適用方針（困難時の代替策・承認手順含む）を定めたか。</li>
+<li>[ ] <strong>6. 認証・メール・クラウド設定</strong>：重要システム・管理者のMFA、不要アカウントの速やかな無効化、DMARC強化、クラウド公開設定ミスの定期点検を行っているか。</li>
+<li>[ ] <strong>7. 隔離バックアップと復旧確認</strong>：バックアップを本番系から物理的または論理的に隔離して保管し、定期的な復旧テスト（または手順確認）を実施しているか。</li>
+<li>[ ] <strong>8. ログ取得・監視とIoC連携</strong>：重要システムのログ取得・時刻同期・改ざん防止を行い、セキュリティクラウドや監視委託先からのアラート判定・IoC共有手順を定めたか。</li>
+<li>[ ] <strong>9. サイバー想定ICT-BCPと訓練</strong>：ランサムウェアや能動的遮断を想定したICT-BCP（遮断・再開の判断権限者、代替業務、複数連絡手段）を整備し、年1回訓練して改定しているか。</li>
+<li>[ ] <strong>10. 新脅威への計画的備え</strong>：ランサムウェア対策（金銭不払い方針含む）、AI利用時の安全管理、PQCに向けた暗号利用状況把握の動向を継続確認しているか。</li>
+</ul>
+<hr />
+<h2 id="section-20">6. よくある質問（Q&amp;A）</h2>
+<h4 id="section-21">Q1. うちの自治体は公営企業（水道や病院）がありません。重要インフラ統一基準や CI-CSA は無関係ですか？</h4>
+<p><strong>A.</strong> 総務省は自治体向けガイドラインと統一基準の対応を検討しています。一般行政でも、窓口や住民向けオンライン手続が停止したときの業務継続を点検できます。回答対象は調査依頼で確認してください。</p>
+<h4 id="section-22">Q2. 地方自治法施行規則第16条の3（令和9年7月施行予定）の準備と、重要インフラ統一基準・CI-CSA は別々に対応すべきですか？</h4>
+<p><strong>A.</strong> 資産台帳や点検記録は共用できます。第16条の3第1項の8項目は、体制、資産管理、物理、人的、技術、運用、委託・外部サービス、評価等の順です。第3章の表を参考に、法令への適合と自己評価の回答はそれぞれの要件に従って判断してください。</p>
+<h4 id="section-23">Q3. 小規模な自治体で監視を強化する予算が限られています。何から始めますか？</h4>
+<p><strong>A.</strong> まず既存の監視契約で誰が異常を受け取り、いつ連絡するかを確認します。連絡記録と手順書を照合して不足を洗い出し、追加の人員や費用が必要な点を管理職へ報告してください。</p>
+<h4 id="section-24">Q4. CI-CSA の自己評価結果は公表されますか？自治体ごとのランキングに使われますか？</h4>
+<p><strong>A.</strong> 緊急対策パッケージの記載だけでは、個別結果の公表範囲は判断できません。実施要領で利用目的と提供先を確認します。開示請求には自団体の条例に従い、記載ごとに判断してください。</p>
+<h4 id="section-25">Q5. 制御システム（水道・医療など）はパッチを当てると止まるおそれがあります。統一基準ではどう扱われますか？</h4>
+<p><strong>A.</strong> 事業分野の指針と保守条件を確認し、安全責任者と保守事業者で更新時期を決めます。直ちに対応できない場合は、第4章の例を参考に暫定措置と見直し期限を記録します。</p>
+<h4 id="section-26">Q6. 「PQC（耐量子計算機暗号）」は今から自治体が何か買わないといけませんか？</h4>
+<p><strong>A.</strong> 調達の要否は所管省庁の方針や機器の更新時期を確認して決めます。まず利用中の製品と保守期限を整理し、移行計画の有無を事業者に照会します。</p>
+<hr />
+<h2 id="section-27">参考資料・公開出典一覧</h2>
+<p>本ガイドの作成にあたり参照した、公開されている公的資料は以下のとおりです（情報基準日：2026年12月31日）。</p>
+<ol>
+<li>
+<p><a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000316475">地方自治法施行規則の一部を改正する省令（令和8年総務省令第80号）新旧対照表・附則</a>（令和8年6月26日公布、令和9年7月1日施行）</p>
+</li>
+<li>
+<p><strong>総務省 自治行政局住民制度課サイバーセキュリティ対策室「今年度のガイドラインの改定方針について」（令和8年9月9日）</strong>（重要インフラ統一基準の自治体ガイドラインへの反映方針）<br />
+<a href="https://www.soumu.go.jp/main_content/001094220.pdf">https://www.soumu.go.jp/main_content/001094220.pdf</a></p>
+</li>
+<li>
+<p><strong>総務省 参考資料2-1-2（令和8年11月6日）</strong>（重要インフラ統一基準に基づく自己評価「CI-CSA」の実施）<br />
+<a href="https://www.soumu.go.jp/main_content/001102127.pdf">https://www.soumu.go.jp/main_content/001102127.pdf</a></p>
+</li>
+<li>
+<p><strong>総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定）</strong><br />
+<a href="https://www.soumu.go.jp/main_content/001068239.pdf">https://www.soumu.go.jp/main_content/001068239.pdf</a></p>
+</li>
+<li>
+<p><strong>総務省「重要インフラのサイバーセキュリティに係る安全基準等策定指針と総務省ガイドライン」</strong><br />
+<a href="https://www.soumu.go.jp/main_content/000967534.pdf">https://www.soumu.go.jp/main_content/000967534.pdf</a></p>
+</li>
+</ol>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>

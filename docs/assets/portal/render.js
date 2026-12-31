@@ -164,7 +164,9 @@ export function renderUpdates(el, updates, showAllUpdates) {
     <li class="timeline-item">
       <time class="timeline-date tabular" datetime="${escapeHtml(u.date)}">${escapeHtml(u.date)}</time>
       <div class="timeline-body">
-        <button type="button" class="timeline-link" data-update-idx="${idx}">${escapeHtml(u.title)}</button>
+        ${u.topicHref
+          ? `<a class="timeline-link" href="${escapeHtml(u.topicHref)}">${escapeHtml(u.title)}</a>`
+          : `<button type="button" class="timeline-link" data-update-idx="${idx}">${escapeHtml(u.title)}</button>`}
         <span class="timeline-note">${escapeHtml(u.note)}</span>
       </div>
     </li>

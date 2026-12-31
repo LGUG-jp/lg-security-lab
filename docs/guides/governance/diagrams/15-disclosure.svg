@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" role="img">
+  <title>監査報告書の例。文書の名前だけで結論を出さず、該当箇所と理由を記録する。</title>
+  <rect x="6" y="49" width="322" height="162" rx="14" fill="#ffffff" stroke="#184978" stroke-width="2"/>
+  <rect x="12" y="55" width="310" height="43" rx="10" fill="#184978"/>
+  <text x="167" y="84" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">記載ごとに条例を確認</text>
+  <text x="167" y="128" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">公にした場合の支障を</text>
+  <text x="167" y="160" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">具体的に説明できるか</text>
+  <path d="M328 130 H369 V64 H408 M369 130 V196 H408" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M397 55 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="420" y="9" width="412" height="110" rx="14" fill="#ffffff" stroke="#00685f" stroke-width="2"/>
+  <rect x="426" y="15" width="400" height="43" rx="10" fill="#00685f"/>
+  <text x="626" y="44" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">不開示事由に該当しない部分</text>
+  <text x="626" y="88" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">例　監査を実施した年度は開示へ</text>
+  <path d="M397 187 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="420" y="141" width="412" height="110" rx="14" fill="#ffffff" stroke="#89430e" stroke-width="2"/>
+  <rect x="426" y="147" width="400" height="43" rx="10" fill="#89430e"/>
+  <text x="626" y="176" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">該当する可能性がある部分</text>
+  <text x="626" y="220" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">例　防御設定は理由と分離の可否を審査</text>
+</svg>

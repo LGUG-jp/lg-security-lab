@@ -117,11 +117,17 @@ export function normalizeCatalog(raw) {
       };
     });
 
+  // 横断特集には専属の資料がないため、絞り込み先ではなく特集ページへ案内する。
+  const topicLinks = new Map((tax.themes || [])
+    .filter((t) => !items.some((i) => i.themeId === t.id)
+      && /^topics\/[a-z0-9-]+\/index\.html$/.test(t.topic_href))
+    .map((t) => [t.id, t.topic_href]));
   const updates = (raw.changelog || []).map((u) => ({
     date: u.date,
     title: u.title || u.summary,
     note: u.title ? u.summary : u.label,
     itemId: u.item_id || null,
+    topicHref: !u.item_id ? topicLinks.get(u.theme) : undefined,
     theme: u.theme ? (themeLabelMap[u.theme] || u.theme) : null,
   }));
 

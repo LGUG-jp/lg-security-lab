@@ -194,6 +194,8 @@ class PortalValidationTest(unittest.TestCase):
         for expected in (
             'data-topic-theme="emergency-package"',
             'data-topic-collection="course-emergency-package"',
+            'src="../../assets/portal/file-guard.js"',
+            'id="portal-file-protocol-notice"',
             'src="../../assets/portal/topic-sync.js"',
             'id="role-routes"',
             'id="roadmap"',
@@ -206,6 +208,11 @@ class PortalValidationTest(unittest.TestCase):
             'href="../../assets/topic-hub.css"',
         ):
             self.assertIn(expected, hub_html)
+        collection = next(c for c in self.catalog["collections"] if c["id"] == "course-emergency-package")
+        links = {item["id"]: item["primary_action"]["href"] for item in self.catalog["items"]}
+        fallback = hub_html.split('id="all-resources"', 1)[1]
+        for item_id in collection["item_ids"]:
+            self.assertIn(f'href="../../{links[item_id]}"', fallback)
         for href in re.findall(r'href="([^"]+)"', hub_html):
             if href.startswith(("http://", "https://", "#")):
                 continue

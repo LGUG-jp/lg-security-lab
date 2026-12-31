@@ -9,6 +9,21 @@
   <link rel="stylesheet" href="../../assets/portal-header.css">
   <link rel="stylesheet" href="../../assets/portal-home.css">
   <link rel="stylesheet" href="../../assets/topic-hub.css">
+  <style>
+    #official-sources .step-item { min-width: 0 }
+    #official-sources .btn { max-width: 100%; white-space: normal; text-align: left; overflow-wrap: anywhere }
+    #portal-file-protocol-notice code { overflow-wrap: anywhere }
+    .package-flow { display: flex; gap: 2rem; list-style: none; padding: 0; margin: 1rem 0 1.5rem; break-inside: avoid }
+    .package-flow li { position: relative; flex: 1 }
+    .package-flow li + li::before { content: ""; position: absolute; left: -1.5rem; top: 44%; width: .7rem; height: .7rem; border: solid #276582; border-width: 3px 3px 0 0; transform: rotate(45deg) }
+    .package-flow a { display: block; height: 100%; border: 1px solid #8cabbf; border-top: 4px solid #13706b; border-radius: .7rem; padding: .9rem; color: #163552; background: #f3f9fb; text-decoration: none }
+    .package-flow a:is(:focus-visible, :hover) { text-decoration: underline; background: #e0f2f1 }
+    .package-flow b { display: block; margin-bottom: .35rem; color: #075955 }
+    @media screen and (max-width: 900px) {
+      .package-flow { flex-direction: column; gap: 1.5rem }
+      .package-flow li + li::before { left: 48%; top: -1.3rem; transform: rotate(135deg) }
+    }
+  </style>
 </head>
 <body data-topic-theme="emergency-package" data-topic-collection="course-emergency-package">
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -61,6 +76,11 @@
     </div>
   </section>
 
+  <div id="portal-file-protocol-notice" class="wrap" hidden>
+    <p class="hub-notice" role="status">ファイルを直接開いた場合は、下の索引から各資料を開けます。最新版の一覧を読み込むには、リポジトリ直下で
+      <code>python3 -m http.server 3000 --bind 127.0.0.1 --directory docs</code> を実行し、
+      <a href="http://127.0.0.1:3000/topics/emergency-package/index.html">ローカルの特集ページ</a>を開いてください。</p>
+  </div>
   <div class="hub-notice-wrap">
     <div class="wrap">
       <p class="hub-notice" role="note">
@@ -73,12 +93,14 @@
     <nav class="hub-section" aria-labelledby="quick-questions">
       <div class="wrap">
         <div class="hub-section-head"><h2 id="quick-questions">相談・課題から探す</h2></div>
+        <ol class="package-flow">
+          <li><a href="#step-1"><b>01　方針を決める</b>誰が判断するか</a></li>
+          <li><a href="#step-2"><b>02　対象を絞る</b>何を優先するか</a></li>
+          <li><a href="#step-3"><b>03　運用を見直す</b>閉域をどう守るか</a></li>
+          <li><a href="#step-4"><b>04　点検を続ける</b>何が変わったか</a></li>
+        </ol>
         <div class="role-actions">
-          <a class="btn btn-outline btn-sm" href="#step-1">01　方針・法制度・庁内合意から整える</a>
-          <a class="btn btn-outline btn-sm" href="#step-2">02　棚卸し・基本対策・AI脆弱性診断を進める</a>
-          <a class="btn btn-outline btn-sm" href="#step-3">03　三層分離・境界防御・閉域パッチを見直す</a>
-          <a class="btn btn-outline btn-sm" href="#step-4">04　最新脅威と実装ギャップを点検する</a>
-          <a class="btn btn-outline btn-sm" href="#official-sources">05　公的情報源・今後整備予定の領域</a>
+          <a class="btn btn-outline btn-sm" href="#official-sources">公的資料と関連ガイド</a>
         </div>
       </div>
     </nav>
@@ -178,7 +200,7 @@
                 <div class="step-item">
                   <span class="step-item-kind kind-guide">読む｜実務ガイド 08（法制度・ガバナンス）</span>
                   <h4>地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド</h4>
-                  <p>施行規則第16条の3の8項目、庁内方針の策定、財政措置・準備工程、契約確認の考え方を体系整理。</p>
+                  <p>令和9年7月1日施行予定の施行規則第16条の3の8項目、庁内方針の策定、財政措置・準備工程、契約確認の考え方を体系整理。</p>
                   <div class="step-item-actions">
                     <a class="btn btn-primary btn-sm" href="../../guides/governance/08_local-government-cybersecurity-governance-guide.html" target="_blank" rel="noopener">HTMLで読む <span aria-hidden="true">↗</span></a>
                     <a class="btn btn-outline btn-sm" href="../../guides/governance/08_local-government-cybersecurity-governance-guide.md" download="08_local-government-cybersecurity-governance-guide.md">MD保存</a>
@@ -314,9 +336,9 @@
     <section class="hub-section" id="official-sources" aria-labelledby="official-sources-heading">
       <div class="wrap">
         <div class="hub-section-head">
-          <p class="hub-section-kicker">Official References &amp; Upcoming</p>
-          <h2 id="official-sources-heading">公的情報源と今後整備予定の関連テーマ</h2>
-          <p>国の緊急対策パッケージや支援施策の一次情報は各府省庁の公開ページを参照してください。本プロジェクトでも関連実務ガイドの拡充を進めています。</p>
+          <p class="hub-section-kicker">References</p>
+          <h2 id="official-sources-heading">公的資料と関連ガイド</h2>
+          <p>国の緊急対策パッケージや支援施策の一次情報は各府省庁の公開ページを参照してください。</p>
         </div>
 
         <div class="step-pair">
@@ -327,18 +349,20 @@
             <div class="step-item-actions">
               <a class="btn btn-outline btn-sm" href="https://www.soumu.go.jp/denshijiti/jichitai-cybersecurity-support.html" target="_blank" rel="noopener">総務省 自治体サイバーセキュリティサポートチーム ↗</a>
               <a class="btn btn-outline btn-sm" href="https://www.soumu.go.jp/main_content/001101779.pdf" target="_blank" rel="noopener">総務省 地方財政審議会公表資料（PDF） ↗</a>
-              <a class="btn btn-outline btn-sm" href="https://www.cyber.go.jp/tokusetsu/contactpoint_advisory_hub/" target="_blank" rel="noopener">NCO サイバー対応特設サイト ↗</a>
+              <a class="btn btn-outline btn-sm" href="https://www.soumu.go.jp/main_content/001102127.pdf" target="_blank" rel="noopener">緊急対策パッケージ本文（PDF） ↗</a>
               <a class="btn btn-outline btn-sm" href="https://www.mhlw.go.jp/content/001767069.pdf" target="_blank" rel="noopener">緊急対策パッケージ施策一覧（PDF） ↗</a>
             </div>
           </div>
           <div class="step-item">
-            <span class="step-item-kind kind-related">整備予定（GitHub Issue）</span>
-            <h4>自治体からの相談を踏まえた拡充予定テーマ</h4>
-            <p>緊急対策パッケージとあわせて相談が多い以下の領域は、独立ガイドとして順次整備を進めています。</p>
+            <span class="step-item-kind kind-related">関連ガイド（索引の15点とは別に掲載）</span>
+            <h4>個別の判断に迷ったら</h4>
+            <p>事故対応の体制や業務再開の判断、情報公開の手続を詳しく確認できます。</p>
             <div class="step-item-actions">
-              <a class="btn btn-outline btn-sm" href="https://github.com/LGUG-jp/lg-security-lab/issues/182" target="_blank" rel="noopener">#182 CSIRT・ICT-BCP・地方版ASM ↗</a>
-              <a class="btn btn-outline btn-sm" href="https://github.com/LGUG-jp/lg-security-lab/issues/183" target="_blank" rel="noopener">#183 システム・NWの情報公開請求 ↗</a>
-              <a class="btn btn-outline btn-sm" href="https://github.com/LGUG-jp/lg-security-lab/issues/184" target="_blank" rel="noopener">#184 重要インフラ統一基準・CI-CSA ↗</a>
+              <a class="btn btn-outline btn-sm" href="../../guides/governance/14_municipal-csirt-setup-and-operation-guide.html">14　事故時の指揮と遮断</a>
+              <a class="btn btn-outline btn-sm" href="../../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html">17　窓口の業務再開</a>
+              <a class="btn btn-outline btn-sm" href="../../guides/governance/18_local-asm-operation-guide.html">18　地方版ASMの運用</a>
+              <a class="btn btn-outline btn-sm" href="../../guides/governance/15_system-network-foia-disclosure-guide.html">15　情報公開の判断</a>
+              <a class="btn btn-outline btn-sm" href="../../guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.html">16　重要インフラの自己評価</a>
             </div>
           </div>
         </div>
@@ -351,7 +375,7 @@
         <div class="hub-section-head">
           <p class="hub-section-kicker">Quick Index</p>
           <h2 id="all-resources-heading" data-topic-count="total" data-topic-fmt="全{n}点クイック索引">全15点クイック索引</h2>
-          <p>この特集に収録されている公開資料を種別ごとに一覧できます（カタログデータと自動同期されます）。</p>
+          <p>資料名から直接開けます。印刷や保存には各資料の案内をご覧ください。</p>
         </div>
 
         <div class="index-group" id="guides-index">
@@ -360,34 +384,13 @@
             <span>HTML閲覧・印刷PDF保存・Markdown原本</span>
           </div>
           <div class="index-list" data-topic-list="guide" data-topic-list-style="hub-index">
-            <article class="index-row" id="guide-08-governance">
-              <div>
-                <div class="index-row-meta">
-                  <span class="index-pill">第1.3版</span>
-                  <span class="index-pill tabular">基準日 2026-12-17</span>
-                </div>
-                <h4>地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド</h4>
-                <p>改正地方自治法・施行規則第16条の3の8項目、庁内方針策定、財政措置・準備工程を体系化。</p>
-              </div>
-              <div class="index-row-actions">
-                <a class="btn btn-primary btn-sm" href="../../guides/governance/08_local-government-cybersecurity-governance-guide.html" target="_blank" rel="noopener">HTMLで読む <span aria-hidden="true">↗</span></a>
-                <a class="btn btn-outline btn-sm" href="../../guides/governance/08_local-government-cybersecurity-governance-guide.md" download="08_local-government-cybersecurity-governance-guide.md">Markdown</a>
-              </div>
-            </article>
-            <article class="index-row" id="guide-07-architecture">
-              <div>
-                <div class="index-row-meta">
-                  <span class="index-pill">第1.3版</span>
-                  <span class="index-pill tabular">基準日 2026-12-28</span>
-                </div>
-                <h4>自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド</h4>
-                <p>三層の対策（α／α'／β／β'）、住基ネット、機密性5区分、ガバメントクラウド・将来像を整理。</p>
-              </div>
-              <div class="index-row-actions">
-                <a class="btn btn-primary btn-sm" href="../../guides/architecture/07_local-government-security-architecture-guide.html" target="_blank" rel="noopener">HTMLで読む <span aria-hidden="true">↗</span></a>
-                <a class="btn btn-outline btn-sm" href="../../guides/architecture/07_local-government-security-architecture-guide.md" download="07_local-government-security-architecture-guide.md">Markdown</a>
-              </div>
-            </article>
+            <article class="index-row" id="guide-08-governance"><h4><a href="../../guides/governance/08_local-government-cybersecurity-governance-guide.html">地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド</a></h4></article>
+            <article class="index-row" id="guide-05-ai-vuln-ciso"><h4><a href="../../guides/ai-vulnerability/05_ciso-executive-overview.html">管理職・CISO向け AI脆弱性診断 概要資料</a></h4></article>
+            <article class="index-row" id="guide-01-ai-vuln-hearing"><h4><a href="../../guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.html">初回ヒアリング＆AI脆弱性診断 導入・判断ステップガイド</a></h4></article>
+            <article class="index-row" id="guide-02-ai-vuln-practical"><h4><a href="../../guides/ai-vulnerability/02_ai-vulnerability-assessment-practical-guide.html">AI脆弱性診断の基本的な仕組みと進め方</a></h4></article>
+            <article class="index-row" id="guide-03-ai-vuln-low-cost"><h4><a href="../../guides/ai-vulnerability/03_low-cost-and-inhouse-ai-guide.html">コストを抑えたAI脆弱性診断の実現と内製・汎用AI活用ガイド</a></h4></article>
+            <article class="index-row" id="guide-04-ai-vuln-mic-13"><h4><a href="../../guides/ai-vulnerability/04_mic-13-services-comparison-guide.html">総務省サービスリスト掲載13サービスの比較・選定ガイド</a></h4></article>
+            <article class="index-row" id="guide-07-architecture"><h4><a href="../../guides/architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド</a></h4></article>
           </div>
         </div>
 
@@ -397,20 +400,10 @@
             <span>閉域運用・国際脅威動向・実装ギャップ分析</span>
           </div>
           <div class="index-list" data-topic-list="research" data-topic-list-style="hub-index">
-            <article class="index-row" id="research-09-closed-network">
-              <div>
-                <div class="index-row-meta">
-                  <span class="index-pill">研究レポート</span>
-                  <span class="index-pill">第1.2版</span>
-                  <span class="index-pill tabular">基準日 2026-12-23</span>
-                </div>
-                <h4>閉域環境セキュリティ実践研究ガイド</h4>
-                <p>閉域ネットワークの更新・脆弱性点検手順と保守事業者への照会例を整理。</p>
-              </div>
-              <div class="index-row-actions">
-                <a class="btn btn-primary btn-sm" href="../../research/closed-network/2026/09_closed-network-security-practical-guide.html" target="_blank" rel="noopener">HTMLで読む <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
+            <article class="index-row" id="research-09-closed-network"><h4><a href="../../research/closed-network/2026/09_closed-network-security-practical-guide.html">閉域環境セキュリティ実践研究ガイド</a></h4></article>
+            <article class="index-row" id="research-10-closed-network-patching"><h4><a href="../../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html">閉域環境のパッチ・更新運用 実践ガイド</a></h4></article>
+            <article class="index-row" id="research-06-global-threats"><h4><a href="../../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html">国際サイバー脅威・AIセキュリティ動向 実務ガイド</a></h4></article>
+            <article class="index-row" id="research-11-policy-gap"><h4><a href="../../research/policy-gap/2026/11_policy-implementation-gap-research.html">自治体セキュリティ制度・政策の実装ギャップ研究レポート</a></h4></article>
           </div>
         </div>
 
@@ -420,20 +413,9 @@
             <span>外部送信なし・JSON保存/復元・A4印刷（PDF）対応</span>
           </div>
           <div class="index-list" data-topic-list="tool" data-topic-list-style="hub-index">
-            <article class="index-row" id="tool-hearing">
-              <div>
-                <div class="index-row-meta">
-                  <span class="index-pill index-pill-tool">Webツール</span>
-                  <span class="index-pill">v2.1準拠</span>
-                  <span class="index-pill tabular">2026-12-18</span>
-                </div>
-                <h4>自治体向けAI脆弱性診断 初回ヒアリングWebツール</h4>
-                <p>事前整理・詳細24項目・対象システム優先順位付け（5+1軸）・診断方式の選定を整理。</p>
-              </div>
-              <div class="index-row-actions">
-                <a class="btn btn-primary btn-sm" href="../../tools/ai-vulnerability/hearing/index.html" target="_blank" rel="noopener">Webツールを開く <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
+            <article class="index-row" id="tool-ai-vuln-hearing"><h4><a href="../../tools/ai-vulnerability/hearing/index.html">自治体向けAI脆弱性診断 初回ヒアリングWebツール</a></h4></article>
+            <article class="index-row" id="tool-ai-vuln-contract"><h4><a href="../../tools/ai-vulnerability/contract/index.html">責任分界・契約確認Webツール（AI脆弱性診断）</a></h4></article>
+            <article class="index-row" id="tool-ai-vuln-lowcost"><h4><a href="../../tools/ai-vulnerability/lowcost/index.html">低コスト診断セルフチェック・TCO試算Webツール（AI脆弱性診断）</a></h4></article>
           </div>
         </div>
 
@@ -443,20 +425,7 @@
             <span>HTMLスライド・演習・スピーカーノート付き</span>
           </div>
           <div class="index-list" data-topic-list="training" data-topic-list-style="hub-index">
-            <article class="index-row" id="training-ai-vuln">
-              <div>
-                <div class="index-row-meta">
-                  <span class="index-pill index-pill-training">研修スライド</span>
-                  <span class="index-pill">公開版 v1.1</span>
-                  <span class="index-pill tabular">2026-12-19</span>
-                </div>
-                <h4>自治体のためのAI脆弱性診断 実践研修スライド</h4>
-                <p>全25枚（本編23枚＋用語解説付録2枚）。講義・ケーススタディ演習・スピーカーノート収録。</p>
-              </div>
-              <div class="index-row-actions">
-                <a class="btn btn-primary btn-sm" href="../../training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html" target="_blank" rel="noopener">閲覧用スライドを開く <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
+            <article class="index-row" id="training-ai-vuln-2026"><h4><a href="../../training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html">自治体のためのAI脆弱性診断 実践研修スライド</a></h4></article>
           </div>
         </div>
 
@@ -486,6 +455,7 @@
       </ul>
     </div>
   </footer>
+  <script src="../../assets/portal/file-guard.js" defer></script>
   <script src="../../assets/portal-header.js" defer></script>
   <script type="module" src="../../assets/portal/topic-sync.js"></script>
 </body>

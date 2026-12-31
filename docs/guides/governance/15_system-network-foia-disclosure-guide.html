@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>自治体システム・ネットワーク情報に係る情報公開請求（開示／不開示の判断軸）実務ガイド（第1.0版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+body > header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #f6f9fc; border-left: 3px solid #8ca6c0; border-radius: 0 .45rem .45rem 0; padding: .55rem 1rem; font-size: .92em; color: #243b53 }
+blockquote > :first-child { margin-top: 0 }
+blockquote > :last-child { margin-bottom: 0 }
+.doc-meta { margin: .75rem 0 1.25rem; padding: .7rem .95rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .55rem; font-size: .84rem; line-height: 1.55; color: #475569 }
+.doc-meta blockquote { margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; font-size: inherit; color: inherit }
+.doc-meta > * + * { margin-top: .55rem; padding-top: .55rem; border-top: 1px solid #e2e8f0 }
+.doc-meta ul { margin: 0; padding-left: 1.2rem }
+.doc-meta li { margin: .2rem 0 }
+.doc-meta p { margin: 0 }
+.doc-meta p + p { margin-top: .4rem }
+.lead-summary { container-type: inline-size; container-name: lead-summary; margin: 1.4rem 0 2rem; padding: clamp(1rem, 2.6vw, 1.45rem); background: linear-gradient(180deg, #f8fbff 0%, #eff5fb 100%); border: 1px solid #c5d6e8; border-radius: .85rem }
+.lead-summary-header { margin: 0 0 1rem }
+.lead-summary-title { margin: 0; padding: 0; border: 0; font-size: .84rem; font-weight: 700; letter-spacing: .06em; color: #075985; line-height: 1.4 }
+.lead-summary-header:not(:has(.lead-summary-kicker)) .lead-summary-title { font-size: 1.12rem; letter-spacing: 0; color: #0f2942 }
+.lead-summary-kicker { margin: .28rem 0 0; font-size: clamp(1.06rem, 2vw, 1.24rem); font-weight: 700; color: #0f2942; line-height: 1.45 }
+.summary-grid { display: grid; grid-template-columns: 1fr; gap: .85rem }
+@container lead-summary (min-width: 36rem) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .summary-card--action { grid-column: 1 / -1 }
+}
+.summary-card { background: #ffffff; border: 1px solid #d4e0ec; border-top: 3px solid var(--card-accent, #1d4e78); border-radius: .65rem; padding: .95rem 1.05rem 1rem; box-shadow: 0 1px 2px rgba(15, 41, 66, .04) }
+.summary-card--finding { --card-accent: #1d4e78; --step-bg: #e7f0f8; --step-fg: #0f2942 }
+.summary-card--impact { --card-accent: #9a5b13; --step-bg: #fef3e2; --step-fg: #7c3f08 }
+.summary-card--action { --card-accent: #075985; --step-bg: #075985; --step-fg: #ffffff; background: #f2f8fd; border-color: #9ec3e2 }
+.summary-card-title { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; font-size: .96rem; font-weight: 700; color: #0f2942; line-height: 1.4 }
+.summary-step { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75rem; height: 1.45rem; padding: 0 .38rem; border-radius: .35rem; background: var(--step-bg, #e7f0f8); color: var(--step-fg, #0f2942); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0 }
+.summary-card-body { margin: 0; font-size: .94rem; line-height: 1.75; color: #162235 }
+.summary-deliverable { margin-top: .85rem; padding: .75rem 1rem; background: rgba(255, 255, 255, .82); border: 1px solid #cbd9e8; border-left: 3px solid #486581; border-radius: .5rem; font-size: .89rem; line-height: 1.65; color: #243b53 }
+.summary-deliverable-title { margin: 0 0 .3rem; font-size: .86rem; font-weight: 700; color: #243b53 }
+.summary-deliverable p { margin: 0 }
+.summary-deliverable ul { margin: .25rem 0 0; padding-left: 1.2rem }
+.summary-deliverable li { margin: .2rem 0 }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+main > footer { margin-top: 3em; color: #435773 }
+@media (forced-colors: active) {
+  .doc-meta, .lead-summary, .summary-card, .summary-step, .summary-deliverable { border: 1px solid CanvasText }
+}
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  body > header,nav,.skip,main > footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure,.summary-card,.summary-deliverable { break-inside: avoid; page-break-inside: avoid }
+  .doc-meta { padding: .4rem .55rem; margin: .5em 0 .8em; background: white; color: black; border: 1px solid #777; border-radius: 0; font-size: 8.5pt; line-height: 1.4 }
+  .lead-summary { container-type: normal; margin: .8em 0 1em; padding: .6rem .75rem; background: white; border: 1.5px solid #333; border-radius: 0 }
+  .lead-summary-header { margin-bottom: .55rem }
+  .lead-summary-title { font-size: 9pt; color: black; border: 0; padding: 0; margin: 0 }
+  .lead-summary-kicker { font-size: 11.5pt; color: black; margin-top: .15rem }
+  .summary-grid { display: block }
+  .summary-card { background: white; border: 1px solid #666; border-top: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-bottom: .45rem; box-shadow: none }
+  .summary-card-title { font-size: 10pt; color: black; margin-bottom: .25rem }
+  .summary-step { background: white; color: black; border: 1px solid #333; font-size: 8.5pt; min-width: 1.5rem; height: 1.25rem }
+  .summary-card-body { font-size: 9.5pt; color: black; line-height: 1.5 }
+  .summary-deliverable { background: white; color: black; border: 1px solid #666; border-left: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-top: .45rem; font-size: 9pt; line-height: 1.45 }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  main > footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 15</b>
+<a href="15_system-network-foia-disclosure-guide.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#lead-summary">この記事の要点</a></li>
+<li class="level-2"><a href="#section-1">本資料の位置づけと読み方</a></li>
+<li class="level-2"><a href="#section-2">立場別・まず確認すること（クイックチェック）</a></li>
+<li class="level-2"><a href="#section-3">1. 情報公開請求の法的枠組みとセキュリティ情報の位置づけ</a></li>
+<li class="level-3"><a href="#section-4">1.1 情報公開法・自治体情報公開条例における不開示事由の枠組み</a></li>
+<li class="level-3"><a href="#section-5">1.2 総務省ポリシーガイドラインの3階層と公表・非公開の線引き</a></li>
+<li class="level-3"><a href="#section-6">1.3 総務省監査ガイドラインが示す「一律公開・一律非公開の否定」</a></li>
+<li class="level-3"><a href="#section-7">1.4 国の審査会答申（令和4年度（行情）答申第27号）が示した実務上の基準</a></li>
+<li class="level-4"><a href="#section-8">審査会が「不開示維持が妥当」と判断した論理（モザイク理論を含む）</a></li>
+<li class="level-4"><a href="#section-9">審査会が「新たに開示すべき」と判断した範囲</a></li>
+<li class="level-2"><a href="#section-10">2. 文書・情報種別ごとの開示／部分開示／不開示の判断軸（実務マトリクス）</a></li>
+<li class="level-4"><a href="#section-11">2.1 判断が割れやすい3つのグレーゾーンの考え方（実務提案）</a></li>
+<li class="level-2"><a href="#section-12">3. 部分開示（黒塗り・マスキング）と文書作成段階からの実務工夫</a></li>
+<li class="level-3"><a href="#section-13">3.1 黒塗り不備・メタデータ残留による二次漏えい防止（総務省ガイドライン注9）</a></li>
+<li class="level-4"><a href="#section-14">実務でよくあるNG例と安全な処理手順（実務提案）</a></li>
+<li class="level-3"><a href="#section-15">3.2 「請求が来てから悩まない」ための文書作成段階からの分離設計（実務提案）</a></li>
+<li class="level-3"><a href="#section-16">3.3 不開示理由の説明の書き方（抽象表現を避ける実務例）</a></li>
+<li class="level-2"><a href="#section-17">4. 情報公開請求を受けたときの庁内連携フローと確認チェックリスト</a></li>
+<li class="level-3"><a href="#section-18">4.1 庁内連携の基本フロー（5ステップ）</a></li>
+<li class="level-3"><a href="#section-19">4.2 請求受領時の最小確認チェックリスト（10項目）</a></li>
+<li class="level-2"><a href="#section-20">5. よくある質問（Q&amp;A）</a></li>
+<li class="level-4"><a href="#section-21">Q1. 「情報セキュリティポリシーの全部」を請求されました。対策基準や実施手順も出さないといけませんか？</a></li>
+<li class="level-4"><a href="#section-22">Q2. ネットワーク構成図を求められました。三層分離の図も一切出せませんか？</a></li>
+<li class="level-4"><a href="#section-23">Q3. 稼働中のセキュリティ製品名（EDRやWAFなど）やOSバージョンは開示すべきですか？</a></li>
+<li class="level-4"><a href="#section-24">Q4. 脆弱性診断や情報セキュリティ監査の結果は、是正が終わっていれば公開してよいですか？</a></li>
+<li class="level-4"><a href="#section-25">Q5. 「部外秘」「機密性3」と書いてある文書なら、そのまま不開示にできますか？</a></li>
+<li class="level-4"><a href="#section-26">Q6. 請求された文書をPDFで黒塗りして交付する際、特に気をつけることは何ですか？</a></li>
+<li class="level-2"><a href="#section-27">参考資料・公開出典一覧</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>自治体システム・ネットワーク情報に係る情報公開請求（開示／不開示の判断軸）実務ガイド（第1.0版）</h1>
+<div class="doc-meta">
+<blockquote>
+<p><strong>配布元</strong>：LGUG-jp「LG-Security-Lab」（<a href="https://github.com/LGUG-jp/lg-security-lab">https://github.com/LGUG-jp/lg-security-lab</a>）<br />
+<strong>収録先</strong>：<code>docs/guides/governance/15_system-network-foia-disclosure-guide.md</code><br />
+<strong>版・情報基準日</strong>：第1.0版 ／ 2026年（令和8年）12月31日<br />
+<strong>出典・ライセンス</strong>：巻末「参考資料・公開出典一覧」参照 ／ 文書本文 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（第三者著作物・引用資料は各権利者の利用条件に従う）<br />
+<strong>法務上の留意事項</strong>：本ガイドは、総務省ガイドラインおよび国の情報公開・個人情報保護審査会の公開答申等に基づき、自治体職員向けに判断の考え方を整理した実務リファレンスであり、<strong>個別の開示・不開示決定に関する法的助言を代替するものではありません</strong>。実際の開示決定等は、各地方公共団体の<strong>情報公開条例</strong>・運用基準に基づき、<strong>総務・法務・情報公開担当課</strong>と連携して判断してください。</p>
+</blockquote>
+</div>
+<section class="lead-summary"><div class="lead-summary-header"><h2 id="lead-summary" class="lead-summary-title">この記事の要点</h2><p class="lead-summary-kicker">最初の15分で確認すること（実務提案）</p></div><div class="summary-grid"><article class="summary-card summary-card--finding"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">01</span><span>何が分かったか</span></h3><p class="summary-card-body">自治体の情報システム・ネットワーク関連文書は、「一律公開」「一律非公開」のいずれも適当ではなく、総務省ガイドラインの3階層（基本方針のうち法定の方針に当たる範囲は公表／対策基準は必要に応じ非公開／実施手順は非公開）と、国の審査会答申で示された「他公開情報との突合による弱点類推・なりすまし悪用のおそれ」を踏まえて、記載単位で部分開示の線引きを行うのが実務の基本です（第1・2章）。</p></article><article class="summary-card summary-card--impact"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">02</span><span>自治体にどう関係するか</span></h3><p class="summary-card-body">ネットワーク構成図、製品・バージョン情報、脆弱性診断や監査結果、調達仕様書などは、不開示とすべき箇所を誤って開示すれば攻撃の足掛かりになり、逆に根拠薄弱な全面不開示を行えば審査請求で取消しリスクが生じます。また、黒塗り（マスキング）やPDFメタデータの処理不備による二次漏えい事故も防ぐ必要があります（第2・3章）。</p></article><article class="summary-card summary-card--action"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">03</span><span>明日から何をすればよいか</span></h3><p class="summary-card-body">情報システム担当と情報公開担当課で、現行の情報セキュリティポリシー3文書・ネットワーク構成図・調達仕様書が「公開可能な本編」と「非公開別紙」に分かれているかを確認し、第4章の庁内連携フローと確認チェックリストを自団体の条例条文に当てはめて準備します。</p></article></div><div class="summary-deliverable"><h3 class="summary-deliverable-title">作成できる成果物</h3><ul>
+<li>自団体向けの文書種別ごと「開示／部分開示／不開示」判断目安表（第2章マトリクスをベースに自団体条例の該当号を追記）</li>
+<li>情報公開請求受領時の庁内連携・黒塗り・メタデータ確認チェックリスト（第4章の10項目）</li>
+</ul>
+</div></section>
+<h2 id="section-1">本資料の位置づけと読み方</h2>
+<p>近年、地方公共団体に対して、情報セキュリティポリシー、ネットワーク構成図、利用中の製品やOS・ミドルウェア構成、脆弱性診断・監査結果、調達仕様書・契約書などの情報公開請求（開示請求）が寄せられるケースが増えています。請求を受けた現場では、「行政の透明性・説明責任」と「サイバー攻撃の誘発防止・システム防衛」のバランスをどう取るかが難しい判断になりがちです。</p>
+<p>本ガイドは、情報システム部門・情報公開担当課・総務／法務担当・調達担当・管理職（CISO）が共通の判断軸を持てるよう、根拠の性質を以下の3区分に分けて整理しています。法制度全体像や方針公表義務の詳細は<a href="08_local-government-cybersecurity-governance-guide.html">地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド</a>を、三層分離や自治体機密性区分の技術構造は<a href="../architecture/07_local-government-security-architecture-guide.html">自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド</a>もあわせて参照してください。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">区分</th>
+<th style="text-align:left">意味</th>
+<th style="text-align:left">本資料での主な対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>法令・条例上の枠組み</strong></td>
+<td style="text-align:left">法律および各自治体の情報公開条例が定める原則・義務・不開示事由の類型</td>
+<td style="text-align:left">地方自治法第244条の6（方針の策定・公表義務）、情報公開法第5条各号の枠組み、各自治体の情報公開条例（具体的な条番号・文言は団体ごとに確認が必要）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>指針・ガイドライン・公開答申</strong></td>
+<td style="text-align:left">総務省が示す技術的助言・ガイドラインおよび国の審査会が公表した判断基準</td>
+<td style="text-align:left">総務省ポリシーガイドライン（令和8年3月改定・3階層区分／自治体機密性5区分／注9メタデータ・黒塗り注意）、同監査ガイドライン（令和8年3月改定・2.2.6／No.67）、情報公開・個人情報保護審査会 令和4年度（行情）答申第27号、総務大臣指針関連資料 等</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>プロジェクトによる実務整理・提案</strong></td>
+<td style="text-align:left">上記の公的根拠を踏まえ、現場の判断・文書設計・庁内連携を円滑にするための整理・例示</td>
+<td style="text-align:left">文書種別ごとの実務マトリクス、公開本編／非公開別紙の分離設計、不開示理由の説明例、庁内連携フロー、確認チェックリスト、Q&amp;A 等</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">立場別・まず確認すること（クイックチェック）</h2>
+<p>「自分の部署で今すぐ何を確認すべきか」を立場別に整理します（本節はプロジェクトによる実務整理です）。</p>
+<ul>
+<li><strong>情報システム部門・CSIRT</strong>：
+<ul>
+<li>[ ] 情報セキュリティポリシーが「基本方針（法定の方針に当たる範囲を公表）」「対策基準（必要に応じ非公開）」「実施手順（非公開）」の3階層で分離管理されているか。</li>
+<li>[ ] ネットワーク構成図・通信回線敷設図・結線図・IPアドレス表などの電子ファイルにアクセス制限やパスワード設定等の漏えい防止措置があるか。</li>
+<li>[ ] 脆弱性診断報告書・監査結果・インシデント記録について、請求時に「概要」と「脆弱性・運用詳細」を切り分けられる構成になっているか。</li>
+</ul>
+</li>
+<li><strong>情報公開担当課・総務・法務担当</strong>：
+<ul>
+<li>[ ] 自団体の情報公開条例において、国の情報公開法第5条第4号（公共の安全・秩序維持）および第6号（事務事業の適正遂行）に相当する条項・解釈基準を確認しているか。</li>
+<li>[ ] 委託先事業者の提案書・見積内訳・システム構成等を含む文書について、法人情報（第2号相当）に係る第三者意見照会の手順が整っているか。</li>
+<li>[ ] 部分開示時の黒塗り処理（元データの確実な削除・置換）と、PDF等のプロパティ・作成履歴・しおり除去の確認手順を運用しているか。</li>
+</ul>
+</li>
+<li><strong>調達・契約担当課</strong>：
+<ul>
+<li>[ ] 調達仕様書を作成する段階から、「公開可能な一般要件（本編）」と「非公開とすべき詳細構成・IP・認証方式等（別紙・貸与資料）」を分離する方針を情報システム部門と共有しているか。</li>
+<li>[ ] 契約書・SLA・事業者提案書のうち、開示請求対象となり得る範囲と、事業者の正当な利益（ノウハウ等）の境界を事前に確認しているか。</li>
+</ul>
+</li>
+<li><strong>CISO・管理職</strong>：
+<ul>
+<li>[ ] 「セキュリティ関連だからすべて不開示」でも「請求されたからそのまま開示」でもなく、記載単位の精査と庁内合議で判断する方針を関係課へ周知しているか。</li>
+<li>[ ] 審査請求・情報公開審査会への諮問に耐え得るよう、不開示理由を「具体的にどのような攻撃・支障を誘発するか」の観点で記録させる体制があるか。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="section-3">1. 情報公開請求の法的枠組みとセキュリティ情報の位置づけ</h2>
+<h3 id="section-4">1.1 情報公開法・自治体情報公開条例における不開示事由の枠組み</h3>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" role="img">
+  <title>監査報告書の例。文書の名前だけで結論を出さず、該当箇所と理由を記録する。</title>
+  <rect x="6" y="49" width="322" height="162" rx="14" fill="#ffffff" stroke="#184978" stroke-width="2"/>
+  <rect x="12" y="55" width="310" height="43" rx="10" fill="#184978"/>
+  <text x="167" y="84" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">記載ごとに条例を確認</text>
+  <text x="167" y="128" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">公にした場合の支障を</text>
+  <text x="167" y="160" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">具体的に説明できるか</text>
+  <path d="M328 130 H369 V64 H408 M369 130 V196 H408" stroke="#365570" stroke-width="3" fill="none"/>
+  <path d="M397 55 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="420" y="9" width="412" height="110" rx="14" fill="#ffffff" stroke="#00685f" stroke-width="2"/>
+  <rect x="426" y="15" width="400" height="43" rx="10" fill="#00685f"/>
+  <text x="626" y="44" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">不開示事由に該当しない部分</text>
+  <text x="626" y="88" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">例　監査を実施した年度は開示へ</text>
+  <path d="M397 187 l11 9 -11 9" stroke="#365570" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="420" y="141" width="412" height="110" rx="14" fill="#ffffff" stroke="#89430e" stroke-width="2"/>
+  <rect x="426" y="147" width="400" height="43" rx="10" fill="#89430e"/>
+  <text x="626" y="176" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">該当する可能性がある部分</text>
+  <text x="626" y="220" font-size="19" font-weight="500" fill="#163552" text-anchor="middle">例　防御設定は理由と分離の可否を審査</text>
+</svg></div><figcaption>監査報告書の例。文書の名前だけで結論を出さず、該当箇所と理由を記録する。</figcaption></figure>
+<p>自治体の開示決定の根拠は<strong>自団体の情報公開条例</strong>です。国の行政機関に適用される情報公開法の条番号は比較用です。以下の4類型について、実際の条例の文言、例外、解釈基準を確認してください。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">国の情報公開法上の類型（参考）</th>
+<th style="text-align:left">自治体条例での一般的な位置づけ</th>
+<th style="text-align:left">システム・ネットワーク関連文書で問題になりやすい主な記載</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>第5条第4号相当</strong>（公共の安全・秩序維持情報）</td>
+<td style="text-align:left">公にすることにより、犯罪の予防・鎮圧・捜査その他の公共の安全と秩序の維持に支障を及ぼすおそれがあると認めるにつき相当の理由がある情報</td>
+<td style="text-align:left">具体的なセキュリティ対策、防御設定、脆弱性の詳細、ネットワーク構成・IP・認証手順など、不正アクセスやサイバー攻撃を誘発・容易にする情報</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>第5条第6号柱書き相当</strong>（事務・事業情報）</td>
+<td style="text-align:left">公にすることにより、当該事務または事業の性質上、その適正な遂行に支障を及ぼすおそれがある情報</td>
+<td style="text-align:left">情報システムの安定稼働・保守運用手順、監視・検知ルール、インシデント初動手順、内部監査の具体的検証手法、調達予定価格・評価基準の未公表部分など</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>第5条第2号相当</strong>（法人等情報）</td>
+<td style="text-align:left">公にすることにより、法人その他の団体または事業を営む個人の権利、競争上の地位その他正当な利益を害するおそれがある情報</td>
+<td style="text-align:left">委託先・ベンダー独自のシステム設計ノウハウ、提案書の技術的工夫、非公開のセキュリティ製品仕様・独自設定、単価・見積積算の詳細など</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>第5条第1号相当</strong>（個人情報）</td>
+<td style="text-align:left">特定の個人を識別できる情報（公にすることが予定されている公務員の職務遂行情報等を除く）</td>
+<td style="text-align:left">緊急連絡網の個人携帯番号・私用連絡先、委託先担当者の氏名・個人連絡先、インシデント記録に含まれる住民・職員の個人情報やIDなど</td>
+</tr>
+</tbody>
+</table></div>
+<p>不開示に当たる情報が混在していても、残りを切り分けて開示できるかを検討します。国の情報公開法では第5条が不開示情報、第6条が部分開示を定めています。自治体では、分離の可否や残る情報の扱いを条例に照らして記録します。</p>
+<p>なお、<strong>「自治体機密性区分が高い（機密性2・3である）」ことや「部外秘・取扱注意と押印されている」こと自体は、直ちに情報公開条例上の不開示理由にはなりません</strong>。機密性区分はあくまで庁内管理の目安であり、開示請求に対しては、当該記載を公にすることで条例上の不開示事由（攻撃誘発・事務支障・法人利益侵害等）に該当するかを個別具体的に説明する必要があります。</p>
+<h3 id="section-5">1.2 総務省ポリシーガイドラインの3階層と公表・非公開の線引き</h3>
+<p>総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定）および「サイバーセキュリティを確保するための方針の策定等に関する総務大臣指針」関連資料では、情報セキュリティポリシーを3階層に分け、公表・非公開の取扱いを明確に区別しています。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">ポリシー階層</th>
+<th style="text-align:left">位置づけ・内容</th>
+<th style="text-align:left">ガイドライン・法令上の公開／非公開の考え方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. 情報セキュリティ基本方針</strong></td>
+<td style="text-align:left">情報セキュリティ対策の基本的事項を定める</td>
+<td style="text-align:left">地方自治法第244条の6の方針として位置付けた範囲は、策定・変更時に遅滞なく公表する。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. 情報セキュリティ対策基準</strong></td>
+<td style="text-align:left">基本方針を実行に移すための全庁共通の対策基準・ルール</td>
+<td style="text-align:left"><strong>必要に応じ非公開も検討</strong>。ガイドライン第3編解説に「公にすると、サイバー攻撃を受けるリスクがあるため、必要に応じて非公開にすることも考えられる」と明記。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. 情報セキュリティ実施手順</strong></td>
+<td style="text-align:left">対策基準を具体的なシステム・業務で実行するための詳細手順・設定</td>
+<td style="text-align:left"><strong>非公開とする必要あり</strong>。ガイドライン例文に「公にすることにより本市の行政運営に重大な支障を及ぼすおそれがあることから非公開とする」と規定され、解説でも「サイバー攻撃を受けるリスクが高くなってしまうため、非公開にする必要がある」と明記。</td>
+</tr>
+</tbody>
+</table></div>
+<p>また、同ガイドラインの自治体機密性5区分（3A・3B・3C・2・1）では、施設設計情報や入札予定価格など公表を前提としない行政運営上の非公開情報が<strong>自治体機密性3C</strong>、直ちに一般公表を前提としない情報が<strong>自治体機密性2</strong>、公表予定・公表済み情報が<strong>自治体機密性1</strong>として整理されています。</p>
+<h3 id="section-6">1.3 総務省監査ガイドラインが示す「一律公開・一律非公開の否定」</h3>
+<p>総務省「地方公共団体における情報セキュリティ監査に関するガイドライン」（令和8年3月27日改定）の「2.2.6 監査結果の公開」は、自治体セキュリティ文書の公開判断に共通する重要な原則を示しています。</p>
+<ul>
+<li>行政の透明性確保と住民等への説明責任の観点からは、監査結果の積極的な公開が望まれる。</li>
+<li>一方で、監査の成果物（報告書・指摘事項一覧等）には、<strong>情報資産やネットワークおよび情報システム等の脆弱性に関する情報</strong>が含まれており、全てを公開することは適当ではない場合がある。</li>
+<li>したがって、<strong>「一律に公開、非公開とすることはいずれも適当ではなく、各地方公共団体の制定する情報公開条例の『不開示情報』の取扱いなどを踏まえ、適切な範囲で公開していく必要がある」</strong>。</li>
+</ul>
+<p>また、同ガイドラインの監査項目（No.67）では、<strong>通信回線敷設図や結線図</strong>などの重要文書について、紙媒体だけでなく電子ファイルについてもアクセス制限やパスワード設定など外部漏えい防止対策を講じる必要性が示されています。</p>
+<h3 id="section-7">1.4 国の審査会答申（令和4年度（行情）答申第27号）が示した実務上の基準</h3>
+<p>国の情報公開・個人情報保護審査会による<strong>令和4年度（行情）答申第27号（令和4年5月26日）</strong>は、厚生労働省の「情報セキュリティポリシー」および「情報取扱手順書」に対する一部開示決定の妥当性が争われた重要事例であり、自治体がシステム・セキュリティ文書の線引きを考えるうえで極めて参考になる判断基準を示しています。</p>
+<h4 id="section-8">審査会が「不開示維持が妥当」と判断した論理（モザイク理論を含む）</h4>
+<p>審査会は、具体的な情報セキュリティ対策・情報の取扱い・運用手順の詳細部分について、以下の理由から<strong>情報公開法第5条第4号（公共の安全と秩序の維持に支障を及ぼすおそれ）</strong>に該当し、不開示維持が妥当と判断しました（同条第3号・第6号柱書きを判断するまでもなく不開示妥当）。</p>
+<ol>
+<li><strong>対策内容の判明・推測による強度低下</strong>：公にすると情報セキュリティ対策の具体的内容が明らかになり、または推測可能となることで、情報セキュリティ強度を低下させ、サイバー攻撃を誘発・容易にするおそれがある。</li>
+<li><strong>他公開情報との突合による弱点類推（いわゆるモザイク理論）</strong>：<strong>単独では脅威に直結しない記載であっても</strong>、他の公開情報等と突合・組み合わされることで、システムや運用の弱点が類推されるおそれがある。</li>
+<li><strong>なりすまし攻撃への悪用</strong>：庁内・組織内の運用ルールや手続きの詳細が判明することで、職員になりすました攻撃（フィッシング詐欺、ビジネスメール詐欺、標的型メール攻撃等）に悪用されるおそれがある。</li>
+</ol>
+<h4 id="section-9">審査会が「新たに開示すべき」と判断した範囲</h4>
+<p>一方で審査会は、文書全体を丸ごと不開示とすることは認めず、以下の部分は公にしても情報セキュリティ強度を低下させるおそれがないとして、<strong>新たに開示することが妥当</strong>と判断しています。</p>
+<ul>
+<li>文書の<strong>表題</strong>、<strong>改定履歴</strong>、<strong>目次の一部</strong>（具体的な対策内容や運用手順が推測されない一般的な見出し部分）</li>
+<li>情報の<strong>「格付」および「取扱制限」の基準</strong>ならびに<strong>情報の定義</strong>（一般的な分類ルール・定義に留まる部分）</li>
+<li><strong>総則の一部</strong>（情報セキュリティの目標など、「情報セキュリティ基本方針」と同様の性質を有する部分）</li>
+<li><strong>関係法令・政府決定等の網羅的列挙</strong></li>
+</ul>
+<blockquote>
+<p><strong>実務への示唆（プロジェクト整理）</strong>：この答申は、「セキュリティ文書だから全面不開示」という雑な判断は審査会で覆る一方、<strong>「単独では無害に見える運用詳細でも、他の公開情報と組み合わせることで弱点類推やなりすまし攻撃を誘発するおそれがある」</strong>という具体的な防御ロジックを丁寧に組み立てれば、詳細部分の不開示が維持されやすいことを示しています。</p>
+</blockquote>
+<hr />
+<h2 id="section-10">2. 文書・情報種別ごとの開示／部分開示／不開示の判断軸（実務マトリクス）</h2>
+<p>第1章の公的根拠（総務省ガイドライン・国の審査会答申）を踏まえ、自治体で請求対象になりやすい6類型の文書・情報について、実務上の検討の出発点となる判断マトリクスを整理します（本節はプロジェクトによる実務整理です。実際の決定は各団体の情報公開条例および個別文書の内容に応じて精査してください）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">文書・情報種別</th>
+<th style="text-align:left">原則として開示を検討しやすい範囲</th>
+<th style="text-align:left">部分開示（黒塗り）・不開示を慎重に検討すべき範囲</th>
+<th style="text-align:left">主な検討根拠（情報公開法相当号・公的指針）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>① 情報セキュリティポリシー関連</strong>（基本方針・対策基準・実施手順）</td>
+<td style="text-align:left">・<strong>法定の方針として位置付けた範囲</strong>。対策基準／実施手順の表題、改定履歴、一般的な目次、用語定義、格付基準、関係法令一覧、基本方針と同質の総則</td>
+<td style="text-align:left">・<strong>実施手順</strong>の具体的な運用・設定・監視・認証・アクセス制御手順。対策基準のうち、具体的な防御強度や弱点が推測される詳細規定</td>
+<td style="text-align:left">地方自治法第244条の6、ポリシーガイドライン3階層区分、第5条第4号・第6号相当、令和4年度（行情）答申第27号</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>② ネットワーク構成図・通信回線敷設図・結線図・IP等</strong></td>
+<td style="text-align:left">・三層分離（マイナンバー系／LGWAN系／インターネット系）の<strong>概念図・一般概要</strong>。公開済みの総務省モデル等と同水準の抽象的な構成説明</td>
+<td style="text-align:left">・<strong>具体的なIPアドレス、サブネット、VLAN、ポート番号、FW/プロキシ等の機器配置・接続経路</strong>。通信回線敷設図・結線図、物理配線の詳細、外部接続点・リモートアクセス構成の詳細</td>
+<td style="text-align:left">監査ガイドラインNo.67（外部漏えい防止）、第5条第4号・第6号相当（侵入経路・攻撃対象の特定防止）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>③ 利用製品名・OS／MWバージョン・セキュリティ機器構成</strong></td>
+<td style="text-align:left">・入札結果や予算資料等で<strong>すでに一般公表されている調達件名・契約相手方</strong>。一般的なクラウド採用方針や標準化対象業務の概要</td>
+<td style="text-align:left">・<strong>稼働中システムの具体的な製品名・型番・OS／ミドルウェア／CMS等のバージョン</strong>。EDR／WAF／IDS・IPS／ファイアウォール等の具体的な防御製品名・検知設定・構成（既知脆弱性を狙う標的型攻撃や回避手法の選定に直結するため）</td>
+<td style="text-align:left">第5条第4号・第6号相当（既知脆弱性の悪用・防御回避リスク、他公開情報との突合リスク）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>④ 脆弱性診断報告書・情報セキュリティ監査報告書・是正計画</strong></td>
+<td style="text-align:left">・実施した事実（実施年度、対象範囲の概要、実施主体区分）。是正完了後の<strong>抽象化された総評・件数サマリ</strong>（弱点箇所が特定されない範囲）</td>
+<td style="text-align:left">・<strong>未是正の脆弱性の有無・箇所・再現手順・CVSSスコア詳細</strong>。是正済であってもシステム内部構造・URL・パラメータ・検証手法が判明する記載。監査の個別指摘事項、具体的な改善未完了項目、内部統制の弱点詳細</td>
+<td style="text-align:left">監査ガイドライン2.2.6（一律公開・一律非公開の否定）、第5条第4号・第6号相当</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>⑤ 調達仕様書・契約書・SLA・事業者提案書</strong></td>
+<td style="text-align:left">・一般競争入札等で公表済みの仕様書本編、契約件名、契約金額、契約期間、契約相手方、一般的なSLA指標。法令・ガイドライン準拠を求める一般的要件</td>
+<td style="text-align:left">・仕様書別紙や貸与資料に含まれる<strong>現行ネットワーク詳細・認証方式・既存システム内部仕様</strong>。事業者提案書に含まれる<strong>独自の技術ノウハウ・システム設計詳細・単価積算内訳</strong>。委託先担当者・再委託先の個人識別情報</td>
+<td style="text-align:left">第5条第4号・第6号相当（自治体側防御情報）、<strong>第5条第2号相当（法人情報：第三者意見照会が重要）</strong>、第5条第1号相当（個人情報）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>⑥ インシデント記録・ログ・緊急連絡網</strong></td>
+<td style="text-align:left">・すでに公表済みのインシデント概要（発生日時、影響範囲の概要、住民向け案内、再発防止の一般的方針）</td>
+<td style="text-align:left">・<strong>侵入経路・悪用された設定不備の詳細・通信ログ・IP・アカウント名</strong>。CSIRTや委託先の<strong>直通電話番号・個人携帯・緊急連絡網の内部ルート</strong>。影響を受けた住民・職員の個人情報、調査・捜査機関との連携詳細</td>
+<td style="text-align:left">第5条第4号・第6号相当（再攻撃・なりすまし防止）、第5条第1号相当（個人情報）、第5条第2号相当（委託先情報）</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="section-11">2.1 判断が割れやすい3つのグレーゾーンの考え方（実務提案）</h4>
+<ol>
+<li><strong>「すでに入札公告で公開した製品名・仕様書」と「稼働中システムの詳細構成」の違い</strong>
+<ul>
+<li>過去の入札結果や広報資料ですでに一般に公表されている情報（例：契約件名やシステム愛称）を、後から情報公開請求に対して不開示とするのは原則として困難です。</li>
+<li>一方で、入札公告時点では公にしていない<strong>現行のバージョン番号、パッチ適用状況、認証方式、防御製品の組合せ、ネットワーク上の配置</strong>は、単なる調達事実とは別次元の「現在の防御態勢そのもの」であり、不開示該当性を個別に検討すべき対象です。</li>
+</ul>
+</li>
+<li><strong>「是正完了済みの脆弱性診断結果」はどこまで出せるか</strong>
+<ul>
+<li>脆弱性そのものが修正済みであっても、診断報告書には<strong>内部エンドポイントURL、パラメータ構造、利用フレームワーク、認証トークン形式、管理画面パス</strong>など、システム内部の設計情報が多数含まれます。</li>
+<li>したがって、「是正済みだから全文開示」ではなく、<strong>実施事実や総評・件数概要など外部から攻撃に悪用できない範囲</strong>と、<strong>システム内部構造・再現手順に関わる詳細部分</strong>を切り分けて検討します。</li>
+</ul>
+</li>
+<li><strong>「委託先・ベンダーの提案書や構成図」の扱い（第三者意見照会）</strong>
+<ul>
+<li>自治体側のセキュリティ上の支障（第4号・第6号相当）だけでなく、事業者独自の設計ノウハウや価格積算（第2号相当）が混在します。</li>
+<li>自治体側だけで「法人情報に該当しない」と即断すると事業者との信頼関係・契約トラブルに発展するため、情報公開条例の<strong>第三者に対する意見書提出の機会の付与（第三者意見照会）</strong>を適切に活用し、事業者から具体的な不利益の根拠を聴取したうえで決定します。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="section-12">3. 部分開示（黒塗り・マスキング）と文書作成段階からの実務工夫</h2>
+<h3 id="section-13">3.1 黒塗り不備・メタデータ残留による二次漏えい防止（総務省ガイドライン注9）</h3>
+<p>部分開示を行う際、判断自体は適切でも、<strong>ファイルの加工手順のミスによって不開示部分を漏えいさせてしまう事故</strong>が自治体で繰り返し問題になっています。総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月改定）の<strong>注9</strong>では、公文書を公表・提供する際の具体的な注意点として次の2点を明記しています。</p>
+<ol>
+<li><strong>メタデータ・残留情報の除去</strong>：文書データに含まれる作成者名・組織名等の<strong>「プロパティ」</strong>、<strong>作成履歴（変更履歴・コメント等）</strong>、PDFファイルの<strong>「しおり」</strong>等に機密情報や非公開情報が含まれていないか確認し、除去すること。</li>
+<li><strong>黒塗り部分の確実な削除・置換</strong>：不開示部分を黒塗り（マスキング）して提供する場合は、編集ソフト等で黒塗り下部の文字が選択・コピー・抽出されないよう、<strong>黒塗り部分の情報の削除や置換</strong>を適切に措置すること。</li>
+</ol>
+<h4 id="section-14">実務でよくあるNG例と安全な処理手順（実務提案）</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">よくあるNG手順（事故の原因）</th>
+<th style="text-align:left">起きるリスク</th>
+<th style="text-align:left">安全な処理手順の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Word／Excel／PowerPoint上で文字の上に<strong>黒い図形（四角形）を重ねてPDF保存</strong>する</td>
+<td style="text-align:left">PDF上でドラッグ選択・コピー・検索すると、黒塗りの下にある文字列がそのまま抽出される</td>
+<td style="text-align:left">専用の墨消し（Redaction）機能で<strong>元テキスト・オブジェクトを完全削除</strong>するか、テキスト自体を「■」等に置換してから変換する</td>
+</tr>
+<tr>
+<td style="text-align:left">黒塗りしたPDFを<strong>テキスト検索テストせず</strong>に交付・公開する</td>
+<td style="text-align:left">見た目だけ黒く、裏にテキスト層やレイヤー・注釈が残存したまま流出する</td>
+<td style="text-align:left">交付前に別端末・別ビューアで<strong>全選択コピー（Ctrl+A → Ctrl+C）およびキーワード検索</strong>を行い、不開示語句が一切ヒットしないことを確認する</td>
+</tr>
+<tr>
+<td style="text-align:left">Word/Excel原本からPDF化した際、<strong>しおり・プロパティ・コメント・非表示シート</strong>を確認しない</td>
+<td style="text-align:left">作成者個人名、庁内フォルダパス、非表示シート上のIP・パスワード・見積内訳がそのまま残る</td>
+<td style="text-align:left">交付用データ作成時に「ドキュメント検査」でプロパティ・変更履歴・非表示シート・コメントを削除し、PDFの「しおり」や添付ファイル有無も点検する</td>
+</tr>
+<tr>
+<td style="text-align:left">画像化（ラスタライズ）で対処したが、<strong>元ファイルや高解像度スキャン前の紙写し</strong>が混入する</td>
+<td style="text-align:left">誤添付による原本流出</td>
+<td style="text-align:left">交付用フォルダを原本フォルダと物理的に分離し、<strong>複数人（作成者＋確認者）のダブルチェック</strong>を経て交付する</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-15">3.2 「請求が来てから悩まない」ための文書作成段階からの分離設計（実務提案）</h3>
+<p>開示請求への対応負荷と誤開示リスクを最も大きく減らせる方法は、<strong>文書を作る段階から「公開可能な本編」と「非公開とすべき別紙・内部資料」を構造的に分けておくこと</strong>です。</p>
+<ol>
+<li><strong>情報セキュリティポリシーの3階層分離</strong>：基本方針（公表用）、対策基準、実施手順を明確に別文書化し、基本方針に具体的なシステム名・IP・運用手順を混在させない。</li>
+<li><strong>調達仕様書の「本編／別紙」分離</strong>：一般競争入札で公表する仕様書本編には業務要件・一般的なセキュリティ準拠要件のみを記載し、現行ネットワーク構成図・IP体系・認証方式・既存システム内部仕様は<strong>「秘密保持誓約書を提出した参加希望者への貸与資料（別紙）」</strong>として分離する。</li>
+<li><strong>監査・脆弱性診断報告書の「エグゼクティブサマリ／詳細レポート」分離</strong>：発注仕様の段階で、首長・議会・住民説明にも転用できる<strong>「概要版（脆弱性詳細・内部URLを含まない）」</strong>と、情シス・開発者が是正に使う<strong>「技術詳細版（非公開管理）」</strong>を別冊で納品させる。</li>
+<li><strong>構成図の「概念図／詳細図」分離</strong>：議会説明や広報・予算説明用の「三層分離概念図」と、運用保守用の「IP・ポート・結線詳細図」を明確に分けて保管する。</li>
+</ol>
+<h3 id="section-16">3.3 不開示理由の説明の書き方（抽象表現を避ける実務例）</h3>
+<p>部分開示・不開示決定通知書に記載する「不開示の理由」は、単に「情報セキュリティ上支障があるため」と書くだけでは、理由付記の不備として審査請求で争われるおそれがあります。条例の該当条項を示したうえで、<strong>「どのような性質の情報であり、公にするとどのような具体的機序で支障・攻撃リスクが生じるか」</strong>を過不足なく説明する記述が求められます（ただし、理由の説明自体から不開示情報が推測されないよう抽象度を調整します）。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">避けるべき抽象的な記載例</th>
+<th style="text-align:left">審査会答申のロジックを踏まえた具体的な記載の方向性（例示）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">「セキュリティ上、公開できないため不開示とする。」</td>
+<td style="text-align:left">「当該箇所には、本市の情報システムの具体的な防御設定および運用手順に関する情報が記載されており、公にすることにより、他の公開情報等と組み合わされることで本市システムの弱点が類推され、不正アクセスやなりすまし等のサイバー攻撃を誘発・容易にするおそれがあるため、○○条例第○条第○号に該当する。」</td>
+</tr>
+<tr>
+<td style="text-align:left">「ネットワーク構成図のため全部不開示とする。」</td>
+<td style="text-align:left">「当該文書のうち、具体的なIPアドレス、機器配置、通信経路および接続設定に関する部分は、公にすることにより外部からの侵入経路や攻撃対象の特定を容易にし、情報システムの安全かつ適正な運用に重大な支障を及ぼすおそれがあるため、○○条例第○条第○号に該当する。（※表題・作成日・一般的な三層区分概念図等、攻撃の足掛かりとならない部分は開示する。）」</td>
+</tr>
+<tr>
+<td style="text-align:left">「委託事業者の資料のため不開示とする。」</td>
+<td style="text-align:left">「当該箇所には、受託事業者独自のシステム設計手法およびセキュリティ実装に係るノウハウが含まれており、公にすることにより当該事業者の競争上の地位その他正当な利益を害するおそれがあるため、○○条例第○条第○号に該当する。」</td>
+</tr>
+</tbody>
+</table></div>
+<p>※上記は考え方の例示です。実際の決定通知書の文言は、必ず自団体の<strong>情報公開条例の条文・解釈基準および総務・法務・情報公開担当課の審査</strong>を経て確定してください。</p>
+<hr />
+<h2 id="section-17">4. 情報公開請求を受けたときの庁内連携フローと確認チェックリスト</h2>
+<p>情報システム・ネットワーク関連の開示請求は、情報システム部門だけで完結させず、<strong>情報公開担当課・総務／法務担当・所管課・委託先</strong>と役割を分担して期限内に処理することが重要です（本節はプロジェクトによる実務整理です）。</p>
+<h3 id="section-18">4.1 庁内連携の基本フロー（5ステップ）</h3>
+<ol>
+<li><strong>ステップ1：請求内容の特定と対象公文書の検索（情報公開担当課 ＋ 情報システム担当／所管課）</strong>
+<ul>
+<li>請求書に記載された対象期間・システム名・文書種別を確認し、あいまいな場合は情報公開担当課を通じて請求者へ補正・趣旨確認を行う。</li>
+<li>対象となる公文書（紙・電子・別紙・報告書等）を漏れなく特定し、<strong>すでに公表済みの情報</strong>がないかを先に洗い出す。</li>
+</ul>
+</li>
+<li><strong>ステップ2：記載単位の精査と不開示該当性の一次案作成（情報システム担当 ＋ 所管課）</strong>
+<ul>
+<li>第2章のマトリクスと令和4年度（行情）答申第27号の観点（単独で無害でも他公開情報との突合で弱点類推・なりすましに悪用されるか）を用い、<strong>「開示可」「部分開示（黒塗り）」「不開示」</strong>を行・項目単位で切り分ける。</li>
+<li>該当箇所ごとに「なぜ攻撃誘発・事務支障につながるのか」の技術的根拠をメモに整理する。</li>
+</ul>
+</li>
+<li><strong>ステップ3：第三者意見照会・法務審査（情報公開担当課 ＋ 総務・法務担当）</strong>
+<ul>
+<li>第三者情報がある場合は、条例上の意見照会の要否・期限を確認し、必要な手続を行う。意見を踏まえて実施機関が決定する。</li>
+<li>情報公開担当課・法務担当と、条例の該当号および不開示理由の記述（理由付記の妥当性）をすり合わせる。</li>
+</ul>
+</li>
+<li><strong>ステップ4：部分開示データ作成と二次漏えい防止ダブルチェック（情報システム担当 ＋ 情報公開担当課）</strong>
+<ul>
+<li>黒塗り部分の元データ完全削除・置換、およびプロパティ・作成履歴・コメント・PDFしおり・非表示シートの除去を実施する。</li>
+<li>作成者とは別の職員が、別ビューアで<strong>全選択コピー・文字検索・ページ目視</strong>のダブルチェックを行う。</li>
+</ul>
+</li>
+<li><strong>ステップ5：決定通知・交付および次回に向けた記録化（情報公開担当課 ＋ 情報システム担当）</strong>
+<ul>
+<li>決定通知書を交付し、審査請求があった場合に説明できるよう、判断根拠メモと交付データの控え（黒塗り済みデータと原本の対応）を適切に保存する。</li>
+<li>今回の請求で切り分けに苦労した文書があれば、次期改定・次回調達時に「公開本編／非公開別紙」へ分離する改善メモを残す。</li>
+</ul>
+</li>
+</ol>
+<h3 id="section-19">4.2 請求受領時の最小確認チェックリスト（10項目）</h3>
+<ul>
+<li>[ ] <strong>1. 条例の根拠確認</strong>：自団体の情報公開条例における不開示事由（公共の安全・事務事業支障・法人情報・個人情報）の条番号と運用基準を確認したか。</li>
+<li>[ ] <strong>2. 既存公表の確認</strong>：対象文書または同一内容が、自治体ウェブサイト・入札公告・議会資料等で既に公表されていないか確認したか。</li>
+<li>[ ] <strong>3. 3階層の区別</strong>：ポリシー関連文書について、基本方針（法定の方針に当たる範囲を公表）・対策基準・実施手順を混同せず、記載単位で仕分けたか。</li>
+<li>[ ] <strong>4. 突合リスクの検討</strong>：単独では無害に見える記載であっても、他の公開情報と組み合わせて弱点類推やなりすまし攻撃に悪用されないか検討したか。</li>
+<li>[ ] <strong>5. 過度な全面不開示の回避</strong>：表題・改定履歴・一般的な目次・用語定義・法令列挙など、支障のない部分まで丸ごと不開示にしていないか確認したか。</li>
+<li>[ ] <strong>6. 第三者意見照会</strong>：委託先事業者等の提案書・独自設計・見積内訳等が含まれる場合、条例に基づく第三者意見照会の要否を確認したか。</li>
+<li>[ ] <strong>7. 個人情報・連絡先の確認</strong>：職員・委託先担当者の個人連絡先、緊急連絡網、インシデント記録内の個人識別情報を確認したか。</li>
+<li>[ ] <strong>8. 不開示理由の具体性</strong>：「セキュリティ上支障」などの抽象表現に留めず、攻撃誘発・事務支障の具体的機序を条例条項と結び付けて記載したか（法務・情報公開担当課と合意したか）。</li>
+<li>[ ] <strong>9. 黒塗りの完全性（総務省ガイドライン注9）</strong>：黒塗り部分の元テキスト・オブジェクトを完全削除・置換し、全選択コピー・文字検索で復元できないことを確認したか。</li>
+<li>[ ] <strong>10. メタデータ・残留情報の除去（総務省ガイドライン注9）</strong>：プロパティ（作成者・組織名）、変更履歴、コメント、PDFしおり、非表示シート等を除去し、複数人で最終確認したか。</li>
+</ul>
+<hr />
+<h2 id="section-20">5. よくある質問（Q&amp;A）</h2>
+<h4 id="section-21">Q1. 「情報セキュリティポリシーの全部」を請求されました。対策基準や実施手順も出さないといけませんか？</h4>
+<p><strong>A.</strong> すべてを丸ごと出す必要はなく、逆にすべてを丸ごと不開示にすることも適切ではありません。地方自治法第244条の6により公表義務があるのは自団体が同条の方針として位置付けた範囲です。対策基準については総務省ポリシーガイドラインで「必要に応じ非公開も考えられる」、実施手順は「非公開にする必要がある」とされています。一方、国の審査会答申（令和4年度（行情）答申第27号）では、表題・改定履歴・一般的な目次・格付基準や定義・関係法令列挙などは開示妥当とされているため、自団体の条例に照らして<strong>「対策や運用手順の具体的内容・推測につながる部分」を不開示とする部分開示</strong>を基本に、情報公開担当課と精査してください。</p>
+<h4 id="section-22">Q2. ネットワーク構成図を求められました。三層分離の図も一切出せませんか？</h4>
+<p><strong>A.</strong> 具体的なIPアドレス、VLAN、ポート番号、FW・プロキシ等の機器配置、通信回線敷設図・結線図などは、攻撃経路や防御構造の特定に直結するため不開示を慎重に検討すべき対象です。一方で、すでに総務省ガイドライン等で広く知られている三層分離の一般的な概念レベルの説明や、表題・日付等の外枠部分まで一律に不開示とすると、過度な不開示と判断されるおそれがあります。実務上は、<strong>詳細図（非公開管理）</strong>と<strong>概念図（説明・公開用）</strong>を日頃から分けておくと判断が容易になります。</p>
+<h4 id="section-23">Q3. 稼働中のセキュリティ製品名（EDRやWAFなど）やOSバージョンは開示すべきですか？</h4>
+<p><strong>A.</strong> 稼働中システムの具体的な製品名・型番・OSやミドルウェアのバージョン・防御製品の組合せは、攻撃者が既知の脆弱性（CVE）や特定の防御製品を回避する攻撃手法を選定する直接の手掛かりになり得るため、<strong>第5条第4号・第6号相当の不開示該当性を慎重に検討すべき情報</strong>です。ただし、過去の一般競争入札の仕様書や契約結果等ですでに自治体自身が一般公表している情報については、不開示の維持が難しくなるため、公表状況の事前確認が不可欠です。</p>
+<h4 id="section-24">Q4. 脆弱性診断や情報セキュリティ監査の結果は、是正が終わっていれば公開してよいですか？</h4>
+<p><strong>A.</strong> 総務省監査ガイドライン（2.2.6）が示すとおり、監査・診断結果は「一律公開・一律非公開のいずれも適当ではない」とされています。是正完了後であっても、技術詳細レポートにはシステム内部のURL、パラメータ、認証構造、検証手順などが含まれるため、そのまま公開すると次の攻撃のヒントになり得ます。公開する場合は、<strong>実施年度・対象概要・総評など脆弱性や内部構造を特定できない範囲</strong>に留め、技術詳細は不開示とする整理が一般的です。</p>
+<h4 id="section-25">Q5. 「部外秘」「機密性3」と書いてある文書なら、そのまま不開示にできますか？</h4>
+<p><strong>A.</strong> できません。庁内の機密性区分（機密性1〜3）や「部外秘」の表示はあくまで庁内の取扱い区分であり、それ自体は情報公開条例上の不開示事由にはなりません。開示請求に対しては、当該記載を公にすることで条例上のどの不開示事由（公共の安全・事務事業の適正遂行・法人情報・個人情報等）に該当し、どのような具体的な支障が生じるかを、記載内容に即して個別に検討・説明する必要があります。</p>
+<h4 id="section-26">Q6. 請求された文書をPDFで黒塗りして交付する際、特に気をつけることは何ですか？</h4>
+<p><strong>A.</strong> WordやPowerPoint上で黒い四角形を重ねてPDF化しただけでは、下の文字データが残り、コピー＆ペーストや検索で中身がそのまま読めてしまう重大事故につながります。総務省ポリシーガイドライン（注9）でも、<strong>黒塗り部分の情報の削除・置換</strong>と、<strong>プロパティ・作成履歴・PDFしおり等の残留情報除去</strong>が明記されています。必ず専用の墨消し機能等で元データを完全削除したうえで、交付前に別端末・別ビューアで「全選択コピー」と「キーワード検索」を行い、複数人で確認してください。</p>
+<hr />
+<h2 id="section-27">参考資料・公開出典一覧</h2>
+<p>本ガイドの作成にあたり参照した、公開されている公的資料・答申等は以下のとおりです（情報基準日：2026年12月31日）。</p>
+<ol>
+<li><strong>情報公開・個人情報保護審査会 答申書（令和4年度（行情）答申第27号・令和4年5月26日）</strong>（厚生労働省情報セキュリティポリシー等の一部開示決定に関する件）<br />
+<a href="https://www.soumu.go.jp/main_content/000815609.pdf">https://www.soumu.go.jp/main_content/000815609.pdf</a></li>
+<li><strong>総務省「地方公共団体における情報セキュリティポリシーに関するガイドライン」（令和8年3月27日改定）</strong>（3階層区分、自治体機密性5区分、注9：メタデータ除去・黒塗り情報の削除・置換）<br />
+<a href="https://www.soumu.go.jp/main_content/001068239.pdf">https://www.soumu.go.jp/main_content/001068239.pdf</a></li>
+<li><strong>総務省「地方公共団体における情報セキュリティ監査に関するガイドライン」（令和8年3月27日改定）</strong>（2.2.6 監査結果の公開、監査項目No.67 通信回線敷設図・結線図の保管）<br />
+<a href="https://www.soumu.go.jp/main_content/001064405.pdf">https://www.soumu.go.jp/main_content/001064405.pdf</a></li>
+<li><strong>行政機関の保有する情報の公開に関する法律</strong>（第5条・第6条、国の行政機関についての比較資料）
+<a href="https://laws.e-gov.go.jp/law/411AC0000000042">e-Gov 法令検索</a></li>
+<li><strong>総務省「サイバーセキュリティを確保するための方針の策定等に関する総務大臣指針」関連資料</strong>（地方自治法第244条の6に基づく方針の位置づけ）<br />
+<a href="https://www.soumu.go.jp/main_content/001001257.pdf">https://www.soumu.go.jp/main_content/001001257.pdf</a></li>
+</ol>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>
