@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "bank_version": "2026.12.5",
+  "bank_version": "2026.12.6",
   "updated_at": "2026-12-31",
   "audiences": [
     {
@@ -59,10 +59,10 @@
       "file": "governance.json",
       "counts": {
         "all": {
-          "all": 65,
-          "basic": 21,
-          "applied": 26,
-          "practical": 18
+          "all": 73,
+          "basic": 22,
+          "applied": 29,
+          "practical": 22
         },
         "general": {
           "all": 33,
@@ -71,10 +71,10 @@
           "practical": 7
         },
         "it_staff": {
-          "all": 3,
-          "basic": 1,
-          "applied": 2,
-          "practical": 0
+          "all": 11,
+          "basic": 2,
+          "applied": 5,
+          "practical": 4
         },
         "manager": {
           "all": 34,
@@ -91,10 +91,10 @@
       "file": "architecture.json",
       "counts": {
         "all": {
-          "all": 5,
-          "basic": 2,
-          "applied": 2,
-          "practical": 1
+          "all": 22,
+          "basic": 8,
+          "applied": 9,
+          "practical": 5
         },
         "general": {
           "all": 2,
@@ -103,10 +103,10 @@
           "practical": 0
         },
         "it_staff": {
-          "all": 5,
-          "basic": 2,
-          "applied": 2,
-          "practical": 1
+          "all": 22,
+          "basic": 8,
+          "applied": 9,
+          "practical": 5
         },
         "manager": {
           "all": 3,
@@ -123,10 +123,10 @@
       "file": "ai-vulnerability.json",
       "counts": {
         "all": {
-          "all": 5,
-          "basic": 2,
-          "applied": 2,
-          "practical": 1
+          "all": 10,
+          "basic": 4,
+          "applied": 4,
+          "practical": 2
         },
         "general": {
           "all": 1,
@@ -135,10 +135,10 @@
           "practical": 0
         },
         "it_staff": {
-          "all": 5,
-          "basic": 2,
-          "applied": 2,
-          "practical": 1
+          "all": 10,
+          "basic": 4,
+          "applied": 4,
+          "practical": 2
         },
         "manager": {
           "all": 4,
