@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>顔写真付きの職員証</title>
+<rect x="12" y="22" width="76" height="61" rx="5" fill="#ffffff"/>
+<rect x="42" y="7" width="16" height="24" rx="5" fill="#86baff"/>
+<circle cx="34" cy="49" r="9" fill="#ffcf9f"/>
+<path d="M20 71Q34 45 48 71Z" fill="#39c6b1"/>
+<path d="M56 50H78M56 63H70" fill="none"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>サーバー</title>
+<rect x="13" y="10" width="74" height="23" rx="5" fill="#d9f6ee"/>
+<circle cx="26" cy="21" r="4" fill="#39c6b1"/>
+<path d="M50 21h24" fill="none"/>
+<rect x="13" y="38" width="74" height="23" rx="5" fill="#d9f6ee"/>
+<circle cx="26" cy="49" r="4" fill="#39c6b1"/>
+<path d="M50 49h24" fill="none"/>
+<rect x="13" y="66" width="74" height="23" rx="5" fill="#d9f6ee"/>
+<circle cx="26" cy="77" r="4" fill="#39c6b1"/>
+<path d="M50 77h24" fill="none"/>
+</svg>

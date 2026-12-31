@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="自治体のためのAI脆弱性診断 実践研修スライド 表紙（公開版 v1.1）">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="自治体のためのAI脆弱性診断 実践研修スライド 表紙（公開版 v1.2）">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#13263e"/>
@@ -37,7 +37,7 @@
 
   <g font-family="BIZ UDPGothic, Noto Sans CJK JP, Yu Gothic UI, Meiryo, sans-serif">
     <rect x="34" y="42" width="318" height="24" rx="12" fill="#ffffff" fill-opacity="0.09" stroke="#5eead4" stroke-opacity="0.4"/>
-    <text x="193" y="58" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="700">LG-SECURITY-LAB 実践研修教材（公開版 v1.1・全25枚）</text>
+    <text x="193" y="58" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="700">LG-SECURITY-LAB 実践研修教材（公開版 v1.2・全25枚）</text>
 
     <text x="34" y="122" fill="#ffffff" font-size="33" font-weight="800">自治体のための</text>
     <text x="34" y="166" fill="#5eead4" font-size="33" font-weight="800">AI脆弱性診断</text>
@@ -49,8 +49,8 @@
     <line x1="34" y1="286" x2="606" y2="286" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/>
     <g font-size="10.5" fill="#ccfbf1">
       <text x="34" y="310"><tspan fill="#5eead4" font-weight="700">基準日 </tspan>2026年12月19日</text>
-      <text x="194" y="310"><tspan fill="#5eead4" font-weight="700">教材版 </tspan>公開版 v1.1</text>
-      <text x="334" y="310"><tspan fill="#5eead4" font-weight="700">構成 </tspan>全25枚（本編22枚＋出典・用語集3枚）</text>
+      <text x="194" y="310"><tspan fill="#5eead4" font-weight="700">教材版 </tspan>公開版 v1.2</text>
+      <text x="334" y="310"><tspan fill="#5eead4" font-weight="700">構成 </tspan>全25枚（本編23枚＋用語解説2枚）</text>
     </g>
     <text x="34" y="334" fill="#99f6e4" font-size="10">LG-Security-Lab ／ 本文 CC BY 4.0・コード MIT ／ 共通基盤 v1.2.0</text>
   </g>

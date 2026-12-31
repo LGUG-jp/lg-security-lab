@@ -2,12 +2,12 @@
 {
   "title": "表現パターン集（実装見本）｜LG-Security-Lab 共通スライド基盤",
   "brand": "LG-Security-Lab",
-  "pill": "Patterns v1.1",
+  "pill": "Patterns v1.2",
   "theme": "ai-vuln",
   "allow_theme_switch": true,
   "show_layout_labels": true,
-  "material_version": "v1.1",
-  "reference_date": "2026年12月28日",
+  "material_version": "v1.2",
+  "reference_date": "2026年12月29日",
   "license_content": "CC BY 4.0（LG-Security-Lab）",
   "license_code": "MIT License"
 }
@@ -16,6 +16,30 @@
 <template id="deck-sources">
   <p>このファイルは <code>tools/slides/patterns/patterns.src.html</code> を正本として <code>tools/slides/build.py</code> で生成した、実教材制作向けの実装見本（パターン集）です。</p>
   <p>各スライドのHTML・固有CSS（<code>#deck-style</code>）・SVGはそのまま別教材の <code>*.src.html</code> へコピーして応用できます。デザイン原則は <code>tools/slides/DESIGN.md</code> を参照してください。</p>
+  <h3>見本の変更履歴</h3>
+  <p>v1.2（2026年12月29日）｜共通基盤 v1.3.0 のまま、架空の業務相談を題材に 3 型を追加しました。全 12 型、表紙を含めて 13 枚です。</p>
+  <p>v1.1 までの型の応用例：判断分岐は P05 のように、先に進む条件と差し戻す条件を示します。
+    事故の時系列を示すには、P07 の各段階を発見、第一報、引き継ぎに置き換え、時刻と担当者を添えます。
+    イラスト中心の場面では、P10 の執務室を来庁者の目線で説明します。</p>
+  <p>追加した型：P11 は会話と問いかけを一つの型にまとめ、P12 で改善前後を比較します。P13 は行動を一つに絞る締めくくりです。</p>
+  <details lang="en">
+    <summary>MIT License — Copyright (c) 2026 LGUG-jp and contributors</summary>
+    <p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+    <p>The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.</p>
+    <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</p>
+  </details>
 </template>
 
 <style id="deck-style">
@@ -282,40 +306,104 @@
     border: 2px solid var(--theme-primary);
     border-radius: 12px;
   }
+
+  /* Cover: keep the page guide readable at narrow widths. */
+  .pat-index {
+    display: grid;
+    gap: .35em;
+    font-size: var(--fs-lead);
+    background: var(--theme-dark);
+    padding: 1em;
+    border-radius: 16px;
+  }
+  .pat-index strong {
+    color: var(--theme-accent-bright);
+    border-bottom: 1px solid currentColor;
+    padding-bottom: .25em;
+  }
+  .pat-index strong:not(:first-child) { margin-top: .5em; }
+
+  /* Pattern 10: alternate speakers, then pause for a reply. */
+  .pat-talk {
+    display: grid;
+    gap: .75em;
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+  .pat-talk p {
+    margin: 0;
+    padding: .55em 1em;
+    justify-self: start;
+    background: var(--theme-soft);
+    border-radius: 0 1em 1em;
+  }
+  .pat-talk .pat-reply {
+    justify-self: end;
+    background: var(--surface-subtle);
+    border-radius: 1em 0 1em 1em;
+  }
+  .pat-talk strong {
+    display: block;
+    font-size: var(--fs-compact);
+    color: var(--theme-primary);
+  }
+  .pat-question {
+    border-top: 3px solid var(--theme-primary);
+    padding-top: .65em;
+    font-size: var(--fs-title);
+    font-weight: 800;
+  }
+
+  /* Pattern 12: one action and a visual echo of the conversation. */
+  .pat-close {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2em;
+    align-items: center;
+  }
+  .pat-close strong {
+    color: var(--theme-primary);
+    font-size: var(--fs-hero);
+    line-height: 1.3;
+  }
+  .pat-close p {
+    margin: 1em 0 0;
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+  @media screen {
+    [data-view="study"] .pat-close, .no-js .pat-close {
+      grid-template-columns: 1fr;
+      gap: 1em;
+    }
+    [data-view="study"] .pat-close svg, .no-js .pat-close svg {
+      width: min(55%, 240px);
+      justify-self: center;
+    }
+  }
 </style>
 
 <!-- SLIDE 01: COVER -->
 <section class="slide layout-hero is-active" id="p01" data-title="表紙：表現パターン集（実装見本）" data-layout="Hero"
-  data-note="共通スライド基盤 v1.3.0 の実装見本です。7つの表現パターンと2つの対話型の図解を収録しています。上部ツールバーからテーマ切替・縦スクロール切替・印刷を試せます。">
+  data-note="共通スライド基盤 v1.3.0 の実装見本です。表紙の番号は目次のページ順です。P11 から P13 まで続けて投影すると、問いかけから解説、締めくくりまでの進行を試せます。">
   <div class="hero-grid">
     <div>
       <span class="hero-eyebrow">LG-SECURITY-LAB 共通スライド基盤 v1.3.0</span>
       <h1 class="hero-title">
         表現パターン集
-        <span class="accent-line">実装見本カタログ（9型）</span>
+        <span class="accent-line">12 型・全 13 枚</span>
       </h1>
-      <p class="hero-sub">情報の構造を伝える7つの表現に、モデルを切り替えて比べる図と、気になる場所を選んで解説を読む図を加えました。</p>
+      <p class="hero-sub">見本 v1.2｜目次からページを選び、投影と縦表示を比べてください。</p>
     </div>
-    <div class="pat-svg-box">
-      <svg viewBox="0 0 460 340" width="460" height="340" role="img" aria-labelledby="pat-hero-title">
-        <title id="pat-hero-title">9つの表現パターンの構成マップ</title>
-        <rect x="12" y="12" width="436" height="316" rx="18" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.24)" stroke-width="1.8"/>
-        <text x="230" y="48" text-anchor="middle" fill="#72def3" font-size="16" font-weight="800">情報構造に合わせて選ぶ 9 パターン</text>
-        <rect x="32" y="72" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
-        <text x="125" y="103" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P02 主役柱＋枠なし原則</text>
-        <rect x="242" y="72" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
-        <text x="335" y="103" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P03 左右対比・分離軸</text>
-        <rect x="32" y="140" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
-        <text x="125" y="171" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P04 2軸マトリクス</text>
-        <rect x="242" y="140" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
-        <text x="335" y="171" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P05 判断フロー・関所</text>
-        <rect x="32" y="208" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
-        <text x="125" y="239" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P06 階層図・サイクル図</text>
-        <rect x="242" y="208" width="186" height="52" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.4"/>
-        <text x="335" y="239" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">P07 タイムライン</text>
-        <rect x="32" y="274" width="396" height="40" rx="10" fill="rgba(56,217,245,0.2)" stroke="#72def3" stroke-width="1.4"/>
-        <text x="230" y="300" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">P08 段階表示　P09 図解切替　P10 場所探し</text>
-      </svg>
+    <div class="pat-index">
+      <strong>既存の型を応用する</strong>
+      <span>P05　判断分岐</span>
+      <span>P07　事故の時系列</span>
+      <span>P10　イラスト中心の場面</span>
+      <strong>業務相談で試す新しい型</strong>
+      <span>P11　会話と問いかけ</span>
+      <span>P12　改善前後の比較</span>
+      <span>P13　締めくくり</span>
     </div>
   </div>
   <div class="hero-meta">
@@ -379,7 +467,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P02 相当（固有CSS <code>.pat-pillar-grid</code>）</span>
-    <span class="slide-num">2 / 10</span>
+    <span class="slide-num">2 / 13</span>
   </footer>
 </section>
 
@@ -423,7 +511,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P10 相当（固有CSS <code>.pat-axis-grid</code>）</span>
-    <span class="slide-num">3 / 10</span>
+    <span class="slide-num">3 / 13</span>
   </footer>
 </section>
 
@@ -470,7 +558,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P11 相当（2軸4象限SVG）</span>
-    <span class="slide-num">4 / 10</span>
+    <span class="slide-num">4 / 13</span>
   </footer>
 </section>
 
@@ -536,7 +624,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P12〜P13 相当（関所ゲートSVG）</span>
-    <span class="slide-num">5 / 10</span>
+    <span class="slide-num">5 / 13</span>
   </footer>
 </section>
 
@@ -599,7 +687,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P04・P21 相当（階層＋サイクルSVG）</span>
-    <span class="slide-num">6 / 10</span>
+    <span class="slide-num">6 / 13</span>
   </footer>
 </section>
 
@@ -641,7 +729,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：AI脆弱性診断 v1.1 P20 相当（固有CSS <code>.pat-timeline</code>）</span>
-    <span class="slide-num">7 / 10</span>
+    <span class="slide-num">7 / 13</span>
   </footer>
 </section>
 
@@ -704,7 +792,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：<code>data-step="1..3"</code> と番号付きSVGの連動パターン</span>
-    <span class="slide-num">8 / 10</span>
+    <span class="slide-num">8 / 13</span>
   </footer>
 </section>
 
@@ -740,7 +828,7 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：<code>data-exercise="switch"</code>｜縦表示・印刷では両方の経路を掲載</span>
-    <span class="slide-num">9 / 10</span>
+    <span class="slide-num">9 / 13</span>
   </footer>
 </section>
 
@@ -801,6 +889,94 @@
   </div>
   <footer class="slide-foot">
     <span>参照見本：<code>data-exercise="spots"</code>｜図と一覧で番号を共有</span>
-    <span class="slide-num">10 / 10</span>
+    <span class="slide-num">10 / 13</span>
+  </footer>
+</section>
+
+<!-- SLIDE 11: PATTERN 10 - DIALOGUE AND QUESTION -->
+<section class="slide" id="p11" data-compose="center" data-title="パターン10：会話と問いかけ" data-layout="Scenario"
+  data-note="最初の相談を読み、次へ進むたびに話者を替えます。最後の問いで止め、受講者が自分の言葉で返事をするまで次のページに進みません。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 10｜会話と問いかけ</div>
+    <h2 class="slide-title">研修の会場係から、参加者名簿を頼まれました</h2>
+    <p class="slide-lead">見本町の庁内研修をめぐる架空の相談です。受付係の立場で考えてください。</p>
+  </header>
+  <div class="slide-body">
+    <div class="pat-talk">
+      <p data-step="1"><strong>会場係</strong>明日の研修の準備に、参加者名簿を送ってもらえますか？</p>
+      <p class="pat-reply" data-step="2"><strong>受付係</strong>手元の名簿には、参加者の氏名と連絡先も載っています。</p>
+      <p data-step="3"><strong>会場係</strong>今から会場に椅子を並べたいんです。</p>
+    </div>
+    <div class="pat-question" data-step="4">名簿を送りますか？　会場係への返事を考えてください。</div>
+  </div>
+  <footer class="slide-foot">
+    <span>返事を一言にまとめてから、次のページの例と比べてください。</span>
+    <span class="slide-num">11 / 13</span>
+  </footer>
+</section>
+
+<!-- SLIDE 12: PATTERN 11 - BEFORE AND AFTER -->
+<section class="slide" id="p12" data-compose="center" data-title="パターン11：改善前後の比較" data-layout="Explanation"
+  data-note="まず改善前の返事で誰の情報が伝わるかを尋ねます。改善後に切り替え、椅子を並べる目的に氏名や連絡先が必要かを話し合います。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 11｜改善前後の比較</div>
+    <h2 class="slide-title">椅子を並べるなら、名簿の代わりに人数を伝える</h2>
+    <p class="slide-lead">見本町の受付係が「今から会場に椅子を並べたいんです」と聞いた後の会話例です。</p>
+  </header>
+  <div class="slide-body">
+    <div data-exercise="switch">
+      <label class="exercise-controls">会話の例
+        <select data-choice>
+          <option value="before">改善前｜名簿を送る</option>
+          <option value="after">改善後｜人数を伝える</option>
+        </select>
+      </label>
+      <div class="exercise-results" aria-live="polite" aria-atomic="true">
+        <div data-panel="before">
+          <h3>改善前｜名簿を送る</h3>
+          <p><strong>受付係</strong>　では、名簿をそのまま送ります。</p>
+          <p><strong>会場係</strong>　届いたら、こちらで人数を数えますね。</p>
+          <p>会場係に、椅子の準備には使わない氏名や連絡先まで伝わります。</p>
+        </div>
+        <div data-panel="after">
+          <h3>改善後｜人数を伝える</h3>
+          <p><strong>受付係</strong>　椅子の数を決めるなら、参加人数だけで足りますか？</p>
+          <p><strong>会場係</strong>　はい、人数だけで大丈夫です。</p>
+          <p><strong>受付係</strong>　明日の参加者は 24 人です。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参照見本：<code>data-exercise="switch"</code>｜縦表示・印刷では改善前、改善後の順に掲載</span>
+    <span class="slide-num">12 / 13</span>
+  </footer>
+</section>
+
+<!-- SLIDE 13: PATTERN 12 - CLOSING ACTION -->
+<section class="slide" id="p13" data-compose="focus" data-title="パターン12：締めくくり" data-layout="Statement"
+  data-note="次に資料を頼まれたとき、どんな言葉で用途を尋ねるか、一人ずつ口に出してもらいます。">
+  <header class="slide-head">
+    <div class="slide-kicker">PATTERN 12｜締めくくり</div>
+    <h2 class="slide-title">資料を送る前に、使い道を聞く</h2>
+  </header>
+  <div class="slide-body">
+    <div class="pat-close">
+      <div>
+        <strong>「何に使いますか？」</strong>
+        <p>次に名簿を頼まれたら、この一言から始めてください。<br>人数だけで足りれば、氏名や連絡先を渡さずに済みます。</p>
+      </div>
+      <svg viewBox="0 0 420 350" width="100%" height="auto" aria-hidden="true">
+        <path d="M44 32H294Q322 32 322 60V180Q322 208 294 208H132L60 264V208H44Q16 208 16 180V60Q16 32 44 32Z" fill="var(--theme-soft)" stroke="var(--theme-primary)" stroke-width="4"/>
+        <path d="M133 94C133 45 212 49 212 94C212 127 171 119 171 149" fill="none" stroke="var(--theme-primary)" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="171" cy="177" r="9" fill="var(--theme-primary)"/>
+        <path d="M258 156H378Q404 156 404 182V264Q404 290 378 290H366V334L310 290H258Q232 290 232 264V182Q232 156 258 156Z" fill="var(--theme-dark)" stroke="var(--surface-slide)" stroke-width="5"/>
+        <path d="M280 206H356M280 238H328" stroke="var(--ink-on-dark)" stroke-width="9" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>参照見本：次の業務で口にする一言を大きく示す</span>
+    <span class="slide-num">13 / 13</span>
   </footer>
 </section>

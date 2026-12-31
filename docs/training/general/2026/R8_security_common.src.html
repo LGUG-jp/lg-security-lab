@@ -1,31 +1,32 @@
 <!--
   LG-Security-Lab 共通スライド基盤 v1.3.0 正本原稿
-  教材: 令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2・全21枚）
+  教材: 令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.4・全21枚）
   生成:
     python3 tools/slides/build.py docs/training/general/2026/R8_security_common.src.html -o docs/training/general/2026/R8_security_common_view.html
     python3 tools/slides/build.py --editable docs/training/general/2026/R8_security_common.src.html -o docs/training/general/2026/R8_security_common.html
 -->
 <script id="deck-meta" type="application/json">
 {
-  "title": "令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2）",
+  "title": "令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.4）",
   "brand": "LG-Security-Lab",
-  "pill": "全職員向け研修（全国自治体共通版 v1.2）",
+  "pill": "全職員向け研修（全国自治体共通版 v1.4）",
   "theme": "general",
   "allow_theme_switch": false,
-  "material_version": "v1.2",
-  "reference_date": "2026年12月20日",
+  "material_version": "v1.4",
+  "reference_date": "2026年12月28日",
   "license_content": "CC BY 4.0（LG-Security-Lab）",
   "license_code": "MIT License"
 }
 </script>
 
 <template id="deck-sources">
-  <p>本教材は <code>docs/training/general/2026/R8_security_common_view.html</code>（全国自治体共通版 v1.2・標準構成は全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.3.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
-  <p>主な公開出典：東京商工リサーチ「上場企業『個人情報漏えい』、過去最悪を更新」（2026年1〜10月速報値）、IPA「AIセキュリティ短信」2026年12月号、The PHP Foundation・IPA「PHP2shell」・JPCERT-AT-2026-0033・Check Point社・W3Techs（2026年12月）、地方自治法第244条の5第2項・第244条の6、地方自治法施行規則第16条の3（令和8年総務省令第80号）、総務省通知（令和8年11月6日付け総行サ第94号）、IPA「中小企業の情報セキュリティ対策ガイドライン 第4.0版」、JPRS「ドメイン名の廃止に関する注意」（詳細は同ディレクトリの SOURCES.md 参照）。</p>
+  <p>本教材は <code>docs/training/general/2026/R8_security_common_view.html</code>（全国自治体共通版 v1.4・標準構成は全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.3.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
+  <p>主な公開出典：東京商工リサーチ TSRデータインサイト「止まらない情報漏えい、問われるデータの「持ち方」＝2026年を振り返って（4）」（2026年12月28日公表、記事内の月別グラフ）、IPA「AIセキュリティ短信」2026年12月号、The PHP Foundation・IPA「PHP2shell」・JPCERT-AT-2026-0033・Check Point社・W3Techs（2026年12月）、地方自治法第244条の5第2項・第244条の6、地方自治法施行規則第16条の3（令和8年総務省令第80号）、総務省通知（令和8年11月6日付け総行サ第94号）、IPA「中小企業の情報セキュリティ対策ガイドライン 第4.0版」、JPRS「ドメイン名の廃止に関する注意」（詳細は同ディレクトリの SOURCES.md 参照）。</p>
+  <p>本文13・14の図は LGUG-jp and contributors「研修イラスト集 v1.0」（CC BY 4.0）を装飾用に調整。詳細は SOURCES.md を参照。</p>
 </template>
 
 <style id="deck-style">
-  /* ===== 令和8年度 自治体職員向け情報セキュリティ研修（プロジェクター投影・図解重視版 v1.2） ===== */
+  /* ===== 令和8年度 自治体職員向け情報セキュリティ研修（プロジェクター投影・図解重視版 v1.4） ===== */
 
   /* プロジェクター投影・後方座席からの視認性を最優先した文字サイズ設計 */
   .slide-kicker { font-size: 16.5px; }
@@ -265,7 +266,6 @@
     flex-wrap: wrap;
   }
   .g-kpi-before { font-size: 23px; font-weight: 700; color: #cbd5e1; }
-  .g-kpi-arrow { font-size: 26px; font-weight: 900; color: var(--theme-accent-bright); }
   .g-kpi-num { font-size: 62px; font-weight: 900; color: #fde047; line-height: 1; font-variant-numeric: tabular-nums; }
   .g-kpi-unit { font-size: 25px; font-weight: 800; color: #ffffff; }
 
@@ -520,33 +520,6 @@
     margin-block-start: 6px;
   }
 
-  /* P15 MFA 数式帯 */
-  .g-eq-bar {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr auto 1.15fr;
-    gap: 14px;
-    align-items: center;
-    padding: 16px 22px;
-    border-radius: var(--radius-md);
-    background: var(--theme-soft);
-    border: 1.5px solid #b7d7f6;
-  }
-  .g-eq-box {
-    padding: 13px 16px;
-    border-radius: var(--radius-sm);
-    background: #ffffff;
-    border: 1.5px solid var(--border-subtle);
-    text-align: center;
-  }
-  .g-eq-box.is-result {
-    background: var(--theme-dark);
-    color: #ffffff;
-    border-color: var(--theme-dark);
-  }
-  .g-eq-box strong { display: block; font-size: 23px; font-weight: 900; }
-  .g-eq-box span { display: block; font-size: 16px; color: var(--ink-muted); margin-block-start: 2px; font-weight: 700; }
-  .g-eq-box.is-result span { color: var(--theme-accent-bright); }
-  .g-eq-op { font-size: 34px; font-weight: 900; color: var(--theme-primary); text-align: center; }
 
   /* P17 PDF黒塗り漏れ インタラクティブ実演 */
   .g-pdf-demo {
@@ -713,18 +686,12 @@
   /* P21 まとめ（管理職最終スライド準拠の縦中央バランス） */
   .g-p21-wrap {
     display: grid;
-    gap: 22px;
+    gap: 14px;
     align-content: center;
   }
   .g-p21-title {
     font-size: 46px;
     margin-block-start: 6px;
-  }
-  .g-p21-sub {
-    font-size: 22px;
-    max-inline-size: none;
-    margin-block-start: 12px;
-    color: #e2ecf8;
   }
   .g-close-grid {
     display: grid;
@@ -855,8 +822,7 @@
       animation-delay: 0.22s;
     }
     .js-ready[data-view="present"] .slide.is-active .g-svg-stage,
-    .js-ready[data-view="present"] .slide.is-active .g-claim-hero,
-    .js-ready[data-view="present"] .slide.is-active .g-eq-bar {
+    .js-ready[data-view="present"] .slide.is-active .g-claim-hero {
       animation: g-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .g-pdf-demo.show .g-paste-leak,
@@ -882,7 +848,6 @@
     [data-view="study"] .g-law-zones,
 
     [data-view="study"] .g-pillars,
-    [data-view="study"] .g-eq-bar,
     [data-view="study"] .g-pdf-demo,
     [data-view="study"] .g-check-grid,
     [data-view="study"] .g-close-grid {
@@ -937,7 +902,6 @@
     [data-view="study"] .g-p7-title,
     [data-view="study"] .g-p21-title { font-size: clamp(1.55rem, 1.15rem + 2.2vw, 2.2rem); }
     [data-view="study"] .g-p7-sub,
-    [data-view="study"] .g-p21-sub { font-size: 16px; margin-block-start: 10px; }
     [data-view="study"] .g-close-col { padding: 15px 16px; }
     [data-view="study"] .g-audit-bar { padding: 14px 16px; gap: 10px; }
     [data-view="study"] .g-audit-bar-title,
@@ -946,10 +910,36 @@
     [data-view="study"] .g-law-ob-item { font-size: 15px; }
     [data-view="study"] .g-pillar-num { font-size: 34px; }
   }
+
+  /* 事例の読み上げ中も問いを残し、答えだけを講師が進める */
+  .g-case {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 24px;
+    border-radius: 14px;
+    background: #edf5fb;
+    color: #102b48;
+    font-size: 24px;
+    line-height: 1.45;
+  }
+  .g-case svg { width: 96px; flex: none; }
+  .g-case strong { display: block; font-size: 1.2em; }
+  .g-case .g-result { margin-inline-start: auto; border-inline-start: 3px solid #1557a0; padding-inline-start: 24px; }
+  @media screen {
+    :is(.no-js, [data-view="study"]) .g-case {
+      flex-direction: column;
+      align-items: start;
+      gap: 12px;
+      font-size: 1rem;
+      padding: 16px;
+    }
+    :is(.no-js, [data-view="study"]) .g-case .g-result { margin: 0; padding-inline-start: 12px; }
+  }
 </style>
 
 <!-- SLIDE 01: 表紙 -->
-<section class="slide layout-hero is-active" id="g01" data-title="表紙：一人ひとりの行動で、住民の情報を守る" data-layout="Hero" data-note="令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2）です。全職員（会計年度任用職員を含む）を対象に、普段のパソコン・システム・データ・IDの扱いと事故時の初動報告を確認します。個人受講で25〜35分、実演や自己点検を含めて約45分を目安に進行してください。">
+<section class="slide layout-hero is-active" id="g01" data-title="表紙：一人ひとりの行動で、住民の情報を守る" data-layout="Hero" data-note="令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.4）です。全職員（会計年度任用職員を含む）を対象に、普段のパソコン・システム・データ・IDの扱いと事故時の初動報告を確認します。個人受講で25〜35分、実演や自己点検を含めて約45分を目安に進行してください。">
   <div class="hero-grid">
     <div>
       <span class="hero-eyebrow">令和8年度 自治体職員向け情報セキュリティ研修｜標準版</span>
@@ -991,14 +981,14 @@
   </div>
   <div class="hero-meta">
     <span><strong>対象</strong>全職員（会計年度任用職員含む）</span>
-    <span><strong>版数</strong>全国自治体共通版 v1.2（共通基盤 v1.3.0）</span>
+    <span><strong>版数</strong>全国自治体共通版 v1.4（共通基盤 v1.3.0）</span>
     <span><strong>所要時間</strong>個人 25〜35分／実演・点検込み 約45分</span>
     <span><strong>ライセンス</strong>本文 CC BY 4.0 ／ コード MIT</span>
   </div>
 </section>
 
 <!-- SLIDE 02: イントロ 01 -->
-<section class="slide" id="g02" data-compose="fill" data-title="01｜事故は「すぐそば」で起きている" data-layout="Split" data-note="上場企業とその子会社が公表した個人情報漏えい事故は、2026年1〜9月の月10件台から10月速報値で109件へ急増しました（不正アクセス以外の原因も含む総数）。セキュリティは担当部署だけでなく、職員一人ひとりの日々の行動で守るものです。">
+<section class="slide" id="g02" data-compose="fill" data-title="01｜事故は「すぐそば」で起きている" data-layout="Split" data-note="2026年に上場企業とその子会社が公表した個人情報の漏えい・紛失事故は、1〜9月は月8〜18件、10月は112件、11月は369件でした。1〜11月の合計589件は、東京商工リサーチ TSRデータインサイトの12月28日公表資料にある各月の件数を足した値です。年間の確定値ではありません。数えているのは公表された事故で、漏えいした情報の件数や被害者数ではありません。誤送信や紛失など不正アクセス以外の原因も含み、自治体の事故発生率を示すものではありません。セキュリティは担当部署だけでなく、職員一人ひとりの日々の行動で守るものです。">
   <header class="slide-head">
     <div class="slide-kicker">01｜イントロ ／ 最近の状況</div>
     <h2 class="slide-title">事故は「すぐそば」で起きている</h2>
@@ -1007,27 +997,42 @@
   <div class="slide-body g-body">
     <div class="g-visual-split is-wide-left">
       <div class="g-band is-dark">
-        <h3>個人情報の漏えい事故が急増</h3>
-        <p>上場企業とその子会社が公表した情報漏えい事故（不正アクセス以外の原因も含む総数）</p>
+        <h3>個人情報の漏えい・紛失事故の公表が急増</h3>
+        <p>上場企業とその子会社が公表した事故の件数（不正アクセス以外の原因も含む）</p>
         <div class="g-kpi-row">
-          <span class="g-kpi-before">2026年1〜9月 月10件台</span>
-          <span class="g-kpi-arrow">→</span>
-          <span class="g-kpi-num">109</span>
-          <span class="g-kpi-unit">件（10月速報値）</span>
+          <span class="g-kpi-before">2026年11月</span>
+          <span class="g-kpi-num">369</span>
+          <span class="g-kpi-unit">件</span>
         </div>
-        <svg viewBox="0 0 480 128" width="480" height="128" role="img" aria-labelledby="g02-chart-title">
-          <title id="g02-chart-title">2026年1〜9月の月10件台から10月速報値109件への急増を示す棒グラフ</title>
-          <line x1="16" y1="112" x2="460" y2="112" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-          <rect class="anim-bar-v" x="24" y="88" width="38" height="24" rx="4" fill="rgba(125,211,252,0.5)"/>
-          <rect class="anim-bar-v" x="78" y="86" width="38" height="26" rx="4" fill="rgba(125,211,252,0.5)"/>
-          <rect class="anim-bar-v" x="132" y="90" width="38" height="22" rx="4" fill="rgba(125,211,252,0.5)"/>
-          <rect class="anim-bar-v" x="186" y="84" width="38" height="28" rx="4" fill="rgba(125,211,252,0.5)"/>
-          <rect class="anim-bar-v" x="240" y="87" width="38" height="25" rx="4" fill="rgba(125,211,252,0.5)"/>
-          <rect class="anim-bar-v" x="294" y="85" width="38" height="27" rx="4" fill="rgba(125,211,252,0.5)"/>
-          <rect class="anim-bar-v delay-1" x="364" y="12" width="76" height="100" rx="7" fill="#fde047"/>
-          <text x="178" y="64" text-anchor="middle" fill="#cbd5e1" font-size="16" font-weight="800">1〜9月：月10件台</text>
-          <text x="402" y="54" text-anchor="middle" fill="#0b1e3a" font-size="22" font-weight="900">109件</text>
-          <text x="402" y="78" text-anchor="middle" fill="#0b1e3a" font-size="13.5" font-weight="800">10月速報</text>
+        <svg viewBox="0 0 480 128" width="480" height="128" style="width:100%;max-width:480px;height:auto" role="img" aria-labelledby="g02-chart-title g02-chart-desc">
+          <title id="g02-chart-title">個人情報の漏えい・紛失事故の月別公表件数（2026年1〜11月）</title>
+          <desc id="g02-chart-desc">1月9件、2月11件、3月12件、4月13件、5月13件、6月8件、7月13件、8月11件、9月18件、10月112件、11月369件。棒は同一の尺度で表示。</desc>
+          <line x1="8" y1="101" x2="474" y2="101" stroke="#a7bacf" stroke-width="1"/>
+          <text x="170" y="65" text-anchor="middle" fill="#cbd5e1" font-size="17" font-weight="800">1〜9月：月8〜18件</text>
+          <rect x="14" y="98.75" width="26" height="2.25" fill="#7dd3fc" />
+          <text x="27" y="122" text-anchor="middle" fill="#e2ecf8" font-size="14">1月</text>
+          <rect x="56" y="98.25" width="26" height="2.75" fill="#7dd3fc" />
+          <text x="69" y="122" text-anchor="middle" fill="#e2ecf8" font-size="14">2月</text>
+          <rect x="98" y="98" width="26" height="3" fill="#7dd3fc" />
+          <text x="111" y="122" text-anchor="middle" fill="#e2ecf8" font-size="14">3月</text>
+          <rect x="140" y="97.75" width="26" height="3.25" fill="#7dd3fc" />
+          <text x="153" y="122" text-anchor="middle" fill="#e2ecf8" font-size="14">4月</text>
+          <rect x="182" y="97.75" width="26" height="3.25" fill="#7dd3fc" />
+          <text x="195" y="122" text-anchor="middle" fill="#e2ecf8" font-size="14">5月</text>
+          <rect x="224" y="99" width="26" height="2" fill="#7dd3fc" />
+          <text x="237" y="122" text-anchor="middle" fill="#e2ecf8" font-size="14">6月</text>
+          <rect x="266" y="97.75" width="26" height="3.25" fill="#7dd3fc" />
+          <text x="279" y="122" text-anchor="middle" fill="#e2ecf8" font-size="14">7月</text>
+          <rect x="308" y="98.25" width="26" height="2.75" fill="#7dd3fc" />
+          <text x="321" y="122" text-anchor="middle" fill="#e2ecf8" font-size="14">8月</text>
+          <rect x="350" y="96.5" width="26" height="4.5" fill="#7dd3fc" />
+          <text x="363" y="122" text-anchor="middle" fill="#e2ecf8" font-size="14">9月</text>
+          <rect x="392" y="73" width="26" height="28" fill="#7dd3fc" />
+          <text x="405" y="122" text-anchor="middle" fill="#e2ecf8" font-size="14">10月</text>
+          <rect x="434" y="8.75" width="26" height="92.25" fill="#fde047" />
+          <text x="447" y="122" text-anchor="middle" fill="#e2ecf8" font-size="14">11月</text>
+          <text x="405" y="65" text-anchor="middle" fill="#e2ecf8" font-size="16" font-weight="800">112件</text>
+          <text x="429" y="21" text-anchor="end" fill="#fde047" font-size="17" font-weight="900">369件</text>
         </svg>
         <ul class="g-bullets">
           <li>大手事業者でも大規模な漏えいが相次ぐ</li>
@@ -1066,7 +1071,7 @@
     </div>
   </div>
   <footer class="slide-foot">
-    <span>出典：東京商工リサーチ「上場企業『個人情報漏えい』、過去最悪を更新」（2026年1〜10月速報値）</span>
+    <span>出典：東京商工リサーチ TSRデータインサイト（2026年12月28日公表）の月別件数をもとに作図</span>
     <span class="slide-num">02 / 21</span>
   </footer>
 </section>
@@ -1674,28 +1679,22 @@
 </section>
 
 <!-- SLIDE 14: ポイント2（異動・アクセス権） -->
-<section class="slide" id="g14" data-compose="fill" data-title="13｜担当が変わったら、アクセス権も見直す" data-layout="Process" data-note="異動・退職・委託終了は権限の棚卸しのタイミングです。異動後も前の部署の共有フォルダが見えてしまった場合は、開かずに上司と管理担当者へ報告してください。">
+<section class="slide" id="g14" data-compose="fill" data-title="13｜担当が変わったら、アクセス権も見直す" data-layout="Process" data-step-start="0" data-note="異動後にフォルダが見えたとき、開いて確かめるか尋ねます。答えを聞いてから「次へ」で対応と点検手順を示します。異動・退職・委託終了は権限の棚卸しのタイミングです。異動後も前の部署の共有フォルダが見えてしまった場合は、開かずに上司と管理担当者へ報告してください。">
   <header class="slide-head">
     <div class="slide-kicker">13｜ポイント 2 ／ 異動・退職・委託終了</div>
     <h2 class="slide-title">担当が変わったら、アクセス権も見直す</h2>
-    <p class="slide-lead">洗い出し・速やかな解除・一覧照合の3ステップで不要な権限を残さない</p>
+    <p class="slide-lead">異動・退職・委託終了に合わせて、不要になったアクセス権を外します。</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-svg-stage">
-      <svg viewBox="0 0 1080 124" width="1080" height="124" role="img" aria-labelledby="g14-svg-title">
-        <title id="g14-svg-title">異動・退職・委託終了に伴うアクセス権見直し3ステップのフロー図</title>
-        <rect x="20" y="20" width="296" height="84" rx="12" fill="#ebf5ff" stroke="#1557a0" stroke-width="2.5"/>
-        <text x="168" y="54" text-anchor="middle" fill="#1557a0" font-size="22" font-weight="900">STEP 1 事前に洗い出す</text>
-        <text x="168" y="82" text-anchor="middle" fill="#334155" font-size="15.5" font-weight="700">本人・上司・委託契約終了日</text>
-        <path class="anim-flow" d="M322 62 L386 62" stroke="#1557a0" stroke-width="4.5" fill="none"/>
-        <rect x="392" y="20" width="296" height="84" rx="12" fill="#0b1e3a"/>
-        <text x="540" y="54" text-anchor="middle" fill="#fde047" font-size="22" font-weight="900">STEP 2 速やかに解除</text>
-        <text x="540" y="82" text-anchor="middle" fill="#e2ecf8" font-size="15.5" font-weight="700">不要な権限解除・ID停止削除</text>
-        <path class="anim-flow" d="M694 62 L758 62" stroke="#15803d" stroke-width="4.5" fill="none"/>
-        <rect x="764" y="20" width="296" height="84" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
-        <text x="912" y="54" text-anchor="middle" fill="#15803d" font-size="22" font-weight="900">STEP 3 一覧と照合</text>
-        <text x="912" y="82" text-anchor="middle" fill="#166534" font-size="15.5" font-weight="700">前任者権限・テストIDも点検</text>
-      </svg>
+    <div class="g-case">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+
+<path d="M7 80V17H38L48 28H90V80Z" fill="#ffbc57"/>
+<rect x="20" y="34" width="58" height="36" rx="5" fill="#ffffff"/>
+<path d="M7 83L17 45H95L85 83Z" fill="#39c6b1"/>
+</svg>
+      <div>異動前は名簿の担当。今は担当を離れました。<strong>前の課のフォルダがまだ見えます。開きますか？</strong></div>
+      <div class="g-result" data-step="1"><strong>開かずに報告</strong>上司と管理担当者へ</div>
     </div>
     <div class="g-cols-3">
       <div class="g-col" data-step="1">
@@ -1711,9 +1710,9 @@
         <p>権限の一覧と現在の担当者を照合します。前任者の権限や、構築時に作ったテスト用IDも見落とさないようにします。</p>
       </div>
     </div>
-    <div class="callout is-warn">
+    <div class="callout is-warn" data-step="3">
       <span class="callout-label">気づいたときの対応</span>
-      <span>異動後も前の部署の共有フォルダが見えたら、それ以上開かず、上司と管理担当者に報告します。</span>
+      <span>フォルダ名が見えるだけでも、開いて確かめる必要はありません。見えた場所と気づいた時刻を伝えます。</span>
     </div>
   </div>
   <footer class="slide-foot">
@@ -1723,19 +1722,24 @@
 </section>
 
 <!-- SLIDE 15: ポイント2（多要素認証・パスワード） -->
-<section class="slide" id="g15" data-compose="fill" data-title="14｜多要素認証とパスワード管理" data-layout="Comparison" data-note="知識・所持・生体など異なる種類の認証要素を組み合わせる多要素認証を使います。自分でログインしていないのに認証通知が届いた場合は、絶対に承認せず速やかに情報システム担当へ報告してください。">
+<section class="slide" id="g15" data-compose="fill" data-title="14｜多要素認証とパスワード管理" data-layout="Comparison" data-step-start="0" data-note="まず通知を承認するか尋ね、次に報告先を聞きます。「次へ」で答えを示します。知識・所持・生体など異なる種類の認証要素を組み合わせる多要素認証を使います。自分でログインしていないのに認証通知が届いた場合は、絶対に承認せず速やかに情報システム担当へ報告してください。">
   <header class="slide-head">
     <div class="slide-kicker">14｜ポイント 2</div>
     <h2 class="slide-title">多要素認証とパスワード管理</h2>
-    <p class="slide-lead">知識・所持・生体など異なる認証要素を組み合わせ、使い回しを防ぐ</p>
+    <p class="slide-lead">パスワードを使い回さず、種類の異なる認証要素を組み合わせます。</p>
   </header>
   <div class="slide-body g-body">
-    <div class="g-eq-bar">
-      <div class="g-eq-box"><strong>パスワード</strong><span>知識要素</span></div>
-      <div class="g-eq-op" aria-hidden="true">＋</div>
-      <div class="g-eq-box"><strong>指紋認証・ワンタイム認証</strong><span>生体・所持要素</span></div>
-      <div class="g-eq-op" aria-hidden="true">＝</div>
-      <div class="g-eq-box is-result"><strong>多要素認証（MFA）</strong><span>異なる要素を組み合わせて保護</span></div>
+    <div class="g-case">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+
+<rect x="25" y="6" width="49" height="88" rx="9" fill="#d9f6ee"/>
+<path d="M44 14H54M44 85H54" fill="none"/>
+<rect x="34" y="29" width="55" height="29" rx="5" fill="#ffffff"/>
+<circle cx="45" cy="43" r="5" fill="#39c6b1"/>
+<path d="M57 43H79" fill="none"/>
+</svg>
+      <div>自分ではログインしていません。<strong>「ログインを承認しますか？」と届いたら？</strong></div>
+      <div class="g-result" data-step="1"><strong>承認しない</strong>すぐに情報システム担当へ報告</div>
     </div>
     <div class="g-compare-2">
       <div class="g-band is-ok" data-step="1">
@@ -1753,9 +1757,9 @@
         </ul>
       </div>
     </div>
-    <div class="callout is-danger">
-      <span class="callout-label">[!] 自分でログインしていないのに認証通知が届いたら？</span>
-      <span>絶対に承認せず、速やかに情報システム担当に報告してください。</span>
+    <div class="callout" data-step="2">
+      <span class="callout-label">多要素認証（MFA）の例</span>
+      <span>パスワード（知識）に、登録端末のワンタイムコード（所持）や指紋認証（生体）など、別の種類の要素を組み合わせます。</span>
     </div>
   </div>
   <footer class="slide-foot">
@@ -2054,12 +2058,14 @@
 </section>
 
 <!-- SLIDE 21: まとめ -->
-<section class="slide layout-divider" id="g21" data-title="20｜まとめ：「おかしい」と思ったら、すぐに報告" data-layout="Hero" data-note="事故を防ぐことと同じくらい、早く報告して被害を小さく抑えることも大切です。事故かどうか分からなくても、自分のミスかもしれなくても、分かっている範囲でまず上司と情報セキュリティ窓口へ一報してください。">
+<section class="slide layout-divider" id="g21" data-title="20｜まとめ：「おかしい」と思ったら、すぐに報告" data-layout="Hero" data-step-start="0" data-note="受講者が第一報を口にしてから「次へ」で発言例を示し、三つの要点を照合します。事故を防ぐことと同じくらい、早く報告して被害を小さく抑えることも大切です。事故かどうか分からなくても、自分のミスかもしれなくても、分かっている範囲でまず上司と情報セキュリティ窓口へ一報してください。">
   <div class="g-p21-wrap">
     <div>
       <span class="hero-eyebrow" style="font-size:15.5px;">20｜まとめ ／ 事故に気づいたときの初動</span>
       <h2 class="hero-title g-p21-title">「おかしい」と思ったら、すぐに報告</h2>
-      <p class="hero-sub g-p21-sub">事故を防ぐことと同じくらい、早く報告して被害を小さく抑えることも大切</p>
+    </div>
+    <div class="g-case">
+      <div>午前9時ごろ。不審なメールのリンクを開くと、ログイン画面が出ました。まだ何も入力していません。<strong>上司に電話でどう伝えますか？　第一報を声に出してみましょう。</strong></div>
     </div>
     <div class="g-close-grid">
       <div class="g-close-col">
@@ -2072,20 +2078,20 @@
           <div class="g-close-item"><span class="g-close-dot" aria-hidden="true"></span><span>公開した資料に個人情報が含まれていた</span></div>
         </div>
       </div>
-      <div class="g-close-col">
+      <div class="g-close-col" data-step="1">
         <h3>報告するときに伝える3点</h3>
         <div class="g-close-steps">
           <div class="g-close-step"><span class="g-close-step-num">1</span><span>いつ</span></div>
           <div class="g-close-step"><span class="g-close-step-num">2</span><span>何が起きたか</span></div>
           <div class="g-close-step"><span class="g-close-step-num">3</span><span>どのような操作をしたか</span></div>
         </div>
-        <p class="g-close-note">事故かどうか分からなくても、自分のミスかもしれなくても、分かっている範囲でまず一報を。</p>
+        <p class="g-close-note">例「午前9時ごろ、不審なメールのリンクを開きました。ログイン画面が出ましたが、何も入力していません。被害はまだ分かりません」</p>
       </div>
     </div>
-    <div class="g-close-banner">迷ったら、すぐに上司と組織の情報セキュリティ窓口へ報告してください。</div>
+    <div class="g-close-banner">事故かどうか分からなくても、すぐに上司と組織の情報セキュリティ窓口へ、分かる範囲で報告します。</div>
   </div>
   <footer class="slide-foot">
-    <span>令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2）</span>
+    <span>令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.4）</span>
     <span class="slide-num">21 / 21</span>
   </footer>
 </section>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>閉じた錠前</title>
+<path d="M30 45V31C30 2 70 2 70 31V45H60V31C60 15 40 15 40 31V45Z" fill="#86baff"/>
+<rect x="20" y="42" width="60" height="47" rx="9" fill="#ffbc57"/>
+<circle cx="50" cy="62" r="5" fill="#173451"/>
+<path d="M50 66V74" fill="none"/>
+</svg>

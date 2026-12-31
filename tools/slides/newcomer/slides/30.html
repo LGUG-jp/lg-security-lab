@@ -1,0 +1,61 @@
+<style>
+.n30-desk { display:grid; grid-template-columns:1fr 1.32fr 1.08fr; gap:22px; align-items:center; }
+.n30-record { padding:18px; border:3px solid #54788a; box-shadow:6px 6px #d5dfe9; }
+.n30-record > b { display:block; text-align:center; border-bottom:3px double #54788a; padding-bottom:8px; margin-bottom:12px; }
+.n30-private { margin-top:14px; padding:8px; background:#eef5f8; text-align:center; }
+.n30-chat { border:3px solid #13344a; border-radius:14px; background:#eef5f8; }
+.n30-chat > b { display:flex; align-items:center; gap:12px; background:#13344a; color:white; padding:8px 16px; border-radius:10px 10px 0 0; }
+.n30-chat svg { width:40px; flex:none; }
+.n30-question,.n30-reply { padding:10px 16px; }
+.n30-question { margin:14px 14px 14px 12%; background:#ccebe6; border-radius:18px 0 18px 18px; }
+.n30-reply { margin:14px 12% 14px 14px; background:white; border-radius:0 18px 18px 18px; }
+.n30-source { border:3px solid #00685f; padding:16px; }
+.n30-source > b { display:block; background:#00685f; color:white; padding:10px; text-align:center; }
+.n30-source > div { margin-top:10px; border-bottom:2px solid #94a6ba; padding-bottom:5px; }
+.n30-source b,.n30-source span { display:block; }
+.n30-source span { color:#00685f; }
+.n30-answer { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.n30-answer > div { background:#e2f5ef; padding:12px 18px; border-left:7px solid #00685f; }
+.n30-answer b { display:block; color:#00534b; }
+#n30 { --n30-error:#ffe3ca; --n30-line:line-through; --n30-match:#acf0dc; }
+.n30-private span,.n30-reply span { background:var(--n30-error); text-decoration:var(--n30-line) 3px #ac3821; }
+.n30-source div b { background:var(--n30-match); }
+@media screen {
+  .js-ready[data-view="present"] #n30:has([data-step="1"]:not(.is-visible)) .n30-private,
+  .js-ready[data-view="present"] #n30:has([data-step="2"]:not(.is-visible)) :is(.n30-reply,.n30-source) { --n30-error:transparent; --n30-line:none; --n30-match:transparent; }
+  :is([data-view="study"],.no-js) :is(.n30-desk,.n30-answer) { grid-template-columns:1fr; }
+}
+</style>
+<section class="slide" id="n30" data-step-start="0" data-layout="Free" data-title="30｜相談記録と回答案" data-note="相談記録から省く情報と、回答案の二つの誤りを聞いてから「次へ」で入力例と修正例を順に示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">30　第7章　生成 AI・SNS・著作権</div>
+    <h2 class="slide-title">生成 AI に何を入力し、回答案のどこを直しますか？</h2>
+    <p class="slide-lead">AI は間違えることがあります。職場で認めたサービスを使い、粗大ごみの予約方法を収集案内と照らし合わせます。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-demo">
+      <div class="n30-desk">
+        <div class="n30-record">
+          <b>相談記録（架空）</b>
+          「本棚を粗大ごみに出したいのですが、メールで予約できますか」
+          <div class="n30-private">相談者欄<br><span>氏名・住所・電話番号</span></div>
+        </div>
+        <div class="n30-chat">
+          <b><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 2H36V25H16L7 33V25H2Z" fill="white"/><path d="M19 13H46V32H42V39L33 32H19Z" fill="#acf0dc" stroke="#13344a" stroke-width="2"/></svg>生成 AI チャット</b>
+          <div class="n30-question"><b>職員</b>　何を入力しますか？</div>
+          <div class="n30-reply"><b>生成 AI の回答案</b><br>収集日の<span>前日まで</span>に、<span>電話またはメール</span>で予約できます。</div>
+        </div>
+        <div class="n30-source">
+          <b>公開済みの収集案内（架空）</b>
+          <div><span>申込期限</span><b>収集日の 3 開庁日前まで</b></div>
+          <div><span>予約方法</span><b>電話のみ</b></div>
+        </div>
+      </div>
+      <div class="n30-answer">
+        <div data-step="1"><b>① 相談者の情報は入力せず、公開資料で依頼</b>「次の公開済みの収集案内をもとに、予約方法と申込期限を短く説明してください」</div>
+        <div data-step="2"><b>② 職員が原文と照合し、期限と予約方法を修正</b>「メールでは予約できません。収集日の 3 開庁日前までにお電話ください」</div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>公開前に日付、条件、連絡先の誤りを確認します。文章や画像が著作権を侵害していないかも確認します。</span><span class="slide-num"></span></footer>
+</section>

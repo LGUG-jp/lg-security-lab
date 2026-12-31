@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>注意を促す三角形と感嘆符</title>
+<path d="M44 15Q50 5 56 15L94 80Q97 88 88 88H12Q3 88 6 80Z" fill="#ffbc57"/>
+<rect x="47" y="35" width="6" height="25" rx="5" fill="#173451"/>
+<circle cx="50" cy="72" r="3" fill="#173451"/>
+</svg>

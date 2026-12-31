@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>添付ファイルのあるメール</title>
+<rect x="8" y="21" width="84" height="58" rx="7" fill="#ffffff"/>
+<path d="M10 76L48 43L90 76" fill="#d9f6ee"/>
+<path d="M10 25L50 56L90 25" fill="#39c6b1"/>
+<g transform="translate(42 36) scale(0.66)">
+<path d="M50 66V28C50 10 76 10 76 28V70C76 99 36 99 36 70V30C36 0 90 0 90 30V65" fill="#ffffff"/>
+</g>
+</svg>

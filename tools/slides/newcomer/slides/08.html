@@ -1,0 +1,54 @@
+<style>
+  .n08-shift { display:grid; grid-template-columns:1fr 1fr; gap:1.2em; align-items:center; line-height:1.4; }
+  .n08-loop { display:grid; grid-template-columns:1fr 1.7em 1fr; grid-template-rows:auto 1.8em auto; align-items:stretch; }
+  .n08-loop > div { background:#edf4f6; padding:.55em; border-radius:12px; }
+  .n08-loop > div:nth-of-type(n+3) { background:#fff1dd; }
+  .n08-loop > span { place-self:center; font-size:1.35em; font-weight:bold; color:#13344a; }
+  .n08-loop > :nth-child(4) { grid-area:2/3; }
+  .n08-loop > :nth-child(5) { grid-area:3/3; }
+  .n08-loop > :nth-child(6) { grid-area:3/2; }
+  .n08-loop > :nth-child(7) { grid-area:3/1; }
+  .n08-loop > :nth-child(8) { grid-area:2/1; }
+  .n08-shift b { display:block; color:#13344a; margin-bottom:.25em; }
+  .n08-ledger { width:100%; border-collapse:collapse; text-align:left; font-size:.94em; }
+  .n08-ledger caption { text-align:left; background:#13344a; color:white; font-weight:bold; padding:.4em .6em; }
+  .n08-ledger :is(th,td) { padding:.45em; border:2px solid #adc4cd; }
+  .n08-ledger th { background:#edf4f6; }
+  .n08-ledger tr:last-child td:last-child { outline:3px dashed #a15c07; outline-offset:-4px; background:#fff1dd; }
+  .n08-next { padding:.5em .65em; margin-top:.55em; border-left:6px solid #a15c07; background:#fff6e6; }
+  .n08-fix { margin-top:.75em; padding:.6em .8em; background:#e6f5f3; line-height:1.45; }
+  .n08-fix b { color:#00685f; }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) .n08-shift { grid-template-columns:minmax(0,1fr); }
+    :is([data-view="study"],.no-js) .n08-loop { grid-template-columns:1fr 1.35em 1fr; }
+  }
+</style>
+<section class="slide" id="n08" data-layout="Free" data-title="08｜手順を省くと、それが当たり前になる" data-note="左の矢印をたどり、配属初日に④の説明を受けたらどうするか尋ねます。">
+  <header class="slide-head">
+    <div class="slide-kicker">08　第2章　情報セキュリティの基本</div>
+    <h2 class="slide-title">手順を省くと、それが当たり前になる</h2>
+    <p class="slide-lead">市民講座の日程表をホームページに載せます。この職場では、公開前に別の職員も添付ファイルを確認します。</p>
+  </header>
+  <div class="slide-body">
+    <div>
+      <div class="n08-shift">
+        <div class="n08-loop" role="group" aria-label="公開前の確認を省く習慣が次の担当者に引き継がれる流れ">
+          <div><b>① 今回だけ</b>「急いでいるから、私の確認だけで公開しよう」</div><span aria-hidden="true">→</span>
+          <div><b>② 問題は起きず</b>予定どおり日程表を公開できた。</div><span aria-hidden="true">↓</span>
+          <div><b>③ 次も省略</b>「前回も大丈夫だったから、今回もいいか」</div><span aria-hidden="true">←</span>
+          <div><b>④ 新入職員に引き継ぐ</b>「ここでは一人で確認すればいいよ」</div><span aria-hidden="true">↑</span>
+        </div>
+        <div data-step="1">
+          <table class="n08-ledger">
+            <caption>公開前のチェック表（架空）</caption>
+            <thead><tr><th scope="col">掲載内容</th><th scope="col">担当者</th><th scope="col">別の職員</th></tr></thead>
+            <tbody><tr><td>前回の日程表</td><td>確認済み</td><td>未確認</td></tr><tr><td>今回の日程表</td><td>確認済み</td><td>未確認</td></tr></tbody>
+          </table>
+          <div class="n08-next"><b>配属初日、先輩にそう教わったら？</b>一人で確認するのが正式な手順だと思うかもしれません。</div>
+        </div>
+      </div>
+      <div class="n08-fix" data-step="2"><b>公開前に、所属先のセキュリティポリシーや手順書を自分でも確認します。</b><br>教わった方法と違うときは、公開をいったん止めて上司や担当者に相談します。</div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>相談例：「手順書では二人で確認することになっています。日程表を一緒に確認していただけますか」</span><span class="slide-num"></span></footer>
+</section>

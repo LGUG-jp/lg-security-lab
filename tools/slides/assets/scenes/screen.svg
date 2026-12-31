@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>警告が出た端末の横に相談用の電話がある</title>
+<g stroke="none">
+<rect x="1" y="1" width="238" height="98" rx="16" fill="#edf5fb"/>
+</g>
+<g transform="translate(24 -1) scale(1.09)">
+<rect x="10" y="14" width="80" height="54" rx="5" fill="#ffffff"/>
+<rect x="17" y="21" width="66" height="40" rx="2" fill="#d9f6ee"/>
+<path d="M30 32H54M30 42H67" fill="none"/>
+<path d="M10 68H90L96 80Q96 84 91 84H9Q4 84 4 80ZM40 76H60" fill="#86baff"/>
+</g>
+<g transform="translate(63 19) scale(0.46)">
+<path d="M44 15Q50 5 56 15L94 80Q97 88 88 88H12Q3 88 6 80Z" fill="#ffbc57"/>
+<rect x="47" y="35" width="6" height="25" rx="5" fill="#173451"/>
+<circle cx="50" cy="72" r="3" fill="#173451"/>
+</g>
+<g transform="translate(150 17) scale(0.75)">
+<rect x="25" y="6" width="49" height="88" rx="9" fill="#d9f6ee"/>
+<path d="M44 14H54M44 85H54" fill="none"/>
+<rect x="34" y="29" width="55" height="29" rx="5" fill="#ffffff"/>
+<circle cx="45" cy="43" r="5" fill="#39c6b1"/>
+<path d="M57 43H79" fill="none"/>
+</g>
+</svg>

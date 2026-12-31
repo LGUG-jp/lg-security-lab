@@ -48,6 +48,7 @@ def discover_target_pages(docs_dir: Path = DOCS_DIR) -> tuple[str, ...]:
 
 VIEWPORTS = {
     "desktop": {"width": 1440, "height": 900},
+    "tablet": {"width": 768, "height": 900},
     "mobile": {"width": 390, "height": 844},
 }
 
@@ -228,7 +229,7 @@ INSPECT_JS = """
 
   const navBtns = [...document.querySelectorAll('.main-nav .nav-btn')];
   const result = {
-    overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+    overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
     header: pick(document.querySelector('.site-header')),
     inner: pick(document.querySelector('.header-inner')),
     brandBtn: pick(document.querySelector('.brand-btn')),
@@ -418,7 +419,7 @@ def main() -> int:
 
     print(
         f"HEADER_CONSISTENCY_PASS: {len(checked_pages)} pages x {len(VIEWPORTS)} viewports "
-        f"(desktop 1440x900, mobile 390x844) matched docs/{BASELINE_PAGE} over HTTP with 0 discrepancies."
+        f"(desktop 1440x900, tablet 768x900, mobile 390x844) matched docs/{BASELINE_PAGE} over HTTP with 0 discrepancies."
     )
     return 0
 

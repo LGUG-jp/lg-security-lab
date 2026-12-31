@@ -1,0 +1,33 @@
+/* 小型端末の縦表示では、拡張子一覧と経路図の凡例を画面内に収める。 */
+@media screen and (max-width: 380px) {
+  :is([data-view="study"], .no-js) :is(.n-examples, .model-legend) { font-size:1rem; }
+  :is([data-view="study"], .no-js) .model-legend :is(b, mark) { display:block; width:fit-content; margin:.25em auto; }
+}
+
+/* 投影以外は、選択状態にかかわらず図と解説をすべて表示する。 */
+.n-demo { display:grid; gap:14px; width:100%; font-size:26px; line-height:1.4; }
+.n-demo > * { min-width:0; }
+.n-switch { display:none; }
+@media screen {
+  :is([data-view="study"],.no-js) .n-demo { font-size:1em; }
+  @supports not selector(:has(*)) {
+    .js-ready[data-view="present"] .n-demo { max-height:580px; overflow:auto; font-size:21px; line-height:1.25; }
+    .js-ready[data-view="present"] .n19tbl { font-size:19px; line-height:1.22; }
+    .js-ready[data-view="present"] .n19tbl :is(th,td) { padding:.16em .42em; }
+  }
+  @supports selector(:has(*)) {
+    .js-ready[data-view="present"] .n-switch {
+      display:flex; align-items:center; justify-content:center; gap:16px;
+    }
+    .n-switch label {
+      display:flex; align-items:center; justify-content:center; gap:.42em;
+      min-height:66px; padding:.25em .95em; border:3px solid #00685f; border-radius:12px;
+      background:white; color:#00685f; font-size:25px; font-weight:700; cursor:pointer;
+    }
+    .n-switch input { width:1em; height:1em; margin:0; accent-color:#00685f; cursor:inherit; }
+    .n-switch label:hover { background:#e3f5f2; }
+    .n-switch label:has(:checked) { background:#00685f; color:white; }
+    .n-switch label:has(:focus-visible) { outline:4px solid #143e50; outline-offset:4px; }
+    $panel_rules
+  }
+}
