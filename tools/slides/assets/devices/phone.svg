@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>通知が届いたスマートフォン</title>
+<rect x="25" y="6" width="49" height="88" rx="9" fill="#d9f6ee"/>
+<path d="M44 14H54M44 85H54" fill="none"/>
+<rect x="34" y="29" width="55" height="29" rx="5" fill="#ffffff"/>
+<circle cx="45" cy="43" r="5" fill="#39c6b1"/>
+<path d="M57 43H79" fill="none"/>
+</svg>
