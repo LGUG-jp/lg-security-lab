@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import shutil
 import subprocess
@@ -198,7 +199,7 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn('data-compose="fill"', built)
         self.assertIn('class="print-rights-sheet"', built)
 
-    def test_published_v1_1_hides_layout_labels_and_uses_density(self) -> None:
+    def test_published_ai_vuln_hides_layout_labels_and_uses_density(self) -> None:
         built = slide_build.build_deck(PUB_V11_SRC)
         self.assertIn('data-show-layout-labels="false"', built)
         for label in ("Comparison型", "Split型", "Process型", "Statement型", "Scenario型", "Explanation型", "Reference型"):
@@ -206,7 +207,7 @@ class SlideBuilderTests(unittest.TestCase):
         self.assertIn("@layer deck {", built)
         self.assertIn('id="s23" data-compose="fill"', built)
 
-    def test_published_ai_vuln_v1_1_deterministic(self) -> None:
+    def test_published_ai_vuln_deterministic(self) -> None:
         first = slide_build.build_deck(PUB_V11_SRC)
         second = slide_build.build_deck(PUB_V11_SRC)
         self.assertEqual(
@@ -215,7 +216,9 @@ class SlideBuilderTests(unittest.TestCase):
         )
         rc = slide_build.main(["--check", str(PUB_V11_SRC), "-o", str(PUB_V11_OUT)])
         self.assertEqual(rc, 0)
-        self.assertIn('<meta name="lgsl-material-version" content="v1.1">', first)
+        items = json.loads((ROOT / "docs/data/catalog.json").read_text(encoding="utf-8"))["items"]
+        version = next(item["version"] for item in items if item["id"] == "training-ai-vuln-2026")
+        self.assertIn(f'<meta name="lgsl-material-version" content="{version}">', first)
         self.assertIn(f'<meta name="lgsl-foundation-version" content="{slide_build.FOUNDATION_VERSION}">', first)
         self.assertIn('data-show-layout-labels="false"', first)
         self.assertEqual(len(re.findall(r'<section\b[^>]*class="[^"]*\bslide\b', first)), 25)
