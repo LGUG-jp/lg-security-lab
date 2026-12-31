@@ -5,8 +5,10 @@
 - `docs/guides/ai-vulnerability/`（`01`〜`05`）
 - `docs/research/global-threats/2026/`（`06`）
 - `docs/guides/architecture/`（`07`）
-- `docs/guides/governance/`（`08`）
+- `docs/guides/governance/`（`08`、`14`〜`19`）
 - `docs/research/closed-network/2026/`（`09`〜`10`）
+- `docs/research/policy-gap/2026/`（`11`）
+- `docs/research/ai-driven-dev/2026/`（`12`〜`13`）
 - `docs/research/technical-validation/`（`01`〜）
 
 ## 初回と再生成

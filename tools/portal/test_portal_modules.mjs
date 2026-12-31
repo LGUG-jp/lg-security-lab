@@ -442,3 +442,25 @@ test("topic-sync resolves cross-theme collection hub (course-emergency-package)"
   assert.equal(countEl.textContent, `全${res.counts.total}点`);
   assert.ok(listEl.innerHTML.includes("研究レポート"));
 });
+
+test("実務に使うから対策計画の様式を検索し、各参照資料の詳細から戻れる", () => {
+  const { items } = catalogMod.normalizeCatalog(prodRaw);
+  const guide = items.find((item) => item.id === "guide-19-security-action-plan");
+  for (const query of ["予算要求 様式", "台帳 CSV", "仕様書 契約", "ベンダー 幹部"]) {
+    const state = { ...stateMod.createInitialState(), purpose: "practice", query };
+    assert.ok(stateMod.filterAndSortItems(items, state).includes(guide), query);
+  }
+  const forms = guide.secondaryActions.filter((a) => a.url.startsWith("templates/action-plan/"));
+  assert.equal(forms.length, 3);
+  for (const form of forms) assert.equal(form.download, path.basename(form.url));
+
+  const source = guide.primaryAction.url;
+  const html = fs.readFileSync(path.join(DOCS_DIR, source), "utf8");
+  const linked = new Set([...html.matchAll(/href="([^"]+\.html)"/g)]
+    .map(([, href]) => path.posix.join(path.posix.dirname(source), href)));
+  assert.ok(linked.size >= 20);
+  for (const url of linked) {
+    const item = items.find((i) => i.primaryAction.url === url);
+    assert.ok(item?.secondaryActions.some((a) => a.url === source), url);
+  }
+});

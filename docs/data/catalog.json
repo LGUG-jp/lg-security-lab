@@ -4,7 +4,7 @@
     "title": "LG-Security-Lab",
     "subtitle": "自治体職員のための情報セキュリティ対策支援ポータル",
     "repository_url": "https://github.com/LGUG-jp/lg-security-lab",
-    "updated_at": "2026-12-31"
+    "updated_at": "2027-01-01"
   },
   "taxonomies": {
     "purposes": [
@@ -21,7 +21,7 @@
       {
         "id": "practice",
         "label": "実務に使う",
-        "description": "自己点検・内部監査・オフラインWebツール"
+        "description": "計画・予算要求・調達の様式、自己点検・内部監査・オフラインWebツール"
       },
       {
         "id": "trends",
@@ -746,6 +746,92 @@
       ]
     },
     {
+      "id": "guide-19-security-action-plan",
+      "title": "セキュリティ対策の計画・予算要求・調達ガイド",
+      "short_note": "幹部説明・事業者照会・検収までの記入例",
+      "summary": "対策の優先順位をどう決め、追加予算の理由をどう説明するか。窓口の復旧訓練を例に、職員とベンダーの分担、仕様書・契約と検収を整理します。ガイド・研究20本の使い方と、対策台帳・説明メモ・照会票を収録。",
+      "purpose": "practice",
+      "management_category": "guides",
+      "type": "guide",
+      "theme": "governance",
+      "audiences": [
+        "general",
+        "manager",
+        "it_staff",
+        "procurement",
+        "advisor"
+      ],
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "format_label": "HTML・Markdown・台帳CSV",
+      "version": "第1.0版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "reference_date": "2027-01-01",
+      "updated_at": "2027-01-01",
+      "published": true,
+      "featured": false,
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "guides/governance/19_security-action-plan.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "対策台帳（CSV）",
+          "sub": "優先順位と担当・期限",
+          "href": "templates/action-plan/01_actions.csv",
+          "download": "01_actions.csv"
+        },
+        {
+          "label": "幹部説明・予算要求（MD）",
+          "sub": "判断と積算の記入欄",
+          "href": "templates/action-plan/02_decision.md",
+          "download": "02_decision.md"
+        },
+        {
+          "label": "照会・調達確認票（MD）",
+          "sub": "依頼文から検収まで",
+          "href": "templates/action-plan/03_procurement.md",
+          "download": "03_procurement.md"
+        },
+        {
+          "label": "Markdownを保存",
+          "sub": "ガイド原本",
+          "href": "guides/governance/19_security-action-plan.md",
+          "download": "19_security-action-plan.md"
+        }
+      ],
+      "keywords": [
+        "優先順位",
+        "計画",
+        "予算取り",
+        "様式",
+        "CSV",
+        "予算",
+        "財政",
+        "委託",
+        "予算要求",
+        "積算",
+        "調達",
+        "仕様書",
+        "契約",
+        "見積",
+        "検収",
+        "上長",
+        "幹部説明",
+        "ベンダー",
+        "役割分担"
+      ],
+      "meta": {
+        "offline": true
+      },
+      "related_issues": [
+        195
+      ]
+    },
+    {
       "id": "research-11-policy-gap",
       "title": "自治体セキュリティ制度・政策の実装ギャップ研究レポート",
       "short_note": "制度・政策の実装ギャップ",
@@ -802,6 +888,11 @@
           "label": "法制度・ガバナンス実務ガイド（08）",
           "sub": "改正地方自治法・施行規則の解説",
           "href": "guides/governance/08_local-government-cybersecurity-governance-guide.html"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "改善計画へ、点検結果と優先理由を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -867,6 +958,11 @@
           "label": "閉域環境セキュリティ実践研究ガイド（09）",
           "sub": "全体課題マップ・他分野/海外比較",
           "href": "research/closed-network/2026/09_closed-network-security-practical-guide.html"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "保守仕様に、適用結果・保留理由・次回日程の報告を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -932,6 +1028,11 @@
           "label": "オフラインSBOM検証レポート",
           "sub": "独立技術検証（01）",
           "href": "research/technical-validation/01_offline-sbom-vuln-matching.html"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "作業計画に、台帳と保守報告で一致しない対象を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -994,6 +1095,11 @@
           "label": "再現キット（GitHub）",
           "sub": "lab/closed-network-sbom-offline/README.md",
           "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/closed-network-sbom-offline/README.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "保守報告に、対象範囲と照合データの基準日を求める",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1053,6 +1159,11 @@
           "sub": "08_local-government-cybersecurity-governance-guide.md",
           "href": "guides/governance/08_local-government-cybersecurity-governance-guide.md",
           "download": "08_local-government-cybersecurity-governance-guide.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "幹部説明に、対象機関ごとの期限と準備状況を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1106,6 +1217,11 @@
           "sub": "Markdown原本（改変・再利用向け）",
           "href": "guides/governance/18_local-asm-operation-guide.md",
           "download": "18_local-asm-operation-guide.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "外部公開資産の照会票に、所管と是正の期限を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1163,6 +1279,11 @@
           "sub": "15_system-network-foia-disclosure-guide.md",
           "href": "guides/governance/15_system-network-foia-disclosure-guide.md",
           "download": "15_system-network-foia-disclosure-guide.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "調達文書を本編と取扱いに注意する別紙に分ける",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1220,6 +1341,11 @@
           "sub": "16_critical-infra-unified-standard-and-ci-csa-guide.md",
           "href": "guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.md",
           "download": "16_critical-infra-unified-standard-and-ci-csa-guide.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "自己評価に、訓練日誌と不足する証拠を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1276,6 +1402,11 @@
           "sub": "07_local-government-security-architecture-guide.md",
           "href": "guides/architecture/07_local-government-security-architecture-guide.md",
           "download": "07_local-government-security-architecture-guide.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "更改仕様に、業務で必要なデータの受渡し条件を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1337,6 +1468,11 @@
           "label": "独立技術検証の進め方（GitHub）",
           "sub": "lab/methodology/README.md",
           "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/methodology/README.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "優先順位表に、自庁の利用有無と業務影響を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1394,6 +1530,11 @@
           "sub": "01_initial-hearing-and-adoption-guide.md",
           "href": "guides/ai-vulnerability/01_initial-hearing-and-adoption-guide.md",
           "download": "01_initial-hearing-and-adoption-guide.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "対象一覧を作り、自治体と事業者の作業を分ける",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1447,6 +1588,11 @@
           "sub": "02_ai-vulnerability-assessment-practical-guide.md",
           "href": "guides/ai-vulnerability/02_ai-vulnerability-assessment-practical-guide.md",
           "download": "02_ai-vulnerability-assessment-practical-guide.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "仕様書に、報告・修正・再確認の成果物を列挙",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1499,6 +1645,11 @@
           "sub": "03_low-cost-and-inhouse-ai-guide.md",
           "href": "guides/ai-vulnerability/03_low-cost-and-inhouse-ai-guide.md",
           "download": "03_low-cost-and-inhouse-ai-guide.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "予算比較表に、対象数・回数・職員の作業時間を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1554,6 +1705,11 @@
           "sub": "04_mic-13-services-comparison-guide.md",
           "href": "guides/ai-vulnerability/04_mic-13-services-comparison-guide.md",
           "download": "04_mic-13-services-comparison-guide.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "見積条件に、対象外、処理場所、削除記録を明記",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1607,6 +1763,11 @@
           "sub": "05_ciso-executive-overview.md",
           "href": "guides/ai-vulnerability/05_ciso-executive-overview.md",
           "download": "05_ciso-executive-overview.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "決裁メモへ、総費用と未対応のリスクを記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1929,6 +2090,11 @@
           "label": "静的ガードレール検証レポート",
           "sub": "独立技術検証（02）",
           "href": "research/technical-validation/02_ai-generated-code-guardrails-validation.html"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "仕様書に、扱えるデータ、成果物、変更時の再審査を明記",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -1991,6 +2157,11 @@
           "label": "再現キット（GitHub）",
           "sub": "lab/ai-generated-code-guardrails/README.md",
           "href": "https://github.com/LGUG-jp/lg-security-lab/blob/main/lab/ai-generated-code-guardrails/README.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "受入手順に、検査できない形式の扱いと例外の承認者を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -2064,6 +2235,11 @@
           "sub": "最小12項目・異動／廃止確認票",
           "href": "templates/ai-driven-dev/04_inhouse-app-ledger-and-lifecycle.md",
           "download": "04_inhouse-app-ledger-and-lifecycle.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "人員計画に、審査役の工数と不在時の代替案を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -2198,6 +2374,11 @@
           "sub": "Markdown原本（改変・再利用向け）",
           "href": "guides/governance/14_municipal-csirt-setup-and-operation-guide.md",
           "download": "14_municipal-csirt-setup-and-operation-guide.md"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "契約別紙に、時間外の連絡、支援、記録保全の分担を記載",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -2263,6 +2444,11 @@
           "sub": "重要システム台帳テンプレート（02）",
           "href": "templates/ict-bcp/02_critical-systems-rto-rpo-ledger.csv",
           "download": "02_critical-systems-rto-rpo-ledger.csv"
+        },
+        {
+          "label": "計画・調達に使う",
+          "sub": "復旧目標と代替手順を台帳に記入し、訓練の仕様へ転記",
+          "href": "guides/governance/19_security-action-plan.html"
         }
       ],
       "keywords": [
@@ -2430,6 +2616,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2027-01-01",
+      "label": "実務ガイド",
+      "title": "対策計画・予算要求・調達ガイドと記入用の3様式を追加",
+      "summary": "窓口の復旧訓練を例に、幹部への説明、見積依頼、仕様書と契約、検収までをたどれます。",
+      "item_id": "guide-19-security-action-plan"
+    },
     {
       "date": "2026-12-31",
       "label": "特集・ポータル",
