@@ -296,16 +296,14 @@ ${inlineCss}
             <div id="options-container" class="options-list"></div>
           </fieldset>
 
-          <div class="runner-actions" id="runner-actions">
-            <button type="button" class="btn btn-outline" id="prev-question-btn" hidden>← 前の問題</button>
-            <div class="runner-actions-right">
-              <button type="button" class="btn btn-primary" id="submit-study-btn" hidden>回答を確定する</button>
-              <button type="button" class="btn btn-primary" id="next-question-btn" hidden>次の問題 →</button>
-              <button type="button" class="btn btn-primary" id="finish-test-btn" hidden>採点して結果を見る</button>
-            </div>
-          </div>
+          <section id="study-feedback" class="feedback-panel" tabindex="-1" aria-live="polite" hidden></section>
 
-          <section id="study-feedback" class="feedback-panel" hidden aria-live="polite"></section>
+          <div class="runner-actions" id="runner-actions">
+            <button type="button" class="btn btn-ghost" id="prev-question-btn" hidden>← 前の問題</button>
+            <button type="button" class="btn btn-primary" id="submit-study-btn" hidden>回答を確定する</button>
+            <button type="button" class="btn btn-outline" id="finish-test-btn" hidden>採点して結果を見る</button>
+            <button type="button" class="btn btn-primary" id="next-question-btn" hidden>次の問題 →</button>
+          </div>
         </article>
       </section>
 
@@ -364,6 +362,7 @@ ${inlineCss}
 
   <footer class="app-footer">
     <div class="wrap app-footer-inner">
+      <p>図：研修イラスト集 v1.0（© 2026 LGUG-jp and contributors、CC BY 4.0）</p>
       <p>配布元：LG-Security-Lab https://lgug-jp.github.io/lg-security-lab/quiz/ （問題バンク v${escapeHtml(bankVersion)} から抜粋）</p>
       <p>問題・解説：© 2026 LGUG-jp and contributors（第三者の著作物を除く）CC BY 4.0 https://creativecommons.org/licenses/by/4.0/</p>
       <details class="no-print">

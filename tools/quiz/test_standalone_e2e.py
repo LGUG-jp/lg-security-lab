@@ -353,6 +353,11 @@ def verify_standalone_file_protocol(browser_bin: str, html_path: Path) -> dict[s
                         const inputs = Array.from(document.querySelectorAll('#options-container input'));
                         const optIds = inputs.map((el) => el.value);
                         order.push({ prompt, optIds });
+                        const primary = document.querySelectorAll('#runner-actions .btn-primary');
+                        const visible = [...primary].filter(btn => btn.getClientRects().length);
+                        const expected = i + 1 < total ? 'next-question-btn' : 'finish-test-btn';
+                        if (visible.length !== 1 || visible[0].id !== expected) throw Error('テストの主操作が不正');
+                        if (document.getElementById('study-feedback').getClientRects().length) throw Error('採点前に解説が表示された');
                         const q = window.__LG_QUIZ_STANDALONE__.questions.find((item) => item.prompt === prompt);
                         if (i < 5) {
                             for (const inp of inputs) {
@@ -421,9 +426,14 @@ def verify_standalone_file_protocol(browser_bin: str, html_path: Path) -> dict[s
                             if (q.correct_option_ids.includes(input.value)) input.click();
                         }
                         if (study) {
+                            const actions = () => [...document.querySelectorAll('#runner-actions button')]
+                                .filter(btn => btn.getClientRects().length).map(btn => btn.id).join(',');
+                            if (actions() !== 'submit-study-btn') throw Error('確定前に別の操作が表示された');
                             byId('submit-study-btn').click();
                             const feedback = byId('study-feedback');
-                            if (feedback.hidden || !feedback.textContent.trim()) throw Error('解説なし');
+                            if (!feedback.getClientRects().length || !feedback.textContent.trim()) throw Error('解説なし');
+                            if (actions() !== 'next-question-btn') throw Error('確定後の操作が不正');
+                            if (q.diagram && !feedback.innerText.includes(q.diagram.title)) throw Error('図解なし');
                         }
                         byId(study || i + 1 < count ? 'next-question-btn' : 'finish-test-btn').click();
                     }

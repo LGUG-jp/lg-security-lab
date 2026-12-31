@@ -53,9 +53,9 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training.html)
   - [利用手順](docs/training/topics/ai-vulnerability/2026/README_JA.txt) ／ [出典・確認状況](docs/training/topics/ai-vulnerability/2026/SOURCES.md) ／ [変更履歴](docs/training/topics/ai-vulnerability/2026/CHANGELOG.md)
 
-#### eラーニング・理解度テスト（共通基盤 v1.0）
+#### eラーニング・理解度テスト（共通基盤 v1.1）
 
-- **[自治体情報セキュリティ 理解度テスト](https://lgug-jp.github.io/lg-security-lab/quiz/)**（初期問題バンク20問・4ジャンル）
+- **[自治体情報セキュリティ 理解度テスト](https://lgug-jp.github.io/lg-security-lab/quiz/)**（全20問・4ジャンル、手順図・比較図付き）
   対象者・複数ジャンル・難易度・出題数を選んで受験できる自己学習・理解確認ツールです。学習モード（1問ずつ解説）とテストモード（一括採点）、誤答のみ再出題、A4印刷、オプトイン学習履歴保存に対応しています（外部通信なし・GitHub Pages／庁内Webサーバー／ローカルHTTPサーバーで動作）。
   - [利用手順・検証ガイド（docs/quiz/README.md）](docs/quiz/README.md)
 

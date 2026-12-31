@@ -201,16 +201,14 @@
             <div id="options-container" class="options-list"></div>
           </fieldset>
 
-          <div class="runner-actions" id="runner-actions">
-            <button type="button" class="btn btn-outline" id="prev-question-btn" hidden>← 前の問題</button>
-            <div class="runner-actions-right">
-              <button type="button" class="btn btn-primary" id="submit-study-btn" hidden>回答を確定する</button>
-              <button type="button" class="btn btn-primary" id="next-question-btn" hidden>次の問題 →</button>
-              <button type="button" class="btn btn-primary" id="finish-test-btn" hidden>採点して結果を見る</button>
-            </div>
-          </div>
+          <section id="study-feedback" class="feedback-panel" tabindex="-1" aria-live="polite" hidden></section>
 
-          <section id="study-feedback" class="feedback-panel" hidden aria-live="polite"></section>
+          <div class="runner-actions" id="runner-actions">
+            <button type="button" class="btn btn-ghost" id="prev-question-btn" hidden>← 前の問題</button>
+            <button type="button" class="btn btn-primary" id="submit-study-btn" hidden>回答を確定する</button>
+            <button type="button" class="btn btn-outline" id="finish-test-btn" hidden>採点して結果を見る</button>
+            <button type="button" class="btn btn-primary" id="next-question-btn" hidden>次の問題 →</button>
+          </div>
         </article>
       </section>
 
@@ -269,6 +267,7 @@
 
   <footer class="app-footer no-print">
     <div class="wrap app-footer-inner">
+      <p>図：研修イラスト集 v1.0（© 2026 LGUG-jp and contributors、CC BY 4.0）</p>
       <p>LG-Security-Lab 理解度テスト共通基盤 — 外部通信なし・閉域／オフライン対応</p>
       <a href="../index.html">LG-Security-Lab ポータルへ戻る</a>
     </div>
