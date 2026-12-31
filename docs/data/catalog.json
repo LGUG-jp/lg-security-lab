@@ -1641,7 +1641,7 @@
     {
       "id": "quiz-security-basics",
       "title": "自治体情報セキュリティ 理解度テスト（eラーニング共通基盤）",
-      "short_note": "4ジャンル・20問（初期版）・学習／テストモード切替・オフライン対応",
+      "short_note": "4ジャンル・20問・図解付きの復習・学習／テストモード切替・オフライン対応",
       "summary": "一般職員・情報システム担当・管理職向けに、法制度・自治体ネットワーク・AI脆弱性診断・国際脅威動向の理解度を確認できる自己学習テスト。学習モード（1問ずつ解説）とテストモード（一括採点）、誤答のみ再出題、A4印刷、オプトイン学習履歴保存に対応。",
       "purpose": "learn",
       "management_category": "training",
@@ -1652,10 +1652,10 @@
         "manager"
       ],
       "theme": "elearning",
-      "version": "v1.0",
+      "version": "v1.1",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-21",
+      "updated_at": "2026-12-31",
       "reference_date": "2026-12-21",
       "published": true,
       "featured": false,
@@ -2056,6 +2056,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "理解度テスト",
+      "title": "理解度テスト v1.1：20問の解説に手順図と比較図を追加",
+      "summary": "問題と選択肢を見分けやすくし、回答の確定、次の問題への移動、採点のボタンを整理しました。",
+      "item_id": "quiz-security-basics"
+    },
     {
       "date": "2026-12-31",
       "label": "研修資料",

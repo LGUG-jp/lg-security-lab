@@ -117,6 +117,17 @@ class QuizValidateTest(unittest.TestCase):
             with self.assertRaises(validate.QuizValidationError):
                 validate.validate_bank(data_dir, docs_dir=docs_dir)
 
+    def test_rejects_diagram_missing_step_detail(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, docs_dir, _, genre_data = _make_sample_bank(Path(tmp))
+            genre_data["questions"][0]["diagram"] = {
+                "kind": "flow", "icon": "list", "title": "対応の流れ",
+                "items": [["確認", "時刻を確認する"], ["報告"]],
+            }
+            (data_dir / "governance.json").write_text(json.dumps(genre_data), encoding="utf-8")
+            with self.assertRaisesRegex(validate.QuizValidationError, "diagram.items"):
+                validate.validate_bank(data_dir, docs_dir=docs_dir)
+
     def test_rejects_unapproved_question_by_default(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             data_dir, docs_dir, _, genre_data = _make_sample_bank(Path(tmp))

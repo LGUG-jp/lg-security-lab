@@ -295,6 +295,22 @@ def validate_bank(
                     )
 
             _require_str(q, "explanation", q_ctx)
+            if "diagram" in q:
+                diagram = q["diagram"]
+                if not isinstance(diagram, dict) or diagram.get("kind") not in (
+                    "flow", "timeline", "compare", "roles", "checklist", "branch", "sum", "report", "zones",
+                ):
+                    raise QuizValidationError(f"{q_ctx}.diagram.kind が不正です")
+                _require_str(diagram, "title", f"{q_ctx}.diagram")
+                if diagram.get("icon") not in ("list", "folder", "key", "alert", "mail", "phone", "redaction"):
+                    raise QuizValidationError(f"{q_ctx}.diagram.icon が不正です")
+                items = diagram.get("items")
+                if not isinstance(items, list) or not 2 <= len(items) <= 3 or not all(
+                    isinstance(pair, list) and len(pair) == 2
+                    and all(isinstance(text, str) and text.strip() for text in pair)
+                    for pair in items
+                ):
+                    raise QuizValidationError(f"{q_ctx}.diagram.items は見出しと説明の組を2〜3件指定してください")
 
             source = q.get("source")
             if not isinstance(source, dict):

@@ -167,17 +167,18 @@ function showConfirmDialog({ title, message, okLabel = "続行する", cancelLab
   });
 }
 
-function switchView(viewName) {
+function switchView(viewName, { initial = false } = {}) {
   el.viewSetup.hidden = viewName !== "setup";
   el.viewRunner.hidden = viewName !== "runner";
   el.viewResult.hidden = viewName !== "result";
 
   const titles = {
-    setup: "出題条件の設定｜理解度テスト｜LG-Security-Lab",
+    setup: isStandalone ? "受験モードの選択｜理解度テスト｜LG-Security-Lab" : "出題条件の設定｜理解度テスト｜LG-Security-Lab",
     runner: "受験中｜理解度テスト｜LG-Security-Lab",
     result: "テスト結果｜理解度テスト｜LG-Security-Lab",
   };
   document.title = titles[viewName] || "理解度テスト｜LG-Security-Lab";
+  if (initial) return;
 
   const focusTarget =
     viewName === "setup"
@@ -277,7 +278,7 @@ function applyLoadedBank(manifest, approvedQuestions, { hasManifestCounts = fals
   const totalCount = getTotalApprovedCount();
   if (el.bankVersionBadge) {
     el.bankVersionBadge.textContent = isStandalone
-      ? `問題バンク v${manifest.bank_version}（収録 ${totalCount} 問）`
+      ? `問題バンク v${manifest.bank_version}`
       : `問題バンク v${manifest.bank_version}（全${totalCount}問）`;
   }
   el.loading.hidden = true;
@@ -289,7 +290,7 @@ function applyLoadedBank(manifest, approvedQuestions, { hasManifestCounts = fals
     renderHistoryPanel();
   }
   updatePoolStatus();
-  switchView("setup");
+  switchView("setup", { initial: true });
   announce(`問題データを読み込みました。全${totalCount}問が利用可能です。`);
 }
 
@@ -450,13 +451,6 @@ function getCurrentMatchingCount() {
 function updatePoolStatus() {
   if (!el.poolStatusBar) return;
   el.poolStatusBar.classList.remove("is-warn", "is-error");
-
-  if (isStandalone) {
-    const total = state.allQuestions.length;
-    el.poolStatusBar.textContent = `収録されている ${total} 問を出題します（開くたびに問題順・選択肢順をシャッフルします）。`;
-    if (el.startQuizBtn) el.startQuizBtn.disabled = total === 0;
-    return;
-  }
 
   const matchingCount = getCurrentMatchingCount();
   const count = state.config.count;
@@ -621,6 +615,24 @@ function renderRelatedMaterials(materials) {
   return wrap;
 }
 
+function appendExplanation(parent, question) {
+  const diagram = question.diagram;
+  if (diagram) {
+    const figure = createEl("figure", `quiz-diagram diagram-${diagram.kind}`);
+    const caption = createEl("figcaption", `symbol-${diagram.icon}`, diagram.title);
+    const ordered = diagram.kind === "flow" || diagram.kind === "timeline";
+    const items = createEl(ordered ? "ol" : "ul");
+    for (const [label, detail] of diagram.items) {
+      const item = createEl("li");
+      item.append(createEl("strong", "", label), createEl("span", "", detail));
+      items.appendChild(item);
+    }
+    figure.append(caption, items);
+    parent.appendChild(figure);
+  }
+  parent.appendChild(createEl("p", "feedback-explanation", question.explanation));
+}
+
 function renderStudyFeedback(question, grade) {
   el.studyFeedback.hidden = false;
   el.studyFeedback.className = `feedback-panel ${grade.isCorrect ? "is-ok" : "is-ng"}`;
@@ -628,7 +640,7 @@ function renderStudyFeedback(question, grade) {
 
   const verdictText = grade.isCorrect ? "正解です" : "不正解です";
   el.studyFeedback.appendChild(createEl("p", "feedback-verdict", verdictText));
-  el.studyFeedback.appendChild(createEl("p", "feedback-explanation", question.explanation));
+  appendExplanation(el.studyFeedback, question);
 
   const rationales = question.displayOptions.filter((o) => o.rationale);
   if (rationales.length > 0) {
@@ -676,8 +688,6 @@ function renderCurrentQuestion() {
   el.questionTags.appendChild(createEl("span", "meta-pill", state.genreLabels.get(q.genre) || q.genre));
   el.questionTags.appendChild(createEl("span", "meta-pill", state.difficultyLabels.get(q.difficulty) || q.difficulty));
   el.questionTags.appendChild(createEl("span", "meta-pill", state.typeLabels.get(q.type) || q.type));
-  const audText = q.audiences.map((a) => state.audienceLabels.get(a) || a).join("・");
-  el.questionTags.appendChild(createEl("span", "meta-pill", `対象：${audText}`));
 
   if (q.scenario) {
     clearNode(el.questionScenario);
@@ -690,8 +700,8 @@ function renderCurrentQuestion() {
 
   el.questionPrompt.textContent = q.prompt;
   el.questionInstruction.textContent = isMulti
-    ? "該当するものをすべて選択してください（完全一致で正答）。"
-    : "最も適切なものを1つ選択してください。";
+    ? "当てはまるものをすべて選んでください"
+    : "１つ選んでください";
 
   clearNode(el.optionsContainer);
   for (const opt of q.displayOptions) {
@@ -759,6 +769,9 @@ function renderCurrentQuestion() {
     el.nextQuestionBtn.hidden = isLast;
     el.nextQuestionBtn.textContent = "次の問題 →";
     el.finishTestBtn.hidden = false;
+    el.finishTestBtn.classList.toggle("btn-primary", isLast);
+    el.finishTestBtn.classList.toggle("btn-outline", !isLast);
+    el.finishTestBtn.textContent = isLast ? "採点して結果を見る" : "途中で採点する";
   }
 }
 
@@ -882,7 +895,7 @@ function renderReviewList() {
     cmp.appendChild(createEl("div", "", `正解：${correctText}`));
     card.appendChild(cmp);
 
-    card.appendChild(createEl("p", "feedback-explanation", q.explanation));
+    appendExplanation(card, q);
 
     if (q.source) {
       card.appendChild(
@@ -1115,6 +1128,7 @@ el.submitStudyBtn.addEventListener("click", () => {
   const grade = gradeQuestion(q, selected);
   state.studyChecked[q.id] = grade;
   renderCurrentQuestion();
+  el.studyFeedback.focus();
   announce(grade.isCorrect ? "正解です。解説を確認できます。" : "不正解です。解説を確認できます。");
 });
 
@@ -1122,6 +1136,7 @@ el.prevQuestionBtn.addEventListener("click", () => {
   if (state.currentIndex > 0) {
     state.currentIndex -= 1;
     renderCurrentQuestion();
+    el.runnerHeading.focus();
   }
 });
 

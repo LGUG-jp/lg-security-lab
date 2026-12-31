@@ -329,12 +329,21 @@ def verify_standalone_file_protocol(browser_bin: str, html_path: Path) -> dict[s
                     modeTestChecked: document.getElementById('mode-test').checked,
                     badge: document.getElementById('bank-version-badge').textContent,
                     questionCount: window.__LG_QUIZ_STANDALONE__.questions.length,
+                    breakdown: Array.from(document.querySelectorAll('.genre-counts li'),
+                        li => [li.querySelector('span').textContent, parseInt(li.querySelector('b').textContent, 10)]),
+                    genres: window.__LG_QUIZ_STANDALONE__.manifest.genres,
+                    questionGenres: window.__LG_QUIZ_STANDALONE__.questions.map(q => q.genre),
                 }))()""",
                 await_promise=False,
             )
             assert not init_info["hasFileNotice"], "単体配布版に file-protocol-notice が含まれています"
             assert init_info["modeTestChecked"], "出力時に指定したテストモードが初期選択されていません"
             assert init_info["questionCount"] == 10, f"収録問題数が期待と異なります: {init_info['questionCount']}"
+            expected_counts = {
+                genre["label"]: init_info["questionGenres"].count(genre["id"])
+                for genre in init_info["genres"] if genre["id"] in init_info["questionGenres"]
+            }
+            assert dict(init_info["breakdown"]) == expected_counts, "開始画面のジャンル内訳が収録問題と不一致"
 
             # 2. テストモードで全10問回答（前半5問は正解、後半5問は意図的に最初の不正解を選択して誤答を作る）
             eval_js(cdp, "document.getElementById('start-quiz-btn').focus()")
@@ -353,6 +362,11 @@ def verify_standalone_file_protocol(browser_bin: str, html_path: Path) -> dict[s
                         const inputs = Array.from(document.querySelectorAll('#options-container input'));
                         const optIds = inputs.map((el) => el.value);
                         order.push({ prompt, optIds });
+                        const primary = document.querySelectorAll('#runner-actions .btn-primary');
+                        const visible = [...primary].filter(btn => btn.getClientRects().length);
+                        const expected = i + 1 < total ? 'next-question-btn' : 'finish-test-btn';
+                        if (visible.length !== 1 || visible[0].id !== expected) throw Error('テストの主操作が不正');
+                        if (document.getElementById('study-feedback').getClientRects().length) throw Error('採点前に解説が表示された');
                         const q = window.__LG_QUIZ_STANDALONE__.questions.find((item) => item.prompt === prompt);
                         if (i < 5) {
                             for (const inp of inputs) {
@@ -421,9 +435,14 @@ def verify_standalone_file_protocol(browser_bin: str, html_path: Path) -> dict[s
                             if (q.correct_option_ids.includes(input.value)) input.click();
                         }
                         if (study) {
+                            const actions = () => [...document.querySelectorAll('#runner-actions button')]
+                                .filter(btn => btn.getClientRects().length).map(btn => btn.id).join(',');
+                            if (actions() !== 'submit-study-btn') throw Error('確定前に別の操作が表示された');
                             byId('submit-study-btn').click();
                             const feedback = byId('study-feedback');
-                            if (feedback.hidden || !feedback.textContent.trim()) throw Error('解説なし');
+                            if (!feedback.getClientRects().length || !feedback.textContent.trim()) throw Error('解説なし');
+                            if (actions() !== 'next-question-btn') throw Error('確定後の操作が不正');
+                            if (q.diagram && !feedback.innerText.includes(q.diagram.title)) throw Error('図解なし');
                         }
                         byId(study || i + 1 < count ? 'next-question-btn' : 'finish-test-btn').click();
                     }
