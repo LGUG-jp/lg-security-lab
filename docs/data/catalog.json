@@ -1117,6 +1117,63 @@
       }
     },
     {
+      "id": "guide-15-foia-system-disclosure",
+      "title": "自治体システム・ネットワーク情報に係る情報公開請求（開示／不開示の判断軸）実務ガイド",
+      "short_note": "情報公開・ガバナンス",
+      "summary": "システム構成図・セキュリティポリシー・脆弱性診断や監査結果・調達仕様書等の情報公開請求を受けたとき、どこまで開示しどこを不開示とするかの判断軸、黒塗り・メタデータ事故防止、庁内連携フローを整理します。",
+      "purpose": "research",
+      "management_category": "guides",
+      "type": "guide",
+      "audiences": [
+        "general",
+        "manager",
+        "it_staff",
+        "procurement"
+      ],
+      "theme": "governance",
+      "version": "第1.0版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-31",
+      "published": true,
+      "featured": false,
+      "format_label": "HTML閲覧・印刷対応 / Markdown",
+      "meta": {
+        "guide_number": "15",
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "guides/governance/15_system-network-foia-disclosure-guide.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdownを保存",
+          "sub": "15_system-network-foia-disclosure-guide.md",
+          "href": "guides/governance/15_system-network-foia-disclosure-guide.md",
+          "download": "15_system-network-foia-disclosure-guide.md"
+        }
+      ],
+      "keywords": [
+        "情報公開請求",
+        "開示請求",
+        "不開示情報",
+        "部分開示",
+        "黒塗り",
+        "ネットワーク構成図",
+        "情報セキュリティポリシー",
+        "ガバナンス"
+      ],
+      "related_issues": [
+        183
+      ]
+    },
+    {
       "id": "guide-07-architecture",
       "title": "自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド",
       "short_note": "自治体ネットワーク",
@@ -2284,6 +2341,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "実務ガイド",
+      "title": "自治体システム・ネットワーク情報に係る情報公開請求（開示／不開示の判断軸）実務ガイド（15）第1.0版を公開",
+      "summary": "総務省ポリシー・監査ガイドライン（令和8年3月改定）および情報公開・個人情報保護審査会答申（令和4年度（行情）答申第27号）を踏まえ、6類型の開示／部分開示／不開示の判断マトリクス、黒塗り・メタデータ事故防止、庁内連携フローを整理しました（#183）。",
+      "item_id": "guide-15-foia-system-disclosure"
+    },
     {
       "date": "2026-12-31",
       "label": "実務ガイド・様式",
