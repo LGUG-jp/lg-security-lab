@@ -669,7 +669,7 @@
       "id": "training-ai-vuln-2026",
       "title": "自治体のためのAI脆弱性診断 実践研修スライド",
       "short_note": "全25枚（本編23枚＋用語解説2枚）",
-      "summary": "自治体支援アドバイザー・情報システム担当・管理職向けに、AI脆弱性診断の仕組み、優先順位付け、契約・TCO、A市ケーススタディ演習、専門用語解説までをまとめたオフライン動作の標準教材。",
+      "summary": "自治体支援アドバイザー・情報システム担当・管理職向けのオフライン教材。架空のA市からの相談を受け、対応の優先順位、担当、費用、管理職に承認を求める内容を5行のメモにまとめます。",
       "purpose": "learn",
       "management_category": "training",
       "type": "training",
@@ -679,10 +679,10 @@
         "advisor"
       ],
       "theme": "ai-vulnerability",
-      "version": "v1.1",
+      "version": "v1.2",
       "fiscal_year": "R8",
       "year": "2026",
-      "updated_at": "2026-12-19",
+      "updated_at": "2026-12-31",
       "reference_date": "2026-12-19",
       "published": true,
       "featured": true,
@@ -2056,6 +2056,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "研修資料",
+      "title": "AI脆弱性診断 実践研修 v1.2：相談から管理職への報告までを練習",
+      "summary": "初回の質問を考え、架空のA市への提案を5行のメモにまとめて報告例と比べます。",
+      "item_id": "training-ai-vuln-2026"
+    },
     {
       "date": "2026-12-31",
       "label": "研修資料",

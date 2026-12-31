@@ -45,10 +45,10 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 - [出典・確認状況](docs/training/newcomer/2026/full/SOURCES.md) ／ [変更履歴](docs/training/newcomer/2026/full/CHANGELOG.md) ／ [ライセンス通知](docs/training/newcomer/2026/full/licenses/) は3版共通です。再配布時は各版に同梱の通知を添えてください。
 - 固定PDFの配布はありません。必要に応じて閲覧版の「印刷」からPDFに保存できます。
 
-#### セキュリティ研修　テーマ別（AI脆弱性診断・公開版 v1.1）
+#### セキュリティ研修　テーマ別（AI脆弱性診断・公開版 v1.2）
 
-- **自治体のためのAI脆弱性診断 実践研修スライド（公開版 v1.1・全25枚：本編23枚＋用語解説付録2枚）**
-  自治体支援アドバイザー・情報システム担当・管理職向けに、AI脆弱性診断の仕組み、優先順位付け、契約・TCO、A市ケーススタディ演習、専門用語解説までをまとめた標準教材です（完全オフライン動作）。編集可能版では団体名や連絡先等を自団体向けに調整できます。
+- **自治体のためのAI脆弱性診断 実践研修スライド（公開版 v1.2・全25枚：本編23枚＋用語解説付録2枚）**
+  自治体支援アドバイザー・情報システム担当・管理職向けのオフライン教材です。AI脆弱性診断の仕組みや契約、総コストを学び、架空のA市への返答と管理職への報告を5行のメモにまとめます。編集可能版では団体名や連絡先等を調整できます。
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training.html)
   - [利用手順](docs/training/topics/ai-vulnerability/2026/README_JA.txt) ／ [出典・確認状況](docs/training/topics/ai-vulnerability/2026/SOURCES.md) ／ [変更履歴](docs/training/topics/ai-vulnerability/2026/CHANGELOG.md)
 
@@ -159,7 +159,7 @@ lg-security-lab/
 │   ├── training/
 │   │   ├── management/2026/        # 令和8年度 管理職向け研修（標準版 v1.2）
 │   │   ├── newcomer/2026/          # 新入職員向け基礎研修 v1.0（full・short・essentials）
-│   │   ├── topics/ai-vulnerability/2026/ # AI脆弱性診断 実践研修（公開版 v1.1）
+│   │   ├── topics/ai-vulnerability/2026/ # AI脆弱性診断 実践研修（公開版 v1.2）
 │   │   └── general/
 │   │       └── 2026/               # 令和8年度 一般職員向け研修（全国自治体共通版 v1.4）
 │   ├── guides/                     # 公開済み実務ガイド（Markdown原本・HTML閲覧版）
