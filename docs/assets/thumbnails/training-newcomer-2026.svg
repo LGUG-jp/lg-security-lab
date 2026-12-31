@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="令和8年度 新入職員向けICT・情報セキュリティ基礎研修 フル版 v1.1">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#142e3c"/>
+      <stop offset="58%" stop-color="#123e3a"/>
+      <stop offset="100%" stop-color="#156e55"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="45%" r="42%">
+      <stop offset="0%" stop-color="#b2f3bf" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#21654a" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#142e3c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#b2f3bf" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+
+  <g transform="translate(504 154) scale(.45)" fill="none" stroke="#b2f3bf">
+    <circle r="206" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 8"/>
+    <circle r="154" stroke-opacity=".40" stroke-width="2"/>
+    <circle r="106" stroke-opacity=".60" stroke-width="2"/>
+    <g fill="#b2f3bf" stroke="none">
+    <circle cy="-206" r="6.5"/>
+    <circle cx="178" cy="103" r="6.5"/>
+    <circle cx="-178" cy="103" r="6.5"/>
+    </g>
+    <path d="M0-94 80-60V12C80 68 45 108 0 126-45 108-80 68-80 12v-72Z" fill="#21654a" stroke="#c1f7c1" stroke-width="4"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-2 62V28C-2 8 6-9 20-24" stroke="white" stroke-width="7"/>
+    <path d="M0 23C-27 26-46 9-48-18c26-1 44 10 48 41Z" fill="#a7efab" stroke="none"/>
+    <path d="M1 8C0-20 17-43 51-47c-1 31-20 53-50 55Z" fill="#e7ffe4" stroke="none"/>
+    </g>
+    </g>
+
+  <g font-family="BIZ UDPGothic, Noto Sans CJK JP, Yu Gothic UI, Meiryo, sans-serif">
+    <rect x="34" y="42" width="232" height="24" rx="12" fill="#fff" fill-opacity=".09" stroke="#b2f3bf" stroke-opacity=".4"/>
+    <text x="150" y="58" text-anchor="middle" fill="#b2f3bf" font-size="11" font-weight="700">令和8年度 新入職員向け研修｜フル版</text>
+    <g fill="white" font-size="33" font-weight="800">
+      <text x="34" y="122">ICT・情報セキュリティ</text>
+      <text x="34" y="165">基礎研修</text>
+    </g>
+    <text x="34" y="218" fill="#e7ffe4" font-size="18">～住民の情報を預かるということ～</text>
+    <path d="M34 286H606" stroke="white" stroke-opacity=".22"/>
+    <text x="34" y="310" fill="#e7ffe4" font-size="12">新入職員向け　　　全国共通版 v1.1　　　講義 約120分（目安）</text>
+    <text x="34" y="334" fill="#b2f3bf" font-size="10">LG-Security-Lab ／ 本文 CC BY 4.0・コード MIT ／ 共通基盤 v1.3.0</text>
+  </g>
+</svg>

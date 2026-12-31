@@ -1,6 +1,15 @@
-# 管理職向け研修 標準版 v1.0　出典と講師用補足
+# 管理職向け研修 標準版 v1.2　出典と講師用補足
 
 照合日 2026年12月17日。対象は普通地方公共団体の執行機関を想定した研修。地方自治法上の義務主体と個人情報保護法の適用主体は異なる。議会等で使用する際は適用法令・条例を別途確認する。以下のページ番号は本文の番号。
+
+## 標準版 v1.2 の演習と図版（2026年12月31日改訂）
+
+本文07・11・16・17・20の相談、名簿の閲覧権限、声かけ、分担、指示は架空の例です。担当者や期限は所属先で決めてください。法令・統計等の基準日は変更していません。
+
+研修イラスト集 v1.0（© 2026 LGUG-jp and contributors、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）から次の図を使用しました。本文で状況を説明するため、各図の説明を省き、装飾用に変更しました。
+
+- 本文07：[資料を手にした相談](https://github.com/LGUG-jp/lg-security-lab/blob/45c2d95a65d9794d69b98dfa4cd75b04c592dadd/tools/slides/assets/scenes/consult.svg)
+- 本文11：前任者に[名札を着けた職員](https://github.com/LGUG-jp/lg-security-lab/blob/45c2d95a65d9794d69b98dfa4cd75b04c592dadd/tools/slides/assets/people/staff.svg)、中央に[氏名欄のある名簿](https://github.com/LGUG-jp/lg-security-lab/blob/45c2d95a65d9794d69b98dfa4cd75b04c592dadd/tools/slides/assets/documents/list.svg)、後任者に[資料を読み合わせる人](https://github.com/LGUG-jp/lg-security-lab/blob/45c2d95a65d9794d69b98dfa4cd75b04c592dadd/tools/slides/assets/people/reader.svg)
 
 ## 02　AIの利用と対応時間
 

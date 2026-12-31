@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>添付予定の一覧を点検してからメールを作る順序</title>
+<g transform="translate(0 20) scale(0.6)">
+<path d="M21 7H62L80 25V93H21ZM62 7V25H80" fill="#ffffff"/>
+<path d="M31 22H49" fill="none"/>
+<circle cx="36" cy="39" r="4" fill="#39c6b1"/>
+<path d="M48 39h20" fill="none"/>
+<circle cx="36" cy="57" r="4" fill="#39c6b1"/>
+<path d="M48 57h20" fill="none"/>
+<circle cx="36" cy="75" r="4" fill="#39c6b1"/>
+<path d="M48 75h20" fill="none"/>
+</g>
+<g transform="translate(60 50) scale(1)">
+<path d="M0 0H24M16 -8L24 0L16 8" fill="none"/>
+</g>
+<g transform="translate(89 20) scale(0.6)">
+<g transform="translate(-5 2) scale(0.9)">
+<path d="M21 7H62L80 25V93H21ZM62 7V25H80" fill="#ffffff"/>
+<path d="M32 38H68M32 53H68" fill="none"/>
+</g>
+<path d="M69 69L88 88L93 83L74 64Z" fill="#ffbc57"/>
+<circle cx="58" cy="53" r="21" fill="#d9f6ee"/>
+<path d="M48 54L55 61L68 46" fill="none"/>
+</g>
+<g transform="translate(155 50) scale(1)">
+<path d="M0 0H24M16 -8L24 0L16 8" fill="none"/>
+</g>
+<g transform="translate(179 20) scale(0.6)">
+<rect x="8" y="21" width="84" height="58" rx="7" fill="#ffffff"/>
+<path d="M10 76L48 43L90 76" fill="#d9f6ee"/>
+<path d="M10 25L50 56L90 25" fill="#39c6b1"/>
+<g transform="translate(42 36) scale(0.66)">
+<path d="M50 66V28C50 10 76 10 76 28V70C76 99 36 99 36 70V30C36 0 90 0 90 30V65" fill="#ffffff"/>
+</g>
+</g>
+</svg>

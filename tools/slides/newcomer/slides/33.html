@@ -1,0 +1,99 @@
+<style>
+.n33-cases { display:grid; grid-template-columns:1fr 1fr; gap:1em; }
+.n33-scene { display:grid; grid-template-columns:25% 1fr; align-items:center; gap:.5em; color:#13344a; }
+.n33-scene svg { width:100%; }
+.n33-scene b { display:block; }
+.n33-request { background:#edf5f6; padding:.4em .65em; border-radius:1em 1em 1em 0; }
+.n33-terminal { margin-top:.4em; border:7px solid #13344a; border-radius:12px; background:white; }
+.n33-terminal b { background:#13344a; color:white; padding:0 .5em .2em; display:block; }
+.n33-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:.15em .55em; gap:.2em; min-height:2em; border-bottom:2px solid var(--border-subtle); }
+.n33-row strong { padding:0 .5em; border:2px solid #325369; border-radius:.25em; color:#13344a; }
+.n33-risk { background:#fff4d6; }
+.n33-empty { flex:1; border:2px solid #54788a; background:white; height:1.55em; }
+.n33-cases [data-step] { padding-top:.3em; line-height:1.28; }
+.n33-cases [data-step] b { color:#96380f; display:block; }
+.n33-cases [data-step] div { margin-top:.25em; padding:.25em .55em; background:#e6f5f3; border-left:6px solid #00685f; }
+@media screen {
+  .js-ready[data-view="present"] .n33-cases > div:has([data-step].is-visible) .n33-risk strong { color:#96380f; border-color:currentColor; text-decoration:line-through 4px; }
+  .js-ready[data-view="present"] .n33-cases > div:has([data-step].is-visible) .n33-empty { border:3px solid #96380f; background:linear-gradient(to bottom right, transparent 48%, #96380f 49% 51%, transparent 52%), white; }
+  .js-ready[data-view="present"] .n33-cases > div:has([data-step].is-visible) .n33-apply { background:#e6f5f3; box-shadow:inset 6px 0 #00685f; }
+  :is([data-view="study"],.no-js) .n33-cases { grid-template-columns:1fr; }
+}
+@media screen and (max-width:960px) {
+  :is([data-view="study"],.no-js) .n33-scene { grid-template-columns:1fr; }
+  :is([data-view="study"],.no-js) .n33-scene svg { max-width:9em; justify-self:center; }
+}
+</style>
+<section class="slide" id="n33" data-layout="Free" data-step-start="0" data-title="33｜業務外の閲覧" data-note="先に二つの場面でどこまで操作してよいかを尋ねます。「次へ」で一つずつ解説し、頼まれたときの断り方を声に出してもらいます。">
+  <header class="slide-head">
+    <div class="slide-kicker">33　第8章　事故事例から学ぶ予防と対応</div>
+    <h2 class="slide-title">住民の記録を開く理由を、本人に説明できますか？</h2>
+    <p class="slide-lead">今の仕事に必要な情報かどうかを考え、どこで手を止めてどう行動するか答えてください。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-demo">
+      <div class="n33-cases">
+        <div>
+          <div class="n33-scene">
+            <svg viewBox="0 0 210 156" aria-hidden="true">
+              <circle cx="86" cy="79" r="75" fill="#fff4d6"/>
+              <path d="M8 151Q9 91 64 90T122 151" fill="#00685f"/>
+              <path d="M50 78V99L65 112 80 99V78" fill="#ffcfad"/>
+              <rect x="31" y="21" width="69" height="70" rx="31" fill="#ffcfad"/>
+              <path d="M30 57Q13 8 57 6Q106 0 102 50L82 29Q58 46 30 57" fill="#13344a"/>
+              <path d="M62 55v4m24-4v4M68 76q7-5 14 0" fill="none" stroke="#13344a" stroke-width="4" stroke-linecap="round"/>
+              <g transform="rotate(-9 150 110)" stroke="#13344a" stroke-width="3">
+                <rect x="98" y="76" width="100" height="65" rx="4" fill="white"/>
+                <path d="M98 79l50 34 50-34" fill="none"/>
+                <path d="M155 126h46m-32-12-15 12 15 12" fill="none" stroke="#aa4318" stroke-width="6"/>
+              </g>
+              <path d="M56 127L98 116" stroke="#00685f" stroke-width="26" stroke-linecap="round"/>
+              <circle cx="106" cy="113" r="12" fill="#ffcfad"/>
+            </svg>
+            <div class="n33-request"><b>同級会の幹事をしている友人</b>「案内状が戻ってきた。役所なら転居先を調べられるよね？」</div>
+          </div>
+          <div class="n33-terminal">
+            <b>住民検索</b>
+            <div class="n33-row">氏名　<span class="n33-empty" role="img" aria-label="未入力"></span></div>
+            <div class="n33-row n33-risk"><span>転居先を調べる？</span><strong>検索</strong></div>
+          </div>
+          <div data-step="1">
+            <b>場面1　検索欄に氏名を入力する前に止まる</b>
+            住所を教えなくても、私用で住民の情報を調べること自体が問題です。
+            <div>「仕事で預かった情報を、個人的な頼みで調べることはできません」</div>
+          </div>
+        </div>
+        <div>
+          <div class="n33-scene">
+            <svg viewBox="0 0 210 156" aria-hidden="true">
+              <circle cx="104" cy="78" r="76" fill="#e6f5f3"/>
+              <path d="M8 143Q8 83 65 83T122 143" fill="#325369"/>
+              <path d="M43 86L66 130 88 86" fill="white"/>
+              <path d="M51 70V91L66 104 81 91V70" fill="#ffcfad"/>
+              <rect x="33" y="18" width="66" height="68" rx="30" fill="#ffcfad"/>
+              <path d="M37 73Q12 35 37 13T91 13Q109 22 100 46L80 27 45 48Z" fill="#13344a"/>
+              <path d="M62 52v4m24-4v4M72 70h8" stroke="#13344a" stroke-width="4" stroke-linecap="round"/>
+              <path d="M40 91L62 124 91 91" fill="none" stroke="#64cabc" stroke-width="5"/>
+              <rect x="47" y="121" width="33" height="21" rx="3" fill="white"/>
+              <rect x="99" y="53" width="104" height="71" rx="5" fill="#13344a"/>
+              <path d="M151 91V139M130 139H172" stroke="#69869a" stroke-width="10"/>
+              <path d="M4 146H206" stroke="#13344a" stroke-width="7"/>
+            </svg>
+            <div class="n33-request"><b>窓口で手続き中の職員</b>「あれ、知り合いの名前だ。今の申請とは関係ないけど……」</div>
+          </div>
+          <div class="n33-terminal">
+            <b>住民検索　／　検索候補</b>
+            <div class="n33-row n33-apply"><span>見本 花子　申請者</span><strong>詳細</strong></div>
+            <div class="n33-row n33-risk"><span>見本 花美　知人</span><strong>詳細</strong></div>
+          </div>
+          <div data-step="2">
+            <b>場面2　知人の詳細を開く前に止まる</b>
+            仕事中でも、知人の近況を知るために記録を開いてはいけません。
+            <div>申請に必要な記録だけを開きます。同姓同名で迷ったら、職場の照合手順を確認し、上司に相談します。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>架空事例です。誤って開いたら閲覧を止め、すぐに職場の手順に沿って報告します。</span><span class="slide-num"></span></footer>
+</section>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>ヘッドセットで応対する人</title>
+<path d="M13 92V81Q13 60 44 59H56Q87 60 87 81V92Z" fill="#86baff"/>
+<path d="M29 92V82M71 92V82M39 61L50 74L61 61" fill="#ffffff"/>
+<rect x="42" y="49" width="16" height="16" rx="6" fill="#e9a677"/>
+<rect x="28" y="14" width="44" height="44" rx="19" fill="#e9a677"/>
+<path d="M28 34Q15 12 42 9L64 5L62 11Q79 12 71 34L61 23Q47 29 34 25Z" fill="#173451"/>
+<g stroke="none">
+<circle cx="41" cy="38" r="2" fill="#173451"/>
+<circle cx="59" cy="38" r="2" fill="#173451"/>
+</g>
+<path d="M46 48Q50 51 54 48" fill="none"/>
+<path d="M22 36Q22 6 51 6Q78 6 78 36M80 44Q80 56 60 56" fill="none"/>
+<rect x="16" y="32" width="12" height="17" rx="5" fill="#ffbc57"/>
+<rect x="72" y="32" width="12" height="17" rx="5" fill="#ffbc57"/>
+<circle cx="59" cy="56" r="3" fill="#173451"/>
+</svg>

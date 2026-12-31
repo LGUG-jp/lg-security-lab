@@ -1,0 +1,80 @@
+<style>
+  .n15-flow { --route:#215c96; display:grid; grid-template-columns:1fr .78fr 1fr; gap:.45em; align-items:center; text-align:center; background:#eef5ff; padding:.32em; color:#13344a; font-size:.96em; line-height:1.3; }
+  .n15-file { --route:#006860; background:#e4f5f2; margin-top:.45em; }
+  .n15-flow strong { display:block; color:var(--route); }
+  .n15-flow svg { display:block; height:2.25em; width:100%; color:var(--route); fill:white; stroke:currentColor; stroke-width:4; stroke-linejoin:round; }
+  .n15-flow > div:last-child { border:3px solid var(--route); background:white; padding:.15em; }
+  .n15-form { background:white; border:2px solid #65798d; text-align:left; padding:.2em .55em; margin:.25em 0; }
+  .n15-form :is(input,span) { display:inline-block; vertical-align:middle; width:65%; height:1.45em; border:2px solid #65798d; }
+  .n15-form input { background:#eef5ff; padding:0 .25em; color:#13344a; font:inherit; border-color:#215c96; }
+  .n15-form input::placeholder { color:#435f73; }
+  .n15-form :is(u,button) { display:inline-block; font:inherit; padding:.1em 0; border:none; color:#145a98; background:none; text-decoration:underline; text-underline-offset:.14em; }
+  .n15-form button, .n15-example button { cursor:pointer; }
+  .n15-form :focus-visible { outline:4px solid #a04100; outline-offset:3px; }
+  .ed-writing .n15-form input { display:none; }
+  .ed-writing .n15-form label::after { content:"プレビューで入力"; color:#435f73; }
+  /* 記入例の全面を閉じる操作にして、タッチを背後のページ送りから分離する。 */
+  .n15-example { margin:0; border:none; padding:0; width:100%; height:100%; max-width:none; max-height:none; background:transparent; }
+  .n15-example::backdrop { background:rgb(9 27 41 / .65); }
+  .n15-example button { display:flex; width:100%; min-height:100%; padding:4vmin; border:none; background:none; font-size:clamp(18px,2vw,32px); line-height:1.45; color:#13344a; text-align:left; }
+  .n15-example span { display:block; }
+  .n15-example .sheet15 { width:min(100%,24em); margin:auto; overflow:hidden; border-radius:.6em; background:white; }
+  .n15-example #n15-title { padding:.65em 1em; background:#13344a; color:white; font-weight:bold; }
+  .n15-example .entry15 { margin:.7em 1em; }
+  .n15-example b { padding:.1em .7em; border-bottom:3px solid #00685f; color:#00685f; }
+  .n15-example .close15 { width:fit-content; margin:1em auto; border-radius:.35em; padding:.5em 1.2em; background:#00685f; color:white; }
+  .n15-example button:focus-visible .close15 { outline:4px solid #a04100; outline-offset:3px; }
+  @media print {
+    .n15-form input { display:none; }
+    #n15 .n15-form label::after { content:""; display:inline-block; width:65%; height:1.45em; border:2px solid #65798d; vertical-align:middle; }
+  }
+  .n15-file+div { font-size:.9em; margin-top:.45em; }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) .n15-flow { grid-template-columns:1fr; }
+    :is([data-view="study"],.no-js) .n15-flow div:nth-child(2) svg { width:2.6em; margin:auto; transform:rotate(90deg); }
+  }
+</style>
+<section class="slide" id="n15" data-layout="Free" data-title="15｜申請書の画面を見る操作と、PDF を取り込む操作" data-note="画面転送の説明後、「次へ」で PDF の処理前後を表示します。編集時はプレビューを使います。左の氏名欄に「見本 太郎」と入力し、「記入例を見る」を開きます。閉じたら、右は画像のため入力もリンクの操作もできないことを示します。">
+  <header class="slide-head">
+    <div class="slide-kicker">15　自治体のネットワーク</div>
+    <h2 class="slide-title">申請書の画面を見る操作と、PDF を取り込む操作</h2>
+    <p class="slide-lead">自治体のホームページで市民会館の申請書を LGWAN 端末で見る例です。下の申請書は操作の見本です。実在する人の名前は入力しないでください。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n15-flow" data-step="1">
+      <div><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="7" y="5" width="106" height="70" rx="5"/><path d="M7 19H113M14 12H21M26 12H33M34 31H86M34 45H86M34 59H68"/></svg><strong>電話で記入項目を案内する</strong>セキュアブラウザで申請書を開く</div>
+      <div><svg viewBox="0 0 220 80" aria-hidden="true"><path d="M4 40H205" stroke-dasharray="12 7"/><path d="M185 22L214 40L185 58Z" fill="currentColor"/></svg><strong>画面転送</strong>表示内容だけを送る</div>
+      <div><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="7" y="4" width="106" height="59" rx="5"/><path d="M60 63V76M37 76H83M7 16H113M34 27H86M34 39H86M34 51H68"/></svg><strong>手元の端末で画面を見る</strong>PDF は手元に保存されない</div>
+    </div>
+    <article data-step="2">
+      <div class="n15-flow n15-file">
+        <div><strong>窓口で配る申請書を印刷する</strong>閲覧環境で PDF をダウンロード
+          <div class="n15-form">利用申請書　処理前<br>
+            <label>氏名　<input type="text" placeholder="例：見本 太郎" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="n15-hint"></label><br>
+            <button type="button" commandfor="n15-example" command="show-modal" aria-haspopup="dialog">記入例を見る</button>
+          </div>
+          <div id="n15-hint">架空の名前で入力とリンクを試せます</div>
+          <dialog class="n15-example" id="n15-example" aria-labelledby="n15-title" aria-describedby="n15-description">
+            <button type="button" commandfor="n15-example" command="close" aria-labelledby="n15-close">
+              <span class="sheet15">
+                <span id="n15-title">市民会館　利用申請書の記入例</span>
+                <span class="entry15" id="n15-description">氏名　<b>見本 太郎</b><br>処理前の PDF では、リンクからこのように記入例を開けます。</span>
+                <span class="close15" id="n15-close">画面を押して閉じる</span>
+              </span>
+            </button>
+          </dialog>
+        </div>
+        <div><strong>無害化の例</strong>危険な要素を取り除くため<br>各ページを画像に変換
+          <svg viewBox="0 0 220 80" aria-hidden="true"><path d="M4 40H205M185 22L214 40L185 58Z" fill="currentColor"/><path d="M110 5L143 16Q143 60 110 75Q77 60 77 16Z"/><path d="M94 38L106 50L127 26" fill="none"/></svg>
+          画像だけの PDF にする
+        </div>
+        <div><strong>手元の端末の指定先で受け取る</strong>処理後の PDF を開く
+          <div class="n15-form" role="img" aria-label="処理後の申請書。氏名欄と記入例へのリンクは画像です。">利用申請書　処理後<br>氏名　<span></span><br><u>記入例を見る</u></div>
+          画像なので、入力もリンクの操作もできない
+        </div>
+      </div>
+      <div class="n-band">印刷前に、様式の版、ページ数、記入欄を元の申請書と見比べます。</div>
+    </article>
+  </div>
+  <footer class="slide-foot"><span>無害化しても、すべての危険を取り除けるとは限りません。ファイルの受け渡しには職場の手順を使います。</span><span class="slide-num"></span></footer>
+</section>
