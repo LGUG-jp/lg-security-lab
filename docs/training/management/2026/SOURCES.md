@@ -6,7 +6,10 @@
 
 本文07・11・16・17・20の相談、名簿の閲覧権限、声かけ、分担、指示は架空の例です。担当者や期限は所属先で決めてください。法令・統計等の基準日は変更していません。
 
-本文07の図は [研修イラスト集 v1.0「資料を手にした相談」](https://github.com/LGUG-jp/lg-security-lab/blob/45c2d95a65d9794d69b98dfa4cd75b04c592dadd/tools/slides/assets/scenes/consult.svg)（© 2026 LGUG-jp and contributors、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）を使用しました。本文で状況を説明するため、図の説明を省き、装飾用に変更しました。
+研修イラスト集 v1.0（© 2026 LGUG-jp and contributors、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）から次の図を使用しました。本文で状況を説明するため、各図の説明を省き、装飾用に変更しました。
+
+- 本文07：[資料を手にした相談](https://github.com/LGUG-jp/lg-security-lab/blob/45c2d95a65d9794d69b98dfa4cd75b04c592dadd/tools/slides/assets/scenes/consult.svg)
+- 本文11：前任者に[名札を着けた職員](https://github.com/LGUG-jp/lg-security-lab/blob/45c2d95a65d9794d69b98dfa4cd75b04c592dadd/tools/slides/assets/people/staff.svg)、中央に[氏名欄のある名簿](https://github.com/LGUG-jp/lg-security-lab/blob/45c2d95a65d9794d69b98dfa4cd75b04c592dadd/tools/slides/assets/documents/list.svg)、後任者に[資料を読み合わせる人](https://github.com/LGUG-jp/lg-security-lab/blob/45c2d95a65d9794d69b98dfa4cd75b04c592dadd/tools/slides/assets/people/reader.svg)
 
 ## 02　AIの利用と対応時間
 

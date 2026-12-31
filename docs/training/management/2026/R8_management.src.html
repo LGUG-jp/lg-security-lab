@@ -18,7 +18,7 @@
 </script>
 
 <template id="deck-sources">
-  <p>本文07の相談場面：LGUG-jp and contributors「研修イラスト集 v1.0」scenes/consult.svg（CC BY 4.0）。本文と重なる説明を省き、装飾用に変更しました。詳細は SOURCES.md を参照。</p>
+  <p>本文07の相談場面と本文11の人物・名簿：LGUG-jp and contributors「研修イラスト集 v1.0」（CC BY 4.0）。本文と重なる説明を省き、装飾用に変更しました。各図の出典は SOURCES.md を参照。</p>
   <p>本教材は <code>docs/training/management/2026/R8_management_view.html</code>（全国自治体共通版 v1.2・標準構成は全21枚）です。配布元：LGUG-jp / LG-Security-Lab、初版企画・制作：@yu-k5。共通スライド基盤 v1.3.0 により単体HTMLとして生成され、オフライン・閉域環境（LGWAN等）で動作します。</p>
   <p>主な公開出典：地方自治法 第244条の5第2項・第244条の6、地方自治法施行規則 第16条の3（令和8年総務省令第80号）、IPA『AIセキュリティ短信』2026年11月号・12月号、IPA PHPの脆弱性（CVE-2024-4577）注意喚起、個人情報保護委員会『個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）』令和8年12月一部改正版（詳細は同ディレクトリの SOURCES.md 参照）。</p>
 </template>
@@ -952,7 +952,7 @@
     border-radius: var(--radius-md);
     padding: 20px 8px;
   }
-  .m-access svg { width: 56px; height: 56px; }
+  .m-access svg { width: 84px; height: 84px; }
   .m-access strong { display: block; font-size: 1.2em; }
   .m-access .m-register { color: white; background: var(--theme-dark); }
   .m-access > span { color: var(--theme-primary); }
@@ -2043,17 +2043,52 @@
   <div class="slide-body m-body">
     <div class="m-access" role="group" aria-label="異動後も前任者と後任者の両方が市民講座の受講者名簿を閲覧できる例">
       <div>
-        <svg aria-hidden="true" viewBox="0 0 56 56" fill="#64748b"><circle cx="28" cy="15" r="12"/><path d="M5 52a23 23 0 0 1 46 0Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path d="M13 92V81Q13 60 44 59H56Q87 60 87 81V92Z" fill="#39c6b1"/>
+        <path d="M29 92V82M71 92V82M39 61L50 74L61 61" fill="#ffffff"/>
+        <rect x="42" y="49" width="16" height="16" rx="6" fill="#ffcf9f"/>
+        <rect x="28" y="14" width="44" height="44" rx="19" fill="#ffcf9f"/>
+        <path d="M28 34Q15 12 42 9L64 5L62 11Q79 12 71 34L61 23Q47 29 34 25Z" fill="#173451"/>
+        <g stroke="none">
+        <circle cx="41" cy="38" r="2" fill="#173451"/>
+        <circle cx="59" cy="38" r="2" fill="#173451"/>
+        </g>
+        <path d="M46 48Q50 51 54 48" fill="none"/>
+        <rect x="56" y="74" width="19" height="12" rx="2" fill="#ffffff"/>
+        <path d="M61 80H69" fill="none"/>
+        </svg>
         <p><strong>前任者</strong>別の課に異動</p>
       </div>
       <span>まだ見られる</span>
       <div class="m-register">
-        <svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="4"><rect x="7" y="4" width="42" height="48" rx="5"/><path d="M15 17h5m5 0h16M15 28h5m5 0h16M15 39h5m5 0h16"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path d="M21 7H62L80 25V93H21ZM62 7V25H80" fill="#ffffff"/>
+        <path d="M31 22H49" fill="none"/>
+        <circle cx="36" cy="39" r="4" fill="#39c6b1"/>
+        <path d="M48 39h20" fill="none"/>
+        <circle cx="36" cy="57" r="4" fill="#39c6b1"/>
+        <path d="M48 57h20" fill="none"/>
+        <circle cx="36" cy="75" r="4" fill="#39c6b1"/>
+        <path d="M48 75h20" fill="none"/>
+        </svg>
         <p>市民講座の<strong>受講者名簿</strong></p>
       </div>
       <span>見られる</span>
       <div>
-        <svg aria-hidden="true" viewBox="0 0 56 56" fill="currentColor"><circle cx="28" cy="15" r="12"/><path d="M5 52a23 23 0 0 1 46 0Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path d="M13 92V81Q13 60 44 59H56Q87 60 87 81V92Z" fill="#39c6b1"/>
+        <path d="M29 92V82M71 92V82M39 61L50 74L61 61" fill="#ffffff"/>
+        <rect x="42" y="49" width="16" height="16" rx="6" fill="#ffcf9f"/>
+        <rect x="28" y="14" width="44" height="44" rx="19" fill="#ffcf9f"/>
+        <path d="M28 51Q17 48 24 26Q29 5 51 7Q80 6 77 51H71V32Q58 30 48 20Q42 30 29 32Z" fill="#173451"/>
+        <g stroke="none">
+        <circle cx="41" cy="38" r="2" fill="#173451"/>
+        <circle cx="59" cy="38" r="2" fill="#173451"/>
+        </g>
+        <path d="M46 48Q50 51 54 48" fill="none"/>
+        <path d="M16 65L50 73L84 65V90L50 96L16 90ZM50 73V96" fill="#ffffff"/>
+        <path d="M25 76L39 79M61 79L76 76" fill="none"/>
+        </svg>
         <p><strong>後任者</strong>市民講座を担当</p>
       </div>
     </div>
