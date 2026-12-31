@@ -4,7 +4,7 @@
     "title": "LG-Security-Lab",
     "subtitle": "自治体職員のための情報セキュリティ対策支援ポータル",
     "repository_url": "https://github.com/LGUG-jp/lg-security-lab",
-    "updated_at": "2026-12-25"
+    "updated_at": "2026-12-31"
   },
   "taxonomies": {
     "purposes": [
@@ -714,6 +714,63 @@
       "related_issues": [
         12,
         79
+      ]
+    },
+    {
+      "id": "guide-16-ci-csa-critical-infra",
+      "title": "重要インフラ統一基準・自己評価（CI-CSA）と自治体（公営企業等）の対応整理 実務ガイド",
+      "short_note": "重要インフラ・CI-CSA",
+      "summary": "重要インフラ統一基準（2026年10月施行）と自己評価モデル「CI-CSA」（約60問・5段階成熟度）の仕組みを整理し、施行規則第16条の3・総務省ガイドラインとの対応関係、公営企業（制御システム）の補完措置、現実的な成熟度向上ステップを案内します。",
+      "purpose": "research",
+      "management_category": "guides",
+      "type": "guide",
+      "audiences": [
+        "manager",
+        "it_staff",
+        "procurement",
+        "advisor"
+      ],
+      "theme": "governance",
+      "version": "第1.0版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-31",
+      "published": true,
+      "featured": false,
+      "format_label": "HTML閲覧・印刷対応 / Markdown",
+      "meta": {
+        "guide_number": "16",
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdownを保存",
+          "sub": "16_critical-infra-unified-standard-and-ci-csa-guide.md",
+          "href": "guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.md",
+          "download": "16_critical-infra-unified-standard-and-ci-csa-guide.md"
+        }
+      ],
+      "keywords": [
+        "重要インフラ統一基準",
+        "CI-CSA",
+        "成熟度モデル",
+        "公営企業",
+        "制御システム",
+        "NIST CSF 2.0",
+        "サプライチェーン",
+        "ガバナンス"
+      ],
+      "related_issues": [
+        184
       ]
     },
     {
@@ -1716,6 +1773,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "実務ガイド",
+      "title": "重要インフラ統一基準・自己評価（CI-CSA）と自治体（公営企業等）の対応整理 実務ガイド（16）第1.0版を公開",
+      "summary": "国家サイバー統括室「重要インフラ統一基準」（令和8年10月施行）・「安全基準等策定ガイドライン」（令和8年9月）および総務省ガイドライン改定方針を踏まえ、CI-CSA（約60問・5段階成熟度）の構造、自治体既存対策との対応・伸びしろ、公営企業（制御システム）の補完措置、90日・年度ロードマップを整理しました（#184）。",
+      "item_id": "guide-16-ci-csa-critical-infra"
+    },
     {
       "date": "2026-12-28",
       "label": "研究・実務ガイド",
