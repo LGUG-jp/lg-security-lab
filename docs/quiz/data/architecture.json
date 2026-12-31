@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "genre": "architecture",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-31",
   "questions": [
     {
       "id": "arch-001",
@@ -9,6 +9,12 @@
       "status": "approved",
       "audiences": ["general", "it_staff", "manager"],
       "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク",
+        "goal": "業務に応じた接続領域を見分ける",
+        "scene": "業務環境の選択",
+        "mistake": "三つの領域の用途を混同する"
+      },
       "difficulty": "basic",
       "type": "single_choice",
       "prompt": "自治体の情報セキュリティ対策における「三層の対策」を構成する3つのセグメントの組み合わせとして、正しいものはどれか。",
@@ -37,6 +43,16 @@
       "shuffle_options": true,
       "correct_option_ids": ["a"],
       "explanation": "自治体の三層の対策は、特定個人情報を扱う「マイナンバー利用事務系」、自治体間の専用網につながる「LGWAN接続系」、外部メールやWeb閲覧を行う「インターネット接続系」の3つにネットワークを分離する考え方です。",
+      "diagram": {
+        "icon": "folder",
+        "kind": "zones",
+        "title": "三つの領域と主な用途",
+        "items": [
+          ["マイナンバー利用事務系", "特定個人情報の取扱い"],
+          ["LGWAN接続系", "自治体間の業務通信"],
+          ["インターネット接続系", "外部メールやウェブ閲覧"]
+        ]
+      },
       "source": {
         "title": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
         "section": "三層の対策の基本構造",
@@ -55,6 +71,12 @@
       "status": "approved",
       "audiences": ["it_staff", "manager"],
       "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク",
+        "goal": "境界対策と利用者・端末の対策を組み合わせる",
+        "scene": "アクセス設計",
+        "mistake": "境界の内側を無条件で信頼する"
+      },
       "difficulty": "applied",
       "type": "true_false",
       "prompt": "三層の対策における「α'モデル」や「β'モデル」を採用した場合、クラウドサービスへのアクセスを許容する代わりに、端末・認証・通信の監視や多要素認証などの追加対策を適切に講じる必要がある。",
@@ -73,6 +95,16 @@
       "shuffle_options": false,
       "correct_option_ids": ["true"],
       "explanation": "α'モデルやβ／β'モデルでは、業務効率やクラウド活用を高める一方で、境界分離だけに頼らない多層防御（多要素認証、アクセス制御、EDR、ログ監視等）の設計と運用体制の整備が前提となります。",
+      "diagram": {
+        "icon": "key",
+        "kind": "checklist",
+        "title": "境界だけに頼らない対策",
+        "items": [
+          ["本人の確認", "多要素認証"],
+          ["利用の制御", "アクセスできる範囲を制限"],
+          ["異常の発見", "端末とログを監視"]
+        ]
+      },
       "source": {
         "title": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
         "section": "α／α'／β／β'モデルの比較と補完対策",
@@ -91,6 +123,12 @@
       "status": "approved",
       "audiences": ["it_staff"],
       "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク",
+        "goal": "持ち込み経路と無害化後の確認を選ぶ",
+        "scene": "ファイルの取り込み",
+        "mistake": "無害化だけで安全とみなす"
+      },
       "difficulty": "applied",
       "type": "multi_choice",
       "prompt": "インターネット接続系からLGWAN接続系へファイルを持ち込む際（無害化処理）の考え方として、適切なものをすべて選べ。",
@@ -119,6 +157,16 @@
       "shuffle_options": true,
       "correct_option_ids": ["a", "c"],
       "explanation": "無害化処理はマルウェアや悪性マクロの侵入リスクを低減する重要な仕組みですが、万能ではありません。迂回経路の禁止、ログの記録、そして利用者の確認を組み合わせた多層的な運用が求められます。",
+      "diagram": {
+        "icon": "folder",
+        "kind": "flow",
+        "title": "ファイルを持ち込むときの確認",
+        "items": [
+          ["経路", "指定の経路を使う"],
+          ["処理", "無害化して記録を残す"],
+          ["利用前", "処理後も内容を確認"]
+        ]
+      },
       "source": {
         "title": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
         "section": "セグメント間のデータ受け渡しと無害化",
@@ -137,6 +185,12 @@
       "status": "approved",
       "audiences": ["general", "it_staff"],
       "genre": "architecture",
+      "learning": {
+        "theme": "情報管理",
+        "goal": "情報区分に応じて取扱方法を決める",
+        "scene": "保管と利用",
+        "mistake": "区分に関係なく一律に扱う"
+      },
       "difficulty": "basic",
       "type": "single_choice",
       "prompt": "自治体で取り扱う情報資産を重要度に応じて分類し、保護レベルを決める際の基本姿勢として、最も適切なものはどれか。",
@@ -165,6 +219,16 @@
       "shuffle_options": true,
       "correct_option_ids": ["b"],
       "explanation": "自治体では情報の機密性区分（機密性3・2・1等）や完全性・可用性に基づき、保管場所・アクセス権限・持ち出し可否・外部クラウド利用の可否を定めます。紙媒体も同様に管理対象です。",
+      "diagram": {
+        "icon": "list",
+        "kind": "checklist",
+        "title": "情報の区分に応じて決めること",
+        "items": [
+          ["どこに置くか", "紙・電子の保管場所"],
+          ["誰が使えるか", "閲覧と変更の権限"],
+          ["外へ出せるか", "持ち出し・クラウド利用"]
+        ]
+      },
       "source": {
         "title": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
         "section": "情報資産の機密性区分と保護要件",
@@ -183,6 +247,12 @@
       "status": "approved",
       "audiences": ["it_staff", "manager"],
       "genre": "architecture",
+      "learning": {
+        "theme": "委託管理",
+        "goal": "クラウド移行後の運用責任を明確にする",
+        "scene": "移行計画",
+        "mistake": "運用をすべて事業者任せにする"
+      },
       "difficulty": "practical",
       "type": "case_study",
       "scenario": "基幹業務システムの標準化・ガバメントクラウド移行に伴い、職員端末からの接続経路と運用監視の見直しを検討している。原課からは「利便性向上のため、制限をすべて外してほしい」という要望が出ている。",
@@ -212,6 +282,16 @@
       "shuffle_options": true,
       "correct_option_ids": ["a"],
       "explanation": "ガバメントクラウドや新しいネットワークモデルへの移行では、責任共有モデルを踏まえ、認証・通信経路・監視・インシデント対応を自団体の体制で継続運用できるかを確認したうえで段階的に設計することが求められます。",
+      "diagram": {
+        "icon": "list",
+        "kind": "timeline",
+        "title": "移行後の運用を見通す",
+        "items": [
+          ["分担", "事業者と自治体の責任"],
+          ["設計", "認証・通信経路・監視"],
+          ["運用", "異常時に誰が対応するか"]
+        ]
+      },
       "source": {
         "title": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
         "section": "ガバメントクラウド・将来像と運用設計",
@@ -223,6 +303,1231 @@
           "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
         }
       ]
+    },
+    {
+      "id": "arch-006",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク基礎",
+        "goal": "名前から接続先のアドレスを得る仕組みを選ぶ",
+        "scene": "予約システムの名前解決",
+        "mistake": "端末自身のアドレスと接続先を取り違える"
+      },
+      "difficulty": "basic",
+      "type": "single_choice",
+      "shuffle_options": true,
+      "prompt": "施設予約のサーバー名に対応する IP アドレス（通信先を示す番号）を調べたいとき、その役割を担うのはどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "DHCP（アドレスの自動配布）",
+          "rationale": "通常は端末自身のアドレスや、問い合わせに使うサーバーの情報を配ります。"
+        },
+        {
+          "id": "b",
+          "text": "DNS（ドメインネームシステム）",
+          "rationale": "名前を手掛かりに、そのサーバーの IP アドレスを問い合わせられます。"
+        },
+        {
+          "id": "c",
+          "text": "ルーター（通信の中継）",
+          "rationale": "宛先の IP アドレスに基づいて、どこへ転送するかを決めます。"
+        },
+        {
+          "id": "d",
+          "text": "時刻サーバー（時計の同期）",
+          "rationale": "端末の時計を合わせるための情報を提供します。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "サーバー名からアドレスを調べる処理を「名前解決」といいます。アドレスが分かっても、予約システムが応答するかどうかは別の確認が必要です。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "list",
+        "title": "予約画面を開く前の名前解決",
+        "items": [
+          [
+            "入力",
+            "予約サーバーの名前"
+          ],
+          [
+            "名前解決",
+            "DNS に問い合わせる"
+          ],
+          [
+            "結果",
+            "接続先の IP アドレス"
+          ]
+        ]
+      },
+      "source": {
+        "title": "RFC 1034（1987年11月）",
+        "section": "§5.2.1 Typical functions",
+        "checked_at": "2026-12-31",
+        "url": "https://www.rfc-editor.org/rfc/rfc1034#section-5.2.1"
+      },
+      "related_materials": [
+        {
+          "label": "ネットワーク実務ガイド 第1.3版",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-007",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク基礎",
+        "goal": "貸し出されたアドレスの有効期限を判断する",
+        "scene": "貸出端末のアドレス期限切れ",
+        "mistake": "前日に使えた設定を期限後も使えると考える"
+      },
+      "difficulty": "basic",
+      "type": "true_false",
+      "shuffle_options": false,
+      "prompt": "DHCP で借りた IP アドレスは、期限内に更新できず貸出期限を過ぎたら、同じ端末でも再び割り当てを受けるまで利用を止める。",
+      "options": [
+        {
+          "id": "true",
+          "text": "○（正しい）",
+          "rationale": "貸出期限を過ぎたアドレスを使い続けず、再び割り当てを受けます。"
+        },
+        {
+          "id": "false",
+          "text": "×（誤り）",
+          "rationale": "端末が同じでも、期限切れのアドレスを引き続き使える保証はありません。"
+        }
+      ],
+      "correct_option_ids": [
+        "true"
+      ],
+      "explanation": "DHCP ではアドレスの貸出期間をリースと呼びます。更新に一度失敗した時点と、更新できないまま期限を過ぎた時点を区別します。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "key",
+        "title": "アドレスを使える期間",
+        "items": [
+          [
+            "割り当て",
+            "貸出期間が始まる"
+          ],
+          [
+            "期限前",
+            "継続利用のため更新を試みる"
+          ],
+          [
+            "期限切れ",
+            "更新できなければ利用を停止"
+          ]
+        ]
+      },
+      "source": {
+        "title": "RFC 2131（1997年3月）",
+        "section": "§4.4.5 Reacquisition and expiration",
+        "checked_at": "2026-12-31",
+        "url": "https://www.rfc-editor.org/rfc/rfc2131#section-4.4.5"
+      },
+      "related_materials": [
+        {
+          "label": "ネットワーク実務ガイド 第1.3版",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-008",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク基礎",
+        "goal": "同一ネットワーク内と外への通信の違いから設定の確認箇所を絞る",
+        "scene": "支所の端末交換後の通信",
+        "mistake": "プリンターが使えれば別のネットワークにも届くと考える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "prompt": "別のネットワークへ通信を渡す設定を確かめるには、どれを隣の端末と比べますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "プリンターの用紙設定と印刷待ちの件数",
+          "rationale": "印刷の処理状況は分かりますが、別のネットワークへの経路は分かりません。"
+        },
+        {
+          "id": "b",
+          "text": "利用者の所属と業務システムでの役割",
+          "rationale": "アプリの機能を使えるかの確認であり、通信の中継先は分かりません。"
+        },
+        {
+          "id": "c",
+          "text": "サブネットマスクと既定のゲートウェイ",
+          "rationale": "どこまでを同じネットワークとみなし、外部宛てをどこへ渡すかを確認できます。"
+        },
+        {
+          "id": "d",
+          "text": "名前解決に使うサーバーと検索用のドメイン名",
+          "rationale": "名前から宛先を調べる設定です。今回は宛先が既に判明しています。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "サブネットマスクは宛先が同じネットワーク内かを判断するために使います。個別の経路がなければ、別のネットワーク宛ての通信は通常、既定のゲートウェイへ渡します。設定の違いを調べ、原因は断定しません。",
+      "diagram": {
+        "kind": "branch",
+        "icon": "folder",
+        "title": "宛先による通信経路の違い",
+        "items": [
+          [
+            "同じネットワーク",
+            "プリンターに直接届ける"
+          ],
+          [
+            "別のネットワーク",
+            "ルーターを介して届ける"
+          ]
+        ]
+      },
+      "source": {
+        "title": "RFC 1122（1989年10月）",
+        "section": "§3.3.1.1–2 Local/Remote Decision・Gateway Selection",
+        "checked_at": "2026-12-31",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122#section-3.3.1.1"
+      },
+      "related_materials": [
+        {
+          "label": "ネットワーク実務ガイド 第1.3版",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ],
+      "scenario": "支所で端末を交換しました。同じネットワーク内のプリンターは使えますが、別のネットワークにある複数の庁内サービスには届きません。隣の端末は正常です。両端末は同じ接続条件で、宛先の名前解決も正常です。"
+    },
+    {
+      "id": "arch-009",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク基礎",
+        "goal": "自動配布で受け取る通信設定と業務アプリの設定を区別する",
+        "scene": "庁舎移転後の自動設定",
+        "mistake": "アドレスが決まれば業務権限も決まると考える"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "prompt": "移転先で DHCP から受け取った内容と、移転先の設計書とを比べます。今回の２つの症状に直接関係する項目をすべて選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "別のネットワークへ転送するルーターのアドレス",
+          "rationale": "オプション 3 が伝える中継先です。"
+        },
+        {
+          "id": "b",
+          "text": "端末の時計を合わせる時刻サーバーのアドレス",
+          "rationale": "時計を合わせる相手です。今回確認する中継先や名前の問い合わせ先ではありません。"
+        },
+        {
+          "id": "c",
+          "text": "印刷ジョブを受け付けるプリントサーバーのアドレス",
+          "rationale": "印刷の依頼先であり、ほかの通信を中継するルーターや DNS の設定ではありません。"
+        },
+        {
+          "id": "d",
+          "text": "名前解決に使う DNS サーバーのアドレス",
+          "rationale": "DHCP のオプション 6 は、名前の問い合わせ先を指定します。"
+        }
+      ],
+      "correct_option_ids": [
+        "a",
+        "d"
+      ],
+      "explanation": "DHCP では端末自身の IP アドレス以外にも通信に必要な情報を配れます。受け取った内容を確認するときは、中継先と名前の問い合わせ先を分けて記録します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "list",
+        "title": "配られる２種類の宛先",
+        "items": [
+          [
+            "ルーター",
+            "別のネットワークへ中継する"
+          ],
+          [
+            "DNS サーバー",
+            "名前の問い合わせに答える"
+          ]
+        ]
+      },
+      "source": {
+        "title": "RFC 2132（1997年3月）",
+        "section": "§3.5 Router Option・§3.8 Domain Name Server Option",
+        "checked_at": "2026-12-31",
+        "url": "https://www.rfc-editor.org/rfc/rfc2132#section-3.5"
+      },
+      "related_materials": [
+        {
+          "label": "ネットワーク実務ガイド 第1.3版",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ],
+      "scenario": "庁舎移転後、新しい端末には IP アドレスが自動で割り当てられています。ところが、別のネットワークに接続できず、庁内のサーバー名からアドレスも引けません。この庁舎では DHCP で中継先と名前の問い合わせ先も設定しています。"
+    },
+    {
+      "id": "arch-010",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "通信の監視",
+        "goal": "経路変更で監視対象から外れる通信を特定する",
+        "scene": "Web会議の経路変更",
+        "mistake": "接続元が同じなら記録先も変わらないと考える"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "prompt": "経路変更後も通信の異常に気づけるよう、切り替え前に何を相談しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "共同の監視窓口で、従来の出口の記録を何日延長して保管するか。",
+          "rationale": "保存期間を延ばしても、従来の出口を通らない通信は記録されません。"
+        },
+        {
+          "id": "b",
+          "text": "新しい出口の通信記録をどこで取り、誰がいつ確認するか。",
+          "rationale": "経路が変わる通信について、記録と確認の担当を決められます。"
+        },
+        {
+          "id": "c",
+          "text": "会議の主催者が出席者の一覧をどの部署へ提出するか。",
+          "rationale": "参加記録と、出口で観測する通信の記録は別のものです。"
+        },
+        {
+          "id": "d",
+          "text": "従来の出口で会議サービスに割り当てる帯域をどれだけ減らすか。",
+          "rationale": "回線容量の調整では新しい出口での監視方法は決まりません。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "特定の通信を別の出口に振り分ける方式をローカルブレイクアウトといいます。新しい経路の記録が監視担当に届くことまで確認してから切り替えます。",
+      "diagram": {
+        "kind": "zones",
+        "icon": "alert",
+        "title": "監視担当が見ている出口はどこか",
+        "items": [
+          [
+            "従来の出口",
+            "共同窓口が監視"
+          ],
+          [
+            "会議用の出口",
+            "記録先と確認担当を決める"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド 第1.3版",
+        "section": "5.3 LGWAN-ASPとローカルブレイクアウト（LBO）の使い分け",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "ネットワーク実務ガイド 第1.3版",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ],
+      "scenario": "この市では集約した回線を通る通信だけを共同の監視窓口が確認しています。Web 会議だけは庁内の別の出口から直接クラウドにつなぐ計画です。会議サービスの利用は承認済みです。"
+    },
+    {
+      "id": "arch-011",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "認証と認可",
+        "goal": "本人確認と操作の許可を区別する",
+        "scene": "ログイン後の権限エラー",
+        "mistake": "ログインできることと承認できることを混同する"
+      },
+      "difficulty": "basic",
+      "type": "single_choice",
+      "shuffle_options": true,
+      "prompt": "職員本人の確認は成功しましたが、起案書を開くと「承認する権限がありません」と表示されます。承認操作を許すか決める処理はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "認証：操作する人が誰かを確かめる。",
+          "rationale": "本人確認の段階です。今回は既に成功しています。"
+        },
+        {
+          "id": "b",
+          "text": "暗号化：内容を第三者から読めなくする。",
+          "rationale": "情報を保護しますが、業務上の決裁権限は決めません。"
+        },
+        {
+          "id": "c",
+          "text": "監査：記録を調べ、操作が適切だったか確かめる。",
+          "rationale": "後から記録を点検することと、操作時に許可することは別です。"
+        },
+        {
+          "id": "d",
+          "text": "認可：その人に許された操作かどうかを判定する。",
+          "rationale": "承認機能を使える役割があるかを判断する処理です。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "認証では「誰か」、認可では「何をしてよいか」を確かめます。今回の照会では、まず承認担当としての申請内容とシステム上の役割を照合します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "key",
+        "title": "同じ職員でも操作によって結果は変わる",
+        "items": [
+          [
+            "認証",
+            "職員本人と確認できた"
+          ],
+          [
+            "認可",
+            "閲覧は可、承認は不可"
+          ]
+        ]
+      },
+      "source": {
+        "title": "NIST SP 800-53 Rev. 5（米国の参考資料）",
+        "section": "IA-2・AC-3",
+        "checked_at": "2026-12-31",
+        "url": "https://doi.org/10.6028/NIST.SP.800-53r5"
+      },
+      "related_materials": [
+        {
+          "label": "ネットワーク実務ガイド 第1.3版",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-012",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "バックアップ",
+        "goal": "保存処理の成功と復元の確認を区別する",
+        "scene": "バックアップの月例点検",
+        "mistake": "保存成功を復元試験の合格とする"
+      },
+      "difficulty": "applied",
+      "type": "true_false",
+      "shuffle_options": false,
+      "prompt": "毎晩のバックアップがすべて「成功」なら、その記録だけで、申請データを業務画面から読み出せる状態に戻せると判断できる。",
+      "options": [
+        {
+          "id": "true",
+          "text": "○（正しい）",
+          "rationale": "保存処理の記録から、復元したデータを業務画面で開けるかまでは判断できません。"
+        },
+        {
+          "id": "false",
+          "text": "×（誤り）",
+          "rationale": "保存と復元は別の作業です。復元したデータが業務で使えることも確認します。"
+        }
+      ],
+      "correct_option_ids": [
+        "false"
+      ],
+      "explanation": "例えば、許可された試験環境に検証用データを戻し、件数と代表的な申請内容を照合します。本番データを上書きせず、結果と所要時間を記録します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "folder",
+        "title": "バックアップの成功が示す範囲",
+        "items": [
+          [
+            "保存の結果",
+            "予定した処理が完了した"
+          ],
+          [
+            "復元の結果",
+            "元の内容を業務で使えると確認した"
+          ]
+        ]
+      },
+      "source": {
+        "title": "NIST SP 800-53 Rev. 5（米国の参考資料）",
+        "section": "CP-9(1)・CP-9(2)",
+        "checked_at": "2026-12-31",
+        "url": "https://doi.org/10.6028/NIST.SP.800-53r5"
+      },
+      "related_materials": [
+        {
+          "label": "ネットワーク実務ガイド 第1.3版",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-013",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "業務復旧",
+        "goal": "復旧までの時間と失われるデータの期間を別々に判定する",
+        "scene": "窓口再開の訓練結果",
+        "mistake": "早く再開できれば未復元の申請も少ないと考える"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "prompt": "窓口再開の訓練で、２つの目標を正しく評価した報告はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "再開に140分かかり、未復元分は50分間。両方とも未達。",
+          "rationale": "９時10分から数えると、停止前に業務が動いていた時間まで再開所要時間に含めてしまいます。"
+        },
+        {
+          "id": "b",
+          "text": "再開は２時間以内なので、未復元分を含めて両方とも達成。",
+          "rationale": "再開できても、９時10分から停止までの申請は戻っていません。"
+        },
+        {
+          "id": "c",
+          "text": "再開は90分で達成。未復元分は停止前の50分間で未達。",
+          "rationale": "停止から再開までと、戻せた最終時点から停止までを別々に計算しています。"
+        },
+        {
+          "id": "d",
+          "text": "再開は90分で達成。未復元分は再開までの90分間で未達。",
+          "rationale": "停止中の90分と、停止前に受け付けていたのに復元できない申請の期間を取り違えています。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "停止時刻を基準に、過去にどれだけさかのぼるかと、再開まで何分かかるかを分けます。今回は再開をさらに早めるより、失われる申請を減らす保存間隔や補完方法の見直しが必要です。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "folder",
+        "title": "停止時刻の前と後で測る",
+        "items": [
+          [
+            "９時10分",
+            "ここまでの記録を復元"
+          ],
+          [
+            "10時に停止",
+            "直前の50分間が未復元"
+          ],
+          [
+            "11時30分",
+            "停止から90分で再開"
+          ]
+        ]
+      },
+      "source": {
+        "title": "NIST SP 800-53 Rev. 5（米国の参考資料）",
+        "section": "CP-10（復旧目標の数値は架空）",
+        "checked_at": "2026-12-31",
+        "url": "https://doi.org/10.6028/NIST.SP.800-53r5"
+      },
+      "related_materials": [
+        {
+          "label": "ネットワーク実務ガイド 第1.3版",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        }
+      ],
+      "scenario": "窓口の停止を想定した訓練です。自庁の目標は「停止から２時間以内に再開」「停止直前の未復元分は30分以内」です。10時に停止し、11時30分に再開しました。戻せたのは９時10分までの記録で、その後も停止まで申請が続いていました。"
+    },
+    {
+      "id": "arch-014",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "アプリの更新",
+        "goal": "基本ソフトと閲覧ソフトの更新記録を区別する",
+        "scene": "窓口端末の月次点検",
+        "mistake": "基本ソフトの更新日を閲覧ソフトの更新日として転記する"
+      },
+      "difficulty": "basic",
+      "type": "true_false",
+      "shuffle_options": false,
+      "prompt": "窓口端末で基本ソフト（OS）の更新に成功した記録があれば、別に導入した PDF 閲覧ソフトも同じ日に更新済みと記録できる。",
+      "options": [
+        {
+          "id": "true",
+          "text": "○（正しい）",
+          "rationale": "OS の記録には、別に導入した閲覧ソフトの更新結果が示されていません。"
+        },
+        {
+          "id": "false",
+          "text": "×（誤り）",
+          "rationale": "製品ごとに更新の仕組みが異なるため、閲覧ソフトの版を別に確認します。"
+        }
+      ],
+      "correct_option_ids": [
+        "false"
+      ],
+      "explanation": "同じ端末でも、OS と閲覧ソフトの更新日は異なることがあります。点検表では製品ごとに欄を分け、確認できた版を記入します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "list",
+        "title": "製品ごとに分ける更新記録",
+        "items": [
+          [
+            "OS",
+            "OS の更新履歴を確認"
+          ],
+          [
+            "閲覧ソフト",
+            "端末に入っている版を確認"
+          ]
+        ]
+      },
+      "source": {
+        "title": "閉域環境セキュリティ実践研究ガイド 第1.2版",
+        "section": "3.2 サードパーティ製クライアントアプリと非 OS 領域の盲点",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "閉域環境の実践ガイド 第1.2版",
+          "href": "../research/closed-network/2026/09_closed-network-security-practical-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-015",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "更新後の確認",
+        "goal": "ブラウザを再起動する理由を説明する",
+        "scene": "窓口業務終了後の端末点検",
+        "mistake": "更新通知が出た時点で開いている画面も新版に切り替わったと考える"
+      },
+      "difficulty": "basic",
+      "type": "true_false",
+      "shuffle_options": false,
+      "prompt": "Chrome の更新がダウンロードされても、再起動するまで旧版が動き続けることがある。業務の区切りにブラウザを再起動し、版を確認する。",
+      "options": [
+        {
+          "id": "true",
+          "text": "○（正しい）",
+          "rationale": "更新を受け取っても、起動中のブラウザは旧版のまま動くことがあります。"
+        },
+        {
+          "id": "false",
+          "text": "×（誤り）",
+          "rationale": "更新を受け取った記録だけでは、現在使っている版を確かめられません。"
+        }
+      ],
+      "correct_option_ids": [
+        "true"
+      ],
+      "explanation": "窓口担当と相談し、入力中の作業を終えてからブラウザを再起動できる時間を決めます。起動し直したブラウザの版を更新予定の版と照合します。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "list",
+        "title": "ブラウザの更新を確かめる順序",
+        "items": [
+          [
+            "業務中",
+            "入力中の作業を終える"
+          ],
+          [
+            "業務の区切り",
+            "ブラウザを再起動"
+          ],
+          [
+            "再起動後",
+            "予定の版と照合"
+          ]
+        ]
+      },
+      "source": {
+        "title": "Google Chrome ヘルプ",
+        "section": "Google Chrome を更新する",
+        "checked_at": "2026-12-31",
+        "url": "https://support.google.com/chrome/answer/95414?hl=ja"
+      },
+      "related_materials": [
+        {
+          "label": "閉域環境の更新運用 第1.1版",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-016",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "端末の標準構成",
+        "goal": "標準機能で代替できるソフトを削除候補に挙げる",
+        "scene": "支所端末の入れ替え準備",
+        "mistake": "従来の構成を業務ごとの必要性を調べずに引き継ぐ"
+      },
+      "difficulty": "basic",
+      "type": "single_choice",
+      "shuffle_options": true,
+      "prompt": "支所の端末には帳票を見るためだけに専用ソフトが入っています。更新の手間を減らすため、このソフトを削除候補にできるか判断する材料として最も適切なのはどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "導入から長く、担当者が操作に慣れている。",
+          "rationale": "利用年数からは、削除した後も業務を続けられるか分かりません。"
+        },
+        {
+          "id": "b",
+          "text": "更新が頻繁で、配布に時間がかかっている。",
+          "rationale": "手間の大きさは分かりますが、代わりの手段を確認できていません。"
+        },
+        {
+          "id": "c",
+          "text": "必要な帳票を端末の標準機能で表示、印刷できた。",
+          "rationale": "業務で使う機能を標準機能で代替できると判断する材料になります。"
+        },
+        {
+          "id": "d",
+          "text": "全庁の利用者は少なく、支所に利用が集中している。",
+          "rationale": "全庁での利用者が少なくても、支所の業務には必要な場合があります。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "支所の担当者と、普段使う帳票で表示や印刷を試します。標準機能で足りる端末では、次回の入れ替え時に閲覧ソフトを共通の構成から外す案を検討できます。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "folder",
+        "title": "削除候補の選び方",
+        "items": [
+          [
+            "用途",
+            "支所で使う機能を聞く"
+          ],
+          [
+            "代替",
+            "標準機能で帳票を試す"
+          ],
+          [
+            "対象",
+            "代替できた端末を選ぶ"
+          ]
+        ]
+      },
+      "source": {
+        "title": "閉域環境のパッチ・更新運用 実践ガイド 第1.1版",
+        "section": "5. 明日から始める更新運用チェックリスト（独自提案）",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "閉域環境の更新運用 第1.1版",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-017",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "隔離環境の更新準備",
+        "goal": "更新の説明情報と更新ファイル本体の違いを見分ける",
+        "scene": "隔離した配布サーバへの搬入",
+        "mistake": "更新名が一覧に載れば本体も移ったと考える"
+      },
+      "difficulty": "applied",
+      "type": "single_choice",
+      "shuffle_options": true,
+      "prompt": "外部と接続しない既存の Windows 更新用サーバ（WSUS）へ、更新名などの説明情報だけを移しました。新しい更新名が一覧に出た後、配布の準備として何を確認しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "説明情報をもう一度移し、一覧の件数が変わらないか確認する。",
+          "rationale": "説明情報を繰り返し移しても、更新ファイル本体は移りません。"
+        },
+        {
+          "id": "b",
+          "text": "更新ファイル本体も別にコピーし、必要なファイルがそろったか確認する。",
+          "rationale": "切断した構成では説明情報とは別に、配布するファイル本体を用意します。"
+        },
+        {
+          "id": "c",
+          "text": "更新名を台帳に転記し、対象端末の登録台数と照合する。",
+          "rationale": "対象台数を把握しても、配布する本体があるかは分かりません。"
+        },
+        {
+          "id": "d",
+          "text": "更新の承認画面を開き、予定した製品名と分類が表示されるか確認する。",
+          "rationale": "製品名や分類は説明情報なので、本体がなくても確認できます。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "更新の一覧は、配布するファイルの保管状況とは別です。搬入の記録を説明情報と本体に分けると、片方の作業漏れを見つけられます。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "folder",
+        "title": "切断した WSUS に移すもの",
+        "items": [
+          [
+            "説明情報",
+            "更新名や分類など"
+          ],
+          [
+            "ファイル本体",
+            "端末に配布するデータ"
+          ]
+        ]
+      },
+      "source": {
+        "title": "Microsoft Learn",
+        "section": "Set Up a Disconnected Network（WSUS）",
+        "checked_at": "2026-12-31",
+        "url": "https://learn.microsoft.com/ja-jp/security-updates/windowsupdateservices/21743274"
+      },
+      "related_materials": [
+        {
+          "label": "閉域環境の更新運用 第1.1版",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "arch-018",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "配布前の条件確認",
+        "goal": "端末ごとに異なる更新条件を事前に確認する",
+        "scene": "閲覧ソフトの一括配布準備",
+        "mistake": "同じ機種なら更新条件も同じだと見なす"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "prompt": "閲覧ソフトの更新条件を満たす端末を選ぶために、確認することをすべて選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "各端末の閲覧ソフトの版が、更新に必要な旧版に該当するか。",
+          "rationale": "導入時期が違うため、必要な版が入っていない端末を区別します。"
+        },
+        {
+          "id": "b",
+          "text": "配布サーバの空き容量が、全端末の作業用容量の合計を超えるか。",
+          "rationale": "サーバに空きがあっても、端末側の作業領域には使えません。"
+        },
+        {
+          "id": "c",
+          "text": "支所の代表端末の購入時期が、ほかの端末と同じ年度か。",
+          "rationale": "購入年度が同じでも、現在の版や空き容量は異なります。"
+        },
+        {
+          "id": "d",
+          "text": "各端末の空き容量が、更新作業に必要な量を満たすか。",
+          "rationale": "端末ごとに使用量が異なるため、容量不足の端末を配布前に分けられます。"
+        }
+      ],
+      "correct_option_ids": [
+        "a",
+        "d"
+      ],
+      "explanation": "端末ごとに現在の版と空き容量を調べ、更新の前提条件と照合します。条件を満たす端末のうち少数で先に試してから、配布先を広げます。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "list",
+        "title": "配布先ごとの確認項目",
+        "items": [
+          [
+            "現在の版",
+            "更新を始められる版か"
+          ],
+          [
+            "空き容量",
+            "作業に必要な量があるか"
+          ]
+        ]
+      },
+      "source": {
+        "title": "閉域環境のパッチ・更新運用 実践ガイド 第1.1版",
+        "section": "3.2 LBO 許可リスト vs 資産管理ツール一括配布の判断基準",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "閉域環境の更新運用 第1.1版",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html"
+        }
+      ],
+      "scenario": "町内の各支所で、同じ機種の窓口端末に閲覧ソフトの更新を配布します。更新には指定の旧版と作業用の空き容量が必要です。支所ごとに導入時期と端末の使用状況が違います。"
+    },
+    {
+      "id": "arch-019",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "機器の保守記録",
+        "goal": "機器の更新作業を後から確かめられる記録を選ぶ",
+        "scene": "サーバ保守後の台帳記入",
+        "mistake": "作業予定や入手したファイルの版を実績として残す"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "prompt": "遠隔管理装置の更新実績として台帳に残す内容をすべて選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "作業後に装置の画面で確認した制御ソフトの版。",
+          "rationale": "その装置に実際に反映された版を記録できます。"
+        },
+        {
+          "id": "b",
+          "text": "実際に更新した日と作業を行った担当者の名前。",
+          "rationale": "作業の時期と、結果を問い合わせる相手を特定できます。"
+        },
+        {
+          "id": "c",
+          "text": "更新ファイルの取得日を装置への適用日として記入したもの。",
+          "rationale": "取得日と装置に適用した日は一致するとは限りません。"
+        },
+        {
+          "id": "d",
+          "text": "更新後に装置の起動や監視の状態を確かめた結果。",
+          "rationale": "版が変わったことに加えて、動作に異常がなかったかを引き継げます。"
+        }
+      ],
+      "correct_option_ids": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "保守担当は装置に表示された版、適用日、作業者、動作確認の結果を管理番号ごとに記録します。ファイルを入手した日は、実際の適用日と分けます。",
+      "diagram": {
+        "kind": "report",
+        "icon": "list",
+        "title": "保守後に残す実績",
+        "items": [
+          [
+            "対象",
+            "管理番号と更新後の版"
+          ],
+          [
+            "作業",
+            "適用日と作業者"
+          ],
+          [
+            "結果",
+            "起動や監視の状態"
+          ]
+        ]
+      },
+      "source": {
+        "title": "閉域環境のパッチ・更新運用 実践ガイド 第1.1版",
+        "section": "4.1 閉域 NW・BMC 更新の 5 ステップ標準手順",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "閉域環境の更新運用 第1.1版",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html"
+        }
+      ],
+      "scenario": "市のサーバに備わる遠隔管理装置（BMC）の制御ソフトを更新しました。機器の管理番号は台帳に登録済みです。保守担当が作業後の実績欄を記入します。"
+    },
+    {
+      "id": "arch-020",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "端末台帳の照合",
+        "goal": "入れ替え後の端末を管理番号で照合して未確認分を特定する",
+        "scene": "窓口端末の交換後の月次報告",
+        "mistake": "台帳と報告の合計台数が一致すれば全台完了と扱う"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "prompt": "端末の交換後、更新済み一覧と現行台帳の差をどう扱いますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "どちらも 3 台なので、現行端末はすべて更新済みとする。",
+          "rationale": "台数が一致していても、一覧には撤去済みの端末が含まれます。"
+        },
+        {
+          "id": "b",
+          "text": "同じ窓口で使うため、「い」の結果を「え」に引き継ぐ。",
+          "rationale": "設置場所が同じでも、交換前の端末の結果は交換後の端末には使えません。"
+        },
+        {
+          "id": "c",
+          "text": "「え」は更新に失敗したと記録し、再配布の予定を立てる。",
+          "rationale": "記録がないだけでは、更新に失敗したのか報告が漏れたのか分かりません。"
+        },
+        {
+          "id": "d",
+          "text": "「え」を未確認とし、担当と期限を決めて「え」の適用記録を調べる。",
+          "rationale": "現行台帳にだけある端末を特定し、実際の状態を確認できます。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "現行台帳と更新済み一覧で管理番号が一致するのは「あ、う」です。「え」は端末の版や適用記録を確認できるまで、更新済みにも失敗にも数えません。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "list",
+        "title": "管理番号で見た照合結果",
+        "items": [
+          [
+            "あ、う",
+            "現行台帳と報告に記載"
+          ],
+          [
+            "い",
+            "撤去済みで報告に記載"
+          ],
+          [
+            "え",
+            "現行台帳にだけ記載"
+          ]
+        ]
+      },
+      "source": {
+        "title": "閉域環境セキュリティ実践研究ガイド 第1.2版",
+        "section": "6. 自庁で最初に確認すること（独自提案）",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "閉域環境の実践ガイド 第1.2版",
+          "href": "../research/closed-network/2026/09_closed-network-security-practical-guide.html"
+        }
+      ],
+      "scenario": "架空の町の窓口で、端末「い」を撤去し、端末「え」に交換しました。現行台帳は「あ、う、え」、今月の更新済み一覧は「あ、い、う」です。「え」の適用記録は手元にありません。"
+    },
+    {
+      "id": "arch-021",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "更新ファイルの照合",
+        "goal": "搬入後に照合値が一致しない更新ファイルの配布を止める",
+        "scene": "隔離環境への更新ファイル搬入",
+        "mistake": "搬入前の照合結果を搬入後にもそのまま使う"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "prompt": "搬入後に照合値が変わった更新ファイルを、配布担当はどう扱いますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "変換の記録を添え、搬入前に一致した値を根拠に配布する。",
+          "rationale": "変換の記録では、搬入後のファイルが提供元の原本と同じとは確認できません。"
+        },
+        {
+          "id": "b",
+          "text": "配布を止め、原本を変えずに搬入できる承認済みの方法を管理者に確認する。",
+          "rationale": "原本を保てる方法で搬入し直し、配布前に提供元の値と照合できます。"
+        },
+        {
+          "id": "c",
+          "text": "搬入後の値を新しい基準として登録し、再計算で一致すれば配布する。",
+          "rationale": "同じファイルから計算し直しても、提供元の原本と一致する証拠にはなりません。"
+        },
+        {
+          "id": "d",
+          "text": "検証端末に先に適用し、予定の版が表示されれば残りにも配布する。",
+          "rationale": "版の表示は動作確認の一部で、原本との不一致を解消できません。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "照合値が一致しない段階では、変換だけが原因とは断定できません。管理者と搬入方法を見直し、再搬入後に信頼できる提供元の値と比較します。",
+      "diagram": {
+        "kind": "branch",
+        "icon": "alert",
+        "title": "搬入後に照合値が異なるとき",
+        "items": [
+          [
+            "不一致",
+            "配布を止める"
+          ],
+          [
+            "再搬入前",
+            "承認済みの代替手順を確認"
+          ],
+          [
+            "再搬入後",
+            "提供元の値と再照合"
+          ]
+        ]
+      },
+      "source": {
+        "title": "閉域環境のパッチ・更新運用 実践ガイド 第1.1版",
+        "section": "2.3 切断ネットワーク WSUS と LBO 許可エンドポイントの実務要点",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "閉域環境の更新運用 第1.1版",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html"
+        }
+      ],
+      "scenario": "市では、外部と接続しない更新用サーバにファイルを搬入しました。ファイルの内容から計算する照合値は、搬入前には提供元の値と一致しましたが、搬入後は一致しません。搬入時に形式を変換した記録があります。"
+    },
+    {
+      "id": "arch-022",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "保守作業の判断期限",
+        "goal": "旧版に戻せない機器の代替手段と切替判断の期限を決める",
+        "scene": "閉庁中の機器更新計画",
+        "mistake": "作業終了時刻まで更新を試し続ける計画を立てる"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "prompt": "旧版に戻せない機器の更新前に、作業計画をどう組みますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "代替機を予約し、交換と動作確認の時間を差し引いて切替判断の期限を決める。",
+          "rationale": "判断の後に必要な作業を、開庁までの時間に組み込めます。"
+        },
+        {
+          "id": "b",
+          "text": "代替機を予約し、開庁時点で機器が動かなければ交換を判断する。",
+          "rationale": "開庁時に判断すると、交換と動作確認が開庁後に残ります。"
+        },
+        {
+          "id": "c",
+          "text": "通常の更新にかかる時間から開始時刻を決め、失敗後に代替機の予約を始める。",
+          "rationale": "失敗してからでは、代替機の確保や交換に必要な時間を見込めません。"
+        },
+        {
+          "id": "d",
+          "text": "旧版のファイルを現地に用意し、失敗したら旧版に戻す時間を確保する。",
+          "rationale": "この機器ではファイルを用意しても旧版に戻せません。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "旧版に戻せない機器では、更新がうまくいかない場合に使える代替機を先に確保します。開庁時刻から交換と動作確認にかかる時間を逆算し、いつまでに切り替えを判断するかを決めます。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "alert",
+        "title": "開庁から逆算する保守計画",
+        "items": [
+          [
+            "作業前",
+            "代替機を確保"
+          ],
+          [
+            "判断期限",
+            "交換に移るか決定"
+          ],
+          [
+            "開庁まで",
+            "交換と動作確認を終える"
+          ]
+        ]
+      },
+      "source": {
+        "title": "閉域環境のパッチ・更新運用 実践ガイド 第1.1版",
+        "section": "4.1 閉域 NW・BMC 更新の 5 ステップ標準手順",
+        "checked_at": "2026-12-31"
+      },
+      "related_materials": [
+        {
+          "label": "閉域環境の更新運用 第1.1版",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html"
+        }
+      ],
+      "scenario": "町の窓口業務に使う機器の制御ソフトを閉庁中に更新します。メーカーの説明では更新後に旧版へ戻せません。代替機は予約できますが、交換と動作確認には時間がかかります。開庁までに業務を再開する計画です。"
     }
   ]
 }

@@ -18,31 +18,46 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 #### セキュリティ研修（一般職員向け）
 
-- **令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.2・全21枚）｜表紙＋本文01〜20**
+- **令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.4・全21枚）｜表紙＋本文01〜20**
   所要時間の目安は個人受講で25〜35分、実演・自己点検込みで約45分です。
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common_view.html)（研修投影・閲覧用）
   - [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common.html)（ツールバーの「編集」ボタンで簡易エディターを起動し、自団体向けにカスタマイズ可能）
   - [利用手順（README_JA.txt）](docs/training/general/2026/README_JA.txt)
   - [出典・確認状況](docs/training/general/2026/SOURCES.md) ／ [変更履歴](docs/training/general/2026/CHANGELOG.md)
 
-#### セキュリティ研修　管理職向け・標準版 v1.1
+#### セキュリティ研修　管理職向け・標準版 v1.2
 
 - **令和8年度 管理職向け情報セキュリティ研修（全国自治体共通版・全21枚）**
-  部長級・課長級等が単独で受講できます。所要時間の目安は個人受講で20〜30分、事例検討などの演習込みで約45分です。編集可能版では、事故時の報告先や役割分担を自団体の手順に合わせて変更できます。
+  部長級・課長級等が、無料フォームの利用相談、異動後の権限点検、誤送信の第一報を例に、部下への指示と完了確認を練習できます。所要時間の目安は個人受講で20〜30分、演習込みで約45分です。編集可能版では、事故時の報告先や役割分担を自団体の手順に合わせて変更できます。
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/management/2026/R8_management.html)
   - [利用手順](docs/training/management/2026/README_JA.txt) ／ [出典・確認状況](docs/training/management/2026/SOURCES.md) ／ [変更履歴](docs/training/management/2026/CHANGELOG.md)
 
-#### セキュリティ研修　テーマ別（AI脆弱性診断・公開版 v1.1）
+#### 新入職員向けICT・情報セキュリティ基礎研修　全国共通版 v1.1
 
-- **自治体のためのAI脆弱性診断 実践研修スライド（公開版 v1.1・全25枚：本編23枚＋用語解説付録2枚）**
-  自治体支援アドバイザー・情報システム担当・管理職向けに、AI脆弱性診断の仕組み、優先順位付け、契約・TCO、A市ケーススタディ演習、専門用語解説までをまとめた標準教材です（完全オフライン動作）。編集可能版では団体名や連絡先等を自団体向けに調整できます。
+住民の情報を預かる責任を、名簿の取り扱いやメールの誤送信など身近な事例から学びます。どの版でも、共有前に相談する場面を考え、事故に気づいたときの第一報を練習できます。
+
+| 版 | 講義時間の目安（実測前） | 巻末を含む枚数 | 主な内容 | スライド・利用手順 |
+|---|---:|---:|---|---|
+| フル版 | 約120分 | 65枚 | パソコンの基本操作、三層分離の経路図、執務室の間違い探しまで | [閲覧版](https://lgug-jp.github.io/lg-security-lab/training/newcomer/2026/full/R8_newcomer_security_view.html) ／ [編集可能版](https://lgug-jp.github.io/lg-security-lab/training/newcomer/2026/full/R8_newcomer_security.html) ／ [利用手順](docs/training/newcomer/2026/full/README_JA.txt) |
+| 短縮版 | 約60分 | 46枚 | ファイルやメールの扱いと自治体ネットワークの基本 | [閲覧版](https://lgug-jp.github.io/lg-security-lab/training/newcomer/2026/short/R8_newcomer_security_view.html) ／ [編集可能版](https://lgug-jp.github.io/lg-security-lab/training/newcomer/2026/short/R8_newcomer_security.html) ／ [利用手順](docs/training/newcomer/2026/short/README_JA.txt) |
+| 要点版 | 約30分 | 33枚 | 情報の共有可否の判断と事故時の初動 | [閲覧版](https://lgug-jp.github.io/lg-security-lab/training/newcomer/2026/essentials/R8_newcomer_security_view.html) ／ [編集可能版](https://lgug-jp.github.io/lg-security-lab/training/newcomer/2026/essentials/R8_newcomer_security.html) ／ [利用手順](docs/training/newcomer/2026/essentials/README_JA.txt) |
+
+- [出典・確認状況](docs/training/newcomer/2026/full/SOURCES.md) ／ [変更履歴](docs/training/newcomer/2026/full/CHANGELOG.md) ／ [ライセンス通知](docs/training/newcomer/2026/full/licenses/) は3版共通です。再配布時は各版に同梱の通知を添えてください。
+- 一般職員・管理職・新入職員向けの標準版PDF（16:9）は、ポータルの各教材の「詳細・配布物」→「PDFをダウンロード」から取得できます。リンクがない場合や編集後は、閲覧版の「印刷」から保存してください。
+- PDFのURLは再公開時に変わることがあります。共有するときは、[研修一覧](https://lgug-jp.github.io/lg-security-lab/#catalog?type=training)のURLと教材名・版（新入職員向けは所要時間も）をお知らせください。
+
+#### セキュリティ研修　テーマ別（AI脆弱性診断・公開版 v1.2）
+
+- **自治体のためのAI脆弱性診断 実践研修スライド（公開版 v1.2・全25枚：本編23枚＋用語解説付録2枚）**
+  自治体支援アドバイザー・情報システム担当・管理職向けのオフライン教材です。AI脆弱性診断の仕組みや契約、総コストを学び、架空のA市への返答と管理職への報告を5行のメモにまとめます。編集可能版では団体名や連絡先等を調整できます。
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training_view.html) ／ [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/topics/ai-vulnerability/2026/ai-vulnerability-training.html)
   - [利用手順](docs/training/topics/ai-vulnerability/2026/README_JA.txt) ／ [出典・確認状況](docs/training/topics/ai-vulnerability/2026/SOURCES.md) ／ [変更履歴](docs/training/topics/ai-vulnerability/2026/CHANGELOG.md)
 
-#### eラーニング・理解度テスト（共通基盤 v1.0）
+#### eラーニング・理解度テスト（共通基盤 v1.3）
 
-- **[自治体情報セキュリティ 理解度テスト](https://lgug-jp.github.io/lg-security-lab/quiz/)**（初期問題バンク20問・4ジャンル）
+- **[自治体情報セキュリティ 理解度テスト](https://lgug-jp.github.io/lg-security-lab/quiz/)**（全110問・4ジャンル、図解付き、1回最大50問）
   対象者・複数ジャンル・難易度・出題数を選んで受験できる自己学習・理解確認ツールです。学習モード（1問ずつ解説）とテストモード（一括採点）、誤答のみ再出題、A4印刷、オプトイン学習履歴保存に対応しています（外部通信なし・GitHub Pages／庁内Webサーバー／ローカルHTTPサーバーで動作）。
+  - 同じ優先順位の候補から、学習目標が偏らないように出題します。作問時は対象者別の収録状況と類似問題の候補を確認できます。
   - [利用手順・検証ガイド（docs/quiz/README.md）](docs/quiz/README.md)
 
 #### 実務ガイド・解説（Markdown原本）
@@ -71,7 +86,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 以下の領域を段階的に整備する計画です。未着手のコンテンツは [ロードマップ](planning/roadmap.md) で管理しています。
 
-- **セキュリティ研修**：一般職員向け・管理職向け研修の継続更新、情報システム担当者向け研修、テーマ別研修（内部不正対策、ランサムウェア対策等）
+- **セキュリティ研修**：一般職員向け・管理職向け・新入職員向け研修の継続更新、情報システム担当者向け研修、テーマ別研修（内部不正対策、ランサムウェア対策等）
 - **自己点検**：情報セキュリティ自己点検シート、職員・所属・システム管理者向けの点検資料
 - **内部監査**：内部監査実施要領、監査チェックリスト、監査報告書、改善状況のフォローアップ資料
 - **実務支援ツール**：システム管理台帳、インシデント対応支援、その他の情報セキュリティ関連実務支援ツール
@@ -85,8 +100,8 @@ AI脆弱性診断は、これらの分類を横断するテーマ別コンテン
 
 ### 1. そのまま研修で使う
 
-1. ポータルサイトから対象の閲覧版（一般職員向け `R8_security_common_view.html`、管理職向け `R8_management_view.html`） を開くか、端末に保存して Edge または Chrome で開きます。
-2. 左右の矢印キーや `Space` でページ移動・段階表示、`Home` で表紙、`End` でまとめへ移動でき、上部ツールバーから全画面表示や縦スクロール表示にも切り替えられます。
+1. ポータルサイトから対象の研修の閲覧版を開くか、端末に保存して Edge または Chrome で開きます。
+2. 左右の矢印キーや `Space` でページ移動・段階表示、`Home` で表紙、`End` で最終ページへ移動でき、上部ツールバーから全画面表示や縦スクロール表示にも切り替えられます。
 3. 研修スライドの表示にインターネット接続は不要です（閉域環境でも動作します）。
 
 #### 図や文章が最初からすべて表示されるとき
@@ -103,14 +118,14 @@ AI脆弱性診断は、これらの分類を横断するテーマ別コンテン
 
 ### 2. 所属自治体に合わせてカスタマイズする
 
-1. 編集可能版（一般職員向け `R8_security_common.html`、管理職向け `R8_management.html`）を端末に保存してブラウザで開き、ツールバーの「編集」ボタンで簡易エディターを起動します。
-2. 団体名、報告先や初動の手順（一般職員向け20ページ、管理職向け18ページ）、庁内ルールやツール利用範囲などを書き換えます。
+1. 「詳細・配布物」から編集可能版を端末に保存してブラウザで開き、ツールバーの「編集」ボタンで簡易エディターを起動します。
+2. 団体名、報告先や初動の手順（一般職員向け20ページ、管理職向け18ページ）、庁内ルールやツール利用範囲などを書き換えます。新入職員向けは「構成」で第8章の事例を差し替えたり、非表示にしたりできます。
 3. 「コピーを取得」で再編集用 HTML を保存し、「配布用を出力」で編集機能を除いた閲覧用 HTML を出力します。
-4. PDF で配布する場合は、出力した閲覧用 HTML をブラウザで開き、上部ツールバーの「印刷」（または `Ctrl + P`、背景のグラフィックを有効、ヘッダー・フッターをオフ）で PDF として保存します。表紙を含む研修21ページと末尾に自動出力される「出典・権利」1ページ（計22ページ）を一緒に配布してください。
+4. PDF で配布する場合は、出力した閲覧用 HTML をブラウザで開き、上部ツールバーの「印刷」（または `Ctrl + P`、背景のグラフィックを有効、ヘッダー・フッターをオフ）で PDF として保存します。表紙から末尾の「出典・権利」までを一緒に配布してください。一般職員向け・管理職向けの標準構成は各22ページです。
 
 HTML は上部ツールバーの「出典・権利」ボタンで配布元と利用条件を確認できます。権利表示のない旧ファイルをお持ちの場合は、再配布前に上記リンクから取得し直してください。
 
-詳しい操作は [一般職員向けの利用手順](docs/training/general/2026/README_JA.txt) または [管理職向けの利用手順](docs/training/management/2026/README_JA.txt) を参照してください。
+詳しい操作は [一般職員向けの利用手順](docs/training/general/2026/README_JA.txt)、[管理職向けの利用手順](docs/training/management/2026/README_JA.txt)、上の表にある新入職員向け各版の利用手順を参照してください。
 
 ### 3. ポータル・理解度テストを手元（ローカル）で確認する
 
@@ -144,10 +159,11 @@ lg-security-lab/
 │   ├── index.html                  # ポータルサイト
 │   ├── assets/                     # ポータル用スタイル・スクリプト
 │   ├── training/
-│   │   ├── management/2026/        # 令和8年度 管理職向け研修（標準版 v1.1）
-│   │   ├── topics/ai-vulnerability/2026/ # AI脆弱性診断 実践研修（公開版 v1.1）
+│   │   ├── management/2026/        # 令和8年度 管理職向け研修（標準版 v1.2）
+│   │   ├── newcomer/2026/          # 新入職員向け基礎研修 v1.1（full・short・essentials）
+│   │   ├── topics/ai-vulnerability/2026/ # AI脆弱性診断 実践研修（公開版 v1.2）
 │   │   └── general/
-│   │       └── 2026/               # 令和8年度 一般職員向け研修（全国自治体共通版 v1.2）
+│   │       └── 2026/               # 令和8年度 一般職員向け研修（全国自治体共通版 v1.4）
 │   ├── guides/                     # 公開済み実務ガイド（Markdown原本・HTML閲覧版）
 │   │   ├── ai-vulnerability/
 │   │   ├── architecture/

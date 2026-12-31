@@ -1,6 +1,7 @@
 name: Verify Portal & Quiz
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
   push:
@@ -12,33 +13,141 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      pdf: ${{ steps.scope.outputs.pdf }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
+      - name: Select checks
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PAGES_ENABLED: ${{ vars.TRAINING_PDF_PAGES }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/scripts/verification_scope.py | tee -a "$GITHUB_OUTPUT"
+        shell: bash
+
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        if: steps.scope.outputs.portal == 'true' || steps.scope.outputs.quiz == 'true'
+        uses: actions/setup-node@v6
         with:
           node-version: "22"
+          package-manager-cache: false
 
-      - name: Validate portal catalog and files
-        run: python3 tools/portal/build.py --check
+      - name: Validate catalog, quiz data and linked files
+        if: steps.scope.outputs.links == 'true'
+        run: |
+          python3 tools/portal/build.py --check
+          python3 tools/quiz/validate.py
 
       - name: Run portal Python unit tests
+        if: steps.scope.outputs.portal == 'true'
         run: python3 -m unittest discover -s tools/portal -p "test_*.py" -v
 
       - name: Run portal ES Modules unit tests
+        if: steps.scope.outputs.portal == 'true'
         run: node --test tools/portal/test_portal_modules.mjs
 
-      - name: Validate quiz bank and run engine tests
+      - name: Run quiz tests
+        if: steps.scope.outputs.quiz == 'true'
         run: |
-          python3 tools/quiz/validate.py
-          node --test tools/quiz/test_engine.mjs
+          python3 -m unittest discover -s tools/quiz -p test_quiz.py -v
+          node --test tools/quiz/test_engine.mjs tools/quiz/test_exporter.mjs
 
       - name: Run lab reporting unit tests
+        if: steps.scope.outputs.lab == 'true'
         run: python3 -m unittest discover -s lab/closed-network-sbom-offline -p "test_*.py" -v
+
+  pages-build:
+    needs: verify
+    # Scan history and docs even if scope selection or a test failed.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install verified Gitleaks and check history and docs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          file=gitleaks_8.30.1_linux_x64.tar.gz
+          curl --fail --location --retry 3 "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$file" -o "$RUNNER_TEMP/$file"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/$file" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" gitleaks
+          export PATH="$RUNNER_TEMP:$PATH"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then BASE="$(git rev-parse HEAD^)"; fi
+          test -n "$BASE"
+          python tools/check_publication.py --base "$BASE"
+          test "${{ needs.verify.result }}" = success
+      - name: Set up Chromium and Noto Sans CJK JP
+        if: needs.verify.outputs.pdf == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk fonts-liberation poppler-utils
+          python -m pip install playwright==1.57.0 pypdf==6.21.4
+          python -m playwright install --with-deps chromium
+          export FONTCONFIG_FILE="$PWD/tools/training_pdf/fonts.conf"
+          echo "FONTCONFIG_FILE=$FONTCONFIG_FILE" >> "$GITHUB_ENV"
+          fc-match -f '%{family}' 'sans-serif:lang=ja:charset=65e5' | grep -F 'Noto Sans CJK JP'
+      - name: Test zero, partial and full PDF availability
+        if: needs.verify.outputs.pdf == 'true'
+        run: python -m unittest discover -s tools/training_pdf -p 'test_build.py' -k TestStaging -b -v
+      - name: Generate five editions, inspect and stage Pages
+        if: needs.verify.outputs.pdf == 'true'
+        run: python tools/training_pdf/stage.py "$RUNNER_TEMP/site"
+      - name: Save PDF proofs for review
+        if: needs.verify.outputs.pdf == 'true' && (github.event_name == 'pull_request' || vars.TRAINING_PDF_PAGES != 'true')
+        uses: actions/upload-artifact@v7
+        with:
+          name: training-pdf-proofs
+          path: ${{ runner.temp }}/site/training/pdf/*.pdf
+          retention-days: 5
+          if-no-files-found: warn
+      - uses: actions/upload-pages-artifact@v5
+        if: needs.verify.outputs.pdf == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.TRAINING_PDF_PAGES == 'true'
+        with:
+          path: ${{ runner.temp }}/site
+          include-hidden-files: true
+
+  deploy:
+    needs: [verify, pages-build]
+    if: needs.verify.outputs.pdf == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.TRAINING_PDF_PAGES == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Reject superseded builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - id: deployment
+        uses: actions/deploy-pages@v5

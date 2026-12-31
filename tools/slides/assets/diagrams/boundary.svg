@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>庁舎と委託先の間にある管理の境界</title>
+<g transform="translate(18 9) scale(0.81)">
+<rect x="8" y="39" width="84" height="46" rx="5" fill="#d9f6ee"/>
+<rect x="33" y="15" width="34" height="70" rx="5" fill="#ffffff"/>
+<circle cx="50" cy="32" r="10" fill="#ffbc57"/>
+<path d="M50 26V32H55M17 51H24M17 65H24M76 51H83M76 65H83M4 86H96" fill="none"/>
+<rect x="42" y="63" width="16" height="22" rx="1" fill="#86baff"/>
+</g>
+<path d="M120 8V20M120 32V44M120 56V68M120 80V92" fill="none"/>
+<g transform="translate(141 9) scale(0.81)">
+<rect x="16" y="22" width="44" height="66" rx="5" fill="#ffffff"/>
+<rect x="55" y="43" width="31" height="45" rx="5" fill="#86baff"/>
+<path d="M27 37H47M27 50H47M27 63H47M66 56H75M66 69H75M10 88H92" fill="none"/>
+<rect x="30" y="74" width="13" height="14" rx="1" fill="#d9f6ee"/>
+</g>
+</svg>

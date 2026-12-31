@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>文書を拡大して確認する様子</title>
+<g transform="translate(-5 2) scale(0.9)">
+<path d="M21 7H62L80 25V93H21ZM62 7V25H80" fill="#ffffff"/>
+<path d="M32 38H68M32 53H68" fill="none"/>
+</g>
+<path d="M69 69L88 88L93 83L74 64Z" fill="#ffbc57"/>
+<circle cx="58" cy="53" r="21" fill="#d9f6ee"/>
+<path d="M48 54L55 61L68 46" fill="none"/>
+</svg>

@@ -1,0 +1,67 @@
+<style>
+  .n27-inbox { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75em; font-size:24px; line-height:1.32; }
+  .n27-row { min-width:0; overflow-wrap:anywhere; --cue:#913d00; --paper:#fff0ce; }
+  .n27-row:last-child { --cue:#00685f; --paper:#e6f5f3; }
+  .n27-letter { display:grid; grid-template-rows:auto 3.45em 3.6em 3.45em; border:2px solid #13344a; border-radius:.45em; }
+  .n27-letter > div { padding:.3em .55em; }
+  .n27-from { background:#13344a; color:white; border-radius:.32em .32em 0 0; }
+  .n27-from b { display:block; }
+  .n27-subject { font-weight:700; border-bottom:2px solid #b3ced6; }
+  .n27-action { display:flex; align-items:center; gap:.5em; background:#edf2f6; }
+  .n27-action svg { width:1.6em; flex:none; color:#325369; }
+  .n27-letter mark { color:var(--cue); background:var(--paper); border-bottom:3px solid var(--cue); }
+  .n27-row [data-step] { padding:.3em .45em; }
+  .n27-row [data-step] b { display:block; color:#00685f; border-top:3px solid currentColor; padding-top:.2em; }
+  @media screen {
+    .js-ready[data-view="present"] .n27-row:has([data-step]:not(.is-visible)) mark { color:inherit; background:transparent; border-color:transparent; }
+    :is([data-view="study"],.no-js) .n27-inbox { grid-template-columns:1fr; font-size:1em; }
+    :is([data-view="study"],.no-js) .n27-letter { grid-template-rows:auto; }
+  }
+</style>
+<section class="slide" id="n27" data-step-start="0" data-layout="Free" data-title="27｜受信トレイの 3 通" data-note="表示名やアドレスは偽装できます。以前から把握しているアドレスや送信済みの依頼と照らし合わせ、次の行動を聞いてから「次へ」で 1 通ずつ確認箇所と解説を示します。疑わしいときは返信せず、普段の連絡先で確認します。操作した場合の第一報例は、1「10 時に『本日中に確認しないと利用停止』というメールを受け取り、リンクを開き、パスワードを入力しました。」2「10 時に『変更見積書を送付します』というメールを受け取り、添付ファイルをダブルクリックしました。実行されたかは分かりません。」">
+  <header class="slide-head">
+    <div class="slide-kicker">27　第6章　電子メールとファイル共有</div>
+    <h2 class="slide-title">3 通のメールを、どう確かめますか？</h2>
+    <p class="slide-lead">株式会社見本設営の山田さん（yamada@example.org）に会場配置図の確認を依頼しました。見積書は頼んでいません。</p>
+  </header>
+  <div class="slide-body">
+    <div class="n-demo">
+      <div class="n27-inbox" aria-live="polite">
+        <div class="n27-row">
+          <div class="n27-letter">
+            <div class="n27-from"><b>1　情報システム担当</b><mark>notice@example.net</mark></div>
+            <div class="n27-subject">件名　本日中に確認しないと利用停止</div>
+            <div><mark>本日 17 時までに</mark>利用登録を更新してください。</div>
+            <div class="n27-action">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M15 6H4V32H30V21M15 21L32 4M18 4H32V18" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+              <div>リンク　登録を確認する<br>移動先　<mark>login.example.net</mark></div>
+            </div>
+          </div>
+          <div data-step="1"><b>↓ リンクを開かず → 庁内の連絡先</b>名前やアドレスは偽装できます。期限で急がせ、外部サイトへ誘導しています。返信せず、情報システム担当に確認します。</div>
+        </div>
+        <div class="n27-row">
+          <div class="n27-letter">
+            <div class="n27-from"><b>2　会場設営会社</b><mark>sales@example.org</mark></div>
+            <div class="n27-subject">件名　<mark>変更見積書</mark>を送付します</div>
+            <div>先ほどの見積書を訂正します。差し替えをお願いします。</div>
+            <div class="n27-action">
+              <svg viewBox="0 0 28 32" aria-hidden="true"><path d="M24 13L11 27C3 34-3 24 4 17L17 4C23-2 30 5 24 11L11 24C8 27 5 24 8 21L19 10" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              <div>添付　見積書.pdf<mark>.exe</mark></div>
+            </div>
+          </div>
+          <div data-step="2"><b>↓ 添付を開かず → 発注先に電話</b>頼んでいない見積書です。末尾が .exe なので、PDF ではなく実行ファイルです。返信せず、以前から使っている番号に電話します。</div>
+        </div>
+        <div class="n27-row">
+          <div class="n27-letter">
+            <div class="n27-from"><b>3　株式会社見本設営　山田</b><mark>yamada@example.org</mark></div>
+            <div class="n27-subject">件名　Re: 【4 月 10 日まで】市民講座の会場配置図のご確認</div>
+            <div>配置図のとおりに<mark>机と椅子を設置できます</mark>。</div>
+            <div class="n27-action"><mark>添付ファイル・リンクなし</mark></div>
+          </div>
+          <div data-step="3"><b>↓ 送信済みの依頼 → 返信と照合</b>依頼先も回答内容も一致し、新たな操作の要求はありません。矛盾がなければ通常どおり処理し、違和感があれば既知の番号に電話します。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span>操作や入力をしたら、時刻・件名・操作内容をすぐに職場の窓口へ報告します。パスワードそのものは伝えません。</span><span class="slide-num"></span></footer>
+</section>

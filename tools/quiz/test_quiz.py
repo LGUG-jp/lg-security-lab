@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import copy
+import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -61,6 +63,12 @@ def _make_sample_bank(tmp: Path) -> tuple[Path, Path, dict, dict]:
                 "difficulty": "basic",
                 "type": "single_choice",
                 "prompt": "サンプル問題文",
+                "learning": {
+                    "theme": "初動対応",
+                    "goal": "異常を報告できる",
+                    "scene": "端末の異常",
+                    "mistake": "報告を後回しにする",
+                },
                 "options": [
                     {"id": "a", "text": "選択肢A"},
                     {"id": "b", "text": "選択肢B"},
@@ -99,6 +107,66 @@ class QuizValidateTest(unittest.TestCase):
         for diff in ("basic", "applied", "practical"):
             self.assertGreaterEqual(summary["by_difficulty"].get(diff, 0), 1)
 
+    def test_requires_learning_and_nonblank_fields(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, docs_dir, _, bank = _make_sample_bank(Path(tmp))
+            question = bank["questions"][0]
+            learning = question.pop("learning")
+            path = data_dir / "governance.json"
+            path.write_text(json.dumps(bank), encoding="utf-8")
+            with self.assertRaisesRegex(validate.QuizValidationError, "learning"):
+                validate.validate_bank(data_dir, docs_dir=docs_dir)
+            for field in ("theme", "goal", "scene", "mistake"):
+                for value in ("　", 1, None):
+                    with self.subTest(field=field, value=value):
+                        question["learning"] = {**learning, field: value}
+                        path.write_text(json.dumps(bank), encoding="utf-8")
+                        with self.assertRaisesRegex(validate.QuizValidationError, f"learning[.]{field}"):
+                            validate.validate_bank(data_dir, docs_dir=docs_dir)
+
+    def test_case_similarity_includes_scenario_and_sorts_ids(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, docs_dir, _, bank = _make_sample_bank(Path(tmp))
+            first = bank["questions"][0]
+            first.update(type="case_study", scenario="ＰＣが停止。")
+            second = copy.deepcopy(first)
+            second.update(id="gov-002", scenario="pc が停止", prompt="サンプル問題文？")
+            second["learning"]["goal"] = "端末を隔離できる"
+            third = copy.deepcopy(first)
+            third.update(id="gov-003", scenario="端末を紛失。")
+            third["learning"]["theme"] = "紛失対応"
+            bank["questions"] = [third, second, first]
+            (data_dir / "governance.json").write_text(json.dumps(bank), encoding="utf-8")
+            summary = validate.validate_bank(data_dir, docs_dir=docs_dir, check_counts=False)
+            self.assertCountEqual(summary["warnings"], [
+                "類似候補（学習目標が同じ）: gov-001, gov-003",
+                "類似候補（テーマと場面が同じ）: gov-001, gov-002",
+                "類似候補（問題文（状況を含む）が同じ）: gov-001, gov-002",
+            ])
+
+    def test_draft_coverage_includes_empty_cells_without_changing_approved_counts(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, docs_dir, manifest, bank = _make_sample_bank(Path(tmp))
+            manifest["audiences"].append({"id": "manager", "label": "管理職"})
+            manifest["genres"][0]["counts"]["manager"] = {"all": 0, "basic": 0}
+            (data_dir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            draft = copy.deepcopy(bank["questions"][0])
+            draft.update(id="gov-002", status="draft", audiences=["general", "manager"])
+            draft["learning"]["theme"] = "報告手順"
+            bank["questions"].append(draft)
+            (data_dir / "governance.json").write_text(json.dumps(bank), encoding="utf-8")
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                result = validate.main([
+                    "--data-dir", str(data_dir), "--docs-dir", str(docs_dir),
+                    "--allow-non-approved", "--coverage",
+                ])
+            self.assertEqual(result, 0)
+            self.assertIn("manager\t初動対応\t0\t", out.getvalue())
+            for audience in ("general", "manager"):
+                self.assertIn(f"{audience}\t報告手順\t1\t異常を報告できる: gov-002", out.getvalue())
+            self.assertIn("WARNING: 類似候補（学習目標が同じ）: gov-001, gov-002", err.getvalue())
+
     def test_rejects_duplicate_question_id(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             data_dir, docs_dir, _, genre_data = _make_sample_bank(Path(tmp))
@@ -115,6 +183,17 @@ class QuizValidateTest(unittest.TestCase):
             broken["questions"][0]["correct_option_ids"] = ["z"]
             (data_dir / "governance.json").write_text(json.dumps(broken, ensure_ascii=False), encoding="utf-8")
             with self.assertRaises(validate.QuizValidationError):
+                validate.validate_bank(data_dir, docs_dir=docs_dir)
+
+    def test_rejects_diagram_missing_step_detail(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, docs_dir, _, genre_data = _make_sample_bank(Path(tmp))
+            genre_data["questions"][0]["diagram"] = {
+                "kind": "flow", "icon": "list", "title": "対応の流れ",
+                "items": [["確認", "時刻を確認する"], ["報告"]],
+            }
+            (data_dir / "governance.json").write_text(json.dumps(genre_data), encoding="utf-8")
+            with self.assertRaisesRegex(validate.QuizValidationError, "diagram.items"):
                 validate.validate_bank(data_dir, docs_dir=docs_dir)
 
     def test_rejects_unapproved_question_by_default(self) -> None:

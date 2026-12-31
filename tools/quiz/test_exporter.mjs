@@ -60,14 +60,37 @@ test("selectQuestionsForExport enforces 50-question upper cap and reports shortf
   // displayOptions が含まれていない（配布先で毎回シャッフルされる）こと
   assert.ok(cappedRes.questions.every((q) => !("displayOptions" in q)));
 
-  // 実問題バンク（20問）で50問指定 → 一致件数20問で出力し shortfall: true となること
-  const shortfallRes = selectQuestionsForExport(questions, {
+  // 上限ちょうどと、候補が1問足りない場合を区別する。
+  const exact = selectQuestionsForExport(largePool.slice(0, 50), {
     count: 50,
     rng: makeSeededRng(12),
   });
-  assert.equal(shortfallRes.actualCount, questions.length);
+  assert.equal(exact.actualCount, 50);
+  assert.equal(exact.shortfall, false);
+  assert.equal(exact.capped, false);
+
+  const shortfallRes = selectQuestionsForExport(largePool.slice(0, 49), {
+    count: 50,
+    rng: makeSeededRng(12),
+  });
+  assert.equal(shortfallRes.actualCount, 49);
   assert.equal(shortfallRes.shortfall, true);
   assert.equal(shortfallRes.capped, false);
+});
+
+test("配布用の抽出ではテーマが違っても同じ目標を避け、全件指定なら重複する目標も残す", () => {
+  const pool = [
+    ["管理", "報告"], ["管理", "確認"], ["運用", "報告"], ["運用", "報告"],
+  ].map(([genre, goal], i) => ({
+    id: `q${i}`, status: "approved", genre, learning: { theme: genre, goal },
+  }));
+  const sample = selectQuestionsForExport(pool, { count: 2, rng: () => 0.99 });
+  assert.deepEqual(sample.questions.map((q) => q.genre).sort(), ["管理", "運用"]);
+  assert.deepEqual(sample.questions.map((q) => q.learning.goal).sort(), ["報告", "確認"]);
+
+  const all = selectQuestionsForExport(pool, { count: pool.length, rng: makeSeededRng() });
+  assert.deepEqual(all.questions.map((q) => q.id).sort(), ["q0", "q1", "q2", "q3"]);
+  assert.equal(all.shortfall, false);
 });
 
 test("escapeJsonForInlineScript neutralizes script-closing tags, HTML comments, and line separators", () => {
@@ -147,4 +170,22 @@ test("buildStandaloneHtml rejects empty or >50 question sets", () => {
 
   const over50 = Array.from({ length: 51 }, (_, i) => ({ ...questions[0], id: `q-${i}` }));
   assert.throws(() => buildStandaloneHtml({ manifest, questions: over50 }));
+});
+
+
+test("1ジャンルだけ配布しても選択外を未測定と表示できるよう全ジャンルの名称を収録する", () => {
+  const { manifest, questions } = loadProductionBank();
+  const selected = questions.filter(q => q.genre === "governance").slice(0, 5);
+  const html = buildStandaloneHtml({
+    manifest, questions: selected,
+    config: { genres: ["governance"], mode: "test" },
+  });
+  const script = html.match(/window\.__LG_QUIZ_STANDALONE__ = (.*?);\s*<\/script>/s);
+  assert.ok(script);
+  const payload = JSON.parse(script[1]);
+  assert.deepEqual(payload.manifest.genres.map(g => g.id), manifest.genres.map(g => g.id));
+  assert.deepEqual(payload.config.genres, ["governance"]);
+  assert.equal(payload.questions.length, 5);
+  assert.ok(payload.questions.every(q => q.genre === "governance"));
+  assert.match(html, /id="genre-radar"/);
 });

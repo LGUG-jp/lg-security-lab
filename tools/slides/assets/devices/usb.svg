@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" stroke="#173451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<title>USBメモリ</title>
+<rect x="34" y="7" width="32" height="30" rx="5" fill="#ffffff"/>
+<path d="M43 16V22M57 16V22" fill="none"/>
+<rect x="26" y="33" width="48" height="60" rx="10" fill="#ffbc57"/>
+<rect x="41" y="69" width="18" height="10" rx="5" fill="#ffffff"/>
+</svg>

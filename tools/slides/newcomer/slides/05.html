@@ -1,0 +1,31 @@
+<style>
+  .n05-status { width:100%; border-collapse:collapse; text-align:left; font-size:.94em; }
+  .n05-status :is(th,td) { padding:.42em; border-bottom:2px solid #adc4cd; }
+  .n05-status thead { background:#13344a; color:white; }
+  .n05-status tbody th { color:#00685f; background:var(--theme-soft); }
+  .n05-status tbody td:last-child { font-weight:bold; }
+  @media screen and (max-width:960px) {
+    :is([data-view="study"],.no-js) .n05-status :is(tr,th,td) { display:block; }
+    :is([data-view="study"],.no-js) .n05-status thead { display:none; }
+  }
+</style>
+<section class="slide" id="n05" data-layout="Free" data-title="05｜障害発生時の連絡" data-note="電話の例を読み、待っている人数から応援や代替機器の必要性を判断できると説明します。">
+  <header class="slide-head">
+    <div class="slide-kicker">05　第1章　パソコンの基礎知識</div>
+    <h2 class="slide-title">障害発生時の連絡</h2>
+    <p class="slide-lead">担当者に「いつ、どの機器で、何をしたら、どこまで影響が出たか」を伝えます。</p>
+  </header>
+  <div class="slide-body">
+    <table class="n05-status">
+      <thead><tr><th>症状</th><th>機器・操作・画面の表示例</th><th>影響の範囲を伝える例</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">印刷できない</th><td>窓口のプリンターで「用紙詰まり」</td><td>証明書を渡せず、2 人お待ちです。</td></tr>
+        <tr><th scope="row">つながらない</th><td>共有フォルダーを開くと「接続できません」</td><td>隣の席でも同じ状態です。</td></tr>
+        <tr><th scope="row">操作できない</th><td>端末 03 で文書の保存中に画面が固まった</td><td>今のところ、この 1 台だけです。</td></tr>
+      </tbody>
+    </table>
+    <div class="n-band" data-step="1"><b>電話での連絡例</b>　「窓口担当です。午前 10 時ごろ、1 番窓口のプリンターで証明書を印刷したら『用紙詰まり』と出ました。今、2 人お待ちです」</div>
+    <div class="newcomer-caution" data-step="2"><b>別の人の証明書を渡したかもしれないときは、すぐに第一報を。</b>復旧や事実確認が終わるのを待たず、上司と所定の事故報告先に、今分かっていることを伝えます。</div>
+  </div>
+  <footer class="slide-foot"><span>影響が分からなければ「ほかの端末は未確認です」と伝えます。機器の問い合わせに住民の氏名は不要です。</span><span class="slide-num"></span></footer>
+</section>
