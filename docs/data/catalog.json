@@ -1174,6 +1174,63 @@
       ]
     },
     {
+      "id": "guide-16-ci-csa-critical-infra",
+      "title": "重要インフラ統一基準・自己評価（CI-CSA）と自治体（公営企業等）の対応整理 実務ガイド",
+      "short_note": "重要インフラ・CI-CSA",
+      "summary": "重要インフラ統一基準と自己評価（CI-CSA）の目的、地方自治法施行規則第16条の3の施行準備、制御システムの補完措置を整理し、訓練記録を使った点検例を示します。",
+      "purpose": "research",
+      "management_category": "guides",
+      "type": "guide",
+      "audiences": [
+        "manager",
+        "it_staff",
+        "procurement",
+        "advisor"
+      ],
+      "theme": "governance",
+      "version": "第1.0版",
+      "fiscal_year": "R8",
+      "year": "2026",
+      "updated_at": "2026-12-31",
+      "reference_date": "2026-12-31",
+      "published": true,
+      "featured": false,
+      "format_label": "HTML閲覧・印刷対応 / Markdown",
+      "meta": {
+        "guide_number": "16",
+        "offline": true
+      },
+      "formats": [
+        "html-view",
+        "markdown"
+      ],
+      "primary_action": {
+        "label": "HTMLで読む",
+        "href": "guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.html"
+      },
+      "secondary_actions": [
+        {
+          "label": "Markdownを保存",
+          "sub": "16_critical-infra-unified-standard-and-ci-csa-guide.md",
+          "href": "guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.md",
+          "download": "16_critical-infra-unified-standard-and-ci-csa-guide.md"
+        }
+      ],
+      "keywords": [
+        "重要インフラ統一基準",
+        "CI-CSA",
+        "自己評価",
+        "公営企業",
+        "制御システム",
+        "NIST CSF 2.0",
+        "サプライチェーン",
+        "ガバナンス"
+      ],
+      "related_issues": [
+        184
+      ]
+    },
+    {
       "id": "guide-07-architecture",
       "title": "自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド",
       "short_note": "自治体ネットワーク",
@@ -2341,6 +2398,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "label": "実務ガイド",
+      "title": "重要インフラ統一基準・自己評価（CI-CSA）と自治体（公営企業等）の対応整理 実務ガイド（16）第1.0版を公開",
+      "summary": "総務省の改定方針案と緊急対策パッケージから、CI-CSAの目的、自治体の既存対策との対応、公営企業の補完措置、90日の改善例を整理しました（#184）。",
+      "item_id": "guide-16-ci-csa-critical-infra"
+    },
     {
       "date": "2026-12-31",
       "label": "実務ガイド",
