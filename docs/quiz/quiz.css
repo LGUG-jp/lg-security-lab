@@ -1480,6 +1480,74 @@ main {
   font-size: 1.1rem;
 }
 
+.genre-radar {
+  width: 100%;
+  margin: 0 auto 14px;
+}
+
+.genre-radar-svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.radar-grid {
+  fill: none;
+  stroke: #94a3b8;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.radar-score-area {
+  fill: #0d9488;
+  fill-opacity: 0.23;
+  stroke: #0f766e;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.radar-point {
+  fill: #0f766e;
+  stroke: #fff;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.radar-axis-name {
+  font-size: 20px;
+  fill: var(--ink);
+}
+
+.radar-axis-value {
+  font-size: 26px;
+  font-weight: 800;
+  fill: #0f766e;
+}
+
+.radar-axis-value.is-unmeasured {
+  font-size: 21px;
+  font-weight: 700;
+  fill: var(--ink-muted);
+}
+
+.radar-tick {
+  font-size: 15px;
+  fill: var(--ink-muted);
+}
+
+.radar-caption,
+.genre-stats-note {
+  margin: 0 0 10px;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+.radar-caption {
+  text-align: center;
+}
+
 .table-wrap {
   overflow-x: auto;
 }
@@ -1501,11 +1569,29 @@ main {
 .stats-table td.num {
   text-align: right;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.stats-table th {
+.stats-table thead th {
   background: var(--surface-alt);
   font-weight: 700;
+}
+
+.stats-table tbody th {
+  font-weight: 600;
+}
+
+@media screen and (max-width: 480px) {
+  .genre-radar-svg {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+  }
+
+  .stats-table th,
+  .stats-table td {
+    padding: 8px 6px;
+    font-size: 0.85rem;
+  }
 }
 
 .review-header {
@@ -1744,6 +1830,36 @@ main {
 
   .review-item {
     break-inside: avoid;
+  }
+
+  .genre-radar-svg {
+    max-width: 120mm;
+  }
+
+  .radar-grid {
+    stroke: #777;
+  }
+
+  .radar-score-area {
+    fill: #aaa;
+    stroke: #000;
+  }
+
+  .radar-point {
+    fill: #000;
+    stroke: #fff;
+  }
+
+  .radar-axis-name,
+  .radar-axis-value,
+  .radar-axis-value.is-unmeasured,
+  .radar-tick {
+    fill: #000;
+  }
+
+  .radar-caption,
+  .genre-stats-note {
+    color: #000;
   }
 
   a {

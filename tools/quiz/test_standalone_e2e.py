@@ -139,6 +139,56 @@ def wait_until(cdp: SimpleCDP, predicate_js: str, timeout: float = 10.0) -> Any:
     raise TimeoutError(f"条件待機がタイムアウトしました: {predicate_js}")
 
 
+def verify_genre_radar(cdp: SimpleCDP) -> list[list[str]]:
+    """図と表は同じ採点結果。未測定を0点にしたり補間したりしない。"""
+    actual = eval_js(cdp, """(() => ({
+        rows: [...document.querySelectorAll('#genre-stats-body tr')].map(row => ({
+            id: row.dataset.genreId,
+            cells: [...row.cells].map(cell => cell.textContent),
+            scope: row.cells[0].scope,
+        })),
+        points: [...document.querySelectorAll('.radar-point')].map(node => [
+            node.dataset.genreId, Number(node.dataset.accuracy),
+            Number(node.getAttribute('cx')), Number(node.getAttribute('cy'))
+        ]),
+        values: [...document.querySelectorAll('.radar-axis-value')].map(node =>
+            [node.dataset.genreId, node.textContent]),
+        area: [...document.querySelectorAll('.radar-score-area')].map(node =>
+            node.getAttribute('points')),
+        painted: document.querySelector('.genre-radar-svg').getBoundingClientRect().width > 0,
+        hiddenFromAT: document.querySelector('.genre-radar-svg').getAttribute('aria-hidden'),
+    }))()""")
+    assert len(actual["rows"]) == 4 and actual["painted"], actual
+    assert actual["hiddenFromAT"] == "true", actual
+    expected_points = []
+    expected_values = []
+    for i, row in enumerate(actual["rows"]):
+        _, correct, total, rate = row["cells"]
+        assert row["scope"] == "row", row
+        expected_values.append([row["id"], rate])
+        if total == "0":
+            assert correct == "—" and rate == "未測定", row
+        else:
+            accuracy = int(100 * int(correct) / int(total) + 0.5)
+            assert rate == f"{accuracy}%", row
+            dx, dy = [(0, -1), (1, 0), (0, 1), (-1, 0)][i]
+            expected_points.append([row["id"], accuracy,
+                280 + dx * 116 * accuracy / 100,
+                210 + dy * 116 * accuracy / 100])
+    assert actual["values"] == expected_values, actual
+    assert len(actual["points"]) == len(expected_points), actual
+    for got, expected in zip(actual["points"], expected_points):
+        assert got[:2] == expected[:2], (got, expected)
+        assert all(abs(a - b) < 0.001 for a, b in zip(got[2:], expected[2:])), (got, expected)
+    assert len(actual["area"]) == (1 if len(expected_points) == 4 else 0), actual
+    if actual["area"]:
+        coords = [[float(v) for v in point.split(",")] for point in actual["area"][0].split()]
+        assert len(coords) == 4
+        assert all(abs(a-b) < 0.001 for pt, exp in zip(coords, expected_points)
+                   for a,b in zip(pt, exp[2:])), actual
+    return [row["cells"] for row in actual["rows"]]
+
+
 def generate_standalone_from_http(
     browser_bin: str,
     port: int,
@@ -206,6 +256,9 @@ def generate_standalone_from_http(
                 wait_until(cdp, "!document.getElementById('view-result').hidden")
                 meta = eval_js(cdp, "document.getElementById('result-meta-line').textContent")
                 assert "対象：全対象者" in meta, meta
+                rows = verify_genre_radar(cdp)
+                assert rows[0][1:] == ["0", "5", "0%"], rows
+                assert all(row[1:] == ["—", "0", "未測定"] for row in rows[1:]), rows
 
             eval_js(cdp, "document.getElementById('back-to-setup-btn').click()")
             wait_until(cdp, "!document.getElementById('view-setup').hidden")
@@ -403,10 +456,9 @@ def verify_standalone_file_protocol(browser_bin: str, html_path: Path) -> dict[s
             assert result_info["accuracy"] == "50%", f"正答率が期待と異なります: {result_info}"
             assert result_info["fraction"] == "5 / 10 問正解", f"正答数が期待と異なります: {result_info}"
             rows = result_info["genreRows"]
-            assert sum(int(row[1]) for row in rows) == 5
+            assert sum(int(row[1]) for row in rows if row[2] != "0") == 5
             assert sum(int(row[2]) for row in rows) == 10
-            for _, correct, total, rate in rows:
-                assert rate == f"{int(100 * int(correct) / int(total) + 0.5)}%"
+            assert verify_genre_radar(cdp) == rows
             assert result_info["retryVisible"] is True
             assert result_info["relatedLinksCount"] == 0, "単体配布版に相対リンク <a> が残っています"
             assert result_info["relatedTextCount"] >= 1, "関連教材のテキスト表示が確認できません"
@@ -414,6 +466,7 @@ def verify_standalone_file_protocol(browser_bin: str, html_path: Path) -> dict[s
             cdp.call("Emulation.setEmulatedMedia", {"media": "print"})
             assert eval_js(cdp, """document.getElementById('result-accuracy').offsetHeight > 0 &&
                 document.getElementById('review-list').offsetHeight > 0 &&
+                document.querySelector('.genre-radar-svg').getBoundingClientRect().width > 0 &&
                 document.getElementById('print-result-btn').offsetHeight === 0""")
             cdp.call("Emulation.setEmulatedMedia", {"media": "screen"})
 
@@ -450,6 +503,8 @@ def verify_standalone_file_protocol(browser_bin: str, html_path: Path) -> dict[s
                 })""" + f"({count}, {json.dumps(study)})")
                 wait_until(cdp, "!document.getElementById('view-result').hidden")
                 assert eval_js(cdp, "document.getElementById('result-fraction').textContent") == f"{count} / {count} 問正解"
+                verify_genre_radar(cdp)
+                assert not eval_js(cdp, "document.documentElement.scrollWidth > document.documentElement.clientWidth")
                 return prompts
 
             retry = finish_correctly(5, False)
