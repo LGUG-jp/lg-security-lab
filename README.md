@@ -18,7 +18,7 @@ GitHub の操作に慣れていない職員でも、ブラウザから研修資�
 
 #### セキュリティ研修（一般職員向け）
 
-- **令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.3・全21枚）｜表紙＋本文01〜20**
+- **令和8年度 自治体職員向け情報セキュリティ研修（全国自治体共通版 v1.4・全21枚）｜表紙＋本文01〜20**
   所要時間の目安は個人受講で25〜35分、実演・自己点検込みで約45分です。
   - [閲覧用スライドを開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common_view.html)（研修投影・閲覧用）
   - [編集可能版を開く](https://lgug-jp.github.io/lg-security-lab/training/general/2026/R8_security_common.html)（ツールバーの「編集」ボタンで簡易エディターを起動し、自団体向けにカスタマイズ可能）
@@ -161,7 +161,7 @@ lg-security-lab/
 │   │   ├── newcomer/2026/          # 新入職員向け基礎研修 v1.0（full・short・essentials）
 │   │   ├── topics/ai-vulnerability/2026/ # AI脆弱性診断 実践研修（公開版 v1.1）
 │   │   └── general/
-│   │       └── 2026/               # 令和8年度 一般職員向け研修（全国自治体共通版 v1.3）
+│   │       └── 2026/               # 令和8年度 一般職員向け研修（全国自治体共通版 v1.4）
 │   ├── guides/                     # 公開済み実務ガイド（Markdown原本・HTML閲覧版）
 │   │   ├── ai-vulnerability/
 │   │   ├── architecture/
