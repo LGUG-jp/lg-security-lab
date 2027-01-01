@@ -190,12 +190,17 @@ test("1ジャンルだけ配布しても選択外を未測定と表示できる�
   assert.match(html, /id="genre-radar"/);
 });
 
-test("資料付き3問と通常問題を混ぜて配布しても資料の行と順序を保持する", () => {
+test("資料付き23問と通常問題を混ぜて配布しても各問の資料2点の行と順序を保持する", () => {
   const { manifest, questions } = loadProductionBank();
-  const pool = ["gov-016", "arch-024", "gov-096"].map(id => questions.find(q => q.id === id));
-  assert.ok(pool.every(q => q.exhibits.length === 2));
+  const ids = [
+    "gov-016", "arch-024", "gov-096",
+    ...Array.from({ length: 15 }, (_, i) => `gov-${107 + i}`),
+    ...Array.from({ length: 5 }, (_, i) => `arch-0${43 + i}`),
+  ];
+  const pool = ids.map(id => questions.find(q => q.id === id));
+  for (const q of pool) assert.equal(q.exhibits.length, 2, q.id);
   pool.push(questions.find(q => !q.exhibits));
-  const selected = selectQuestionsForExport(pool, { count: 4, rng: makeSeededRng() });
+  const selected = selectQuestionsForExport(pool, { count: pool.length, rng: makeSeededRng() });
   const html = buildStandaloneHtml({ manifest, questions: selected.questions });
   const script = html.match(/window\.__LG_QUIZ_STANDALONE__ = (.*?);\s*<\/script>/s);
   const payload = JSON.parse(script[1]);

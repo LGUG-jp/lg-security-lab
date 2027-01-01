@@ -2,6 +2,33 @@
 
 問題ごとの根拠は [問題バンク](data/) の `source` に記録しています。資料名、該当箇所、確認日と、外部資料の場合は収録した URL を参照してください。`related_materials` は受験後に読み返す教材です。解説を補う別の教材も含みます。
 
+## 2027.01.7 で追加した設問
+
+2027年1月1日に各教材を照合しました。教材は判断の観点を学ぶための参照先です。設問のメール、経路、契約条件、記録、日時や金額はすべて架空で、例示した期限や手順は各設問の中でのみ適用します。
+
+| 問題 | 教材と該当箇所 | 練習する判断 |
+|---|---|---|
+| gov-107 | [新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文27（不審メールと庁内の連絡先での確認）](../training/newcomer/2026/full/R8_newcomer_security_view.html) | 利用更新を促すメールと庁内で定めた手続きの食い違いを見つける |
+| gov-108 | [新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文34・35（誤送信の初動と第一報での件数確認）](../training/newcomer/2026/full/R8_newcomer_security_view.html) | 誤送信した名簿の人数と配信先の件数を分けて報告する |
+| gov-109 | [新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文27（送信済みの依頼と返信の照合）](../training/newcomer/2026/full/R8_newcomer_security_view.html) | 返信に含まれる変更依頼を元の依頼への回答と区別する |
+| gov-110 | [新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文25・28（転送する過去のやり取りと共有先ごとに必要な情報）](../training/newcomer/2026/full/R8_newcomer_security_view.html) | 転送先に共有できない過去のやり取りを引用文から外す |
+| gov-111 | [新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文16（メール無害化と添付ファイルの届き方）](../training/newcomer/2026/full/R8_newcomer_security_view.html) | 添付の変換記録から受信したファイルの元の形式を特定する |
+| arch-043 | [ネットワーク 第8章C｜接続方式と冗長構成の確認](../guides/architecture/07_local-government-security-architecture-guide.html#section-32) | 保守時間帯に使える回線が残らない拠点を特定する |
+| arch-044 | [ネットワーク 5.3｜接続先とテナントの制限](../guides/architecture/07_local-government-security-architecture-guide.html#section-18) | クラウドの接続経路と利用する組織の両方から申請を判定する |
+| arch-045 | [ネットワーク 第8章A｜保守用の接続点の把握](../guides/architecture/07_local-government-security-architecture-guide.html#section-30) | 保守契約の終了に合わせて廃止する接続を経路単位で選ぶ |
+| arch-046 | [ネットワーク 第8章C｜接続方式と帯域の確認](../guides/architecture/07_local-government-security-architecture-guide.html#section-32) | 回線を共用する拠点の同時通信量から不足する帯域を求める |
+| arch-047 | [ネットワーク 6.2｜監視と記録の突き合わせ](../guides/architecture/07_local-government-security-architecture-guide.html#section-21) | 中継先と処理番号を組み合わせて対象の通信記録を選ぶ |
+| gov-112 | [対策計画ガイド｜第2章 そのまま使える照会例](../guides/governance/19_security-action-plan.html#section-5)、[対策計画ガイド｜第2章 回答を受けた職員の判断](../guides/governance/19_security-action-plan.html#section-6) | 時間外の加算条件をそろえて訓練費を比較する |
+| gov-113 | [対策計画ガイド｜第3章 財政担当に渡す積算根拠](../guides/governance/19_security-action-plan.html#section-10) | 交付が未決定の補助金と確定した財源を分けて積算する |
+| gov-114 | [対策計画ガイド｜第4章 契約担当と合意しておく条件](../guides/governance/19_security-action-plan.html#section-13) | 再委託の承認範囲を委託先と作業内容の組で確かめる |
+| gov-115 | [対策計画ガイド｜第4章 仕様書に書く作業と成果物の例](../guides/governance/19_security-action-plan.html#section-12) | 訓練計画の変更後に必要な再確認と承認を判定する |
+| gov-116 | [自治体CSIRT｜2.4 委託先・クラウド事業者との連絡・責任分界](../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-11) | 操作記録の保存期間と提出期限を仕様書と契約案で照合する |
+| gov-117 | [自治体CSIRT｜4.2 インシデント初動受付・トリアージ記録票](../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-20) | 発見・受付・措置の時刻を区別して記録する |
+| gov-118 | [自治体CSIRT｜2.4 委託先・クラウド事業者との連絡・責任分界](../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-11) | 保全の対象時間に重なるログを特定する |
+| gov-119 | [自治体CSIRT｜3.2 有事の初動トリアージと横展開チェック](../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-14) | 共通の認証基盤を使う別業務の確認先を絞る |
+| gov-120 | [自治体CSIRT｜4.2 インシデント初動受付・トリアージ記録票](../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-20) | 送付済みと受領確認済みを区別して引き継ぐ |
+| gov-121 | [自治体CSIRT｜4.2 インシデント初動受付・トリアージ記録票](../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-20) | 操作した端末と貸出記録だけでは操作者を断定できないと判断する |
+
 ## 2027.01.4 で改訂した設問
 
 2027年1月1日に次の教材と照合しました。氏名、メールアドレス、接続区分と許可経路、金額、契約条件はすべて架空です。
