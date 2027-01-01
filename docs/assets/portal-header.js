@@ -26,7 +26,7 @@
   const NAV_ITEMS = [
     { nav: "learn", label: "学ぶ", mobileLabel: "学ぶ（研修・理解度テスト）", hash: "#catalog?purpose=learn" },
     { nav: "reference", label: "調べる", mobileLabel: "調べる（実務ガイド）", hash: "#catalog?purpose=research" },
-    { nav: "practice", label: "実務に使う", mobileLabel: "実務に使う（Webツール）", hash: "#catalog?purpose=practice" },
+    { nav: "practice", label: "実務に使う", mobileLabel: "実務に使う（様式・Webツール）", hash: "#catalog?purpose=practice" },
     { nav: "research", label: "研究・動向", mobileLabel: "研究・動向", hash: "#catalog?purpose=trends" },
     { nav: "catalog", label: "資料を探す", mobileLabel: "資料を探す（全件カタログ）", hash: "#catalog" },
   ];

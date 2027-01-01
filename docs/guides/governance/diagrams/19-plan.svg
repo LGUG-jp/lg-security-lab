@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 342" role="img">
+  <title>事故は緊急連絡へ。平時は保守契約の範囲を確かめてから、依頼と見積もりを分ける。</title>
+  <g fill="none" stroke="#486582" stroke-width="3" stroke-linejoin="round">
+    <path d="M246 47 H574 M564 38 L574 47 564 56 M126 80 V144 M117 134 L126 144 135 134"/>
+    <path d="M246 188 H279 V120 H333 M323 111 L333 120 323 129 M279 188 H333 M323 179 L333 188 323 197 M279 188 V256 H333 M323 247 L333 256 323 265"/>
+    <path d="M596 120 H697 V150 M688 140 L697 150 706 140 M596 188 H631 M621 179 L631 188 621 197"/>
+    <path d="M465 284 V315 H126 V231 M117 241 L126 231 135 241" stroke-dasharray="6 4"/>
+  </g>
+  <g fill="#153650">
+    <rect x="7" y="14" width="239" height="66" rx="12" fill="#183b5b"/>
+    <text font-weight="700" text-anchor="middle" x="126" y="54" fill="#ffffff" font-size="21">事故か、被害が迫るか</text>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="409" y="37" fill="#993b13">事故・切迫した被害</text>
+    <rect x="581" y="14" width="251" height="66" rx="12" fill="#fff2e5" stroke="#a04318" stroke-width="2"/>
+    <text font-weight="700" text-anchor="middle" x="707" y="54" fill="#83360e" font-size="21">直ちに報告・初動へ</text>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="79" y="118">平時</text>
+    <rect x="7" y="150" width="239" height="76" rx="12" fill="#e8eff8" stroke="#315579" stroke-width="2"/>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="126" y="182">実施記録を確かめる</text>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="126" y="209">契約の範囲は？</text>
+    <rect x="340" y="94" width="256" height="52" rx="10" fill="#e0f5ef" stroke="#147366" stroke-width="2"/>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="468" y="127">契約内　履行日を決定</text>
+    <rect x="340" y="162" width="256" height="52" rx="10" fill="#e0f5ef" stroke="#147366" stroke-width="2"/>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="468" y="195">追加　見積・決裁・契約</text>
+    <rect x="340" y="230" width="256" height="52" rx="10" fill="#fff6da" stroke="#91600d" stroke-width="2"/>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="468" y="263">不明　期限を決めて照会</text>
+    <text font-weight="700" text-anchor="middle" x="297" y="307" font-size="17">回答を受けて再確認</text>
+    <rect x="638" y="156" width="194" height="94" rx="12" fill="#00685f"/>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="735" y="185" fill="#ffffff">実施後に確認</text>
+    <text font-size="19" text-anchor="middle" x="735" y="213" fill="#ffffff" font-weight="500">成果物の検収</text>
+    <text font-size="19" text-anchor="middle" x="735" y="237" fill="#ffffff" font-weight="500">業務目標の達成</text>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 # LG-Security-Lab ロードマップ
 
-最終更新日：2026年12月30日
+最終更新日：2027年1月1日
 
 本ドキュメントは、LG-Security-Lab（Local Government Security Lab）の全体構想と段階的な整備方針を整理したものです。
 
@@ -86,7 +86,8 @@
 
 ### 3.5 その他（`docs/templates/`, `docs/references/`）
 
-- 各種通知文・報告書・様式（庁内注意喚起文、委託先照会文、ID 棚卸し依頼文等）
+- [対策計画・予算要求・調達ガイド](../docs/guides/governance/19_security-action-plan.md)と[対策台帳・幹部説明メモ・事業者照会票](../docs/templates/action-plan/)（#195）
+- 各種通知文・報告書・様式（庁内注意喚起文、ID 棚卸し依頼文等）
 - 法令・ガイドライン等の一次情報リンク集・整理メモ
 
 ### 3.6 共通デザイン・編集機能の整備

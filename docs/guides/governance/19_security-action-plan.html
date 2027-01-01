@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9ChHOXn0qILIzyx/fVQQB0iG84KOv+OxXC0AdihgSa8='; form-action 'none'; base-uri 'none'">
+<title>セキュリティ対策の計画・予算要求・調達ガイド（第1.0版）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMWYzYSIvPgogIDxwYXRoIGZpbGw9IiMzOGQ5ZjUiIGQ9Ik0xNiAzIDI3IDd2OHEwIDktMTEgMTRRNSAyNCA1IDE1VjdaIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxZjNhIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJtMTAuNSAxNS41IDQgNCA3LTgiLz4KPC9zdmc+Cg==">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f7fb; color: #162235; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.8 }
+a { color: #0b4f8a; overflow-wrap: anywhere }
+a:focus-visible, button:focus-visible, summary:focus-visible, .diagram-canvas:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem 1rem }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20 }
+body > header { background: #0f2942; color: white; border-bottom: 4px solid #075985 }
+.bar { max-width: 78rem; margin: 0 auto; padding: .85rem 1.2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center }
+.bar b { margin-right: auto; font-size: 1rem }
+.bar a, .bar button { font: inherit; font-size: .9rem; font-weight: 700; padding: .48rem .95rem; border-radius: .4rem; border: 1px solid #9ec0dc; color: white; background: transparent; text-decoration: none; cursor: pointer }
+.bar button { background: white; color: #0f2942; border-color: white }
+.layout { max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start }
+nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: white; border: 1px solid #d5e0ec; border-radius: .6rem; padding: .9rem }
+nav summary { font-weight: 700; cursor: pointer }
+nav ul { list-style: none; padding: 0; margin: .7rem 0 0; font-size: .86rem; line-height: 1.45 }
+nav li { margin: .38rem 0 }
+nav a { display: block; text-decoration: none; color: #243b53 }
+nav a:hover { text-decoration: underline }
+.level-3 { padding-left: .85rem }
+.level-4 { padding-left: 1.6rem; font-size: .82rem; color: #435773 }
+main { min-width: 0; background: white; border: 1px solid #d5e0ec; border-radius: .75rem; padding: clamp(1.2rem, 3vw, 2.5rem) }
+article { max-width: 52rem }
+h1,h2,h3,h4 { color: #0f2942; line-height: 1.4; scroll-margin-top: 1rem }
+h1 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-top: 0 }
+h2 { font-size: 1.38rem; margin-top: 2.3em; padding-left: .65rem; border-left: 4px solid #075985 }
+h3 { color: #075985; margin-top: 1.8em }
+blockquote { margin: 1em 0; background: #f6f9fc; border-left: 3px solid #8ca6c0; border-radius: 0 .45rem .45rem 0; padding: .55rem 1rem; font-size: .92em; color: #243b53 }
+blockquote > :first-child { margin-top: 0 }
+blockquote > :last-child { margin-bottom: 0 }
+.doc-meta { margin: .75rem 0 1.25rem; padding: .7rem .95rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .55rem; font-size: .84rem; line-height: 1.55; color: #475569 }
+.doc-meta blockquote { margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; font-size: inherit; color: inherit }
+.doc-meta > * + * { margin-top: .55rem; padding-top: .55rem; border-top: 1px solid #e2e8f0 }
+.doc-meta ul { margin: 0; padding-left: 1.2rem }
+.doc-meta li { margin: .2rem 0 }
+.doc-meta p { margin: 0 }
+.doc-meta p + p { margin-top: .4rem }
+.lead-summary { container-type: inline-size; container-name: lead-summary; margin: 1.4rem 0 2rem; padding: clamp(1rem, 2.6vw, 1.45rem); background: linear-gradient(180deg, #f8fbff 0%, #eff5fb 100%); border: 1px solid #c5d6e8; border-radius: .85rem }
+.lead-summary-header { margin: 0 0 1rem }
+.lead-summary-title { margin: 0; padding: 0; border: 0; font-size: .84rem; font-weight: 700; letter-spacing: .06em; color: #075985; line-height: 1.4 }
+.lead-summary-header:not(:has(.lead-summary-kicker)) .lead-summary-title { font-size: 1.12rem; letter-spacing: 0; color: #0f2942 }
+.lead-summary-kicker { margin: .28rem 0 0; font-size: clamp(1.06rem, 2vw, 1.24rem); font-weight: 700; color: #0f2942; line-height: 1.45 }
+.summary-grid { display: grid; grid-template-columns: 1fr; gap: .85rem }
+@container lead-summary (min-width: 36rem) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .summary-card--action { grid-column: 1 / -1 }
+}
+.summary-card { background: #ffffff; border: 1px solid #d4e0ec; border-top: 3px solid var(--card-accent, #1d4e78); border-radius: .65rem; padding: .95rem 1.05rem 1rem; box-shadow: 0 1px 2px rgba(15, 41, 66, .04) }
+.summary-card--finding { --card-accent: #1d4e78; --step-bg: #e7f0f8; --step-fg: #0f2942 }
+.summary-card--impact { --card-accent: #9a5b13; --step-bg: #fef3e2; --step-fg: #7c3f08 }
+.summary-card--action { --card-accent: #075985; --step-bg: #075985; --step-fg: #ffffff; background: #f2f8fd; border-color: #9ec3e2 }
+.summary-card-title { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; font-size: .96rem; font-weight: 700; color: #0f2942; line-height: 1.4 }
+.summary-step { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75rem; height: 1.45rem; padding: 0 .38rem; border-radius: .35rem; background: var(--step-bg, #e7f0f8); color: var(--step-fg, #0f2942); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0 }
+.summary-card-body { margin: 0; font-size: .94rem; line-height: 1.75; color: #162235 }
+.summary-deliverable { margin-top: .85rem; padding: .75rem 1rem; background: rgba(255, 255, 255, .82); border: 1px solid #cbd9e8; border-left: 3px solid #486581; border-radius: .5rem; font-size: .89rem; line-height: 1.65; color: #243b53 }
+.summary-deliverable-title { margin: 0 0 .3rem; font-size: .86rem; font-weight: 700; color: #243b53 }
+.summary-deliverable p { margin: 0 }
+.summary-deliverable ul { margin: .25rem 0 0; padding-left: 1.2rem }
+.summary-deliverable li { margin: .2rem 0 }
+hr { border: 0; border-top: 1px solid #dbe4ee; margin: 2rem 0 }
+.scroll { overflow-x: auto; margin: 1.4em 0 }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.65 }
+th,td { padding: .7em; border: 1px solid #aabccd; text-align: left; vertical-align: top; min-width: 7em }
+th { background: #153a59; color: white }
+tr:nth-child(even) { background: #f5f8fc }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82em }
+.diagram-figure { margin: 1.6em 0; padding: 1rem; background: #f8fbff; border: 1px solid #cbd9e8; border-radius: .65rem }
+.diagram-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch }
+.diagram-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto }
+.diagram-figure figcaption { margin-top: .65rem; font-size: .88rem; color: #36506b; line-height: 1.55; text-align: center }
+main > footer { margin-top: 3em; color: #435773 }
+@media (forced-colors: active) {
+  .doc-meta, .lead-summary, .summary-card, .summary-step, .summary-deliverable { border: 1px solid CanvasText }
+}
+@media screen and (max-width: 58rem) {
+  code { overflow-wrap: anywhere }
+  .layout { display: block; padding: .7rem }
+  nav { position: static; max-height: none }
+  nav ul { max-height: 24vh; overflow: auto; padding: .3em }
+  .bar b { width: 100% }
+  .diagram-figure { padding: .65rem }
+}
+@media screen and (max-width: 44rem) {
+  .diagram-canvas svg { min-width: 620px; width: 620px; max-width: none }
+}
+@page { size: A4 portrait; margin: 15mm 13mm }
+@media print {
+  body > header,nav,.skip,main > footer a { display: none }
+  .layout, main, .scroll, .diagram-canvas { display: block; padding: 0; margin: 0; border: none; overflow: visible }
+  body { font-family: "Noto Sans CJK JP", "Meiryo", sans-serif; font-feature-settings: "chws" 0, "halt" 0, "vhal" 0; text-spacing-trim: space-all; font-size: 10pt; line-height: 1.55 }
+  body, body * { color: black; background: white }
+  h1 { font-size: 17pt }
+  h2 { font-size: 14pt; margin-top: 1em; border-color: black }
+  h1,h2,h3,h4,thead,hr { break-after: avoid }
+  tr,blockquote,.diagram-figure,.summary-card,.summary-deliverable { break-inside: avoid; page-break-inside: avoid }
+  .doc-meta { padding: .4rem .55rem; margin: .5em 0 .8em; background: white; color: black; border: 1px solid #777; border-radius: 0; font-size: 8.5pt; line-height: 1.4 }
+  .lead-summary { container-type: normal; margin: .8em 0 1em; padding: .6rem .75rem; background: white; border: 1.5px solid #333; border-radius: 0 }
+  .lead-summary-header { margin-bottom: .55rem }
+  .lead-summary-title { font-size: 9pt; color: black; border: 0; padding: 0; margin: 0 }
+  .lead-summary-kicker { font-size: 11.5pt; color: black; margin-top: .15rem }
+  .summary-grid { display: block }
+  .summary-card { background: white; border: 1px solid #666; border-top: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-bottom: .45rem; box-shadow: none }
+  .summary-card-title { font-size: 10pt; color: black; margin-bottom: .25rem }
+  .summary-step { background: white; color: black; border: 1px solid #333; font-size: 8.5pt; min-width: 1.5rem; height: 1.25rem }
+  .summary-card-body { font-size: 9.5pt; color: black; line-height: 1.5 }
+  .summary-deliverable { background: white; color: black; border: 1px solid #666; border-left: 2px solid #000; border-radius: 0; padding: .45rem .6rem; margin-top: .45rem; font-size: 9pt; line-height: 1.45 }
+  .diagram-figure { margin: .8em 0; padding: .45rem; border: 1px solid #666; border-radius: 0 }
+  .diagram-canvas svg { min-width: 0; width: 100%; max-width: 100%; max-height: 128mm; height: auto }
+  .diagram-figure figcaption { font-size: 8.5pt; margin-top: .35rem }
+  table { font-size: 8.5pt; table-layout: fixed; line-height: 1.4; margin: 1em 0 }
+  th,td { min-width: 0; padding: .35em; border-color: #555 }
+  th.number { width: 10mm }
+  th { color: black; border-bottom: 2px solid }
+  main > footer { margin-top: 1em; break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="bar">
+<b>LG-Security-Lab　実務ガイド 19</b>
+<a href="19_security-action-plan.md" download>Markdown正本を保存</a>
+<button type="button">印刷・PDF保存</button>
+</div></header>
+<div class="layout">
+<nav aria-label="目次"><details open><summary>目次</summary>
+<ul>
+<li class="level-2"><a href="#lead-summary">この記事の要点</a></li>
+<li class="level-2"><a href="#section-1">1. 来年度の要求に何を載せるか</a></li>
+<li class="level-3"><a href="#section-2">比較する前にそろえるもの</a></li>
+<li class="level-3"><a href="#section-3">案件 A の工程表</a></li>
+<li class="level-2"><a href="#section-4">2. ベンダーに何を依頼するか</a></li>
+<li class="level-3"><a href="#section-5">そのまま使える照会例</a></li>
+<li class="level-3"><a href="#section-6">回答を受けた職員の判断</a></li>
+<li class="level-2"><a href="#section-7">3. 幹部に何を決めてもらうか</a></li>
+<li class="level-3"><a href="#section-8">30秒の説明例</a></li>
+<li class="level-3"><a href="#section-9">同じ期間・範囲で比較する</a></li>
+<li class="level-3"><a href="#section-10">財政担当に渡す積算根拠</a></li>
+<li class="level-2"><a href="#section-11">4. 仕様書と契約をどう分け、何で検収するか</a></li>
+<li class="level-3"><a href="#section-12">仕様書に書く作業と成果物の例</a></li>
+<li class="level-3"><a href="#section-13">契約担当と合意しておく条件</a></li>
+<li class="level-3"><a href="#section-14">検収は済んでも対策が残る例</a></li>
+<li class="level-2"><a href="#section-15">5. 資料別に何を使い、何を補うか</a></li>
+<li class="level-3"><a href="#section-16">優先順位と庁内の説明</a></li>
+<li class="level-3"><a href="#section-17">委託範囲と予算要求</a></li>
+<li class="level-3"><a href="#section-18">運用委託と業務継続</a></li>
+<li class="level-3"><a href="#section-19">開発と技術検証</a></li>
+<li class="level-2"><a href="#section-20">6. 記入用の様式</a></li>
+<li class="level-2"><a href="#section-21">参照範囲・改訂履歴</a></li>
+</ul></details></nav>
+<main id="main" tabindex="-1">
+<article>
+<h1>セキュリティ対策の計画・予算要求・調達ガイド（第1.0版）</h1>
+<div class="doc-meta">
+<blockquote>
+<p><strong>配布元</strong>　<a href="https://github.com/LGUG-jp/lg-security-lab">LGUG-jp「LG-Security-Lab」</a> ／ 実務ガイド 19<br />
+<strong>情報基準日</strong>　2027年1月1日（令和8年度） ／ 本文・図・様式 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br />
+<strong>対象</strong>　業務主管課、情報システム担当、契約・財政担当、管理職。判断手順と様式は本プロジェクトの実務提案です。</p>
+</blockquote>
+</div>
+<section class="lead-summary"><div class="lead-summary-header"><h2 id="lead-summary" class="lead-summary-title">この記事の要点</h2></div><div class="summary-grid"><article class="summary-card summary-card--finding"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">01</span><span>何が分かったか</span></h3><p class="summary-card-body">窓口の復旧訓練を例にすると、保守報告書に「バックアップ成功」とあっても、窓口を何時間で再開できるかは分かりません。復旧目標、訓練記録、保守の契約範囲を照合します。</p></article><article class="summary-card summary-card--impact"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">02</span><span>自治体にどう関係するか</span></h3><p class="summary-card-body">窓口の主管課は紙で何時間しのげるかを決め、情報システム担当は復旧の記録を確かめます。契約担当が保守に含まれる作業を確認すると、財政担当に追加費用の理由を説明できます。</p></article><article class="summary-card summary-card--action"><h3 class="summary-card-title"><span class="summary-step" aria-hidden="true">03</span><span>明日から何をすればよいか</span></h3><p class="summary-card-body">止まると困る業務を一つ選び、担当者と上司で第1章の表に事実と不明点を書きます。予算の締切から逆算し、誰がいつまでに回答を集め、いつ判断を仰ぐかを決めてください。</p></article></div><div class="summary-deliverable"><h3 class="summary-deliverable-title">作成できる成果物</h3><p>優先順位を付けた対策台帳、事業者への照会文、幹部説明・予算要求メモ、仕様書案と検収記録。第5章から資料別の使い方、第6章から空欄の様式を選べます。</p></div></section>
+<h2 id="section-1">1. 来年度の要求に何を載せるか</h2>
+<p><strong>進行中の事故や差し迫った被害は、直ちに庁内の緊急連絡手順に従います。</strong> 予算編成や見積回答を待たず、権限者が当面の対応を決めます。以下は平時の例です。</p>
+<figure class="diagram-figure"><div class="diagram-canvas" tabindex="0" role="region" aria-label="図解の拡大・横スクロール表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 342" role="img">
+  <title>事故は緊急連絡へ。平時は保守契約の範囲を確かめてから、依頼と見積もりを分ける。</title>
+  <g fill="none" stroke="#486582" stroke-width="3" stroke-linejoin="round">
+    <path d="M246 47 H574 M564 38 L574 47 564 56 M126 80 V144 M117 134 L126 144 135 134"/>
+    <path d="M246 188 H279 V120 H333 M323 111 L333 120 323 129 M279 188 H333 M323 179 L333 188 323 197 M279 188 V256 H333 M323 247 L333 256 323 265"/>
+    <path d="M596 120 H697 V150 M688 140 L697 150 706 140 M596 188 H631 M621 179 L631 188 621 197"/>
+    <path d="M465 284 V315 H126 V231 M117 241 L126 231 135 241" stroke-dasharray="6 4"/>
+  </g>
+  <g fill="#153650">
+    <rect x="7" y="14" width="239" height="66" rx="12" fill="#183b5b"/>
+    <text font-weight="700" text-anchor="middle" x="126" y="54" fill="#ffffff" font-size="21">事故か、被害が迫るか</text>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="409" y="37" fill="#993b13">事故・切迫した被害</text>
+    <rect x="581" y="14" width="251" height="66" rx="12" fill="#fff2e5" stroke="#a04318" stroke-width="2"/>
+    <text font-weight="700" text-anchor="middle" x="707" y="54" fill="#83360e" font-size="21">直ちに報告・初動へ</text>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="79" y="118">平時</text>
+    <rect x="7" y="150" width="239" height="76" rx="12" fill="#e8eff8" stroke="#315579" stroke-width="2"/>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="126" y="182">実施記録を確かめる</text>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="126" y="209">契約の範囲は？</text>
+    <rect x="340" y="94" width="256" height="52" rx="10" fill="#e0f5ef" stroke="#147366" stroke-width="2"/>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="468" y="127">契約内　履行日を決定</text>
+    <rect x="340" y="162" width="256" height="52" rx="10" fill="#e0f5ef" stroke="#147366" stroke-width="2"/>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="468" y="195">追加　見積・決裁・契約</text>
+    <rect x="340" y="230" width="256" height="52" rx="10" fill="#fff6da" stroke="#91600d" stroke-width="2"/>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="468" y="263">不明　期限を決めて照会</text>
+    <text font-weight="700" text-anchor="middle" x="297" y="307" font-size="17">回答を受けて再確認</text>
+    <rect x="638" y="156" width="194" height="94" rx="12" fill="#00685f"/>
+    <text font-size="19" font-weight="700" text-anchor="middle" x="735" y="185" fill="#ffffff">実施後に確認</text>
+    <text font-size="19" text-anchor="middle" x="735" y="213" fill="#ffffff" font-weight="500">成果物の検収</text>
+    <text font-size="19" text-anchor="middle" x="735" y="237" fill="#ffffff" font-weight="500">業務目標の達成</text>
+  </g>
+</svg></div><figcaption>対策の判断例。緊急時は直ちに報告。平時は契約内の作業と追加の見積もりを分け、結果を確認する。</figcaption></figure>
+<h3 id="section-2">比較する前にそろえるもの</h3>
+<p>次の例は架空の「みほん市」です。件数、時間、期限、金額は計算と判断を説明するための仮定です。自団体の決裁基準や費用相場を示すものではありません。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>案件と根拠</th>
+<th>先に何をするか</th>
+<th>担当・期限・判断を変える条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A　申請窓口。主管課の試算では紙受付は4時間が限度。保守月報に保存成功の記録はあるが、復旧時間は不明</td>
+<td>最優先で記録を照会。回答待ちの間に紙受付と再入力の練習をする</td>
+<td>窓口課長が本日着手。情報システム担当が5営業日以内に回答を確認。現行環境で目標達成済みの記録があれば追加訓練の要否を再検討</td>
+</tr>
+<tr>
+<td>B　庁内研修の予約。停止時は翌日まで電話で受け付けられ、代替手順の実施記録がある</td>
+<td>今回の追加要求は見送る。次の更改時に確認する</td>
+<td>研修担当が更改の3か月前に再確認。受付期間の短縮や代替要員の離任があれば前倒し</td>
+</tr>
+</tbody>
+</table></div>
+<p>案件 A の目標は、模擬停止の宣言から権限者が窓口の模擬再開を承認するまで4時間以内です。
+実際の事故での再開は、自団体の安全確認手順に従います。</p>
+<p>適用される義務や契約期限があれば、その根拠と期限を先に書きます。次に住民への影響、代替手段がもつ時間、確認できた事実を比較します。
+未確認は「調べる担当と期限」を決める理由になります。未実施と断定したり、発注を即決したりしません。</p>
+<h3 id="section-3">案件 A の工程表</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>時点の例</th>
+<th>職員がすること</th>
+<th>次に渡すもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>予算要求締切の4週間前</td>
+<td>主管課が繁忙時の受付量と紙で処理できる時間を確認。情報システム担当が保守月報と契約書を照合</td>
+<td>対象業務、復旧目標、確認できない点を記した台帳</td>
+</tr>
+<tr>
+<td>3週間前</td>
+<td>契約担当と事業者の回答を照合。未回答なら上司に報告し、再照会の期日と代替策を決める</td>
+<td>契約に含む作業、別料金の作業、未確認の作業の一覧</td>
+</tr>
+<tr>
+<td>2週間前</td>
+<td>主管課長が案を比較し、幹部に優先順位と予算要求の可否を諮る</td>
+<td>第3章の説明メモ。未確定額は財政担当と扱いを協議</td>
+</tr>
+<tr>
+<td>予算成立後</td>
+<td>所定の調達・契約手続を経て訓練を実施。主管課も業務再開の可否を確認</td>
+<td>第4章の成果物、検収記録、残った課題の担当と再確認日</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-4">2. ベンダーに何を依頼するか</h2>
+<h3 id="section-5">そのまま使える照会例</h3>
+<blockquote>
+<p>件名　申請窓口の復旧訓練に関する保守範囲の確認と参考見積もりのお願い（案件 A）</p>
+<p>今回は予算検討のための照会です。作業の着手は依頼していません。
+受領後5営業日以内に、次の3点をご回答ください。難しい場合は回答予定日をお知らせください。</p>
+<ol>
+<li>現行環境での直近の復旧訓練について、実施日、対象、所要時間の起点と終点、復元したデータの時点、業務確認の範囲を示してください。記録がない場合はその旨をご記載ください。</li>
+<li>平日日中に1業務を対象に、隔離した訓練環境で架空データを復元する場合、環境準備、立会い、報告、再確認はそれぞれ現契約に含まれますか。根拠となる条項と除外条件を示してください。</li>
+<li>追加分は初期費、1回当たりの単価、年額に分け、数量、税込額、見積有効期限、再実施や時間外の料金条件を示してください。資料は合意した安全な経路でお送りください。</li>
+</ol>
+</blockquote>
+<h3 id="section-6">回答を受けた職員の判断</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>回答例</th>
+<th>職員が確認すること</th>
+<th>次の処理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「保守に含む」</td>
+<td>契約担当が該当条項と回数、対象環境、成果物を確認</td>
+<td>含まれる分を追加要求から外す。履行日と確認者を決める</td>
+</tr>
+<tr>
+<td>「復元支援は別料金」</td>
+<td>訓練時と実際の事故時の条件を区別。見積範囲を各社でそろえる</td>
+<td>追加分だけ比較する。変更契約か別調達かを契約担当に相談</td>
+</tr>
+<tr>
+<td>「復元可能」とだけ回答、または未回答</td>
+<td>対象、根拠、料金のどれが不明か記録</td>
+<td>完了や0円とは扱わず再照会。期限に間に合わない場合は第3章の代替案を併記</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">3. 幹部に何を決めてもらうか</h2>
+<h3 id="section-8">30秒の説明例</h3>
+<blockquote>
+<p>申請窓口は紙で4時間しのげますが、その間にシステムが使えるか確認できていません。
+現契約にはデータの保存が含まれます。復元訓練は別料金との回答を契約書と照合しました。
+次年度はこの窓口だけで訓練する案を推します。追加32万円と職員延べ12時間を予算要求に織り込んでよいか、本日ご判断ください。
+見送る場合も、紙受付の練習は今月中に行い、翌月の会議で代替体制を再確認します。</p>
+</blockquote>
+<h3 id="section-9">同じ期間・範囲で比較する</h3>
+<p>以下は税込みの仮単価を使った計算例です。職員の時間は予算額に足さず、要員確保の判断に使います。現行保守料は全案に共通のため表から除きます。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>案</th>
+<th>初年度の追加支出と職員の延べ時間</th>
+<th>判断できることと残る課題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲　紙受付だけ練習</td>
+<td>0円、4時間</td>
+<td>代替窓口の手順を確認。システムの復旧時間は不明のまま</td>
+</tr>
+<tr>
+<td>乙　紙受付と復元訓練を各1回</td>
+<td>32万円、12時間</td>
+<td>窓口の再開までを計測。改善後の再訓練は別途判断</td>
+</tr>
+<tr>
+<td>丙　紙受付1回と復元訓練2回</td>
+<td>52万円、20時間</td>
+<td>同一年度内に改善後の再計測が可能。2回目の人員確保が必要</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>提案は乙です。</strong> 甲では4時間で再開できるか確かめられません。丙との差額20万円は、初回の結果を見て必要性を判断します。再訓練が期限内に必須なら、初めから丙を検討します。</p>
+<h3 id="section-10">財政担当に渡す積算根拠</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>乙の内訳</th>
+<th>数量 × 仮単価</th>
+<th>金額・工数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初回の訓練環境準備</td>
+<td>1式 × 12万円</td>
+<td>初年度のみ12万円</td>
+</tr>
+<tr>
+<td>訓練立会い・報告書作成</td>
+<td>年1回 × 20万円</td>
+<td>年20万円</td>
+</tr>
+<tr>
+<td>紙受付の練習</td>
+<td>職員2人 × 2時間</td>
+<td>延べ4時間</td>
+</tr>
+<tr>
+<td>復元訓練・結果確認</td>
+<td>主管課3時間＋情報システム担当5時間</td>
+<td>延べ8時間</td>
+</tr>
+</tbody>
+</table></div>
+<p>同じ環境を再利用でき、単価が変わらなければ、翌年度以降は年20万円、3年間の追加支出は <strong>12万円＋20万円×3回＝72万円</strong> です。
+本番復旧や追加改修は含みません。実際の要求には見積日、有効期限、税区分、既存予算で負担する分、財源の確定状況を添えます。採択前の補助金を差し引かず、財政担当に確認します。</p>
+<h2 id="section-11">4. 仕様書と契約をどう分け、何で検収するか</h2>
+<h3 id="section-12">仕様書に書く作業と成果物の例</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>作業</th>
+<th>事業者に求める成果物</th>
+<th>職員の確認</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>訓練前</td>
+<td>実施5営業日前までに対象、役割、隔離方法、架空データ、停止条件、連絡先を含む計画書を提出</td>
+<td>情報システム担当が対象と本番への影響を確認。承認前や本番への影響が疑われるときは実施しない</td>
+</tr>
+<tr>
+<td>当日</td>
+<td>模擬停止の宣言時刻と復元完了時刻を記録。業務確認の完了時刻と模擬再開の承認時刻も記録。未承認なら理由を記載</td>
+<td>主管課が登録・照会を確認。権限者の承認後に紙受付分を再入力し、原本と突合。未承認なら再開を保留</td>
+</tr>
+<tr>
+<td>訓練後</td>
+<td>5営業日以内に時刻、復元データの基準時点、確認結果、未達理由、改善案を記した報告書を提出</td>
+<td>契約上の検査担当が計画書・当日記録と突合。記載漏れは補正期限を指定し再提出後に確認</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-13">契約担当と合意しておく条件</h3>
+<ul>
+<li><strong>範囲と支払</strong>　初期費と訓練1回の範囲、検査の手順、支払条件を決めます。報告書の不備の補正と追加の再訓練を分け、追加費用が生じる作業は着手前に変更手続を確認します。</li>
+<li><strong>情報の扱い</strong>　再委託の条件、記録の受渡し方法、保管期限、返却・削除の証明を定めます。事故の疑いがあれば作業を止め、合意した連絡先に報告し、必要な記録を保全します。</li>
+<li><strong>目標の扱い</strong>　この例の契約は訓練の実施と結果の報告が対象です。復旧時間を保証する契約では、未達時の扱いを契約条項に照らして別に判断します。</li>
+</ul>
+<h3 id="section-14">検収は済んでも対策が残る例</h3>
+<p>模擬停止は9時、復元完了は12時、業務確認完了は13時25分、模擬再開の承認は13時30分でした。承認まで <strong>4時間30分</strong> かかり、目標を30分超えました。
+実際に要した人時は、予定の延べ12時間と分けて記録し、延長時の応援と追加料金の有無を確かめます。
+報告書に12時までしか記録がなければ補正を求めます。補正後に成果物が契約を満たせば、検査担当は検収結果を記録します。</p>
+<p>窓口課長は対策台帳を「未達」とし、当面の紙受付の応援要員を確保します。情報システム担当は翌月の会議までに遅れの原因と再訓練費を報告します。再計測で目標を満たすか、権限者が残るリスクと再確認日を決めるまで追跡します。</p>
+<h2 id="section-15">5. 資料別に何を使い、何を補うか</h2>
+<p>資料名を選ぶと元のガイドや研究が開きます。中央の列は自団体で作る文書と転記する内容、右の列は転記前に確かめる点です。役割や期限を決める際は所属団体の規程を優先してください。</p>
+<h3 id="section-16">優先順位と庁内の説明</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>資料と参照先</th>
+<th>作る文書・使える材料</th>
+<th>自団体で補う判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../research/policy-gap/2026/11_policy-implementation-gap-research.html">11　制度と実装の差 §4</a></td>
+<td>改善計画へ、点検結果と優先理由を記載</td>
+<td>監査担当が未確認と未実施を区別。公表資料の記載だけで違反と判断しない</td>
+</tr>
+<tr>
+<td><a href="08_local-government-cybersecurity-governance-guide.html">08　法制度 §3.2・7</a></td>
+<td>幹部説明に、対象機関ごとの期限と準備状況を記載</td>
+<td>法務担当と適用除外・経過措置を確認。契約更新の扱いは個別に照会</td>
+</tr>
+<tr>
+<td><a href="16_critical-infra-unified-standard-and-ci-csa-guide.html">16　重要インフラ §2・3</a></td>
+<td>自己評価に、訓練日誌と不足する証拠を記載</td>
+<td>担当課が今回の調査対象と回答条件を確認。例から点数を推定しない</td>
+</tr>
+<tr>
+<td><a href="../../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html">06　国際脅威 §4.3</a></td>
+<td>優先順位表に、自庁の利用有無と業務影響を記載</td>
+<td>海外の期限を転記せず、担当が自庁の該当性と再確認日を決める</td>
+</tr>
+<tr>
+<td><a href="../ai-vulnerability/05_ciso-executive-overview.html">05　管理職向け資料 §3.2・5</a></td>
+<td>決裁メモへ、総費用と未対応のリスクを記載</td>
+<td>幹部が実施・保留の条件、責任者、次回報告日を決める</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-17">委託範囲と予算要求</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>資料と参照先</th>
+<th>作る文書・使える材料</th>
+<th>自団体で補う判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../ai-vulnerability/01_initial-hearing-and-adoption-guide.html">01　初回相談 §2.2・5</a></td>
+<td>対象一覧を作り、自治体と事業者の作業を分ける</td>
+<td>主管課が契約と既存報告を照合。承諾のない診断を依頼しない</td>
+</tr>
+<tr>
+<td><a href="../ai-vulnerability/03_low-cost-and-inhouse-ai-guide.html">03　内製と外注 §3.2・3.3</a></td>
+<td>予算比較表に、対象数・回数・職員の作業時間を記載</td>
+<td>係長が引継ぎ、結果の確認、是正後の再確認に要する時間も見積もる</td>
+</tr>
+<tr>
+<td><a href="../ai-vulnerability/04_mic-13-services-comparison-guide.html">04　サービス比較 §5</a></td>
+<td>見積条件に、対象外、処理場所、削除記録を明記</td>
+<td>契約担当が各社に同じ条件で再照会。掲載当時の価格を予算額にしない</td>
+</tr>
+<tr>
+<td><a href="../ai-vulnerability/02_ai-vulnerability-assessment-practical-guide.html">02　診断の進め方 §5.3</a></td>
+<td>仕様書に、報告・修正・再確認の成果物を列挙</td>
+<td>検査担当が指摘ごとに修正担当と再確認の費用負担を照合</td>
+</tr>
+<tr>
+<td><a href="15_system-network-foia-disclosure-guide.html">15　情報公開 §3・4</a></td>
+<td>調達文書を本編と取扱いに注意する別紙に分ける</td>
+<td>公開担当が条例に沿って記載ごとに判断。別紙扱いで不開示が決まるわけではない</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-18">運用委託と業務継続</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>資料と参照先</th>
+<th>作る文書・使える材料</th>
+<th>自団体で補う判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../architecture/07_local-government-security-architecture-guide.html">07　ネットワーク §3・4</a></td>
+<td>更改仕様に、業務で必要なデータの受渡し条件を記載</td>
+<td>主管課が対象情報と利用手順を確認。構成例はそのまま発注仕様にしない</td>
+</tr>
+<tr>
+<td><a href="../../research/closed-network/2026/09_closed-network-security-practical-guide.html">09　閉域の運用 §6</a></td>
+<td>作業計画に、台帳と保守報告で一致しない対象を記載</td>
+<td>職員が確認対象を確定し、事業者に不一致の理由と回答期限を照会</td>
+</tr>
+<tr>
+<td><a href="../../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html">10　閉域の更新 §4.2・5</a></td>
+<td>保守仕様に、適用結果・保留理由・次回日程の報告を記載</td>
+<td>事業者の報告を職員が台帳と突合。未適用分を誰が追うか決める</td>
+</tr>
+<tr>
+<td><a href="18_local-asm-operation-guide.html">18　地方版 ASM §4・5.2</a></td>
+<td>外部公開資産の照会票に、所管と是正の期限を記載</td>
+<td>職員が検出時に初動を判断。定例会では未完了分を追う</td>
+</tr>
+<tr>
+<td><a href="14_municipal-csirt-setup-and-operation-guide.html">14　事故対応 §2.2・2.4</a></td>
+<td>契約別紙に、時間外の連絡、支援、記録保全の分担を記載</td>
+<td>幹部が遮断権限と代行条件を確認。事業者の支援と庁内決裁を分ける</td>
+</tr>
+<tr>
+<td><a href="17_cyber-ict-bcp-minimum-and-template-guide.html">17　業務継続 §2・3</a></td>
+<td>復旧目標と代替手順を台帳に記入し、訓練の仕様へ転記</td>
+<td>主管課が業務再開まで計測。事業者に訓練と本番の料金を別々に照会</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-19">開発と技術検証</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>資料と参照先</th>
+<th>作る文書・使える材料</th>
+<th>自団体で補う判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html">12　AI を使う開発 §5.2</a></td>
+<td>仕様書に、扱えるデータ、成果物、変更時の再審査を明記</td>
+<td>職員が利用規程と契約を照合。外部サービスへの入力可否を確認</td>
+</tr>
+<tr>
+<td><a href="../../research/ai-driven-dev/2026/13_small-municipality-ai-code-review-governance.html">13　少人数での審査 §3・4</a></td>
+<td>人員計画に、審査役の工数と不在時の代替案を記載</td>
+<td>上司が自己承認を防げるか確認。審査者がいなければ利用を保留</td>
+</tr>
+<tr>
+<td><a href="../../research/technical-validation/01_offline-sbom-vuln-matching.html">技術検証 01 §4・5</a></td>
+<td>保守報告に、対象範囲と照合データの基準日を求める</td>
+<td>情報システム担当が対象漏れを確認。検出0件でも未確認の範囲を残す</td>
+</tr>
+<tr>
+<td><a href="../../research/technical-validation/02_ai-generated-code-guardrails-validation.html">技術検証 02 §3〜5</a></td>
+<td>受入手順に、検査できない形式の扱いと例外の承認者を記載</td>
+<td>審査担当が判定対象外と見逃しを分けて記録。実験結果だけで搬入を許可しない</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-20">6. 記入用の様式</h2>
+<p>ポータルの「実務に使う」から本ガイドの「詳細・配布物」を開くと、各様式を保存できます。HTML を単体で配るときは必要な様式も一緒に渡してください。次のリンクはオンラインの原本です。</p>
+<ul>
+<li><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/action-plan/01_actions.csv">対策台帳（CSV）</a> は1案件につき1行を使います。再確認日は保留案件にも記入します。</li>
+<li><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/action-plan/02_decision.md">上司・幹部への説明と予算要求（Markdown）</a> は決裁前の相談と決定記録に使います。</li>
+<li><a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/action-plan/03_procurement.md">事業者への照会と仕様・契約・検収の確認票（Markdown）</a> は照会文だけを取り出して使えます。庁内の評価や予算上限を添付しないでください。</li>
+<li>案件 A の復旧目標と代替手順は <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ict-bcp/02_critical-systems-rto-rpo-ledger.csv">業務継続の台帳（CSV）</a> に記録し、対策台帳にはその参照先を書きます。</li>
+</ul>
+<p>オフラインで様式がない場合は、次の欄を手元の文書に写してください。記入後の文書は庁内で管理し、公開リポジトリに戻さないでください。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>欄</th>
+<th>記入内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>案件・根拠</td>
+<td>対象業務［　］ 住民への影響［　］ 資料名・版・確認日［　］ 不明点［　］</td>
+</tr>
+<tr>
+<td>計画</td>
+<td>優先理由［　］ 職員の作業・期限［　］ 依頼内容・回答期限［　］</td>
+</tr>
+<tr>
+<td>決裁・予算</td>
+<td>求める決定［　］ 初年度・翌年度［　］ 積算根拠［　］ 見送り時の対応［　］</td>
+</tr>
+<tr>
+<td>受入と追跡</td>
+<td>契約範囲［　］ 成果物・確認者［　］ 残る課題・責任者・再確認日［　］</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-21">参照範囲・改訂履歴</h2>
+<p>第1.0版（2027年1月1日）。第5章の20本をもとに、案件の比較から検収後の追跡までを整理しました。
+各資料の基準日と出典はリンク先を参照してください。研究の観測結果、契約の例、架空の単価から、自団体の法的義務や事業者の責任を決めることはできません。</p>
+</article>
+<footer><a href="#main">本文の先頭へ戻る</a>
+<p>LGUG-jp ｜ Markdown正本からHTMLに変換（本文の変更なし）</p>
+<pre>MIT License
+
+Copyright (c) 2026 LGUG-jp and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></footer>
+</main>
+</div>
+<script>document.querySelector('button').addEventListener('click', () => window.print());</script>
+</body>
+</html>
