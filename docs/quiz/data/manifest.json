@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "bank_version": "2027.01.1",
+  "bank_version": "2027.01.2",
   "updated_at": "2027-01-01",
   "audiences": [
     {
@@ -59,15 +59,15 @@
       "file": "governance.json",
       "counts": {
         "all": {
-          "all": 81,
-          "basic": 23,
-          "applied": 32,
-          "practical": 26
+          "all": 89,
+          "basic": 26,
+          "applied": 35,
+          "practical": 28
         },
         "general": {
-          "all": 36,
-          "basic": 14,
-          "applied": 14,
+          "all": 40,
+          "basic": 16,
+          "applied": 16,
           "practical": 8
         },
         "it_staff": {
@@ -77,10 +77,10 @@
           "practical": 5
         },
         "manager": {
-          "all": 37,
-          "basic": 10,
-          "applied": 14,
-          "practical": 13
+          "all": 41,
+          "basic": 11,
+          "applied": 15,
+          "practical": 15
         }
       }
     },
@@ -91,22 +91,22 @@
       "file": "architecture.json",
       "counts": {
         "all": {
-          "all": 24,
+          "all": 27,
           "basic": 8,
-          "applied": 11,
-          "practical": 5
+          "applied": 13,
+          "practical": 6
         },
         "general": {
-          "all": 3,
+          "all": 4,
           "basic": 2,
-          "applied": 1,
+          "applied": 2,
           "practical": 0
         },
         "it_staff": {
-          "all": 23,
+          "all": 26,
           "basic": 8,
-          "applied": 10,
-          "practical": 5
+          "applied": 12,
+          "practical": 6
         },
         "manager": {
           "all": 3,
@@ -123,27 +123,27 @@
       "file": "ai-vulnerability.json",
       "counts": {
         "all": {
-          "all": 10,
+          "all": 14,
           "basic": 4,
-          "applied": 4,
-          "practical": 2
+          "applied": 6,
+          "practical": 4
         },
         "general": {
-          "all": 1,
+          "all": 2,
           "basic": 1,
           "applied": 0,
-          "practical": 0
+          "practical": 1
         },
         "it_staff": {
-          "all": 10,
+          "all": 13,
           "basic": 4,
-          "applied": 4,
-          "practical": 2
+          "applied": 5,
+          "practical": 4
         },
         "manager": {
-          "all": 4,
+          "all": 5,
           "basic": 2,
-          "applied": 1,
+          "applied": 2,
           "practical": 1
         }
       }
@@ -155,27 +155,27 @@
       "file": "global-threats.json",
       "counts": {
         "all": {
-          "all": 5,
-          "basic": 2,
-          "applied": 2,
-          "practical": 1
+          "all": 10,
+          "basic": 4,
+          "applied": 4,
+          "practical": 2
         },
         "general": {
-          "all": 2,
-          "basic": 2,
-          "applied": 0,
+          "all": 4,
+          "basic": 3,
+          "applied": 1,
           "practical": 0
         },
         "it_staff": {
-          "all": 4,
+          "all": 7,
           "basic": 1,
-          "applied": 2,
-          "practical": 1
+          "applied": 4,
+          "practical": 2
         },
         "manager": {
-          "all": 4,
-          "basic": 2,
-          "applied": 1,
+          "all": 6,
+          "basic": 3,
+          "applied": 2,
           "practical": 1
         }
       }

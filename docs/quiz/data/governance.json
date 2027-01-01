@@ -5294,6 +5294,616 @@
           "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-12"
         }
       ]
+    },
+    {
+      "id": "gov-082",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "電子メール",
+        "goal": "受け取る予定の形式と添付ファイルの末尾を照合する",
+        "scene": "会場図の受け取り",
+        "mistake": "見えているファイル名だけで形式を決める"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "会場図をPDFで受け取る予定です。添付の名前は「会場図.pdf」に見えましたが、拡張子を表示すると末尾にさらに「.exe」がありました。",
+      "prompt": "開く前にどうしますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "冒頭の名前が合うので、保存してから開く",
+          "rationale": "先頭の名前は自由に付けられます。保存場所を変えても形式は変わりません。"
+        },
+        {
+          "id": "b",
+          "text": "開かず、予定と違う末尾を添えて庁内窓口に相談する",
+          "rationale": "末尾が実行ファイルを示すため、予定していたPDFと食い違います。"
+        },
+        {
+          "id": "c",
+          "text": "末尾の「.exe」を消してPDF用のソフトで開く",
+          "rationale": "名前の変更ではファイルの中身をPDFに変換できません。"
+        },
+        {
+          "id": "d",
+          "text": "送信者の表示名が取引先の担当者なら開く",
+          "rationale": "表示名が見慣れたものでも形式の食い違いは残ります。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "「会場図.pdf.exe」の拡張子は最後の「.exe」です。予定外の形式なら開かずに相談します。末尾が予定どおりでも、安全性までは保証されません。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "mail",
+        "title": "添付を開く前の確認",
+        "items": [
+          [
+            "予定",
+            "PDFの会場図"
+          ],
+          [
+            "実際",
+            "末尾は .exe"
+          ],
+          [
+            "対応",
+            "開かず相談"
+          ]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 新入職員向けICT・情報セキュリティ基礎研修（短縮版） v1.1",
+        "section": "02 拡張子を表示する実演",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員研修（短縮版）｜02 拡張子を表示する実演",
+          "href": "../training/newcomer/2026/short/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-083",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "事故対応",
+        "goal": "偽の警告で遠隔操作を許した直後に通信を止めて通報する",
+        "scene": "遠隔操作の許可後",
+        "mistake": "操作中の端末で連絡を続ける"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "ブラウザーに出た警告の番号に電話し、案内に従って遠隔操作を許しました。自分で動かしていないのに画面が切り替わっています。",
+      "prompt": "この段階で取る行動はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "電話を切り、同じ端末で報告用メールを書き始める",
+          "rationale": "通話を終えても遠隔操作が続き、報告内容を読まれるおそれがあります。"
+        },
+        {
+          "id": "b",
+          "text": "電話の相手に遠隔操作の終了と点検結果の送付を頼む",
+          "rationale": "警告に出た相手を正規の窓口とは確認できていません。"
+        },
+        {
+          "id": "c",
+          "text": "通話を切り、庁内手順で通信を止め、別の電話ですぐ報告する",
+          "rationale": "遠隔操作を止める手順を取り、影響を受けていない手段で庁内に知らせます。"
+        },
+        {
+          "id": "d",
+          "text": "警告のタブを閉じ、操作が止まったら作業を再開する",
+          "rationale": "タブを閉じても遠隔操作の接続が切れたかは分かりません。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "警告を見ただけなら表示された番号には電話しません。遠隔操作まで許した場合は、通話を切って所属先の手順で通信を止め、別の電話などで正規の窓口にすぐ伝えます。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "phone",
+        "title": "遠隔操作を許したら",
+        "items": [
+          [
+            "通話",
+            "相手との電話を切る"
+          ],
+          [
+            "通信",
+            "庁内手順で止める"
+          ],
+          [
+            "報告",
+            "別の電話を使う"
+          ]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 新入職員向けICT・情報セキュリティ基礎研修（要点版） v1.1",
+        "section": "34 警告への対処例",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員研修（要点版）｜34 警告への対処例",
+          "href": "../training/newcomer/2026/essentials/R8_newcomer_security_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-084",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "情報公開",
+        "goal": "後で部分開示を検討しやすいように文書を分ける",
+        "scene": "仕様書の起案",
+        "mistake": "別紙にすれば開示の検討が不要と考える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "委託仕様書に、住民向けサービスの概要と保守用の詳しい設定を記載します。契約後に情報公開請求を受ける可能性があります。",
+      "prompt": "作成時にどんな工夫をしますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "概要と設定を一つの表に混ぜ、表全体に取扱注意と記す",
+          "rationale": "表示だけでは、どの情報を個別に検討すべきか分かりにくくなります。"
+        },
+        {
+          "id": "b",
+          "text": "詳細を担当者の手元だけに置き、文書管理の対象から外す",
+          "rationale": "必要な記録を組織で管理できず、引継ぎや請求時の確認を妨げます。"
+        },
+        {
+          "id": "c",
+          "text": "設定を別紙にまとめ、将来の請求では検索対象から外す",
+          "rationale": "別紙も請求の範囲に入る場合があります。分けたことは除外の根拠になりません。"
+        },
+        {
+          "id": "d",
+          "text": "概要と設定を本編と別紙に分け、両方を文書として管理する",
+          "rationale": "情報の性質ごとに分けると、請求時に対象箇所と開示できる範囲を確認しやすくなります。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "作成時に分ける目的は、後で箇所ごとに検討しやすくすることです。請求時は別紙も含めて対象文書を探し、自団体の条例に照らして判断します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "folder",
+        "title": "作成時と請求時の仕事",
+        "items": [
+          [
+            "作成時",
+            "本編と別紙を分けて管理"
+          ],
+          [
+            "請求時",
+            "両方から対象箇所を確認"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体システム・ネットワーク情報に係る情報公開請求（開示／不開示の判断軸）実務ガイド 第1.0版",
+        "section": "3.2 文書作成段階からの分離設計、4.1 対象文書の検索と庁内連携",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "情報公開ガイド｜3.2 文書作成段階からの分離設計",
+          "href": "../guides/governance/15_system-network-foia-disclosure-guide.html#section-15"
+        },
+        {
+          "label": "情報公開ガイド｜4.1 対象文書の検索と庁内連携",
+          "href": "../guides/governance/15_system-network-foia-disclosure-guide.html#section-18"
+        }
+      ]
+    },
+    {
+      "id": "gov-085",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "情報公開",
+        "goal": "委託先の意見を受けて開示判断に必要な事実を集める",
+        "scene": "保守報告書の開示相談",
+        "mistake": "委託先の要望をそのまま決定理由にする"
+      },
+      "difficulty": "practical",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "保守報告書の開示請求を受けました。委託先は「営業秘密なので全て非公開に」と希望しています。報告書には既に公表した作業日程も含まれます。",
+      "prompt": "所管課長として、判断の準備をする担当者に指示することを二つ選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "委託先に該当箇所と公開による具体的な支障を聞く",
+          "rationale": "どの情報にどのような支障があるかを検討する材料になります。"
+        },
+        {
+          "id": "b",
+          "text": "委託先の要望を根拠に報告書全体の不開示を決める",
+          "rationale": "委託先の意見だけでは自団体の条例上の根拠を示せません。"
+        },
+        {
+          "id": "c",
+          "text": "情報公開担当と条例や公表済みの範囲を照らし合わせる",
+          "rationale": "公表済みの記載と個別の検討が必要な箇所を分けられます。"
+        },
+        {
+          "id": "d",
+          "text": "日程が公表済みなので、残りの技術情報も同様に扱う",
+          "rationale": "日程と技術情報では、公にした場合の影響が異なります。"
+        }
+      ],
+      "correct_option_ids": [
+        "a",
+        "c"
+      ],
+      "explanation": "委託先に懸念のある箇所と理由を具体化してもらいます。情報公開担当と条例の該当条項や既に公表した範囲を確かめ、部分開示の可能性も検討します。",
+      "diagram": {
+        "kind": "roles",
+        "icon": "list",
+        "title": "開示を検討する材料",
+        "items": [
+          [
+            "委託先",
+            "該当箇所と具体的な支障"
+          ],
+          [
+            "庁内",
+            "条例と既に公表した範囲"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体システム・ネットワーク情報に係る情報公開請求（開示／不開示の判断軸）実務ガイド 第1.0版",
+        "section": "4.1 庁内連携、4.2 請求受領時の確認",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "情報公開ガイド｜4.1 庁内連携",
+          "href": "../guides/governance/15_system-network-foia-disclosure-guide.html#section-18"
+        },
+        {
+          "label": "情報公開ガイド｜4.2 請求受領時の確認",
+          "href": "../guides/governance/15_system-network-foia-disclosure-guide.html#section-19"
+        }
+      ]
+    },
+    {
+      "id": "gov-086",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "重要インフラ",
+        "goal": "自己評価の回答後に個別の届出の要否を確認する",
+        "scene": "自己評価後の進捗報告",
+        "mistake": "自己評価を届出の完了とみなす"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "設備を所管する課から、重要インフラの自己評価（CI-CSA）に回答したと連絡がありました。進捗表には別に「個別法令に基づく届出」の欄があります。",
+      "prompt": "届出の欄を更新する前に、何を確認しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "事業や設備に適用される法令と、届出の要否・期限",
+          "rationale": "必要な手続きは事業や設備によって異なります。必要なら提出先や提出記録も確認します。"
+        },
+        {
+          "id": "b",
+          "text": "自己評価の項目に未回答の設問が残っていないか",
+          "rationale": "全問に回答しても、別の届出を済ませた証拠にはなりません。"
+        },
+        {
+          "id": "c",
+          "text": "同じ自己評価に回答した他課の進捗表の記入例",
+          "rationale": "他課とは対象事業や設備が異なる可能性があります。"
+        },
+        {
+          "id": "d",
+          "text": "自己評価を提出した日の受付記録と担当者名",
+          "rationale": "その記録で確認できるのは自己評価の提出です。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "自己評価と個別の届出は別々に管理します。所管課ごとに対象を確認し、届出が必要なら提出先、期限、提出状況を記録します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "list",
+        "title": "進捗表の二つの欄",
+        "items": [
+          [
+            "自己評価",
+            "回答の状況"
+          ],
+          [
+            "個別の届出",
+            "要否と提出状況"
+          ]
+        ]
+      },
+      "source": {
+        "title": "重要インフラ統一基準・自己評価（CI-CSA）と自治体（公営企業等）の対応整理 実務ガイド 第1.0版",
+        "section": "1.3 自己評価と法令上の手続",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "重要インフラガイド｜1.3 自己評価と法令上の手続",
+          "href": "../guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.html#section-6"
+        }
+      ]
+    },
+    {
+      "id": "gov-087",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "調査の読み方",
+        "goal": "公開資料で確認できない対策を未実施と区別する",
+        "scene": "予算説明用の他団体比較",
+        "mistake": "記載のない団体を未実施に数える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "予算説明のため他団体の公開資料を調べました。ある団体は方針を公表していますが、点検手順や実績は公開資料から確認できません。",
+      "prompt": "比較表の「点検の実施状況」にはどう書きますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "実施済み。方針の公表を点検実績に含めた",
+          "rationale": "方針から実施日や点検結果までは分かりません。"
+        },
+        {
+          "id": "b",
+          "text": "未実施。点検結果を公表した団体だけを実施済みとした",
+          "rationale": "公表の有無を実施の有無に置き換えています。"
+        },
+        {
+          "id": "c",
+          "text": "公開資料では確認できず。参照資料と確認日を併記した",
+          "rationale": "調べた範囲を示すと、後から根拠をたどり追加確認できます。"
+        },
+        {
+          "id": "d",
+          "text": "対象外。手順の記載が見当たらないため集計から除いた",
+          "rationale": "対象外とするには、点検の対象に当たらない根拠が必要です。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "公開資料の調査で分かるのは、調べた範囲で公表されている内容です。予算の根拠には自団体の点検記録や課題を示し、他団体の未確認分は区別します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "folder",
+        "title": "資料から言える範囲",
+        "items": [
+          [
+            "確認済み",
+            "方針は公表されている"
+          ],
+          [
+            "未確認",
+            "点検したかどうか"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体セキュリティ制度・政策の実装ギャップ研究レポート 第1.4版",
+        "section": "第2章 調査方法と限界",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "政策の実装ギャップ研究｜第2章 調査方法と限界",
+          "href": "../research/policy-gap/2026/11_policy-implementation-gap-research.html#section-2"
+        }
+      ]
+    },
+    {
+      "id": "gov-088",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "内製アプリ",
+        "goal": "表計算の試作を給付額の決定に使う前に相談する",
+        "scene": "試作した計算表の利用",
+        "mistake": "マクロの有無だけで審査の必要性を決める"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "架空データで試した計算表があります。生成AIに相談して作った関数だけで、マクロはありません。来月から係全員で給付額の決定に使う案が出ました。",
+      "prompt": "実際の申請を扱う前にどうしますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "マクロを使わない表なので、共有後に誤りの報告を待つ",
+          "rationale": "関数の誤りでも、係全体の支給額に影響します。"
+        },
+        {
+          "id": "b",
+          "text": "用途と影響を伝え、計算の検証や利用手続きを相談する",
+          "rationale": "給付額の決定に組み込むため、業務利用前に確認が必要です。"
+        },
+        {
+          "id": "c",
+          "text": "計算式のセルを保護し、作成者の判断で利用を開始する",
+          "rationale": "セルの保護では、式そのものが正しいかは確認できません。"
+        },
+        {
+          "id": "d",
+          "text": "紙に印刷して決裁に回すので、計算表は試作扱いで使う",
+          "rationale": "決裁の形式が紙でも、金額の根拠に使う点は変わりません。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "給付額を誤ると住民に影響します。上長や情報政策部門に相談します。ガイドの例では、作成者以外が元データと式を確認して検算し、業務利用前に必要な審査と承認を受けます。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "folder",
+        "title": "試作から業務利用へ",
+        "items": [
+          [
+            "試作",
+            "架空データで確認"
+          ],
+          [
+            "相談",
+            "使う業務と影響を伝える"
+          ],
+          [
+            "利用前",
+            "検証と手続きを済ませる"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体における安全な AI 駆動開発の実践研究ガイド 第1.3版、自治体向け 安全な AI 駆動開発・内製アプリ管理 様式セット 第1.3版",
+        "section": "4.1 試作と業務利用の境界、02 業務利用前チェックリスト",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "AI駆動開発ガイド｜4.1 試作と業務利用の境界",
+          "href": "../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html#section-15"
+        },
+        {
+          "label": "内製アプリ様式一覧（Markdown）｜02 業務利用前チェックリスト",
+          "href": "../templates/ai-driven-dev/README.md"
+        }
+      ]
+    },
+    {
+      "id": "gov-089",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "内製アプリ",
+        "goal": "未登録ツールの業務影響を調べて是正方法を選ぶ",
+        "scene": "既存ツールの棚卸し",
+        "mistake": "一律の扱いで相談をためらわせる"
+      },
+      "difficulty": "practical",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "係で長年使ってきた未登録の集計ツールがあると相談を受けました。毎月の支払いに使い、作成者は異動しています。情報流出などの異常は報告されていません。",
+      "prompt": "課長として、初めの対応を二つ選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "他の未登録ツールも含め、代替手段を調べる前に削除させる",
+          "rationale": "支払いが止まったり、調査に必要な記録が失われたりするおそれがあります。"
+        },
+        {
+          "id": "b",
+          "text": "相談に謝意を伝え、扱う情報や利用者、代替手段を聞く",
+          "rationale": "相談を受け止め、情報の取扱いと停止時の影響を把握します。"
+        },
+        {
+          "id": "c",
+          "text": "前任者の利用実績を根拠に、そのまま正式な利用を認める",
+          "rationale": "過去に使えたことから、現在の安全性や保守体制は判断できません。"
+        },
+        {
+          "id": "d",
+          "text": "担当部門とリスクを評価し、当面の扱いと是正期限を決める",
+          "rationale": "影響に応じて停止や利用制限、改善などの扱いを選びます。"
+        }
+      ],
+      "correct_option_ids": [
+        "b",
+        "d"
+      ],
+      "explanation": "相談しやすい形で利用実態を把握し、担当部門と停止時の影響や保守の可否を確認します。棚卸しだけでは利用は承認されません。当面の措置と次の確認日を決めます。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "list",
+        "title": "未登録のツールを見つけたら",
+        "items": [
+          [
+            "聞く",
+            "用途と代替手段"
+          ],
+          [
+            "評価する",
+            "継続・停止の影響"
+          ],
+          [
+            "決める",
+            "措置と期限"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体における安全な AI 駆動開発の実践研究ガイド 第1.3版、自治体向け 安全な AI 駆動開発・内製アプリ管理 様式セット 第1.3版",
+        "section": "4.4 既存の野良アプリへの対応、05 棚卸し・是正手順",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "AI駆動開発ガイド｜4.4 既存の野良アプリへの対応",
+          "href": "../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html#section-18"
+        },
+        {
+          "label": "内製アプリ様式一覧（Markdown）｜05 棚卸し・是正手順",
+          "href": "../templates/ai-driven-dev/README.md"
+        }
+      ]
     }
   ]
 }

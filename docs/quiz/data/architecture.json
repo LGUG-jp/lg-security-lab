@@ -1696,6 +1696,232 @@
           "href": "../guides/architecture/07_local-government-security-architecture-guide.html#section-30"
         }
       ]
+    },
+    {
+      "id": "arch-025",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "ソフトウェア部品管理",
+        "goal": "検出ゼロの報告から照合範囲と情報の鮮度を確かめる",
+        "scene": "閉域システムの保守報告",
+        "mistake": "検査の正常終了を網羅性の証明とみなす"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "閉域システムの保守報告に「ソフトウェア部品表（SBOM）と脆弱性情報を照合。正常終了、検出0件」とだけあります。",
+      "prompt": "照合した範囲と情報の新しさを確かめるため、事業者に尋ねることを二つ選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "対象に含めたOSや部品の名前と版、検査対象外の範囲",
+          "rationale": "台帳と比べると、調べるべき部品の抜けを探せます。"
+        },
+        {
+          "id": "b",
+          "text": "検査の終了時刻を秒単位で記録しているか",
+          "rationale": "終了時刻の精度からは、どの部品を調べたかは分かりません。"
+        },
+        {
+          "id": "c",
+          "text": "同じ入力と設定で繰り返し検出0件になったか",
+          "rationale": "同じ部品の抜けや古い情報を引き継いでも結果は再現します。"
+        },
+        {
+          "id": "d",
+          "text": "照合に使った脆弱性データベースの更新日",
+          "rationale": "実行日が新しくても、閉域に持ち込んだ情報が古い場合があります。"
+        }
+      ],
+      "correct_option_ids": [
+        "a",
+        "d"
+      ],
+      "explanation": "検出0件は、照合できた範囲で該当がなかったという結果です。実機の台帳と部品表を照らし、いつの情報で判定したかを記録します。未確認の部分には確認担当と期限を設けます。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "list",
+        "title": "検出0件の確認項目",
+        "items": [
+          [
+            "対象",
+            "実機の部品と版が載っているか"
+          ],
+          [
+            "時点",
+            "照合用の情報はいつのものか"
+          ]
+        ]
+      },
+      "source": {
+        "title": "独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証 第1.3版",
+        "section": "第5章 保守報告で確認すること",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "技術検証報告01｜第5章 保守報告で確認すること",
+          "href": "../research/technical-validation/01_offline-sbom-vuln-matching.html#section-10"
+        }
+      ]
+    },
+    {
+      "id": "arch-026",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "重要インフラ",
+        "goal": "制御設備の稼働条件に合わせて補完措置を検討する",
+        "scene": "制御端末の更新計画",
+        "mistake": "事務端末と同じ条件で一斉更新する"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "施設の制御端末に更新が必要です。再起動すると監視が途切れるため、事務端末と同じ時間帯に更新できません。次の計画停止は来月です。",
+      "prompt": "情報システム担当として所管課に提案する内容はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "事務端末と同じ更新設定を配り、監視の中断は作業後に確認する",
+          "rationale": "監視の中断が設備の安全に及ぼす影響を事前に評価できません。"
+        },
+        {
+          "id": "b",
+          "text": "計画停止日を更新日に決め、当日までの対策は更新結果を見て考える",
+          "rationale": "今日から更新日までのリスクに対応できません。"
+        },
+        {
+          "id": "c",
+          "text": "保守事業者も交え、設備への影響と一時的な通信制限の可否を評価する",
+          "rationale": "監視に必要な通信を維持できるかも含めて、更新までの対策を選べます。"
+        },
+        {
+          "id": "d",
+          "text": "事務用の通信制限を先に適用し、監視に影響した場合だけ解除する",
+          "rationale": "制限自体が設備に影響する可能性があります。所管課との事前確認が必要です。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "制御設備では、更新にも補完措置にも安全面への影響があります。所管課と保守事業者で影響を確認し、採用する措置、残るリスク、承認者と見直し期限を記録します。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "alert",
+        "title": "設備を止めずに備える検討手順",
+        "items": [
+          [
+            "確認",
+            "監視に必要な条件"
+          ],
+          [
+            "検討",
+            "更新までの補完措置"
+          ],
+          [
+            "記録",
+            "残るリスクと見直し期限"
+          ]
+        ]
+      },
+      "source": {
+        "title": "重要インフラ統一基準・自己評価（CI-CSA）と自治体（公営企業等）の対応整理 実務ガイド 第1.0版",
+        "section": "4.2 制御システムの補完措置",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "重要インフラガイド｜4.2 制御システムの補完措置",
+          "href": "../guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.html#section-16"
+        }
+      ]
+    },
+    {
+      "id": "arch-027",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "業務継続",
+        "goal": "代替手段が停止中にも使えるかを確かめる",
+        "scene": "紙受付への切替訓練",
+        "mistake": "停止する環境に代替様式を置く"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "窓口の業務継続台帳には「システム停止時は紙で受け付ける」とあります。訓練では庁内ネットワークも使えず、共有フォルダーにある唯一の様式を印刷できませんでした。",
+      "prompt": "次の訓練までに担当者同士で決める改善策はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "最新版の用紙を窓口に備え、差し替え担当と保管場所を台帳に記す",
+          "rationale": "ネットワークが止まっていても受付を始められ、様式の更新も管理できます。"
+        },
+        {
+          "id": "b",
+          "text": "同じ共有フォルダーに閲覧専用の様式をもう一つ置く",
+          "rationale": "元のフォルダーに接続できない場合は、複製も開けません。"
+        },
+        {
+          "id": "c",
+          "text": "共有フォルダーへの近道を窓口の全端末に用意する",
+          "rationale": "探す手間は減りますが、通信が止まる条件は変わりません。"
+        },
+        {
+          "id": "d",
+          "text": "共有フォルダーを開く手順を紙にして窓口で保管する",
+          "rationale": "手順を読めても、肝心の受付用紙を取り出せません。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "代替手段が何に依存しているかを確認します。今回なら、版を管理した紙の様式を備え、ネットワークを使えない条件で実際に受付を始められるか試します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "folder",
+        "title": "通信が止まったときの受付",
+        "items": [
+          [
+            "共有フォルダーの様式",
+            "接続できず印刷できない"
+          ],
+          [
+            "窓口に備えた用紙",
+            "その場で記入を始められる"
+          ]
+        ]
+      },
+      "source": {
+        "title": "サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド 第1.0版、サイバー攻撃想定 ICT-BCP 最小構成ひな型・台帳セット 第1.0版",
+        "section": "2.2 代替運用の具体例、02 重要業務・代替運用台帳",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "ICT-BCPガイド｜2.2 代替運用の具体例",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-9"
+        },
+        {
+          "label": "ICT-BCP様式一覧（Markdown）｜02 重要業務・代替運用台帳",
+          "href": "../templates/ict-bcp/README.md"
+        }
+      ]
     }
   ]
 }

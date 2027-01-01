@@ -318,6 +318,393 @@
           "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-11"
         }
       ]
+    },
+    {
+      "id": "gth-006",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager"
+      ],
+      "genre": "global-threats",
+      "learning": {
+        "theme": "海外動向の読み方",
+        "goal": "海外の被害事例を自団体の訓練に生かす",
+        "scene": "幹部向けの訓練提案",
+        "mistake": "事例の割合を自団体の被害確率に読み替える"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "海外の公共機関で窓口業務が止まった事例を読みました。影響の違いを紹介するために選ばれた事例で、全ての機関を調べた統計ではありません。",
+      "prompt": "幹部に訓練を提案するとき、どう使いますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "掲載事例に占める窓口停止の割合を自団体の年間被害確率にする",
+          "rationale": "事例の選び方に偏りがあり、年間の発生確率は求められません。"
+        },
+        {
+          "id": "b",
+          "text": "掲載された停止日数の平均を自団体の目標復旧時間にする",
+          "rationale": "実際に止まった期間と、自団体が許容できる停止時間は異なります。"
+        },
+        {
+          "id": "c",
+          "text": "掲載件数の多い業務から順に自団体の対策費を配分する",
+          "rationale": "掲載件数には自団体での利用状況や住民への影響が反映されていません。"
+        },
+        {
+          "id": "d",
+          "text": "自団体でも同じ業務が止まる条件を整理し、代替受付の訓練を提案する",
+          "rationale": "業務の共通点と違いを確かめれば、具体的な訓練の想定を作れます。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "海外事例からは、どの業務にどんな支障が出たかを学べます。自団体では何に依存しているかを調べ、窓口で困る場面を訓練に取り入れます。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "list",
+        "title": "海外事例から訓練を作る",
+        "items": [
+          [
+            "事例",
+            "止まった業務"
+          ],
+          [
+            "自団体",
+            "同じ支障が出る条件"
+          ],
+          [
+            "訓練",
+            "代替受付を試す"
+          ]
+        ]
+      },
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド 第1.2版",
+        "section": "2.2 海外公共機関の代表的教訓",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "国際動向ガイド｜2.2 海外公共機関の代表的教訓",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-6"
+        }
+      ]
+    },
+    {
+      "id": "gth-007",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "global-threats",
+      "learning": {
+        "theme": "海外動向の読み方",
+        "goal": "海外機関向けの期限と自団体の対応期限を区別する",
+        "scene": "海外の更新指示を受けた説明",
+        "mistake": "海外の期限を国内の法定期限として伝える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "保守事業者から、ある国の中央政府機関を対象にした緊急更新の指示が届きました。自団体でも同じ製品を利用しています。",
+      "prompt": "庁内の対応期限を検討する際、どのように扱いますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "同じ製品を使う全団体の法定期限として通知する",
+          "rationale": "製品が同じでも、その指示の対象に自団体が含まれるとは限りません。"
+        },
+        {
+          "id": "b",
+          "text": "指示の対象と自庁への影響を調べ、規程や契約に沿って期限を決める",
+          "rationale": "海外の緊急性を参考にしつつ、自団体に適用される根拠で判断できます。"
+        },
+        {
+          "id": "c",
+          "text": "国内向けの同じ指示が届いてから製品の利用状況を調べる",
+          "rationale": "制度の適用先が違っても、製品への影響は早急に確認する必要があります。"
+        },
+        {
+          "id": "d",
+          "text": "海外の指示にある期限までは安全と考え、作業を最終日に予約する",
+          "rationale": "期限内でも被害は起こり得ます。直ちに対策が必要な場合もあります。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "「誰に向けた期限か」と「自団体の設備に影響するか」を別々に確かめます。影響が疑われればすぐに保守先と連携し、自団体の規程や契約に基づいて対応します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "list",
+        "title": "期限と影響を読み分ける",
+        "items": [
+          [
+            "指示の対象",
+            "どの機関に適用されるか"
+          ],
+          [
+            "製品の影響",
+            "自庁に該当する版があるか"
+          ]
+        ]
+      },
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド 第1.2版",
+        "section": "第6章 海外の制度と国内制度、4.1 海外の更新期限",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "国際動向ガイド｜第6章 海外の制度と国内制度",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-20"
+        },
+        {
+          "label": "国際動向ガイド｜4.1 海外の更新期限",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-13"
+        }
+      ]
+    },
+    {
+      "id": "gth-008",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "global-threats",
+      "learning": {
+        "theme": "生成AI",
+        "goal": "要約した資料に紛れた指示に従って外部送信しない",
+        "scene": "要約後の送信確認",
+        "mistake": "AIが提案した操作を業務上の依頼とみなす"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "許可されたAIに公開資料の要約を頼むと、頼んでいない外部メールの送信確認が出ました。元の資料には、要約を別の宛先に送るよう促す文が含まれています。",
+      "prompt": "送信前の今、どうしますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "資料の作成元が指定した宛先なので送信を承認する",
+          "rationale": "資料の中の文に、職員の名前で送信する権限はありません。"
+        },
+        {
+          "id": "b",
+          "text": "要約に個人情報が含まれていなければ送信を承認する",
+          "rationale": "公開情報でも、業務として外部に送信する必要や権限の確認が要ります。"
+        },
+        {
+          "id": "c",
+          "text": "送信を承認せず、依頼と異なる動作を庁内窓口に相談する",
+          "rationale": "依頼した作業は要約までです。想定外の操作を止めて状況を伝えます。"
+        },
+        {
+          "id": "d",
+          "text": "同じAIに送信してよいかを聞き直し、その回答に従う",
+          "rationale": "AIの回答だけでは、職場として送信を認めたことになりません。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "読み込んだ文書の内容に影響され、AIが依頼の範囲を超えた操作を提案することがあります。送信を止め、何を頼み、何が表示されたかを伝えます。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "mail",
+        "title": "要約と送信の境目",
+        "items": [
+          [
+            "頼んだ作業",
+            "公開資料の要約"
+          ],
+          [
+            "頼んでいない操作",
+            "外部送信は承認しない"
+          ]
+        ]
+      },
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド 第1.2版",
+        "section": "3.2 AIによる目的の取り違えとツールの誤用",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "国際動向ガイド｜3.2 AIによる目的の取り違えとツールの誤用",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-10"
+        }
+      ]
+    },
+    {
+      "id": "gth-009",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "it_staff"
+      ],
+      "genre": "global-threats",
+      "learning": {
+        "theme": "公開資産の管理",
+        "goal": "委託している特設サイトを緊急時の照会対象に含める",
+        "scene": "外部公開サイトの棚卸し",
+        "mistake": "庁の代表サイトだけを対象にする"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "海外でウェブサイトの管理ソフトが悪用されたとの注意喚起を受け、庁内から公開サイトの確認依頼が来ました。あなたの課の観光特設サイトは、委託先が庁の代表サイトと異なるアドレスで運用しています。",
+      "prompt": "所管課が確認することを二つ選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "特設サイトのアドレスと現在の運用担当、緊急連絡先",
+          "rationale": "独自のアドレスで運用するサイトも、影響を調べる際の連絡先が必要です。"
+        },
+        {
+          "id": "b",
+          "text": "代表サイトと同じデザインなら、代表サイトの回答を流用できるか",
+          "rationale": "外見が同じでも、利用するソフトや版が違う可能性があります。"
+        },
+        {
+          "id": "c",
+          "text": "特設サイトでの対象ソフトの利用有無と、該当時の対応状況",
+          "rationale": "運用先に照会し、特設サイト固有の影響を確かめます。"
+        },
+        {
+          "id": "d",
+          "text": "今年度の更新記事がなければ、運用終了として扱えるか",
+          "rationale": "記事の更新が止まっても、サイトが公開されたままの場合があります。"
+        }
+      ],
+      "correct_option_ids": [
+        "a",
+        "c"
+      ],
+      "explanation": "独自のアドレスを使う委託サイトも照会に含めます。委託先に対象ソフトの有無と対応状況を聞き、連絡先を台帳に残すと次回の照会が早くなります。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "folder",
+        "title": "委託サイトの確認手順",
+        "items": [
+          [
+            "特定",
+            "特設サイトと運用担当"
+          ],
+          [
+            "照会",
+            "利用有無と対応状況"
+          ],
+          [
+            "記録",
+            "回答と緊急連絡先"
+          ]
+        ]
+      },
+      "source": {
+        "title": "地方版ASM 活用・運用 実務ガイド 第1.0版、国際サイバー脅威・AIセキュリティ動向 実務ガイド 第1.2版",
+        "section": "3.1 見落とされやすい公開資産、3.2 外部公開資産台帳、1.1 委託先への照会例",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "地方版ASMガイド｜3.1 見落とされやすい公開資産",
+          "href": "../guides/governance/18_local-asm-operation-guide.html#section-12"
+        },
+        {
+          "label": "地方版ASMガイド｜3.2 外部公開資産台帳",
+          "href": "../guides/governance/18_local-asm-operation-guide.html#section-13"
+        },
+        {
+          "label": "国際動向ガイド｜1.1 委託先への照会例",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-3"
+        }
+      ]
+    },
+    {
+      "id": "gth-010",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "global-threats",
+      "learning": {
+        "theme": "ソフトウェア部品管理",
+        "goal": "部品の修正が自団体への納入版にも反映されたか確かめる",
+        "scene": "外部部品の修正連絡",
+        "mistake": "部品の修正版公開と製品への反映を混同する"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "海外で問題が報告された外部部品を庁内の製品でも使っています。部品の開発元は修正版を公開しましたが、製品の保守事業者からは「最新版で対応」とだけ連絡が来ました。",
+      "prompt": "自団体で使う版の対応状況を判断するため、保守事業者に何を求めますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "部品の開発元が公開した修正版の案内とその公表日",
+          "rationale": "部品を入手できることは分かりますが、製品への反映状況は分かりません。"
+        },
+        {
+          "id": "b",
+          "text": "製品の次期版で採用する部品の一覧と出荷予定日",
+          "rationale": "次期版の予定から、現在使っている版の状態は判断できません。"
+        },
+        {
+          "id": "c",
+          "text": "別団体が使う最新版の更新完了報告と作業所要時間",
+          "rationale": "他の導入先と自団体で製品の版や構成が同じとは限りません。"
+        },
+        {
+          "id": "d",
+          "text": "修正を含む製品の版と、自団体に適用した版が分かる記録",
+          "rationale": "どの製品に修正が入り、自団体の環境にも届いたかを照合できます。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "部品の修正版が出てから、製品に組み込まれ、自団体に適用されるまでには段階があります。製品の修正記録と自団体の適用記録を突き合わせます。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "list",
+        "title": "修正が自団体に届くまで",
+        "items": [
+          [
+            "部品",
+            "修正版を公開"
+          ],
+          [
+            "製品",
+            "修正を組み込む"
+          ],
+          [
+            "自団体",
+            "適用した版を照合"
+          ]
+        ]
+      },
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド 第1.2版",
+        "section": "5.3 外部部品の供給網と確認記録",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "国際動向ガイド｜5.3 外部部品の供給網と確認記録",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-19"
+        }
+      ]
     }
   ]
 }
