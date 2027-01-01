@@ -847,6 +847,8 @@ function renderCurrentQuestion() {
     el.questionScenario.hidden = true;
   }
 
+  // 資料を探す目的を先に示す。通常のケース問題では状況説明を先に戻す。
+  el.questionScenario.insertAdjacentElement(q.exhibits ? "beforebegin" : "afterend", el.questionPrompt);
   el.questionPrompt.textContent = q.prompt;
   el.questionInstruction.textContent = isMulti
     ? "当てはまるものをすべて選んでください"
@@ -1119,13 +1121,15 @@ function renderReviewList() {
     head.appendChild(createEl("span", `status-badge ${statusClass}`, statusText));
     card.appendChild(head);
 
+    const prompt = createEl("p", "question-prompt", q.prompt);
+    if (q.exhibits) card.appendChild(prompt);
     if (q.scenario) {
       const sc = createEl("div", "scenario-box");
       renderScenario(sc, q);
       card.appendChild(sc);
     }
 
-    card.appendChild(createEl("p", "question-prompt", q.prompt));
+    if (!q.exhibits) card.appendChild(prompt);
 
     const optMap = new Map(q.options.map((o) => [o.id, o.text]));
     const userText =
