@@ -71,6 +71,8 @@ const el = {
   poolStatusBar: document.getElementById("pool-status-bar"),
   startQuizBtn: document.getElementById("start-quiz-btn"),
   exportStandaloneBtn: document.getElementById("export-standalone-btn"),
+  startExhibitsBtn: document.getElementById("start-exhibits"),
+  exportExhibitsBtn: document.getElementById("export-exhibits"),
   exportStatusMsg: document.getElementById("export-status-msg"),
 
   historyEnabledToggle: document.getElementById("history-enabled-toggle"),
@@ -616,6 +618,150 @@ function renderRelatedMaterials(materials) {
   return wrap;
 }
 
+// アイコンは装飾専用。資料の文字列は常にテキストとして挿入する。
+function exhibitIcon(name) {
+  const paths = {
+    mail: "M2 5h20v14H2z M2 6l10 8L22 6",
+    clip: "M21 11L11 21a6 6 0 0 1-8-9L13 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l10-10",
+    pc: "M2 3h20v14H2z M12 17v4 M7 21h10 M2 14h20",
+    server: "M2 3h20v7H2z M2 14h20v7H2z M6 6.5h1 M6 17.5h1 M13 6.5h5 M13 17.5h5",
+    book: "M4 3h16v18H4z M8 3v18 M11 8h6 M11 12h4"
+  };
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(svg.namespaceURI, "path");
+  path.setAttribute("d", paths[name]);
+  svg.appendChild(path);
+  return svg;
+}
+
+function renderMail(sheet, rows) {
+  const fields = createEl("div", "draft-fields");
+  for (const [key, value] of rows) {
+    const line = createEl("div", "draft-line");
+    if (key === "本文") {
+      line.classList.add("draft-message");
+      line.textContent = value;
+    } else if (key === "添付") {
+      line.classList.add("draft-file");
+      line.append(exhibitIcon("clip"), createEl("span", "sr-only", key), value);
+    } else {
+      line.append(createEl("span", "draft-label", key), createEl("span", "", value));
+    }
+    fields.appendChild(line);
+  }
+  sheet.appendChild(fields);
+}
+
+function renderNetwork(sheet, rows) {
+  const sources = [...new Set(rows.map(r => r[0]))];
+  const targets = [...new Set(rows.map(r => r[1]))];
+  const map = createEl("div", "route-map");
+  map.setAttribute("aria-hidden", "true");
+  function nodes(labels, icon) {
+    const group = createEl("div", "route-nodes");
+    for (const label of labels) {
+      const node = createEl("div", "route-node");
+      node.append(exhibitIcon(icon), label);
+      group.appendChild(node);
+    }
+    return group;
+  }
+  const links = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  links.setAttribute("viewBox", "0 0 300 72");
+  links.setAttribute("preserveAspectRatio", "none");
+  const center = (labels, label) => 300 * (labels.indexOf(label) + .5) / labels.length;
+  for (const [source, target] of rows) {
+    const x = center(sources, source);
+    // 同じサーバーに向かう矢印の先端を、接続元の並び順に分ける。
+    const incoming = sources.filter(s => rows.some(([a, b]) => a === s && b === target));
+    const offset = (incoming.indexOf(source) + .5) / incoming.length - .5;
+    const y = center(targets, target) + offset * 180 / targets.length;
+    const line = document.createElementNS(links.namespaceURI, "path");
+    line.setAttribute("d", `M${x} 0 C${x} 36 ${y} 36 ${y} 63 V69 m-5 -6 5 6 5 -6`);
+    links.appendChild(line);
+  }
+  map.append(nodes(sources, "pc"), links, nodes(targets, "server"));
+  const legend = createEl("div", "route-legend");
+  for (const source of sources) {
+    const allowed = rows.filter(r => r[0] === source).map(r => r[1]);
+    legend.appendChild(createEl("div", "", source + " から " + allowed.join("・") + " へ"));
+  }
+  sheet.append(map, legend);
+}
+
+function renderQuote(sheet, rows) {
+  const list = createEl("table", "estimate-items");
+  const header = list.createTHead().insertRow();
+  for (const label of ["作業内訳", "金額"]) {
+    const column = createEl("th", "", label);
+    column.scope = "col";
+    header.appendChild(column);
+  }
+  const body = list.createTBody();
+  for (const [label, value] of rows) {
+    if (label === "発行情報") {
+      const meta = createEl("div", "estimate-meta");
+      for (const part of value.split("\n")) meta.appendChild(createEl("span", "", part));
+      sheet.appendChild(meta);
+    } else if (label === "条件") {
+      sheet.appendChild(createEl("div", "estimate-note", value));
+    } else {
+      const line = body.insertRow();
+      if (label === "合計") line.classList.add("estimate-total");
+      const item = createEl("th", "", label);
+      item.scope = "row";
+      line.append(item, createEl("td", "", value));
+    }
+  }
+  sheet.insertBefore(list, sheet.querySelector(".estimate-note"));
+}
+
+function renderContract(sheet, rows) {
+  for (const [label, value] of rows) {
+    const section = createEl("div", label === "今年度の利用残数" ? "usage-slip" : "contract-clause");
+    section.append(createEl("strong", "", label), value);
+    sheet.appendChild(section);
+  }
+}
+
+function renderExhibit({ kind, title, rows }) {
+  const sheet = createEl("figure", "exhibit exhibit-" + kind);
+  const heading = createEl("figcaption", "", title);
+  if (kind === "mail" || kind === "table") heading.prepend(exhibitIcon(kind === "mail" ? "mail" : "book"));
+  sheet.appendChild(heading);
+  if (kind === "network") renderNetwork(sheet, rows);
+  else if (kind === "mail") renderMail(sheet, rows);
+  else if (kind === "quote") renderQuote(sheet, rows);
+  else if (kind === "contract") renderContract(sheet, rows);
+  else {
+    const table = createEl("table");
+    table.setAttribute("aria-label", title);
+    const body = table.createTBody();
+    for (const [label, value] of rows) {
+      const row = body.insertRow();
+      const heading = createEl("th", "", label);
+      heading.scope = "row";
+      row.append(heading, createEl("td", "", value));
+    }
+    sheet.appendChild(table);
+  }
+  return sheet;
+}
+
+function renderScenario(container, question) {
+  clearNode(container);
+  container.append(
+    createEl("span", "scenario-label", question.exhibits ? "ケース設定・資料は架空です" : "ケース設定"),
+    createEl("span", "", question.scenario)
+  );
+  if (!question.exhibits) return;
+  const group = createEl("div", "exhibit-group");
+  for (const exhibit of question.exhibits) group.appendChild(renderExhibit(exhibit));
+  container.appendChild(group);
+}
+
 function appendExplanation(parent, question) {
   const diagram = question.diagram;
   if (diagram) {
@@ -634,15 +780,7 @@ function appendExplanation(parent, question) {
   parent.appendChild(createEl("p", "feedback-explanation", question.explanation));
 }
 
-function renderStudyFeedback(question, grade) {
-  el.studyFeedback.hidden = false;
-  el.studyFeedback.className = `feedback-panel ${grade.isCorrect ? "is-ok" : "is-ng"}`;
-  clearNode(el.studyFeedback);
-
-  const verdictText = grade.isCorrect ? "正解です" : "不正解です";
-  el.studyFeedback.appendChild(createEl("p", "feedback-verdict", verdictText));
-  appendExplanation(el.studyFeedback, question);
-
+function appendRationales(parent, question) {
   const rationales = question.displayOptions.filter((o) => o.rationale);
   if (rationales.length > 0) {
     const ul = createEl("ul", "rationale-list");
@@ -653,8 +791,20 @@ function renderStudyFeedback(question, grade) {
       li.textContent = `${prefix}${opt.text} — ${opt.rationale}`;
       ul.appendChild(li);
     }
-    el.studyFeedback.appendChild(ul);
+    parent.appendChild(ul);
   }
+}
+
+function renderStudyFeedback(question, grade) {
+  el.studyFeedback.hidden = false;
+  el.studyFeedback.className = `feedback-panel ${grade.isCorrect ? "is-ok" : "is-ng"}`;
+  clearNode(el.studyFeedback);
+
+  const verdictText = grade.isCorrect ? "正解です" : "不正解です";
+  el.studyFeedback.appendChild(createEl("p", "feedback-verdict", verdictText));
+  appendExplanation(el.studyFeedback, question);
+
+  appendRationales(el.studyFeedback, question);
 
   if (question.source) {
     el.studyFeedback.appendChild(
@@ -691,14 +841,14 @@ function renderCurrentQuestion() {
   el.questionTags.appendChild(createEl("span", "meta-pill", state.typeLabels.get(q.type) || q.type));
 
   if (q.scenario) {
-    clearNode(el.questionScenario);
-    el.questionScenario.appendChild(createEl("span", "scenario-label", "ケース設定"));
-    el.questionScenario.appendChild(createEl("span", "", q.scenario));
+    renderScenario(el.questionScenario, q);
     el.questionScenario.hidden = false;
   } else {
     el.questionScenario.hidden = true;
   }
 
+  // 資料を探す目的を先に示す。通常のケース問題では状況説明を先に戻す。
+  el.questionScenario.insertAdjacentElement(q.exhibits ? "beforebegin" : "afterend", el.questionPrompt);
   el.questionPrompt.textContent = q.prompt;
   el.questionInstruction.textContent = isMulti
     ? "当てはまるものをすべて選んでください"
@@ -971,14 +1121,15 @@ function renderReviewList() {
     head.appendChild(createEl("span", `status-badge ${statusClass}`, statusText));
     card.appendChild(head);
 
+    const prompt = createEl("p", "question-prompt", q.prompt);
+    if (q.exhibits) card.appendChild(prompt);
     if (q.scenario) {
       const sc = createEl("div", "scenario-box");
-      sc.appendChild(createEl("span", "scenario-label", "ケース設定"));
-      sc.appendChild(createEl("span", "", q.scenario));
+      renderScenario(sc, q);
       card.appendChild(sc);
     }
 
-    card.appendChild(createEl("p", "question-prompt", q.prompt));
+    if (!q.exhibits) card.appendChild(prompt);
 
     const optMap = new Map(q.options.map((o) => [o.id, o.text]));
     const userText =
@@ -993,6 +1144,7 @@ function renderReviewList() {
     card.appendChild(cmp);
 
     appendExplanation(card, q);
+    if (q.exhibits) appendRationales(card, q);
 
     if (q.source) {
       card.appendChild(
@@ -1011,12 +1163,27 @@ function renderReviewList() {
   });
 }
 
-async function handleExportStandalone() {
+// 資料付きの練習では設定画面の条件を上書きせず、今回だけ全分野から選ぶ。
+function selectionConfig(exhibitsOnly) {
+  if (exhibitsOnly) {
+    return { audience: "all", difficulty: "all", genres: state.manifest.genres.map(g => g.id) };
+  }
+  return { ...state.config, genres: Array.from(state.config.genres) };
+}
+
+function selectPool(questions, config, exhibitsOnly) {
+  const filtered = filterQuestions(questions, config);
+  return exhibitsOnly ? filtered.filter(q => q.exhibits?.length) : filtered;
+}
+
+async function handleExportStandalone(exhibitsOnly = false) {
   if (isStandalone || exporting || !el.exportStandaloneBtn) return;
-  if (getCurrentMatchingCount() === 0) return;
-  const { mode, audience, difficulty, count } = state.config;
-  const genres = Array.from(state.config.genres);
+  if (!exhibitsOnly && getCurrentMatchingCount() === 0) return;
+  const { mode } = state.config;
+  const config = selectionConfig(exhibitsOnly);
+  const { audience, difficulty, genres } = config;
   exporting = true;
+  if (el.exportExhibitsBtn) el.exportExhibitsBtn.disabled = true;
 
   el.exportStandaloneBtn.disabled = true;
   if (el.exportStatusMsg) {
@@ -1033,7 +1200,8 @@ async function handleExportStandalone() {
       fetchText("js/app.js"),
     ]);
 
-    const pool = filterQuestions(loadedQuestions, { audience, genres, difficulty });
+    const pool = selectPool(loadedQuestions, config, exhibitsOnly);
+    const count = exhibitsOnly ? Math.min(pool.length, MAX_EXPORT_QUESTIONS) : config.count;
     if (pool.length === 0) {
       throw new Error("現在の条件に一致する問題がありません。");
     }
@@ -1090,6 +1258,7 @@ async function handleExportStandalone() {
     announce(`配布用単一HTMLの出力に失敗しました。${errText}`);
   } finally {
     exporting = false;
+    if (el.exportExhibitsBtn) el.exportExhibitsBtn.disabled = false;
     updatePoolStatus();
   }
 }
@@ -1122,6 +1291,10 @@ if (el.clearAllGenresBtn) {
   });
 }
 
+if (!isStandalone) {
+  el.exportExhibitsBtn?.addEventListener("click", () => handleExportStandalone(true));
+}
+
 if (el.exportStandaloneBtn && !isStandalone) {
   el.exportStandaloneBtn.addEventListener("click", () => {
     handleExportStandalone();
@@ -1139,10 +1312,13 @@ el.setupForm.addEventListener("submit", async (ev) => {
     startSession(sessionObj);
     return;
   }
-  if (starting || getCurrentMatchingCount() === 0) return;
-  const { mode, audience, difficulty, count, priority } = state.config;
-  const genres = Array.from(state.config.genres);
+  const exhibitsOnly = ev.submitter?.id === "start-exhibits";
+  if (starting || (!exhibitsOnly && getCurrentMatchingCount() === 0)) return;
+  const { mode, priority } = state.config;
+  const config = selectionConfig(exhibitsOnly);
+  const { audience, genres } = config;
   starting = true;
+  if (el.startExhibitsBtn) el.startExhibitsBtn.disabled = true;
   el.startQuizBtn.disabled = true;
   if (el.poolStatusBar) {
     el.poolStatusBar.classList.remove("is-warn", "is-error");
@@ -1151,8 +1327,10 @@ el.setupForm.addEventListener("submit", async (ev) => {
 
   try {
     const loadedQuestions = await ensureGenresLoaded(genres);
-    const pool = filterQuestions(loadedQuestions, { audience, genres, difficulty });
+    const pool = selectPool(loadedQuestions, config, exhibitsOnly);
+    const count = exhibitsOnly ? Math.min(pool.length, MAX_EXPORT_QUESTIONS) : config.count;
     if (pool.length === 0) {
+      if (exhibitsOnly) throw new Error("資料付きの問題がありません。");
       updatePoolStatus();
       return;
     }
@@ -1172,6 +1350,7 @@ el.setupForm.addEventListener("submit", async (ev) => {
     announce(`問題の読み込みに失敗しました。${errText}`);
   } finally {
     starting = false;
+    if (el.startExhibitsBtn) el.startExhibitsBtn.disabled = false;
     if (!el.viewSetup.hidden) {
       el.startQuizBtn.disabled = getCurrentMatchingCount() === 0;
     }

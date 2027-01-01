@@ -8,7 +8,7 @@
   <title>理解度テスト｜LG-Security-Lab</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../assets/portal-header.css">
-  <link rel="stylesheet" href="quiz.css">
+  <link rel="stylesheet" href="quiz.css?v=1.6.2">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -147,6 +147,14 @@
               <button type="submit" class="btn btn-primary btn-lg" id="start-quiz-btn">テストを開始する</button>
             </div>
             <p class="export-hint">※「配布用単一HTMLを出力」は現在の条件（上限50問）で、庁内共有フォルダ配布・<code>file://</code> 直開き対応の1ファイルHTMLを生成します（外部通信なし・履歴保存なし）。</p>
+            <section class="reading-practice" aria-labelledby="reading-heading">
+              <h3 id="reading-heading">資料を読み取る練習</h3>
+              <p>模擬メール・接続経路図・見積書を使った全職種向けのセットです。上で選んだ受験モードを使い、対象者・ジャンル・難易度・出題数の指定は使いません。</p>
+              <div class="reading-actions">
+                <button type="submit" class="btn btn-outline" id="start-exhibits">資料付きの問題を解く</button>
+                <button type="button" class="btn btn-outline" id="export-exhibits">資料付きの問題を配布用に出力</button>
+              </div>
+            </section>
             <p class="export-status-msg" id="export-status-msg" role="status" aria-live="polite" hidden></p>
           </form>
 
@@ -287,6 +295,6 @@
 
   <script src="../assets/portal-header.js" defer></script>
   <script src="js/file-guard.js"></script>
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=1.6.2"></script>
 </body>
 </html>
