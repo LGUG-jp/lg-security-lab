@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "bank_version": "2026.12.6",
-  "updated_at": "2026-12-31",
+  "bank_version": "2027.01.1",
+  "updated_at": "2027-01-01",
   "audiences": [
     {
       "id": "general",
@@ -59,28 +59,28 @@
       "file": "governance.json",
       "counts": {
         "all": {
-          "all": 73,
-          "basic": 22,
-          "applied": 29,
-          "practical": 22
+          "all": 81,
+          "basic": 23,
+          "applied": 32,
+          "practical": 26
         },
         "general": {
-          "all": 33,
-          "basic": 13,
-          "applied": 13,
-          "practical": 7
+          "all": 36,
+          "basic": 14,
+          "applied": 14,
+          "practical": 8
         },
         "it_staff": {
-          "all": 11,
+          "all": 13,
           "basic": 2,
-          "applied": 5,
-          "practical": 4
+          "applied": 6,
+          "practical": 5
         },
         "manager": {
-          "all": 34,
+          "all": 37,
           "basic": 10,
-          "applied": 13,
-          "practical": 11
+          "applied": 14,
+          "practical": 13
         }
       }
     },
@@ -91,21 +91,21 @@
       "file": "architecture.json",
       "counts": {
         "all": {
-          "all": 22,
+          "all": 24,
           "basic": 8,
-          "applied": 9,
+          "applied": 11,
           "practical": 5
         },
         "general": {
-          "all": 2,
+          "all": 3,
           "basic": 2,
-          "applied": 0,
+          "applied": 1,
           "practical": 0
         },
         "it_staff": {
-          "all": 22,
+          "all": 23,
           "basic": 8,
-          "applied": 9,
+          "applied": 10,
           "practical": 5
         },
         "manager": {

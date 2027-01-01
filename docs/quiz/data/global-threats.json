@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "genre": "global-threats",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "questions": [
     {
       "id": "gth-001",
@@ -72,7 +72,7 @@
       "genre": "global-threats",
       "learning": {
         "theme": "なりすまし",
-        "goal": "既知の別経路で依頼者を確かめる",
+        "goal": "文面が自然でも本人のメールと断定できない理由を理解する",
         "scene": "メールの受信",
         "mistake": "自然な文面だけで信用する"
       },
@@ -88,12 +88,12 @@
         {
           "id": "false",
           "text": "×（誤り）",
-          "rationale": "生成AIの活用で自然な敬語や業務文脈を模倣した攻撃メールが増えており、文面だけでの判別は困難です。"
+          "rationale": "自然な敬語や業務の事情を取り入れた文章は、本人以外でも作れるためです。"
         }
       ],
       "shuffle_options": false,
       "correct_option_ids": ["true"],
-      "explanation": "生成AIの悪用により、不自然な翻訳調ではない精巧な標的型メールが増えています。メール内のリンクを安易に開かず、公式ブックマークや電話など別経路で事実確認する習慣と、多要素認証の導入が有効です。",
+      "explanation": "文面が自然でも、差出人の本人確認にはなりません。届いたメールの返信先や本文中の電話番号は使わず、庁内電話帳などで連絡先を調べて確かめます。文章の上手さから生成AIの使用有無を当てる必要はありません。",
       "diagram": {
         "icon": "mail",
         "kind": "flow",
@@ -113,6 +113,10 @@
         {
           "label": "国際サイバー脅威・AIセキュリティ動向 実務ガイド（研究06）",
           "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html"
+        },
+        {
+          "label": "新入職員向け研修 フル版 v1.1｜本文27",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
         }
       ]
     },
@@ -217,7 +221,7 @@
       ],
       "shuffle_options": true,
       "correct_option_ids": ["a"],
-      "explanation": "多数の脆弱性が日々公表されるなか、CISA KEVのような悪用確認済みリストと自団体の外部公開資産（境界機器・公開Web等）を突き合わせることで、緊急対応すべきパッチを的確に絞り込めます。",
+      "explanation": "悪用が確認された製品を手がかりに、台帳で自庁の利用有無と対象の版を照合します。外部から利用できるか、止まるとどの業務に影響するかも確認します。リストにない製品も、それだけで対応不要とは判断できません。",
       "diagram": {
         "icon": "list",
         "kind": "flow",
@@ -237,6 +241,10 @@
         {
           "label": "国際サイバー脅威・AIセキュリティ動向 実務ガイド（研究06）",
           "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html"
+        },
+        {
+          "label": "更新運用 第5章｜適用状況と台帳の照合",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html#section-15"
         }
       ]
     },
@@ -280,7 +288,7 @@
       ],
       "shuffle_options": true,
       "correct_option_ids": ["a"],
-      "explanation": "サプライチェーン攻撃では委託先経由で自治体データが影響を受ける事例が増えています。平時から預託データ・接続経路・緊急連絡先を把握し、第一報時点で影響範囲確認と庁内・法定報告の判断体制を速やかに起動することが重要です。",
+      "explanation": "委託先に、対象の業務、預けたデータ、影響が及ぶ可能性のある期間、次の報告時刻を確認します。判明分を庁内で共有し、未確認の範囲には担当を決めます。外部への報告の要否は所管部署と判断します。",
       "diagram": {
         "icon": "alert",
         "kind": "timeline",
@@ -304,6 +312,10 @@
         {
           "label": "令和8年度 管理職向け情報セキュリティ研修",
           "href": "../training/management/2026/R8_management_view.html"
+        },
+        {
+          "label": "自治体CSIRT 2.4｜委託先との連絡と分担",
+          "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-11"
         }
       ]
     }

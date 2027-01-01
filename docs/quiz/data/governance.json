@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "genre": "governance",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "questions": [
     {
       "id": "gov-001",
@@ -701,7 +701,7 @@
         }
       ],
       "correct_option_ids": ["a"],
-      "explanation": "画面に表示されることと、業務上の利用が認められていることは別です。不要な権限の解除を依頼し、対応結果も確認します。",
+      "explanation": "前の課のフォルダーが見えても、中身を開いて試す必要はありません。表示場所と異動日を上司と管理担当に伝え、解除の依頼先と結果の確認日を控えます。",
       "diagram": {
         "icon": "folder",
         "kind": "flow",
@@ -721,6 +721,10 @@
         {
           "label": "一般職員向け研修 v1.4｜本文13",
           "href": "../training/general/2026/R8_security_common_view.html"
+        },
+        {
+          "label": "ネットワーク 6.2｜認証・端末管理と監視",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html#section-21"
         }
       ]
     },
@@ -887,7 +891,7 @@
         }
       ],
       "correct_option_ids": ["d"],
-      "explanation": "第一報では、いつ、何が起き、どこまで操作したかを伝えます。相手が閲覧したかどうかは、確認できるまで断定しません。",
+      "explanation": "10時に送ったこと、宛先が違うこと、添付した名簿の項目は伝えられます。相手が読んだかはまだ分かりません。送信記録を残し、確認を待たずに職場の手順で連絡します。",
       "diagram": {
         "icon": "mail",
         "kind": "report",
@@ -907,6 +911,10 @@
         {
           "label": "一般職員向け研修 v1.4｜本文20",
           "href": "../training/general/2026/R8_security_common_view.html"
+        },
+        {
+          "label": "自治体CSIRT 4.2｜初動の記録票",
+          "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-20"
         }
       ]
     },
@@ -919,7 +927,7 @@
       "learning": {
         "theme": "電子メール",
         "goal": "送信前に宛先を台帳と照合する",
-        "scene": "送信前",
+        "scene": "同姓の講師への個別送信",
         "mistake": "自動補完の表示名だけで選ぶ"
       },
       "difficulty": "basic",
@@ -950,7 +958,7 @@
         }
       ],
       "correct_option_ids": ["c"],
-      "explanation": "自動補完の候補は送付先を決める根拠にはなりません。表示名の裏にあるアドレス全体を、今回の依頼台帳と見比べます。",
+      "explanation": "同じ姓の候補から選ぶときは、表示名の横にあるアドレスを最後まで表示し、今回の依頼台帳と照合します。台帳と違えば送信を止め、届け出た連絡先を確認します。",
       "diagram": {
         "kind": "compare",
         "icon": "mail",
@@ -981,7 +989,7 @@
       "learning": {
         "theme": "電子メール",
         "goal": "一斉送信で受信者同士の連絡先を隠す",
-        "scene": "送信前",
+        "scene": "参加者への会場変更の一斉連絡",
         "mistake": "Bccでも添付に名簿を残す"
       },
       "difficulty": "applied",
@@ -1012,7 +1020,7 @@
         }
       ],
       "correct_option_ids": ["b"],
-      "explanation": "Bccで隠せるのは宛先欄の参加者のアドレスです。本文と添付ファイルは全員に届くため、会場案内に不要な受付表は外します。",
+      "explanation": "Bccに移しても、添付した受付表は参加者全員が読めます。宛先欄を直した後、受け取る人の立場で本文と添付も見直し、会場の案内に不要な受付表を外します。",
       "diagram": {
         "kind": "zones",
         "icon": "mail",
@@ -1200,7 +1208,7 @@
         }
       ],
       "correct_option_ids": ["c"],
-      "explanation": "「リンクを送った相手」と「資料を開ける相手」は別です。親フォルダーから広い権限を引き継いでいないかも確認します。",
+      "explanation": "宛先を委員２人に絞っても、「リンクを知る全員」のままなら転送先でも開けます。閲覧者の一覧、できる操作、期限を相手の立場で確認し、親フォルダーから引き継いだ権限も点検します。",
       "diagram": {
         "kind": "checklist",
         "icon": "key",
@@ -1987,7 +1995,7 @@
         }
       ],
       "correct_option_ids": ["a"],
-      "explanation": "公開が続いているときは、担当者が該当ファイルを特定できる情報を添えて停止を依頼します。公開期間や閲覧者数が分からなくても連絡を先にします。",
+      "explanation": "担当者が掲載を止められるよう、ページの場所、リンクの表示名、見えている項目を伝えます。名簿を添付して転送する必要はありません。公開期間や閲覧の有無が不明でも、先に停止を依頼します。",
       "diagram": {
         "kind": "report",
         "icon": "alert",
@@ -2007,6 +2015,10 @@
         {
           "label": "新入職員向け研修 フル版 v1.1｜本文09",
           "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        },
+        {
+          "label": "自治体CSIRT 4.2｜初動の記録票",
+          "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-20"
         }
       ]
     },
@@ -2112,7 +2124,7 @@
         }
       ],
       "correct_option_ids": ["c"],
-      "explanation": "機器の状態と、住民がどの手続きを進められないかを一緒に伝えます。後日交付はこの設問の職場の例です。実際には所属先で決めた代替手順に従います。",
+      "explanation": "「機器が止まった」に加えて、窓口で受け付けられる手続きと交付できないものを伝えます。後日交付はこの職場の例です。紙で受け付ける場合は、復旧後に入力漏れを確かめられるよう記録します。",
       "diagram": {
         "kind": "timeline",
         "icon": "alert",
@@ -2132,6 +2144,10 @@
         {
           "label": "新入職員向け研修 フル版 v1.1｜本文05・06",
           "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        },
+        {
+          "label": "ICT-BCP 2.4｜紙受付と再開後の照合",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-11"
         }
       ]
     },
@@ -2488,7 +2504,7 @@
         }
       ],
       "correct_option_ids": ["b"],
-      "explanation": "夜間に紛失を知った事業者が、誰にいつまでに知らせるかを仕様書や契約書で決めます。契約前に双方の担当者に連絡の順序を説明してもらいます。",
+      "explanation": "例えば金曜の夜に紛失が分かったとき、事業者が最初に連絡する先と期限、その相手が不在なら次に誰を呼ぶかを確認します。双方が同じ順序で動けるよう、契約と連絡表に反映します。",
       "diagram": {
         "kind": "report",
         "icon": "phone",
@@ -2508,6 +2524,10 @@
         {
           "label": "管理職向け研修 v1.2｜本文10",
           "href": "../training/management/2026/R8_management_view.html"
+        },
+        {
+          "label": "自治体CSIRT 2.4｜委託先との連絡と分担",
+          "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-11"
         }
       ]
     },
@@ -2865,7 +2885,7 @@
         }
       ],
       "correct_option_ids": ["d"],
-      "explanation": "解除を依頼した段階では、前任者がまだ閲覧できる可能性があります。照合した職員に結果を記録してもらい、一覧を確認できない場合は次の確認日を決めます。",
+      "explanation": "受付メールが示すのは依頼が届いたことです。所属長が業務上必要な権限を決め、依頼者とは別の職員が変更後の一覧と照合します。未反映なら担当と再確認日を引継ぎ表に残します。",
       "diagram": {
         "kind": "timeline",
         "icon": "list",
@@ -2885,6 +2905,10 @@
         {
           "label": "管理職向け研修 v1.2｜本文11・19",
           "href": "../training/management/2026/R8_management_view.html"
+        },
+        {
+          "label": "ネットワーク 6.2｜認証・端末管理と監視",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html#section-21"
         }
       ]
     },
@@ -3240,7 +3264,7 @@
         }
       ],
       "correct_option_ids": ["b", "c"],
-      "explanation": "既読の返事だけでは、当番中に必要な情報を探せるか判断できません。迷った箇所を直した後は、休日当番までに副担当にもう一度探してもらいます。",
+      "explanation": "副担当に休日の障害を想定して連絡先と手順を探してもらいます。見つからない場合は、保管場所や案内のどこで迷ったかを確かめ、担当と期限を決めて改善します。当番前にもう一度試します。",
       "diagram": {
         "kind": "flow",
         "icon": "folder",
@@ -3260,6 +3284,10 @@
         {
           "label": "管理職向け研修 v1.2｜本文13・19",
           "href": "../training/management/2026/R8_management_view.html"
+        },
+        {
+          "label": "自治体CSIRT 3.4｜異動時の引継ぎと訓練",
+          "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-16"
         }
       ]
     },
@@ -3303,7 +3331,7 @@
         }
       ],
       "correct_option_ids": ["a"],
-      "explanation": "保守窓口への連絡と紙での受付は別々に進められます。分担を伝えたら、副担当から保守窓口の回答を、窓口職員から受付状況をいつ聞くか決めます。",
+      "explanation": "副担当は保守窓口への連絡、窓口職員は紙での受付を並行して進めます。管理職は復旧見込みと紙で対応できる時間を比べ、応援が必要か判断する時刻を決めます。",
       "diagram": {
         "kind": "roles",
         "icon": "phone",
@@ -3323,6 +3351,10 @@
         {
           "label": "管理職向け研修 v1.2｜本文13・05",
           "href": "../training/management/2026/R8_management_view.html"
+        },
+        {
+          "label": "対策計画 第1章｜代替できる時間と優先順位",
+          "href": "../guides/governance/19_security-action-plan.html#section-1"
         }
       ]
     },
@@ -3741,7 +3773,7 @@
         }
       ],
       "correct_option_ids": ["c"],
-      "explanation": "管理職は緊急窓口に分かっていることを伝え、拡大防止策を相談します。送信者と記録担当には、次に状況を持ち寄る時刻も伝えます。",
+      "explanation": "緊急窓口への連絡は管理職が引き受け、送信者には宛先と添付の確認、記録担当には時刻と対応の記録を頼みます。調査が終わるのを待たず、次に状況を持ち寄る時刻を決めます。",
       "diagram": {
         "kind": "roles",
         "icon": "alert",
@@ -3761,6 +3793,10 @@
         {
           "label": "管理職向け研修 v1.2｜本文17",
           "href": "../training/management/2026/R8_management_view.html"
+        },
+        {
+          "label": "自治体CSIRT 4.2｜初動の記録票",
+          "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-20"
         }
       ]
     },
@@ -4136,7 +4172,7 @@
         "a",
         "c"
       ],
-      "explanation": "ログインの通知だけでは、住民データを閲覧したかは分かりません。接続と業務操作の記録を対応付け、調べられなかった範囲を引き継ぎます。",
+      "explanation": "ログインの通知だけでは住民データを開いたか分かりません。対象の利用者、端末、時刻をそろえて業務操作の記録と比べ、確認できなかった時間帯と次の照会先も記録します。",
       "diagram": {
         "kind": "report",
         "icon": "alert",
@@ -4164,8 +4200,12 @@
       },
       "related_materials": [
         {
-          "label": "ネットワーク実務ガイド 第1.3版",
-          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+          "label": "ネットワーク 6.2｜認証・端末管理と監視",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html#section-21"
+        },
+        {
+          "label": "自治体CSIRT 4.2｜初動の記録票",
+          "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-20"
         }
       ],
       "scenario": "監視窓口から「普段は使われない時間帯にログインがありました」と連絡がありました。所定の初動連絡は済んでいます。記録を保全し、当直から朝の担当に状況を引き継ぎます。"
@@ -4213,7 +4253,7 @@
       "correct_option_ids": [
         "c"
       ],
-      "explanation": "更新できる日が決まっていなくても、延期を続けるか見直す日は決められます。後任はその日に修正版の状況と別端末での印刷を続けられるかを確認します。",
+      "explanation": "修正版の提供日が未定でも、延期を見直す日は決められます。後任がその日に修正版の状況と代替端末での印刷可否を確認できるよう、承認者、理由、代替策、期限を一緒に残します。",
       "diagram": {
         "kind": "report",
         "icon": "folder",
@@ -4240,8 +4280,12 @@
       },
       "related_materials": [
         {
-          "label": "閉域環境の実践ガイド 第1.2版",
-          "href": "../research/closed-network/2026/09_closed-network-security-practical-guide.html"
+          "label": "閉域運用 第6章｜延期時の代替策・承認・期限",
+          "href": "../research/closed-network/2026/09_closed-network-security-practical-guide.html#section-16"
+        },
+        {
+          "label": "更新運用 第5章｜適用状況と台帳の照合",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html#section-15"
         }
       ],
       "scenario": "架空の市では、帳票ソフトを更新すると窓口用の帳票がずれるため、責任者が一部端末の更新延期を承認しました。当面は別の端末で印刷します。修正版の提供日は未定で、担当者が交代します。"
@@ -4621,6 +4665,635 @@
         }
       ],
       "scenario": "この町で窓口の待ち時間を集計するアプリを作った唯一の情報システム担当が異動します。住民課の副担当は操作と検算はできますが、不具合を調べて直せる後任はおらず、外部保守の契約もありません。町の台帳には保守担当を置くことが継続条件として記載され、従来の集計表も使えます。"
+    },
+    {
+      "id": "gov-074",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "認証・権限",
+        "goal": "認証端末の紛失時に旧端末の停止と再登録を別々に依頼する",
+        "scene": "出張先で認証端末を紛失",
+        "mistake": "代替端末への登録だけで旧端末も停止すると考える"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "出張先でログイン承認に使う業務用スマートフォンをなくしました。この職場では紛失時に指定窓口が旧端末の認証を停止し、所定の本人確認後に代替端末を登録します。同行者の電話から窓口に連絡できます。",
+      "prompt": "業務の再開に向けて、最初に何を伝えますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "代替端末を先に登録し、旧端末の扱いは帰庁後に相談したい。",
+          "rationale": "代替端末の登録だけでは、紛失した端末の認証は止まりません。"
+        },
+        {
+          "id": "b",
+          "text": "紛失した端末の認証を止め、再登録に必要な本人確認を案内してほしい。",
+          "rationale": "紛失中の端末への対処と、本人が再び使うための手続きを並行して相談できます。"
+        },
+        {
+          "id": "c",
+          "text": "パスワードを変更するので、認証の登録は今のままにしたい。",
+          "rationale": "パスワードの変更と承認用端末の登録解除は別の操作です。"
+        },
+        {
+          "id": "d",
+          "text": "端末の位置を調べ、見つからなければ認証を止めてほしい。",
+          "rationale": "端末を探す間も旧端末の登録が残ります。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "最後に使った時刻と紛失に気づいた場所を伝え、旧端末の停止結果を確認します。再登録の本人確認や連絡先は自分の職場の手順に従います。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "key",
+        "title": "紛失した端末と代替端末を分ける",
+        "items": [
+          [
+            "連絡",
+            "紛失の状況を伝える"
+          ],
+          [
+            "旧端末",
+            "認証の停止を確認"
+          ],
+          [
+            "代替端末",
+            "本人確認後に登録"
+          ]
+        ]
+      },
+      "source": {
+        "title": "令和8年度 一般職員向け情報セキュリティ研修 v1.4",
+        "section": "本文14・20（紛失時の停止・再登録手順は設問の架空例）",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "一般職員向け研修 v1.4｜本文14・20（認証と第一報）",
+          "href": "../training/general/2026/R8_security_common_view.html"
+        }
+      ]
+    },
+    {
+      "id": "gov-075",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "情報共有",
+        "goal": "共有停止後も過去の閲覧可能範囲を報告する",
+        "scene": "審査資料のリンクを送った後",
+        "mistake": "現在の設定だけで過去の影響を判断する"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "13時に氏名入りの審査資料のリンクを委員２人に送りました。13時20分に「リンクを知る全員」が閲覧できる設定に気づき、手順どおり直ちに担当に連絡してリンクを停止しました。転送や閲覧の記録は調査中です。",
+      "prompt": "担当に追加で伝える内容として適切なものをすべて選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "資料の識別番号と含まれる情報の種類、実際に送った相手。",
+          "rationale": "資料の中身を改めて配布せずに、対象と送信先を特定できます。"
+        },
+        {
+          "id": "b",
+          "text": "委員２人にだけ送ったので、閲覧できたのは２人までという判断。",
+          "rationale": "当時の設定では、リンクが転送されると別の人も閲覧できました。"
+        },
+        {
+          "id": "c",
+          "text": "送信時刻、気づいた時刻、停止時刻と停止前の閲覧設定。",
+          "rationale": "設定と時刻を記録すれば、どの期間の利用記録を調べるか絞れます。"
+        },
+        {
+          "id": "d",
+          "text": "リンクは停止したので、手元に保存された資料もないという判断。",
+          "rationale": "停止前に保存されたかどうかは、停止後の状態から分かりません。"
+        }
+      ],
+      "correct_option_ids": [
+        "a",
+        "c"
+      ],
+      "explanation": "送った相手、当時開けた人、実際に開いた人を分けて伝えます。送信前からリンクが有効だった可能性もあるので、発行時刻が分からなければ未確認とします。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "folder",
+        "title": "３つの範囲を混同しない",
+        "items": [
+          [
+            "送信先",
+            "委員２人"
+          ],
+          [
+            "停止前の設定",
+            "リンクを知る全員"
+          ],
+          [
+            "実際の閲覧",
+            "調査中"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体CSIRT 立ち上げ・運用 実務ガイド（第1.0版）",
+        "section": "4.2 初動受付記録票・新入職員向け研修 本文28（時刻と設定は架空例）",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "新入職員向け ICT・情報セキュリティ基礎研修 フル版 v1.1｜本文28・32（外部サービスの利用相談）",
+          "href": "../training/newcomer/2026/full/R8_newcomer_security_view.html"
+        },
+        {
+          "label": "自治体CSIRT 4.2｜初動の記録票",
+          "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-20"
+        }
+      ]
+    },
+    {
+      "id": "gov-076",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "業務継続",
+        "goal": "紙受付からの復帰時に欠番と二重登録を確かめる",
+        "scene": "紙の申請書を入力した後",
+        "mistake": "合計件数が同じなら入力漏れはないと考える"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "窓口の再開後、停止中に受け付けた紙の申請書を入力しました。原本の受付番号は01、02、03、04です。画面には01、02、02、04の４件が表示されています。あなたは入力者とは別の確認担当です。",
+      "prompt": "完了を記録する前に何をしますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "紙と画面の件数は同じなので、４件とも入力済みと記録する。",
+          "rationale": "１件の重複と１件の漏れがあっても合計は同じです。"
+        },
+        {
+          "id": "b",
+          "text": "画面の２件目の02を03に直し、番号の並びを整える。",
+          "rationale": "番号だけ直すと別の人の申請内容と結び付くおそれがあります。"
+        },
+        {
+          "id": "c",
+          "text": "03を追加し、同じ番号の２件は次の集計時にまとめる。",
+          "rationale": "03の内容が別の番号で入力されている可能性があります。"
+        },
+        {
+          "id": "d",
+          "text": "02と03の原本と画面の内容を照合し、差異を入力者と確認する。",
+          "rationale": "番号の誤り、重複、入力漏れのどれかを確かめてから処理できます。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "番号が重なっていても、原因はまだ分かりません。原本の内容と入力記録を照合し、職場の手順で訂正したら別の職員が再確認します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "list",
+        "title": "件数が合っても番号を照合",
+        "items": [
+          [
+            "紙の原本",
+            "01・02・03・04"
+          ],
+          [
+            "画面",
+            "01・02・02・04"
+          ],
+          [
+            "確認対象",
+            "02の重複と03の欠番"
+          ]
+        ]
+      },
+      "source": {
+        "title": "サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド（第1.0版）",
+        "section": "2.4 紙受付からの復帰（受付番号は架空例）",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "ICT-BCP 2.4｜紙受付と再開後の照合",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-11"
+        }
+      ]
+    },
+    {
+      "id": "gov-077",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "職員教育",
+        "goal": "研修名簿と現在の担当者を照合して補講の対象を決める",
+        "scene": "研修後に配属された職員と欠席者",
+        "mistake": "開催時点の欠席者だけを補講対象にする"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "４月の緊急連絡訓練を１人が欠席し、５月には別の課から１人が加わりました。２人とも来週から窓口当番です。前の課とは連絡先が違います。",
+      "prompt": "課長として、当番に入る前の準備をどう指示しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "４月の出席簿を使い、欠席者にだけ同じ資料を配って既読を確認する。",
+          "rationale": "５月の配属者が漏れ、欠席者が使えるかも分かりません。"
+        },
+        {
+          "id": "b",
+          "text": "５月の配属者にだけ担当が実演し、欠席者には次の定期訓練を案内する。",
+          "rationale": "欠席者は当番までに実際の連絡先を確認できません。"
+        },
+        {
+          "id": "c",
+          "text": "現在の担当者と受講記録を照合し、係長が２人に補講して連絡先を選ぶ練習を行う。",
+          "rationale": "欠席と途中配属を両方拾い、当番前に行動を確認できます。"
+        },
+        {
+          "id": "d",
+          "text": "２人を受講予定者として登録し、次回の訓練日まで前の課の手順を使ってもらう。",
+          "rationale": "今の課で連絡を受ける相手が違います。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "研修当日の出席簿だけでは、後から配属された人が漏れます。現在の当番表と照合して未受講者を探し、架空の事故を示して、誰にどう連絡するか実演してもらいます。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "list",
+        "title": "当番までに確認すること",
+        "items": [
+          [
+            "対象",
+            "現在の担当者と出席簿を照合"
+          ],
+          [
+            "担当",
+            "係長が補講"
+          ],
+          [
+            "確認",
+            "２人が連絡先を選ぶ"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体CSIRT 立ち上げ・運用 実務ガイド（第1.0版）",
+        "section": "3.4 異動時の引継ぎと訓練（補講の進め方は設問独自の例）",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "自治体CSIRT 3.4｜異動時の引継ぎと訓練",
+          "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-16"
+        }
+      ]
+    },
+    {
+      "id": "gov-078",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "更新延期の例外管理",
+        "goal": "延期の期限前でも代替策が使えなくなったら再判断を求める",
+        "scene": "代替端末の故障",
+        "mistake": "例外承認が期限まで無条件で有効だと考える"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "更新できない窓口端末を使わず、更新済みの予備端末で証明書を発行する条件で、金曜まで延期が承認されています。火曜に予備端末が故障しました。課長は紙での受付と後日交付に切り替えられますが、更新延期の条件は変えられません。",
+      "prompt": "窓口の課長として、今どんな指示を出しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "金曜までは承認期間内なので、未更新の端末を窓口だけで使う。",
+          "rationale": "使わないことが承認条件です。利用場所を絞っても条件を満たしません。"
+        },
+        {
+          "id": "b",
+          "text": "所定の代替受付に切り替え、条件の変更と業務影響を承認者に伝えて再判断を求める。",
+          "rationale": "窓口でできる対応を進めながら、例外の前提が崩れたことを伝えられます。"
+        },
+        {
+          "id": "c",
+          "text": "予備端末の修理を依頼し、例外の扱いは金曜の定例会で相談する。",
+          "rationale": "修理を待つ間の対応を現行条件で続けられません。"
+        },
+        {
+          "id": "d",
+          "text": "担当者に新しい代替策を決めてもらい、次の点検時に承認記録を書き換える。",
+          "rationale": "担当者の判断だけで例外条件を変更することになります。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "延期の期限は金曜でも、条件が崩れたのは火曜です。代替策が使えない理由と住民への影響を伝え、承認者の判断、新しい条件、次の確認日を記録します。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "alert",
+        "title": "予定日より前に相談する例",
+        "items": [
+          [
+            "承認時",
+            "予備端末を使う条件"
+          ],
+          [
+            "火曜",
+            "故障を伝えて再判断"
+          ],
+          [
+            "判断後",
+            "条件と次の確認日を記録"
+          ]
+        ]
+      },
+      "source": {
+        "title": "閉域環境セキュリティ実践研究ガイド（第1.2版）",
+        "section": "第6章 例外承認記録と緊急時の連絡（権限・日程は架空例）",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "閉域運用 第6章｜延期時の代替策・承認・期限",
+          "href": "../research/closed-network/2026/09_closed-network-security-practical-guide.html#section-16"
+        },
+        {
+          "label": "更新運用 第5章｜適用状況と台帳の照合",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html#section-15"
+        }
+      ]
+    },
+    {
+      "id": "gov-079",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "業務継続",
+        "goal": "事業者の復旧順と住民サービスの優先順位を調整する",
+        "scene": "２業務の復旧予定が競合",
+        "mistake": "契約上の標準順だけで住民への影響を判断する"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "障害で予約と給付の２業務が止まりました。予約は電話で明日まで対応できます。給付は２時間後の振込締切を過ぎると支払日が延びます。事業者の標準順は予約が先で、同時復旧はできません。契約では順序の変更を協議できます。",
+      "prompt": "幹部に復旧順の判断を求める前に、何をそろえますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "各窓口の受付件数と、業務ごとの過去１年間の障害件数。",
+          "rationale": "過去の件数だけでは、待てる時間と支払日の影響が分かりません。"
+        },
+        {
+          "id": "b",
+          "text": "標準順での作業開始時刻と、予約の復旧後に給付の遅れを知らせる方法。",
+          "rationale": "順序を変えた場合に締切に間に合うか比較できません。"
+        },
+        {
+          "id": "c",
+          "text": "給付を先にする旨を住民に公表する時刻と、問い合わせ窓口の人数。",
+          "rationale": "作業の可否と所要時間を確かめる前に順序を決めています。"
+        },
+        {
+          "id": "d",
+          "text": "両方の順序での再開見込み、電話で対応できる時間、締切への影響。",
+          "rationale": "事業者の作業見込みと住民が待てる時間を並べて判断できます。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "事業者に順序変更の可否、前提となる作業、所要時間を照会します。業務確認まで含めた見込みを締切と比べ、間に合わない場合の代替案も幹部に示します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "phone",
+        "title": "同じ時間軸で比べる",
+        "items": [
+          [
+            "予約",
+            "明日まで電話で受付"
+          ],
+          [
+            "給付",
+            "２時間後に振込締切"
+          ],
+          [
+            "事業者",
+            "順序別に見込みを回答"
+          ]
+        ]
+      },
+      "source": {
+        "title": "サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド（第1.0版）",
+        "section": "2.2 復旧目標・2.5 外部委託（優先順と契約は架空例）",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "ICT-BCP 2.2｜業務ごとの復旧目標",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-9"
+        },
+        {
+          "label": "対策計画 第1章｜代替できる時間と優先順位",
+          "href": "../guides/governance/19_security-action-plan.html#section-1"
+        }
+      ]
+    },
+    {
+      "id": "gov-080",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "ログの読み方",
+        "goal": "監視結果が食い違うときに監視範囲と記録の到着を照合する",
+        "scene": "端末の警告と委託先の報告が不一致",
+        "mistake": "通知なしを異常なしと読み替える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "端末に９時の警告が残っています。初動連絡と必要な保全は済みました。委託先は「監視画面に通知なし」と回答しましたが、先週端末を交換しています。",
+      "prompt": "両方の記録を比べるため、最初に確かめる組合せはどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "新旧端末の管理番号、監視の登録状況、９時前後の記録の受信状況。",
+          "rationale": "同じ端末について同じ時間帯を調べられる状態だったか分かります。"
+        },
+        {
+          "id": "b",
+          "text": "旧端末の利用者名、所属課の人数、今月の課全体の警告数。",
+          "rationale": "新端末が監視対象に入っているか確認できません。"
+        },
+        {
+          "id": "c",
+          "text": "警告の表示色、委託先の月次報告の件数、先月の誤検知率。",
+          "rationale": "月単位の統計から今回の記録の到着は判断できません。"
+        },
+        {
+          "id": "d",
+          "text": "交換日の作業完了票、端末の購入日、保守契約の終了日。",
+          "rationale": "端末を交換した記録だけでは、その後の監視状況は分かりません。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "警告の記録と監視サービスに届いた記録を分けます。交換後の端末が対象か、記録がどこまで届いているかを照合し、調べられない期間は未確認として引き継ぎます。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "alert",
+        "title": "同じ条件で比べられるか",
+        "items": [
+          [
+            "端末",
+            "交換後の管理番号"
+          ],
+          [
+            "対象",
+            "監視先への登録状況"
+          ],
+          [
+            "期間",
+            "警告時刻と記録の到着"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.3版）",
+        "section": "6.2 端末管理と監視・自治体CSIRT 4.2（端末交換は架空例）",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "ネットワーク 6.2｜認証・端末管理と監視",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html#section-21"
+        },
+        {
+          "label": "自治体CSIRT 4.2｜初動の記録票",
+          "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-20"
+        }
+      ]
+    },
+    {
+      "id": "gov-081",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "業務復旧",
+        "goal": "復元の依頼権限と窓口の再開承認を分けて引き継ぐ",
+        "scene": "クラウドの復元作業の分担",
+        "mistake": "事業者の復元完了を業務再開の承認とみなす"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "この町では保守契約上、復元を依頼できるのは登録担当者です。庁内手順では、主管課の業務確認後に課長が再開を承認します。復元方針は決定済みです。",
+      "prompt": "当番の引継ぎに残す手順を選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "主管課長が事業者へ直接依頼し、復元完了の連絡と同時に窓口を開く。",
+          "rationale": "契約上の依頼者の確認と、復元後の業務確認が抜けています。"
+        },
+        {
+          "id": "b",
+          "text": "登録担当者が依頼し、事業者が復元を完了した時刻を窓口の再開時刻とする。",
+          "rationale": "復元が終わっても主管課の確認と課長の承認が残っています。"
+        },
+        {
+          "id": "c",
+          "text": "登録担当者が依頼し、復元後に主管課が業務を確認して課長の承認を記録する。",
+          "rationale": "契約上の依頼と庁内の再開判断の両方を追えます。"
+        },
+        {
+          "id": "d",
+          "text": "登録担当者が依頼し、主管課の確認後に当番が再開を決めて課長に報告する。",
+          "rationale": "当番に再開の承認権限はありません。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "復元を頼める人は契約で、再開を決める人は庁内手順で確かめます。依頼、復元完了、業務確認、承認の時刻を分けると、交代時にも次に何を待つかが分かります。",
+      "diagram": {
+        "kind": "roles",
+        "icon": "list",
+        "title": "この町の役割分担",
+        "items": [
+          [
+            "登録担当者",
+            "復元を依頼"
+          ],
+          [
+            "主管課",
+            "復元後の業務を確認"
+          ],
+          [
+            "課長",
+            "再開を承認"
+          ]
+        ]
+      },
+      "source": {
+        "title": "セキュリティ対策の計画・予算要求・調達ガイド（第1.0版）",
+        "section": "第4章 訓練の成果物と再開承認（依頼権限は設問独自の例）",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "対策計画 第4章｜復元から再開承認までの記録例",
+          "href": "../guides/governance/19_security-action-plan.html#section-11"
+        },
+        {
+          "label": "ICT-BCP 2.5｜復旧支援の契約条件",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-12"
+        }
+      ]
     }
   ]
 }

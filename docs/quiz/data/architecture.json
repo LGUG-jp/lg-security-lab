@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "genre": "architecture",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "questions": [
     {
       "id": "arch-001",
@@ -156,7 +156,7 @@
       ],
       "shuffle_options": true,
       "correct_option_ids": ["a", "c"],
-      "explanation": "無害化処理はマルウェアや悪性マクロの侵入リスクを低減する重要な仕組みですが、万能ではありません。迂回経路の禁止、ログの記録、そして利用者の確認を組み合わせた多層的な運用が求められます。",
+      "explanation": "まず職場で許可された受け渡し経路を使います。無害化でマクロなどが取り除かれると、必要な計算結果や表示が変わる場合があります。受け取った側で業務に使えるか確かめ、不足があれば別経路で送り直す前に担当に相談します。",
       "diagram": {
         "icon": "folder",
         "kind": "flow",
@@ -174,8 +174,8 @@
       },
       "related_materials": [
         {
-          "label": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
-          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+          "label": "ネットワーク 4.3｜領域間のデータの受け渡し",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html#section-13"
         }
       ]
     },
@@ -281,7 +281,7 @@
       ],
       "shuffle_options": true,
       "correct_option_ids": ["a"],
-      "explanation": "ガバメントクラウドや新しいネットワークモデルへの移行では、責任共有モデルを踏まえ、認証・通信経路・監視・インシデント対応を自団体の体制で継続運用できるかを確認したうえで段階的に設計することが求められます。",
+      "explanation": "情報の区分と必要な認証を確かめてから、移行後の接続経路を図に描き、どの区間を誰が監視し、異常時に誰が判断するかを書き込みます。例えば、事業者が基盤を復元しても、窓口の再開には自治体側の業務確認が必要な場合があります。契約と手順書を照らし合わせます。",
       "diagram": {
         "icon": "list",
         "kind": "timeline",
@@ -301,6 +301,10 @@
         {
           "label": "自治体ネットワーク・セキュリティアーキテクチャ実務ガイド",
           "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+        },
+        {
+          "label": "自治体CSIRT 2.4｜委託先との連絡と分担",
+          "href": "../guides/governance/14_municipal-csirt-setup-and-operation-guide.html#section-11"
         }
       ]
     },
@@ -770,7 +774,7 @@
       "correct_option_ids": [
         "false"
       ],
-      "explanation": "例えば、許可された試験環境に検証用データを戻し、件数と代表的な申請内容を照合します。本番データを上書きせず、結果と所要時間を記録します。",
+      "explanation": "「保存成功」はデータを書き出した記録です。許可された試験環境で検証用データを復元し、業務画面で件数と代表的な申請内容を原本と照合します。復元完了と業務確認完了の時刻を分けて残せば、どの作業に時間がかかったかも分かります。",
       "diagram": {
         "kind": "compare",
         "icon": "folder",
@@ -794,8 +798,12 @@
       },
       "related_materials": [
         {
-          "label": "ネットワーク実務ガイド 第1.3版",
-          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+          "label": "ICT-BCP 2.3｜バックアップと復元の訓練",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-10"
+        },
+        {
+          "label": "対策計画 第4章｜復元から再開承認までの記録例",
+          "href": "../guides/governance/19_security-action-plan.html#section-11"
         }
       ]
     },
@@ -842,7 +850,7 @@
       "correct_option_ids": [
         "c"
       ],
-      "explanation": "停止時刻を基準に、過去にどれだけさかのぼるかと、再開まで何分かかるかを分けます。今回は再開をさらに早めるより、失われる申請を減らす保存間隔や補完方法の見直しが必要です。",
+      "explanation": "停止した10時から再開した11時30分までは90分で、目標の2時間以内です。一方、復元できた9時10分から停止までの50分間の申請が未復元で、許容する30分を20分超えました。保存間隔と、この間の申請を補う方法を見直します。",
       "diagram": {
         "kind": "timeline",
         "icon": "folder",
@@ -870,8 +878,12 @@
       },
       "related_materials": [
         {
-          "label": "ネットワーク実務ガイド 第1.3版",
-          "href": "../guides/architecture/07_local-government-security-architecture-guide.html"
+          "label": "ICT-BCP 2.2｜業務ごとの復旧目標",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-9"
+        },
+        {
+          "label": "対策計画 第4章｜復元から再開承認までの記録例",
+          "href": "../guides/governance/19_security-action-plan.html#section-11"
         }
       ],
       "scenario": "窓口の停止を想定した訓練です。自庁の目標は「停止から２時間以内に再開」「停止直前の未復元分は30分以内」です。10時に停止し、11時30分に再開しました。戻せたのは９時10分までの記録で、その後も停止まで申請が続いていました。"
@@ -1528,6 +1540,162 @@
         }
       ],
       "scenario": "町の窓口業務に使う機器の制御ソフトを閉庁中に更新します。メーカーの説明では更新後に旧版へ戻せません。代替機は予約できますが、交換と動作確認には時間がかかります。開庁までに業務を再開する計画です。"
+    },
+    {
+      "id": "arch-023",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク",
+        "goal": "受け渡しの完了が確認できないときに二重送付を避けて照会する",
+        "scene": "別の業務環境に送った資料が見えない",
+        "mistake": "送信受付を相手の受取完了とみなす"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "電子申請の添付資料を、職場指定の仕組みで庁内の別の業務環境へ送りました。画面には「受付済み」と受付番号が出ましたが、担当者の保存先に資料が見当たりません。この職場では検査後に受取先へ届きます。",
+      "prompt": "締切が近いとき、どのように確認しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "受付番号と時刻を伝え、検査結果と受取先への到着状況を担当窓口に照会する。",
+          "rationale": "送信、検査、受け取りのどこまで進んだか確認できます。"
+        },
+        {
+          "id": "b",
+          "text": "同じ資料を同じ経路でもう一度送り、新しい受付番号だけを伝える。",
+          "rationale": "最初の処理が続いていると、同じ資料が二重に届きます。"
+        },
+        {
+          "id": "c",
+          "text": "担当者の保存先だけを調べてもらい、受付済みなので検査は完了と記録する。",
+          "rationale": "受付表示だけでは、検査が済んだかどうか分かりません。"
+        },
+        {
+          "id": "d",
+          "text": "資料の名前を変え、別の部署で使っている転送手順に切り替える。",
+          "rationale": "今回の情報区分や受取先でその手順が認められるか不明です。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "受付番号を控えておくと、資料を送り直さずに処理状況を問い合わせられます。急ぐ理由も添え、再送や代替手段は職場の手順に従って判断します。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "folder",
+        "title": "受け渡しのどこまで進んだか",
+        "items": [
+          [
+            "受付",
+            "番号と時刻を控える"
+          ],
+          [
+            "検査",
+            "処理中か結果が出たか"
+          ],
+          [
+            "受取先",
+            "指定の場所に届いたか"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.3版）",
+        "section": "冒頭の電子申請の例・4.3 領域間のデータ連携（受付表示は架空例）",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "ネットワーク 冒頭｜電子申請の受け渡し例",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html#lead-summary"
+        },
+        {
+          "label": "ネットワーク 4.3｜領域間のデータの受け渡し",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html#section-13"
+        }
+      ]
+    },
+    {
+      "id": "arch-024",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "ネットワーク",
+        "goal": "端末移設後に業務ごとの接続条件と実際の接続区分を照合する",
+        "scene": "移設した端末だけで予約業務が使えない",
+        "mistake": "共通サービスの利用成功で個別業務の接続条件も満たすと考える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "窓口端末を移設した後、庁内掲示板は開けますが、予約業務だけが使えません。この市では掲示板は全区分から、予約業務は窓口用のネットワーク区分（VLAN）からだけ利用できます。利用者の権限に変更はありません。",
+      "prompt": "情報システム担当が接続条件を確認するには、どの記録を比べますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "移設前後の掲示板の利用記録と、予約業務の利用者名簿。",
+          "rationale": "掲示板はどの区分でも開けるため、移設後の区分を特定できません。"
+        },
+        {
+          "id": "b",
+          "text": "移設先の実際の接続区分と、予約業務で許可された区分・経路の一覧。",
+          "rationale": "移設先が業務固有の接続条件を満たすかを確認できます。"
+        },
+        {
+          "id": "c",
+          "text": "移設前後の端末の資産番号と、予約アプリの導入履歴。",
+          "rationale": "同じ端末とアプリでも、移設で接続区分が変わる場合があります。"
+        },
+        {
+          "id": "d",
+          "text": "予約業務の利用者一覧と、異動後の所属別の職員名簿。",
+          "rationale": "利用者の所属は確認できますが、端末の接続先は分かりません。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "掲示板が開けても窓口用の区分に接続しているとは限りません。管理担当と実際の区分を確認し、許可された経路と一致するかを照合します。移設だけを根拠に原因を決めつけません。",
+      "diagram": {
+        "kind": "zones",
+        "icon": "list",
+        "title": "この市の接続条件",
+        "items": [
+          [
+            "掲示板",
+            "全区分で利用可"
+          ],
+          [
+            "予約業務",
+            "窓口用の区分だけ"
+          ],
+          [
+            "移設先",
+            "実際の区分を確認"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体ネットワーク・セキュリティアーキテクチャ 実務ガイド（第1.3版）",
+        "section": "第8章 A ネットワーク構成（VLANと接続条件は設問の架空例）",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "ネットワーク 第8章A｜構成と接続経路の点検",
+          "href": "../guides/architecture/07_local-government-security-architecture-guide.html#section-30"
+        }
+      ]
     }
   ]
 }
