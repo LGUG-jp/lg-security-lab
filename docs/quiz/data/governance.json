@@ -5904,6 +5904,1288 @@
           "href": "../templates/ai-driven-dev/README.md"
         }
       ]
+    },
+    {
+      "id": "gov-090",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "予算要求",
+        "goal": "初回だけの費用と毎年の費用を分けて複数年の支出を見積もる",
+        "scene": "財政担当への積算説明",
+        "mistake": "初期費を毎年計上する"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "復旧訓練の参考見積もりは、環境準備が初回だけ12万円、立会いと報告が1回20万円です。環境を再利用し、同じ単価で初年度から年1回、3年間実施します。",
+      "prompt": "この見積もりに基づく追加支出をどう説明しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "初年度32万円、3年間で96万円",
+          "rationale": "毎年32万円では、再利用できる環境の準備費を3回計上します。"
+        },
+        {
+          "id": "b",
+          "text": "初年度32万円、3年間で72万円",
+          "rationale": "初年度は12万円と20万円、次の2年は各20万円です。"
+        },
+        {
+          "id": "c",
+          "text": "初年度20万円、3年間で60万円",
+          "rationale": "立会いと報告の費用だけを数えており、初回の準備費が抜けています。"
+        },
+        {
+          "id": "d",
+          "text": "初年度32万円、3年間で52万円",
+          "rationale": "初年度のほかに訓練が2回あります。52万円では1回分足りません。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "初回の12万円に3回分の60万円を加えます。財政担当には、初年度と翌年度以降の内訳に加え、環境を再利用できるという積算の前提も伝えます。",
+      "diagram": {
+        "kind": "sum",
+        "icon": "list",
+        "title": "3年間の追加支出は72万円",
+        "items": [
+          [
+            "初回の準備",
+            "12万円"
+          ],
+          [
+            "年1回の訓練",
+            "20万円 × 3回"
+          ]
+        ]
+      },
+      "source": {
+        "title": "セキュリティ対策の計画・予算要求・調達ガイド 第1.0版",
+        "section": "第3章 財政担当に渡す積算根拠",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "対策計画ガイド｜第3章 財政担当に渡す積算根拠",
+          "href": "../guides/governance/19_security-action-plan.html#section-10"
+        }
+      ]
+    },
+    {
+      "id": "gov-091",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "予算要求",
+        "goal": "再訓練の期限から必要な実施回数を選ぶ",
+        "scene": "幹部会議での案の比較",
+        "mistake": "改善後の確認を予算に含めない"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "初回の復元訓練で手順の課題を調べ、改善後の所要時間の再計測まで今年度中に終える方針です。訓練1回なら32万円、2回なら52万円で、両案とも必要な職員を確保できます。",
+      "prompt": "この方針を満たす予算案はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "32万円で1回実施し、改善後の時間は担当者が見積もる",
+          "rationale": "見積もりでは改善後に実際にかかった時間を確認できません。"
+        },
+        {
+          "id": "b",
+          "text": "32万円で1回実施し、改善した手順は来年度の訓練で測る",
+          "rationale": "改善後の実測が今年度中という条件を満たしません。"
+        },
+        {
+          "id": "c",
+          "text": "52万円で手順を変えずに2回実施し、平均時間を報告する",
+          "rationale": "同じ手順で2回測っても、改善後の時間は分かりません。"
+        },
+        {
+          "id": "d",
+          "text": "52万円で2回実施し、初回と再計測の間に手順を見直す",
+          "rationale": "初回で課題を見つけ、改善してから年度内にもう一度測れます。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "追加の20万円で何を確かめられるかを伝えます。今回は年度内の再計測が条件なので、手順を改善する期間も含めて2回分を計画します。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "list",
+        "title": "2回の訓練で確かめること",
+        "items": [
+          [
+            "初回",
+            "遅れた工程を特定"
+          ],
+          [
+            "訓練の間",
+            "手順を改善"
+          ],
+          [
+            "2回目",
+            "改善後の時間を実測"
+          ]
+        ]
+      },
+      "source": {
+        "title": "セキュリティ対策の計画・予算要求・調達ガイド 第1.0版",
+        "section": "第3章 同じ期間・範囲で比較する",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "対策計画ガイド｜第3章 同じ期間・範囲で比較する",
+          "href": "../guides/governance/19_security-action-plan.html#section-9"
+        }
+      ]
+    },
+    {
+      "id": "gov-092",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "予算要求",
+        "goal": "職員の延べ時間を追加支出と分けて伝える",
+        "scene": "訓練の要員確保",
+        "mistake": "同時に働く人数を数え忘れる"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "外部への追加支出は32万円です。紙受付の練習には職員2人が各2時間かかります。別に復元訓練で主管課が延べ3時間、情報システム担当が延べ5時間を使います。全て通常勤務の範囲です。",
+      "prompt": "課長に伝える追加支出と職員の延べ時間の組み合わせはどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "32万円と延べ12時間",
+          "rationale": "紙受付は2人で延べ4時間です。復元訓練の8時間を加えます。"
+        },
+        {
+          "id": "b",
+          "text": "32万円と延べ10時間",
+          "rationale": "紙受付の2時間を1人分しか数えていません。"
+        },
+        {
+          "id": "c",
+          "text": "32万円と延べ8時間",
+          "rationale": "復元訓練の時間だけで、紙受付の練習が抜けています。"
+        },
+        {
+          "id": "d",
+          "text": "32万円と延べ20時間",
+          "rationale": "復元訓練の3時間と5時間は既に延べ時間です。紙受付の人数は掛けません。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "職員の負担を見積もるときは、同時に作業する人の時間も合計します。今回は追加支出32万円と、勤務の割り振りに必要な延べ12時間を別々に伝えます。",
+      "diagram": {
+        "kind": "sum",
+        "icon": "list",
+        "title": "職員の作業は延べ12時間",
+        "items": [
+          [
+            "紙受付",
+            "2人 × 2時間"
+          ],
+          [
+            "復元訓練",
+            "3時間 ＋ 5時間"
+          ]
+        ]
+      },
+      "source": {
+        "title": "セキュリティ対策の計画・予算要求・調達ガイド 第1.0版",
+        "section": "第3章 財政担当に渡す積算根拠",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "対策計画ガイド｜第3章 財政担当に渡す積算根拠",
+          "href": "../guides/governance/19_security-action-plan.html#section-10"
+        }
+      ]
+    },
+    {
+      "id": "gov-093",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager",
+        "it_staff"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "予算要求",
+        "goal": "金額が確定しないまま要求期限が迫ったときの対応を選ぶ",
+        "scene": "保守事業者の回答待ち",
+        "mistake": "未回答を追加費用なしと見込む"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "予算要求の締切は明日です。復元訓練について保守事業者から「技術的には可能」と回答が来ました。現契約に含むか、別料金かは契約担当も確認できていません。",
+      "prompt": "締切までに進める対応を二つ選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "「可能」との回答を添えて追加費用を0円で確定する",
+          "rationale": "技術的にできることから、費用を誰が負担するかは分かりません。"
+        },
+        {
+          "id": "b",
+          "text": "未確認の項目と再照会の期限を上司に報告する",
+          "rationale": "上司が回答待ちの影響を判断し、代替策を検討できます。"
+        },
+        {
+          "id": "c",
+          "text": "金額が未確定の案件をどう扱うか財政担当と協議する",
+          "rationale": "締切前に、提出できる資料や後で補う根拠を確認できます。"
+        },
+        {
+          "id": "d",
+          "text": "昨年度の別業務の単価を今回の確定見積額として提出する",
+          "rationale": "参考にした単価と、今回の条件で事業者が示した見積額は区別します。"
+        }
+      ],
+      "correct_option_ids": [
+        "b",
+        "c"
+      ],
+      "explanation": "保守範囲と料金を再照会し、回答期限を決めます。回答が間に合わない場合に備え、財政担当と扱いを相談し、上司には見送った場合の代替策も示します。",
+      "diagram": {
+        "kind": "roles",
+        "icon": "list",
+        "title": "締切前に分けて相談すること",
+        "items": [
+          [
+            "事業者",
+            "契約範囲と料金"
+          ],
+          [
+            "上司",
+            "未確認事項と代替策"
+          ],
+          [
+            "財政担当",
+            "未確定額の扱い"
+          ]
+        ]
+      },
+      "source": {
+        "title": "セキュリティ対策の計画・予算要求・調達ガイド 第1.0版",
+        "section": "第2章 回答を受けた職員の判断、第1章 案件の工程表",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "対策計画ガイド｜第2章 回答を受けた職員の判断",
+          "href": "../guides/governance/19_security-action-plan.html#section-6"
+        },
+        {
+          "label": "対策計画ガイド｜第1章 案件の工程表",
+          "href": "../guides/governance/19_security-action-plan.html#section-3"
+        }
+      ]
+    },
+    {
+      "id": "gov-094",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "予算要求",
+        "goal": "見送り時の代替策と再検討の条件を幹部に示す",
+        "scene": "追加予算を見送る判断",
+        "mistake": "見送りを対策の終了とみなす"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "研修予約システムの停止時には、担当者が翌日まで電話で受け付けられると訓練で確認できました。今期の追加対策費は見送る案ですが、電話受付ができる職員は1人です。",
+      "prompt": "幹部に見送り案と一緒に示す内容はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "担当者の異動後も、今回の記録を次の更改まで有効とする",
+          "rationale": "担当者が替われば訓練時と同じ対応ができるとは限りません。"
+        },
+        {
+          "id": "b",
+          "text": "見送りが決まった時点で、対策台帳の案件を完了とする",
+          "rationale": "見送りの根拠だった電話受付を維持できるか、後から追えなくなります。"
+        },
+        {
+          "id": "c",
+          "text": "電話受付を続け、更改前に再検討し、担当者が替われば前倒しする",
+          "rationale": "代替策が成り立つ条件と、判断を見直す時点が明確です。"
+        },
+        {
+          "id": "d",
+          "text": "電話受付の引継ぎは、次にシステムが止まった時点で検討する",
+          "rationale": "停止してからでは、電話で受けられない時間が生じるおそれがあります。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "見送れる理由は、電話受付で翌日まで対応できることです。見直しの担当と時期を決め、その前に要員や受付期間が変われば再確認します。",
+      "diagram": {
+        "kind": "branch",
+        "icon": "phone",
+        "title": "電話受付を続けられるか",
+        "items": [
+          [
+            "条件に変更なし",
+            "更改前に再検討"
+          ],
+          [
+            "担当者や受付期間が変わる",
+            "前倒しで代替策を再確認"
+          ]
+        ]
+      },
+      "source": {
+        "title": "セキュリティ対策の計画・予算要求・調達ガイド 第1.0版",
+        "section": "第1章 比較する前にそろえるもの",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "対策計画ガイド｜第1章 比較する前にそろえるもの",
+          "href": "../guides/governance/19_security-action-plan.html#section-2"
+        }
+      ]
+    },
+    {
+      "id": "gov-095",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "it_staff"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "調達・検収",
+        "goal": "予算検討用の照会が作業の発注と誤解されないようにする",
+        "scene": "参考見積もりの依頼",
+        "mistake": "見積依頼と作業指示を同時に出す"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "次年度の予算を検討するため、保守事業者に訓練環境の準備費を尋ねます。発注の決裁は受けていません。",
+      "prompt": "依頼文のうち、今の段階で適切なものはどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "「見積もりと併せて環境の準備をお願いします。決裁後に日程を連絡します」",
+          "rationale": "日程は未定でも、環境の準備を指示したと受け取られます。"
+        },
+        {
+          "id": "b",
+          "text": "「予算要求に使うので、費用が発生する準備だけ先に進めてください」",
+          "rationale": "予算要求のために作業を発注する権限は与えられていません。"
+        },
+        {
+          "id": "c",
+          "text": "「予算検討用の参考見積もりをお願いします。作業の着手依頼は含みません」",
+          "rationale": "依頼の目的と範囲を示し、作業の発注と区別できます。"
+        },
+        {
+          "id": "d",
+          "text": "「見積額が昨年度と同じなら、今回のメールをもって着手してください」",
+          "rationale": "金額が同じでも、今回の発注に必要な決裁は済んでいません。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "見積もりを頼むときは、金額を知りたい作業の範囲と回答期限を書き、まだ作業には着手しないよう明記します。発注は所属先の手続きに従います。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "mail",
+        "title": "今回の依頼はどこまでか",
+        "items": [
+          [
+            "予算検討中",
+            "条件を示して見積もりを依頼"
+          ],
+          [
+            "作業の着手",
+            "必要な決裁と発注手続きの後"
+          ]
+        ]
+      },
+      "source": {
+        "title": "セキュリティ対策の計画・予算要求・調達ガイド 第1.0版",
+        "section": "第2章 事業者への照会例",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "対策計画ガイド｜第2章 事業者への照会例",
+          "href": "../guides/governance/19_security-action-plan.html#section-5"
+        }
+      ]
+    },
+    {
+      "id": "gov-096",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "調達・検収",
+        "goal": "現契約に含まれる作業を追加見積もりから除く",
+        "scene": "見積内訳と保守契約の照合",
+        "mistake": "現契約に含まれる立会いまで追加要求する"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "復旧訓練1回の見積もりは環境準備12万円、立会い8万円、報告書作成5万円です。契約担当と確認したところ、同じ条件での立会いが年度内にあと1回、現契約の費用で利用できます。ほかの2項目は別料金です。",
+      "prompt": "各項目を単独で頼める場合、追加要求に含める範囲はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "環境準備と報告書作成の計17万円",
+          "rationale": "既に費用を負担している立会いを外し、別料金の2項目を足します。"
+        },
+        {
+          "id": "b",
+          "text": "環境準備と立会いの計20万円",
+          "rationale": "立会いを二重に見込み、別料金の報告書作成が抜けています。"
+        },
+        {
+          "id": "c",
+          "text": "立会いと報告書作成の計13万円",
+          "rationale": "別料金の環境準備が抜け、現契約に含まれる立会いが入っています。"
+        },
+        {
+          "id": "d",
+          "text": "環境準備と立会いと報告書作成の計25万円",
+          "rationale": "見積総額には、現契約で使える立会いの費用も含まれています。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "現契約の対象、回数、残りの利用枠を照合します。今回は立会いを現契約で手配し、追加分の12万円と5万円について見積もりの内訳を確認します。",
+      "diagram": {
+        "kind": "sum",
+        "icon": "list",
+        "title": "追加要求は17万円",
+        "items": [
+          [
+            "環境準備",
+            "12万円"
+          ],
+          [
+            "報告書作成",
+            "5万円"
+          ]
+        ]
+      },
+      "source": {
+        "title": "セキュリティ対策の計画・予算要求・調達ガイド 第1.0版",
+        "section": "第2章 回答を受けた職員の判断",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "対策計画ガイド｜第2章 回答を受けた職員の判断",
+          "href": "../guides/governance/19_security-action-plan.html#section-6"
+        }
+      ]
+    },
+    {
+      "id": "gov-097",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "it_staff"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "調達・検収",
+        "goal": "復旧目標を判定できる記録を仕様書で指定する",
+        "scene": "報告書の記載項目の決定",
+        "mistake": "機器の作業時間を業務停止時間とみなす"
+      },
+      "difficulty": "practical",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "訓練の目標は「模擬停止の宣言から窓口の模擬再開を承認するまで4時間以内」です。事業者の報告書案には復元の開始時刻と完了時刻しかありません。",
+      "prompt": "目標を測るため、職員から事業者に伝えて報告書に残す時刻を二つ選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "担当職員が最初に訓練会場に入った時刻",
+          "rationale": "会場入りには訓練の準備時間が含まれます。"
+        },
+        {
+          "id": "b",
+          "text": "訓練の責任者が模擬停止を宣言した時刻",
+          "rationale": "この宣言が、目標に定めた計測の起点です。"
+        },
+        {
+          "id": "c",
+          "text": "窓口職員が復元後の業務確認を終えた時刻",
+          "rationale": "工程の分析には有用ですが、その後の承認待ちの時間が含まれません。"
+        },
+        {
+          "id": "d",
+          "text": "権限者が窓口の模擬再開を承認した時刻",
+          "rationale": "この承認が目標に定めた終点です。復元が終わっても計測は続きます。"
+        }
+      ],
+      "correct_option_ids": [
+        "b",
+        "d"
+      ],
+      "explanation": "仕様書で計測の起点と終点を指定し、誰が時刻を記録するかを決めます。途中の復元完了や業務確認の時刻も残すと、遅れた工程を調べられます。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "list",
+        "title": "4時間をどこまで測るか",
+        "items": [
+          [
+            "起点",
+            "模擬停止を宣言"
+          ],
+          [
+            "途中",
+            "復元と業務確認"
+          ],
+          [
+            "終点",
+            "模擬再開を承認"
+          ]
+        ]
+      },
+      "source": {
+        "title": "セキュリティ対策の計画・予算要求・調達ガイド 第1.0版",
+        "section": "第4章 仕様書の作業と成果物、第1章 復旧目標の例",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "対策計画ガイド｜第4章 仕様書の作業と成果物",
+          "href": "../guides/governance/19_security-action-plan.html#section-12"
+        },
+        {
+          "label": "対策計画ガイド｜第1章 復旧目標の例",
+          "href": "../guides/governance/19_security-action-plan.html#section-2"
+        }
+      ]
+    },
+    {
+      "id": "gov-098",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "調達・検収",
+        "goal": "報告書の補正と有料の再訓練を区別する",
+        "scene": "記録が抜けた報告書の受領",
+        "mistake": "書類の不備を追加作業の発注で解決する"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "訓練報告書に契約で求めた業務確認の時刻がありません。当日の記録には残っています。契約では記載漏れの補正は当初料金に含み、再訓練は別料金です。",
+      "prompt": "契約上の検査担当はどうしますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "当日の記録で時刻が分かるので、報告書の不備はそのままにして検収する",
+          "rationale": "契約では報告書そのものに時刻の記載が必要です。"
+        },
+        {
+          "id": "b",
+          "text": "補正期限を示し、再提出された報告書と当日の記録を照合する",
+          "rationale": "再提出後に当日の記録と照合すれば、記載漏れが直ったか確認できます。"
+        },
+        {
+          "id": "c",
+          "text": "有料の再訓練を先に依頼し、その時刻を当初の報告書に追記してもらう",
+          "rationale": "別の訓練の時刻では元の報告書の記載漏れを補えません。"
+        },
+        {
+          "id": "d",
+          "text": "次回の契約更新まで待ち、更新後の追加業務として補正を依頼する",
+          "rationale": "記載漏れの補正は現在の契約に含まれます。次の契約を待つ必要はありません。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "足りないのは当日の測定結果を報告書に記す作業です。補正した内容を元の記録と照らし合わせます。新たな訓練を行う場合は、別途費用と手続きを確認します。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "folder",
+        "title": "報告書の記載漏れへの対応",
+        "items": [
+          [
+            "指摘",
+            "不足項目と期限を伝える"
+          ],
+          [
+            "補正",
+            "報告書の再提出を受ける"
+          ],
+          [
+            "確認",
+            "当日の記録と照合する"
+          ]
+        ]
+      },
+      "source": {
+        "title": "セキュリティ対策の計画・予算要求・調達ガイド 第1.0版",
+        "section": "第4章 訓練後の成果物、第4章 契約担当と合意する条件",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "対策計画ガイド｜第4章 訓練後の成果物",
+          "href": "../guides/governance/19_security-action-plan.html#section-12"
+        },
+        {
+          "label": "対策計画ガイド｜第4章 契約担当と合意する条件",
+          "href": "../guides/governance/19_security-action-plan.html#section-13"
+        }
+      ]
+    },
+    {
+      "id": "gov-099",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "manager",
+        "it_staff"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "調達・検収",
+        "goal": "訓練の検収後も達成できなかった復旧目標を追跡する",
+        "scene": "復旧訓練の結果報告",
+        "mistake": "検収できれば復旧目標も達成とみなす"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "模擬停止の宣言は9時、窓口の模擬再開の承認は13時30分でした。自庁の目標は宣言から承認まで4時間以内です。契約は訓練の実施と結果報告を求め、復旧時間の保証は含みません。事業者は契約の全項目を満たしました。",
+      "prompt": "検査担当と窓口課長がそれぞれ記録する内容はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "検収を保留し、対策台帳には30分超過と記録する",
+          "rationale": "目標未達の記録は合っています。今回は所要時間を保証する契約ではなく、契約の全項目を満たしています。"
+        },
+        {
+          "id": "b",
+          "text": "検収を完了し、対策台帳にも目標達成と記録する",
+          "rationale": "成果物が契約どおりでも、模擬再開までに4時間30分かかっています。"
+        },
+        {
+          "id": "c",
+          "text": "検収を保留し、対策台帳の評価も次の契約まで見送る",
+          "rationale": "今回の契約の履行も目標の達成状況も、手元の記録から判断できます。"
+        },
+        {
+          "id": "d",
+          "text": "検収を完了し、対策台帳には30分超過と改善の担当を記録する",
+          "rationale": "契約の履行を確認した上で、自庁の目標に届かなかった分を追跡します。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "検査担当は契約どおりの訓練と報告を確認して検収します。窓口課長は目標を30分超えた理由を調べる担当を決め、当面の対策と再確認日を台帳に残します。",
+      "diagram": {
+        "kind": "roles",
+        "icon": "list",
+        "title": "同じ訓練で残す二つの記録",
+        "items": [
+          [
+            "検査担当",
+            "契約の条件を満たし検収完了"
+          ],
+          [
+            "窓口課長",
+            "目標を30分超過し改善を継続"
+          ]
+        ]
+      },
+      "source": {
+        "title": "セキュリティ対策の計画・予算要求・調達ガイド 第1.0版",
+        "section": "第4章 検収は済んでも対策が残る例",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "対策計画ガイド｜第4章 検収は済んでも対策が残る例",
+          "href": "../guides/governance/19_security-action-plan.html#section-14"
+        }
+      ]
+    },
+    {
+      "id": "gov-100",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "重要インフラ",
+        "goal": "調査票の対象に公営企業が含まれるか依頼元に確かめる",
+        "scene": "水道事業の回答範囲",
+        "mistake": "同じ市の事業なら同じ調査票で回答すると決める"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "重要インフラの自己評価について、市の取りまとめ担当に調査依頼が届きました。水道局にも別の調査依頼があり、市の依頼文を読んでも水道事業を含めるか分かりません。",
+      "prompt": "市の担当者は、回答をまとめる前にどうしますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "同じ市の事業なので、水道局の分を市の回答に加える",
+          "rationale": "同じ市でも行政サービスと水道事業で調査の対象が異なる場合があります。"
+        },
+        {
+          "id": "b",
+          "text": "水道局に別の依頼があるので、市の回答からは外す",
+          "rationale": "別の調査と対象が重なる可能性もあり、依頼の数からは判断できません。"
+        },
+        {
+          "id": "c",
+          "text": "水道局と依頼内容を比べ、市の依頼元に範囲を聞く",
+          "rationale": "水道局に届いた調査との関係を示して、どの事業を含めるか確認できます。"
+        },
+        {
+          "id": "d",
+          "text": "前回の回答に水道事業の欄があれば、今回も加える",
+          "rationale": "前回と今回で調査の範囲が同じとは限りません。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "まず水道局とそれぞれの依頼文を読み合わせます。どちらの調査に何を含めるか不明な点は、提出前に依頼元へ照会します。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "list",
+        "title": "調査の範囲を確かめる",
+        "items": [
+          [
+            "庁内",
+            "二つの依頼を比較"
+          ],
+          [
+            "依頼元",
+            "対象事業を照会"
+          ],
+          [
+            "回答",
+            "確認した範囲で集計"
+          ]
+        ]
+      },
+      "source": {
+        "title": "重要インフラ統一基準・自己評価（CI-CSA）と自治体（公営企業等）の対応整理 実務ガイド 第1.0版",
+        "section": "1.1 どの部署に確認するか",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "重要インフラガイド｜1.1 どの部署に確認するか",
+          "href": "../guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.html#section-4"
+        }
+      ]
+    },
+    {
+      "id": "gov-101",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "it_staff"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "重要インフラ",
+        "goal": "自己評価の対象期間と業務の両方に合う実績を選ぶ",
+        "scene": "連絡訓練の実績集計",
+        "mistake": "同じ部署の別業務の訓練を加える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "水道局で自己評価の資料をまとめます。今回の設問は「今年度の上半期（4月から9月）に、水道の運転担当が緊急連絡訓練を実施した回数」です。次の四つの記録がありました。",
+      "prompt": "今回の回数に含める記録はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "今年度の5月に料金担当が実施した緊急連絡訓練の日誌",
+          "rationale": "期間は合いますが、設問の対象は運転担当です。"
+        },
+        {
+          "id": "b",
+          "text": "今年度の9月に運転担当が実施した緊急連絡訓練の報告書",
+          "rationale": "訓練の担当と実施時期がどちらも設問の条件に合います。"
+        },
+        {
+          "id": "c",
+          "text": "今年度の6月に運転担当が作成した緊急連絡訓練の計画書",
+          "rationale": "計画書の作成日から訓練を実施したかは分かりません。"
+        },
+        {
+          "id": "d",
+          "text": "今年度の10月に運転担当が実施した緊急連絡訓練の日誌",
+          "rationale": "担当は合っていますが、10月は今回の対象期間を過ぎています。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "設問で指定された担当と期間を確認し、実施日を示す記録を集めます。この四つから数えられるのは、運転担当が9月に実施した1回です。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "list",
+        "title": "今回の集計条件",
+        "items": [
+          [
+            "担当",
+            "水道の運転担当"
+          ],
+          [
+            "期間",
+            "今年度の4月から9月"
+          ],
+          [
+            "実績",
+            "緊急連絡訓練を実施"
+          ]
+        ]
+      },
+      "source": {
+        "title": "重要インフラ統一基準・自己評価（CI-CSA）と自治体（公営企業等）の対応整理 実務ガイド 第1.0版",
+        "section": "2.3 回答前の確認",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "重要インフラガイド｜2.3 回答前の確認",
+          "href": "../guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.html#section-10"
+        }
+      ]
+    },
+    {
+      "id": "gov-102",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "重要インフラ",
+        "goal": "設備の運転を続ける危険と止める危険を比較する",
+        "scene": "浄水場の事故対応訓練",
+        "mistake": "停止すれば現場の危険も解消すると考える"
+      },
+      "difficulty": "practical",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "浄水場の監視画面に異常が出た想定で訓練しています。事故対応班は現場の安全責任者と、運転の継続と停止がそれぞれ人や環境に及ぼす影響を整理します。",
+      "prompt": "判断材料をそろえるために行うことを二つ選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "表示に誤りがあるまま運転を続けた場合の影響を調べる",
+          "rationale": "異常な表示に基づく運転で、現場や水の利用者にどんな危険が生じるか確かめます。"
+        },
+        {
+          "id": "b",
+          "text": "庁内の事務用端末の停止基準を、設備にもそのまま使う",
+          "rationale": "設備を止めた場合の給水や現場の安全への影響を見落とします。"
+        },
+        {
+          "id": "c",
+          "text": "外部と直接通信しない設備は、今回の安全確認から外す",
+          "rationale": "通信先の範囲から、表示の正しさや運転の安全は判断できません。"
+        },
+        {
+          "id": "d",
+          "text": "設備を止めた場合の給水や周辺環境への影響を調べる",
+          "rationale": "運転を止めることで新たに生じる危険も判断材料になります。"
+        }
+      ],
+      "correct_option_ids": [
+        "a",
+        "d"
+      ],
+      "explanation": "設備の運転を続けても、止めても、人や環境に影響が出るおそれがあります。事故対応班は現場の安全責任者と両方の影響を比べ、所定の判断者に伝えます。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "alert",
+        "title": "現場で比べる二つの影響",
+        "items": [
+          [
+            "継続",
+            "表示が誤ったまま運転する危険"
+          ],
+          [
+            "停止",
+            "給水や周辺環境への影響"
+          ]
+        ]
+      },
+      "source": {
+        "title": "重要インフラ統一基準・自己評価（CI-CSA）と自治体（公営企業等）の対応整理 実務ガイド 第1.0版",
+        "section": "4.1 健康・安全・環境への影響",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "重要インフラガイド｜4.1 健康・安全・環境への影響",
+          "href": "../guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.html#section-15"
+        }
+      ]
+    },
+    {
+      "id": "gov-103",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "管理体制",
+        "goal": "基本方針の公表用ファイルと内部の実施手順を区別する",
+        "scene": "方針改定後の掲載準備",
+        "mistake": "決裁に添付した文書をまとめて公表する"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "市の情報セキュリティ基本方針を改定し、広報担当が掲載を依頼されました。決裁資料には、公表用と明記した基本方針と、庁内限りの監視手順書が入っています。",
+      "prompt": "住民向けのページに掲載するファイルはどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "決裁が済んだ基本方針と監視手順書を一つにまとめたもの",
+          "rationale": "決裁資料には内部での運用に使う文書も含まれています。"
+        },
+        {
+          "id": "b",
+          "text": "基本方針の改定日と担当部署だけを抜き出した一覧表",
+          "rationale": "改定のお知らせだけでは住民が改定後の方針を読めません。"
+        },
+        {
+          "id": "c",
+          "text": "庁内向けの監視手順書から担当者名だけを除いたもの",
+          "rationale": "担当者名を除いても内部の監視方法が残り、方針の内容も伝わりません。"
+        },
+        {
+          "id": "d",
+          "text": "公表用と明記された改定後の基本方針のファイル",
+          "rationale": "住民に知らせる方針と、職員が使う具体的な手順を分けて扱えます。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "広報担当は掲載する版と公表範囲を確かめ、改定後の基本方針を掲載します。今回の監視手順書は庁内で管理します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "folder",
+        "title": "決裁資料の使い分け",
+        "items": [
+          [
+            "基本方針",
+            "公表用の版を掲載"
+          ],
+          [
+            "監視手順書",
+            "庁内で管理"
+          ]
+        ]
+      },
+      "source": {
+        "title": "地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド 第1.3版",
+        "section": "5.3 基本方針と実施手順の切り分け",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "法制度ガイド｜5.3 基本方針と実施手順の切り分け",
+          "href": "../guides/governance/08_local-government-cybersecurity-governance-guide.html#section-21"
+        }
+      ]
+    },
+    {
+      "id": "gov-104",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "管理体制",
+        "goal": "監査対象の業務から独立した監査担当を選ぶ",
+        "scene": "権限管理の内部監査",
+        "mistake": "作業に詳しい当事者に監査の判定も任せる"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "市の内部監査で、窓口システムの利用権限の管理を点検します。市の監査要領では、対象業務から独立した担当者が監査の判定を行います。候補者には全員、監査に必要な知識があります。",
+      "prompt": "今回の判定を誰に割り当てますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "今回の権限管理に関与しなかった監査室の職員",
+          "rationale": "利用権限の申請や承認、設定を担当しておらず、対象業務から独立しています。"
+        },
+        {
+          "id": "b",
+          "text": "監査対象の期間に利用権限を承認した窓口課長",
+          "rationale": "自分で承認した権限の妥当性を自分で判定することになります。"
+        },
+        {
+          "id": "c",
+          "text": "監査対象の期間に権限を設定し、今は監査室にいる職員",
+          "rationale": "現在の所属が変わっても、今回調べる設定を自分で行っています。"
+        },
+        {
+          "id": "d",
+          "text": "監査対象の期間に権限申請を取りまとめた窓口係長",
+          "rationale": "申請の取りまとめも今回調べる権限管理の一部です。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "現在の所属に加え、監査対象の期間に誰が何を担当していたかを確認します。実務担当者には作業内容の説明や記録の提出を求め、判定は独立した担当者に任せます。",
+      "diagram": {
+        "kind": "roles",
+        "icon": "list",
+        "title": "内部監査での分担",
+        "items": [
+          [
+            "実務担当者",
+            "作業内容と記録を説明"
+          ],
+          [
+            "独立した監査担当者",
+            "記録を検討して判定"
+          ]
+        ]
+      },
+      "source": {
+        "title": "地方自治法・施行規則と自治体サイバーセキュリティ法制度 実務ガイド 第1.3版",
+        "section": "5.2 主体別の役割分担モデル",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "法制度ガイド｜5.2 主体別の役割分担モデル",
+          "href": "../guides/governance/08_local-government-cybersecurity-governance-guide.html#section-20"
+        }
+      ]
+    },
+    {
+      "id": "gov-105",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "it_staff"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "内製アプリ",
+        "goal": "開発支援AIが自動で読める範囲から実データを外す",
+        "scene": "集計表の試作準備",
+        "mistake": "指示文に貼らないファイルは読まれないと考える"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "庁内で認められた開発支援AIで、集計表を試作します。AIは指定したフォルダー内のファイルを自動で読めます。試作に使えるのは架空データだけですが、係の共有フォルダーには実際の申込書もあります。",
+      "prompt": "AIを起動する前に、どこを作業場所に指定しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "共有フォルダーを指定し、申込書を読まないよう指示する",
+          "rationale": "読まないように書いても、AIが申込書を読める状態は残ります。"
+        },
+        {
+          "id": "b",
+          "text": "架空データだけを置いた専用フォルダーに限定する",
+          "rationale": "作業に必要な見本を用意し、実際の申込書を参照範囲から外せます。"
+        },
+        {
+          "id": "c",
+          "text": "共有フォルダーを指定し、申込書の名前を番号に変える",
+          "rationale": "名前を変えても、申込書の中身は読み取れます。"
+        },
+        {
+          "id": "d",
+          "text": "共有フォルダーを指定し、申込書を読み取り専用にする",
+          "rationale": "書き換えを防げても、内容を読むことはできます。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "この開発支援AIは、指示文に貼り付けていないファイルも参照できます。試作用の場所を分けて、AIから見える範囲に実データがないことを確認します。",
+      "diagram": {
+        "kind": "zones",
+        "icon": "folder",
+        "title": "試作時にAIが読める範囲",
+        "items": [
+          [
+            "範囲内",
+            "専用フォルダーの架空データ"
+          ],
+          [
+            "範囲外",
+            "実際の申込書"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体における安全な AI 駆動開発の実践研究ガイド 第1.3版",
+        "section": "2.2 AIが読める範囲の統制",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "AI駆動開発ガイド｜2.2 AIが読める範囲の統制",
+          "href": "../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html#section-8"
+        }
+      ]
+    },
+    {
+      "id": "gov-106",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "governance",
+      "learning": {
+        "theme": "内製アプリ",
+        "goal": "台帳への登録と第三者の部品を配布できる条件を分けて確認する",
+        "scene": "他団体への配布相談",
+        "mistake": "台帳登録によって部品の権利も取得したと考える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "AIを使って作成し、庁内の台帳に登録した集計ツールを近隣の町から求められました。担当者が組み込んだ第三者の表示部品は、庁内での利用条件だけを確認済みです。",
+      "prompt": "他団体への配布を検討する担当者は、次にどうしますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "台帳に市の管理責任者名があれば、そのまま配布する",
+          "rationale": "庁内の管理責任者を決めても、第三者の部品の配布条件は変わりません。"
+        },
+        {
+          "id": "b",
+          "text": "相手の町も公共目的で使うと確認できれば配布する",
+          "rationale": "利用目的だけでは、別の団体に部品を渡せるか判断できません。"
+        },
+        {
+          "id": "c",
+          "text": "無償配布と明記して、市の利用手順を添えて配布する",
+          "rationale": "無償で渡す場合にも、第三者が定めた配布条件の確認が必要です。"
+        },
+        {
+          "id": "d",
+          "text": "部品の配布条件を調べ、庁内の配布判断に回す",
+          "rationale": "他団体への提供が認められるか、権利表示などの条件があるか確認できます。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "台帳は管理責任者や利用状況を記録するものです。部品の配布条件が分かるまでは提供を保留し、確認結果を添えて庁内の手続きに進みます。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "folder",
+        "title": "配布前に区別すること",
+        "items": [
+          [
+            "管理台帳",
+            "庁内の管理責任者"
+          ],
+          [
+            "部品の利用条件",
+            "他団体への配布可否と条件"
+          ]
+        ]
+      },
+      "source": {
+        "title": "自治体における安全な AI 駆動開発の実践研究ガイド 第1.3版",
+        "section": "4.3 権利関係と利用条件の確認、3.2 ライセンス・著作権リスク",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "AI駆動開発ガイド｜4.3 権利関係と利用条件の確認",
+          "href": "../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html#section-17"
+        },
+        {
+          "label": "AI駆動開発ガイド｜3.2 ライセンス・著作権リスク",
+          "href": "../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html#section-12"
+        }
+      ]
     }
   ]
 }

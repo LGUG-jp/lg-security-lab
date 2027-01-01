@@ -1922,6 +1922,1131 @@
           "href": "../templates/ict-bcp/README.md"
         }
       ]
+    },
+    {
+      "id": "arch-028",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "バックアップ",
+        "goal": "本番と同じ権限で消せる遠隔地の複製を見分ける",
+        "scene": "災害用の複製の見直し",
+        "mistake": "保管場所が離れていれば同時に失われないと考える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "災害に備えて台帳の複製を遠隔地に保管しています。本番の管理者IDで、遠隔地の複製も全世代を削除できます。そのIDが不正に使われても復旧用のデータを残す計画を検討します。",
+      "prompt": "目的に合う見直しはどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "本番のIDでは変更も削除もできない複製を残す",
+          "rationale": "本番の管理者権限を使われても、その権限では消せない複製を確保できます。"
+        },
+        {
+          "id": "b",
+          "text": "同じIDで管理する複製を、さらに遠い地域にも置く",
+          "rationale": "保管場所を離しても、同じ権限で全て消せる状態が続きます。"
+        },
+        {
+          "id": "c",
+          "text": "同じIDで管理する複製の保存期間を倍に延ばす",
+          "rationale": "保存期間中でもそのIDで削除できれば、古い複製も失うおそれがあります。"
+        },
+        {
+          "id": "d",
+          "text": "同じIDで管理する複製の作成回数を毎日から毎時に増やす",
+          "rationale": "作成頻度を増やしても、そのIDで消せる範囲は変わりません。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "遠隔地への保管は建物の被災に備える方法です。管理者IDの悪用にも備えるには、そのIDで変更や削除ができる範囲を調べ、範囲の外に復旧用の複製を残します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "key",
+        "title": "保管場所と権限の違い",
+        "items": [
+          [
+            "場所の分散",
+            "同じ建物の被災に備える"
+          ],
+          [
+            "権限の分離",
+            "同じIDでの一括削除に備える"
+          ]
+        ]
+      },
+      "source": {
+        "title": "サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド 第1.0版",
+        "section": "2.3 隔離バックアップ",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "ICT-BCPガイド｜2.3 隔離バックアップ",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-10"
+        }
+      ]
+    },
+    {
+      "id": "arch-029",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "業務復旧",
+        "goal": "異常の発見前に作った複製でも侵入時期と照合する",
+        "scene": "復元に使う世代の選定",
+        "mistake": "発見前の複製は安全と考える"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "月曜の朝に不正な変更を発見しました。調査班によると、侵入の痕跡は少なくとも金曜までさかのぼり、最初の侵入時刻は未確定です。木曜から日曜まで毎晩の複製が残っています。",
+      "prompt": "復元作業に使う複製について、現時点でどう提案しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "異常を見つけた月曜より前の、日曜夜の複製を使う",
+          "rationale": "日曜には既に影響が及んでいた可能性があります。"
+        },
+        {
+          "id": "b",
+          "text": "金曜に痕跡があるので、木曜夜の複製を安全とみなす",
+          "rationale": "見つかった痕跡よりも前に侵入が始まっていた可能性が残ります。"
+        },
+        {
+          "id": "c",
+          "text": "調査班と各世代の影響を調べ、安全を確認して選ぶ",
+          "rationale": "侵入時期の調査と各複製の確認を組み合わせて復元候補を絞れます。"
+        },
+        {
+          "id": "d",
+          "text": "保存処理の完了記録がある中で、最新の複製を使う",
+          "rationale": "保存に成功しても、保存したデータが不正な変更を受けていないとは限りません。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "発見した日と侵入が始まった日は異なります。木曜の複製も今は候補の一つです。調査班と侵入前の状態を確認できる複製を探し、復元先の安全も確かめます。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "alert",
+        "title": "調査時点で分かること",
+        "items": [
+          [
+            "木曜夜",
+            "影響の有無は未確認"
+          ],
+          [
+            "金曜",
+            "既に侵入の痕跡あり"
+          ],
+          [
+            "月曜朝",
+            "不正な変更を発見"
+          ]
+        ]
+      },
+      "source": {
+        "title": "サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド 第1.0版",
+        "section": "2.3 クリーン復旧の実務",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "ICT-BCPガイド｜2.3 クリーン復旧の実務",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-10"
+        }
+      ]
+    },
+    {
+      "id": "arch-030",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "業務継続",
+        "goal": "窓口で一時預かりと即日交付の違いを案内する",
+        "scene": "証明書窓口の掲示",
+        "mistake": "紙で預かれるなら当日発行もできると伝える"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "証明書の発行が止まっています。窓口では申請書を紙で一時預かりし、預かり票を渡す運用に切り替わりました。今日は交付できず、交付日は未定です。次の案内は午後3時です。",
+      "prompt": "窓口での案内として、どれが適切ですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "「紙の申請を受け付けます。午後3時に証明書をお渡しします」",
+          "rationale": "午後3時は次に状況を伝える時刻で、交付の時刻ではありません。"
+        },
+        {
+          "id": "b",
+          "text": "「本日は窓口を休止します。午後3時に再開の予定をお伝えします」",
+          "rationale": "窓口で申請書を預かれることが伝わらず、申請の機会を逃すおそれがあります。"
+        },
+        {
+          "id": "c",
+          "text": "「本日は預かり票をお渡しします。証明書は明日の午前中にお受け取りください」",
+          "rationale": "明日に交付できるかは、まだ決まっていません。"
+        },
+        {
+          "id": "d",
+          "text": "「本日は交付できません。紙でお預かりし、午後3時に続報を出します」",
+          "rationale": "今日できないことと代わりの手続き、次の案内時刻を区別できます。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "一時預かりの段階では証明書を渡せません。交付日が未定ならその旨を伝え、紙の申請書を預ける方法と、次に状況を案内する時刻を知らせます。",
+      "diagram": {
+        "kind": "report",
+        "icon": "list",
+        "title": "窓口で伝える内容",
+        "items": [
+          [
+            "交付",
+            "本日は不可、交付日未定"
+          ],
+          [
+            "代わりの手続き",
+            "紙の申請書を一時預かり"
+          ],
+          [
+            "次の案内",
+            "午後3時"
+          ]
+        ]
+      },
+      "source": {
+        "title": "サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド 第1.0版",
+        "section": "2.4 住民への周知、2.2 住民記録・戸籍・印鑑の代替手段",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "ICT-BCPガイド｜2.4 住民への周知",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-11"
+        },
+        {
+          "label": "ICT-BCPガイド｜2.2 住民記録・戸籍・印鑑の代替手段",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-9"
+        }
+      ]
+    },
+    {
+      "id": "arch-031",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "業務継続",
+        "goal": "異動後の緊急連絡網を停止時に使う印刷版にも反映する",
+        "scene": "年度初めの連絡先更新",
+        "mistake": "共有フォルダーの更新で全ての配布先が切り替わると思う"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "異動に伴い、緊急連絡網の電子版を更新しました。本庁と分室には、庁内ネットワークが止まったときに使う紙の連絡網を1部ずつ置いています。紙は両方とも旧版です。",
+      "prompt": "連絡網の更新担当として、次に何をしますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "最新版の保存先を全員にメールで知らせ、紙は旧版を使う",
+          "rationale": "ネットワーク停止時に保存先を開けず、異動前の相手に連絡するおそれがあります。"
+        },
+        {
+          "id": "b",
+          "text": "本庁と分室の紙を差し替え、両方の版を確認する",
+          "rationale": "停止中に使う場所ごとに、更新した連絡先を参照できるようになります。"
+        },
+        {
+          "id": "c",
+          "text": "本庁の紙を差し替え、分室には電子版の保存先を伝える",
+          "rationale": "分室でネットワークが止まったときに使う紙が旧版のままです。"
+        },
+        {
+          "id": "d",
+          "text": "電子版に更新日を追記し、紙は次の年次点検で入れ替える",
+          "rationale": "次の点検までに停止が起きると、古い連絡先しか手元に残りません。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "連絡先が変わったら、停止時に使う印刷版の配布先を確認します。本庁と分室の両方で旧版を差し替え、手元の版が電子版と一致するかを確かめます。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "phone",
+        "title": "異動後の差し替え先",
+        "items": [
+          [
+            "本庁",
+            "紙を最新版に更新"
+          ],
+          [
+            "分室",
+            "紙を最新版に更新"
+          ]
+        ]
+      },
+      "source": {
+        "title": "サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド 第1.0版",
+        "section": "4.1 短期の見直しと印刷版の差し替え",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "ICT-BCPガイド｜4.1 短期の見直しと印刷版の差し替え",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-17"
+        }
+      ]
+    },
+    {
+      "id": "arch-032",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "manager"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "業務復旧",
+        "goal": "代替連絡手段に残った決定と資料を正式な保存先に戻す",
+        "scene": "臨時の連絡場所を閉じる前",
+        "mistake": "決定の記録を臨時の場所にだけ残す"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "庁内の共有フォルダーが止まっていた間、指定の臨時チャットで窓口の開設時間を決め、確定した当番表も共有しました。復旧後は決定事項と確定資料を所定のフォルダーに集める手順です。臨時チャットは明日から閲覧できません。",
+      "prompt": "担当者が今日中に行うことを二つ選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "開設時間についての決定を記録し、所定の場所に保存する",
+          "rationale": "当番表だけでは、窓口の開設時間をどう決めたか後で確認できない場合があります。"
+        },
+        {
+          "id": "b",
+          "text": "チャットでの決定箇所へのリンクだけを所定の場所に保存する",
+          "rationale": "明日から閲覧できないため、リンクだけでは決定内容をたどれません。"
+        },
+        {
+          "id": "c",
+          "text": "確定した当番表を所定の場所に保存し、開いて確かめる",
+          "rationale": "検討中の案との取り違えを防ぎ、保存した資料を利用できるか確認できます。"
+        },
+        {
+          "id": "d",
+          "text": "決定と当番表をチャット内で目立つ位置に固定しておく",
+          "rationale": "チャットを閲覧できなくなると、固定した情報も確認できません。"
+        }
+      ],
+      "correct_option_ids": [
+        "a",
+        "c"
+      ],
+      "explanation": "臨時チャットを閉じる前に、決定事項と確定した資料を所定の保存先に移します。保存先から内容を確認できれば、後任も臨時チャットに頼らず経緯をたどれます。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "folder",
+        "title": "所定の保存先で確認するもの",
+        "items": [
+          [
+            "決定事項",
+            "窓口の開設時間"
+          ],
+          [
+            "確定資料",
+            "採用した当番表"
+          ]
+        ]
+      },
+      "source": {
+        "title": "サイバー攻撃想定 ICT-BCP 策定・運用 実務ガイド 第1.0版",
+        "section": "2.2 庁内基盤の復帰後の対応",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "ICT-BCPガイド｜2.2 庁内基盤の復帰後の対応",
+          "href": "../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-9"
+        }
+      ]
+    },
+    {
+      "id": "arch-033",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "manager"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "外部公開資産",
+        "goal": "施設の運営者と市の所管課を区別して記録する",
+        "scene": "文化ホールの管理者交代",
+        "mistake": "操作する事業者だけを所管欄に記す"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "市の文化ホールの案内サイトは、4月から新しい指定管理者が運営します。市の文化振興課が引き続き事業を所管します。外部公開資産の台帳を更新します。",
+      "prompt": "4月からの所管課と運営者の緊急連絡先を、台帳にどう記入しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "所管は新しい指定管理者、連絡先は文化振興課の代表電話",
+          "rationale": "サイトを運営する事業者と、市で判断する部署が逆です。"
+        },
+        {
+          "id": "b",
+          "text": "所管は文化振興課、連絡先は前の指定管理者の緊急窓口",
+          "rationale": "前の管理者には、4月以降の対応を頼めません。"
+        },
+        {
+          "id": "c",
+          "text": "所管は文化振興課、連絡先は新しい指定管理者の緊急窓口",
+          "rationale": "判断を求める市の部署と、作業を相談する相手の両方が分かります。"
+        },
+        {
+          "id": "d",
+          "text": "所管は新しい指定管理者、連絡先も同じ管理者の緊急窓口",
+          "rationale": "市のどの部署が対応を決めるか分かりません。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "施設の運営者が変わるときは、台帳の所管課と運営先を別々に確認します。市で判断する部署が変わらなくても、緊急の連絡先は変わります。",
+      "diagram": {
+        "kind": "roles",
+        "icon": "phone",
+        "title": "4月からの分担",
+        "items": [
+          [
+            "文化振興課",
+            "市としての対応を判断"
+          ],
+          [
+            "新しい指定管理者",
+            "サイト運営の連絡を受ける"
+          ]
+        ]
+      },
+      "source": {
+        "title": "地方版ASM 活用・運用 実務ガイド 第1.0版",
+        "section": "3.1 指定管理者が運営するサイト、3.2 所管課と運営先の記録",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "地方版ASMガイド｜3.1 指定管理者が運営するサイト",
+          "href": "../guides/governance/18_local-asm-operation-guide.html#section-12"
+        },
+        {
+          "label": "地方版ASMガイド｜3.2 所管課と運営先の記録",
+          "href": "../guides/governance/18_local-asm-operation-guide.html#section-13"
+        }
+      ]
+    },
+    {
+      "id": "arch-034",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "外部公開資産",
+        "goal": "電子証明書の更新担当と期限の通知先を確かめる",
+        "scene": "証明書の更新案内の引継ぎ",
+        "mistake": "記事の編集者が証明書も更新すると考える"
+      },
+      "difficulty": "applied",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "広報紙のサイトでは、広報係が記事を編集し、別の担当が通信に使う電子証明書を管理します。証明書の期限を知らせる通知が、異動した職員に届きました。",
+      "prompt": "通知を次回から更新の担当に届けるため、確認することを二つ選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "証明書の更新を担当する部署や事業者はどこか",
+          "rationale": "更新の手続きを担う相手が分かれば、通知先を相談できます。"
+        },
+        {
+          "id": "b",
+          "text": "広報紙の最新号を掲載した編集者は誰か",
+          "rationale": "記事を掲載した人が証明書の更新を担当するとは限りません。"
+        },
+        {
+          "id": "c",
+          "text": "次の広報紙の掲載を承認する部署はどこか",
+          "rationale": "記事の掲載を承認する部署からは、証明書の管理先までは分かりません。"
+        },
+        {
+          "id": "d",
+          "text": "証明書の期限通知をどの窓口で受け取るか",
+          "rationale": "受け手を決めて登録先を直せば、異動した職員だけに届く状態を解消できます。"
+        }
+      ],
+      "correct_option_ids": [
+        "a",
+        "d"
+      ],
+      "explanation": "証明書の更新担当と通知の受け手を確認します。今回の通知も担当に引き継ぎ、更新状況を確認したうえで台帳と通知先を見直します。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "mail",
+        "title": "証明書の更新を引き継ぐ",
+        "items": [
+          [
+            "更新担当",
+            "手続きをする部署や事業者"
+          ],
+          [
+            "通知先",
+            "期限の案内を受け取る窓口"
+          ]
+        ]
+      },
+      "source": {
+        "title": "地方版ASM 活用・運用 実務ガイド 第1.0版",
+        "section": "3.2 証明書の更新主体、2.2 地方版ASMの通知窓口と個人依存の防止",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "地方版ASMガイド｜3.2 証明書の更新主体",
+          "href": "../guides/governance/18_local-asm-operation-guide.html#section-13"
+        },
+        {
+          "label": "地方版ASMガイド｜2.2 地方版ASMの通知窓口と個人依存の防止",
+          "href": "../guides/governance/18_local-asm-operation-guide.html#section-9"
+        }
+      ]
+    },
+    {
+      "id": "arch-035",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "外部公開資産",
+        "goal": "外部からの確認とログイン後の権限確認を分ける",
+        "scene": "会員向け機能の点検報告",
+        "mistake": "外から指摘がなければ会員別の表示も正しいと考える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "市の予約サイトについて、インターネットから見える範囲を点検する地方版ASMの報告が届きました。指摘はありません。施設長は、ログインした会員に本人の予約だけが表示されるかも気にしています。",
+      "prompt": "今回の報告で確認できる範囲をどう説明しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "予約サイトの名前が載っているので、会員ごとの表示も確認済みです",
+          "rationale": "対象サイトの名前から、ログイン後の確認内容までは分かりません。"
+        },
+        {
+          "id": "b",
+          "text": "会員ごとの表示は別の確認です。権限に関する試験記録を確かめます",
+          "rationale": "ログイン後の表示を確かめるには、利用者ごとの権限に応じた試験結果が必要です。"
+        },
+        {
+          "id": "c",
+          "text": "外部からの指摘がなかった期間は、会員ごとの表示にも問題はありません",
+          "rationale": "外から見えない画面の状態は、指摘のない期間が続いても判断できません。"
+        },
+        {
+          "id": "d",
+          "text": "予約サイトは公開中なので、会員向けの画面も外部点検の対象です",
+          "rationale": "誰でも開ける入口と会員だけが見る画面では、確認できる範囲が違います。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "外から見える範囲の点検では、会員ごとに表示内容を分ける仕組みまで確認できません。担当者に試験の対象と結果を確認し、記録がなければ未確認と伝えます。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "key",
+        "title": "報告で分かる範囲",
+        "items": [
+          [
+            "外部からの点検",
+            "公開部分の指摘の有無"
+          ],
+          [
+            "権限に関する試験",
+            "会員ごとの表示の違い"
+          ]
+        ]
+      },
+      "source": {
+        "title": "地方版ASM 活用・運用 実務ガイド 第1.0版",
+        "section": "2.2 外部から観測できる範囲の限界",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "地方版ASMガイド｜2.2 外部から観測できる範囲の限界",
+          "href": "../guides/governance/18_local-asm-operation-guide.html#section-9"
+        }
+      ]
+    },
+    {
+      "id": "arch-036",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "外部公開資産",
+        "goal": "検出日を起点に初回照会と定例確認の時期を分ける",
+        "scene": "月例会の直後に届いた通知",
+        "mistake": "定例会の日から照会期限を数える"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "市の運用では、台帳にない公開サイトを地方版ASMで検出したら、検出から2週間以内に所管課へ初回の照会をします。今日、該当するサイトを検出し、同じ日に通知が届きました。緊急の兆候はなく、次の定例会は3週間後です。",
+      "prompt": "今日からの進め方として、市の運用に合うのはどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "次の定例会で照会担当を決め、その日から2週間以内に照会する",
+          "rationale": "定例会を待つだけで、初回の照会期限を過ぎます。"
+        },
+        {
+          "id": "b",
+          "text": "今日を検出日として記録し、次の定例会で初回の照会を送る",
+          "rationale": "検出日を正しく記録しても、3週間後の送付では間に合いません。"
+        },
+        {
+          "id": "c",
+          "text": "今日中に担当を決め、担当決定の3週間後を照会期限にする",
+          "rationale": "担当を決める時期と、実際に照会する期限は別です。"
+        },
+        {
+          "id": "d",
+          "text": "今日から2週間以内に照会し、定例会では未完了分を確認する",
+          "rationale": "検出時に動き始めれば、定例会では回答や是正の状況を追えます。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "この市の期限は初回の照会に適用します。検出時に担当と期限を決め、回答待ちの案件を定例会で追います。緊急性が分かったら会議を待たずに対応します。",
+      "diagram": {
+        "kind": "timeline",
+        "icon": "list",
+        "title": "この市の照会日程",
+        "items": [
+          [
+            "今日",
+            "検出日と担当を記録"
+          ],
+          [
+            "2週間以内",
+            "所管課へ初回照会"
+          ],
+          [
+            "3週間後",
+            "未完了の案件を確認"
+          ]
+        ]
+      },
+      "source": {
+        "title": "地方版ASM 活用・運用 実務ガイド 第1.0版",
+        "section": "5.2 検出時と定例会の役割",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "地方版ASMガイド｜5.2 検出時と定例会の役割",
+          "href": "../guides/governance/18_local-asm-operation-guide.html#section-22"
+        }
+      ]
+    },
+    {
+      "id": "arch-037",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "外部公開資産",
+        "goal": "版の表示を変えずに行った修正の根拠を記録する",
+        "scene": "対策済みの機器に届いた再通知",
+        "mistake": "古い版の表示だけで未修正と判断する"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "地方版ASMから、同じ機器に同じ通知が再び届きました。保守担当は、版の表示を変えずに該当箇所だけを修正したと説明しています。対象機器と修正内容を特定できる適用記録も確認できました。",
+      "prompt": "次回の判定に使える記録の残し方はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "機器と今回の指摘を結び付け、修正の証拠と判断理由を残す",
+          "rationale": "同じ指摘かを照合でき、表示と修正状況の違いも説明できます。"
+        },
+        {
+          "id": "b",
+          "text": "台帳の表示を最新の版に書き換え、通知との差を小さくする",
+          "rationale": "実際の表示と台帳がずれ、後で機器の状態を確かめにくくなります。"
+        },
+        {
+          "id": "c",
+          "text": "機器単位で対応済みとし、以後の通知をまとめて対象外にする",
+          "rationale": "今回とは別の問題については、対策済みと判断できません。"
+        },
+        {
+          "id": "d",
+          "text": "版の表示が変わるまでは未修正とし、適用記録は判断に使わない",
+          "rationale": "対象を特定できる修正記録があるのに、表示だけで判断しています。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "版の表示を維持したまま修正する場合があります。何を根拠に対策済みと判断したかを指摘ごとに残し、次の通知が同じ内容か確かめます。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "list",
+        "title": "再通知と照らし合わせる記録",
+        "items": [
+          [
+            "対象",
+            "機器と指摘の組み合わせ"
+          ],
+          [
+            "根拠",
+            "適用記録と判断理由"
+          ]
+        ]
+      },
+      "source": {
+        "title": "地方版ASM 活用・運用 実務ガイド 第1.0版",
+        "section": "4.1 対策済みと判断した根拠の管理",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "地方版ASMガイド｜4.1 対策済みと判断した根拠の管理",
+          "href": "../guides/governance/18_local-asm-operation-guide.html#section-15"
+        }
+      ]
+    },
+    {
+      "id": "arch-038",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general",
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "閉域の運用",
+        "goal": "更新先だけに通信できる端末と一般のウェブ閲覧を区別する",
+        "scene": "閉域端末の更新通知",
+        "mistake": "更新に成功したら一般のサイトも閲覧できると考える"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "窓口端末は、管理担当が許可した更新先にだけ外部通信できます。更新完了の通知を見た職員が「この端末で一般のウェブサイトも見られるようになったのですか」と尋ねました。",
+      "prompt": "運用上の説明として正しいものはどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "更新が終わった直後だけは、一般のサイトも利用できます",
+          "rationale": "外部通信の条件は接続先で決まります。更新直後の例外はありません。"
+        },
+        {
+          "id": "b",
+          "text": "更新専用の通信です。一般のサイトの閲覧は許可されていません",
+          "rationale": "一部の更新先への通信だけを許す運用ができます。"
+        },
+        {
+          "id": "c",
+          "text": "更新に使ったソフトから開けば、一般のサイトも利用できます",
+          "rationale": "同じソフトを使っても、許可された通信先が増えるわけではありません。"
+        },
+        {
+          "id": "d",
+          "text": "更新が自動で届く端末は、業務に必要なサイトなら閲覧できます",
+          "rationale": "業務に必要でも、一般のサイトの閲覧許可までは出ていません。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "庁内の端末には、更新のために決められた相手とだけ通信できるものがあります。一般のウェブ閲覧には、職場で指定された環境を使います。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "folder",
+        "title": "窓口端末で許可された通信",
+        "items": [
+          [
+            "更新先",
+            "指定された相手に限り許可"
+          ],
+          [
+            "一般のサイト",
+            "この端末では閲覧しない"
+          ]
+        ]
+      },
+      "source": {
+        "title": "閉域環境セキュリティ実践研究ガイド 第1.2版、閉域環境のパッチ・更新運用 実践ガイド 第1.1版",
+        "section": "第2章 限定外部通信の考え方、3.3 更新と一般閲覧の用途の分離",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "閉域環境ガイド｜第2章 限定外部通信の考え方",
+          "href": "../research/closed-network/2026/09_closed-network-security-practical-guide.html#section-3"
+        },
+        {
+          "label": "更新運用ガイド｜3.3 更新と一般閲覧の用途の分離",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html#section-11"
+        }
+      ]
+    },
+    {
+      "id": "arch-039",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "閉域の運用",
+        "goal": "自動更新機能のない業務ソフトに配布方法を割り当てる",
+        "scene": "専用の帳票変換ソフトの更新",
+        "mistake": "通信を許可すればソフトが更新されると考える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "帳票変換ソフトは業務に必要ですが、自動で更新ファイルを取得する機能がありません。閉域端末では承認済みのソフトを資産管理ツールから配布できます。",
+      "prompt": "更新を継続する仕組みとして、どれを選びますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "提供元への通信を許可し、次回の自動取得を待つ",
+          "rationale": "通信できても、ファイルを自動取得する機能は追加されません。"
+        },
+        {
+          "id": "b",
+          "text": "夜間にソフトを起動し、提供元からの配信を待つ",
+          "rationale": "起動時刻を決めても更新ファイルを取得する仕組みがありません。"
+        },
+        {
+          "id": "c",
+          "text": "承認済みの更新版を資産管理ツールで配布する",
+          "rationale": "ソフト自身に更新機能がなくても、管理側から配布できます。"
+        },
+        {
+          "id": "d",
+          "text": "提供元の更新案内を毎月保存し、全端末を更新済みにする",
+          "rationale": "案内の保存は、端末への更新版の適用を意味しません。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "必要なソフトに自動更新機能がなければ、管理側で更新版を届ける方法を決めます。配布後は対象端末に適用できたかも確認します。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "list",
+        "title": "帳票変換ソフトの更新",
+        "items": [
+          [
+            "確認",
+            "自動取得の機能なし"
+          ],
+          [
+            "配布",
+            "承認済みの版を届ける"
+          ],
+          [
+            "結果",
+            "端末での適用を確認"
+          ]
+        ]
+      },
+      "source": {
+        "title": "閉域環境のパッチ・更新運用 実践ガイド 第1.1版",
+        "section": "3.2 自動更新機能と配布方法",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "更新運用ガイド｜3.2 自動更新機能と配布方法",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html#section-10"
+        }
+      ]
+    },
+    {
+      "id": "arch-040",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "閉域の運用",
+        "goal": "非推奨の発表と現行機能のサポート終了を区別する",
+        "scene": "更新用サーバーの更改準備",
+        "mistake": "非推奨になった日に保守も終了すると考える"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "庁内の更新配布機能について、提供元が「非推奨とし、新機能の開発は終了。現行環境の既存機能のサポートは継続」と案内しました。来年度はサーバーを更改します。",
+      "prompt": "管理職への報告として適切なものはどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "現行の保守を続け、更改先での利用可否とサポート期限を調べます",
+          "rationale": "現行環境と更改先の条件を分ければ、移行の準備時期を決められます。"
+        },
+        {
+          "id": "b",
+          "text": "発表日に保守も終わったため、次の更新配布を取りやめます",
+          "rationale": "提供元は既存機能のサポートを継続すると案内しています。"
+        },
+        {
+          "id": "c",
+          "text": "現行の保守が続くため、更改先にも同じ機能があると報告します",
+          "rationale": "現行機能への対応だけでは、更改先で提供されるかは分かりません。"
+        },
+        {
+          "id": "d",
+          "text": "配布機能の開発が終わるため、配布対象の端末も保守終了とします",
+          "rationale": "配布機能と配布先の端末では、サポートの対象が異なります。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "発表のどの部分が今使っている機能に関係するかを読み分けます。更改時は移行先での提供状況と保守期限を確かめ、必要なら別の配布方法を準備します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "list",
+        "title": "発表から分かること",
+        "items": [
+          [
+            "現行環境",
+            "既存機能の保守は継続"
+          ],
+          [
+            "更改先",
+            "機能の有無と期限を確認"
+          ]
+        ]
+      },
+      "source": {
+        "title": "閉域環境のパッチ・更新運用 実践ガイド 第1.1版",
+        "section": "2.1 非推奨化の意味と更改時の確認",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "更新運用ガイド｜2.1 非推奨化の意味と更改時の確認",
+          "href": "../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html#section-3"
+        }
+      ]
+    },
+    {
+      "id": "arch-041",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "技術検証",
+        "goal": "合成データで測った処理時間と現場の作業負荷を分ける",
+        "scene": "閉域での照合作業の要員計画",
+        "mistake": "機械処理の秒数だけで職員の拘束時間を決める"
+      },
+      "difficulty": "practical",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "合成データを使った検証では、ソフトウェア部品表の作成と照合が短時間で終わりました。自庁では照合用データの搬入承認に時間がかかり、照合後は職員が結果を確認します。",
+      "prompt": "手作業の負担と承認待ちによる遅れを分けて把握するため、試行時に残す記録を二つ選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "部品表の作成と照合を繰り返したときの最短時間",
+          "rationale": "機械処理が最も速かった回から、職員の作業量や承認に要した時間は求められません。"
+        },
+        {
+          "id": "b",
+          "text": "照合結果を確認した職員の人数と各人の作業時間",
+          "rationale": "各人の時間を足すと、人が結果の確認に費やした延べ時間が分かります。"
+        },
+        {
+          "id": "c",
+          "text": "照合を実行した端末の台数と使ったメモリーの量",
+          "rationale": "機械の負荷は分かりますが、人の作業時間や承認待ちの長さとは異なります。"
+        },
+        {
+          "id": "d",
+          "text": "搬入を申請した時刻と承認を受け取った時刻",
+          "rationale": "二つの時刻の差から承認までの経過時間が分かります。"
+        }
+      ],
+      "correct_option_ids": [
+        "b",
+        "d"
+      ],
+      "explanation": "機械が処理した時間、職員が手を動かした時間、承認までの待ち時間を分けます。承認を待つ間に別の仕事ができる場合、待ち時間のすべてを職員の工数に加えると過大になります。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "list",
+        "title": "試行で測る時間",
+        "items": [
+          [
+            "人の作業量",
+            "各人の作業時間の合計"
+          ],
+          [
+            "承認までの時間",
+            "申請から承認までの経過"
+          ]
+        ]
+      },
+      "source": {
+        "title": "独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証 第1.3版",
+        "section": "合成データの処理時間と試行時の記録例",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "技術検証報告01｜合成データの処理時間と試行時の記録例",
+          "href": "../research/technical-validation/01_offline-sbom-vuln-matching.html#section-8"
+        }
+      ]
+    },
+    {
+      "id": "arch-042",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "architecture",
+      "learning": {
+        "theme": "技術検証",
+        "goal": "事前の予想と測定結果の差から原因を断定しない",
+        "scene": "同じ試料を使った照合結果の報告",
+        "mistake": "予想との差をデータ更新の効果とみなす"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "閉域での検証で「該当なし」と予想した試料に、初回も再試行も同じ指摘が出ました。どちらも同じ照合用データを使い、更新前のデータでは試していません。",
+      "prompt": "確認できた事実に沿う報告はどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "初回の指摘により、データの更新で検出精度が向上したと分かった",
+          "rationale": "更新前との比較も、指摘の正しさの確認もしていません。"
+        },
+        {
+          "id": "b",
+          "text": "二度とも同じ結果なので、事前の予想が誤りだったと確定した",
+          "rationale": "同じ結果を再現できても、その指摘が正しいかは別に確認が必要です。"
+        },
+        {
+          "id": "c",
+          "text": "再試行で指摘が増えず、データを更新しても結果は変わらなかった",
+          "rationale": "二度とも同じデータを使っており、更新前後の差を測っていません。"
+        },
+        {
+          "id": "d",
+          "text": "予想と違う指摘が二度出た。データ更新の影響は未確認である",
+          "rationale": "観測した結果と、今回比較していない条件を区別しています。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "予想は更新前の測定記録の代わりにはなりません。結果が二度一致したことを記録し、指摘の妥当性とデータ更新の影響は別の確認事項にします。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "folder",
+        "title": "今回確かめたこと",
+        "items": [
+          [
+            "測定結果",
+            "二度とも事前の予想と違う"
+          ],
+          [
+            "未確認",
+            "更新前後での結果の違い"
+          ]
+        ]
+      },
+      "source": {
+        "title": "独立技術検証報告 01：閉域・オフライン環境における SBOM 生成と脆弱性 DB 持ち込み突合の検証 第1.3版",
+        "section": "第4章 事前の想定と検出結果の違い",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "技術検証報告01｜第4章 事前の想定と検出結果の違い",
+          "href": "../research/technical-validation/01_offline-sbom-vuln-matching.html#section-9"
+        }
+      ]
     }
   ]
 }

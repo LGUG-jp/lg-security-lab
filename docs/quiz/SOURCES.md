@@ -2,6 +2,53 @@
 
 問題ごとの根拠は [問題バンク](data/) の `source` に記録しています。資料名、該当箇所、確認日と、外部資料の場合は収録した URL を参照してください。`related_materials` は受験後に読み返す教材です。解説を補う別の教材も含みます。
 
+## 2027.01.3 で追加した設問
+
+2027年1月1日に以下の教材と照合しました。8テーマから各5問を作成しました。設問の金額・期限・契約条件や庁内の役割は架空の例です。実務では自団体の規程や契約を確認し、海外の事例や技術検証の結果を使う際は、対象と前提条件を照らし合わせてください。
+
+| 問題 | 教材と該当箇所 | 練習する判断 |
+|---|---|---|
+| gov-090 | [対策計画ガイド](../guides/governance/19_security-action-plan.html#section-10) 第3章 財政担当に渡す積算根拠 | 初回だけの費用と毎年の費用を分けて複数年の支出を見積もる |
+| gov-091 | [対策計画ガイド](../guides/governance/19_security-action-plan.html#section-9) 第3章 同じ期間・範囲で比較する | 再訓練の期限から必要な実施回数を選ぶ |
+| gov-092 | [対策計画ガイド](../guides/governance/19_security-action-plan.html#section-10) 第3章 財政担当に渡す積算根拠 | 職員の延べ時間を追加支出と分けて伝える |
+| gov-093 | [対策計画ガイド](../guides/governance/19_security-action-plan.html#section-6) 第2章 回答を受けた職員の判断、[対策計画ガイド](../guides/governance/19_security-action-plan.html#section-3) 第1章 案件の工程表 | 金額が確定しないまま要求期限が迫ったときの対応を選ぶ |
+| gov-094 | [対策計画ガイド](../guides/governance/19_security-action-plan.html#section-2) 第1章 比較する前にそろえるもの | 見送り時の代替策と再検討の条件を幹部に示す |
+| gov-095 | [対策計画ガイド](../guides/governance/19_security-action-plan.html#section-5) 第2章 事業者への照会例 | 予算検討用の照会が作業の発注と誤解されないようにする |
+| gov-096 | [対策計画ガイド](../guides/governance/19_security-action-plan.html#section-6) 第2章 回答を受けた職員の判断 | 現契約に含まれる作業を追加見積もりから除く |
+| gov-097 | [対策計画ガイド](../guides/governance/19_security-action-plan.html#section-12) 第4章 仕様書の作業と成果物、[対策計画ガイド](../guides/governance/19_security-action-plan.html#section-2) 第1章 復旧目標の例 | 復旧目標を判定できる記録を仕様書で指定する |
+| gov-098 | [対策計画ガイド](../guides/governance/19_security-action-plan.html#section-12) 第4章 訓練後の成果物、[対策計画ガイド](../guides/governance/19_security-action-plan.html#section-13) 第4章 契約担当と合意する条件 | 報告書の補正と有料の再訓練を区別する |
+| gov-099 | [対策計画ガイド](../guides/governance/19_security-action-plan.html#section-14) 第4章 検収は済んでも対策が残る例 | 訓練の検収後も達成できなかった復旧目標を追跡する |
+| gov-100 | [重要インフラガイド](../guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.html#section-4) 1.1 どの部署に確認するか | 調査票の対象に公営企業が含まれるか依頼元に確かめる |
+| gov-101 | [重要インフラガイド](../guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.html#section-10) 2.3 回答前の確認 | 自己評価の対象期間と業務の両方に合う実績を選ぶ |
+| gov-102 | [重要インフラガイド](../guides/governance/16_critical-infra-unified-standard-and-ci-csa-guide.html#section-15) 4.1 健康・安全・環境への影響 | 設備の運転を続ける危険と止める危険を比較する |
+| gov-103 | [法制度ガイド](../guides/governance/08_local-government-cybersecurity-governance-guide.html#section-21) 5.3 基本方針と実施手順の切り分け | 基本方針の公表用ファイルと内部の実施手順を区別する |
+| gov-104 | [法制度ガイド](../guides/governance/08_local-government-cybersecurity-governance-guide.html#section-20) 5.2 主体別の役割分担モデル | 監査対象の業務から独立した監査担当を選ぶ |
+| gov-105 | [AI駆動開発ガイド](../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html#section-8) 2.2 AIが読める範囲の統制 | 開発支援AIが自動で読める範囲から実データを外す |
+| aiv-015 | [AI駆動開発ガイド](../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html#section-12) 3.2 検証のすり抜けと隠れた欠陥 | 自動テストが期待結果と実際の出力を比較しているか確認する |
+| aiv-016 | [AI駆動開発ガイド](../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html#section-17) 4.3 変更時の再検証 | 入力様式の変更に合わせて既存の集計表を再検証する |
+| aiv-017 | [AI駆動開発ガイド](../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html#section-12) 3.2 外部の配信元への依存と単一HTMLの確認例 | 単一のHTMLファイルに残る外部依存を見つける |
+| gov-106 | [AI駆動開発ガイド](../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html#section-17) 4.3 権利関係と利用条件の確認、[AI駆動開発ガイド](../research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html#section-12) 3.2 ライセンス・著作権リスク | 台帳への登録と第三者の部品を配布できる条件を分けて確認する |
+| arch-028 | [ICT-BCPガイド](../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-10) 2.3 隔離バックアップ | 本番と同じ権限で消せる遠隔地の複製を見分ける |
+| arch-029 | [ICT-BCPガイド](../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-10) 2.3 クリーン復旧の実務 | 異常の発見前に作った複製でも侵入時期と照合する |
+| arch-030 | [ICT-BCPガイド](../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-11) 2.4 住民への周知、[ICT-BCPガイド](../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-9) 2.2 住民記録・戸籍・印鑑の代替手段 | 窓口で一時預かりと即日交付の違いを案内する |
+| arch-031 | [ICT-BCPガイド](../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-17) 4.1 短期の見直しと印刷版の差し替え | 異動後の緊急連絡網を停止時に使う印刷版にも反映する |
+| arch-032 | [ICT-BCPガイド](../guides/governance/17_cyber-ict-bcp-minimum-and-template-guide.html#section-9) 2.2 庁内基盤の復帰後の対応 | 代替連絡手段に残った決定と資料を正式な保存先に戻す |
+| arch-033 | [地方版ASMガイド](../guides/governance/18_local-asm-operation-guide.html#section-12) 3.1 指定管理者が運営するサイト、[地方版ASMガイド](../guides/governance/18_local-asm-operation-guide.html#section-13) 3.2 所管課と運営先の記録 | 施設の運営者と市の所管課を区別して記録する |
+| arch-034 | [地方版ASMガイド](../guides/governance/18_local-asm-operation-guide.html#section-13) 3.2 証明書の更新主体、[地方版ASMガイド](../guides/governance/18_local-asm-operation-guide.html#section-9) 2.2 地方版ASMの通知窓口と個人依存の防止 | 電子証明書の更新担当と期限の通知先を確かめる |
+| arch-035 | [地方版ASMガイド](../guides/governance/18_local-asm-operation-guide.html#section-9) 2.2 外部から観測できる範囲の限界 | 外部からの確認とログイン後の権限確認を分ける |
+| arch-036 | [地方版ASMガイド](../guides/governance/18_local-asm-operation-guide.html#section-22) 5.2 検出時と定例会の役割 | 検出日を起点に初回照会と定例確認の時期を分ける |
+| arch-037 | [地方版ASMガイド](../guides/governance/18_local-asm-operation-guide.html#section-15) 4.1 対策済みと判断した根拠の管理 | 版の表示を変えずに行った修正の根拠を記録する |
+| arch-038 | [閉域環境ガイド](../research/closed-network/2026/09_closed-network-security-practical-guide.html#section-3) 第2章 限定外部通信の考え方、[更新運用ガイド](../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html#section-11) 3.3 更新と一般閲覧の用途の分離 | 更新先だけに通信できる端末と一般のウェブ閲覧を区別する |
+| arch-039 | [更新運用ガイド](../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html#section-10) 3.2 自動更新機能と配布方法 | 自動更新機能のない業務ソフトに配布方法を割り当てる |
+| arch-040 | [更新運用ガイド](../research/closed-network/2026/10_closed-network-patch-and-update-operations-guide.html#section-3) 2.1 非推奨化の意味と更改時の確認 | 非推奨の発表と現行機能のサポート終了を区別する |
+| arch-041 | [技術検証報告01](../research/technical-validation/01_offline-sbom-vuln-matching.html#section-8) 合成データの処理時間と試行時の記録例 | 合成データで測った処理時間と現場の作業負荷を分ける |
+| arch-042 | [技術検証報告01](../research/technical-validation/01_offline-sbom-vuln-matching.html#section-9) 第4章 事前の想定と検出結果の違い | 事前の予想と測定結果の差から原因を断定しない |
+| gth-011 | [国際脅威ガイド](../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-18) 5.2 外部アプリへの権限承認 | 正規の画面でも外部アプリに与える権限を確かめる |
+| gth-012 | [国際脅威ガイド](../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-18) 5.2 偽のエラー表示による操作の誘導 | ウェブ画面が求める端末の修復操作を中止する |
+| gth-013 | [国際脅威ガイド](../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-8) 3.1 AI利用の実観測と将来予測 | 報告書で実際の観測と今後の予測を分けて伝える |
+| gth-014 | [国際脅威ガイド](../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-14) 4.2 悪用の予測指標と比較の限界 | 悪用の予測値と自団体の被害確率を区別する |
+| gth-015 | [国際脅威ガイド](../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-26) 9.1 緊急更新後に確認すること、[国際脅威ガイド](../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-15) 4.3 更新前の影響の確認 | 緊急更新が終わっても更新前の影響を確かめる |
+
 ## 2027.01.2 で追加した設問
 
 2027年1月1日に以下の教材と照合しました。事例や条件は演習用に作成した架空のものです。実際の手続きや判断は、自団体の条例・規程、所管課の権限、契約の内容に従ってください。研究の観測結果や検証結果は、対象や条件の異なる自団体にそのまま当てはめられません。

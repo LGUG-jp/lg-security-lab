@@ -705,6 +705,389 @@
           "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-19"
         }
       ]
+    },
+    {
+      "id": "gth-011",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "global-threats",
+      "learning": {
+        "theme": "なりすまし",
+        "goal": "正規の画面でも外部アプリに与える権限を確かめる",
+        "scene": "会議資料を見るための連携依頼",
+        "mistake": "正規の画面なら連携先も承認済みと考える"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "会議資料を見る途中、職場で使う正規の認証画面に、初めて見る外部アプリから「メールを読む権限」の要求が出ました。資料の閲覧にこの連携が必要とは聞いていません。",
+      "prompt": "許可を押す前にどうしますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "承認を保留し、連携先と求められた権限を担当に伝える",
+          "rationale": "正規の画面でも、どのアプリに何を許すかは確かめる必要があります。"
+        },
+        {
+          "id": "b",
+          "text": "職場の認証画面であることを確かめ、そのまま連携を許す",
+          "rationale": "画面の提供元が正規でも、外部アプリの利用許可までは確認できません。"
+        },
+        {
+          "id": "c",
+          "text": "先に連携を許し、会議資料を読んだ後で必要性を確認する",
+          "rationale": "許可した時点で、連携先がメールを読めるようになるおそれがあります。"
+        },
+        {
+          "id": "d",
+          "text": "送信する権限は求められていないので、読み取りだけ許す",
+          "rationale": "読み取りだけでも、業務メールの内容が外部に渡る可能性があります。"
+        }
+      ],
+      "correct_option_ids": [
+        "a"
+      ],
+      "explanation": "自分が職場のサービスに入る操作と、外部アプリに権限を渡す操作を区別します。見覚えのない連携要求は承認せず、職場の窓口に相談します。",
+      "diagram": {
+        "kind": "checklist",
+        "icon": "key",
+        "title": "連携を許す前に",
+        "items": [
+          [
+            "相手",
+            "どのアプリに許すか"
+          ],
+          [
+            "範囲",
+            "何を読めるようになるか"
+          ],
+          [
+            "目的",
+            "今回の仕事に必要か"
+          ]
+        ]
+      },
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド 第1.2版",
+        "section": "5.2 外部アプリへの権限承認",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "国際脅威ガイド｜5.2 外部アプリへの権限承認",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-18"
+        }
+      ]
+    },
+    {
+      "id": "gth-012",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "general"
+      ],
+      "genre": "global-threats",
+      "learning": {
+        "theme": "なりすまし",
+        "goal": "ウェブ画面が求める端末の修復操作を中止する",
+        "scene": "資料閲覧中のエラー表示",
+        "mistake": "画面の修復案内を職場の指示として扱う"
+      },
+      "difficulty": "basic",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "公開資料を読もうとしたところ、ウェブページに「表示エラーを直すには、端末の設定を変更してください」と案内が出ました。職場では端末の設定を管理担当が変更します。",
+      "prompt": "まだ何も変更していません。次に何をしますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "そのページの案内に従って変更し、資料が読めたら報告する",
+          "rationale": "表示が直っても、指示された変更が安全で許可されたものとは分かりません。"
+        },
+        {
+          "id": "b",
+          "text": "同僚の端末で同じ案内が出るか試し、両方に出れば変更する",
+          "rationale": "同じ案内が複数の端末に出ても、職場の管理担当からの指示とは限りません。"
+        },
+        {
+          "id": "c",
+          "text": "変更せずに作業を止め、職場の管理担当に表示内容を伝える",
+          "rationale": "画面上の修復案内をうのみにせず、担当に確認できます。"
+        },
+        {
+          "id": "d",
+          "text": "その画面にある相談窓口へ連絡し、案内された変更を行う",
+          "rationale": "表示自体が偽物なら、そこに載っている窓口も信用できません。"
+        }
+      ],
+      "correct_option_ids": [
+        "c"
+      ],
+      "explanation": "エラーを装って職員に端末を操作させる事例があります。画面の案内に従って設定を変えず、職場が指定した連絡先を使います。",
+      "diagram": {
+        "kind": "flow",
+        "icon": "alert",
+        "title": "見慣れない修復の案内",
+        "items": [
+          [
+            "停止",
+            "設定を変えない"
+          ],
+          [
+            "相談",
+            "職場の担当に表示内容を伝える"
+          ]
+        ]
+      },
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド 第1.2版",
+        "section": "5.2 偽のエラー表示による操作の誘導",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "国際脅威ガイド｜5.2 偽のエラー表示による操作の誘導",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-18"
+        }
+      ]
+    },
+    {
+      "id": "gth-013",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "global-threats",
+      "learning": {
+        "theme": "国際動向",
+        "goal": "報告書で実際の観測と今後の予測を分けて伝える",
+        "scene": "海外の動向を庁内研修で紹介",
+        "mistake": "将来の予測を既に起きた事実として紹介する"
+      },
+      "difficulty": "applied",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "架空の海外報告書には「一部の組織で攻撃者によるAIの利用を観測した」「今後は作業の自動化が進む可能性がある」とあります。国内の自治体は調査対象に入っていません。",
+      "prompt": "庁内研修の冒頭でどう紹介しますか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "海外では作業の自動化が完了し、国内の自治体でも同じ傾向です",
+          "rationale": "報告書に自動化が完了した事実や国内自治体の調査結果はありません。"
+        },
+        {
+          "id": "b",
+          "text": "海外の一部でAIの利用を確認し、今後の自動化を予測しています",
+          "rationale": "実際に確認された範囲と将来の見通しを分けています。"
+        },
+        {
+          "id": "c",
+          "text": "海外の組織ではAIの利用も作業の自動化も、まだ予測の段階です",
+          "rationale": "一部の組織では実際に利用が観測されています。"
+        },
+        {
+          "id": "d",
+          "text": "国内の自治体にはまだ影響がなく、海外だけで自動化が進んでいます",
+          "rationale": "調査対象に含まれないことから、国内への影響がないとは判断できません。"
+        }
+      ],
+      "correct_option_ids": [
+        "b"
+      ],
+      "explanation": "報告書で観測された事実には、どこで確認したかを添えます。今後の予測は予測として示し、調査対象外の状況は不明と伝えます。",
+      "diagram": {
+        "kind": "report",
+        "icon": "list",
+        "title": "研修での紹介例",
+        "items": [
+          [
+            "観測",
+            "海外の一部で利用を確認"
+          ],
+          [
+            "予測",
+            "自動化が進む可能性"
+          ],
+          [
+            "未確認",
+            "国内の自治体での状況"
+          ]
+        ]
+      },
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド 第1.2版",
+        "section": "3.1 AI利用の実観測と将来予測",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "国際脅威ガイド｜3.1 AI利用の実観測と将来予測",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-8"
+        }
+      ]
+    },
+    {
+      "id": "gth-014",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff",
+        "manager"
+      ],
+      "genre": "global-threats",
+      "learning": {
+        "theme": "国際動向",
+        "goal": "悪用の予測値と自団体の被害確率を区別する",
+        "scene": "予測モデル変更後の月例報告",
+        "mistake": "予測値の上昇を自庁への被害の増加とみなす"
+      },
+      "difficulty": "practical",
+      "type": "case_study",
+      "shuffle_options": true,
+      "scenario": "月例資料に、ある脆弱性の悪用が今後観測される可能性を推定する指標（EPSS）を載せています。先月と今月の間に推定モデルが変わり、今月の値が上がりました。",
+      "prompt": "今月の注記として適切なものはどれですか。",
+      "options": [
+        {
+          "id": "a",
+          "text": "前月と同じ基準で比較でき、上昇分は実際の被害件数の増加を示す",
+          "rationale": "推定モデルが変わっています。また、指標は被害件数の実測値ではありません。"
+        },
+        {
+          "id": "b",
+          "text": "上昇分はモデル変更だけで説明でき、悪用の状況に変化はない",
+          "rationale": "モデル変更の影響と他の要因を今回の数値だけで切り分けられません。"
+        },
+        {
+          "id": "c",
+          "text": "今月の値は、この自治体が今後被害に遭う確率として読み替えられる",
+          "rationale": "自庁の製品の利用状況や対策を個別に評価した予測ではありません。"
+        },
+        {
+          "id": "d",
+          "text": "取得日とモデル変更を明記し、自庁の被害確率とは区別して扱う",
+          "rationale": "比較条件が変わったことと、予測が対象にしている事象を伝えられます。"
+        }
+      ],
+      "correct_option_ids": [
+        "d"
+      ],
+      "explanation": "この指標が推定するのは、対象の脆弱性の悪用が観測される可能性です。取得日と値を残し、モデルが変わった時期を示します。自庁への影響は利用状況などから別に判断します。",
+      "diagram": {
+        "kind": "compare",
+        "icon": "list",
+        "title": "予測値を読むときの注意",
+        "items": [
+          [
+            "対象",
+            "悪用が観測される可能性"
+          ],
+          [
+            "比較条件",
+            "取得日とモデルの変更"
+          ],
+          [
+            "別に判断",
+            "自庁での影響"
+          ]
+        ]
+      },
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド 第1.2版",
+        "section": "4.2 悪用の予測指標と比較の限界",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "国際脅威ガイド｜4.2 悪用の予測指標と比較の限界",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-14"
+        }
+      ]
+    },
+    {
+      "id": "gth-015",
+      "version": "1.0.0",
+      "status": "approved",
+      "audiences": [
+        "it_staff"
+      ],
+      "genre": "global-threats",
+      "learning": {
+        "theme": "国際動向",
+        "goal": "緊急更新が終わっても更新前の影響を確かめる",
+        "scene": "委託先の更新完了報告の受領",
+        "mistake": "修正済みなら過去の影響もないと判断する"
+      },
+      "difficulty": "practical",
+      "type": "multi_choice",
+      "shuffle_options": true,
+      "scenario": "海外で悪用が確認された問題が、市の公開サービスにも該当しました。委託先から「本日、更新完了」と報告があり、適用記録も確認済みです。庁内の事故対応担当と連携し、更新前の影響を整理します。",
+      "prompt": "更新前の状況について、追加で委託先に求める情報を二つ選んでください。",
+      "options": [
+        {
+          "id": "a",
+          "text": "不審な操作の有無を確認した期間と結果",
+          "rationale": "いつからいつまでの記録を調べ、何が分かったかを把握できます。"
+        },
+        {
+          "id": "b",
+          "text": "更新後の画面で業務を再開できた時刻と確認者",
+          "rationale": "更新後の動作確認には役立ちますが、更新前の影響を調べた結果ではありません。"
+        },
+        {
+          "id": "c",
+          "text": "記録の不足で確認できない期間とその理由",
+          "rationale": "確認できなかった期間を明示すれば、被害の有無を判断できない範囲が分かります。"
+        },
+        {
+          "id": "d",
+          "text": "今回の更新を全台に配り終えた時刻と対象台数",
+          "rationale": "更新が完了した範囲を示しても、更新前に何が起きたかは分かりません。"
+        }
+      ],
+      "correct_option_ids": [
+        "a",
+        "c"
+      ],
+      "explanation": "更新で問題を修正できても、それ以前の影響が消えるわけではありません。確認した期間と結果を、記録が足りず判断できない期間と分け、庁内の事故対応担当に伝えます。",
+      "diagram": {
+        "kind": "report",
+        "icon": "alert",
+        "title": "更新後の報告を分ける",
+        "items": [
+          [
+            "修正",
+            "適用記録を確認済み"
+          ],
+          [
+            "過去の影響",
+            "確認期間と結果を記載"
+          ],
+          [
+            "未確認",
+            "記録が足りない期間を明記"
+          ]
+        ]
+      },
+      "source": {
+        "title": "国際サイバー脅威・AIセキュリティ動向 実務ガイド 第1.2版",
+        "section": "9.1 緊急更新後に確認すること、4.3 更新前の影響の確認",
+        "checked_at": "2027-01-01"
+      },
+      "related_materials": [
+        {
+          "label": "国際脅威ガイド｜9.1 緊急更新後に確認すること",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-26"
+        },
+        {
+          "label": "国際脅威ガイド｜4.3 更新前の影響の確認",
+          "href": "../research/global-threats/2026/06_global-cyber-threat-and-ai-security-trends.html#section-15"
+        }
+      ]
     }
   ]
 }
