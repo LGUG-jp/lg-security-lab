@@ -49,6 +49,26 @@ def _validate_date(value: Any, ctx: str) -> None:
         raise QuizValidationError(f"{ctx} は YYYY-MM-DD 形式で指定してください: {value!r}")
 
 
+def _validate_exhibits(exhibits: Any, ctx: str) -> None:
+    if not isinstance(exhibits, list) or not 1 <= len(exhibits) <= 3:
+        raise QuizValidationError(f"{ctx} は1〜3件の配列である必要があります")
+    for idx, exhibit in enumerate(exhibits):
+        item_ctx = f"{ctx}[{idx}]"
+        if not isinstance(exhibit, dict) or set(exhibit) != {"kind", "title", "rows"}:
+            raise QuizValidationError(f"{item_ctx} は kind、title、rows の3項目で指定してください")
+        if exhibit["kind"] not in ("mail", "table", "network", "quote", "contract"):
+            raise QuizValidationError(f"{item_ctx}.kind が不正です")
+        _require_str(exhibit, "title", item_ctx)
+        rows = exhibit["rows"]
+        if not isinstance(rows, list) or not 1 <= len(rows) <= 6:
+            raise QuizValidationError(f"{item_ctx}.rows は1〜6行の配列である必要があります")
+        for row_idx, row in enumerate(rows):
+            if not isinstance(row, list) or len(row) != 2 or not all(
+                isinstance(cell, str) and cell.strip() for cell in row
+            ):
+                raise QuizValidationError(f"{item_ctx}.rows[{row_idx}] は空でない文字列を2列指定してください")
+
+
 def _validate_related_href(href: Any, quiz_dir: Path, docs_dir: Path, ctx: str) -> None:
     if not isinstance(href, str) or not href.strip():
         raise QuizValidationError(f"{ctx} が空です")
@@ -266,10 +286,10 @@ def validate_bank(
             _require_str(learning, "mistake", learning_ctx)
 
             prompt = _require_str(q, "prompt", q_ctx)
-            if q_type == "case_study":
+            if q_type == "case_study" or "exhibits" in q or q.get("scenario") is not None:
                 _require_str(q, "scenario", q_ctx)
-            elif "scenario" in q and q["scenario"] is not None:
-                _require_str(q, "scenario", q_ctx)
+            if "exhibits" in q:
+                _validate_exhibits(q["exhibits"], f"{q_ctx}.exhibits")
 
             if not isinstance(q.get("shuffle_options"), bool):
                 raise QuizValidationError(f"{q_ctx}.shuffle_options は真偽値である必要があります")

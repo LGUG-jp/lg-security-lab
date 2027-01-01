@@ -1986,7 +1986,7 @@
         "manager"
       ],
       "theme": "elearning",
-      "version": "v1.5",
+      "version": "v1.6",
       "fiscal_year": "R8",
       "year": "2026",
       "updated_at": "2027-01-01",
@@ -2617,6 +2617,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2027-01-01",
+      "label": "理解度テスト",
+      "title": "理解度テスト v1.6：業務資料を読み取る3問を試作",
+      "summary": "模擬メールの宛先、移設した端末の接続経路、契約を踏まえた追加予算を、資料を照合して判断します。3問だけの受験・配布もできます。",
+      "item_id": "quiz-security-basics"
+    },
     {
       "date": "2027-01-01",
       "label": "理解度テスト",

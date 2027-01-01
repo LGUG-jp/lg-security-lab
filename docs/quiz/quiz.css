@@ -1867,3 +1867,83 @@ main {
     text-decoration: underline;
   }
 }
+
+/* ケース設定と照合する業務資料 */
+.reading-practice {
+  border-top: 1px solid var(--border);
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+}
+
+.reading-practice h3 { margin: 0; font-size: 1.05rem; }
+.reading-practice p { margin: .4rem 0 .8rem; color: var(--ink-muted); font-size: .9rem; }
+.reading-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+.exhibit-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: .8rem;
+  margin-top: .9rem;
+  align-items: start;
+}
+
+.exhibit {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: white;
+  color: var(--ink);
+  font-size: .92rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.exhibit caption {
+  padding: .42rem .72rem;
+  background: var(--navy-border);
+  color: white;
+  font-weight: 700;
+  text-align: left;
+  border-radius: 5px 5px 0 0;
+}
+
+.exhibit th, .exhibit td {
+  padding: .42rem .65rem;
+  border: 1px solid #bac9d8;
+  text-align: left;
+}
+
+.exhibit th { width: 34%; background: var(--surface-alt); }
+.exhibit-mail caption, .exhibit-quote caption, .exhibit-network caption { background: #075985; }
+.exhibit-quote th { width: 46%; }
+.exhibit-quote td { text-align: right; font-variant-numeric: tabular-nums; }
+.exhibit-network th { background: var(--accent-soft); }
+.exhibit-network td { position: relative; padding-left: 2.2rem; }
+.exhibit-network td::before {
+  content: "→";
+  position: absolute;
+  left: .5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+.route-label { display: block; font-size: .78rem; color: var(--ink-muted); }
+@media screen and (max-width: 480px) {
+  .exhibit th, .exhibit:not(.exhibit-network) td { padding-inline: .35rem; }
+  .exhibit-mail, .exhibit-table { font-size: .875rem; }
+}
+
+@media print {
+  .exhibit-group { grid-template-columns: 1fr 1fr; }
+  .exhibit { font-size: 9pt; break-inside: avoid; }
+  .exhibit caption, .exhibit th, .exhibit td {
+    color: black;
+    background: white;
+    border: 1px solid #555;
+    padding-block: 2pt;
+  }
+  .review-item:has(.exhibit) { break-inside: auto; }
+  .review-item:has(.exhibit) .scenario-box { break-inside: avoid; break-after: avoid; }
+  .review-item:has(.exhibit) li { break-inside: avoid; }
+}

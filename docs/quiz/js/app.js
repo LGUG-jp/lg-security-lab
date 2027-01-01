@@ -71,6 +71,8 @@ const el = {
   poolStatusBar: document.getElementById("pool-status-bar"),
   startQuizBtn: document.getElementById("start-quiz-btn"),
   exportStandaloneBtn: document.getElementById("export-standalone-btn"),
+  startExhibitsBtn: document.getElementById("start-exhibits"),
+  exportExhibitsBtn: document.getElementById("export-exhibits"),
   exportStatusMsg: document.getElementById("export-status-msg"),
 
   historyEnabledToggle: document.getElementById("history-enabled-toggle"),
@@ -616,6 +618,36 @@ function renderRelatedMaterials(materials) {
   return wrap;
 }
 
+// 出題中と採点後で同じ資料を使う。資料の文字列はHTMLとして解釈しない。
+function renderScenario(container, question) {
+  clearNode(container);
+  container.append(
+    createEl("span", "scenario-label", question.exhibits ? "ケース設定・資料は架空です" : "ケース設定"),
+    createEl("span", "", question.scenario)
+  );
+  if (!question.exhibits) return;
+
+  const group = createEl("div", "exhibit-group");
+  for (const { kind, title, rows } of question.exhibits) {
+    const table = createEl("table", `exhibit exhibit-${kind}`);
+    table.appendChild(createEl("caption", "", title));
+    const body = table.createTBody();
+    for (const [label, value] of rows) {
+      const row = body.insertRow();
+      const heading = createEl("th", "", label);
+      heading.scope = "row";
+      const cell = createEl("td");
+      if (kind === "network") {
+        cell.appendChild(createEl("span", "route-label", "接続先："));
+      }
+      cell.append(value);
+      row.append(heading, cell);
+    }
+    group.appendChild(table);
+  }
+  container.appendChild(group);
+}
+
 function appendExplanation(parent, question) {
   const diagram = question.diagram;
   if (diagram) {
@@ -634,15 +666,7 @@ function appendExplanation(parent, question) {
   parent.appendChild(createEl("p", "feedback-explanation", question.explanation));
 }
 
-function renderStudyFeedback(question, grade) {
-  el.studyFeedback.hidden = false;
-  el.studyFeedback.className = `feedback-panel ${grade.isCorrect ? "is-ok" : "is-ng"}`;
-  clearNode(el.studyFeedback);
-
-  const verdictText = grade.isCorrect ? "正解です" : "不正解です";
-  el.studyFeedback.appendChild(createEl("p", "feedback-verdict", verdictText));
-  appendExplanation(el.studyFeedback, question);
-
+function appendRationales(parent, question) {
   const rationales = question.displayOptions.filter((o) => o.rationale);
   if (rationales.length > 0) {
     const ul = createEl("ul", "rationale-list");
@@ -653,8 +677,20 @@ function renderStudyFeedback(question, grade) {
       li.textContent = `${prefix}${opt.text} — ${opt.rationale}`;
       ul.appendChild(li);
     }
-    el.studyFeedback.appendChild(ul);
+    parent.appendChild(ul);
   }
+}
+
+function renderStudyFeedback(question, grade) {
+  el.studyFeedback.hidden = false;
+  el.studyFeedback.className = `feedback-panel ${grade.isCorrect ? "is-ok" : "is-ng"}`;
+  clearNode(el.studyFeedback);
+
+  const verdictText = grade.isCorrect ? "正解です" : "不正解です";
+  el.studyFeedback.appendChild(createEl("p", "feedback-verdict", verdictText));
+  appendExplanation(el.studyFeedback, question);
+
+  appendRationales(el.studyFeedback, question);
 
   if (question.source) {
     el.studyFeedback.appendChild(
@@ -691,9 +727,7 @@ function renderCurrentQuestion() {
   el.questionTags.appendChild(createEl("span", "meta-pill", state.typeLabels.get(q.type) || q.type));
 
   if (q.scenario) {
-    clearNode(el.questionScenario);
-    el.questionScenario.appendChild(createEl("span", "scenario-label", "ケース設定"));
-    el.questionScenario.appendChild(createEl("span", "", q.scenario));
+    renderScenario(el.questionScenario, q);
     el.questionScenario.hidden = false;
   } else {
     el.questionScenario.hidden = true;
@@ -973,8 +1007,7 @@ function renderReviewList() {
 
     if (q.scenario) {
       const sc = createEl("div", "scenario-box");
-      sc.appendChild(createEl("span", "scenario-label", "ケース設定"));
-      sc.appendChild(createEl("span", "", q.scenario));
+      renderScenario(sc, q);
       card.appendChild(sc);
     }
 
@@ -993,6 +1026,7 @@ function renderReviewList() {
     card.appendChild(cmp);
 
     appendExplanation(card, q);
+    if (q.exhibits) appendRationales(card, q);
 
     if (q.source) {
       card.appendChild(
@@ -1011,12 +1045,27 @@ function renderReviewList() {
   });
 }
 
-async function handleExportStandalone() {
+// 資料付きの練習では設定画面の条件を上書きせず、今回だけ全分野から選ぶ。
+function selectionConfig(exhibitsOnly) {
+  if (exhibitsOnly) {
+    return { audience: "all", difficulty: "all", genres: state.manifest.genres.map(g => g.id) };
+  }
+  return { ...state.config, genres: Array.from(state.config.genres) };
+}
+
+function selectPool(questions, config, exhibitsOnly) {
+  const filtered = filterQuestions(questions, config);
+  return exhibitsOnly ? filtered.filter(q => q.exhibits?.length) : filtered;
+}
+
+async function handleExportStandalone(exhibitsOnly = false) {
   if (isStandalone || exporting || !el.exportStandaloneBtn) return;
-  if (getCurrentMatchingCount() === 0) return;
-  const { mode, audience, difficulty, count } = state.config;
-  const genres = Array.from(state.config.genres);
+  if (!exhibitsOnly && getCurrentMatchingCount() === 0) return;
+  const { mode } = state.config;
+  const config = selectionConfig(exhibitsOnly);
+  const { audience, difficulty, genres } = config;
   exporting = true;
+  if (el.exportExhibitsBtn) el.exportExhibitsBtn.disabled = true;
 
   el.exportStandaloneBtn.disabled = true;
   if (el.exportStatusMsg) {
@@ -1033,7 +1082,8 @@ async function handleExportStandalone() {
       fetchText("js/app.js"),
     ]);
 
-    const pool = filterQuestions(loadedQuestions, { audience, genres, difficulty });
+    const pool = selectPool(loadedQuestions, config, exhibitsOnly);
+    const count = exhibitsOnly ? Math.min(pool.length, MAX_EXPORT_QUESTIONS) : config.count;
     if (pool.length === 0) {
       throw new Error("現在の条件に一致する問題がありません。");
     }
@@ -1090,6 +1140,7 @@ async function handleExportStandalone() {
     announce(`配布用単一HTMLの出力に失敗しました。${errText}`);
   } finally {
     exporting = false;
+    if (el.exportExhibitsBtn) el.exportExhibitsBtn.disabled = false;
     updatePoolStatus();
   }
 }
@@ -1122,6 +1173,10 @@ if (el.clearAllGenresBtn) {
   });
 }
 
+if (!isStandalone) {
+  el.exportExhibitsBtn?.addEventListener("click", () => handleExportStandalone(true));
+}
+
 if (el.exportStandaloneBtn && !isStandalone) {
   el.exportStandaloneBtn.addEventListener("click", () => {
     handleExportStandalone();
@@ -1139,10 +1194,13 @@ el.setupForm.addEventListener("submit", async (ev) => {
     startSession(sessionObj);
     return;
   }
-  if (starting || getCurrentMatchingCount() === 0) return;
-  const { mode, audience, difficulty, count, priority } = state.config;
-  const genres = Array.from(state.config.genres);
+  const exhibitsOnly = ev.submitter?.id === "start-exhibits";
+  if (starting || (!exhibitsOnly && getCurrentMatchingCount() === 0)) return;
+  const { mode, priority } = state.config;
+  const config = selectionConfig(exhibitsOnly);
+  const { audience, genres } = config;
   starting = true;
+  if (el.startExhibitsBtn) el.startExhibitsBtn.disabled = true;
   el.startQuizBtn.disabled = true;
   if (el.poolStatusBar) {
     el.poolStatusBar.classList.remove("is-warn", "is-error");
@@ -1151,8 +1209,10 @@ el.setupForm.addEventListener("submit", async (ev) => {
 
   try {
     const loadedQuestions = await ensureGenresLoaded(genres);
-    const pool = filterQuestions(loadedQuestions, { audience, genres, difficulty });
+    const pool = selectPool(loadedQuestions, config, exhibitsOnly);
+    const count = exhibitsOnly ? Math.min(pool.length, MAX_EXPORT_QUESTIONS) : config.count;
     if (pool.length === 0) {
+      if (exhibitsOnly) throw new Error("資料付きの問題がありません。");
       updatePoolStatus();
       return;
     }
@@ -1172,6 +1232,7 @@ el.setupForm.addEventListener("submit", async (ev) => {
     announce(`問題の読み込みに失敗しました。${errText}`);
   } finally {
     starting = false;
+    if (el.startExhibitsBtn) el.startExhibitsBtn.disabled = false;
     if (!el.viewSetup.hidden) {
       el.startQuizBtn.disabled = getCurrentMatchingCount() === 0;
     }

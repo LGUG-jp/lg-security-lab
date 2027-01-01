@@ -124,6 +124,59 @@ class QuizValidateTest(unittest.TestCase):
                         with self.assertRaisesRegex(validate.QuizValidationError, f"learning[.]{field}"):
                             validate.validate_bank(data_dir, docs_dir=docs_dir)
 
+    def test_accepts_optional_exhibits_and_size_limits(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, docs_dir, _, bank = _make_sample_bank(Path(tmp))
+            question = bank["questions"][0]
+            path = data_dir / "governance.json"
+            expected = validate.validate_bank(data_dir, docs_dir=docs_dir)
+            question["scenario"] = "届いた案内を確認します。"
+            for kinds in (["mail"], ["table", "network"], ["quote", "contract", "mail"]):
+                with self.subTest(kinds=kinds):
+                    question["exhibits"] = [
+                        {"kind": kind, "title": "確認資料", "rows": [["件名", "会議の案内"]] * (1 if i == 0 else 6)}
+                        for i, kind in enumerate(kinds)
+                    ]
+                    path.write_text(json.dumps(bank), encoding="utf-8")
+                    self.assertEqual(validate.validate_bank(data_dir, docs_dir=docs_dir), expected)
+
+    def test_exhibits_require_scenario_even_for_single_choice(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, docs_dir, _, bank = _make_sample_bank(Path(tmp))
+            question = bank["questions"][0]
+            question["exhibits"] = [{"kind": "mail", "title": "案内", "rows": [["件名", "会議"]]}]
+            for fields in ({}, {"scenario": None}, {"scenario": "　"}):
+                with self.subTest(fields=fields):
+                    question.update(fields)
+                    (data_dir / "governance.json").write_text(json.dumps(bank), encoding="utf-8")
+                    with self.assertRaisesRegex(validate.QuizValidationError, "scenario"):
+                        validate.validate_bank(data_dir, docs_dir=docs_dir)
+
+    def test_rejects_invalid_exhibits(self) -> None:
+        row = ["件名", "会議"]
+        item = {"kind": "mail", "title": "案内", "rows": [row]}
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, docs_dir, _, bank = _make_sample_bank(Path(tmp))
+            question = bank["questions"][0]
+            question["scenario"] = "届いた案内を確認します。"
+            invalid = [
+                None, item, [], [item] * 4, [item, None],
+                [{"kind": "mail", "rows": [row]}], [{**item, "extra": "追加"}],
+                [{**item, "kind": "unknown"}], [{**item, "kind": []}],
+                [{**item, "title": "　"}], [{**item, "title": 1}],
+            ]
+            invalid.extend(
+                [item, {**item, "rows": rows}]
+                for rows in (None, [], [row] * 7, ["会議"], [["件名"]], [row + ["追加"]],
+                             [row, ["", "会議"]], [["件名", "　"]], [["件名", 1]])
+            )
+            for exhibits in invalid:
+                with self.subTest(exhibits=exhibits):
+                    question["exhibits"] = exhibits
+                    (data_dir / "governance.json").write_text(json.dumps(bank), encoding="utf-8")
+                    with self.assertRaisesRegex(validate.QuizValidationError, "exhibits"):
+                        validate.validate_bank(data_dir, docs_dir=docs_dir)
+
     def test_case_similarity_includes_scenario_and_sorts_ids(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             data_dir, docs_dir, _, bank = _make_sample_bank(Path(tmp))
