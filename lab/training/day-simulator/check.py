@@ -1,17 +1,24 @@
 """ブラウザの実際の入力を使い、架空の一日をオフラインで再生する。"""
+import argparse
 import os
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 import fitz
 
-HTML = Path(__file__).with_name("cityhall-day.html").resolve().as_uri()
+HTML = Path(__file__).with_name("cityhall-day.html").resolve()
 OUT = os.environ.get("SAVE_RUN")
 WIDTHS = [(1366, 768), (390, 844), (320, 690), (1024, 768), (768, 1024)]
 TIMES = ["08:30", "09:00", "10:00", "11:00", "12:00", "13:30", "15:00", "16:30", "17:15"]
 
 
-def run(browser, size, path, keyboard=False):
+def save(name, data):
+    # 同じ保存名を再利用したら、以前の検証結果を上書きせずに失敗させる。
+    with (Path(OUT) / name).open("xb") as f:
+        f.write(data)
+
+
+def run(browser, size, path, keyboard=False, *, inline=False):
     width, height = size
     errors, calls = [], []
     touch = width < 500
@@ -21,9 +28,15 @@ def run(browser, size, path, keyboard=False):
     page.set_default_timeout(3000)
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-    page.on("request", lambda req: calls.append(req.url) if req.url != HTML else None)
-    page.goto(HTML)
-    prefix = f"{path}-{width}"
+    page.on("request", lambda req: calls.append(req.url) if inline or req.url != HTML.as_uri() else None)
+    if inline:
+        source = HTML.read_text(encoding="utf-8")
+        page.set_content(source)
+    else:
+        page.goto(HTML.as_uri())
+    method = "keyboard" if keyboard else "touch" if touch else "mouse"
+    prefix = f"{path}-{width}-{method}"
+    shot_number = 0
     popup = page.locator("dialog")
     fast = path == "safe"
     bad = path == "risk"
@@ -31,13 +44,15 @@ def run(browser, size, path, keyboard=False):
     last = [0]
 
     def check_frame(tag, shot=False):
+        nonlocal shot_number
         info = page.evaluate("""() => [document.documentElement.scrollWidth,innerWidth,
             Array.from(document.querySelectorAll('dialog[open], button:not(.spot), .panel, .rail, .choice'))
               .filter(n=>n.clientWidth>0 && n.scrollWidth > n.clientWidth+2).map(n=>n.outerHTML.slice(0,80))]""")
         assert info[0] <= info[1]+1 and not info[2], (prefix, tag, info)
         assert not errors + calls, (tag, errors, calls)
         if OUT and shot:
-            page.screenshot(path=f"{OUT}/{prefix}-{tag}.png", full_page=True)
+            shot_number += 1
+            save(f"{prefix}-{shot_number:02d}-{tag}.png", page.screenshot(full_page=True))
 
     def use(*actions):
         for a in actions:
@@ -212,7 +227,7 @@ def run(browser, size, path, keyboard=False):
         doc = fitz.open(stream=pdf, filetype="pdf")
         txt = "".join(x.get_text() for x in doc).replace(" ", "").replace("\n", "")
         if OUT:
-            Path(f"{OUT}/{prefix}" + ("-keyboard" if keyboard else "") + ".pdf").write_bytes(pdf)
+            save(f"{prefix}.pdf", pdf)
         print(prefix, "report", len(doc), "page(s)", list(doc[0].rect), len(txt), flush=True)
         if OUT and not keyboard and path in ["safe", "risk", "fix"]:
             label = {"safe": "例１　事前に防いだ場合", "risk": "例２　対応を保留した場合",
@@ -220,9 +235,10 @@ def run(browser, size, path, keyboard=False):
             style = page.add_style_tag(content=(
                 '@media print{.report .intro::after{content:"' + label +
                 '";font-size:10pt;background:#e2edf4;padding:2mm 3mm;border-radius:2mm}}'))
-            page.pdf(path=f"{OUT}/example-{path}.pdf", prefer_css_page_size=True, print_background=True)
+            save(f"example-{path}.pdf", page.pdf(prefer_css_page_size=True, print_background=True))
             style.evaluate("n=>n.remove()")
-        assert len(doc) == 1 and "行動記録" in txt and "16:30" in txt
+        assert len(doc) == 1 and "行動記録" in txt and all(t in txt for t in TIMES), prefix
+        assert abs(doc[0].rect.width - 595) < 2 and abs(doc[0].rect.height - 842) < 2, prefix
         if not keyboard:
             assert "第一報の手順" in txt
     if not keyboard:
@@ -241,14 +257,29 @@ def run(browser, size, path, keyboard=False):
             assert page.locator(".stops .watch").count() == 1
         use("reset", "restart0")
         screen(0)
+        # 空の履歴のまま再読み込みすると、消去が機能しなくても見落とす。
+        finish("note", "request", "apply")
+        assert page.locator(".past").count() == 1
         page.reload()
+        if inline:
+            page.set_content(source)
+        screen(0)
         assert page.locator(".past").count() == 0
     assert not calls and not errors, (calls, errors)
-    print(prefix, "keyboard" if keyboard else "touch" if touch else "mouse", "OK", flush=True)
+    print(prefix, "OK", flush=True)
     ctx.close()
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inline", action="store_true",
+                        help="HTMLをメモリー上で検査する。ファイルの直開きは検証しない")
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("検査に assert を使うため、Python の最適化を無効にしてください。")
+    if OUT and (not Path(OUT).is_dir() or any(Path(OUT).iterdir())):
+        parser.error("SAVE_RUN には既存の空のディレクトリを指定してください。")
+    print("メモリー上の検査（直開きは未検証）" if args.inline else "ファイルの直開き検査", flush=True)
     with sync_playwright() as pw:
         chrome = pw.chromium.launch(executable_path=os.getenv("BROWSER") or None,
                                     args=["--disable-gpu"])
@@ -256,6 +287,6 @@ if __name__ == "__main__":
         for dims, route in [(WIDTHS[0], "safe"), (WIDTHS[0], "risk"), (WIDTHS[0], "fix"),
                            (WIDTHS[0], "mix"), (WIDTHS[1], "safe"), (WIDTHS[1], "risk"),
                            (WIDTHS[2], "mix"), (WIDTHS[3], "fix"), (WIDTHS[4], "safe")]:
-            run(chrome, dims, route)
-        run(chrome, WIDTHS[0], "safe", keyboard=True)
+            run(chrome, dims, route, inline=args.inline)
+        run(chrome, WIDTHS[0], "safe", keyboard=True, inline=args.inline)
         chrome.close()
