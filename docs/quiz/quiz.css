@@ -2016,6 +2016,7 @@ main {
   .exhibit-quote, .exhibit-contract { padding: 6pt; }
   .route-map > svg { height: 32pt; }
   .review-item:has(.exhibit) { break-inside: auto; }
+  .review-item:has(.exhibit) .question-prompt { break-inside: avoid; break-after: avoid; }
   .review-item:has(.exhibit) .scenario-box { break-inside: avoid; break-after: avoid; }
   .review-item:has(.exhibit) li { break-inside: avoid; }
 }
