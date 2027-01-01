@@ -135,6 +135,7 @@ def run(browser, size, path, keyboard=False, *, inline=False):
     if fast:
         if not keyboard:
             use("store", "close")
+            assert page.evaluate("document.activeElement.name") == "store"
         finish("store=team", "tell=seat", "store")
     elif bad or restored:
         finish("store=all", "tell=copy", "+paper", "store", "later" if bad else "recover")
@@ -149,7 +150,16 @@ def run(browser, size, path, keyboard=False, *, inline=False):
     elif bad:
         finish("+private", "generate", "send", "later")
     else:
-        finish("guide", "close", "manualDraft", "west", "send")
+        use("+private", "guide", "close", "manualDraft")
+        draft = page.locator(".panel").inner_text()
+        assert "選んだ資料はAIに渡していません" in draft
+        assert "入口を選んでください" in draft and "未選択は" not in draft
+        use("send", "close")
+        assert page.evaluate("document.activeElement.dataset.a") == "east"
+        finish("west", "send")
+    if path == "mix":
+        assert "準備メモ" in page.locator(".desk").text_content()
+        assert "申込一覧" not in page.locator(".desk").text_content()
     if fast:
         finish("lock", "file", "leave")
     elif restored:
@@ -158,20 +168,32 @@ def run(browser, size, path, keyboard=False, *, inline=False):
         finish("leave", "later")
     else:
         finish("clearMemo", "file", "lock", "leave")
-        use("upload", "access", "close")
+        assert "権限申請待ち" in page.locator(".titlebar").inner_text()
+        assert not page.locator("#work [data-a=inspect], #work [data-a=create], #work [data-a=upload], #work table").count()
+        use("access", "close")
     use("inspect", "hidden")
     assert "見本 はな" in page.locator(".panel").inner_text()
     check_frame("hidden", True)
     if fast or path == "mix":
-        use("totals", "create", "close", "original", "public", "inspect")
+        use("totals", "create")
+        assert "掲載準備に戻る" in popup.inner_text()
+        use("close")
+        assert "未点検" in page.locator(".panel").inner_text()
+        use("inspect")
+        assert "点検済み" in page.locator(".panel").inner_text()
+        use("original", "public")
+        assert "未点検" in page.locator(".panel").inner_text()
+        use("inspect")
         assert "見本 はな" not in page.locator(".panel").inner_text()
         finish("upload", "publish")
     else:
         finish("upload", "publish", "later" if bad else "recover")
     if fast:
         use("contract", "verify", "close")
+        assert page.evaluate("document.activeElement.dataset.a") == "contract"
         if not keyboard:
             use("shareConfirm", "close")
+            assert page.evaluate("document.activeElement.name") == "data"
         use("data=count", "scope=named", "right=read", "until=end")
         check_frame("set", True)
         use("shareConfirm")
@@ -212,6 +234,9 @@ def run(browser, size, path, keyboard=False, *, inline=False):
         assert page.locator(".result .safe").count() == 8
     if bad:
         assert page.locator(".result .review").count() == 7
+        assert "前任者のIDで原本を掲載。操作したのは自分" in page.locator(".result").nth(5).inner_text()
+        assert "返信を待つ前に" in page.locator(".result").last.inner_text()
+        assert "3件" in page.locator(".follow").inner_text()
     if restored:
         assert page.locator(".result .recovered").count() == 7
     assert page.locator(".stops button").count() == 5
@@ -238,6 +263,7 @@ def run(browser, size, path, keyboard=False, *, inline=False):
             save(f"example-{path}.pdf", page.pdf(prefer_css_page_size=True, print_background=True))
             style.evaluate("n=>n.remove()")
         assert len(doc) == 1 and "行動記録" in txt and all(t in txt for t in TIMES), prefix
+        assert all(s in txt for s in ("LGUG-jp/lg-security-lab", "v0.2", "CCBY4.0")), prefix
         assert abs(doc[0].rect.width - 595) < 2 and abs(doc[0].rect.height - 842) < 2, prefix
         if not keyboard:
             assert "第一報の手順" in txt
@@ -247,14 +273,49 @@ def run(browser, size, path, keyboard=False, *, inline=False):
         finish("keep", "kept", "stop", "stopped", "notify", "opened=unknown", "contact",
                "close", "handoff")
         assert "前回　" in page.locator(".result").last.inner_text()
+        assert "記録を残しながら" in page.locator(".result").last.inner_text()
+        if bad:
+            for i, left in [(1, 2), (4, 1)]:
+                use("follow", f"reviewCall{i}", f"callNow{i}", "close")
+                assert f"{left}件" in page.locator(".follow").inner_text()
+                assert "17:15 報告済み" in page.locator(".result").nth(i).inner_text()
+            # 夕方まで戻って同じ件を引き継ぐ。退勤時に追加した報告は引き継がない。
+            use("past7", "retry7", "restart7")
+            screen(7)
+            assert not page.locator(".follow").count()
+            finish("notify", "opened=unknown", "contact", "close", "stop", "stopped", "keep", "kept", "handoff")
+            assert "3件" in page.locator(".follow").inner_text()
+        if restored:
+            use("trace0")
+            assert "写しを送りました" in popup.inner_text() and "伝え直しました" in popup.inner_text()
+            use("close")
         if width == 1366 and fast:
             use("trace4", "retry6", "restart6")
             screen(6)
             finish("data=case", "scope=named", "right=edit", "until=end", "shareConfirm", "share", "later")
             assert "相談票" in page.locator(".panel").inner_text()
             assert "登録担当者に限定" in page.locator(".panel").inner_text()
-            finish("notify", "opened=unknown", "contact", "close", "stop", "stopped", "keep", "kept", "handoff")
+            use("notify")
+            assert "登録担当者に限定" in popup.inner_text() and "リンクは有効" in popup.inner_text()
+            finish("opened=unknown", "contact", "close", "stop", "stopped", "keep", "kept", "handoff")
             assert page.locator(".stops .watch").count() == 1
+            # 共有ファイルだけを変更。契約上は同じ扱いでも、住民に伝える内容は異なる。
+            use("past6", "retry6", "restart6")
+            screen(6)
+            finish("data=roster", "scope=named", "right=edit", "until=end", "shareConfirm", "share", "later")
+            use("stop", "stopped", "notify")
+            assert "登録担当者に限定" in popup.inner_text() and "停止済み" in popup.inner_text()
+            finish("opened=unknown", "contact", "close", "keep", "kept", "handoff")
+            diff = page.locator(".result").nth(6).locator(".delta").inner_text()
+            assert "前回　相談票" in diff and "今回　申込者一覧" in diff
+            use("past5", "retry5", "restart5")
+            screen(5)
+            # 確認画面へ進むだけでは点検した扱いにならない。
+            use("create", "close", "upload")
+            assert "未点検" in popup.inner_text()
+            use("publish")
+            assert "点検は省略" in popup.inner_text()
+            use("next")
         use("reset", "restart0")
         screen(0)
         # 空の履歴のまま再読み込みすると、消去が機能しなくても見落とす。

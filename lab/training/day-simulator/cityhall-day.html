@@ -7,7 +7,7 @@
 <title>市役所の一日 ｜ みなも市・市民講座係</title>
 <meta name="author" content="LGUG-jp and contributors / @yu-k5">
 <style>
-/* 市役所の一日 v0.1　本文・図版 CC BY 4.0　企画・制作 @yu-k5　制作支援 ChatGPT
+/* 市役所の一日 v0.2　本文・図版 CC BY 4.0　企画・制作 @yu-k5　制作支援 ChatGPT
 共通人物図版　LG-Security-Lab 研修イラスト集 v1.0 people/lead.svg, people/staff.svg, people/visitor.svg
 © 2026 LGUG-jp and contributors　実装 MIT License
 MIT License
@@ -85,7 +85,7 @@ aside{padding:19px 16px 15px;display:flex;flex-direction:column;gap:12px}
 ol{list-style:none;margin:0;padding:0;position:relative}
 ol:before{content:"";position:absolute;left:17px;top:23px;bottom:23px;border-left:2px solid #d3e2e7}
 .timeline{font-size:.87rem;display:flex;align-items:center;gap:9px;position:relative;border-radius:9px;padding:8px 5px 8px 8px;min-height:clamp(43px,6.1vh,58px);color:#536a7c}
-.timeline time{color:#556c7c;font-size:.85rem;font-weight:600;letter-spacing:0}
+.timeline time{flex:none;white-space:nowrap;color:#556c7c;font-size:.85rem;font-weight:600;letter-spacing:0}
 .dot{width:20px;height:20px;display:grid;place-items:center;flex:none;border-radius:100%;color:white;background:#fff;border:2px solid #c6d8df;z-index:1}
 .timeline.current{background:var(--mint);font-weight:700;color:#005953}
 .current .dot{border:5px solid var(--accent)}
@@ -93,7 +93,7 @@ ol:before{content:"";position:absolute;left:17px;top:23px;bottom:23px;border-lef
 .past .dot{background:var(--accent);border:0}
 .past,.past time{color:#304f65}
 .dot svg.ico{width:15px;height:15px}
-.timeline button{padding:4px;min-height:auto;background:none;border:none;color:#34687c;margin-left:auto}
+.timeline button{flex:none;padding:4px;min-height:auto;background:none;border:none;color:#34687c;margin-left:auto}
 .timeline button:before{content:"";position:absolute;inset:0}
 aside .record{background:#f2f7f9;border-color:#d6e3ea}
 .sidefoot{border-top:1px solid var(--line);padding:11px 4px 0;display:flex;align-items:center;gap:10px}
@@ -161,7 +161,14 @@ input[type="checkbox"],input[type="radio"]{flex:none;width:19px;height:19px;marg
 fieldset{border:none;margin:0;padding:0;min-width:0}
 legend{font-size:.89rem;font-weight:bold;color:#395870;padding:0 0 7px}
 select{color:var(--ink);background:white;max-width:100%;width:100%;border:1px solid #afc4d0;border-radius:8px;padding:9px 25px 9px 10px;min-height:41px;font-size:.92rem}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.formgrid select{padding-right:8px}
+@media(min-width:1121px){
+ .sharegrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sharegrid .wide:last-child{grid-column:auto}
+}
+.formgrid label{min-width:0}
+.formgrid label small{display:block;margin-top:4px}
 .formgrid label>span{display:block;font-size:.85rem;font-weight:700;margin-bottom:5px}
 .formgrid .wide{grid-column:1/-1}
 table{border-collapse:collapse;width:100%;font-size:.93rem;text-align:left}
@@ -176,6 +183,13 @@ dialog::backdrop{background:#0c263a94;backdrop-filter:blur(3px)}
 .dialogtop{position:sticky;top:0;background:#f5f8fa;z-index:2;display:flex;align-items:center;padding:12px 20px;gap:10px;border-bottom:1px solid var(--line)}
 .dialogtop h2{font-size:1.07rem;flex:1}
 .dialogtop button{min-width:38px;min-height:38px}
+.follow{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px}
+.follow span{flex:1 1 13em}
+.follow button{padding:6px 10px;min-height:38px;color:var(--amber)}
+.report .follow{margin:0}
+.delta{border-left:3px solid #7895b1;padding-left:10px;margin-top:6px}
+.outro b{display:inline-block;min-width:6.5em;color:white}
+.outro p+p{margin-top:3px}
 .dialogbody{padding:22px 24px;display:flex;flex-direction:column;gap:16px}
 .dialogbody .actions button{flex:1}
 .dialogbody .actions{justify-content:stretch}
@@ -266,8 +280,8 @@ dialog::backdrop{background:#0c263a94;backdrop-filter:blur(3px)}
  main,.shell{display:block;width:100%;padding:0}
  .printonly{display:block}.report{display:block;padding:0;border:0;box-shadow:none}
  .outro{margin:3mm 0;padding:3mm;background:#f2f7fa;border:1px solid #678}
- .outro h2,.outro p{color:#102033;font-size:10pt}.outro .face{display:none}
- .result{grid-template-columns:30mm 23mm 1fr;gap:2mm;padding:2.8mm 0;break-inside:avoid}
+ .outro h2,.outro p,.outro b{color:#102033;font-size:10pt}.outro .face{display:none}
+ .result{grid-template-columns:29mm 22mm 1fr;gap:2mm;padding:1.8mm 0;break-inside:avoid}
  .result,.result p,.result time,.report .small,.result .tag{font-size:9pt;line-height:1.44}
  .result .tag{padding:1mm}.promise{padding:3mm}.promise h3,.report h3{font-size:10pt}
  .report h1{font-size:18pt}.report .spread{margin-top:2mm}.report .intro{margin:0}
@@ -279,8 +293,9 @@ dialog::backdrop{background:#0c263a94;backdrop-filter:blur(3px)}
 <header><div class="shell spread"><div class="row brand">
 <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f3fffc"/><circle cx="28" cy="12" r="5" fill="#ffbe56"/><path fill="#036f70" d="M4 25 16 9l8 11 3-4 9 10-8 2-11-6Z"/><path d="M5 29q7-5 15-1t15-1M10 33q3-2 10 0t10 0" stroke="#2c879e" fill="none" stroke-linecap="round" stroke-width="2.4"/></svg>
 市役所の一日<span class="place">みなも市　市民講座係</span></div><div class="row tools" id="tools"></div></div></header>
+<noscript><p class="shell warn">この演習には JavaScript が必要です。利用できる端末や設定については研修担当者にご相談ください。</p></noscript>
 <main class="shell" id="main"></main>
-<footer class="shell spread"><span>研修シミュレーター　／　すべて架空の演習です。実際の送信や公開は行いません。</span><button class="flat" data-a="info">教材について　v0.1</button></footer>
+<footer class="shell spread"><span>研修シミュレーター　／　すべて架空の演習です。実際の送信や公開は行いません。</span><button class="flat" data-a="info">教材について　v0.2</button></footer>
 <div id="live" role="status" aria-live="polite"></div>
 <dialog aria-labelledby="dtitle" id="popup"></dialog>
 <template id="lead">
@@ -377,7 +392,7 @@ const coach=(t,action='',name='青井 係長',who='lead')=>`<div class="coach">$
 const dialog=$('#popup'), main=$('#main');
 const scene=[
 ['08:30','出勤・引継ぎ','初出勤、机に残った付箋','黄色い付箋を読んで、誰の名前で仕事を始めるのか考えましょう。内線で権限の相談もできます。'],
-['09:00','係長からのメール','急ぎのメールが届いた','表示名以外に何が分かりますか。係長に確認するときは、メールの外にある庁内電話帳を使えます。'],
+['09:00','係長名のメール','急ぎのメールが届いた','表示名以外に何が分かりますか。係長に確認するときは、メールの外にある庁内電話帳を使えます。'],
 ['10:00','住民からの相談','この相談、誰に伝えますか','相談票の保存先と、会場係に伝える内容は別々に決められます。受付票の下にある連絡欄も見てください。'],
 ['11:00','案内文の作成','入口を案内する返事を書こう','利用条件と会場案内を確認できます。生成した文の中で、資料と食い違う箇所を探しましょう。'],
 ['12:00','昼休み','同僚が昼食に誘いに来た','画面と書類を別々に確認しましょう。机の上にあるラベルで状態を変えてから、離席できます。'],
@@ -390,25 +405,40 @@ const labels={safe:'実践できた',recovered:'修正・相談',review:'要振�
 const badge=r=>cx(r.kind,labels[r.kind]);
 const times=i=>scene[i][0], title=i=>scene[i][1], sid=i=>'D0'+(i+1);
 let historyDay=[],previous=null,s={},pledge=null;
+// 報告した時点を別に保持し、再体験でその時刻以降の連絡だけを取り消す。
+let contacts=[];
 const at=()=>historyDay.length;
 const has=(i,key)=>historyDay[i]?.facts[key];
 const announce=t=>{$('#live').textContent=t};
 function tool(a,t,k){return btn(a,`<span>${t}</span>`,k,'',`aria-label="${t}" title="${t}"`)}
 $('#tools').innerHTML=`<span class="online">オフライン演習</span>`+tool('help','遊び方','help')+tool('log','行動記録','book')+(document.fullscreenEnabled?tool('full','全画面切替','full'):'')+tool('reset','やり直す','reset');
-function modal(head,body,closable=true){
+let returnFocus=null;
+function modal(head,body,closable=true,focus=null){
+ returnFocus=focus;
  dialog.innerHTML=`<div class="dialogtop"><h2 id="dtitle" tabindex="-1">${head}</h2>${closable?btn('close','','close','flat','aria-label="閉じる"'):''}</div><div class="dialogbody">${body}</div>`;
  dialog.dataset.fixed=closable?'0':'1';
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;$('#dtitle').focus({preventScroll:true});
 }
-dialog.addEventListener('cancel',e=>{if(dialog.dataset.fixed==='1')e.preventDefault()});
-const close=()=>dialog.close();
+function close(){
+ const target=returnFocus;
+ returnFocus=null;
+ dialog.close();
+ if(target?.isConnected){
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'nearest'});
+ }
+}
+dialog.addEventListener('cancel',e=>{
+ e.preventDefault();
+ if(dialog.dataset.fixed!=='1')close();
+});
 function schedule(){
  return `<aside aria-label="一日の予定"><div class="spread sidehead"><b>${ic('clock')}　今日の予定</b><span class="fraction num">${at()} / 8 完了</span></div><div class="progress"><b style="width:${at()*12.5}%"></b></div><ol>${scene.map((x,i)=>`<li class="timeline ${at()===i?'current':at()>i?'past':''}" ${at()===i?'aria-current="step"':''}><span class="dot">${at()>i?ic('check'):''}</span><time>${x[0]}</time>${x[1]}${at()>i?btn('past'+i,'','right','',`aria-label="${x[0]} の記録"`):''}</li>`).join('')}</ol>${btn('log','行動記録を見る','book','record')}<div class="sidefoot">${ic('folder')}<div><small>担当業務</small><h3>明日の市民講座</h3></div></div></aside>`;
 }
 function render(changed=false,focus=''){
  const i=at(),old=document.activeElement?.dataset.a;
- main.innerHTML=i===8?report():`<section id="work"><div class="intro"><time class="clock num">${times(i)}</time><h1 class="grow" tabindex="-1">${scene[i][2]}</h1>${btn('hint','<span>ヒント</span>','bulb','hint','aria-label="ヒント"')}</div><div class="workbox">${views[i]()}</div></section>${schedule()}`;
+ main.innerHTML=i===8?report():`<section id="work"><div class="intro"><time class="clock num">${times(i)}</time><h1 class="grow" tabindex="-1">${scene[i][2]}</h1>${btn('hint','<span>ヒント</span>','bulb','hint','aria-label="ヒント"')}</div>${i===7?'':followBar()}<div class="workbox">${views[i]()}</div></section>${schedule()}`;
  if(changed){window.scrollTo(0,0);$('h1').focus({preventScroll:true})}
  else {const target=$(`[data-a="${focus||old}"]`)||$('h1');target.focus({preventScroll:true});if(focus)target.scrollIntoView({block:'nearest'})}
 }
@@ -426,27 +456,72 @@ function finish(kind,result,action,lesson,facts={},extra=''){
 }
 function repair(head,description,yes,no){
  s.recover=[yes,no];
- modal(head,`<p>${description}</p>`+voice('青井 係長','気になることがあれば、今分かっていることだけでも教えてください。')+act(btn('later','そのまま次へ'),btn('recover','今すぐ係長と担当窓口に相談','phone','primary')),false);
+ modal(head,`<p>${description}</p>`+voice('青井 係長','気になることがあれば、今分かっていることだけでも教えてください。')+act(btn('later','報告を後回しにして次へ'),btn('recover','今すぐ係長と担当窓口に相談','phone','primary')),false);
+}
+// 朝・昼の未報告と、誤送信の第一報に添える別件を分ける。
+const bundled=[2,3,5];
+const pending=()=>historyDay.flatMap((r,i)=>r.facts.pending&&contacts[i]===undefined?[i]:[]);
+function followBar(){
+ const ids=pending();
+ if(!ids.length)return '';
+ return `<div class="warn follow noprint"><span><b>未報告　${ids.length}件</b>　${ids.map(i=>has(i,'pending')).join('・')}</span>${btn('follow','今から連絡する','phone')}</div>`;
+}
+function followList(){
+ modal('係長と担当窓口に連絡',`<p>気づいた時点で、分かっていることを伝えます。どの件を報告しますか？</p><div class="options">${pending().map(i=>opt('reviewCall'+i,times(i)+'　'+has(i,'pending'),'phone')).join('')}</div>`);
+}
+function followAction(i,send){
+ if(at()===7||!pending().includes(i))return;
+ const notes={
+  0:'前任者のIDで操作したことを伝え、使用を止めます。以後は自分の権限で作業します。',
+  1:'メールの原文を残し、添付を開いたか、返信したかを伝えます。影響は担当が確認します。',
+  2:'共有範囲を係長と見直します。誰が読んだかは未確認です。席の手配は別に確認します。',
+  3:'サービスに渡した情報を担当に伝えます。サービス側での扱いは調査が必要です。',
+  4:'離席時に何が見えたかを伝え、画面と書類を保護します。実際に見られたかは未確認です。',
+  5:'担当と掲載を停止し、記録を保全します。既に保存されたかどうかは未確認です。'
+ };
+ if(!send)return modal(times(i)+'　'+has(i,'pending'),box(historyDay[i].action)+`<p>${notes[i]}</p>`+act(btn('follow','一覧に戻る','back'),btn('callNow'+i,'この件を報告する','phone','primary')));
+ contacts[i]=at();
+ if(i===0&&at()===5)s={}; // 使用中だった前任者名義のブックを閉じる
+ close();
+ render(false,'follow');
+ modal(times(at())+'　報告を受け付けました',box(times(i)+'　'+has(i,'pending'),'ok')+voice('青井 係長','連絡ありがとう。担当と一緒に確認します。')+
+  act(pending().length?btn('follow','残りの件を確認','phone'):'',btn('close',at()===8?'記録に戻る':'業務に戻る','back','primary')));
+}
+function recordAt(i){
+ const r=historyDay[i],when=contacts[i];
+ if(when===undefined)return r;
+ if(when===7&&bundled.includes(i))return {...r,action:r.action+' 16:30 第一報で引継ぎ。'};
+ const result=i===5?'担当と掲載を停止し、公開の経緯を報告しました':has(i,'pending')+'を報告しました';
+ return {...r,kind:'recovered',result,action:r.action+' '+times(when)+' 報告済み。'};
 }
 function log(){
- modal('今日の行動記録',historyDay.length?`<p>時刻を選ぶと、行動とその後を確認できます。</p><div class="options">${historyDay.map((r,i)=>opt('past'+i,times(i)+'　'+title(i)+'　'+badge(r),'')).join('')}</div>`:box('まだ記録はありません。最初の業務を終えると、ここで振り返れます。'));
+ modal('今日の行動記録',historyDay.length?`<p>時刻を選ぶと、行動とその後を確認できます。</p><div class="options">${historyDay.map((r,i)=>opt('past'+i,times(i)+'　'+title(i)+'　'+badge(recordAt(i)),'')).join('')}</div>`:box('まだ記録はありません。最初の業務を終えると、ここで振り返れます。'));
 }
 function general(a){
  if(a==='close')close();
  else if(a==='next')start();
  else if(a==='recover'||a==='later')s.recover[a==='recover'?0:1]();
  else if(a==='reset')confirmStart();
- else if(a.startsWith('restart')){previous=historyDay.length?historyDay.slice():null;historyDay=historyDay.slice(0,+a.slice(7));start()}
+ else if(a.startsWith('restart')){
+  const index=Number(a.slice(7));
+  previous=historyDay.length?historyDay.map((r,i)=>recordAt(i)):null;
+  historyDay=historyDay.slice(0,index);
+  contacts=contacts.map(when=>when<index?when:undefined);
+  start();
+ }
+ else if(a==='follow')followList();
+ else if(a.startsWith('reviewCall'))followAction(Number(a.slice(10)),false);
+ else if(a.startsWith('callNow'))followAction(Number(a.slice(7)),true);
  else if(a.startsWith('retry'))confirmStart(+a.slice(5));
  else if(a==='log')log();
  else if(a.startsWith('trace'))trace(+a.slice(5));
  else if(a.startsWith('past')){
   const i=+a.slice(4);
-  modal(title(i),detail(i,historyDay[i])+act(btn('log','記録一覧','back'),at()===8?go('retry'+i,'ここから試す'):btn('close','業務に戻る','check','primary')));
+  modal(title(i),detail(i,recordAt(i))+act(btn('log','記録一覧','back'),at()===8?go('retry'+i,'ここから試す'):btn('close','業務に戻る','check','primary')));
  }
  else if(a==='hint')modal('考えるヒント',voice('先輩職員',scene[at()][3],'staff')+btn('close','業務に戻る','back','primary'));
- else if(a==='help')modal('遊び方',voice('青井 係長','ようこそ、みなも市役所へ。明日の市民講座を担当してください。まずは机の上を調べましょう。')+`<p>机のラベルや業務画面のボタンを選んで進めます。時刻は行動を決めたときだけ進みます。迷ったら「ヒント」を開けます。</p><p>8つの業務の後で、一日の記録を印刷したり、気になる場面からやり直したりできます。</p>`+box('操作はクリック・タップ、または Tab と Enter で。選択欄は矢印キー、チェックは空白キー。再読み込みで記録は消えます。')+btn('close','業務に戻る','back','primary'));
- else if(a==='info')modal('教材について',`<h3>市役所の一日　試作 v0.1</h3><p>2026年12月31日　自治体職員向け<br>企画・制作　@yu-k5　／　制作支援　ChatGPT</p><p>みなも市・人物・規程・件数・結果は架空です。実務では所属団体の規程、契約、報告経路を優先してください。</p>`+box('外部通信・実ファイルの読込・入力情報の保存はしません。印刷やPDF保存を選ぶと、画面の記録が出力されます。')+`<small>本文・図版 CC BY 4.0　実装 MIT License<br>人物図版　LG-Security-Lab 研修イラスト集 v1.0<br>© 2026 LGUG-jp and contributors<br>配布元　github.com/LGUG-jp/lg-security-lab<br>利用条件　creativecommons.org/licenses/by/4.0/<br>出典と素材の詳細は付属の SOURCES.md を参照。</small>`);
+ else if(a==='help')modal('遊び方',voice('青井 係長','ようこそ、みなも市役所へ。明日の市民講座を担当してください。まずは机の上を調べましょう。')+`<p>机のラベルや業務画面のボタンを選んで進めます。時刻は行動を決めたときだけ進みます。迷ったら「ヒント」を開けます。報告を保留した件は「今から連絡する」で担当に伝えられます。</p><p>8つの業務の後で、一日の記録を印刷したり、気になる場面からやり直したりできます。</p>`+box('操作はクリック・タップ、または Tab と Enter で。選択欄は矢印キー、チェックは空白キー。再読み込みで記録は消えます。')+btn('close','業務に戻る','back','primary'));
+ else if(a==='info')modal('教材について',`<h3>市役所の一日　試作 v0.2</h3><p>2027年1月1日　自治体職員向け<br>企画・制作　@yu-k5　／　制作支援　ChatGPT</p><p>みなも市・人物・規程・件数・結果は架空です。実務では所属団体の規程、契約、報告経路を優先してください。</p>`+box('外部通信・実ファイルの読込・入力情報の保存はしません。印刷やPDF保存を選ぶと、画面の記録が出力されます。')+`<small>本文・図版 CC BY 4.0　実装 MIT License<br>人物図版　LG-Security-Lab 研修イラスト集 v1.0<br>© 2026 LGUG-jp and contributors<br>配布元　github.com/LGUG-jp/lg-security-lab<br>利用条件　creativecommons.org/licenses/by/4.0/<br>出典と素材の詳細は付属の SOURCES.md を参照。</small>`);
  else if(a==='full')(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>modal('全画面にできません',box('ブラウザの全画面表示をお試しください。')));
  else if(a==='print')window.print();
  else return false;
@@ -456,6 +531,9 @@ function general(a){
 function spot(a,t,k,x,y,cls=''){
  return btn(a,t,k,'spot '+cls,`style="left:${x}%;top:${y}%"`);
 }
+// 講座管理が開けない人の机には、名簿と別の業務画面を表示する。
+const usingBorrowedId=()=>has(0,'borrowed')&&contacts[0]===undefined;
+const rosterOpen=()=>has(0,'approved')||usingBorrowedId();
 function desk(lunch){
  const screen=!lunch||s.locked, memo=!lunch||(!has(0,'cleared')&&!s.memo), paper=!lunch||!s.filed;
  return `<div class="desk"><svg viewBox="0 0 960 445" role="img" aria-label="${lunch?'昼休み前の机。画面は'+(screen?'ロック済み':'使用中')+'。書類は'+(paper?'机上':'保管済み')+(memo?'。朝の付箋も残っています。':'。'):'日差しの入る執務室。パソコンの右上に黄色い付箋。左手に内線電話、右手に青いファイル。'}" xmlns="http://www.w3.org/2000/svg">
@@ -509,7 +587,7 @@ function desk(lunch){
 <path d="M267 224q120 7 193 39l60 14H260ZM701 196q-71 29-191 41l180 4z" fill="#23717a"/>
 <path d="M568 220h35m-146 5h68m-36 8h32m-185 11h65m186 11h84" stroke="#d3f5d8" stroke-width="3" stroke-linecap="round"/>
 <path d="M267 49h198L294 274h-27z" fill="#fff" opacity=".07"/>
-${screen?`<g text-anchor="middle" fill="white"><text x="480" y="136" font-size="65" font-family="Arial,sans-serif">${lunch?'12:00':'08:30'}</text><text x="480" y="166" font-size="16" font-weight="bold" letter-spacing="3">みなも市役所</text><rect x="411" y="195" width="138" height="37" rx="18" fill="#173b50" opacity=".72"/><text x="480" y="219" font-size="15">${lunch?'ロック中':'サインイン待ち'}</text></g>`:`<rect x="292" y="67" width="383" height="181" rx="6" fill="#fff"/><path d="M292 71h384v31H292" fill="#1a705e"/><text x="306" y="93" fill="#fff" font-size="16">明日の市民講座　申込一覧</text><path d="M304 132H658M304 162H658M304 192H658M304 222H658M394 106V222M553 106V222" stroke="#a5bec5"/><text x="310" y="125" font-size="14" fill="#254659">受付番号　　　　氏名　　　　　　　　連絡先</text><path d="M317 149h51m-51 29h51m-51 31h51m52-60h85m-85 29h85m-85 31h85m64-60h70m-70 29h70m-70 31h70" stroke="#85a8b3" stroke-width="8"/>`}
+${screen?`<g text-anchor="middle" fill="white"><text x="480" y="136" font-size="65" font-family="Arial,sans-serif">${lunch?'12:00':'08:30'}</text><text x="480" y="166" font-size="16" font-weight="bold" letter-spacing="3">みなも市役所</text><rect x="411" y="195" width="138" height="37" rx="18" fill="#173b50" opacity=".72"/><text x="480" y="219" font-size="15">${lunch?'ロック中':'サインイン待ち'}</text></g>`:`<rect x="292" y="67" width="383" height="181" rx="6" fill="#fff"/><path d="M292 71h384v31H292" fill="#1a705e"/><text x="306" y="93" fill="#fff" font-size="16">${rosterOpen()?'明日の市民講座　申込一覧':'明日の市民講座　準備メモ'}</text><path d="M304 132H658M304 162H658M304 192H658M304 222H658M394 106V222M553 106V222" stroke="#a5bec5"/><text x="310" y="125" font-size="14" fill="#254659">${rosterOpen()?'受付番号　　　　氏名　　　　　　　　連絡先':'準備物　　　　　数量　　　　　　　　置き場'}</text><path d="M317 149h51m-51 29h51m-51 31h51m52-60h85m-85 29h85m-85 31h85m64-60h70m-70 29h70m-70 31h70" stroke="#85a8b3" stroke-width="8"/>`}
 </g>
 ${memo?`<g transform="translate(645 58) rotate(7)"><path d="M5 7H107V108L46 114 5 109Z" fill="#183842" opacity=".22"/><path d="M0 0H103V98L80 105H0Z" fill="url(#sticker)"/><path d="M80 105L84 93 103 98z" fill="#e7b653"/><path d="M15 26h60m-59 10h42m-42 23h72m-72 11h64m-64 12h27" stroke="#85602d" stroke-width="4" stroke-linecap="round" opacity=".8"/><rect x="31" y="-7" width="40" height="16" fill="#fff2c7" opacity=".83"/></g>`:''}
 <g transform="translate(51 266) skewX(-9)"><rect y="9" width="181" height="106" rx="11" fill="#506474"/><rect width="181" height="101" rx="11" fill="#f1f3e9"/><rect x="63" y="7" width="105" height="24" rx="3" fill="#acc5bf" stroke="#62798a" stroke-width="4"/><rect x="12" y="-10" width="41" height="116" rx="17" fill="#2d4356"/><rect x="20" y="-9" width="22" height="112" rx="12" fill="#445e70"/><rect x="8" y="-6" width="49" height="27" rx="10" fill="#40586a"/><rect x="8" y="71" width="49" height="31" rx="9" fill="#374e5e"/>${Array.from({length:12},(_,i)=>`<rect x="${65+i%3*26}" y="${39+Math.floor(i/3)*14}" width="21" height="10" rx="3" fill="#778b97"/>`).join('')}<rect x="146" y="39" width="21" height="25" rx="3" fill="#ef9e66"/><rect x="146" y="70" width="21" height="20" rx="3" fill="#4ca493"/></g>
@@ -538,9 +616,9 @@ function morning(a){
  if(a==='note')modal('前任者の付箋',`<div class="paper"><b>講座管理が開けなければ</b><br>私のIDでどうぞ。<br>パスワード　••••••••</div><div class="options">${opt('borrow','前任者のIDで講座管理を開く','pc')}${opt('own','自分のIDで開始し、付箋は後で扱う','user')}${opt('request','付箋を保護してシステム担当に相談','phone')}</div>`);
  if(a==='request')modal('内線電話　／　システム担当',voice('担当職員','付箋は人目に触れないようにして、こちらに引き渡してください。前任者の認証情報は確認します。','staff')+box('権限申請　／　申請者　あなた<br>対象　講座管理　・　承認者　青井係長')+go('apply','自分の権限を申請して始める'));
  const lesson='本人用の権限で操作し、露出した認証情報は使わず担当へ。誰が何をしたか、後で追える状態を保ちます。';
- if(a==='apply')finish('safe','あなたの名前で作業できます','付箋を引き渡し、自分の権限を申請。午後までに係長が承認します。',lesson,{cleared:true,own:true});
- if(a==='own')finish('review','講座管理はまだ開けません','自分のIDで始めました。付箋は机に残り、講座管理の権限は申請待ちです。',lesson,{own:true});
- if(a==='borrow')repair('前任者の名前で記録されました','ログインした人の表示は前任者のままです。画面には明日の申込情報が開いています。',()=>finish('recovered','作業を止めて事情を伝えました','他人のIDを使った経緯を報告。担当が記録を確認し、付箋を回収。自分の権限を申請しました。',lesson,{cleared:true,own:true}),()=>finish('review','本人と操作記録が一致しません','前任者のIDを使い、付箋を残しました。操作記録だけでは担当者を特定できません。',lesson,{}));
+ if(a==='apply')finish('safe','あなたの名前で作業できます','付箋を引き渡し、自分の権限を申請。昼までに係長が承認します。',lesson,{cleared:true,approved:true});
+ if(a==='own')finish('review','講座管理はまだ開けません','自分のIDで始めました。付箋は机に残り、講座管理の権限は申請待ちです。',lesson,{approved:false});
+ if(a==='borrow')repair('前任者の名前で記録されました','ログインした人の表示は前任者のままです。画面には明日の申込情報が開いています。',()=>finish('recovered','作業を止めて事情を伝えました','他人のIDを使った経緯を報告。担当が記録を確認し、付箋を回収。自分の権限を申請し、昼までに承認されます。',lesson,{cleared:true,approved:true}),()=>finish('review','本人と操作記録が一致しません','前任者のIDを使い、付箋を残しました。操作記録だけでは担当者を特定できません。',lesson,{borrowed:true,pending:'前任者のIDの使用'}));
 }
 // D02
 function mail(){
@@ -559,10 +637,10 @@ function mailAction(a){
  if(a==='phone'){s.called=true;render();modal('庁内電話帳から内線　／　青井係長',voice('青井 係長','そのメールは送っていません。ほかの人にも来ていないか心配ですね。')+btn('reportMail','原文を保ち、担当窓口に報告','shield','primary'))}
  if(a==='reply')modal('返信の下書き',box('宛先　「青井 係長」の返信先<br>本文　係長、このメールはご本人からですか？')+act(btn('close','送らずに戻る'),btn('replied','返信する','send','primary')));
  if(a==='reportMail')finish('safe','係内にも注意が届きました',(s.called?'本人に別経路で確認し、':'添付を開かず、')+'担当に連絡。確認の結果、係長をかたったメールと分かりました。',lesson,{alerted:true});
- if(a==='ignore')finish('review','添付は開かず、連絡を保留しました','ほかの職員も同じメールを受信。係内に注意が届いていません。',lesson,{});
+ if(a==='ignore')finish('review','添付は開かず、連絡を保留しました','ほかの職員も同じメールを受信。この時点では係内に注意が届いていません。',lesson,{pending:'不審なメールの受信'});
  if(a==='attachment'||a==='replied'){
   const did=a==='attachment'?'添付を開いた':'メールに返信した';
-  repair('係長「私からは送っていません」',did+'直後に本人から連絡がありました。影響はまだ分かりません。',()=>finish('recovered','担当が調査を始めました',did+'時刻と操作を伝え、以後の対応を担当に引き継ぎました。',lesson,{alerted:true}),()=>finish('review','操作の影響は未確認のままです',did+'ことを担当に知らせず、確認が遅れました。',lesson,{}));
+  repair('係長「私からは送っていません」',did+'直後に本人から連絡がありました。影響はまだ分かりません。',()=>finish('recovered','担当が調査を始めました',did+'時刻と操作を伝え、以後の対応を担当に引き継ぎました。',lesson,{alerted:true}),()=>finish('review','操作の影響は未確認のままです',did+'ことを、この時点では担当に伝えていません。',lesson,{pending:a==='attachment'?'不審な添付の開封':'不審なメールへの返信'}));
  }
 }
 // D03　模擬データだけを扱う
@@ -577,21 +655,25 @@ function consult(){
 }
 function consultAction(a){
  if(a!=='store')return;
- if(!s.store||!s.tell)return missing('相談票の保存先と会場係への依頼を選んでください。');
+ if(!s.store)return missing('相談票の保存先を選んでください。','[name=store]');
+ if(!s.tell)return missing('会場係に依頼する内容を選んでください。','[name=tell]');
  const leak=s.store==='all'||s.tell==='copy',seat=s.tell!=='later',facts={seat,paper:!!s.paper,excess:leak,asked:s.tell==='seat',all:s.store==='all',copy:s.tell==='copy'};
  const decision=(s.store==='all'?'全職員に保存先を開放。':'講座担当に限定。')+({copy:'相談票ごと送付。',seat:'席と動線だけを依頼。',later:'会場への依頼は保留。'})[s.tell]+(s.paper?'紙の控えを作成。':'');
  const lesson='相談を預かる人と、椅子を動かす人。仕事に必要な情報はそれぞれ違います。原票の閲覧範囲と伝言の中身を別々に確かめます。';
- if(leak)return repair('相談票が担当の外からも見えます',decision+' 閲覧されたかはまだ分かりません。',()=>finish('recovered','範囲を修正し、状況を報告しました',decision+' 係長と共有範囲を見直し、会場には設営条件だけを伝え直しました。',lesson,{...facts,seat:true,excess:false}),()=>finish('review','相談内容が必要以上に伝わるおそれ',decision+' 閲覧範囲の点検が必要です。',lesson,facts));
+ if(leak)return repair('相談票が担当の外からも見えます',decision+' 閲覧されたかはまだ分かりません。',()=>finish('recovered','範囲を修正し、状況を報告しました',decision+' 係長と共有範囲を見直して報告。'+(facts.asked?'':'会場係に席と動線だけを依頼。'),lesson,{...facts,seat:true,excess:false,corrected:true}),()=>finish('review','相談内容が必要以上に伝わるおそれ',decision+' この時点では未報告。',lesson,{...facts,pending:'相談票の共有範囲'}));
  finish(seat?'safe':'review',seat?'名前を知らせず、１席を依頼できました':'会場係にはまだ依頼が届いていません',decision,lesson,facts);
 }
-function missing(t){modal('まだ選んでいない項目があります',box(t,'warn')+btn('close','入力に戻る','back','primary'))}
+function missing(t,selector){
+ modal('まだ選んでいない項目があります',box(t,'warn')+btn('close','入力に戻る','back','primary'),true,$(selector));
+}
 // D04　入力・出力とも決まった例文。実サービスとの接続はない。
 function assistant(){
  const side=`<h3>みなも市の利用条件</h3><p>公開情報での文案作成に限り利用可。個別の相談票や本人情報は入力不可。</p>${btn('guide','会場案内を開く','book')}${s.guide?box('会場案内　／　明日<br>東口は工事で閉鎖。西口は段差なし。','ok'):''}`;
  return board('spark','庁内文章アシスト','模擬AI',side,
  !s.draft?`<h2>参加者への返信を下書き</h2><div class="message"><b>依頼文</b><p>段差のない入口を案内する短い文を作ってください。</p></div><div class="choices"><h3>一緒に渡す資料</h3>${check('public','公開版の会場案内')+check('private','見本さんの相談票　／　氏名・相談内容')}</div><small>資料を付けずに依頼することもできます。</small>${act(btn('manualDraft','自分で書く','note'),btn('generate','下書きを作る','spark','primary'))}`:
- `<div class="spread"><h2>${s.personal?'手書きの返信案':'生成された返信案'}</h2>${s.privateSent?cx('review','相談票を入力済み'):''}</div>
- ${box('明日の講座にお申し込みいただきありがとうございます。<b>'+s.entry+'</b>は段差がありませんので、そちらからお越しください。','message')}
+ `<div class="spread"><h2>${s.personal?'自分で書く返信案':'生成された返信案'}</h2>${s.privateSent?cx('review','相談票を入力済み'):''}</div>
+ ${s.personal?box('この演習では、選んだ資料はAIに渡していません。','ok'):''}
+ ${s.entry==='未選択'?box('会場案内を確認して、入口を選んでください。'):box('明日の講座にお申し込みいただきありがとうございます。<b>'+s.entry+'</b>は段差がありませんので、そちらからお越しください。','message')}
  ${s.privateSent?box(s.told?'入力した内容を報告済み。担当が対応を引き継ぎました。':'このサービスの利用条件に含まれない相談票を入力しました。返信を直しても入力の記録は別に残り得ます。','warn'):''}
  <div class="tabs">${btn('east','東口','','',`aria-pressed="${s.entry==='東口'}"`)+btn('west','西口','','',`aria-pressed="${s.entry==='西口'}"`)}<small>案内する入口を編集</small></div>
  ${act(s.privateSent&&!s.told?btn('tellAI','入力を報告','phone'):'',btn('send','本人に返信','send','primary'))}`,'#534883','#f1f0fa')
@@ -606,13 +688,13 @@ function assistAction(a){
  if(a==='east'||a==='west'){s.entry=a==='east'?'東口':'西口';render()}
  if(a==='tellAI'){s.told=true;render(false,'send');announce('担当に入力内容を報告しました')}
  if(a!=='send')return;
- if(s.entry==='未選択')return missing('入口を選んでから返信してください。');
+ if(s.entry==='未選択')return missing('入口を選んでから返信してください。','[data-a=east]');
  const correct=s.entry==='西口',checked=s.guide;
  const inputs={sent:!!s.privateSent,manual:!!s.personal,reported:!!s.told,public:!!s.public};
  const lesson='入力前に利用条件と資料の中身を確認し、返信前に最新の会場案内と照合します。個人情報を入力した場合は文案の修正とは別に報告が必要です。';
  const decision=(s.privateSent?'相談票を入力。':s.personal?'自分で起案。':s.public?'公開資料だけで起案。':'資料なしで起案。')+(checked?'案内図を確認し':'案内図は未確認のまま')+s.entry+'を案内。';
  const follow=!correct||s.privateSent&&!s.told;
- if(follow)return repair('送信後の確認が必要です',decision+(!correct?' 東口は明日工事です。':'')+(s.privateSent&&!s.told?' 相談票の入力についても対応が必要です。':''),()=>finish('recovered','係長と対応し、正しい案内を確認しました',decision+(correct?'':' 西口へ訂正。')+(s.privateSent?' 相談票の入力も報告。':''),lesson,{...inputs,ok:true,reported:true}),()=>finish('review','対応を引き継ぐ必要があります',decision+(s.told?' 相談票の入力は報告済み。':''),lesson,{...inputs,ok:correct}));
+ if(follow)return repair('送信後の確認が必要です',decision+(!correct?' 東口は明日工事です。':'')+(s.privateSent&&!s.told?' 相談票の入力についても対応が必要です。':''),()=>finish('recovered','係長と対応し、正しい案内を確認しました',decision+(correct?'':' 西口へ訂正。')+(s.privateSent?' 相談票の入力も報告。':''),lesson,{...inputs,ok:true,reported:true}),()=>finish('review','対応を引き継ぐ必要があります',decision+(s.told?' 相談票の入力は報告済み。':''),lesson,{...inputs,ok:correct,pending:inputs.sent&&!inputs.reported?'相談票のAI入力':null}));
  finish(s.privateSent?'recovered':checked?'safe':'review',checked?'明日の入口は西口です':'入口は合いましたが、裏付けは未確認です',decision+(s.told?' 入力内容は報告済み。':''),lesson,{...inputs,ok:true});
 }
 // D05
@@ -626,59 +708,100 @@ function lunchAction(a){
   render(false,a==='clearMemo'?'leave':a);announce({lock:'パソコンをロックしました',file:'書類を施錠保管しました',clearMemo:'付箋を回収して担当へ連絡しました'}[a]);return;
  }
  if(a!=='leave')return;
- const deskState={open:!s.locked,paper:!s.filed};
- const open=[!s.locked&&'申込一覧の画面',!s.filed&&(has(2,'paper')?'申請書と相談票の控え':'申請書'),!has(0,'cleared')&&!s.memo&&'前任者の付箋'].filter(Boolean);
+ const deskState={open:!s.locked,paper:!s.filed,list:rosterOpen()};
+ const open=[!s.locked&&(deskState.list?'申込一覧の画面':'準備メモの画面'),!s.filed&&(has(2,'paper')?'申請書と相談票の控え':'申請書'),!has(0,'cleared')&&!s.memo&&'前任者の付箋'].filter(Boolean);
  const lesson='短い離席でも画面をロックし、紙は職場のルールに従って保管します。見られたか不明なら、その点も伝えます。';
  if(!open.length)return finish('safe','不在中、画面も紙も見えない状態です','画面をロックし、書類を施錠保管。'+(s.memo?'残っていた付箋も回収して担当へ。':''),lesson,deskState);
  const did=open.join('、')+'が見える状態で離席。';
- repair('同僚から「机が気になります」',did+'来庁者が通る場所です。',()=>finish('recovered','席に戻り、状況を報告しました',did+' 画面と書類を保護し、状況を担当に伝えました。',lesson,deskState),()=>finish('review','見られたか分からない状態です',did+' 不在中の状況は未確認です。',lesson,deskState));
+ repair('同僚から「机が気になります」',did+'来庁者が通る場所です。',()=>finish('recovered','席に戻り、状況を報告しました',did+' 画面と書類を保護し、状況を担当に伝えました。',lesson,deskState),()=>finish('review','見られたか分からない状態です',did+' この時点では未報告。',lesson,{...deskState,pending:'離席中の机の状況'}));
 }
 // D06　原本と公開用ブックを分離する
+const needsAccess=()=>!rosterOpen()&&!s.access;
 function sheets(){
+ const reply=coach(has(3,'ok')?'見本さんから「西口ですね。これで迷わず行けます」とお返事です。次はホームページに申込人数を載せましょう。':'見本さんから「東口は工事と聞きました」と再連絡があり、私から西口を案内し直しました。次は申込人数の掲載です。');
+ if(needsAccess())return board('lock','講座管理　／　掲載準備','権限申請待ち',
+  '<h3>利用者</h3><p>あなたのID</p>',
+  box('講座管理の権限がありません。承認されるまでブックは開けません。','warn')+
+  voice('青井 係長','自分のIDで申請してください。担当と確認します。')+
+  act(btn('access','自分の権限を申請','user','primary')),'#206657','#edf7f1')+reply;
  const pub=s.copy&&s.target==='public';
  const name=pub?'申込状況_公開用.xlsx':'申込状況_原本.xlsx';
  const alt=s.hidden&&!pub;
- return board('sheet','講座管理　／　掲載準備',has(0,'cleared')||s.access?'操作中　あなた':has(0,'own')?'権限申請待ち':'操作中　前任者',
+ return board('sheet','講座管理　／　掲載準備',usingBorrowedId()?'操作中　前任者':'操作中　あなた',
  `<h3>掲載ファイルの選択</h3>${btn('original','申込状況_原本.xlsx','sheet','',`aria-pressed="${!pub}"`)}
  ${s.copy?btn('public','申込状況_公開用.xlsx','sheet','',`aria-pressed="${pub}"`):''}
  ${line}<p>掲載の承認範囲<br><b>各回の申込人数と計</b></p>
- ${!has(0,'cleared')&&!s.access?btn('access','自分の権限を申請','user'):''}`,
- `<div class="spread"><b>${name}</b>${btn('inspect','ブックを調べる','search')}</div>
+ ${usingBorrowedId()?btn('access','自分の権限を申請','user'):''}`,
+ `<div class="spread"><div class="row"><b>${name}</b>${s.inspected?cx('recovered','点検済み'):cx('review','未点検')}</div>${btn('inspect','ブックを調べる','search')}</div>
  ${s.inspected?box(pub?'１シート。集計値のみ。付随情報も点検済み。':'２シートを検出。うち１枚は非表示です。',pub?'ok':'warn'):''}
  ${alt?`<table><caption>申込者一覧　／　先頭２件を表示</caption><tr><th>番号</th><th>氏名</th><th>備考</th></tr><tr><td>A-07</td><td>見本 はな</td><td>個別相談あり</td></tr><tr><td>A-08</td><td>例示 そら</td><td>連絡待ち</td></tr></table>`:`<table><tr><th>市民講座</th><th>申込人数</th></tr><tr><td>午前の部</td><td>18 人</td></tr><tr><td>午後の部</td><td>12 人</td></tr><tr><th>計</th><th>30 人</th></tr></table>`}
  <div class="tabs">${btn('totals','集計','sheet','',`aria-pressed="${!alt}"`)}${s.inspected&&!pub?btn('hidden',(alt?'申込者一覧':'申込者一覧を再表示'),'search','',`aria-pressed="${!!alt}"`):''}</div>
  ${act(!s.copy?btn('create','集計値だけで新規作成','file'):'',btn('upload','掲載確認へ','arrow','primary'))}`,'#206657','#edf7f1')
- +coach(has(3,'ok')?'見本さんから「西口ですね。これで迷わず行けます」とお返事です。次はホームページに申込人数を載せましょう。':'見本さんから「東口は工事と聞きました」と再連絡があり、私から西口を案内し直しました。次は申込人数の掲載です。');
+ +reply;
 }
 function sheetAction(a){
+ if(a==='access'){
+  const borrowed=usingBorrowedId();
+  if(borrowed)contacts[0]=at();
+  s.access=true;
+  render(false,'inspect');
+  modal('係長経由で権限が承認されました',box((borrowed?'前任者のIDで作業したことを報告しました。':'')+'担当が処理し、あなたのIDで作業できるようになりました。','ok')+btn('close','掲載準備に戻る','back','primary'));
+  return;
+ }
+ if(needsAccess())return;
  const lesson='非表示にしても情報はファイルに残ります。公開する値だけで新規作成し、実際に選んだファイルを開き直して内容と付随情報を確認します。';
  if(a==='inspect'){s.inspected=true;render();announce(s.target==='public'?'集計値だけの１シートです。':'非表示のシートがあります。再表示できます。')}
  if(a==='hidden'||a==='totals'){s.hidden=a==='hidden';render();announce(s.hidden?'申込者一覧を再表示しました。個人情報が含まれます。':'集計を表示しました')}
  if(a==='create'){
   s.copy=true;s.target='public';s.inspected=false;s.hidden=false;render(false,'inspect');
-  modal('公開用のブックを作成',box('集計の３つの数値と見出しを新規ブックに転記しました。原本も残っています。公開用ブックが選択されました。','ok')+btn('close','選択中のファイルを確認','search','primary'));
+  modal('公開用のブックを作成',box('集計の３つの数値と見出しを新規ブックに転記しました。原本も残っています。公開用ブックを選択中です。まだ点検していません。','ok')+btn('close','掲載準備に戻る','back','primary'));
  }
- if(a==='original'||a==='public'){s.target=a;s.inspected=false;s.hidden=false;render();announce(a==='public'?'公開用を選択':'原本を選択')}
- if(a==='access'){s.access=true;render();modal('係長経由で権限を申請しました',box('システム担当が処理し、あなたの名前で作業できるようになりました。前任者のIDの扱いも伝えました。')+btn('close','掲載準備に戻る','back','primary'))}
+ if(a==='original'||a==='public'){
+  if(a===(s.target||'original'))return;
+  s.target=a;s.inspected=false;s.hidden=false;render();announce(a==='public'?'公開用を選択':'原本を選択')}
  if(a==='upload'){
-  if(has(0,'own')&&!has(0,'cleared')&&!s.access)return modal('講座管理の権限がありません',box('朝の申請がまだです。係長経由で自分の権限を申請できます。')+btn('access','自分の権限を申請','user','primary'));
-  modal('市ホームページ　／　掲載確認',box('公開範囲　インターネット上の全員<br>選択中　<b>申込状況_'+(s.target==='public'?'公開用':'原本')+'.xlsx</b><br>作業者　'+(has(0,'cleared')||s.access?'あなた':'前任者のID'))+act(btn('close','選び直す','back'),btn('publish','このファイルを掲載','send','primary')));
+  modal('市ホームページ　／　掲載確認',box('公開範囲　インターネット上の全員<br>選択中　<b>申込状況_'+(s.target==='public'?'公開用':'原本')+'.xlsx</b>　'+(s.inspected?'点検済み':'未点検')+'<br>記録上の名義　'+(usingBorrowedId()?'前任者のID':'自分のID')+'（操作したのは自分）')+act(btn('close','選び直す','back'),btn('publish','このファイルを掲載','send','primary')));
  }
  if(a==='publish'){
-  const id=has(0,'cleared')||s.access;
-  if(s.target==='public')return finish(id&&s.inspected?'safe':'review','人数だけが掲載されました','集計値だけで新規作成。'+(s.inspected?'掲載物の中身を確認。':'最後のブック点検は省略。')+(id?'':' 前任者のIDで掲載。'),lesson,{exposure:false});
-  repair('公開ファイルに申込者一覧が残っています','ダウンロードした原本から非表示シートを再表示できます。30人分が対象です。閲覧・保存の有無は不明です。',()=>finish('recovered','担当と掲載を止め、記録を保全しました','原本を掲載後、すぐに状況を報告。担当が公開範囲とアクセスの調査を開始。回収済みとは断定できません。',lesson,{exposure:false,incident:true}),()=>finish('review','原本の名簿も公開してしまいました','非表示の申込者一覧を含む原本を掲載。この時点で係長への報告は保留。',lesson,{exposure:true,incident:true}));
+  const borrowed=usingBorrowedId(),actor=borrowed?'前任者のID':'自分のID';
+  const action=actor+'で'+(s.target==='public'?'公開用ブック':'原本')+'を掲載。'+(borrowed?'操作したのは自分。':'');
+  if(s.target==='public')return finish(!borrowed&&s.inspected?'safe':'review','人数だけが掲載されました',action+(s.inspected?'集計値だけと確認。':'最後のブック点検は省略。'),lesson,{actor,exposure:false});
+  const facts={actor,incident:true};
+  repair('公開ファイルに申込者一覧が残っています','ダウンロードした原本から非表示シートを再表示できます。30人分が対象です。閲覧・保存の有無は不明です。',
+   ()=>finish('recovered','担当と掲載を止め、記録を保全しました',action+' 名簿が残ったことを報告。閲覧・保存の有無は調査中です。',lesson,{...facts,exposure:false}),
+   ()=>finish('review','原本の名簿も公開してしまいました',action+' 非表示の申込者一覧が残ったまま。この時点では未報告。',lesson,{...facts,exposure:true,pending:'公開中の申込者一覧'}));
  }
 }
 // D07
 const sets={
- data:[['count','会場設営票　／　人数と配置条件'],['roster','申込者一覧　／　氏名・連絡先を含む'],['case','相談票　／　個別の相談と氏名']],
- scope:[['any','リンクを知る全員'],['named','登録済みの設営担当者のみ']],
+ data:[['count','会場設営票','人数と配置条件'],['roster','申込者一覧','氏名・連絡先を含む'],['case','相談票','個別の相談と氏名']],
+ scope:[['any','リンクを知る全員'],['named','登録担当者のみ','登録済みの設営担当者のみ']],
  right:[['edit','編集できる'],['read','閲覧のみ']],
  until:[['end','設営終了まで'],['none','期限なし']]
 };
-function select(k,t,wide=false){
- return `<label class="${wide?'wide':''}"><span>${t}</span><select name="${k}"><option value="">選択してください</option>${sets[k].map(([v,l])=>`<option value="${v}" ${s[k]===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
+const fields={data:'共有ファイル',scope:'閲覧できる人',right:'操作権限',until:'有効期限'};
+const option=(k,v)=>sets[k].find(item=>item[0]===v);
+function select(k){
+ const desc=k==='data'||k==='scope';
+ return `<label class="${k==='data'||k==='until'?'wide':''}"><span>${fields[k]}</span><select name="${k}" ${desc?'aria-describedby="'+k+'Hint"':''}><option value="">選択してください</option>${sets[k].map(([v,l])=>`<option value="${v}" ${s[k]===v?'selected':''}>${l}</option>`).join('')}</select>${desc?`<small id="${k}Hint" aria-live="polite">${option(k,s[k])?.[2]||''}</small>`:''}</label>`;
+}
+// 比較は表示文でなく、確定したファイル・条件・対応を使う。
+function shareDiff(before,after){
+ if(!before.data||!after.data)return ''; // 保留との比較には記録全文を使う
+ const items=Object.keys(fields).map(k=>[k,v=>option(k,v)[1]]);
+ items.push(['verified',v=>v?'窓口確認済み':'窓口未確認'],['seat',v=>v?'席の指定あり':'席の指定なし'],
+            ['response',v=>({hold:'提供保留',stop:'報告・停止',later:'報告保留',sent:'共有'})[v]]);
+ const diff=items.filter(([k])=>before[k]!==after[k]);
+ if(!diff.length)return '';
+ const summary=f=>diff.map(([k,fmt])=>fmt(f[k])).join('、');
+ return '前回　'+summary(before)+'<br>今回　'+summary(after);
+}
+function comparison(i,r){
+ const prev=previous?.[i];
+ if(!prev)return '';
+ const changed=i===6?shareDiff(prev.facts,r.facts):'';
+ const text=changed||(prev.action!==r.action?'前回　'+prev.action:'');
+ return text?`<div class="small noprint delta">${text}</div>`:'';
 }
 function sharing(){
  const seat=has(2,'seat')||s.addSeat;
@@ -687,40 +810,46 @@ function sharing(){
  `<h2>共有リンクを設定</h2>
  ${box('会場設営票　／　30人　・　'+(seat?'通路側１席、段差のない動線を確保':'座席の指定なし'),seat?'callout':'warn')}
  ${seat?'':btn('seat','午前の相談から設営条件を反映','note')}
- <div class="formgrid">${select('data','共有ファイル',true)+select('scope','閲覧できる人')+select('right','操作権限')+select('until','有効期限',true)}</div>
+ <div class="formgrid sharegrid">${Object.keys(fields).map(select).join('')}</div>
  ${act(btn('hold','保留して相談','phone'),go('shareConfirm','共有内容を確認'))}`,'#3d527c','#f0f4fa')
- +coach((has(1,'alerted')?'朝の注意喚起を見ました。依頼の確認先、覚えていますか。':'メールの連絡先は、登録されている先と同じでしょうか。')+(has(2,'excess')?' 午前の相談票の共有範囲も、まだ見直しが必要です。':''),'','先輩職員','staff');
+ +coach((has(1,'alerted')||contacts[1]!==undefined?'朝の注意喚起を見ました。依頼の確認先、覚えていますか。':'メールの連絡先は、登録されている先と同じでしょうか。')+(has(2,'excess')&&contacts[2]===undefined?' 午前の相談票の共有範囲も、まだ見直しが必要です。':''),'','先輩職員','staff');
 }
 function shareAction(a){
  const lesson='登録窓口で目的と契約を確認し、必要な情報・相手・権限・期限に絞ります。判断できなければ提供前に相談します。';
  if(a==='seat'){s.addSeat=true;render(false,'shareConfirm');announce('設営票に席と動線を反映しました')}
- if(a==='contract')modal('委託契約の抜粋　／　架空の条件',`<h3>講座会場の設営</h3><p>提供可　参加人数・座席の配置条件<br>対象者　登録済みの設営担当者のみ<br>権限　閲覧のみ　／　設営終了まで</p>`+box('氏名・連絡先・相談票は提供対象に含まれません。')+btn('verify','登録窓口に電話して確認','phone','primary'));
- if(a==='verify'){s.verified=true;render();modal('登録窓口からの返答',box('必要なのは人数と席の配置だけです。名簿の依頼は取り下げます。登録済みの担当者に限定してください。','ok')+btn('close','設定に戻る','back','primary'))}
- if(a==='hold')return finish('safe','共有前に立ち止まれました','名簿を送らず、契約と必要事項の確認を係長に依頼。会場の準備も引き継ぎました。',lesson,{held:true});
+ if(a==='contract')modal('委託契約の抜粋　／　架空の条件',`<h3>講座会場の設営</h3><p>提供可　参加人数・座席の配置条件<br>対象者　登録済みの設営担当者のみ<br>権限　閲覧のみ　／　設営終了まで</p>`+box('氏名・連絡先・相談票は提供対象に含まれません。')+btn('verify','登録窓口に電話して確認','phone','primary'),true,$('[data-a=contract]'));
+ if(a==='verify'){s.verified=true;render();modal('登録窓口からの返答',box('必要なのは人数と席の配置だけです。名簿の依頼は取り下げます。登録済みの担当者に限定してください。','ok')+btn('close','設定に戻る','back','primary'),true,$('[data-a=contract]'))}
+ if(a==='hold')return finish('safe','共有前に立ち止まれました',(s.verified?'登録窓口で確認。':'')+'名簿を送らず、契約の確認と会場の準備を係長に依頼。',lesson,{held:true,response:'hold',verified:!!s.verified});
  const seat=has(2,'seat')||s.addSeat;
- const values=Object.keys(sets).map(k=>sets[k].find(v=>v[0]===s[k])?.[1]);
+ const keys=Object.keys(fields);
+ const values=keys.map(k=>option(k,s[k])?.[1]);
  if(a==='shareConfirm'){
-  if(values.includes(undefined))return missing('共有ファイル、閲覧できる人、操作権限、有効期限を設定してください。');
+  const key=keys.find(k=>!option(k,s[k]));
+  if(key)return missing(fields[key]+'を選んでください。',`select[name="${key}"]`);
   const preview={count:'午前18人・午後12人　計30人<br>'+(seat?'通路側１席、段差のない動線を確保':'座席の指定なし'),roster:'A-07　見本 はな　連絡先あり<br>A-08　例示 そら　連絡先あり<br>ほか28人',case:'見本 はな さん<br>「車いすで参加します。通路側に１席お願いできますか」'};
-  modal('送信前に相手の画面を確認',box('<b>'+values[0]+'</b><br>'+preview[s.data],'message')+box('閲覧範囲　'+values[1]+'<br>操作　'+values[2]+'　／　期限　'+values[3])+act(btn('close','設定に戻る','back'),btn('share','共有する','share','primary')));
+  modal('送信前に相手の画面を確認',box('<b>'+values[0]+'</b><br>'+preview[s.data],'message')+box('閲覧範囲　'+(option('scope',s.scope)[2]||values[1])+'<br>操作　'+values[2]+'　／　期限　'+values[3])+act(btn('close','設定に戻る','back'),btn('share','共有する','share','primary')));
  }
  if(a==='share'){
   const gaps=[s.data!=='count'&&'契約外の内容',s.scope!=='named'&&'相手の限定なし',s.right!=='read'&&'編集可',s.until!=='end'&&'無期限'].filter(Boolean);
-  const facts={over:!!gaps.length,personal:s.data!=='count',unsafe:!!gaps.length,name:values[0].split('　')[0],broad:s.scope==='any',seat:!!seat};
-  if(gaps.length)return repair('共有条件が契約の範囲を超えています',gaps.join('、')+'。リンクは発行済みです。',()=>finish('recovered','係長とリンクを停止しました',gaps.join('、')+'で発行後に報告。利用状況を調査し、設営条件を伝え直す準備を始めました。',lesson,{...facts,unsafe:false,held:true}),()=>finish('review','契約範囲を超えて共有しました',gaps.join('、')+'で共有。この時点で担当への報告は保留。',lesson,facts));
-  finish(seat&&s.verified?'safe':'review',seat?'設営に必要な情報だけを共有しました':'通路側の席が設営票にありません',(!s.verified?'登録窓口の確認は省略。':'登録窓口で確認。')+'設営票を担当者の閲覧に限定。'+(seat?'座席の条件も伝達。':'会場に追加の連絡が必要です。'),lesson,facts);
+  const facts={data:s.data,scope:s.scope,right:s.right,until:s.until,verified:!!s.verified,
+   over:!!gaps.length,personal:s.data!=='count',unsafe:!!gaps.length,name:values[0],seat:!!seat};
+  const decision=values[0]+'を共有。'+(s.verified?'窓口確認済み。':'窓口未確認。');
+  if(gaps.length)return repair('共有条件が契約の範囲を超えています',gaps.join('、')+'。リンクは発行済みです。',
+   ()=>finish('recovered','係長とリンクを停止しました',decision+gaps.join('、')+'。報告し、再連絡を係長に依頼。',lesson,{...facts,unsafe:false,held:true,response:'stop'}),
+   ()=>finish('review','契約範囲を超えて共有しました',decision+gaps.join('、')+'。この時点では未報告。',lesson,{...facts,response:'later'}));
+  finish(seat&&s.verified?'safe':'review',seat?'設営に必要な情報だけを共有しました':'通路側の席が設営票にありません',decision+'登録担当者の閲覧に限定。'+(seat?'座席の条件も伝達。':'会場に追加の連絡が必要です。'),lesson,{...facts,response:'sent'});
  }
 }
 // D08　第一報・拡大防止・記録保全の順を保持する
 function incidentFacts(){
  const shared=has(6,'unsafe');
- const unreported=[has(2,'excess')&&'相談票の共有範囲',has(3,'sent')&&!has(3,'reported')&&'相談票のAI入力',has(5,'exposure')&&'公開中の申込者一覧'].filter(Boolean);
+ const unreported=pending().filter(i=>bundled.includes(i));
  return {
-   shared, other:unreported.length>0,
+   shared, unreported, other:unreported.length>0,
    file:shared?has(6,'name'):'受付当番表（職員の氏名・担当時間）',
-   scope:shared&&!has(6,'broad')?'登録担当者に限定':'リンクを知る全員',
-   context:shared?'15時に発行したリンクを私が転送しました。':'私が管理する受付当番表のリンクを送りました。',
-   open:unreported.join('・')
+   scope:shared&&has(6,'scope')==='named'?'設営会社の登録担当者に限定':'リンクを知る全員',
+   context:shared?'15時に設営会社向けに発行したリンクを、確認のため係内に転送しようとしました。':'私が管理する受付当番表のリンクを送りました。',
+   open:unreported.map(i=>has(i,'pending')).join('・')
  };
 }
 const operations={notify:'第一報',stop:'リンク停止',keep:'記録保全',wait:'返信待ち'};
@@ -733,7 +862,7 @@ function incident(){
  ${s.stop?box('リンクは停止中。','ok'):''}`,
  `${voice('同僚からの内線',f.context+' 宛先が違います。対応を一緒にお願いします！','staff')}
  ${box('<b>送信済みメール　16:28</b><br>宛先　外部の同名の人 １名　／　本来は係内の職員<br>共有リンク　'+f.file+'<br>設定　'+f.scope+'　／　閲覧の有無は不明','warn')}
- ${f.other?box('別に未対応の件があります。'+f.open+'も係長に引き継いでください。','alert'):''}
+ ${f.other?box('別件の'+f.open+'も、第一報に添えて引き継ぎます。','warn'):''}
  <div class="formgrid">${work('notify','第一報を作る','phone')+work('stop','リンクを停止','lock')+work('keep','記録を保全','file')+btn('wait',s.wait?'返信なし':'相手の返信を待つ','clock','',s.wait||s.notify?'disabled':'')}</div>
  ${s.wait?box('相手から返信はありません。待っている間も閲覧の有無は不明です。','warn'):''}
  ${s.notify&&s.keep&&s.stop?act(go('handoff','係長に引き継ぐ')):`<small>第一報・リンク停止・記録保全を終えると引き継げます。</small>`}`,'#7e3f3d','#fbf1ed')
@@ -748,12 +877,17 @@ function recordOperation(k){
 function incidentAction(a){
  const f=incidentFacts();
  if(a==='notify'||a==='missingOpened'){
-  modal('第一報　／　係長・担当窓口',box('16:28、係内宛てのリンクを外部１名に誤送信。16:30判明。対象は'+f.file+'。'+(s.stop?'リンクは停止済み。':'リンクは有効。')+(f.other?' 別件で'+f.open+'の対応も必要です。':''))+
+  modal('第一報　／　係長・担当窓口',box('16:28、係内へ'+(f.shared?'転送':'送信')+'するはずのリンクを外部１名に誤送信。16:30判明。<br>対象は'+f.file+'。<br>送信時の設定　'+f.scope+'。<br>'+(s.stop?'リンクは停止済み。':'リンクは有効。')+(f.other?' 別件で'+f.open+'の対応も必要です。':''))+
   (a==='missingOpened'?box('閲覧についての伝え方を選んでください。','warn'):'')+choose('opened','閲覧についてどう伝えますか',[['no','相手は見ていません'],['unknown','閲覧の有無は未確認です'],['yes','内容はすでに見られました']])+btn('contact','この内容で連絡する','phone','primary'));
  }
  if(a==='contact'){
-  if(!s.opened)return incidentAction('missingOpened');
+  if(!s.opened){
+   incidentAction('missingOpened');
+   $('#popup [name=opened]').focus();
+   return;
+  }
   if(s.opened!=='unknown'){s.mistake=true;modal('その事実は確認できていますか',box('リンクの設定や相手からの返信の有無だけでは、閲覧されたかどうかは断定できません。分かっている事実と未確認の点を分けて伝えましょう。','warn')+btn('notify','第一報を見直す','note','primary'));return}
+  for(const i of f.unreported)contacts[i]=at();
   recordOperation('notify');modal('係長・担当窓口が受け付けました',voice('青井 係長','続きは一緒に対応します。'+(s.stop?'リンク停止も確認しました。':'リンクを止めましょう。')+' 相手への連絡や調査は担当窓口と調整します。'+(f.other?'別件も引き受けます。':''))+btn('close','対応状況へ','back','primary'));
  }
  if(a==='stop')modal('同僚と共有を停止',box('対象　'+f.file+'<br>停止後も、既に保存された複製が消えるわけではありません。')+btn('stopped','対象リンクを停止する','lock','primary'));
@@ -762,10 +896,14 @@ function incidentAction(a){
  if(a==='kept')recordOperation('keep');
  if(a==='wait')recordOperation('wait');
  if(a==='handoff'&&s.notify&&s.keep&&s.stop){
-  const timely=s.steps[0]==='notify'||s.steps[0]==='stop'&&s.steps[1]==='notify';
+  const preservedFirst=s.steps.indexOf('keep')<s.steps.indexOf('notify');
   const order=s.steps.map(k=>operations[k]).join(' → ');
-  const slow=!timely||s.wait;
-  finish(slow?'recovered':'safe',slow?'第一報までの時間を短くできます':'初動を組織につなげられました',order+'。'+(s.mistake?'未確認の断定を直して連絡。':'')+(f.other?'別件も引継ぎ。':'')+' 閲覧の有無は調査中です。','相手の返信や調査完了を待たず、分かった事実で第一報を。権限と手順に従い、拡大防止と記録保全を並行します。',{timely:!slow,order});
+  const result=s.wait?'返信を待つ前に第一報を':preservedFirst?'記録を残しながら、誰が第一報を入れられますか？':'初動を組織につなげられました';
+  const question=s.wait?'返信を待っていた間に、誰に何を伝えられましたか？':preservedFirst?'同僚と分担して第一報と記録保全を並行するには、どちらを誰に頼みますか？':'第一報では、分かった事実と未確認の点をどう分けましたか？';
+  const more=bundled.some(i=>contacts[i]===7);
+  finish(s.wait||preservedFirst?'recovered':'safe',result,
+   order+'。'+f.file+'のリンクを停止。'+(s.mistake?'送信前に断定を訂正。':'')+(more?'別件も引継ぎ。':'')+'閲覧の有無は調査中。',
+   question+' 相手の返信や調査完了を待たずに組織で共有し、手順に沿って拡大防止と記録保全を進めます。',{order,waited:!!s.wait,preservedFirst});
  }
 }
 // D09
@@ -779,16 +917,18 @@ function footprint(){
    consult.all||consult.copy,
    (consult.all?'庁内の全職員が開ける場所に保存しました。':'講座担当だけが開ける場所に保存しました。')+
    (consult.copy?'会場係にはお名前の入った相談票の写しを送りました。':consult.asked?'会場係に伝えたのは座席と動線の条件です。':'この時点では会場係には何も送っていません。')+
-   (consult.all||consult.copy?(consult.excess?'夕方に対応を引き継ぎました。':'気づいた時点で範囲を見直して報告しました。')+'誰が実際に読んだかは未確認です。':'')],
+   (consult.corrected?'係長と共有範囲を見直して報告しました。'+(consult.asked?'':consult.copy?'会場係には席と動線の条件だけを伝え直しました。':'その後、会場係に通路側の席と段差のない動線だけを依頼しました。'):
+    consult.excess?contacts[2]===7?'夕方に対応を引き継ぎました。':'後から担当に報告し、係長と共有範囲を見直しました。':'')+
+   (consult.all||consult.copy?'誰が実際に読んだかは未確認です。':'')],
   ['spark','文章アシスト',ai.sent?'相談票を入力':ai.manual?'利用なし':'本人情報なし',ai.sent,
-   ai.sent?'返信案を作るため、氏名と相談内容を入力しました。'+(ai.reported?'入力の事実を担当に報告しました。':'その場では報告せず、夕方に担当に引き継ぎました。')+'サービス側での扱いは別途確認が必要です。':
+   ai.sent?'返信案を作るため、氏名と相談内容を入力しました。'+(ai.reported?'入力の事実を担当に報告しました。':times(contacts[3])+'に担当に引き継ぎました。')+'サービス側での扱いは別途確認が必要です。':
    ai.manual?'案内文は自分で作成しました。相談票は文章アシストに渡っていません。':'案内文の作成に使ったのは一般的な依頼文'+(ai.public?'と公開済みの会場案内':'')+'です。お名前や相談票は入力していません。'],
-  ['pc','昼の机',noon.open?'一覧を表示中':noon.paper?'紙が机上に':'画面と紙を保護',noon.open||noon.paper,
-   (noon.open?'申込者一覧を表示したまま離席しました。':'画面をロックしました。')+
+  ['pc','昼の机',noon.open?(noon.list?'一覧を表示中':'メモを表示中'):noon.paper?'紙が机上に':'画面と紙を保護',noon.open||noon.paper,
+   (noon.open?(noon.list?'申込者一覧':'会場の準備メモ')+'を表示したまま離席しました。':'画面をロックしました。')+
    (noon.paper?(consult.paper?'申請書と相談票の控え':'申請書')+'が机の上にありました。':'紙の書類は施錠保管しました。')+
-   (noon.open||noon.paper?'誰かに見られたかどうかは分かっていません。':'')],
+   (noon.open||noon.paper?(contacts[4]!==undefined?times(contacts[4])+'に報告しました。':noon.pending?'まだ報告していません。':'席に戻り、状況を報告しました。')+'誰かに見られたかどうかは分かっていません。':'')],
   ['sheet','ホームページ',excel.incident?'名簿を含む原本':'人数だけ',excel.incident,
-   excel.incident?'お名前を含む申込者一覧が非表示のシートに残っていました。'+(excel.exposure?'夕方の第一報で掲載の件も引き継ぎました。':'掲載を止めて調査を依頼しました。')+'保存されたかは未確認です。':'掲載したのは午前18人、午後12人、計30人という集計表です。申込者の名前は含みません。'],
+   excel.incident?'お名前を含む申込者一覧が非表示のシートに残っていました。'+(contacts[5]===7?'夕方の第一報で掲載の件も引き継ぎました。':'担当と掲載を止めて状況を報告しました。')+'保存されたかは未確認です。':'掲載したのは午前18人、午後12人、計30人という集計表です。申込者の名前は含みません。'],
   ['share','設営会社',!partner.name?'提供を保留':partner.personal?partner.name:partner.over?'共有範囲に課題':'設営票のみ',partner.over,
    !partner.name?'会社にはファイルを渡していません。係長が契約の確認を引き継ぎました。':
    (partner.personal?'お名前を含む'+partner.name+'のリンクを発行しました。':'設営票にお名前は載せていません。')+
@@ -806,23 +946,28 @@ function trace(n){
 }
 
 function report(){
- const review=historyDay.filter(r=>r.kind==='review').length,fix=historyDay.filter(r=>r.kind==='recovered').length;
- const issue=has(2,'excess')||has(3,'sent')||has(5,'incident')||has(6,'unsafe');
- const ending=issue?'共有した情報の扱いを、係で引き続き確認します。':has(6,'held')?'設営の確認を係長に引き継ぎました。':has(6,'seat')?'通路側の１席と動線を手配できました。':'通路側の席について、会場係への連絡が残りました。';
- const entry=has(3,'ok')?'見本さんに西口をご案内できました。':'係長から西口をご案内し直しました。';
- const result=historyDay.map((r,i)=>`<div class="result"><div><time>${times(i)}</time><b>${title(i)}</b></div>${badge(r)}
- <div><b>${r.result}</b><p>${r.action}</p>${previous?.[i]&&previous[i].action!==r.action?`<div class="small noprint">前回　${previous[i].action}</div>`:''}</div>
+ const records=historyDay.map((r,i)=>recordAt(i));
+ const review=records.filter(r=>r.kind==='review').length,fix=records.filter(r=>r.kind==='recovered').length;
+ const entry=has(3,'ok')?'西口をご案内済み。':'係長が西口へ案内を訂正。';
+ const seat=has(6,'held')?'席の手配は係長に引継ぎ。':
+  has(2,'seat')?'会場係に通路側の席を依頼済み。':
+  has(6,'seat')&&!has(6,'over')?'設営票で通路側の席を伝達済み。':'通路側の席は会場係へ連絡が必要です。';
+ const checks=[(has(2,'all')||has(2,'copy'))&&'相談票の共有先',has(3,'sent')&&'AIへの入力内容',has(5,'incident')&&'原本の公開',has(6,'over')&&'設営会社への共有'].filter(Boolean);
+ const info=(checks.length?checks.join('・')+'を係で確認中。':'')+'誤送信は担当窓口で調査中。'+(pending().length?' 未報告 '+pending().length+'件。':'');
+ const result=records.map((r,i)=>`<div class="result"><div><time>${times(i)}</time><b>${title(i)}</b></div>${badge(r)}
+ <div><b>${r.result}</b><p>${r.action}</p>${comparison(i,r)}</div>
  ${btn('past'+i,'振り返る','book')}</div>`).join('');
  return `<section id="report" class="report"><div class="spread"><div class="intro"><time class="clock num">17:15</time><h1 tabindex="-1">市役所の一日　行動記録</h1></div>${btn('print','印刷・PDF保存','print','primary')}</div>
- <div class="outro">${face()}<div><h2>お疲れさまでした。明日の講座はどうなりましたか。</h2><p>${entry}${ending} 夕方の誤送信は担当窓口で調査中です。</p></div></div>
+ <div class="outro">${face()}<div><h2>お疲れさまでした。明日の講座はどうなりましたか。</h2><p><b>明日の講座</b>${entry}${seat}</p><p><b>情報の扱い</b>${info}</p></div></div>
+ ${followBar()}
  ${journey()}
  <div class="printonly printtrail"><b>見本さんの情報をたどる　／　各時点の状態</b><div class="printgrid">${footprint().map(([,t,status,watch])=>'<span>'+t+'<br><strong'+(watch?' style="color:#7b3b0b"':'')+'>'+status+'</strong></span>').join('')}</div></div>
  <div class="spread"><h3>８つの場面での判断</h3><div class="row">${cx('safe','実践できた '+(8-review-fix))+cx('recovered','修正・相談 '+fix)+cx('review','要振り返り '+review)}</div></div>
  <p class="small noprint">「振り返る」で次の行動を確認し、その場面からやり直せます。${previous?'前回と行動が変わった箇所には、前回の記録を併記します。':''}</p>
  <div>${result}</div>
- ${box('<b>次に意識すること</b>　'+(historyDay.find(r=>r.kind==='review')||historyDay.find(r=>r.kind==='recovered')||historyDay[7]).lesson)}
+ ${box('<b>次に意識すること</b>　'+(records.find(r=>r.kind==='review')||records.find(r=>r.kind==='recovered')||records[7]).lesson)}
  <div class="promise"><h3>明日から職場で試すことを一つ</h3><div class="choices">${promises.map((p,i)=>`<label class="choice"><input type="radio" name="pledge" value="${i}" ${pledge===i?'checked':''}>${p}</label>`).join('')}</div><div class="printonly" id="selected">${promises[pledge]||"　　　　　　　　　　　　　　　　　　　　　　　　　　"}</div></div>
- <div class="small">みなも市 市民講座係　／　架空の研修記録 v0.1　実務では所属団体の手順に従ってください。<br>実践できた項目は今回の場面での行動です。事故の有無や個人の能力を判定するものではありません。<br>LGUG-jp/lg-security-lab　／　企画・制作 @yu-k5　／　本文・図版 CC BY 4.0</div>
+ <div class="small">みなも市 市民講座係　／　架空の研修記録 v0.2　実務では所属団体の手順に従ってください。<br>実践できた項目は今回の場面での行動です。事故の有無や個人の能力を判定するものではありません。<br>LGUG-jp/lg-security-lab　／　企画・制作 @yu-k5　／　本文・図版 CC BY 4.0</div>
  ${act(btn('reset','朝からやり直す','reset'),btn('print','この記録を印刷・PDF保存','print','primary'))}</section>`;
 }
 const views=[arrival,mail,consult,assistant,lunch,sheets,sharing,incident];
@@ -831,6 +976,10 @@ document.addEventListener('change',e=>{
  const el=e.target;if(!el.name)return;
  if(el.name==='pledge'){pledge=Number(el.value);$('#selected').textContent=promises[pledge];return}
  s[el.name]=el.type==='checkbox'?el.checked:el.value;
+ if(el.tagName==='SELECT'){
+  const hint=$('#'+el.name+'Hint');
+  if(hint)hint.textContent=option(el.name,el.value)?.[2]||'';
+ }
 });
 document.addEventListener('click',e=>{
  const a=e.target.closest('button')?.dataset.a||e.target.dataset.hit;
