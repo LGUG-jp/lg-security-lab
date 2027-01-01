@@ -618,7 +618,138 @@ function renderRelatedMaterials(materials) {
   return wrap;
 }
 
-// 出題中と採点後で同じ資料を使う。資料の文字列はHTMLとして解釈しない。
+// アイコンは装飾専用。資料の文字列は常にテキストとして挿入する。
+function exhibitIcon(name) {
+  const paths = {
+    mail: "M2 5h20v14H2z M2 6l10 8L22 6",
+    clip: "M21 11L11 21a6 6 0 0 1-8-9L13 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l10-10",
+    pc: "M2 3h20v14H2z M12 17v4 M7 21h10 M2 14h20",
+    server: "M2 3h20v7H2z M2 14h20v7H2z M6 6.5h1 M6 17.5h1 M13 6.5h5 M13 17.5h5",
+    book: "M4 3h16v18H4z M8 3v18 M11 8h6 M11 12h4"
+  };
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(svg.namespaceURI, "path");
+  path.setAttribute("d", paths[name]);
+  svg.appendChild(path);
+  return svg;
+}
+
+function renderMail(sheet, rows) {
+  const fields = createEl("div", "draft-fields");
+  for (const [key, value] of rows) {
+    const line = createEl("div", "draft-line");
+    if (key === "本文") {
+      line.classList.add("draft-message");
+      line.textContent = value;
+    } else if (key === "添付") {
+      line.classList.add("draft-file");
+      line.append(exhibitIcon("clip"), createEl("span", "sr-only", key), value);
+    } else {
+      line.append(createEl("span", "draft-label", key), createEl("span", "", value));
+    }
+    fields.appendChild(line);
+  }
+  sheet.appendChild(fields);
+}
+
+function renderNetwork(sheet, rows) {
+  const sources = [...new Set(rows.map(r => r[0]))];
+  const targets = [...new Set(rows.map(r => r[1]))];
+  const map = createEl("div", "route-map");
+  map.setAttribute("aria-hidden", "true");
+  function nodes(labels, icon) {
+    const group = createEl("div", "route-nodes");
+    for (const label of labels) {
+      const node = createEl("div", "route-node");
+      node.append(exhibitIcon(icon), label);
+      group.appendChild(node);
+    }
+    return group;
+  }
+  const links = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  links.setAttribute("viewBox", "0 0 300 72");
+  links.setAttribute("preserveAspectRatio", "none");
+  const center = (labels, label) => 300 * (labels.indexOf(label) + .5) / labels.length;
+  for (const [source, target] of rows) {
+    const x = center(sources, source);
+    // 同じサーバーに向かう矢印の先端を、接続元の並び順に分ける。
+    const incoming = sources.filter(s => rows.some(([a, b]) => a === s && b === target));
+    const offset = (incoming.indexOf(source) + .5) / incoming.length - .5;
+    const y = center(targets, target) + offset * 180 / targets.length;
+    const line = document.createElementNS(links.namespaceURI, "path");
+    line.setAttribute("d", `M${x} 0 C${x} 36 ${y} 36 ${y} 63 V69 m-5 -6 5 6 5 -6`);
+    links.appendChild(line);
+  }
+  map.append(nodes(sources, "pc"), links, nodes(targets, "server"));
+  const legend = createEl("div", "route-legend");
+  for (const source of sources) {
+    const allowed = rows.filter(r => r[0] === source).map(r => r[1]);
+    legend.appendChild(createEl("div", "", source + " から " + allowed.join("・") + " へ"));
+  }
+  sheet.append(map, legend);
+}
+
+function renderQuote(sheet, rows) {
+  const list = createEl("table", "estimate-items");
+  const header = list.createTHead().insertRow();
+  for (const label of ["作業内訳", "金額"]) {
+    const column = createEl("th", "", label);
+    column.scope = "col";
+    header.appendChild(column);
+  }
+  const body = list.createTBody();
+  for (const [label, value] of rows) {
+    if (label === "発行情報") {
+      const meta = createEl("div", "estimate-meta");
+      for (const part of value.split("\n")) meta.appendChild(createEl("span", "", part));
+      sheet.appendChild(meta);
+    } else if (label === "条件") {
+      sheet.appendChild(createEl("div", "estimate-note", value));
+    } else {
+      const line = body.insertRow();
+      if (label === "合計") line.classList.add("estimate-total");
+      const item = createEl("th", "", label);
+      item.scope = "row";
+      line.append(item, createEl("td", "", value));
+    }
+  }
+  sheet.insertBefore(list, sheet.querySelector(".estimate-note"));
+}
+
+function renderContract(sheet, rows) {
+  for (const [label, value] of rows) {
+    const section = createEl("div", label === "今年度の利用残数" ? "usage-slip" : "contract-clause");
+    section.append(createEl("strong", "", label), value);
+    sheet.appendChild(section);
+  }
+}
+
+function renderExhibit({ kind, title, rows }) {
+  const sheet = createEl("figure", "exhibit exhibit-" + kind);
+  const heading = createEl("figcaption", "", title);
+  if (kind === "mail" || kind === "table") heading.prepend(exhibitIcon(kind === "mail" ? "mail" : "book"));
+  sheet.appendChild(heading);
+  if (kind === "network") renderNetwork(sheet, rows);
+  else if (kind === "mail") renderMail(sheet, rows);
+  else if (kind === "quote") renderQuote(sheet, rows);
+  else if (kind === "contract") renderContract(sheet, rows);
+  else {
+    const table = createEl("table");
+    table.setAttribute("aria-label", title);
+    const body = table.createTBody();
+    for (const [label, value] of rows) {
+      const row = body.insertRow();
+      const heading = createEl("th", "", label);
+      heading.scope = "row";
+      row.append(heading, createEl("td", "", value));
+    }
+    sheet.appendChild(table);
+  }
+  return sheet;
+}
+
 function renderScenario(container, question) {
   clearNode(container);
   container.append(
@@ -626,25 +757,8 @@ function renderScenario(container, question) {
     createEl("span", "", question.scenario)
   );
   if (!question.exhibits) return;
-
   const group = createEl("div", "exhibit-group");
-  for (const { kind, title, rows } of question.exhibits) {
-    const table = createEl("table", `exhibit exhibit-${kind}`);
-    table.appendChild(createEl("caption", "", title));
-    const body = table.createTBody();
-    for (const [label, value] of rows) {
-      const row = body.insertRow();
-      const heading = createEl("th", "", label);
-      heading.scope = "row";
-      const cell = createEl("td");
-      if (kind === "network") {
-        cell.appendChild(createEl("span", "route-label", "接続先："));
-      }
-      cell.append(value);
-      row.append(heading, cell);
-    }
-    group.appendChild(table);
-  }
+  for (const exhibit of question.exhibits) group.appendChild(renderExhibit(exhibit));
   container.appendChild(group);
 }
 
